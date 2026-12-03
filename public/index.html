@@ -268,7 +268,7 @@ header{display:flex;flex-direction:column;gap:14px}
   cursor:pointer;min-width:0;
 }
 .all-item:active{opacity:.5}
-.all-item .an{font-size:.7rem;color:var(--ink-faint);font-variant-numeric:tabular-nums;min-width:2.4em;text-align:right;flex:none}
+.all-item .an{font-size:.85rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right;flex:none}
 .all-item .aw{font-family:var(--f-word);font-size:1.02rem;font-weight:600;flex:none}
 .all-item .az{font-size:.78rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .all-item[data-s="known"] .aw{color:var(--matcha)}
@@ -835,7 +835,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var li = document.createElement("li");
       li.className = "all-item weak-item"; li.dataset.word = it.c.w;   // 單字用一般顏色，不標紅
       li.title = "點一下從清單移除";
-      var no = document.createElement("span"); no.className = "an"; no.textContent = i + 1;
+      var no = document.createElement("span"); no.className = "an"; no.textContent = (i + 1) + ".";
       var k = document.createElement("span"); k.className = "aw"; k.textContent = it.c.w;
       var z = document.createElement("span"); z.className = "az"; z.textContent = it.c.zh;
       var n = document.createElement("span"); n.className = "wn"; n.textContent = "✗︎ " + it.w;   // ✗ 答錯次數
@@ -861,7 +861,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var li = document.createElement("li");
       li.className = "all-item"; li.dataset.word = c.w;
       li.dataset.s = isKnown(c.w) ? "known" : (weakCount(mark(c.w)) ? "weak" : "");
-      var n = document.createElement("span"); n.className = "an"; n.textContent = i + 1;
+      var n = document.createElement("span"); n.className = "an"; n.textContent = (i + 1) + ".";
       var w = document.createElement("span"); w.className = "aw"; w.textContent = c.w;
       var z = document.createElement("span"); z.className = "az"; z.textContent = c.zh;
       li.appendChild(n); li.appendChild(w); li.appendChild(z);
