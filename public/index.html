@@ -825,7 +825,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var frag = document.createDocumentFragment();
     list.forEach(function(it, i){
       var li = document.createElement("li");
-      li.className = "all-item weak-item"; li.dataset.word = it.c.w; li.dataset.s = "weak";
+      li.className = "all-item weak-item"; li.dataset.word = it.c.w;   // 單字用一般顏色，不標紅
       li.title = "點一下從清單移除";
       var no = document.createElement("span"); no.className = "an"; no.textContent = i + 1;
       var k = document.createElement("span"); k.className = "aw"; k.textContent = it.c.w;
