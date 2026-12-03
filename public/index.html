@@ -250,21 +250,11 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak,.allcards{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--rule)}
 .weak-head{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
 .weak-head h2{margin:0;font-size:.95rem;font-weight:700;color:var(--ink);letter-spacing:.02em}
-.weak-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.weak-item{
-  display:flex;flex-direction:column;gap:2px;max-width:100%;
-  padding:.35em .65em .4em;
-  border:1px solid var(--rule);border-radius:5px;background:var(--card);
-  cursor:pointer;transition:border-color .12s,opacity .12s;
-}
-@media (hover:hover){.weak-item:hover{border-color:var(--ink-faint)}}
-.weak-item:active{opacity:.5}
-.weak-top{display:flex;align-items:baseline;gap:.6em;flex-wrap:wrap}
-.weak-item .wk{font-family:var(--f-word);font-size:1.15rem;font-weight:600;line-height:1.25;color:var(--ink)}
-.weak-item .wn,.weak-item .wy{font-size:.72rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+/* 常忘字：跟單字表一樣一列一個字（.all-list／.all-item），最右邊是不熟／記得次數；點一下從清單移除 */
+.weak-item .az{flex:1}
+.weak-item .wn,.weak-item .wy{font-size:.7rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;flex:none}
 .weak-item .wn{color:var(--shu)}
 .weak-item .wy{color:var(--matcha)}
-.weak-item .wz{font-size:.78rem;color:var(--ink-soft);line-height:1.35}
 .weak-empty{margin:0;font-size:.8rem;color:var(--ink-faint)}
 .weak-hint{font-size:.75rem;color:var(--ink-faint)}
 
@@ -379,7 +369,7 @@ header{display:flex;flex-direction:column;gap:14px}
       <h2 id="weak-title">常忘字</h2>
       <span class="weak-hint" id="weak-hint" hidden>點擊單字可從清單移除</span>
     </div>
-    <ol class="weak-list" id="weak-list"></ol>
+    <ol class="all-list" id="weak-list"></ol>
     <p class="weak-empty" id="weak-empty" hidden>還沒有不熟的字。選錯的字會記在這裡。</p>
   </section>
 
@@ -833,16 +823,16 @@ header{display:flex;flex-direction:column;gap:14px}
     el.weakHint.hidden = !list.length;
     el.weakList.hidden = !list.length;
     var frag = document.createDocumentFragment();
-    list.forEach(function(it){
+    list.forEach(function(it, i){
       var li = document.createElement("li");
-      li.className = "weak-item"; li.dataset.word = it.c.w; li.title = "點一下從清單移除";
-      var top = document.createElement("div"); top.className = "weak-top";
-      var k = document.createElement("span"); k.className = "wk"; k.textContent = it.c.w;
+      li.className = "all-item weak-item"; li.dataset.word = it.c.w; li.dataset.s = "weak";
+      li.title = "點一下從清單移除";
+      var no = document.createElement("span"); no.className = "an"; no.textContent = i + 1;
+      var k = document.createElement("span"); k.className = "aw"; k.textContent = it.c.w;
+      var z = document.createElement("span"); z.className = "az"; z.textContent = it.c.zh;
       var n = document.createElement("span"); n.className = "wn"; n.textContent = "不熟 " + it.w;
       var y = document.createElement("span"); y.className = "wy"; y.textContent = "記得 " + it.r;
-      top.appendChild(k); top.appendChild(n); top.appendChild(y);
-      var z = document.createElement("span"); z.className = "wz"; z.textContent = it.c.zh;
-      li.appendChild(top); li.appendChild(z);
+      li.appendChild(no); li.appendChild(k); li.appendChild(z); li.appendChild(n); li.appendChild(y);
       frag.appendChild(li);
     });
     el.weakList.innerHTML = "";
