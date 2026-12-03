@@ -142,7 +142,6 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 @media (hover:hover){.presets button:hover{border-color:var(--ink-faint);color:var(--ink)}}
 .presets button[aria-pressed="true"]{font-weight:700}
-.presets button[data-preset="all"][aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .presets button[data-preset="weak"][aria-pressed="true"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu)}
 .presets button[data-list][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
 .progress{margin-left:auto;font-size:.78rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
@@ -348,7 +347,8 @@ header{display:flex;flex-direction:column;gap:14px}
       <div class="presets">
         <button id="list-ngsl" data-list="ngsl" aria-pressed="true" title="New General Service List：一般英文最常用的 2809 字">NGSL<span class="cnt">2809</span></button>
         <button id="list-tsl" data-list="tsl" aria-pressed="false" title="TOEIC Service List：多益常考、NGSL 沒有的 1250 字">TSL<span class="cnt">1250</span></button>
-        <button data-preset="all" title="練這個字表的全部單字">全部</button>
+        <button id="list-bsl" data-list="bsl" aria-pressed="false" title="Business Service List：商業文章常用、NGSL 沒有的 1744 字（其中 575 字也在 TSL）">BSL<span class="cnt">1744</span></button>
+        <button id="list-all" data-list="all" aria-pressed="false" title="三個字表合在一起，重複的字只算一次">全部<span class="cnt">5228</span></button>
         <button data-preset="weak" title="只練下面「常忘字」清單裡的字">常忘字</button>
       </div>
       <span class="progress" id="progress"></span>
@@ -405,7 +405,7 @@ header{display:flex;flex-direction:column;gap:14px}
   </section>
 
   <footer class="credit">
-    單字表：<a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener">NGSL 1.2</a>（Browne, Culligan &amp; Phillips）與 TSL 1.2（Browne &amp; Culligan），依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授權使用。中文解釋、音標與例句為另外整理。
+    單字表：<a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener">NGSL 1.2</a>（Browne, Culligan &amp; Phillips）、TSL 1.2 與 BSL 1.2（Browne &amp; Culligan），依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授權使用。中文解釋、音標與例句為另外整理。
   </footer>
 </div>
 
@@ -415,14 +415,19 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 資料：public/words.json（scripts/build_words.py 產生） ----------
      每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。 */
-  var LISTS = {ngsl:[], tsl:[]};
-  var LIST_NAME = {ngsl:"NGSL", tsl:"TSL"};
-  var BY_WORD = {};               // 單字 -> {w, ipa, zh, ex, exz, list, rank}
+  var LIST_IDS = ["ngsl","tsl","bsl"];
+  var LISTS = {ngsl:[], tsl:[], bsl:[]};
+  var LIST_NAME = {ngsl:"NGSL", tsl:"TSL", bsl:"BSL", all:"全部"};
+  // TSL 和 BSL 有 575 個字重複：每個字表各有自己的一份（排名不同），熟練度照單字共用
+  var ENTRIES = {ngsl:[], tsl:[], bsl:[], all:[]};   // 字表 -> [{w, ipa, zh, ex, exz, list, rank}]；all＝三個合併、重複的只留一個
+  var BY_WORD = {};               // 單字 -> 第一個出現的字表裡的那一份
 
   function indexWords(){
-    ["ngsl","tsl"].forEach(function(list){
-      LISTS[list].forEach(function(a, i){
-        BY_WORD[a[0]] = {w:a[0], ipa:a[1], zh:a[2], ex:a[3], exz:a[4], list:list, rank:i + 1};
+    LIST_IDS.forEach(function(list){
+      ENTRIES[list] = LISTS[list].map(function(a, i){
+        var c = {w:a[0], ipa:a[1], zh:a[2], ex:a[3], exz:a[4], list:list, rank:i + 1};
+        if(!BY_WORD[c.w]){ BY_WORD[c.w] = c; ENTRIES.all.push(c); }
+        return c;
       });
     });
   }
@@ -431,7 +436,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var KEY = "eng-flashcards-v1";
 
   var state = {
-    list:"ngsl",                                  // ngsl | tsl
+    list:"ngsl",                                  // ngsl | tsl | bsl | all
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true, slow:false,
@@ -448,7 +453,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(!raw) return;
       var d = JSON.parse(raw);
       if(d && typeof d === "object"){
-        if(d.list === "ngsl" || d.list === "tsl") state.list = d.list;
+        if(LIST_NAME[d.list]) state.list = d.list;
         if(d.mode === "card" || d.mode === "listen") state.mode = d.mode;
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
@@ -535,7 +540,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 牌堆 ---------- */
   function listWords(){
-    return LISTS[state.list].map(function(a){ return BY_WORD[a[0]]; });
+    return ENTRIES[state.list];
   }
   function weakWords(){
     return listWords().filter(function(c){ return weakCount(mark(c.w)) > 0; });
@@ -601,7 +606,7 @@ header{display:flex;flex-direction:column;gap:14px}
       });
     }
     take(state.weak ? weakWords() : listWords());
-    take(LISTS[c.list].map(function(a){ return BY_WORD[a[0]]; }));
+    take(ENTRIES[c.list].slice());
     return shuffle(out);
   }
 
@@ -641,7 +646,7 @@ header{display:flex;flex-direction:column;gap:14px}
     card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
     choices:$("choices"), controls:$("controls"), answer:$("answer"),
-    lNgsl:$("list-ngsl"), lTsl:$("list-tsl"), mCard:$("mode-card"), mListen:$("mode-listen"),
+    mCard:$("mode-card"), mListen:$("mode-listen"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), slow:$("slow"),
     progress:$("progress"),
     weakList:$("weak-list"), weakHint:$("weak-hint"), weakEmpty:$("weak-empty"),
@@ -688,8 +693,8 @@ header{display:flex;flex-direction:column;gap:14px}
 
   // 右邊的「已熟 n／總數」
   function renderProgress(){
-    var total = LISTS[state.list].length;
-    var allKnown = LISTS[state.list].filter(function(a){ return isKnown(a[0]); }).length;
+    var total = ENTRIES[state.list].length;
+    var allKnown = ENTRIES[state.list].filter(function(c){ return isKnown(c.w); }).length;
     el.progress.innerHTML = "";
     el.progress.appendChild(document.createTextNode(LIST_NAME[state.list] + " 已熟 "));
     var b = document.createElement("b"); b.textContent = allKnown;
@@ -699,11 +704,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   function renderPresets(){
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
-      if(b.dataset.preset === "weak"){
-        b.setAttribute("aria-pressed", state.weak ? "true" : "false");
-      }else{
-        b.setAttribute("aria-pressed", state.weak ? "false" : "true");
-      }
+      b.setAttribute("aria-pressed", state.weak ? "true" : "false");
     });
   }
 
@@ -793,8 +794,9 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   function renderTop(){
-    el.lNgsl.setAttribute("aria-pressed", state.list === "ngsl" ? "true" : "false");
-    el.lTsl.setAttribute("aria-pressed", state.list === "tsl" ? "true" : "false");
+    Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-list]"), function(b){
+      b.setAttribute("aria-pressed", state.list === b.dataset.list ? "true" : "false");
+    });
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
@@ -806,9 +808,9 @@ header{display:flex;flex-direction:column;gap:14px}
   // 只列目前字表的字，不熟次數多的排前面；同次數時記得少的排前面
   function renderWeak(){
     var list = [];
-    LISTS[state.list].forEach(function(a, i){
-      var m = state.marks[a[0]];
-      if(weakCount(m) > 0) list.push({c:BY_WORD[a[0]], w:weakCount(m), r:m.r || 0, i:i});
+    ENTRIES[state.list].forEach(function(c, i){
+      var m = state.marks[c.w];
+      if(weakCount(m) > 0) list.push({c:c, w:weakCount(m), r:m.r || 0, i:i});
     });
     list.sort(function(a,b){ return (b.w - a.w) || (a.r - b.r) || (a.i - b.i); });
 
@@ -842,11 +844,11 @@ header{display:flex;flex-direction:column;gap:14px}
     el.allList.dataset.sig = sig;
     el.allTitle.textContent = "單字表" + (ws.length ? "（" + LIST_NAME[state.list] + " " + ws.length + " 字）" : "");
     var frag = document.createDocumentFragment();
-    ws.forEach(function(c){
+    ws.forEach(function(c, i){
       var li = document.createElement("li");
       li.className = "all-item"; li.dataset.word = c.w;
       li.dataset.s = isKnown(c.w) ? "known" : (weakCount(mark(c.w)) ? "weak" : "");
-      var n = document.createElement("span"); n.className = "an"; n.textContent = c.rank;
+      var n = document.createElement("span"); n.className = "an"; n.textContent = i + 1;
       var w = document.createElement("span"); w.className = "aw"; w.textContent = c.w;
       var z = document.createElement("span"); z.className = "az"; z.textContent = c.zh;
       li.appendChild(n); li.appendChild(w); li.appendChild(z);
@@ -986,12 +988,14 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.current) speak(state.current.w, true);   // 唸一次讓你聽速度
   });
 
+  // 點字表（含「全部」）＝練那個字表的字，並離開常忘字
   function setList(l){
-    if(state.list === l) return;
-    state.list = l; save(); refill(); nextCard();
+    if(state.list === l && !state.weak) return;
+    state.list = l; state.weak = false; save(); refill(); nextCard();
   }
-  el.lNgsl.addEventListener("click", function(){ setList("ngsl"); });
-  el.lTsl.addEventListener("click", function(){ setList("tsl"); });
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-list]"), function(b){
+    b.addEventListener("click", function(){ setList(b.dataset.list); });
+  });
 
   function setMode(m){
     if(state.mode === m) return;
@@ -1002,13 +1006,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
     b.addEventListener("click", function(){
-      var on = b.getAttribute("aria-pressed") === "true";
-      if(b.dataset.preset === "weak"){
-        state.weak = !on;
-      }else{
-        if(on) return;          // 已經是全部
-        state.weak = false;
-      }
+      state.weak = !state.weak;    // 常忘字：只練目前字表裡不熟過的字，再點一次回到整個字表
       save(); refill(); nextCard();
     });
   });
@@ -1120,7 +1118,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(!res.ok) throw new Error("HTTP " + res.status);
     return res.json();
   }).then(function(d){
-    LISTS = {ngsl:d.lists.ngsl || [], tsl:d.lists.tsl || []};
+    LIST_IDS.forEach(function(l){ LISTS[l] = d.lists[l] || []; });
     indexWords();
     refill();
     nextCard();

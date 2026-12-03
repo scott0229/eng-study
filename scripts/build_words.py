@@ -1,8 +1,8 @@
-"""把 data/ngsl.txt、data/tsl.txt（官方清單，依頻率排名）和 data/gloss/*.json（中文、音標、例句）
+"""把 data/ngsl.txt、data/tsl.txt、data/bsl.txt（官方清單，依頻率排名）和 data/gloss/*.json（中文、音標、例句）
 合成網頁用的 public/words.json。
 
 public/words.json 格式：
-  {"lists": {"ngsl": [...], "tsl": [...]}}，每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。
+  {"lists": {"ngsl": [...], "tsl": [...], "bsl": [...]}}，每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。
 
 用法：python scripts/build_words.py
 """
@@ -19,7 +19,7 @@ for f in sorted((ROOT / "data/gloss").glob("*.json")):
         gloss[e["w"]] = [e["w"], e["ipa"], e["zh"], e["ex"], e["exz"]]
 
 out, missing = {}, []
-for name in ("ngsl", "tsl"):
+for name in ("ngsl", "tsl", "bsl"):
     words = [w for w in (ROOT / f"data/{name}.txt").read_text(encoding="utf-8").splitlines() if w]
     out[name] = [gloss[w] for w in words if w in gloss]
     missing += [w for w in words if w not in gloss]

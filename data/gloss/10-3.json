@@ -1,0 +1,632 @@
+[
+{
+"w": "empirical",
+"ipa": "/ɛmˈpɪrɪkəl/",
+"zh": "adj. 實證的；經驗的",
+"ex": "Empirical evidence shows that training improves productivity.",
+"exz": "實證證據顯示教育訓練能提升生產力。"
+},
+{
+"w": "revive",
+"ipa": "/rɪˈvaɪv/",
+"zh": "v. 使復甦；重振；重新啟用",
+"ex": "New investment helped revive the struggling brand.",
+"exz": "新的投資協助重振了陷入困境的品牌。"
+},
+{
+"w": "inevitable",
+"ipa": "/ɪnˈɛvɪtəbəl/",
+"zh": "adj. 無可避免的；必然的",
+"ex": "Some job losses were inevitable after the merger.",
+"exz": "合併之後，部分職位的裁減在所難免。"
+},
+{
+"w": "array",
+"ipa": "/əˈreɪ/",
+"zh": "n. 大量；一系列；陣列",
+"ex": "The bank offers a wide array of investment products.",
+"exz": "這家銀行提供種類繁多的投資商品。"
+},
+{
+"w": "ballot",
+"ipa": "/ˈbælət/",
+"zh": "n. 選票；投票 v. 投票表決",
+"ex": "Shareholders cast their ballots on the merger proposal.",
+"exz": "股東就合併提案進行了投票。"
+},
+{
+"w": "treasury",
+"ipa": "/ˈtrɛʒəri/",
+"zh": "n. 財政部；國庫；公債",
+"ex": "Ten-year Treasury yields rose to their highest level this year.",
+"exz": "十年期公債殖利率升至今年最高水準。"
+},
+{
+"w": "intermediary",
+"ipa": "/ˌɪntɚˈmidiˌɛri/",
+"zh": "n. 中間人；仲介機構 adj. 中間的",
+"ex": "Banks act as intermediaries between savers and borrowers.",
+"exz": "銀行扮演儲蓄者與借款人之間的中介角色。"
+},
+{
+"w": "boast",
+"ipa": "/boʊst/",
+"zh": "v. 擁有（引以為傲）；誇耀 n. 自誇",
+"ex": "The company boasts more than ten million active users.",
+"exz": "這家公司擁有超過一千萬名活躍用戶。"
+},
+{
+"w": "militant",
+"ipa": "/ˈmɪlɪtənt/",
+"zh": "adj. 好戰的；激進的 n. 激進分子",
+"ex": "Militant attacks disrupted oil production in the region.",
+"exz": "激進分子的攻擊擾亂了該地區的石油生產。"
+},
+{
+"w": "discourage",
+"ipa": "/dɪsˈkɝɪdʒ/",
+"zh": "v. 使氣餒；阻止；抑制",
+"ex": "High fees discourage small investors from trading frequently.",
+"exz": "高額手續費使小額投資人不願頻繁交易。"
+},
+{
+"w": "hierarchy",
+"ipa": "/ˈhaɪəˌrɑrki/",
+"zh": "n. 階層；層級制度",
+"ex": "The firm has a flat hierarchy with few layers of management.",
+"exz": "這家公司的組織層級扁平，管理階層很少。"
+},
+{
+"w": "fate",
+"ipa": "/feɪt/",
+"zh": "n. 命運；結局",
+"ex": "The merger vote will decide the fate of the struggling airline.",
+"exz": "合併投票將決定這家陷入困境的航空公司的命運。"
+},
+{
+"w": "widen",
+"ipa": "/ˈwaɪdn/",
+"zh": "v. 擴大；加寬",
+"ex": "The trade deficit widened for the third month in a row.",
+"exz": "貿易逆差連續第三個月擴大。"
+},
+{
+"w": "transformation",
+"ipa": "/ˌtrænsfɚˈmeɪʃən/",
+"zh": "n. 轉型；轉變；改造",
+"ex": "The bank is undergoing a major digital transformation.",
+"exz": "這家銀行正進行重大的數位轉型。"
+},
+{
+"w": "qualitative",
+"ipa": "/ˈkwɑləˌteɪtɪv/",
+"zh": "adj. 定性的；質的",
+"ex": "The survey combines quantitative data with qualitative interviews.",
+"exz": "這項調查結合了量化數據與定性訪談。"
+},
+{
+"w": "gang",
+"ipa": "/gæŋ/",
+"zh": "n. 幫派；一夥人",
+"ex": "Police arrested a gang accused of credit card fraud.",
+"exz": "警方逮捕了一個涉嫌信用卡詐欺的幫派。"
+},
+{
+"w": "curb",
+"ipa": "/kɝb/",
+"zh": "v. 抑制；控制 n. 限制；約束",
+"ex": "The government introduced measures to curb rising house prices.",
+"exz": "政府推出措施以抑制房價上漲。"
+},
+{
+"w": "robust",
+"ipa": "/roʊˈbʌst/",
+"zh": "adj. 強健的；穩健的；強勁的",
+"ex": "Robust consumer spending supported the economy last quarter.",
+"exz": "強勁的消費支出支撐了上一季的經濟。"
+},
+{
+"w": "brokerage",
+"ipa": "/ˈbroʊkərɪdʒ/",
+"zh": "n. 經紀業；券商；佣金",
+"ex": "She opened an online brokerage account to trade stocks.",
+"exz": "她開設了線上券商帳戶來買賣股票。"
+},
+{
+"w": "tolerance",
+"ipa": "/ˈtɑlərəns/",
+"zh": "n. 容忍度；承受力；公差",
+"ex": "Investors with low risk tolerance prefer government bonds.",
+"exz": "風險承受度較低的投資人偏好政府公債。"
+},
+{
+"w": "devise",
+"ipa": "/dɪˈvaɪz/",
+"zh": "v. 設計；策劃；想出",
+"ex": "The team devised a new pricing strategy for the product.",
+"exz": "團隊為這項產品擬定了新的定價策略。"
+},
+{
+"w": "speculation",
+"ipa": "/ˌspɛkjəˈleɪʃən/",
+"zh": "n. 投機；臆測；推測",
+"ex": "Speculation about a takeover pushed the share price higher.",
+"exz": "關於收購的臆測推高了股價。"
+},
+{
+"w": "incremental",
+"ipa": "/ˌɪnkrəˈmɛntl/",
+"zh": "adj. 漸進的；增量的",
+"ex": "The firm prefers incremental improvements to radical change.",
+"exz": "公司偏好漸進式改善，而非激進變革。"
+},
+{
+"w": "fighter",
+"ipa": "/ˈfaɪtɚ/",
+"zh": "n. 鬥士；戰鬥機；奮戰者",
+"ex": "The startup is a fighter in a market dominated by giants.",
+"exz": "這家新創公司在由巨頭主導的市場中奮力求生。"
+},
+{
+"w": "grip",
+"ipa": "/grɪp/",
+"zh": "n. 掌控；握力 v. 緊抓；吸引",
+"ex": "Inflation tightened its grip on household budgets.",
+"exz": "通膨對家庭預算的箝制愈來愈緊。"
+},
+{
+"w": "mathematical",
+"ipa": "/ˌmæθəˈmætɪkəl/",
+"zh": "adj. 數學的；精確的",
+"ex": "The bank uses a mathematical model to price its loans.",
+"exz": "這家銀行利用數學模型來為貸款定價。"
+},
+{
+"w": "assert",
+"ipa": "/əˈsɝt/",
+"zh": "v. 主張；斷言；維護",
+"ex": "The firm asserted that it had followed all accounting rules.",
+"exz": "該公司主張它已遵守所有會計規範。"
+},
+{
+"w": "underwrite",
+"ipa": "/ˈʌndɚˌraɪt/",
+"zh": "v. 承銷；承保；保證",
+"ex": "Three banks agreed to underwrite the company's share offering.",
+"exz": "三家銀行同意承銷該公司的股票發行。"
+},
+{
+"w": "differentiate",
+"ipa": "/ˌdɪfəˈrɛnʃiˌeɪt/",
+"zh": "v. 區分；使有差異化",
+"ex": "The brand differentiates itself through superior customer service.",
+"exz": "這個品牌以優異的客戶服務來與他牌做出區隔。"
+},
+{
+"w": "correlate",
+"ipa": "/ˈkɔrəˌleɪt/",
+"zh": "v. 相關；使相互關聯",
+"ex": "Higher training spending correlates with better employee retention.",
+"exz": "較高的訓練支出與較佳的員工留任率相關。"
+},
+{
+"w": "compel",
+"ipa": "/kəmˈpɛl/",
+"zh": "v. 迫使；強制",
+"ex": "New regulations compel banks to hold more capital.",
+"exz": "新法規迫使銀行持有更多資本。"
+},
+{
+"w": "agriculture",
+"ipa": "/ˈægrɪˌkʌltʃɚ/",
+"zh": "n. 農業",
+"ex": "Agriculture still accounts for a large share of the country's exports.",
+"exz": "農業在該國出口中仍佔有很大比重。"
+},
+{
+"w": "multiplier",
+"ipa": "/ˈmʌltɪˌplaɪɚ/",
+"zh": "n. 乘數；倍數",
+"ex": "The spending multiplier shows how public investment boosts total output.",
+"exz": "支出乘數顯示公共投資如何帶動整體產出。"
+},
+{
+"w": "slowdown",
+"ipa": "/ˈsloʊˌdaʊn/",
+"zh": "n. 減緩；景氣趨緩",
+"ex": "A global slowdown hurt demand for the firm's exports.",
+"exz": "全球景氣趨緩衝擊了該公司的出口需求。"
+},
+{
+"w": "adverse",
+"ipa": "/ædˈvɝs/",
+"zh": "adj. 不利的；負面的",
+"ex": "Adverse weather conditions delayed shipments to customers.",
+"exz": "惡劣的天候使得出貨給客戶的時程延誤。"
+},
+{
+"w": "suspicion",
+"ipa": "/səˈspɪʃən/",
+"zh": "n. 懷疑；猜疑",
+"ex": "The auditor's suspicion of fraud led to a full investigation.",
+"exz": "稽核人員對詐欺的懷疑促成了全面調查。"
+},
+{
+"w": "virtue",
+"ipa": "/ˈvɝtʃu/",
+"zh": "n. 優點；美德；長處",
+"ex": "The main virtue of the plan is its low cost.",
+"exz": "這項計畫的主要優點是成本低。"
+},
+{
+"w": "flee",
+"ipa": "/fli/",
+"zh": "v. 逃離；撤離",
+"ex": "Investors fled emerging markets as the dollar strengthened.",
+"exz": "隨著美元走強，投資人撤離新興市場。"
+},
+{
+"w": "bureaucracy",
+"ipa": "/bjʊˈrɑkrəsi/",
+"zh": "n. 官僚體制；繁瑣的行政程序",
+"ex": "Excessive bureaucracy slows down the approval of new projects.",
+"exz": "過度的官僚作風拖慢了新專案的核准速度。"
+},
+{
+"w": "threshold",
+"ipa": "/ˈθrɛʃˌhoʊld/",
+"zh": "n. 門檻；臨界點",
+"ex": "Companies above the revenue threshold must file extra reports.",
+"exz": "營收超過門檻的公司必須提交額外的報告。"
+},
+{
+"w": "wholesale",
+"ipa": "/ˈhoʊlˌseɪl/",
+"zh": "n. 批發 adj. 批發的；大規模的",
+"ex": "The retailer buys goods at wholesale prices directly from factories.",
+"exz": "這家零售商以批發價直接向工廠進貨。"
+},
+{
+"w": "legitimate",
+"ipa": "/lɪˈdʒɪtəmɪt/",
+"zh": "adj. 合法的；正當的；合理的",
+"ex": "The firm has a legitimate reason to delay the payment.",
+"exz": "該公司有正當的理由延後付款。"
+},
+{
+"w": "privacy",
+"ipa": "/ˈpraɪvəsi/",
+"zh": "n. 隱私；隱私權",
+"ex": "New privacy rules limit how firms use customer data.",
+"exz": "新的隱私規範限制了企業使用客戶資料的方式。"
+},
+{
+"w": "behavioral",
+"ipa": "/bɪˈheɪvjərəl/",
+"zh": "adj. 行為的；行為學的",
+"ex": "Behavioral economics explains why investors often act irrationally.",
+"exz": "行為經濟學解釋了投資人為何常有非理性的舉動。"
+},
+{
+"w": "tangible",
+"ipa": "/ˈtændʒəbəl/",
+"zh": "adj. 有形的；具體的",
+"ex": "The program delivered tangible benefits within six months.",
+"exz": "這項計畫在六個月內就帶來了具體的效益。"
+},
+{
+"w": "dump",
+"ipa": "/dʌmp/",
+"zh": "v. 傾銷；拋售；丟棄 n. 垃圾場",
+"ex": "Foreign producers were accused of dumping steel at low prices.",
+"exz": "外國生產商被指控以低價傾銷鋼材。"
+},
+{
+"w": "discharge",
+"ipa": "/dɪsˈtʃɑrdʒ/",
+"zh": "v. 解除；履行；排放；解僱",
+"ex": "The company discharged its debt obligations in full.",
+"exz": "該公司已全數清償其債務。"
+},
+{
+"w": "explicit",
+"ipa": "/ɪkˈsplɪsɪt/",
+"zh": "adj. 明確的；清楚的",
+"ex": "The contract sets explicit penalties for late delivery.",
+"exz": "合約對延遲交貨訂有明確的罰則。"
+},
+{
+"w": "breakdown",
+"ipa": "/ˈbreɪkˌdaʊn/",
+"zh": "n. 明細；故障；崩潰；細項分析",
+"ex": "Please send a breakdown of costs by department.",
+"exz": "請按部門提供成本明細。"
+},
+{
+"w": "span",
+"ipa": "/spæn/",
+"zh": "n. 期間；跨度 v. 橫跨；涵蓋",
+"ex": "The firm's operations span more than forty countries.",
+"exz": "公司的業務範圍橫跨四十多個國家。"
+},
+{
+"w": "bail",
+"ipa": "/beɪl/",
+"zh": "n. 保釋金 v. 紓困；保釋",
+"ex": "The government agreed to bail out the struggling bank.",
+"exz": "政府同意對陷入困境的銀行提供紓困。"
+},
+{
+"w": "incumbent",
+"ipa": "/ɪnˈkʌmbənt/",
+"zh": "n. 現任者；既有業者 adj. 現任的",
+"ex": "Startups are challenging the incumbent banks with mobile services.",
+"exz": "新創公司正以行動服務挑戰既有的銀行業者。"
+},
+{
+"w": "outflow",
+"ipa": "/ˈaʊtˌfloʊ/",
+"zh": "n. 流出；外流",
+"ex": "Capital outflows put pressure on the local currency.",
+"exz": "資金外流對當地貨幣造成壓力。"
+},
+{
+"w": "albeit",
+"ipa": "/ɔlˈbiɪt/",
+"zh": "conj. 雖然；儘管",
+"ex": "The firm returned to profit, albeit at a modest level.",
+"exz": "公司恢復獲利，儘管幅度不大。"
+},
+{
+"w": "tricky",
+"ipa": "/ˈtrɪki/",
+"zh": "adj. 棘手的；難應付的",
+"ex": "Pricing a new product in a crowded market is tricky.",
+"exz": "在競爭激烈的市場中為新產品定價相當棘手。"
+},
+{
+"w": "spokesman",
+"ipa": "/ˈspoʊksmən/",
+"zh": "n. 發言人",
+"ex": "A company spokesman declined to comment on the rumors.",
+"exz": "公司發言人拒絕對這些傳聞置評。"
+},
+{
+"w": "contingency",
+"ipa": "/kənˈtɪndʒənsi/",
+"zh": "n. 應變；突發事件；或有事項",
+"ex": "The budget includes a contingency fund for unexpected costs.",
+"exz": "預算中包含一筆因應意外支出的應變基金。"
+},
+{
+"w": "surrender",
+"ipa": "/səˈrɛndɚ/",
+"zh": "v. 投降；放棄；解約 n. 投降；退保",
+"ex": "Policyholders who surrender early may lose part of their premiums.",
+"exz": "提早解約的保戶可能損失部分保費。"
+},
+{
+"w": "judicial",
+"ipa": "/dʒuˈdɪʃəl/",
+"zh": "adj. 司法的；法院的",
+"ex": "The decision is subject to judicial review.",
+"exz": "這項決定須接受司法審查。"
+},
+{
+"w": "certainty",
+"ipa": "/ˈsɝtnti/",
+"zh": "n. 確定性；確實的事",
+"ex": "Investors want greater certainty about future tax policy.",
+"exz": "投資人希望未來的稅務政策更加明確。"
+},
+{
+"w": "mainstream",
+"ipa": "/ˈmeɪnˌstrim/",
+"zh": "n. 主流 adj. 主流的",
+"ex": "Electric vehicles are finally becoming mainstream in the market.",
+"exz": "電動車終於在市場上成為主流。"
+},
+{
+"w": "rebuild",
+"ipa": "/riˈbɪld/",
+"zh": "v. 重建；重整",
+"ex": "The firm is working to rebuild trust with its customers.",
+"exz": "公司正努力重建與客戶之間的信任。"
+},
+{
+"w": "corrupt",
+"ipa": "/kəˈrʌpt/",
+"zh": "adj. 貪腐的；腐敗的 v. 使腐化",
+"ex": "Investors avoid markets with corrupt officials and weak courts.",
+"exz": "投資人會避開官員貪腐、法院薄弱的市場。"
+},
+{
+"w": "integrity",
+"ipa": "/ɪnˈtɛgrɪti/",
+"zh": "n. 誠信；正直；完整性",
+"ex": "Financial integrity is essential for any public company.",
+"exz": "財務誠信對任何上市公司都至關重要。"
+},
+{
+"w": "proposition",
+"ipa": "/ˌprɑpəˈzɪʃən/",
+"zh": "n. 提案；主張；價值主張",
+"ex": "Our value proposition is high quality at a fair price.",
+"exz": "我們的價值主張是以合理價格提供高品質。"
+},
+{
+"w": "litigation",
+"ipa": "/ˌlɪtəˈgeɪʃən/",
+"zh": "n. 訴訟；打官司",
+"ex": "The firm set aside funds to cover costs of ongoing litigation.",
+"exz": "公司預留資金以支應進行中的訴訟費用。"
+},
+{
+"w": "amid",
+"ipa": "/əˈmɪd/",
+"zh": "prep. 在…之中；在…氛圍下",
+"ex": "Shares fell amid fears of a global recession.",
+"exz": "在對全球衰退的擔憂中，股價下跌。"
+},
+{
+"w": "bold",
+"ipa": "/boʊld/",
+"zh": "adj. 大膽的；明顯的；粗體的",
+"ex": "The CEO announced a bold plan to enter the Asian market.",
+"exz": "執行長宣布了進軍亞洲市場的大膽計畫。"
+},
+{
+"w": "straightforward",
+"ipa": "/ˌstreɪtˈfɔrwɚd/",
+"zh": "adj. 簡單明瞭的；直接的",
+"ex": "The application process is quick and straightforward.",
+"exz": "申請流程快速又簡單明瞭。"
+},
+{
+"w": "handful",
+"ipa": "/ˈhændfʊl/",
+"zh": "n. 少數；一把",
+"ex": "Only a handful of firms dominate the global cloud market.",
+"exz": "全球雲端市場僅由少數幾家公司主導。"
+},
+{
+"w": "unchanged",
+"ipa": "/ʌnˈtʃeɪndʒd/",
+"zh": "adj. 不變的；未改變的",
+"ex": "The central bank left interest rates unchanged at its meeting.",
+"exz": "央行在會議上維持利率不變。"
+},
+{
+"w": "queue",
+"ipa": "/kju/",
+"zh": "n. 隊伍；排隊 v. 排隊",
+"ex": "Customers queued outside the store on the first day of the sale.",
+"exz": "促銷首日，顧客在店外排隊。"
+},
+{
+"w": "bidder",
+"ipa": "/ˈbɪdɚ/",
+"zh": "n. 投標者；出價者",
+"ex": "The highest bidder won the contract to build the new bridge.",
+"exz": "出價最高的投標者贏得了興建新橋的合約。"
+},
+{
+"w": "respective",
+"ipa": "/rɪˈspɛktɪv/",
+"zh": "adj. 各自的；分別的",
+"ex": "The managers presented the results of their respective teams.",
+"exz": "經理們分別報告了各自團隊的成果。"
+},
+{
+"w": "deliverable",
+"ipa": "/dɪˈlɪvərəbəl/",
+"zh": "n. 應交付成果 adj. 可交付的",
+"ex": "Each project phase has a clear deliverable and deadline.",
+"exz": "專案的每個階段都有明確的交付成果與期限。"
+},
+{
+"w": "depict",
+"ipa": "/dɪˈpɪkt/",
+"zh": "v. 描繪；描述；呈現",
+"ex": "The chart depicts the decline in sales over the past year.",
+"exz": "這張圖表呈現了過去一年銷售額的下滑。"
+},
+{
+"w": "odds",
+"ipa": "/ɑdz/",
+"zh": "n. 機率；勝算；可能性",
+"ex": "The odds of the startup surviving its first year are low.",
+"exz": "這家新創公司撐過第一年的機率很低。"
+},
+{
+"w": "allegation",
+"ipa": "/ˌæləˈgeɪʃən/",
+"zh": "n. 指控；指稱",
+"ex": "The firm denied allegations that it had manipulated prices.",
+"exz": "該公司否認操縱價格的指控。"
+},
+{
+"w": "redemption",
+"ipa": "/rɪˈdɛmpʃən/",
+"zh": "n. 贖回；償還；救贖",
+"ex": "The bond's redemption date is set for March 2030.",
+"exz": "這檔債券的贖回日訂在 2030 年 3 月。"
+},
+{
+"w": "downward",
+"ipa": "/ˈdaʊnwɚd/",
+"zh": "adj. 向下的；下降的 adv. 向下地",
+"ex": "Weak sales put downward pressure on the company's share price.",
+"exz": "疲弱的銷售為公司股價帶來下行壓力。"
+},
+{
+"w": "grid",
+"ipa": "/grɪd/",
+"zh": "n. 電網；網格；方格",
+"ex": "The utility is investing in a smarter electricity grid.",
+"exz": "這家公用事業公司正投資更智慧的電網。"
+},
+{
+"w": "depreciate",
+"ipa": "/dɪˈpriʃiˌeɪt/",
+"zh": "v. 貶值；折舊",
+"ex": "The currency depreciated sharply against the dollar last month.",
+"exz": "上個月該貨幣對美元大幅貶值。"
+},
+{
+"w": "interface",
+"ipa": "/ˈɪntɚˌfeɪs/",
+"zh": "n. 介面；交界 v. 與…連接",
+"ex": "The app has a simple interface that customers find easy to use.",
+"exz": "這個應用程式介面簡潔，客戶覺得很容易使用。"
+},
+{
+"w": "digit",
+"ipa": "/ˈdɪdʒɪt/",
+"zh": "n. 數字；位數",
+"ex": "The company reported double-digit growth in annual revenue.",
+"exz": "該公司公布年營收達到兩位數成長。"
+},
+{
+"w": "hybrid",
+"ipa": "/ˈhaɪbrɪd/",
+"zh": "n. 混合體；複合型 adj. 混合的",
+"ex": "Many firms now offer a hybrid model of office and remote work.",
+"exz": "許多公司現在採行辦公室與遠距混合的工作模式。"
+},
+{
+"w": "provoke",
+"ipa": "/prəˈvoʊk/",
+"zh": "v. 激起；引發；挑釁",
+"ex": "The price increase provoked a backlash from customers.",
+"exz": "這次漲價引發了客戶的強烈反彈。"
+},
+{
+"w": "inevitably",
+"ipa": "/ɪnˈɛvɪtəbli/",
+"zh": "adv. 無可避免地；必然地",
+"ex": "Growth inevitably slows as a market becomes saturated.",
+"exz": "隨著市場趨於飽和，成長必然會放緩。"
+},
+{
+"w": "dilemma",
+"ipa": "/dɪˈlɛmə/",
+"zh": "n. 兩難；困境",
+"ex": "Managers face a dilemma between cutting costs and keeping staff.",
+"exz": "經理們面臨削減成本與留住員工之間的兩難。"
+},
+{
+"w": "info",
+"ipa": "/ˈɪnfoʊ/",
+"zh": "n. 資訊（information 的口語縮寫）",
+"ex": "Please send me the contact info for the supplier.",
+"exz": "請把供應商的聯絡資訊寄給我。"
+},
+{
+"w": "secular",
+"ipa": "/ˈsɛkjəlɚ/",
+"zh": "adj. 長期的（經濟）；世俗的",
+"ex": "Analysts see a secular decline in demand for printed newspapers.",
+"exz": "分析師認為紙本報紙的需求呈現長期性衰退。"
+}
+]
