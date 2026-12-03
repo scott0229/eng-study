@@ -15,7 +15,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14182A">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-/* 版面跟 jplt-study 一樣：上面選單字表和單元，中間一張字卡，下面是常忘字和單字表 */
+/* 版面跟 jplt-study 一樣：上面選單字表，中間一張字卡，下面是常忘字和單字表 */
 :root{
   --paper:#F2F3F0;
   --card:#FFFFFF;
@@ -127,7 +127,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .gear:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .gear[aria-expanded="true"]{color:var(--ai)}
 
-/* ---- 單元 ---- */
+/* ---- 字表 ---- */
 .filters{display:flex;flex-direction:column;gap:10px;margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
 .filters-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
@@ -148,30 +148,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .progress{margin-left:auto;font-size:.78rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .progress b{color:var(--matcha);font-weight:700}
 
-/* 單元按鈕：底下的綠線＝這個單元已熟的比例 */
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{
-  --p:0;
-  appearance:none;
-  font-family:var(--f-ui);
-  font-size:.85rem;font-variant-numeric:tabular-nums;
-  line-height:1;
-  min-width:2.9em;
-  padding:.55em .45em;
-  border:1px solid var(--rule);
-  border-radius:5px;
-  background:linear-gradient(var(--matcha),var(--matcha)) no-repeat left bottom / calc(var(--p) * 100%) 3px, var(--card);
-  color:var(--ink-faint);
-  cursor:pointer;
-  transition:border-color .12s,color .12s;
-}
-@media (hover:hover){.chip:hover{border-color:var(--ink-faint)}}
-.chip[aria-pressed="true"]{
-  border-color:var(--ai);
-  color:var(--ink);
-  background:linear-gradient(var(--matcha),var(--matcha)) no-repeat left bottom / calc(var(--p) * 100%) 3px, var(--ai-wash);
-  font-weight:700;
-}
 
 /* ---- 字卡 ---- */
 .stage{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -301,7 +277,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-empty{margin:0;font-size:.8rem;color:var(--ink-faint)}
 .weak-hint{font-size:.75rem;color:var(--ink-faint)}
 
-/* ---- 單字表：目前選的單元，點一下發音 ---- */
+/* ---- 單字表：目前字表的全部單字，點一下發音 ---- */
 .all-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0 18px}
 .all-item{
   display:flex;align-items:baseline;gap:.6em;
@@ -372,12 +348,11 @@ header{display:flex;flex-direction:column;gap:14px}
       <div class="presets">
         <button id="list-ngsl" data-list="ngsl" aria-pressed="true" title="New General Service List：一般英文最常用的 2809 字">NGSL<span class="cnt">2809</span></button>
         <button id="list-tsl" data-list="tsl" aria-pressed="false" title="TOEIC Service List：多益常考、NGSL 沒有的 1250 字">TSL<span class="cnt">1250</span></button>
-        <button data-preset="all" title="選這個字表的全部單元">全部</button>
+        <button data-preset="all" title="練這個字表的全部單字">全部</button>
         <button data-preset="weak" title="只練下面「常忘字」清單裡的字">常忘字</button>
       </div>
       <span class="progress" id="progress"></span>
     </div>
-    <div class="chips" id="chips"></div>
   </section>
 
   <section class="stage">
@@ -442,29 +417,12 @@ header{display:flex;flex-direction:column;gap:14px}
      每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。 */
   var LISTS = {ngsl:[], tsl:[]};
   var LIST_NAME = {ngsl:"NGSL", tsl:"TSL"};
-  var UNIT = 100;                 // 每個單元 100 字；最後不到 50 字的併進前一個單元
-  var UNITS = {ngsl:[], tsl:[]};  // 每個單元：[開始, 結束)（在清單裡的位置）
-  var BY_WORD = {};               // 單字 -> {w, ipa, zh, ex, exz, list, rank, unit}
-
-  function buildUnits(list){
-    var n = LISTS[list].length, out = [];
-    for(var s = 0; s < n; s += UNIT){
-      var e = Math.min(n, s + UNIT);
-      if(n - e > 0 && n - e < UNIT / 2) e = n;   // 剩下太少就併進這個單元
-      out.push([s, e]);
-      s = e - UNIT;
-    }
-    UNITS[list] = out;
-  }
+  var BY_WORD = {};               // 單字 -> {w, ipa, zh, ex, exz, list, rank}
 
   function indexWords(){
     ["ngsl","tsl"].forEach(function(list){
-      buildUnits(list);
-      UNITS[list].forEach(function(u, ui){
-        for(var i = u[0]; i < u[1]; i++){
-          var a = LISTS[list][i];
-          BY_WORD[a[0]] = {w:a[0], ipa:a[1], zh:a[2], ex:a[3], exz:a[4], list:list, rank:i + 1, unit:ui};
-        }
+      LISTS[list].forEach(function(a, i){
+        BY_WORD[a[0]] = {w:a[0], ipa:a[1], zh:a[2], ex:a[3], exz:a[4], list:list, rank:i + 1};
       });
     });
   }
@@ -474,11 +432,10 @@ header{display:flex;flex-direction:column;gap:14px}
 
   var state = {
     list:"ngsl",                                  // ngsl | tsl
-    units:{ngsl:[0], tsl:[0]},                    // 每個字表各自選了哪些單元
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true, slow:false,
-    weak:false,                                   // true＝常忘字：只練不熟過的字，不看單元
+    weak:false,                                   // true＝常忘字：只練不熟過的字；false＝全部
     marks:{},                                     // 單字 -> {r:n,w:n,c:n}
     right:0, wrong:0,
     rightBase:0, wrongBase:0,                     // 把「測驗結果」歸零當下的 right／wrong
@@ -492,11 +449,6 @@ header{display:flex;flex-direction:column;gap:14px}
       var d = JSON.parse(raw);
       if(d && typeof d === "object"){
         if(d.list === "ngsl" || d.list === "tsl") state.list = d.list;
-        if(d.units && typeof d.units === "object"){
-          ["ngsl","tsl"].forEach(function(l){
-            if(Array.isArray(d.units[l])) state.units[l] = d.units[l].filter(function(x){ return typeof x === "number"; });
-          });
-        }
         if(d.mode === "card" || d.mode === "listen") state.mode = d.mode;
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
@@ -513,7 +465,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function save(){
     try{
       localStorage.setItem(KEY, JSON.stringify({
-        list:state.list, units:state.units, mode:state.mode,
+        list:state.list, mode:state.mode,
         sound:state.sound, examples:state.examples, slow:state.slow, weak:state.weak,
         marks:state.marks,
         right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase
@@ -582,21 +534,11 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   /* ---------- 牌堆 ---------- */
-  function unitWords(list, ui){
-    var u = UNITS[list][ui];
-    if(!u) return [];
-    return LISTS[list].slice(u[0], u[1]).map(function(a){ return BY_WORD[a[0]]; });
-  }
-  function selectedWords(){
-    var out = [];
-    state.units[state.list].slice().sort(function(a,b){ return a - b; }).forEach(function(ui){
-      out = out.concat(unitWords(state.list, ui));
-    });
-    return out;
+  function listWords(){
+    return LISTS[state.list].map(function(a){ return BY_WORD[a[0]]; });
   }
   function weakWords(){
-    return LISTS[state.list].map(function(a){ return BY_WORD[a[0]]; })
-      .filter(function(c){ return weakCount(mark(c.w)) > 0; });
+    return listWords().filter(function(c){ return weakCount(mark(c.w)) > 0; });
   }
 
   function shuffle(a){
@@ -607,9 +549,9 @@ header{display:flex;flex-direction:column;gap:14px}
     return a;
   }
 
-  // 一般模式只出還沒熟的字；選的單元全熟了才全部拿出來複習。不熟的字多放一張，會比較常出現
+  // 一般模式只出還沒熟的字；整個字表都熟了才全部拿出來複習。不熟的字多放一張，會比較常出現
   function refill(){
-    var cards = state.weak ? weakWords() : selectedWords();
+    var cards = state.weak ? weakWords() : listWords();
     state.reviewing = false;
     if(!state.weak){
       var fresh = cards.filter(function(c){ return !isKnown(c.w); });
@@ -658,7 +600,7 @@ header{display:flex;flex-direction:column;gap:14px}
         }
       });
     }
-    take(state.weak ? weakWords() : selectedWords());
+    take(state.weak ? weakWords() : listWords());
     take(LISTS[c.list].map(function(a){ return BY_WORD[a[0]]; }));
     return shuffle(out);
   }
@@ -696,7 +638,7 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- DOM ---------- */
   function $(id){ return document.getElementById(id); }
   var el = {
-    chips:$("chips"), card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
+    card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
     choices:$("choices"), controls:$("controls"), answer:$("answer"),
     lNgsl:$("list-ngsl"), lTsl:$("list-tsl"), mCard:$("mode-card"), mListen:$("mode-listen"),
@@ -744,45 +686,8 @@ header{display:flex;flex-direction:column;gap:14px}
     node.appendChild(document.createTextNode(ex.slice(i + len)));
   }
 
-  function unitLabel(list, ui){
-    var u = UNITS[list][ui];
-    return "第 " + (ui + 1) + " 單元（" + (u[0] + 1) + "–" + u[1] + "）";
-  }
-
-  function buildChips(){
-    el.chips.innerHTML = "";
-    var frag = document.createDocumentFragment();
-    UNITS[state.list].forEach(function(u, ui){
-      var b = document.createElement("button");
-      b.className = "chip"; b.type = "button";
-      b.dataset.unit = ui;
-      b.textContent = ui + 1;
-      b.addEventListener("click", function(){
-        var sel = state.units[state.list];
-        if(state.weak){ state.weak = false; sel.length = 0; }   // 從常忘字切回選單元：從這個單元開始
-        var i = sel.indexOf(ui);
-        if(i === -1) sel.push(ui); else sel.splice(i, 1);
-        save(); refill(); nextCard();
-      });
-      frag.appendChild(b);
-    });
-    el.chips.appendChild(frag);
-  }
-
-  function renderChips(){
-    // 換字表、或單字剛載入（單元數從 0 變成幾十個）時才重建按鈕
-    var sig = state.list + ":" + UNITS[state.list].length;
-    if(el.chips.dataset.sig !== sig){ el.chips.dataset.sig = sig; buildChips(); }
-    var sel = state.units[state.list];
-    var nodes = el.chips.querySelectorAll(".chip");
-    for(var i=0;i<nodes.length;i++){
-      var ui = +nodes[i].dataset.unit;
-      var ws = unitWords(state.list, ui);
-      var known = ws.filter(function(c){ return isKnown(c.w); }).length;
-      nodes[i].setAttribute("aria-pressed", !state.weak && sel.indexOf(ui) !== -1 ? "true" : "false");
-      nodes[i].style.setProperty("--p", ws.length ? (known / ws.length).toFixed(3) : 0);
-      nodes[i].title = unitLabel(state.list, ui) + "・已熟 " + known + "/" + ws.length;
-    }
+  // 右邊的「已熟 n／總數」
+  function renderProgress(){
     var total = LISTS[state.list].length;
     var allKnown = LISTS[state.list].filter(function(a){ return isKnown(a[0]); }).length;
     el.progress.innerHTML = "";
@@ -797,8 +702,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(b.dataset.preset === "weak"){
         b.setAttribute("aria-pressed", state.weak ? "true" : "false");
       }else{
-        var all = !state.weak && state.units[state.list].length === UNITS[state.list].length;
-        b.setAttribute("aria-pressed", all ? "true" : "false");
+        b.setAttribute("aria-pressed", state.weak ? "false" : "true");
       }
     });
   }
@@ -819,7 +723,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var p = document.createElement("div"); p.className = "placeholder";
       p.textContent = !LISTS.ngsl.length ? "載入單字中…"
         : state.weak ? "還沒有常忘字。練習時按「不熟」的字會加進來"
-        : "點上面的單元，選要練習的字";
+        : "沒有可以練習的字";
       el.answer.appendChild(p);
       return;
     }
@@ -827,7 +731,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.word.className = "word" + (c.w.length > 11 ? " long" : "");
 
     el.cardtag.hidden = !state.revealed;
-    el.cardtag.textContent = LIST_NAME[c.list] + " #" + c.rank + "・第 " + (c.unit + 1) + " 單元";
+    el.cardtag.textContent = LIST_NAME[c.list] + " #" + c.rank;
     el.ipa.hidden = !state.revealed;
     el.ipa.textContent = c.ipa;
     el.zh.hidden = !state.revealed;
@@ -842,7 +746,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.answer.innerHTML = "";
     if(state.reviewing && !state.weak){
       var n = document.createElement("div"); n.className = "note";
-      n.textContent = "選的單元都已熟，現在是複習。";
+      n.textContent = "這個字表的字都已熟，現在是複習。";
       el.answer.appendChild(n);
     }
   }
@@ -928,18 +832,15 @@ header{display:flex;flex-direction:column;gap:14px}
     el.weakList.appendChild(frag);
   }
 
-  // 單字表：目前選的單元。選的單元或熟練度變了才重畫
+  // 單字表：目前字表的全部單字。換字表或熟練度變了才重畫
   function renderAll(){
-    var sel = state.units[state.list].slice().sort(function(a,b){ return a - b; });
-    var ws = selectedWords();
-    var sig = state.list + "|" + sel.join(",") + "|" + ws.map(function(c){
+    var ws = listWords();
+    var sig = state.list + "|" + ws.map(function(c){
       return isKnown(c.w) ? "k" : (weakCount(mark(c.w)) ? "w" : "-");
     }).join("");
     if(el.allList.dataset.sig === sig) return;
     el.allList.dataset.sig = sig;
-    el.allTitle.textContent = "單字表" + (sel.length
-      ? "（" + LIST_NAME[state.list] + " 第 " + sel.map(function(u){ return u + 1; }).join("、") + " 單元）"
-      : "");
+    el.allTitle.textContent = "單字表" + (ws.length ? "（" + LIST_NAME[state.list] + " " + ws.length + " 字）" : "");
     var frag = document.createDocumentFragment();
     ws.forEach(function(c){
       var li = document.createElement("li");
@@ -956,7 +857,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   function render(){
-    renderTop(); renderChips(); renderPresets(); renderCard(); renderChoices(); renderControls(); renderWeak(); renderAll();
+    renderTop(); renderProgress(); renderPresets(); renderCard(); renderChoices(); renderControls(); renderWeak(); renderAll();
   }
 
   /* ---------- 事件 ---------- */
@@ -1104,11 +1005,9 @@ header{display:flex;flex-direction:column;gap:14px}
       var on = b.getAttribute("aria-pressed") === "true";
       if(b.dataset.preset === "weak"){
         state.weak = !on;
-        if(!state.weak && !state.units[state.list].length) state.units[state.list] = [0];
       }else{
-        // 已經全選時再點一次＝全部取消，方便重新挑單元
+        if(on) return;          // 已經是全部
         state.weak = false;
-        state.units[state.list] = on ? [] : UNITS[state.list].map(function(u, i){ return i; });
       }
       save(); refill(); nextCard();
     });
@@ -1130,7 +1029,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 存到 D1（自動同步） ----------
      熟練度送到 /api/progress，跟 D1 裡的共用紀錄合併後拿回來，所以電腦和手機看到同一份。
-     字表、單元、模式、發音這些設定只存在各裝置。
+     字表、模式、發音這些設定只存在各裝置。
      合併規則：每個字的記得、不熟各取較大的數字，所以合併不會讓紀錄變少。
      連不上時照常練習，下次連上自動合併。 */
   function num(x){ x = Number(x); return isFinite(x) && x > 0 ? Math.floor(x) : 0; }
@@ -1223,9 +1122,6 @@ header{display:flex;flex-direction:column;gap:14px}
   }).then(function(d){
     LISTS = {ngsl:d.lists.ngsl || [], tsl:d.lists.tsl || []};
     indexWords();
-    ["ngsl","tsl"].forEach(function(l){
-      state.units[l] = state.units[l].filter(function(ui){ return ui >= 0 && ui < UNITS[l].length; });
-    });
     refill();
     nextCard();
     syncNow();
