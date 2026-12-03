@@ -98,7 +98,7 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:500}
 /* 字表按鈕上的單字數：比字表名稱小一點、淡一點 */
-.seg .cnt{margin-left:.35em;font-size:.88em;opacity:.65;font-weight:400;font-variant-numeric:tabular-nums}
+.cnt{margin-left:.35em;font-size:.88em;opacity:.65;font-weight:400;font-variant-numeric:tabular-nums}
 
 .soundbtn{
   appearance:none;display:inline-flex;align-items:center;gap:6px;
@@ -144,6 +144,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .presets button[aria-pressed="true"]{font-weight:700}
 .presets button[data-preset="all"][aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .presets button[data-preset="weak"][aria-pressed="true"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu)}
+.presets button[data-list][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
 .progress{margin-left:auto;font-size:.78rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .progress b{color:var(--matcha);font-weight:700}
 
@@ -334,10 +335,6 @@ header{display:flex;flex-direction:column;gap:14px}
 <div class="wrap">
   <header>
     <div class="modebar">
-      <div class="seg" role="group" aria-label="單字表">
-        <button id="list-ngsl" aria-pressed="true" title="New General Service List：一般英文最常用的 2809 字">NGSL<span class="cnt">2809</span></button>
-        <button id="list-tsl" aria-pressed="false" title="TOEIC Service List：多益常考、NGSL 沒有的 1250 字">TSL<span class="cnt">1250</span></button>
-      </div>
       <div class="seg" role="group" aria-label="練習方式">
         <button id="mode-card" aria-pressed="true" title="看英文想中文">字卡</button>
         <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個">聽音</button>
@@ -373,6 +370,8 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="filters">
     <div class="filters-head">
       <div class="presets">
+        <button id="list-ngsl" data-list="ngsl" aria-pressed="true" title="New General Service List：一般英文最常用的 2809 字">NGSL<span class="cnt">2809</span></button>
+        <button id="list-tsl" data-list="tsl" aria-pressed="false" title="TOEIC Service List：多益常考、NGSL 沒有的 1250 字">TSL<span class="cnt">1250</span></button>
         <button data-preset="all" title="選這個字表的全部單元">全部</button>
         <button data-preset="weak" title="只練下面「常忘字」清單裡的字">常忘字</button>
       </div>
@@ -794,7 +793,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   function renderPresets(){
-    Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function(b){
+    Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
       if(b.dataset.preset === "weak"){
         b.setAttribute("aria-pressed", state.weak ? "true" : "false");
       }else{
@@ -1100,7 +1099,7 @@ header{display:flex;flex-direction:column;gap:14px}
   el.mCard.addEventListener("click", function(){ setMode("card"); });
   el.mListen.addEventListener("click", function(){ setMode("listen"); });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".presets button"), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
     b.addEventListener("click", function(){
       var on = b.getAttribute("aria-pressed") === "true";
       if(b.dataset.preset === "weak"){
