@@ -825,8 +825,8 @@ header{display:flex;flex-direction:column;gap:14px}
       var no = document.createElement("span"); no.className = "an"; no.textContent = i + 1;
       var k = document.createElement("span"); k.className = "aw"; k.textContent = it.c.w;
       var z = document.createElement("span"); z.className = "az"; z.textContent = it.c.zh;
-      var n = document.createElement("span"); n.className = "wn"; n.textContent = "不熟 " + it.w;
-      var y = document.createElement("span"); y.className = "wy"; y.textContent = "記得 " + it.r;
+      var n = document.createElement("span"); n.className = "wn"; n.textContent = "✗︎ " + it.w;   // ✗ 答錯次數
+      var y = document.createElement("span"); y.className = "wy"; y.textContent = "✓︎ " + it.r;   // ✓ 答對次數
       li.appendChild(no); li.appendChild(k); li.appendChild(z); li.appendChild(n); li.appendChild(y);
       frag.appendChild(li);
     });
