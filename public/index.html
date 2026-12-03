@@ -97,6 +97,8 @@ header{display:flex;flex-direction:column;gap:14px}
   white-space:nowrap;
 }
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:500}
+/* 字表按鈕上的單字數：比字表名稱小一點、淡一點 */
+.seg .cnt{margin-left:.35em;font-size:.88em;opacity:.65;font-weight:400;font-variant-numeric:tabular-nums}
 
 .soundbtn{
   appearance:none;display:inline-flex;align-items:center;gap:6px;
@@ -333,8 +335,8 @@ header{display:flex;flex-direction:column;gap:14px}
   <header>
     <div class="modebar">
       <div class="seg" role="group" aria-label="單字表">
-        <button id="list-ngsl" aria-pressed="true" title="New General Service List：一般英文最常用的 2809 字">NGSL</button>
-        <button id="list-tsl" aria-pressed="false" title="TOEIC Service List：多益常考、NGSL 沒有的 1250 字">TSL</button>
+        <button id="list-ngsl" aria-pressed="true" title="New General Service List：一般英文最常用的 2809 字">NGSL<span class="cnt">2809</span></button>
+        <button id="list-tsl" aria-pressed="false" title="TOEIC Service List：多益常考、NGSL 沒有的 1250 字">TSL<span class="cnt">1250</span></button>
       </div>
       <div class="seg" role="group" aria-label="練習方式">
         <button id="mode-card" aria-pressed="true" title="看英文想中文">字卡</button>
