@@ -144,8 +144,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .presets button[aria-pressed="true"]{font-weight:700}
 .presets button[data-preset="weak"][aria-pressed="true"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu)}
 .presets button[data-list][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
-.progress{margin-left:auto;font-size:.78rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-.progress b{color:var(--matcha);font-weight:700}
 
 
 /* ---- 字卡 ---- */
@@ -237,8 +235,8 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
 .choice:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .choice .pos{color:var(--ink-faint)}
-.choice[data-state="right"]{border-color:var(--matcha);background:var(--matcha-wash);color:var(--matcha);box-shadow:inset 0 0 0 1px var(--matcha)}
-.choice[data-state="wrong"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu);box-shadow:inset 0 0 0 1px var(--shu)}
+.choice[data-state="right"]{border-color:var(--matcha);background:var(--matcha-wash);color:var(--matcha)}
+.choice[data-state="wrong"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu)}
 .choice[data-state="right"]::after,
 .choice[data-state="wrong"]::after{
   position:absolute;right:.8em;top:50%;transform:translateY(-50%);
@@ -341,7 +339,6 @@ header{display:flex;flex-direction:column;gap:14px}
         <button id="list-all" data-list="all" aria-pressed="false" title="三個字表合在一起，重複的字只算一次">全部<span class="cnt">5228</span></button>
         <button data-preset="weak" title="只練下面「常忘字」清單裡的字">常忘字<span class="cnt" id="weak-cnt">0</span></button>
       </div>
-      <span class="progress" id="progress"></span>
     </div>
   </section>
 
@@ -691,7 +688,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), controls:$("controls"), answer:$("answer"),
     mCard:$("mode-card"), mListen:$("mode-listen"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
-    progress:$("progress"), weakCnt:$("weak-cnt"),
+    weakCnt:$("weak-cnt"),
     weakList:$("weak-list"), weakHint:$("weak-hint"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"),
     resetCount:$("reset-count"), countVal:$("count-val")
@@ -732,17 +729,6 @@ header{display:flex;flex-direction:column;gap:14px}
     var b = document.createElement("b"); b.textContent = ex.slice(i, i + len);
     node.appendChild(b);
     node.appendChild(document.createTextNode(ex.slice(i + len)));
-  }
-
-  // 右邊的「已熟 n／總數」
-  function renderProgress(){
-    var total = ENTRIES[state.list].length;
-    var allKnown = ENTRIES[state.list].filter(function(c){ return isKnown(c.w); }).length;
-    el.progress.innerHTML = "";
-    el.progress.appendChild(document.createTextNode(LIST_NAME[state.list] + " 已熟 "));
-    var b = document.createElement("b"); b.textContent = allKnown;
-    el.progress.appendChild(b);
-    el.progress.appendChild(document.createTextNode("／" + total));
   }
 
   function renderPresets(){
@@ -888,7 +874,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   function render(){
-    renderTop(); renderProgress(); renderPresets(); renderCard(); renderChoices(); renderControls(); renderWeak(); renderAll();
+    renderTop(); renderPresets(); renderCard(); renderChoices(); renderControls(); renderWeak(); renderAll();
   }
 
   /* ---------- 事件 ---------- */
