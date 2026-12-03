@@ -349,7 +349,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <button id="list-tsl" data-list="tsl" aria-pressed="false" title="TOEIC Service List：多益常考、NGSL 沒有的 1250 字">TSL<span class="cnt">1250</span></button>
         <button id="list-bsl" data-list="bsl" aria-pressed="false" title="Business Service List：商業文章常用、NGSL 沒有的 1744 字（其中 575 字也在 TSL）">BSL<span class="cnt">1744</span></button>
         <button id="list-all" data-list="all" aria-pressed="false" title="三個字表合在一起，重複的字只算一次">全部<span class="cnt">5228</span></button>
-        <button data-preset="weak" title="只練下面「常忘字」清單裡的字">常忘字</button>
+        <button data-preset="weak" title="只練下面「常忘字」清單裡的字">常忘字<span class="cnt" id="weak-cnt">0</span></button>
       </div>
       <span class="progress" id="progress"></span>
     </div>
@@ -648,7 +648,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), controls:$("controls"), answer:$("answer"),
     mCard:$("mode-card"), mListen:$("mode-listen"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), slow:$("slow"),
-    progress:$("progress"),
+    progress:$("progress"), weakCnt:$("weak-cnt"),
     weakList:$("weak-list"), weakHint:$("weak-hint"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"),
     resetCount:$("reset-count"), countVal:$("count-val")
@@ -706,6 +706,8 @@ header{display:flex;flex-direction:column;gap:14px}
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
       b.setAttribute("aria-pressed", state.weak ? "true" : "false");
     });
+    // 常忘字的數量＝下面「常忘字」清單裡目前字表的字數
+    el.weakCnt.textContent = listWords().filter(function(c){ return weakCount(mark(c.w)) > 0; }).length;
   }
 
   function renderCard(){
