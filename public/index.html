@@ -323,10 +323,10 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="filters">
     <div class="filters-head">
       <div class="presets">
-        <button id="list-ngsl" data-list="ngsl" aria-pressed="true" title="New General Service List 1.2：一般英文最常用的 2809 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NGSL<span class="cnt">2809</span></button>
+        <button id="list-all" data-list="all" aria-pressed="true" title="三個字表合在一起，重複的字只算一次">全部<span class="cnt">5228</span></button>
+        <button id="list-ngsl" data-list="ngsl" aria-pressed="false" title="New General Service List 1.2：一般英文最常用的 2809 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NGSL<span class="cnt">2809</span></button>
         <button id="list-tsl" data-list="tsl" aria-pressed="false" title="TOEIC Service List 1.2：多益常考、NGSL 沒有的 1250 字（Browne &amp; Culligan，CC BY-SA 4.0）">TSL<span class="cnt">1250</span></button>
         <button id="list-bsl" data-list="bsl" aria-pressed="false" title="Business Service List 1.2：商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL（Browne &amp; Culligan，CC BY-SA 4.0）">BSL<span class="cnt">1744</span></button>
-        <button id="list-all" data-list="all" aria-pressed="false" title="三個字表合在一起，重複的字只算一次">全部<span class="cnt">5228</span></button>
         <button data-preset="weak" title="只練下面「常忘字」清單裡的字">常忘字<span class="cnt" id="weak-cnt">0</span></button>
       </div>
     </div>
@@ -410,7 +410,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var KEY = "eng-flashcards-v1";
 
   var state = {
-    list:"ngsl",                                  // ngsl | tsl | bsl | all
+    list:"all",                                   // all | ngsl | tsl | bsl；每次打開都從「全部」開始，不記上次選的
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true,
@@ -427,7 +427,6 @@ header{display:flex;flex-direction:column;gap:14px}
       if(!raw) return;
       var d = JSON.parse(raw);
       if(d && typeof d === "object"){
-        if(LIST_NAME[d.list]) state.list = d.list;
         if(d.mode === "card" || d.mode === "listen") state.mode = d.mode;
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
@@ -443,7 +442,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function save(){
     try{
       localStorage.setItem(KEY, JSON.stringify({
-        list:state.list, mode:state.mode,
+        mode:state.mode,
         sound:state.sound, examples:state.examples, weak:state.weak,
         marks:state.marks,
         right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase
