@@ -114,6 +114,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .soundbtn[aria-pressed="false"] .slash{display:inline}
 #reset-count{margin-top:6px}
 .count-val{color:var(--ink);font-variant-numeric:tabular-nums}
+/* 測驗結果：✗ 答錯 / ✓ 答對 */
+.count-x{color:var(--shu);font-weight:700}
+.count-v{color:var(--matcha);font-weight:700}
 
 /* 設定按鈕（三個直立的點）：第一排最右邊 */
 .gear{
@@ -358,8 +361,10 @@ header{display:flex;flex-direction:column;gap:14px}
 
     <div class="choices" id="choices" hidden></div>
 
-    <button class="soundbtn" id="reset-count" type="button" title="答錯次數／總作答次數，點一下可歸零">
-      測驗結果 <span class="count-val" id="count-val">0/0</span>
+    <button class="soundbtn" id="reset-count" type="button" title="答錯次數／答對次數，點一下可歸零">
+      <span class="count-x">&#x2717;&#xFE0E;</span><span class="count-val" id="count-wrong">0</span>
+      /
+      <span class="count-v">&#x2713;&#xFE0E;</span><span class="count-val" id="count-right">0</span>
     </button>
     <div class="answer" id="answer"></div>
   </section>
@@ -680,7 +685,7 @@ header{display:flex;flex-direction:column;gap:14px}
     weakCnt:$("weak-cnt"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakHint:$("weak-hint"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"),
-    resetCount:$("reset-count"), countVal:$("count-val")
+    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right")
   };
 
   // 中文解釋："n. 發票；請款單 v. 開發票給" → 詞性用斜體小字標出來
@@ -794,7 +799,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
-    el.countVal.textContent = (state.wrong - state.wrongBase) + "/" + (state.right - state.rightBase + state.wrong - state.wrongBase);
+    el.countWrong.textContent = state.wrong - state.wrongBase;
+    el.countRight.textContent = state.right - state.rightBase;
   }
 
   // 只列目前字表的字，不熟次數多的排前面；同次數時記得少的排前面
@@ -906,7 +912,7 @@ header{display:flex;flex-direction:column;gap:14px}
   // 測驗結果：點一下先確認再歸零（記下現在的數字當起點，同步才不會被蓋回去）
   el.resetCount.addEventListener("click", function(){
     var w = state.wrong - state.wrongBase, n = state.right - state.rightBase + w;
-    if(!confirm("要把測驗結果歸零嗎？目前答錯 " + w + " 次／共 " + n + " 次。")) return;
+    if(!confirm("要把測驗結果歸零嗎？目前答錯 " + w + " 次、答對 " + (n - w) + " 次。")) return;
     state.rightBase = state.right;
     state.wrongBase = state.wrong;
     save(); scheduleSync(); render();
