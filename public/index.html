@@ -169,9 +169,9 @@ header{display:flex;flex-direction:column;gap:14px}
   appearance:none;position:absolute;right:4px;top:50%;transform:translateY(-50%);
   width:2.4rem;height:3.4rem;padding:0;border:0;border-radius:6px;background:none;
   display:grid;place-items:center;color:var(--ink-faint);cursor:pointer;
-  touch-action:manipulation;transition:color .12s,background .12s;
+  touch-action:manipulation;transition:color .12s;
 }
-@media (hover:hover){.card-next:hover{color:var(--ink);background:var(--ai-wash)}}
+@media (hover:hover){.card-next:hover{color:var(--ink)}}   /* 滑過只變深，不加底色 */
 .card-next:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 .card-tag{
   position:absolute;top:11px;left:14px;
