@@ -192,6 +192,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .word.long{font-size:clamp(1.8rem,8vw,2.5rem)}
 .ipa{font-family:var(--f-ipa);font-size:1.05rem;color:var(--ink-soft);cursor:pointer}
 .zh{font-size:1.1rem;font-weight:500;line-height:1.5;color:var(--ink);max-width:30ch}
+.zh.big{font-size:1.55rem;line-height:1.45}                  /* 中→英：題目的中文 */
+.ex .blank{display:inline-block;min-width:4em;height:1em;border-bottom:1.5px solid var(--ai);vertical-align:baseline}
+.choice .cw{font-family:var(--f-word);font-size:1.1rem;font-weight:600}   /* 中→英：英文選項 */
 .pos{
   font-family:var(--f-word);font-style:italic;font-weight:400;font-size:.85em;
   color:var(--shu);margin-right:.5em;   /* 詞性和後面的中文隔開一點 */
@@ -289,7 +292,8 @@ header{display:flex;flex-direction:column;gap:14px}
   <header>
     <div class="modebar">
       <div class="seg" role="group" aria-label="練習方式">
-        <button id="mode-card" aria-pressed="true" title="看英文，從四個中文意思選一個">字卡</button>
+        <button id="mode-card" aria-pressed="true" title="看英文，從四個中文意思選一個">英→中</button>
+        <button id="mode-zh" aria-pressed="false" title="看中文，從四個英文單字選一個">中→英</button>
         <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個">聽音</button>
       </div>
       <button class="gear" id="gear" type="button" aria-expanded="false" aria-controls="prefs" title="設定" aria-label="設定">
@@ -432,7 +436,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(!raw) return;
       var d = JSON.parse(raw);
       if(d && typeof d === "object"){
-        if(d.mode === "card" || d.mode === "listen") state.mode = d.mode;
+        if(d.mode === "card" || d.mode === "zh" || d.mode === "listen") state.mode = d.mode;
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
         if(typeof d.weak === "boolean") state.weak = d.weak;
@@ -656,8 +660,8 @@ header{display:flex;flex-direction:column;gap:14px}
     state.revealed = true;
     record(ok);
     render();
-    // 字卡：作答後唸單字（看「發音」開關）；聽音：答錯再唸一次
-    if(state.mode === "card") speak(state.current.w);
+    // 英→中、中→英：作答後唸單字（看「發音」開關）；聽音：答錯再唸一次
+    if(state.mode !== "listen") speak(state.current.w);
     else if(!ok) speak(state.current.w, true);
     if(ok) quizTimer = setTimeout(nextCard, 1200);
   }
@@ -680,7 +684,7 @@ header{display:flex;flex-direction:column;gap:14px}
     card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
     choices:$("choices"), cardNext:$("card-next"), answer:$("answer"),
-    mCard:$("mode-card"), mListen:$("mode-listen"),
+    mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
     weakCnt:$("weak-cnt"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakHint:$("weak-hint"), weakEmpty:$("weak-empty"),
@@ -708,8 +712,9 @@ header{display:flex;flex-direction:column;gap:14px}
     });
   }
 
-  // 例句裡把這個字（含字尾變化）標粗；太短的字（be、go）不標，免得標錯
-  function fillExample(node, ex, w){
+  // 例句裡把這個字（含字尾變化）標粗；太短的字（be、go）不標，免得標錯。
+  // cloze＝中→英：把這個字挖空（找不到這個字就回傳 false，例句不顯示，免得洩漏答案）
+  function fillExample(node, ex, w, cloze){
     node.textContent = "";
     var i = -1, len = 0;
     if(w.length >= 3){
@@ -718,11 +723,13 @@ header{display:flex;flex-direction:column;gap:14px}
       var m = re.exec(ex);
       if(m){ i = m.index; len = m[0].length; }
     }
-    if(i < 0){ node.textContent = ex; return; }
+    if(i < 0){ node.textContent = ex; return !cloze; }
     node.appendChild(document.createTextNode(ex.slice(0, i)));
-    var b = document.createElement("b"); b.textContent = ex.slice(i, i + len);
+    var b = document.createElement(cloze ? "span" : "b");
+    if(cloze) b.className = "blank"; else b.textContent = ex.slice(i, i + len);
     node.appendChild(b);
     node.appendChild(document.createTextNode(ex.slice(i + len)));
+    return true;
   }
 
   function renderPresets(){
@@ -736,9 +743,10 @@ header{display:flex;flex-direction:column;gap:14px}
   function renderCard(){
     var c = state.current;
     var asking = state.mode === "listen" && !state.revealed;   // 聽音還沒作答：只放喇叭
-    el.card.setAttribute("aria-label", state.revealed ? "按一下到下一題" : "按一下聽發音");
+    var zhMode = state.mode === "zh";                            // 中→英：卡片放中文，選英文
+    el.card.setAttribute("aria-label", state.revealed ? "按一下到下一題" : (zhMode ? "選出這個意思的英文單字" : "按一下聽發音"));
     el.listen.hidden = !(asking && c);
-    el.word.hidden = asking && !!c;
+    el.word.hidden = (asking && !!c) || zhMode;
     if(!c){
       el.word.textContent = "—";
       el.word.className = "word";
@@ -757,11 +765,14 @@ header{display:flex;flex-direction:column;gap:14px}
 
     // 作答後卡片不變，只在選項上打勾：字卡一開始就顯示單字、音標、英文例句；
     // 聽音作答後把喇叭換成單字和音標。中文看選項就有，不另外顯示
-    el.cardtag.hidden = el.zh.hidden = el.exz.hidden = true;
-    el.ipa.hidden = asking;
+    el.cardtag.hidden = el.exz.hidden = true;
+    el.zh.hidden = !zhMode;
+    el.zh.classList.toggle("big", zhMode);
+    if(zhMode) fillZh(el.zh, c.zh);
+    el.ipa.hidden = asking || zhMode;
     el.ipa.textContent = c.ipa;
-    el.cardex.hidden = !state.examples || state.mode === "listen" || !c.ex;   // 聽音不放例句（例句裡有答案）
-    fillExample(el.ex, c.ex, c.w);
+    var exOk = fillExample(el.ex, c.ex, c.w, zhMode);
+    el.cardex.hidden = !state.examples || state.mode === "listen" || !c.ex || !exOk;   // 聽音不放例句（例句裡有答案）
 
     el.answer.innerHTML = "";
     if(state.reviewing && !state.weak){
@@ -784,7 +795,8 @@ header{display:flex;flex-direction:column;gap:14px}
         else if(c.w === state.picked) b.dataset.state = "wrong";
         else b.dataset.state = "done";
       }
-      var z = document.createElement("span"); fillZh(z, c.zh);
+      var z = document.createElement("span");
+      if(state.mode === "zh"){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, c.zh);
       b.appendChild(z);
       b.addEventListener("click", function(){ pick(c); });
       el.choices.appendChild(b);
@@ -796,6 +808,7 @@ header{display:flex;flex-direction:column;gap:14px}
       b.setAttribute("aria-pressed", state.list === b.dataset.list ? "true" : "false");
     });
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
+    el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
@@ -863,10 +876,11 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   /* ---------- 事件 ---------- */
-  // 點卡片：還沒作答＝聽發音；作答後＝下一題
+  // 點卡片：還沒作答＝聽發音（中→英不唸，會洩漏答案）；作答後＝下一題
   function tapCard(){
     if(!state.current) return;
-    if(state.revealed) nextCard(); else speak(state.current.w, true);
+    if(state.revealed) nextCard();
+    else if(state.mode !== "zh") speak(state.current.w, true);
   }
   el.card.addEventListener("click", tapCard);
   // 右邊的 >：直接換下一題（答錯後用它繼續；還沒作答時＝跳過，不計分）
@@ -887,6 +901,7 @@ header{display:flex;flex-direction:column;gap:14px}
   el.ex.addEventListener("click", function(e){
     e.stopPropagation();
     if(!state.current) return;
+    if(state.mode === "zh" && !state.revealed) return;   // 中→英還沒作答：唸出例句等於說出答案
     speak(state.current.w, true, true);
     el.ex.classList.add("lit");
     clearTimeout(litTimer);
@@ -944,6 +959,7 @@ header{display:flex;flex-direction:column;gap:14px}
     state.mode = m; save(); nextCard();
   }
   el.mCard.addEventListener("click", function(){ setMode("card"); });
+  el.mZh.addEventListener("click", function(){ setMode("zh"); });
   el.mListen.addEventListener("click", function(){ setMode("listen"); });
 
   Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
