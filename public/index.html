@@ -293,9 +293,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .all-legend .k{color:var(--matcha);font-weight:700}
 .all-legend .w{color:var(--shu);font-weight:700}
 
-.credit{font-size:.72rem;color:var(--ink-faint);line-height:1.5;padding-top:18px;border-top:1px solid var(--rule)}
-.credit a{color:inherit}
-
 /* 手機（觸控螢幕）：小按鈕放大、加粗 */
 @media (hover:none) and (pointer:coarse){
   .seg button,.soundbtn,.presets button{font-size:.85rem;font-weight:500}
@@ -345,9 +342,9 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="filters">
     <div class="filters-head">
       <div class="presets">
-        <button id="list-ngsl" data-list="ngsl" aria-pressed="true" title="New General Service List：一般英文最常用的 2809 字">NGSL<span class="cnt">2809</span></button>
-        <button id="list-tsl" data-list="tsl" aria-pressed="false" title="TOEIC Service List：多益常考、NGSL 沒有的 1250 字">TSL<span class="cnt">1250</span></button>
-        <button id="list-bsl" data-list="bsl" aria-pressed="false" title="Business Service List：商業文章常用、NGSL 沒有的 1744 字（其中 575 字也在 TSL）">BSL<span class="cnt">1744</span></button>
+        <button id="list-ngsl" data-list="ngsl" aria-pressed="true" title="New General Service List 1.2：一般英文最常用的 2809 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NGSL<span class="cnt">2809</span></button>
+        <button id="list-tsl" data-list="tsl" aria-pressed="false" title="TOEIC Service List 1.2：多益常考、NGSL 沒有的 1250 字（Browne &amp; Culligan，CC BY-SA 4.0）">TSL<span class="cnt">1250</span></button>
+        <button id="list-bsl" data-list="bsl" aria-pressed="false" title="Business Service List 1.2：商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL（Browne &amp; Culligan，CC BY-SA 4.0）">BSL<span class="cnt">1744</span></button>
         <button id="list-all" data-list="all" aria-pressed="false" title="三個字表合在一起，重複的字只算一次">全部<span class="cnt">5228</span></button>
         <button data-preset="weak" title="只練下面「常忘字」清單裡的字">常忘字<span class="cnt" id="weak-cnt">0</span></button>
       </div>
@@ -404,9 +401,6 @@ header{display:flex;flex-direction:column;gap:14px}
     <ol class="all-list" id="all-list"></ol>
   </section>
 
-  <footer class="credit">
-    單字表：<a href="https://www.newgeneralservicelist.com/" target="_blank" rel="noopener">NGSL 1.2</a>（Browne, Culligan &amp; Phillips）、TSL 1.2 與 BSL 1.2（Browne &amp; Culligan），依 <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> 授權使用。中文解釋、音標與例句為另外整理。
-  </footer>
 </div>
 
 <script>
