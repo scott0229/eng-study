@@ -1,15 +1,16 @@
 // 靜態網頁（public/）由 Workers Assets 直接回應；這裡只處理 /api/*。
 //
 // GET  /api/version   → {"id": 這次部署的版本號}，網頁用來判斷要不要自動重新整理。
-// POST /api/progress  → body {"marks":{"invoice":{"r":1,"w":3}}, "right":n, "wrong":n}
+// POST /api/progress  → body {"marks":{"invoice":{"r":1}}, "right":n, "wrong":n}
 //                       跟 D1 裡的紀錄合併後回傳合併結果。
 //
 // 這是單人網站（跟 jplt-study 一樣）：整個網站共用一份紀錄（id = "shared"），不需要登入。
 // 代價是知道網址的人也能看到、改到這份紀錄。
 //
-// 合併規則：每個字的記得(r)、不熟(w)各取較大值，總數也取較大值。
+// 每個字只存答對次數(r)。答錯次數（常忘字）只存在各裝置的瀏覽器，不進 D1（使用者 2026-12-03 指定）；
+// 舊資料或舊版網頁送來的 w、c 會被 clean() 丟掉。
+// 合併規則：每個字的 r 取較大值，總數也取較大值。
 // 所以送舊資料上來不會讓紀錄變少，電腦和手機各自練習後也能合在一起。
-// c＝從「常忘字」移除時的 w（網頁只看 w − c），也取較大值、不超過 w，所以移除也能同步。
 // rightBase／wrongBase＝把「測驗結果」歸零當下的 right／wrong，同樣取較大值、不超過 right／wrong。
 
 const SHARED_ID = "shared";
@@ -78,8 +79,8 @@ function clean(body) {
   for (const k of Object.keys(marks).slice(0, MAX_KEYS)) {
     const m = marks[k];
     if (!WORD_KEY.test(k) || !m || typeof m !== "object") continue;
-    const r = count(m.r), w = count(m.w), c = Math.min(count(m.c), w);
-    if (r || w) out.marks[k] = c ? { r, w, c } : { r, w };
+    const r = count(m.r);
+    if (r) out.marks[k] = { r };
   }
   out.right = count(body.right);
   out.wrong = count(body.wrong);
@@ -95,11 +96,10 @@ function merge(stored, incoming) {
   };
   let changed = false;
   for (const [k, m] of Object.entries(incoming.marks)) {
-    const a = merged.marks[k] || { r: 0, w: 0 };
-    const r = Math.max(a.r, m.r), w = Math.max(a.w, m.w);
-    const c = Math.min(w, Math.max(a.c || 0, m.c || 0));
-    if (r !== a.r || w !== a.w || c !== (a.c || 0)) {
-      merged.marks[k] = c ? { r, w, c } : { r, w };
+    const a = merged.marks[k] || { r: 0 };
+    const r = Math.max(a.r, m.r);
+    if (r !== a.r) {
+      merged.marks[k] = { r };
       changed = true;
     }
   }

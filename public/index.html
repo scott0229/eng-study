@@ -987,21 +987,32 @@ header{display:flex;flex-direction:column;gap:14px}
   });
 
   /* ---------- 存到 D1（自動同步） ----------
-     熟練度送到 /api/progress，跟 D1 裡的共用紀錄合併後拿回來，所以電腦和手機看到同一份。
-     字表、模式、發音這些設定只存在各裝置。
-     合併規則：每個字的記得、不熟各取較大的數字，所以合併不會讓紀錄變少。
+     每個字的答對次數（r）送到 /api/progress，跟 D1 裡的共用紀錄合併後拿回來，所以電腦和手機看到同一份。
+     答錯次數（w、c，也就是常忘字）只存在這台裝置，不送到 D1（使用者 2026-12-03 指定）。
+     字表、模式、發音這些設定也只存在各裝置。
+     合併規則：每個字的答對次數取較大的數字，所以合併不會讓紀錄變少。
      連不上時照常練習，下次連上自動合併。 */
   function num(x){ x = Number(x); return isFinite(x) && x > 0 ? Math.floor(x) : 0; }
+
+  // 只送答對次數：{"invoice":{"r":2}}
+  function rightOnly(){
+    var out = {};
+    Object.keys(state.marks).forEach(function(k){
+      var r = num(state.marks[k] && state.marks[k].r);
+      if(r) out[k] = {r:r};
+    });
+    return out;
+  }
 
   function mergeRemote(remote){
     var changed = false, rm = remote && typeof remote.marks === "object" && remote.marks ? remote.marks : {};
     Object.keys(rm).forEach(function(k){
       if(!BY_WORD[k] || !rm[k] || typeof rm[k] !== "object") return;
       var a = state.marks[k] || {r:0,w:0};
-      var r = Math.max(a.r || 0, num(rm[k].r)), w = Math.max(a.w || 0, num(rm[k].w));
-      var c = Math.min(w, Math.max(a.c || 0, num(rm[k].c)));
-      if(r !== (a.r || 0) || w !== (a.w || 0) || c !== (a.c || 0)){
-        state.marks[k] = c ? {r:r, w:w, c:c} : {r:r, w:w};
+      var r = Math.max(a.r || 0, num(rm[k].r));   // 只拿答對次數；答錯次數留在本機
+      if(r !== (a.r || 0)){
+        a.r = r;
+        state.marks[k] = a;
         changed = true;
       }
     });
@@ -1023,7 +1034,7 @@ header{display:flex;flex-direction:column;gap:14px}
     fetch("/api/progress", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({marks:state.marks, right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase})
+      body:JSON.stringify({marks:rightOnly(), right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase})
     }).then(function(res){
       return res.ok ? res.json() : null;
     }).then(function(data){
