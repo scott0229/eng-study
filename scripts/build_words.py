@@ -1,0 +1,33 @@
+"""把 data/ngsl.txt、data/tsl.txt（官方清單，依頻率排名）和 data/gloss/*.json（中文、音標、例句）
+合成網頁用的 public/words.json。
+
+public/words.json 格式：
+  {"lists": {"ngsl": [...], "tsl": [...]}}，每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。
+
+用法：python scripts/build_words.py
+"""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.stdout.reconfigure(encoding="utf-8")
+
+gloss = {}
+for f in sorted((ROOT / "data/gloss").glob("*.json")):
+    for e in json.loads(f.read_text(encoding="utf-8")):
+        gloss[e["w"]] = [e["w"], e["ipa"], e["zh"], e["ex"], e["exz"]]
+
+out, missing = {}, []
+for name in ("ngsl", "tsl"):
+    words = [w for w in (ROOT / f"data/{name}.txt").read_text(encoding="utf-8").splitlines() if w]
+    out[name] = [gloss[w] for w in words if w in gloss]
+    missing += [w for w in words if w not in gloss]
+    print(name, len(out[name]), "/", len(words))
+
+if missing:
+    print("沒有中文解釋的字：", ", ".join(missing[:30]), "..." if len(missing) > 30 else "")
+(ROOT / "public/words.json").write_text(
+    json.dumps({"lists": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+)
+print("public/words.json", (ROOT / "public/words.json").stat().st_size // 1024, "KB")

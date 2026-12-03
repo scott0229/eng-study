@@ -1,0 +1,15 @@
+{
+  "name": "eng-study",
+  "private": true,
+  "description": "英文單字字卡：NGSL + TSL，熟練度存在 D1 跨裝置同步（Cloudflare Workers + D1）",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "words": "python scripts/build_words.py",
+    "db:migrate": "wrangler d1 migrations apply eng-study --remote",
+    "db:migrate:local": "wrangler d1 migrations apply eng-study --local"
+  },
+  "devDependencies": {
+    "wrangler": "4.57.0"
+  }
+}

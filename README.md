@@ -1,0 +1,59 @@
+# eng-study
+
+英文單字字卡網站，目標多益 900。單字表用 NGSL（一般英文最常用的 2809 字）和 TSL（多益常考、NGSL 沒有的 1250 字）。
+
+網址：https://eng.scottlee.app
+
+（https://eng-study.scott-sh-lee.workers.dev 也能用，但熟練度以外的設定是分開存的，請固定用正式網址。）
+
+## 功能
+
+- **字卡**：看英文想中文。例句出題時就顯示英文，翻牌後才出現音標、中文和例句翻譯。點音標重唸單字，點例句唸整句。
+- **聽音**：先唸單字，從四個中文意思選一個。
+- **單元**：每個字表照頻率排名分成 100 字一個單元（最後不到 50 字的併進前一個）。單元按鈕底下的綠線是已熟的比例。
+- **已熟**：答對次數比還沒消掉的「不熟」次數多就算熟，之後不再出現；選的單元全熟了才全部拿出來複習。
+- **常忘字**：按「不熟」或往左滑的字會記在這裡，可以只練這些字。點一下可以從清單移除。
+- 發音用瀏覽器內建的英文語音（自動挑品質最好的美式英語），可以切換慢速。
+
+## 架構
+
+- `public/index.html`：整個字卡網頁（單一檔案）。由 Cloudflare Workers Assets 直接提供。
+- `public/words.json`：網頁用的單字資料，由 `scripts/build_words.py` 產生，不要手改。
+- `src/worker.js`：`POST /api/progress` 把熟練度存進 D1；`GET /api/version` 給網頁判斷要不要自動更新。
+- `migrations/`：D1 資料表。
+
+## 單字資料
+
+- `data/source/`：官方 CSV（NGSL 1.2、TSL 1.2 的 stats 版，從 https://www.newgeneralservicelist.com 下載）。
+- `data/ngsl.txt`、`data/tsl.txt`：`scripts/make_lists.py` 整理出的乾淨清單（照頻率排名，修正 Excel 把 true／false 變成 TRUE／FALSE、TSL 的 Latin-1 編碼）。
+- `data/gloss/*.json`：每個字的音標、中文、例句、例句中文（另外整理）。
+- 修改後重新產生網頁用的資料：
+
+```
+python scripts/build_words.py
+```
+
+## 授權
+
+單字表 NGSL 1.2（Browne, C., Culligan, B., & Phillips, J.）與 TSL 1.2（Browne, C., & Culligan, B.），
+來源 https://www.newgeneralservicelist.com ，依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授權。
+`data/` 和 `public/words.json` 是由這兩份清單衍生，同樣以 CC BY-SA 4.0 釋出。
+
+## 紀錄
+
+- **熟練度**（每個字的記得／不熟次數）自動存進 D1 的一份共用紀錄（`progress` 表、id = `shared`），電腦和手機打開就同步，不用登入。
+- 合併規則：每個字的次數兩邊取較大值，所以同步不會讓紀錄變少。連不上時照常練習，下次連上自動合併。
+- 這是單人網站：知道網址的人也能看到、改到這份紀錄。
+- 字表、單元、模式、發音、例句、慢速這些設定只存在各裝置的瀏覽器。
+
+## 開發與部署
+
+```
+npm install
+npm run db:migrate:local   # 第一次：建立本機測試資料表
+npm run dev                # http://127.0.0.1:8787
+npm run deploy             # 直接從本機部署
+npm run db:migrate         # 新增 migration 後套用到正式資料庫
+```
+
+沒有任何 secret。`wrangler.toml` 裡的 D1 database_id 不是秘密。

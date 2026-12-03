@@ -1,0 +1,27 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "eng-study"
+main = "src/worker.js"
+compatibility_date = "2025-11-01"
+account_id = "9946dede036802fcd2a0b9cef8e13574"
+
+# 正式網址。Custom Domain 會自動建好 DNS 記錄和 HTTPS 憑證。
+routes = [
+  { pattern = "eng.scottlee.app", custom_domain = true }
+]
+workers_dev = true
+
+# public/ 底下的檔案直接當靜態網頁回應；其他路徑（/api/*）才進 src/worker.js
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# 熟練度存在這裡。database_id 不是秘密；沒有任何 secret 需要放在這個檔案。
+[[d1_databases]]
+binding = "DB"
+database_name = "eng-study"
+database_id = "7c28f103-dd45-4a36-a9f6-3f416cd12cb2"
+migrations_dir = "migrations"
+
+# 每次部署的版本號，給 /api/version 用（網頁靠它自動更新）
+[version_metadata]
+binding = "CF_VERSION_METADATA"
