@@ -1,0 +1,136 @@
+"""用 Google Cloud Text-to-Speech 產生每個單字和例句的發音 MP3（做法跟 jplt-study 一樣）。
+
+讀 public/words.json（scripts/build_words.py 產生的），所以改了單字或例句、重新 build 之後再跑一次就好。
+
+    python scripts/make_audio.py                     # 只產生還沒有的
+    python scripts/make_audio.py --only invoice budget   # 只做這幾個字（試聽用）
+    python scripts/make_audio.py --force             # 全部重做
+
+檔案位置：
+    public/audio/w/<碼位>.mp3   單字
+    public/audio/s/<碼位>.mp3   這個字的例句
+<碼位>＝單字每個字元的 Unicode 碼位（16 進位）用 - 連起來，例如 ice cream → 69-63-65-20-63-72-65-61-6d。
+大小寫不同的字（I）不會在 Windows 上撞名。網頁的 audioName() 用同樣的算法。
+
+金鑰在 .dev.vars（不進 git）的 GOOGLE_TTS_KEY=...，只放在 request header，不會印出來或寫到別的地方。
+"""
+import argparse
+import base64
+import json
+import pathlib
+import sys
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+WORDS = ROOT / "public" / "words.json"
+OUT = ROOT / "public" / "audio"
+VARS = ROOT / ".dev.vars"
+TMP = ROOT / "data" / "raw" / "audio-tmp"     # data/raw/ 不進 git
+API = "https://texttospeech.googleapis.com/v1/text:synthesize"
+sys.stdout.reconfigure(encoding="utf-8")
+
+
+def audio_name(word):
+    return "-".join(format(ord(c), "x") for c in word) + ".mp3"
+
+
+def read_key():
+    if not VARS.exists():
+        sys.exit(f"找不到 {VARS}。請在裡面加一行 GOOGLE_TTS_KEY=你的金鑰")
+    for line in VARS.read_text(encoding="utf-8").splitlines():
+        k, _, v = line.partition("=")
+        if k.strip() == "GOOGLE_TTS_KEY" and v.strip():
+            return v.strip().strip('"').strip("'")
+    sys.exit(f"{VARS} 裡沒有 GOOGLE_TTS_KEY")
+
+
+def synthesize(key, text, voice, rate):
+    body = json.dumps({
+        "input": {"text": text},
+        "voice": {"languageCode": voice[:5], "name": voice},
+        "audioConfig": {"audioEncoding": "MP3", "speakingRate": rate},
+    }).encode("utf-8")
+    for attempt in range(6):
+        req = urllib.request.Request(API, data=body, method="POST", headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "X-Goog-Api-Key": key,
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=30) as res:
+                return base64.b64decode(json.load(res)["audioContent"])
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < 5:
+                time.sleep(2 ** attempt)          # 太快或伺服器忙：等一下再試
+                continue
+            detail = e.read().decode("utf-8", "replace")[:300]
+            raise RuntimeError(f"Google TTS 回應 {e.code}：{detail}")
+        except urllib.error.URLError:
+            if attempt < 5:
+                time.sleep(2 ** attempt)
+                continue
+            raise
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--voice", default="en-US-Neural2-F")
+    ap.add_argument("--word-rate", type=float, default=0.9)    # 單字稍慢，聽得清楚
+    ap.add_argument("--ex-rate", type=float, default=1.0)      # 例句用正常語速，接近多益聽力
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--only", nargs="*", help="只做這幾個字（單字和例句都做）")
+    args = ap.parse_args()
+
+    key = read_key()
+    lists = json.loads(WORDS.read_text(encoding="utf-8"))["lists"]
+    entries = {}
+    for name in lists:
+        for e in lists[name]:
+            entries.setdefault(e[0], e)          # TSL 和 BSL 重複的字只做一次
+    if args.only:
+        missing = [w for w in args.only if w not in entries]
+        if missing:
+            sys.exit(f"words.json 裡沒有：{', '.join(missing)}")
+        entries = {w: entries[w] for w in args.only}
+
+    jobs = []
+    for w, e in entries.items():
+        jobs.append((OUT / "w" / audio_name(w), w, args.word_rate))
+        jobs.append((OUT / "s" / audio_name(w), e[3], args.ex_rate))
+    (OUT / "w").mkdir(parents=True, exist_ok=True)
+    (OUT / "s").mkdir(parents=True, exist_ok=True)
+    TMP.mkdir(parents=True, exist_ok=True)
+    todo = [j for j in jobs if args.force or not j[0].exists()]
+    print(f"{len(jobs)} 段，要產生 {len(todo)}（聲音 {args.voice}）", flush=True)
+
+    def run(job):
+        path, text, rate = job
+        data = synthesize(key, text, args.voice, rate)
+        # 先寫到 public/ 外面再搬進去：中斷不會留下壞檔，wrangler dev 也不會看到一閃而過的暫存檔而當掉
+        tmp = TMP / (path.parent.name + "-" + path.name)
+        tmp.write_bytes(data)
+        tmp.replace(path)
+        return path
+
+    done = failed = 0
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        futures = [pool.submit(run, j) for j in todo]
+        for f in as_completed(futures):
+            try:
+                f.result()
+                done += 1
+            except Exception as e:                # 一個失敗不影響其他的；重跑會補做
+                failed += 1
+                print("失敗：", e, flush=True)
+            if (done + failed) % 500 == 0:
+                print(f"  {done + failed}/{len(todo)}", flush=True)
+    print(f"完成 {done}，失敗 {failed}", flush=True)
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

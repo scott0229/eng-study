@@ -335,7 +335,6 @@ header{display:flex;flex-direction:column;gap:14px}
         </svg>
         發音
       </button>
-      <button class="soundbtn" id="slow" type="button" aria-pressed="false" title="發音放慢">慢速</button>
     </div>
   </header>
 
@@ -433,7 +432,7 @@ header{display:flex;flex-direction:column;gap:14px}
     list:"ngsl",                                  // ngsl | tsl | bsl | all
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
-    sound:true, examples:true, slow:false,
+    sound:true, examples:true,
     weak:false,                                   // true＝常忘字：只練不熟過的字；false＝全部
     marks:{},                                     // 單字 -> {r:n,w:n,c:n}
     right:0, wrong:0,
@@ -451,7 +450,6 @@ header{display:flex;flex-direction:column;gap:14px}
         if(d.mode === "card" || d.mode === "listen") state.mode = d.mode;
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
-        if(typeof d.slow === "boolean") state.slow = d.slow;
         if(typeof d.weak === "boolean") state.weak = d.weak;
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         if(typeof d.right === "number") state.right = d.right;
@@ -465,7 +463,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{
       localStorage.setItem(KEY, JSON.stringify({
         list:state.list, mode:state.mode,
-        sound:state.sound, examples:state.examples, slow:state.slow, weak:state.weak,
+        sound:state.sound, examples:state.examples, weak:state.weak,
         marks:state.marks,
         right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase
       }));
@@ -482,54 +480,113 @@ header{display:flex;flex-direction:column;gap:14px}
   // 已熟：記得的次數比還沒消掉的不熟次數多。答對一次就算熟；答錯過的要多答對幾次
   function isKnown(w){ var m = mark(w); return (m.r || 0) > weakCount(m); }
 
-  /* ---------- 發音（瀏覽器內建的英文語音） ---------- */
-  var synth = window.speechSynthesis || null;
-  var enVoice = null;
-
-  function voiceTag(v){ return ((v.voiceURI || "") + " " + (v.name || "")).toLowerCase(); }
-
-  function scoreVoice(v){
-    var n = voiceTag(v), s = 0;
-    if(/^en[-_]us/i.test(v.lang)) s += 3;
-    else if(/^en[-_](gb|au|ca|ie|nz)/i.test(v.lang)) s += 1;
-    if(/premium/.test(n)) s += 6;
-    if(/enhanced/.test(n)) s += 5;
-    if(/neural|natural|online/.test(n)) s += 4;
-    if(/google/.test(n)) s += 3;
-    if(/siri/.test(n)) s += 3;
-    if(/samantha|ava|allison|aria|jenny|guy|zira|alex/.test(n)) s += 1;
-    if(/compact/.test(n)) s -= 6;
-    if(/eloquence|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/.test(n)) s -= 8;
-    // macOS／iOS 的特效語音
-    if(/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|fred|kathy|princess|deranged|hysterical/.test(n)) s -= 20;
-    if(v.localService === false) s += 1;
-    return s;
+  /* ---------- 發音 ----------
+     主要：播預先錄好的音檔（Google Cloud TTS en-US-Neural2-F，scripts/make_audio.py 產生），
+     每台裝置聽到的都一樣。單字在 /audio/w/，例句在 /audio/s/，檔名是單字每個字元的 Unicode 碼位，
+     例如 ice cream → 69-63-65-20-63-72-65-61-6d.mp3，跟 make_audio.py 的 audio_name() 一致。
+     用 Web Audio 播放（跟 jplt-study 一樣）：iPhone 上可以設成不受靜音開關影響，換卡時也能自動播。 */
+  function audioName(word){
+    return Array.from(word).map(function(c){ return c.codePointAt(0).toString(16); }).join("-") + ".mp3";
   }
 
-  function loadVoices(){
-    if(!synth) return;
+  var actx = null, outNode = null, bufferCache = {}, playing = null, speakSeq = 0;
+  var lastEnd = -Infinity;   // 上一個聲音在 actx 時間軸上結束的時間；換新的 actx 就重來
+
+  function ensureAudio(){
+    if(actx) return actx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
     try{
-      var vs = (synth.getVoices() || []).filter(function(v){ return /^en/i.test(v.lang); });
-      vs.sort(function(a,b){ return scoreVoice(b) - scoreVoice(a); });
-      enVoice = vs[0] || null;     // 自動挑分數最高的，不必自己選
+      // iPhone：讓發音跟影片一樣，不受靜音開關影響（Safari 17 起支援，舊版沒有就略過）
+      if(navigator.audioSession) navigator.audioSession.type = "playback";
     }catch(e){}
-  }
-  if(synth){
-    loadVoices();
-    try{ synth.addEventListener("voiceschanged", loadVoices); }catch(e){}
+    try{
+      actx = new AC();
+      lastEnd = -Infinity;
+      outNode = actx.createGain();
+      outNode.connect(actx.destination);
+      // iPhone 要在點擊當下真的播出聲音才算解鎖：播一個只有 1 個取樣的空白聲音
+      var blank = actx.createBuffer(1, 1, 22050);
+      var b = actx.createBufferSource();
+      b.buffer = blank; b.connect(actx.destination); b.start(0);
+    }catch(e){ actx = null; outNode = null; }
+    return actx;
   }
 
-  // force：聽音模式的題目、自己點的字一定要唸，不看「發音」開關
-  function speak(text, force){
-    if((!state.sound && !force) || !synth || !text) return;
+  // 解碼後的聲音很佔記憶體（3 秒約 0.3 MB），一直練下去手機會吃不消：只留最近用過的 60 段
+  var CACHE_MAX = 60, cacheOrder = [];
+  function loadBuffer(path, ctx){
+    if(!bufferCache[path]){
+      cacheOrder.push(path);
+      while(cacheOrder.length > CACHE_MAX) delete bufferCache[cacheOrder.shift()];
+      bufferCache[path] = fetch(path).then(function(res){
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        return res.arrayBuffer();
+      }).then(function(data){
+        return new Promise(function(resolve, reject){ ctx.decodeAudioData(data, resolve, reject); });
+      });
+      bufferCache[path].catch(function(){ delete bufferCache[path]; });   // 失敗的不要記住，下次再試
+    }
+    return bufferCache[path];
+  }
+
+  /* iPhone 主畫面 App 切到背景再回來，舊的 AudioContext 常常卡住（jplt-study 遇過），
+     所以離開畫面就關掉，下次點擊時重建一個新的。已解碼的音檔是綁在舊的 actx 上，一起丟掉。 */
+  function dropAudio(){
+    if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
+    if(actx){
+      try{ var c = actx.close(); if(c && c.catch) c.catch(function(){}); }catch(e){}
+    }
+    actx = null; outNode = null; bufferCache = {}; cacheOrder = [];
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden") dropAudio();
+  });
+  window.addEventListener("pagehide", dropAudio);
+
+  // 備用：音檔載不到時，用瀏覽器內建的英文語音
+  var synth = window.speechSynthesis || null;
+  function speakWithVoice(text){
+    if(!synth || !text) return;
     try{
       synth.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = enVoice ? enVoice.lang : "en-US";
-      if(enVoice) u.voice = enVoice;
-      u.rate = state.slow ? 0.7 : 0.95;
+      u.lang = "en-US";
       synth.speak(u);
     }catch(e){}
+  }
+
+  // word：要唸的單字；ex：true＝唸這個字的例句。force：聽音的題目、自己點的一定要唸，不看「發音」開關
+  function speak(word, force, ex){
+    if((!state.sound && !force) || !word) return;
+    var entry = BY_WORD[word];
+    var text = ex ? (entry && entry.ex) : word;
+    var path = "/audio/" + (ex ? "s/" : "w/") + audioName(word);
+    var my = ++speakSeq;
+    try{ if(synth) synth.cancel(); }catch(e){}
+    if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
+    // 來電、別的 App 搶走聲音：interrupted／closed 的直接換新的
+    if(actx && (actx.state === "interrupted" || actx.state === "closed")) dropAudio();
+    var ctx = ensureAudio();
+    if(!ctx){ speakWithVoice(text); return; }
+    if(ctx.state !== "running" && ctx.resume){    // 一定要在點擊當下呼叫
+      var r = ctx.resume();
+      if(r && r.catch) r.catch(function(){});
+    }
+    loadBuffer(path, ctx).then(function(buf){
+      if(my !== speakSeq || ctx !== actx) return; // 已經換下一個了，或音訊已經重建
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(outNode);
+      // 安靜一陣子之後，iPhone／藍牙耳機要一點時間叫醒聲音輸出，開頭會被吃掉：超過 1 秒沒出聲時先空 0.25 秒
+      var now = ctx.currentTime;
+      var when = now - lastEnd > 1 ? now + 0.25 : 0;
+      src.start(when);
+      lastEnd = Math.max(when, now) + buf.duration;
+      playing = src;
+    }, function(){
+      if(my === speakSeq && ctx === actx) speakWithVoice(text);   // 檔案不存在、網路斷：退回內建語音
+    });
   }
 
   /* ---------- 牌堆 ---------- */
@@ -581,6 +638,8 @@ header{display:flex;flex-direction:column;gap:14px}
     render();
     // 聽音：新題目自動唸一次。還沒點過畫面時瀏覽器不准出聲，等點喇叭再唸
     if(state.current && state.mode === "listen" && touched) speak(state.current.w, true);
+    // 字卡：先把這張的發音載好，翻牌時馬上出聲（音訊還沒啟動時跳過，等第一次點擊）
+    else if(state.current && actx && state.sound) loadBuffer("/audio/w/" + audioName(state.current.w), actx).catch(function(){});
   }
 
   /* ---------- 聽音：四個中文意思 ---------- */
@@ -641,7 +700,7 @@ header{display:flex;flex-direction:column;gap:14px}
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
     choices:$("choices"), controls:$("controls"), answer:$("answer"),
     mCard:$("mode-card"), mListen:$("mode-listen"),
-    gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), slow:$("slow"),
+    gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
     progress:$("progress"), weakCnt:$("weak-cnt"),
     weakList:$("weak-list"), weakHint:$("weak-hint"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"),
@@ -797,7 +856,6 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
-    el.slow.setAttribute("aria-pressed", state.slow ? "true" : "false");
     el.countVal.textContent = (state.wrong - state.wrongBase) + "/" + (state.right - state.rightBase + state.wrong - state.wrongBase);
   }
 
@@ -936,7 +994,7 @@ header{display:flex;flex-direction:column;gap:14px}
   el.ex.addEventListener("click", function(e){
     e.stopPropagation();
     if(!state.current) return;
-    speak(state.current.ex, true);
+    speak(state.current.w, true, true);
     el.ex.classList.add("lit");
     clearTimeout(litTimer);
     litTimer = setTimeout(function(){ el.ex.classList.remove("lit"); }, 450);
@@ -977,11 +1035,6 @@ header{display:flex;flex-direction:column;gap:14px}
     state.sound = !state.sound;
     save(); render();
     if(state.sound && state.revealed && state.current) speak(state.current.w);
-  });
-  el.slow.addEventListener("click", function(){
-    state.slow = !state.slow;
-    save(); render();
-    if(state.current) speak(state.current.w, true);   // 唸一次讓你聽速度
   });
 
   // 點字表（含「全部」）＝練那個字表的字，並離開常忘字

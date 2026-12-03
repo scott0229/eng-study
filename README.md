@@ -12,7 +12,6 @@
 - **聽音**：先唸單字，從四個中文意思選一個。
 - **已熟**：答對次數比還沒消掉的「不熟」次數多就算熟，之後不再出現；整個字表都熟了才全部拿出來複習。
 - **常忘字**：按「不熟」或往左滑的字會記在這裡，可以只練這些字。點一下可以從清單移除。
-- 發音用瀏覽器內建的英文語音（自動挑品質最好的美式英語），可以切換慢速。
 
 ## 架構
 
@@ -20,6 +19,23 @@
 - `public/words.json`：網頁用的單字資料，由 `scripts/build_words.py` 產生，不要手改。
 - `src/worker.js`：`POST /api/progress` 把熟練度存進 D1；`GET /api/version` 給網頁判斷要不要自動更新。
 - `migrations/`：D1 資料表。
+
+## 發音
+
+網頁播 `public/audio/` 的音檔（Google Cloud Text-to-Speech `en-US-Neural2-F`），所以 iPhone、Android、電腦聽到的都一樣，iPhone 開靜音也聽得到。找不到音檔時才退回瀏覽器內建的英文語音。
+
+- `public/audio/w/`：單字（語速 0.9）
+- `public/audio/s/`：每個字的例句（正常語速）
+- 檔名是單字每個字元的 Unicode 碼位，例如 ice cream → `69-63-65-20-63-72-65-61-6d.mp3`。
+
+新增或修改單字、例句後，重新產生缺的音檔：
+
+```
+python scripts/build_words.py
+python scripts/make_audio.py          # 只產生還沒有的；改了例句要加 --only 那個字 --force
+```
+
+需要 `.dev.vars` 裡有一行 `GOOGLE_TTS_KEY=...`（跟 jplt-study 同一把，只能用 Cloud Text-to-Speech API）。`.dev.vars` 不進 git。
 
 ## 單字資料
 
