@@ -678,7 +678,7 @@ header{display:flex;flex-direction:column;gap:14px}
     mCard:$("mode-card"), mListen:$("mode-listen"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
     weakCnt:$("weak-cnt"),
-    weakList:$("weak-list"), weakHint:$("weak-hint"), weakEmpty:$("weak-empty"),
+    weakTitle:$("weak-title"), weakList:$("weak-list"), weakHint:$("weak-hint"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"),
     resetCount:$("reset-count"), countVal:$("count-val")
   };
@@ -818,6 +818,8 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     list.sort(function(a,b){ return (b.w - a.w) || (a.r - b.r) || (a.i - b.i); });
 
+    // 標題跟單字表一樣寫出字表和字數：常忘字（全部 4 字）
+    el.weakTitle.textContent = "常忘字" + (list.length ? "（" + LIST_NAME[state.list] + " " + list.length + " 字）" : "");
     el.weakEmpty.hidden = list.length > 0;
     el.weakHint.hidden = !list.length;
     el.weakList.hidden = !list.length;
