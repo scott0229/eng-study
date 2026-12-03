@@ -157,13 +157,22 @@ header{display:flex;flex-direction:column;gap:14px}
   border:1px solid var(--rule-strong);
   border-radius:3px;
   display:flex;flex-direction:column;
-  padding:24px 18px 16px;
+  padding:24px 40px 16px;          /* 左右留位置給右邊的 >，單字維持置中 */
   cursor:pointer;
   user-select:none;
   box-shadow:0 1px 0 var(--rule);
   touch-action:manipulation;
 }
 .card:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
+/* 字卡右邊的 >：換下一題（還沒作答時＝跳過，不計分） */
+.card-next{
+  appearance:none;position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  width:2.4rem;height:3.4rem;padding:0;border:0;border-radius:6px;background:none;
+  display:grid;place-items:center;color:var(--ink-faint);cursor:pointer;
+  touch-action:manipulation;transition:color .12s,background .12s;
+}
+@media (hover:hover){.card-next:hover{color:var(--ink);background:var(--ai-wash)}}
+.card-next:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 .card-tag{
   position:absolute;top:11px;left:14px;
   font-size:.75rem;font-weight:500;letter-spacing:.03em;color:var(--ink-faint);
@@ -205,19 +214,6 @@ header{display:flex;flex-direction:column;gap:14px}
   text-align:center;
 }
 .answer .note,.answer .placeholder{font-size:.8rem;color:var(--ink-faint);max-width:40ch}
-
-.controls{display:flex;gap:8px;width:100%;max-width:440px;margin-top:10px}
-.btn{
-  appearance:none;flex:1;min-width:0;
-  font-family:inherit;font-size:.85rem;font-weight:500;
-  padding:.7em .8em;
-  border-radius:5px;cursor:pointer;
-  border:1px solid transparent;
-  transition:filter .12s;
-}
-@media (hover:hover){.btn:hover{filter:brightness(1.06)}}
-.btn:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
-.btn-primary{background:var(--ink);color:var(--paper)}
 
 /* ---- 聽音：先發音，從四個中文意思選一個 ---- */
 .choices{display:grid;grid-template-columns:1fr;gap:6px;width:100%;max-width:440px;margin-top:10px}
@@ -335,6 +331,11 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="stage">
     <div class="card" id="card" tabindex="0" role="button" aria-live="polite" aria-label="字卡，按一下顯示答案">
       <div class="card-tag" id="cardtag" hidden></div>
+      <button class="card-next" id="card-next" type="button" title="下一題" aria-label="下一題">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
       <div class="card-main">
         <div class="word" id="word">…</div>
         <div class="listen" id="listen" hidden>
@@ -357,7 +358,6 @@ header{display:flex;flex-direction:column;gap:14px}
 
     <div class="choices" id="choices" hidden></div>
 
-    <div class="controls" id="controls"></div>
     <button class="soundbtn" id="reset-count" type="button" title="答錯次數／總作答次數，點一下可歸零">
       測驗結果 <span class="count-val" id="count-val">0/0</span>
     </button>
@@ -643,7 +643,7 @@ header{display:flex;flex-direction:column;gap:14px}
     return shuffle(out);
   }
 
-  // 選了一個：對的變綠、錯的變紅，記進熟練度；答對自動下一題，答錯等按「下一題」
+  // 選了一個：對的變綠、錯的變紅，記進熟練度；答對自動下一題，答錯等按字卡右邊的 >
   function pick(c){
     if(!state.current || state.revealed) return;
     var ok = c.w === state.current.w;
@@ -674,7 +674,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var el = {
     card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
-    choices:$("choices"), controls:$("controls"), answer:$("answer"),
+    choices:$("choices"), cardNext:$("card-next"), answer:$("answer"),
     mCard:$("mode-card"), mListen:$("mode-listen"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
     weakCnt:$("weak-cnt"),
@@ -737,7 +737,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(!c){
       el.word.textContent = "—";
       el.word.className = "word";
-      el.cardtag.hidden = el.ipa.hidden = el.zh.hidden = el.cardex.hidden = true;
+      el.cardtag.hidden = el.ipa.hidden = el.zh.hidden = el.cardex.hidden = el.cardNext.hidden = true;
       el.answer.innerHTML = "";
       var p = document.createElement("div"); p.className = "placeholder";
       p.textContent = !LISTS.ngsl.length ? "載入單字中…"
@@ -748,6 +748,7 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     el.word.textContent = c.w;
     el.word.className = "word" + (c.w.length > 11 ? " long" : "");
+    el.cardNext.hidden = false;
 
     // 作答後卡片不變，只在選項上打勾：字卡一開始就顯示單字、音標、英文例句；
     // 聽音作答後把喇叭換成單字和音標。中文看選項就有，不另外顯示
@@ -783,19 +784,6 @@ header{display:flex;flex-direction:column;gap:14px}
       b.addEventListener("click", function(){ pick(c); });
       el.choices.appendChild(b);
     });
-  }
-
-  function renderControls(){
-    el.controls.innerHTML = "";
-    if(!state.current) return;
-    function btn(cls, text, fn){
-      var b = document.createElement("button");
-      b.className = "btn " + cls; b.type = "button"; b.textContent = text;
-      b.addEventListener("click", fn);
-      el.controls.appendChild(b);
-    }
-    // 答錯才出現「下一題」；答對會自動換題
-    if(state.revealed && state.picked !== state.current.w) btn("btn-primary", "下一題", nextCard);
   }
 
   function renderTop(){
@@ -865,7 +853,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   function render(){
-    renderTop(); renderPresets(); renderCard(); renderChoices(); renderControls(); renderWeak(); renderAll();
+    renderTop(); renderPresets(); renderCard(); renderChoices(); renderWeak(); renderAll();
   }
 
   /* ---------- 事件 ---------- */
@@ -875,6 +863,11 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.revealed) nextCard(); else speak(state.current.w, true);
   }
   el.card.addEventListener("click", tapCard);
+  // 右邊的 >：直接換下一題（答錯後用它繼續；還沒作答時＝跳過，不計分）
+  el.cardNext.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(state.current) nextCard();
+  });
   el.card.addEventListener("keydown", function(e){
     if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); tapCard(); }
   });
@@ -958,8 +951,9 @@ header{display:flex;flex-direction:column;gap:14px}
     if(e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
     if(tag === "INPUT" || tag === "TEXTAREA") return;
-    // 1–4 選答案，空白鍵 聽發音／下一題
+    // 1–4 選答案，空白鍵 聽發音／下一題，→ 下一題
     if(e.code === "Space"){ e.preventDefault(); tapCard(); }
+    else if(e.key === "ArrowRight" && state.current){ e.preventDefault(); nextCard(); }
     else if(/^[1-4]$/.test(e.key) && state.choices[+e.key - 1]){ e.preventDefault(); pick(state.choices[+e.key - 1]); }
   });
 
