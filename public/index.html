@@ -239,7 +239,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .choice .pos{color:var(--ink-faint)}
 .choice[data-state="right"]{border-color:var(--matcha);background:var(--matcha-wash);color:var(--matcha);box-shadow:inset 0 0 0 1px var(--matcha)}
 .choice[data-state="wrong"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu);box-shadow:inset 0 0 0 1px var(--shu)}
-.choice[data-state="dim"]{opacity:.4}
 .choice[data-state="right"]::after,
 .choice[data-state="wrong"]::after{
   position:absolute;right:.8em;top:50%;transform:translateY(-50%);
@@ -248,7 +247,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .choice[data-state="right"]::after{content:"\2713\FE0E"}
 .choice[data-state="wrong"]::after{content:"\2717\FE0E"}
 .choice[data-state]{cursor:default}
-.choice .cw{display:block;font-family:var(--f-word);font-weight:600;font-size:1.05rem}
 
 /* ---- 常忘字 ---- */
 .weak,.allcards{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--rule)}
@@ -776,18 +774,13 @@ header{display:flex;flex-direction:column;gap:14px}
     el.word.textContent = c.w;
     el.word.className = "word" + (c.w.length > 11 ? " long" : "");
 
-    el.cardtag.hidden = !state.revealed;
-    el.cardtag.textContent = LIST_NAME[c.list] + " #" + c.rank;
-    el.ipa.hidden = !state.revealed;
+    // 作答後卡片不變，只在選項上打勾：字卡一開始就顯示單字、音標、英文例句；
+    // 聽音作答後把喇叭換成單字和音標。中文看選項就有，不另外顯示
+    el.cardtag.hidden = el.zh.hidden = el.exz.hidden = true;
+    el.ipa.hidden = asking;
     el.ipa.textContent = c.ipa;
-    el.zh.hidden = !state.revealed;
-    fillZh(el.zh, c.zh);
-
-    // 例句：字卡模式出題時就顯示英文；聽音模式作答後才出現（例句裡有答案）
-    el.cardex.hidden = !state.examples || asking || !c.ex;
+    el.cardex.hidden = !state.examples || state.mode === "listen" || !c.ex;   // 聽音不放例句（例句裡有答案）
     fillExample(el.ex, c.ex, c.w);
-    el.exz.hidden = !state.revealed;
-    el.exz.textContent = c.exz;
 
     el.answer.innerHTML = "";
     if(state.reviewing && !state.weak){
@@ -804,11 +797,11 @@ header{display:flex;flex-direction:column;gap:14px}
     state.choices.forEach(function(c){
       var b = document.createElement("button");
       b.className = "choice"; b.type = "button";
+      // 作答後只標 ✓（正確答案）和 ✗（選錯的），版面不變
       if(state.revealed){
-        // 作答後每個選項都標上英文，順便多認幾個字
-        var cw = document.createElement("span"); cw.className = "cw"; cw.textContent = c.w;
-        b.appendChild(cw);
-        b.dataset.state = c.w === state.current.w ? "right" : (c.w === state.picked ? "wrong" : "dim");
+        if(c.w === state.current.w) b.dataset.state = "right";
+        else if(c.w === state.picked) b.dataset.state = "wrong";
+        else b.dataset.state = "done";
       }
       var z = document.createElement("span"); fillZh(z, c.zh);
       b.appendChild(z);
