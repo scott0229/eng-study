@@ -257,6 +257,15 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-item .wn,.weak-item .wy{font-size:.7rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;flex:none}
 .weak-item .wn{color:var(--shu)}
 .weak-item .wy{color:var(--matcha)}
+/* 最右邊的 ×：從常忘字移除（點列的其他地方是發音） */
+.weak-item .wdel{
+  appearance:none;flex:none;align-self:center;margin-left:.15em;
+  padding:.15em .45em;border:0;border-radius:4px;background:none;
+  font:inherit;font-size:1.15rem;line-height:1;color:var(--ink-faint);
+  cursor:pointer;touch-action:manipulation;transition:color .12s;
+}
+@media (hover:hover){.weak-item .wdel:hover{color:var(--shu)}}
+.weak-item .wdel:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 .weak-empty{margin:0;font-size:.8rem;color:var(--ink-faint)}
 .weak-hint{font-size:.88rem;color:var(--ink-faint)}
 
@@ -376,7 +385,7 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="weak" aria-labelledby="weak-title">
     <div class="weak-head">
       <h2 id="weak-title">常忘字</h2>
-      <span class="weak-hint" id="weak-hint" hidden>點擊單字可從清單移除</span>
+      <span class="weak-hint" id="weak-hint" hidden>點一下發音，按 × 移除</span>
     </div>
     <ol class="all-list" id="weak-list"></ol>
     <p class="weak-empty" id="weak-empty" hidden>還沒有不熟的字。選錯的字會記在這裡。</p>
@@ -834,13 +843,15 @@ header{display:flex;flex-direction:column;gap:14px}
     list.forEach(function(it, i){
       var li = document.createElement("li");
       li.className = "all-item weak-item"; li.dataset.word = it.c.w;   // 單字用一般顏色，不標紅
-      li.title = "點一下從清單移除";
+      li.title = "點一下發音";
       var no = document.createElement("span"); no.className = "an"; no.textContent = (i + 1) + ".";
       var k = document.createElement("span"); k.className = "aw"; k.textContent = it.c.w;
       var z = document.createElement("span"); z.className = "az"; z.textContent = it.c.zh;
       var n = document.createElement("span"); n.className = "wn"; n.textContent = "✗︎ " + it.w;   // ✗ 答錯次數
       var y = document.createElement("span"); y.className = "wy"; y.textContent = "✓︎ " + it.r;   // ✓ 答對次數
-      li.appendChild(no); li.appendChild(k); li.appendChild(z); li.appendChild(n); li.appendChild(y);
+      var x = document.createElement("button"); x.className = "wdel"; x.type = "button";
+      x.textContent = "×"; x.title = "從常忘字移除"; x.setAttribute("aria-label", "把 " + it.c.w + " 從常忘字移除");
+      li.appendChild(no); li.appendChild(k); li.appendChild(z); li.appendChild(n); li.appendChild(y); li.appendChild(x);
       frag.appendChild(li);
     });
     el.weakList.innerHTML = "";
@@ -909,10 +920,13 @@ header{display:flex;flex-direction:column;gap:14px}
   });
 
   // 常忘字：點一下確認後移除（之後再答錯會重新出現）
+  // 常忘字：點一列＝發音；點最右邊的 ×＝確認後從清單移除（之後再答錯會重新出現）
   el.weakList.addEventListener("click", function(e){
     var li = e.target.closest && e.target.closest(".weak-item");
     var k = li && li.dataset.word;
-    if(!k || !state.marks[k]) return;
+    if(!k) return;
+    if(!(e.target.closest && e.target.closest(".wdel"))){ speak(k, true); return; }
+    if(!state.marks[k]) return;
     if(!confirm("把「" + k + "」從常忘字移除？")) return;
     state.marks[k].c = state.marks[k].w || 0;
     if(state.weak) state.queue = state.queue.filter(function(c){ return c.w !== k; });
