@@ -257,15 +257,21 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-item .wn,.weak-item .wy{font-size:.7rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;flex:none}
 .weak-item .wn{color:var(--shu)}
 .weak-item .wy{color:var(--matcha)}
-/* 最右邊的 ×：從常忘字移除（點列的其他地方是發音） */
-.weak-item .wdel{
-  appearance:none;flex:none;align-self:center;margin-left:.15em;
-  padding:.15em .45em;border:0;border-radius:4px;background:none;
-  font:inherit;font-size:1.15rem;line-height:1;color:var(--ink-faint);
-  cursor:pointer;touch-action:manipulation;transition:color .12s;
+/* 常忘字往左滑：字列（.wrow）往左移，露出後面紅色的「刪除」；點一列其他地方是發音 */
+.all-item.weak-item{position:relative;display:block;padding:0;overflow:hidden}   /* 要蓋過後面 .all-item 的 flex 和 padding */
+.all-item.weak-item:active{opacity:1}
+.weak-item .wrow{
+  position:relative;z-index:1;display:flex;align-items:baseline;gap:.6em;
+  padding:.35em 0;background:var(--paper);
+  touch-action:pan-y;              /* 直向交給捲動，橫向給滑動 */
+  transition:transform .2s ease-out;
 }
-@media (hover:hover){.weak-item .wdel:hover{color:var(--shu)}}
-.weak-item .wdel:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
+.weak-item .wrow:active{opacity:.5}
+.weak-item .wdel{
+  position:absolute;top:0;right:0;bottom:0;width:72px;
+  appearance:none;border:0;background:var(--shu);color:#fff;
+  font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;
+}
 .weak-empty{margin:0;font-size:.8rem;color:var(--ink-faint)}
 .weak-hint{font-size:.88rem;color:var(--ink-faint)}
 
@@ -385,7 +391,7 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="weak" aria-labelledby="weak-title">
     <div class="weak-head">
       <h2 id="weak-title">常忘字</h2>
-      <span class="weak-hint" id="weak-hint" hidden>點一下發音，按 × 移除</span>
+      <span class="weak-hint" id="weak-hint" hidden>點一下發音，往左滑刪除</span>
     </div>
     <ol class="all-list" id="weak-list"></ol>
     <p class="weak-empty" id="weak-empty" hidden>還沒有不熟的字。選錯的字會記在這裡。</p>
@@ -849,13 +855,16 @@ header{display:flex;flex-direction:column;gap:14px}
       var z = document.createElement("span"); z.className = "az"; z.textContent = it.c.zh;
       var n = document.createElement("span"); n.className = "wn"; n.textContent = "✗︎ " + it.w;   // ✗ 答錯次數
       var y = document.createElement("span"); y.className = "wy"; y.textContent = "✓︎ " + it.r;   // ✓ 答對次數
+      var row = document.createElement("div"); row.className = "wrow";
+      row.appendChild(no); row.appendChild(k); row.appendChild(z); row.appendChild(n); row.appendChild(y);
       var x = document.createElement("button"); x.className = "wdel"; x.type = "button";
-      x.textContent = "×"; x.title = "從常忘字移除"; x.setAttribute("aria-label", "把 " + it.c.w + " 從常忘字移除");
-      li.appendChild(no); li.appendChild(k); li.appendChild(z); li.appendChild(n); li.appendChild(y); li.appendChild(x);
+      x.textContent = "刪除"; x.setAttribute("aria-label", "把 " + it.c.w + " 從常忘字刪除");
+      li.appendChild(x); li.appendChild(row);
       frag.appendChild(li);
     });
     el.weakList.innerHTML = "";
     el.weakList.appendChild(frag);
+    openRow = null;                       // 列都重建了，原本滑開的那一列也不在了
   }
 
   // 單字表：目前字表的全部單字。換字表或熟練度變了才重畫
@@ -920,17 +929,70 @@ header{display:flex;flex-direction:column;gap:14px}
   });
 
   // 常忘字：點一下確認後移除（之後再答錯會重新出現）
-  // 常忘字：點一列＝發音；點最右邊的 ×＝確認後從清單移除（之後再答錯會重新出現）
+  /* ---- 常忘字：往左滑出現「刪除」，點一列＝發音 ----
+     滑超過一半就停在打開（露出刪除），不到一半彈回。一次只開一列；點別的地方就收回。
+     按「刪除」直接移除（滑開＋按下已經是兩個動作，不再跳確認）。之後再答錯會重新出現。 */
+  var DEL_W = 72, swipe = null, openRow = null, swallowWeakClick = false;
+
+  function setRowX(row, x, animate){
+    row.style.transition = animate ? "" : "none";
+    row.style.transform = x ? "translateX(" + x + "px)" : "";
+  }
+  function closeOpenRow(){
+    if(openRow){ setRowX(openRow, 0, true); openRow = null; }
+  }
+
+  el.weakList.addEventListener("pointerdown", function(e){
+    swallowWeakClick = false;
+    var row = e.target.closest && e.target.closest(".wrow");
+    if(!row) return;
+    swipe = {row:row, id:e.pointerId, x:e.clientX, y:e.clientY, base:row === openRow ? -DEL_W : 0, dx:0, moved:false};
+  });
+  el.weakList.addEventListener("pointermove", function(e){
+    if(!swipe || e.pointerId !== swipe.id) return;
+    var dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+    if(!swipe.moved){
+      if(Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)){
+        swipe.moved = true;
+        try{ swipe.row.setPointerCapture(e.pointerId); }catch(err){}
+        if(openRow && openRow !== swipe.row) closeOpenRow();
+      }else if(Math.abs(dy) > 8){ swipe = null; return; }   // 在捲動頁面
+      else return;
+    }
+    swipe.dx = dx;
+    setRowX(swipe.row, Math.max(-DEL_W, Math.min(0, swipe.base + dx)), false);
+  });
+  function endSwipe(e){
+    if(!swipe || (e && e.pointerId !== swipe.id)) return;
+    var sw = swipe; swipe = null;
+    if(!sw.moved) return;                 // 單純點一下：交給 click
+    swallowWeakClick = true;              // 滑過之後的 click 不算點一下
+    var x = Math.max(-DEL_W, Math.min(0, sw.base + sw.dx));
+    if(x < -DEL_W / 2){ setRowX(sw.row, -DEL_W, true); openRow = sw.row; }
+    else{ setRowX(sw.row, 0, true); if(openRow === sw.row) openRow = null; }
+  }
+  el.weakList.addEventListener("pointerup", endSwipe);
+  el.weakList.addEventListener("pointercancel", endSwipe);
+
+  // 點常忘字以外的地方：收回滑開的那一列
+  document.addEventListener("pointerdown", function(e){
+    if(openRow && !(e.target.closest && e.target.closest(".weak-item") === openRow.parentNode)) closeOpenRow();
+  }, true);
+
   el.weakList.addEventListener("click", function(e){
+    if(swallowWeakClick){ swallowWeakClick = false; return; }
     var li = e.target.closest && e.target.closest(".weak-item");
     var k = li && li.dataset.word;
     if(!k) return;
-    if(!(e.target.closest && e.target.closest(".wdel"))){ speak(k, true); return; }
-    if(!state.marks[k]) return;
-    if(!confirm("把「" + k + "」從常忘字移除？")) return;
-    state.marks[k].c = state.marks[k].w || 0;
-    if(state.weak) state.queue = state.queue.filter(function(c){ return c.w !== k; });
-    save(); scheduleSync(); render();
+    if(e.target.closest(".wdel")){
+      if(!state.marks[k]) return;
+      state.marks[k].c = state.marks[k].w || 0;
+      if(state.weak) state.queue = state.queue.filter(function(c){ return c.w !== k; });
+      save(); scheduleSync(); render();
+      return;
+    }
+    if(openRow){ var was = openRow.parentNode === li; closeOpenRow(); if(was) return; }   // 點開著的那列＝收回
+    speak(k, true);
   });
 
   el.allList.addEventListener("click", function(e){
@@ -995,7 +1057,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 存到 D1（自動同步） ----------
      每個字的答對次數（r）送到 /api/progress，跟 D1 裡的共用紀錄合併後拿回來，所以電腦和手機看到同一份。
-     答錯次數（w、c，也就是常忘字）只存在這台裝置，不送到 D1（使用者 2026-12-03 指定）。
+     答錯次數（w、c，也就是常忘字）和測驗結果（✗／✓ 總數）只存在這台裝置，不送到 D1（使用者 2026-12-03／12-04 指定）。
      字表、模式、發音這些設定也只存在各裝置。
      合併規則：每個字的答對次數取較大的數字，所以合併不會讓紀錄變少。
      連不上時照常練習，下次連上自動合併。 */
@@ -1023,12 +1085,6 @@ header{display:flex;flex-direction:column;gap:14px}
         changed = true;
       }
     });
-    var rr = Math.max(state.right, num(remote && remote.right));
-    var rw = Math.max(state.wrong, num(remote && remote.wrong));
-    if(rr !== state.right || rw !== state.wrong){ state.right = rr; state.wrong = rw; changed = true; }
-    var br = Math.min(state.right, Math.max(state.rightBase, num(remote && remote.rightBase)));
-    var bw = Math.min(state.wrong, Math.max(state.wrongBase, num(remote && remote.wrongBase)));
-    if(br !== state.rightBase || bw !== state.wrongBase){ state.rightBase = br; state.wrongBase = bw; changed = true; }
     return changed;
   }
 
@@ -1041,7 +1097,7 @@ header{display:flex;flex-direction:column;gap:14px}
     fetch("/api/progress", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({marks:rightOnly(), right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase})
+      body:JSON.stringify({marks:rightOnly()})
     }).then(function(res){
       return res.ok ? res.json() : null;
     }).then(function(data){

@@ -1,17 +1,15 @@
 // 靜態網頁（public/）由 Workers Assets 直接回應；這裡只處理 /api/*。
 //
 // GET  /api/version   → {"id": 這次部署的版本號}，網頁用來判斷要不要自動重新整理。
-// POST /api/progress  → body {"marks":{"invoice":{"r":1}}, "right":n, "wrong":n}
+// POST /api/progress  → body {"marks":{"invoice":{"r":1}}}
 //                       跟 D1 裡的紀錄合併後回傳合併結果。
 //
 // 這是單人網站（跟 jplt-study 一樣）：整個網站共用一份紀錄（id = "shared"），不需要登入。
 // 代價是知道網址的人也能看到、改到這份紀錄。
 //
-// 每個字只存答對次數(r)。答錯次數（常忘字）只存在各裝置的瀏覽器，不進 D1（使用者 2026-12-03 指定）；
-// 舊資料或舊版網頁送來的 w、c 會被 clean() 丟掉。
-// 合併規則：每個字的 r 取較大值，總數也取較大值。
-// 所以送舊資料上來不會讓紀錄變少，電腦和手機各自練習後也能合在一起。
-// rightBase／wrongBase＝把「測驗結果」歸零當下的 right／wrong，同樣取較大值、不超過 right／wrong。
+// 每個字只存答對次數(r)。答錯次數（常忘字）和測驗結果（✗／✓ 總數）只存在各裝置的瀏覽器，
+// 不進 D1（使用者 2026-12-03／12-04 指定）；舊資料或舊版網頁送來的 w、c、right、wrong 會被 clean() 丟掉。
+// 合併規則：每個字的 r 取較大值，所以送舊資料上來不會讓紀錄變少，電腦和手機各自練習後也能合在一起。
 
 const SHARED_ID = "shared";
 // 單字：英文字母開頭，可含空白、連字號、撇號、重音字母（ice cream、e-book、o'clock、résumé）
@@ -63,7 +61,7 @@ async function progress(request, env, url) {
 }
 
 function empty() {
-  return { marks: {}, right: 0, wrong: 0, rightBase: 0, wrongBase: 0 };
+  return { marks: {} };
 }
 
 function count(x) {
@@ -82,18 +80,11 @@ function clean(body) {
     const r = count(m.r);
     if (r) out.marks[k] = { r };
   }
-  out.right = count(body.right);
-  out.wrong = count(body.wrong);
-  out.rightBase = Math.min(count(body.rightBase), out.right);
-  out.wrongBase = Math.min(count(body.wrongBase), out.wrong);
   return out;
 }
 
 function merge(stored, incoming) {
-  const merged = {
-    marks: { ...stored.marks },
-    right: stored.right, wrong: stored.wrong, rightBase: stored.rightBase, wrongBase: stored.wrongBase,
-  };
+  const merged = { marks: { ...stored.marks } };
   let changed = false;
   for (const [k, m] of Object.entries(incoming.marks)) {
     const a = merged.marks[k] || { r: 0 };
@@ -103,11 +94,6 @@ function merge(stored, incoming) {
       changed = true;
     }
   }
-  if (incoming.right > merged.right) { merged.right = incoming.right; changed = true; }
-  if (incoming.wrong > merged.wrong) { merged.wrong = incoming.wrong; changed = true; }
-  const rb = Math.min(merged.right, Math.max(merged.rightBase, incoming.rightBase));
-  const wb = Math.min(merged.wrong, Math.max(merged.wrongBase, incoming.wrongBase));
-  if (rb !== merged.rightBase || wb !== merged.wrongBase) { merged.rightBase = rb; merged.wrongBase = wb; changed = true; }
   return { merged, changed };
 }
 
