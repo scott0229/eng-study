@@ -283,7 +283,7 @@ header{display:flex;flex-direction:column;gap:14px}
   cursor:pointer;min-width:0;
 }
 .all-item:active{opacity:.5}
-.all-item .an{font-size:.85rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-width:var(--nw,1.6em);text-align:left;flex:none}   /* 編號靠左；欄寬剛好放得下最大的編號，單字才對得齊 */
+.all-item .an{font-size:.85rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-width:var(--nw,1.6em);text-align:left;flex:none;margin-right:-.2em}   /* 編號靠左；欄寬剛好放得下最大的編號，單字才對得齊 */
 .all-item .aw{font-family:var(--f-word);font-size:1.02rem;font-weight:600;flex:none}
 .all-item .az{font-size:.78rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .all-item[data-s="known"] .aw{color:var(--matcha)}
@@ -870,7 +870,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   // 編號欄的寬度：照最大編號的位數（加上句點），讓編號靠左又能對齊
   function numWidth(listEl, n){
-    listEl.style.setProperty("--nw", ((String(n).length + 1) * 0.6) + "em");
+    listEl.style.setProperty("--nw", ((String(n).length + 1) * 0.52) + "em");   // 「5228.」實測 2.5em
   }
 
   // 單字表：目前字表的全部單字。換字表或熟練度變了才重畫
