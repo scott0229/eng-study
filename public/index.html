@@ -430,7 +430,7 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="answer" id="answer"></div>
   </section>
 
-  <section class="weak" aria-labelledby="weak-title">
+  <section class="weak" id="weak-section" aria-labelledby="weak-title">
     <div class="weak-head">
       <h2 id="weak-title">加強複習</h2>
       <span class="weak-hint" id="weak-hint" hidden>點一下發音，往左滑刪除</span>
@@ -440,7 +440,7 @@ header{display:flex;flex-direction:column;gap:14px}
     <p class="weak-empty" id="weak-empty" hidden>還沒有不熟的字。選錯的字會記在這裡。</p>
   </section>
 
-  <section class="allcards" aria-labelledby="all-title">
+  <section class="allcards" id="all-section" aria-labelledby="all-title">
     <div class="weak-head">
       <h2 id="all-title">單字表</h2>
       <span class="all-legend"><span class="k">綠色</span>＝已熟　<span class="w">紅色</span>＝加強複習　點一下發音</span>
@@ -806,7 +806,7 @@ header{display:flex;flex-direction:column;gap:14px}
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
-    filters:$("filters"), cq:$("cq"), explain:$("explain"),
+    filters:$("filters"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
     weakCnt:$("weak-cnt"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakHint:$("weak-hint"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
@@ -971,6 +971,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
     el.filters.hidden = state.mode === "cloze";         // 克漏字不分字表，字表那一排先收起來
+    el.weakSection.hidden = el.allSection.hidden = state.mode === "cloze";   // 加強複習和單字表也跟克漏字無關
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
