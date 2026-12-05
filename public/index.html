@@ -260,8 +260,8 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
 .choice:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .choice .pos{color:var(--ink-faint)}
-.choice[data-state="right"]{border-color:var(--matcha);background:var(--matcha-wash);color:var(--matcha)}
-.choice[data-state="wrong"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu)}
+.choice[data-state="right"]{background:var(--matcha-wash);color:var(--matcha)}   /* 框線維持原本的顏色 */
+.choice[data-state="wrong"]{background:var(--shu-wash);color:var(--shu)}
 .choice[data-state="right"]::after,
 .choice[data-state="wrong"]::after{
   position:absolute;right:.8em;top:50%;transform:translateY(-50%);
