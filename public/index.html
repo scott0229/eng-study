@@ -835,7 +835,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var c = state.current;
     var asking = state.mode === "listen" && !state.revealed;   // 聽音還沒作答：只放喇叭
     var zhMode = state.mode === "zh";                            // 中→英：卡片放中文，選英文
-    el.card.setAttribute("aria-label", state.revealed ? "按一下到下一題" : (zhMode ? "選出這個意思的英文單字" : "按一下聽發音"));
+    el.card.setAttribute("aria-label", zhMode && !state.revealed ? "選出這個意思的英文單字" : "按一下聽發音");
     el.listen.hidden = !(asking && c);
     el.word.hidden = (asking && !!c) || zhMode;
     el.cq.hidden = true;
@@ -879,7 +879,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   // 克漏字：卡片中間放題目，空格作答後填入正確答案；選項下面顯示翻譯和解析
   function renderCloze(c){
-    el.card.setAttribute("aria-label", state.revealed ? "按一下到下一題" : "選出空格的答案");
+    el.card.setAttribute("aria-label", "選出空格的答案");
     el.word.hidden = el.ipa.hidden = el.zh.hidden = el.cardex.hidden = el.cardtag.hidden = el.listen.hidden = true;
     el.cardNext.hidden = el.cardPrev.hidden = false;
     el.cardPrev.disabled = !past.length || histPos === 0;
@@ -1008,10 +1008,16 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 事件 ---------- */
   // 點卡片：還沒作答＝聽發音（中→英不唸，會洩漏答案）；作答後＝下一題
+  // 點卡片：一律是聽發音，不會換下一題（換題用右邊的 >）。中→英作答前不唸（會洩漏答案）；克漏字沒有發音
   function tapCard(){
+    if(!state.current || state.current.cloze) return;
+    if(state.mode === "zh" && !state.revealed) return;
+    speak(state.current.w, true);
+  }
+  // 鍵盤：空白鍵／Enter 作答前是聽發音，作答後是下一題
+  function keyNext(){
     if(!state.current) return;
-    if(state.revealed) goNext();
-    else if(state.mode !== "zh" && !state.current.cloze) speak(state.current.w, true);
+    if(state.revealed) goNext(); else tapCard();
   }
   el.card.addEventListener("click", tapCard);
   // 右邊的 >：直接換下一題（答錯後用它繼續；還沒作答時＝跳過，不計分）
@@ -1024,7 +1030,7 @@ header{display:flex;flex-direction:column;gap:14px}
     goBack();
   });
   el.card.addEventListener("keydown", function(e){
-    if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); tapCard(); }
+    if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); keyNext(); }
   });
 
   // 點音標：重播單字；點例句：唸整句。都不會換下一題
@@ -1169,7 +1175,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var tag = (e.target && e.target.tagName) || "";
     if(tag === "INPUT" || tag === "TEXTAREA") return;
     // 1–4 選答案，空白鍵 聽發音／下一題，→ 下一題
-    if(e.code === "Space"){ e.preventDefault(); tapCard(); }
+    if(e.code === "Space"){ e.preventDefault(); keyNext(); }
     else if(e.key === "ArrowRight" && state.current){ e.preventDefault(); goNext(); }
     else if(e.key === "ArrowLeft"){ e.preventDefault(); goBack(); }
     else if(/^[1-4]$/.test(e.key) && state.choices[+e.key - 1]){ e.preventDefault(); pick(state.choices[+e.key - 1]); }
