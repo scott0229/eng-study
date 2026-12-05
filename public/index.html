@@ -217,6 +217,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card.is-cloze .card-main{min-height:0}
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
 .explain .ez{color:var(--ink);margin-bottom:4px}
+.explain .ep{font-weight:700;color:var(--ai)}   /* 解析開頭的「考點：……」 */
 .pos{
   font-family:var(--f-word);font-style:italic;font-weight:400;font-size:.85em;
   color:var(--shu);margin-right:.5em;   /* 詞性和後面的中文隔開一點 */
@@ -934,7 +935,10 @@ header{display:flex;flex-direction:column;gap:14px}
     el.explain.textContent = "";
     if(state.revealed){
       var z = document.createElement("div"); z.className = "ez"; z.textContent = c.zh;
-      var y = document.createElement("div"); y.textContent = c.why;
+      // 解析先講考點，再講怎麼選
+      var y = document.createElement("div");
+      if(c.point){ var pt = document.createElement("span"); pt.className = "ep"; pt.textContent = "考點：" + c.point + "。"; y.appendChild(pt); }
+      y.appendChild(document.createTextNode(c.why));
       el.explain.appendChild(z); el.explain.appendChild(y);
     }
     el.answer.innerHTML = "";
@@ -1344,7 +1348,7 @@ header{display:flex;flex-direction:column;gap:14px}
   render();
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
     CLOZE = (d && d.items || []).map(function(q){
-      return {cloze:true, id:q.id, q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:q.zh, why:q.why};
+      return {cloze:true, id:q.id, q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:q.zh, why:q.why, point:q.point || ""};
     });
   }).catch(function(){ CLOZE = []; });
   fetch("/words.json").then(function(res){

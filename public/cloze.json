@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的克漏字題。s 開頭是使用者自己出的題目，c 開頭是 Claude 寫的原創題。每題：q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，why＝解析。",
+  "note": "多益 Part 5 風格的克漏字題。s 開頭是使用者自己出的題目，c 開頭是 Claude 寫的原創題。每題：q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。",
   "items": [
     {
       "id": "s101",
@@ -12,7 +12,8 @@
       ],
       "a": 2,
       "zh": "瓊先生在團隊每週的會議上，總是提出有分析性的觀點。",
-      "why": "空格在冠詞 an 和名詞 view 之間，要放形容詞修飾名詞，選 analytic（分析的）。analysis 是名詞、analyze 是動詞、analytically 是副詞。"
+      "why": "空格在冠詞 an 和名詞 view 之間，要放形容詞修飾名詞，選 analytic（分析的）。analysis 是名詞、analyze 是動詞、analytically 是副詞。",
+      "point": "詞性——名詞前面要用形容詞"
     },
     {
       "id": "s102",
@@ -25,7 +26,8 @@
       ],
       "a": 0,
       "zh": "我們的會計軟體可以追蹤多種貨幣的發票、付款和債務。",
-      "why": "列舉三樣東西的句型是 A, B, and C，最後一項前面用 and。but 表示轉折；nor 要搭配否定句；also 是副詞，不能連接名詞。"
+      "why": "列舉三樣東西的句型是 A, B, and C，最後一項前面用 and。but 表示轉折；nor 要搭配否定句；also 是副詞，不能連接名詞。",
+      "point": "連接詞——列舉三項 A, B, and C"
     },
     {
       "id": "s103",
@@ -38,7 +40,8 @@
       ],
       "a": 2,
       "zh": "Nikko 飯店位置便利，離地鐵站走路五分鐘以內。",
-      "why": "is ------- located：be 動詞和過去分詞 located 中間要放副詞，修飾 located，選 conveniently（便利地）。convenient 是形容詞，convenience／conveniences 是名詞。"
+      "why": "is ------- located：be 動詞和過去分詞 located 中間要放副詞，修飾 located，選 conveniently（便利地）。convenient 是形容詞，convenience／conveniences 是名詞。",
+      "point": "詞性——修飾過去分詞要用副詞"
     },
     {
       "id": "s104",
@@ -51,7 +54,8 @@
       ],
       "a": 0,
       "zh": "說到柯林能不能準時完成專案，他的主管毫不懷疑。",
-      "why": "no 後面要接名詞，選 doubts。have no doubts 是「毫無疑問」。doubtful 是形容詞；doubtfully 和 doubtless 是副詞。"
+      "why": "no 後面要接名詞，選 doubts。have no doubts 是「毫無疑問」。doubtful 是形容詞；doubtfully 和 doubtless 是副詞。",
+      "point": "詞性——no 後面接名詞"
     },
     {
       "id": "s105",
@@ -64,7 +68,8 @@
       ],
       "a": 0,
       "zh": "所有員工的工時表最晚必須在每個月第三個工作天之前提交。",
-      "why": "by + 時間點＝「在……之前（截止）」，句尾的 at the latest（最晚）也在提示截止時間。toward 是「朝向」；within 後面接一段時間（within three days）；upon 是「一……就」。"
+      "why": "by + 時間點＝「在……之前（截止）」，句尾的 at the latest（最晚）也在提示截止時間。toward 是「朝向」；within 後面接一段時間（within three days）；upon 是「一……就」。",
+      "point": "介系詞——by + 截止時間"
     },
     {
       "id": "s106",
@@ -77,7 +82,8 @@
       ],
       "a": 1,
       "zh": "所有來賓（包括兒童）都必須隨時帶著有效的票券，並在被要求時出示。",
-      "why": "空格在冠詞 a 和名詞 ticket 之間，要放形容詞，選 valid（有效的）。validate 是動詞、validation 是名詞、validly 是副詞。"
+      "why": "空格在冠詞 a 和名詞 ticket 之間，要放形容詞，選 valid（有效的）。validate 是動詞、validation 是名詞、validly 是副詞。",
+      "point": "詞性——名詞前面要用形容詞"
     },
     {
       "id": "s107",
@@ -90,7 +96,8 @@
       ],
       "a": 0,
       "zh": "除非絕對必要，否則週末請不要聯絡我。",
-      "why": "absolutely necessary 是常見搭配，意思是「絕對必要」。general（一般的）、legal（合法的）、repeated（反覆的）放進句子都說不通。"
+      "why": "absolutely necessary 是常見搭配，意思是「絕對必要」。general（一般的）、legal（合法的）、repeated（反覆的）放進句子都說不通。",
+      "point": "單字搭配——absolutely + 形容詞"
     },
     {
       "id": "s108",
@@ -103,7 +110,8 @@
       ],
       "a": 1,
       "zh": "我們最新的產品可以在我們的網站上或當地的零售店找到。",
-      "why": "主詞 product offerings（產品）是「被找到」的，要用被動語態，選 can be found。can find 是主動；is found 的 is 跟複數主詞 offerings 不一致；found 單獨用時是主動的過去式。"
+      "why": "主詞 product offerings（產品）是「被找到」的，要用被動語態，選 can be found。can find 是主動；is found 的 is 跟複數主詞 offerings 不一致；found 單獨用時是主動的過去式。",
+      "point": "語態——被動語態（助動詞 + be + 過去分詞）"
     },
     {
       "id": "c001",
@@ -116,7 +124,8 @@
       ],
       "a": 2,
       "zh": "帕特爾女士以用分析的方式解決預算問題而聞名。",
-      "why": "空格在所有格 her 和名詞 approach 之間，要放形容詞修飾名詞，選 analytical（分析的）。analysis 是名詞、analyze 是動詞、analytically 是副詞。"
+      "why": "空格在所有格 her 和名詞 approach 之間，要放形容詞修飾名詞，選 analytical（分析的）。analysis 是名詞、analyze 是動詞、analytically 是副詞。",
+      "point": "詞性——名詞前面要用形容詞"
     },
     {
       "id": "c002",
@@ -129,7 +138,8 @@
       ],
       "a": 0,
       "zh": "新的訂房系統讓顧客可以在網路上訂房、改日期，以及申請延後退房。",
-      "why": "列舉三件事的句型是 A, B, and C，最後一項前面用 and。but 表示轉折；nor 要搭配否定句；also 是副詞，不能連接三個動詞。"
+      "why": "列舉三件事的句型是 A, B, and C，最後一項前面用 and。but 表示轉折；nor 要搭配否定句；also 是副詞，不能連接三個動詞。",
+      "point": "連接詞——列舉三項 A, B, and C"
     },
     {
       "id": "c003",
@@ -142,7 +152,8 @@
       ],
       "a": 2,
       "zh": "我們的新分公司位置很有策略性，靠近機場和幾家大型飯店。",
-      "why": "is ------- situated：be 動詞和過去分詞 situated 中間要放副詞，修飾 situated，選 strategically（策略性地）。strategic 是形容詞，strategy／strategies 是名詞。"
+      "why": "is ------- situated：be 動詞和過去分詞 situated 中間要放副詞，修飾 situated，選 strategically（策略性地）。strategic 是形容詞，strategy／strategies 是名詞。",
+      "point": "詞性——修飾過去分詞要用副詞"
     },
     {
       "id": "c004",
@@ -155,7 +166,8 @@
       ],
       "a": 0,
       "zh": "董事會審查提案後，對預估的成本沒有提出任何異議。",
-      "why": "no 後面要接名詞，選 objections（異議）。raise objections to sth. 是「對某事提出異議」。objectionable 是形容詞、objectionably 是副詞、objected 是動詞過去式。"
+      "why": "no 後面要接名詞，選 objections（異議）。raise objections to sth. 是「對某事提出異議」。objectionable 是形容詞、objectionably 是副詞、objected 是動詞過去式。",
+      "point": "詞性——no 後面接名詞"
     },
     {
       "id": "c005",
@@ -168,7 +180,8 @@
       ],
       "a": 1,
       "zh": "領導力工作坊的報名表必須在星期四中午之前交回。",
-      "why": "by + 時間點＝「在……之前（截止）」，用在交回、提交這種一次完成的動作。during 後面接一段期間（during the meeting）；within 後面接一段時間（within two days）；along 是「沿著」。"
+      "why": "by + 時間點＝「在……之前（截止）」，用在交回、提交這種一次完成的動作。during 後面接一段期間（during the meeting）；within 後面接一段時間（within two days）；along 是「沿著」。",
+      "point": "介系詞——by + 截止時間"
     },
     {
       "id": "c006",
@@ -181,7 +194,8 @@
       ],
       "a": 1,
       "zh": "只有經過授權的車輛可以停在倉庫後面的卸貨區。",
-      "why": "空格修飾名詞 vehicles，要放形容詞。車輛是「被授權」的，所以用過去分詞 authorized（經授權的）。authorizing 是主動的「授權別人的」，意思不對；authorize 是動詞、authorization 是名詞。"
+      "why": "空格修飾名詞 vehicles，要放形容詞。車輛是「被授權」的，所以用過去分詞 authorized（經授權的）。authorizing 是主動的「授權別人的」，意思不對；authorize 是動詞、authorization 是名詞。",
+      "point": "分詞形容詞——被動意思用過去分詞（-ed）"
     },
     {
       "id": "c007",
@@ -194,7 +208,8 @@
       ],
       "a": 0,
       "zh": "員工只有在絕對必要的時候才應該使用公司的車。",
-      "why": "absolutely essential／absolutely necessary 是常見搭配，意思是「絕對必要」。occasional（偶爾的）、careful（小心的）、previous（先前的）放進句子都說不通。"
+      "why": "absolutely essential／absolutely necessary 是常見搭配，意思是「絕對必要」。occasional（偶爾的）、careful（小心的）、previous（先前的）放進句子都說不通。",
+      "point": "單字搭配——absolutely + 形容詞"
     },
     {
       "id": "c008",
@@ -207,7 +222,8 @@
       ],
       "a": 1,
       "zh": "更新後的員工手冊從下週一起可以在共用資料夾裡取得。",
-      "why": "主詞 copies（手冊副本）是「被存取」的，要用被動語態，選 can be accessed。can access 是主動；is accessed 的 is 跟複數主詞 copies 不一致；accessed 單獨用時是主動的過去式。"
+      "why": "主詞 copies（手冊副本）是「被存取」的，要用被動語態，選 can be accessed。can access 是主動；is accessed 的 is 跟複數主詞 copies 不一致；accessed 單獨用時是主動的過去式。",
+      "point": "語態——被動語態（助動詞 + be + 過去分詞）"
     }
   ]
 }
