@@ -681,8 +681,14 @@ header{display:flex;flex-direction:column;gap:14px}
 
   // 一般模式只出還沒熟的字；整個字表都熟了才全部拿出來複習。不熟的字多放一張，會比較常出現
   function refill(){
-    if(state.mode === "cloze"){                 // 克漏字：先出還沒答對過的題目，全部答對才拿出來複習
-      var qs = CLOZE.filter(function(q){ var m = state.clozeMarks[q.id] || {}; return !((m.r || 0) > (m.w || 0)); });
+    if(state.mode === "cloze"){
+      if(state.weak){                           // 克漏字的加強複習：選錯過或按了愛心的題目
+        state.reviewing = false;
+        state.queue = shuffle(CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); }));
+        return;
+      }
+      // 克漏字：先出還沒答對過的題目，全部答對才拿出來複習
+      var qs = CLOZE.filter(function(q){ var m = state.clozeMarks[q.id] || {}; return !((m.r || 0) > weakCount(m)); });
       state.reviewing = !qs.length && CLOZE.length > 0;
       state.queue = shuffle((qs.length ? qs : CLOZE).slice());
       return;
@@ -802,8 +808,10 @@ header{display:flex;flex-direction:column;gap:14px}
   function record(ok){
     if(state.current.cloze){                    // 克漏字：記在題號底下，只存本機
       var cm = state.clozeMarks[state.current.id] || {r:0,w:0};
+      var wasInQ = inReview(cm);
       if(ok){ cm.r = (cm.r || 0) + 1; state.right++; }
       else  { cm.w = (cm.w || 0) + 1; state.wrong++; }
+      if(!ok && !wasInQ) cm.t = Date.now();
       state.clozeMarks[state.current.id] = cm;
       save();
       return;
@@ -880,7 +888,9 @@ header{display:flex;flex-direction:column;gap:14px}
       b.setAttribute("aria-pressed", state.weak ? "true" : "false");
     });
     // 加強複習的數量＝下面「加強複習」清單裡目前字表的字數
-    el.weakCnt.textContent = listWords().filter(function(c){ return inReview(state.marks[c.w]); }).length;
+    el.weakCnt.textContent = state.mode === "cloze"
+      ? CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); }).length
+      : listWords().filter(function(c){ return inReview(state.marks[c.w]); }).length;
   }
 
   function renderCard(){
@@ -940,7 +950,12 @@ header{display:flex;flex-direction:column;gap:14px}
   // 克漏字：卡片中間放題目，空格作答後填入正確答案；選項下面顯示翻譯和解析
   function renderCloze(c){
     el.card.setAttribute("aria-label", "選出空格的答案");
-    el.word.hidden = el.ipa.hidden = el.zh.hidden = el.cardtag.hidden = el.listen.hidden = el.cardHeart.hidden = true;
+    el.word.hidden = el.ipa.hidden = el.zh.hidden = el.cardtag.hidden = el.listen.hidden = true;
+    var onQ = inReview(state.clozeMarks[c.id]);
+    el.cardHeart.hidden = false;
+    el.cardHeart.setAttribute("aria-pressed", onQ ? "true" : "false");
+    el.cardHeart.title = onQ ? "已在加強複習，點一下移除" : "加入加強複習";
+    el.cardHeart.setAttribute("aria-label", el.cardHeart.title);
     el.cardex.hidden = !state.showZh;         // 按右上角的「中」才在卡片下方顯示整句翻譯
     el.cardZh.hidden = false;
     el.cardZh.setAttribute("aria-pressed", state.showZh ? "true" : "false");
@@ -1003,7 +1018,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
-    el.filters.hidden = state.mode === "cloze";         // 克漏字不分字表，字表那一排先收起來
+    // 克漏字不分字表：字表按鈕收起來，只留「加強複習」
+    Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-list]"), function(b){ b.hidden = state.mode === "cloze"; });
     el.weakSection.hidden = el.allSection.hidden = state.mode === "cloze";   // 加強複習和單字表也跟克漏字無關
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
@@ -1104,12 +1120,14 @@ header{display:flex;flex-direction:column;gap:14px}
   el.cardHeart.addEventListener("click", function(e){
     e.stopPropagation();
     var c = state.current;
-    if(!c || c.cloze) return;
-    var m = state.marks[c.w] || {r:0, w:0};
+    if(!c) return;
+    var store = c.cloze ? state.clozeMarks : state.marks;   // 克漏字記在題號底下，單字記在單字底下
+    var key = c.cloze ? c.id : c.w;
+    var m = store[key] || {r:0, w:0};
     if(inReview(m)){ m.c = m.w || 0; delete m.f; }   // 移除：跟清單往左滑刪除一樣
     else{ m.f = 1; m.t = Date.now(); }                 // 加入，記下加入的時間
-    state.marks[c.w] = m;
-    if(state.weak && !inReview(m)) state.queue = state.queue.filter(function(x){ return x.w !== c.w; });
+    store[key] = m;
+    if(state.weak && !inReview(m)) state.queue = state.queue.filter(function(x){ return x !== c; });
     save(); render();
   });
   el.cardPrev.addEventListener("click", function(e){
