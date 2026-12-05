@@ -250,7 +250,7 @@ header{display:flex;flex-direction:column;gap:14px}
   position:relative;
   appearance:none;
   font-family:var(--f-ui);font-size:.95rem;line-height:1.45;text-align:left;
-  padding:.6em 2.4em .6em .9em;
+  padding:.42em 2.4em .42em .9em;   /* 稍矮一點 */
   border:1px solid var(--rule-strong);border-radius:5px;
   background:var(--card);color:var(--ink);
   cursor:pointer;touch-action:manipulation;
@@ -901,6 +901,7 @@ header{display:flex;flex-direction:column;gap:14px}
     // 作答後卡片不變，只在選項上打勾：字卡一開始就顯示單字、音標、英文例句；
     // 聽音作答後把喇叭換成單字和音標。中文看選項就有，不另外顯示
     el.cardtag.hidden = el.exz.hidden = true;
+    el.ex.hidden = false;
     el.zh.hidden = !zhMode;
     el.zh.classList.toggle("big", zhMode);
     if(zhMode) fillZh(el.zh, c.zh);
@@ -920,7 +921,11 @@ header{display:flex;flex-direction:column;gap:14px}
   // 克漏字：卡片中間放題目，空格作答後填入正確答案；選項下面顯示翻譯和解析
   function renderCloze(c){
     el.card.setAttribute("aria-label", "選出空格的答案");
-    el.word.hidden = el.ipa.hidden = el.zh.hidden = el.cardex.hidden = el.cardtag.hidden = el.listen.hidden = el.cardHeart.hidden = true;
+    el.word.hidden = el.ipa.hidden = el.zh.hidden = el.cardtag.hidden = el.listen.hidden = el.cardHeart.hidden = true;
+    el.cardex.hidden = !state.revealed;       // 作答後在卡片下方放整句翻譯
+    el.ex.hidden = true;
+    el.exz.hidden = false;
+    el.exz.textContent = c.zh;
     el.cardNext.hidden = el.cardPrev.hidden = false;
     el.cardPrev.disabled = !past.length || histPos === 0;
     el.cq.hidden = false;
@@ -934,11 +939,10 @@ header{display:flex;flex-direction:column;gap:14px}
     el.explain.hidden = !state.revealed;
     el.explain.textContent = "";
     if(state.revealed){
-      // 第一行考點、第二行解析、最後是整句翻譯
+      // 第一行考點、第二行解析（整句翻譯放在卡片內下方）
       if(c.point){ var pt = document.createElement("div"); pt.className = "ep"; pt.textContent = "考點：" + c.point; el.explain.appendChild(pt); }
       var y = document.createElement("div"); y.className = "ez"; y.textContent = c.why;
-      var z = document.createElement("div"); z.textContent = c.zh;
-      el.explain.appendChild(y); el.explain.appendChild(z);
+      el.explain.appendChild(y);
     }
     el.answer.innerHTML = "";
     if(state.reviewing){
