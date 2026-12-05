@@ -1,0 +1,69 @@
+{
+  "note": "多益 Part 5 風格的原創克漏字題。每題：q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，why＝解析。",
+  "items": [
+    {
+      "id": "c001",
+      "q": "Ms. Patel is known for her ------- approach to solving budget problems.",
+      "opts": ["analysis", "analyze", "analytical", "analytically"],
+      "a": 2,
+      "zh": "帕特爾女士以用分析的方式解決預算問題而聞名。",
+      "why": "空格在所有格 her 和名詞 approach 之間，要放形容詞修飾名詞，選 analytical（分析的）。analysis 是名詞、analyze 是動詞、analytically 是副詞。"
+    },
+    {
+      "id": "c002",
+      "q": "The new booking system lets customers reserve rooms, change dates, ------- request a late checkout online.",
+      "opts": ["and", "but", "nor", "also"],
+      "a": 0,
+      "zh": "新的訂房系統讓顧客可以在網路上訂房、改日期，以及申請延後退房。",
+      "why": "列舉三件事的句型是 A, B, and C，最後一項前面用 and。but 表示轉折；nor 要搭配否定句；also 是副詞，不能連接三個動詞。"
+    },
+    {
+      "id": "c003",
+      "q": "Our new branch office is ------- situated near the airport and several major hotels.",
+      "opts": ["strategic", "strategy", "strategically", "strategies"],
+      "a": 2,
+      "zh": "我們的新分公司位置很有策略性，靠近機場和幾家大型飯店。",
+      "why": "is ------- situated：be 動詞和過去分詞 situated 中間要放副詞，修飾 situated，選 strategically（策略性地）。strategic 是形容詞，strategy／strategies 是名詞。"
+    },
+    {
+      "id": "c004",
+      "q": "After reviewing the proposal, the board raised no ------- to the projected costs.",
+      "opts": ["objections", "objectionable", "objectionably", "objected"],
+      "a": 0,
+      "zh": "董事會審查提案後，對預估的成本沒有提出任何異議。",
+      "why": "no 後面要接名詞，選 objections（異議）。raise objections to sth. 是「對某事提出異議」。objectionable 是形容詞、objectionably 是副詞、objected 是動詞過去式。"
+    },
+    {
+      "id": "c005",
+      "q": "Registration forms for the leadership workshop must be returned ------- noon on Thursday.",
+      "opts": ["during", "by", "within", "along"],
+      "a": 1,
+      "zh": "領導力工作坊的報名表必須在星期四中午之前交回。",
+      "why": "by + 時間點＝「在……之前（截止）」，用在交回、提交這種一次完成的動作。during 後面接一段期間（during the meeting）；within 後面接一段時間（within two days）；along 是「沿著」。"
+    },
+    {
+      "id": "c006",
+      "q": "Only ------- vehicles may be parked in the loading area behind the warehouse.",
+      "opts": ["authorize", "authorized", "authorization", "authorizing"],
+      "a": 1,
+      "zh": "只有經過授權的車輛可以停在倉庫後面的卸貨區。",
+      "why": "空格修飾名詞 vehicles，要放形容詞。車輛是「被授權」的，所以用過去分詞 authorized（經授權的）。authorizing 是主動的「授權別人的」，意思不對；authorize 是動詞、authorization 是名詞。"
+    },
+    {
+      "id": "c007",
+      "q": "Staff members should use the company car only when it is absolutely -------.",
+      "opts": ["essential", "occasional", "careful", "previous"],
+      "a": 0,
+      "zh": "員工只有在絕對必要的時候才應該使用公司的車。",
+      "why": "absolutely essential／absolutely necessary 是常見搭配，意思是「絕對必要」。occasional（偶爾的）、careful（小心的）、previous（先前的）放進句子都說不通。"
+    },
+    {
+      "id": "c008",
+      "q": "Copies of the updated employee handbook ------- in the shared folder starting next Monday.",
+      "opts": ["can access", "can be accessed", "is accessed", "accessed"],
+      "a": 1,
+      "zh": "更新後的員工手冊從下週一起可以在共用資料夾裡取得。",
+      "why": "主詞 copies（手冊副本）是「被存取」的，要用被動語態，選 can be accessed。can access 是主動；is accessed 的 is 跟複數主詞 copies 不一致；accessed 單獨用時是主動的過去式。"
+    }
+  ]
+}

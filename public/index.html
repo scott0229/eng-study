@@ -197,8 +197,13 @@ header{display:flex;flex-direction:column;gap:14px}
 .ipa{font-family:var(--f-ipa);font-size:1.05rem;color:var(--ink-soft);cursor:pointer}
 .zh{font-size:1.1rem;font-weight:500;line-height:1.5;color:var(--ink);max-width:30ch}
 .zh.big{font-size:1.55rem;line-height:1.45}                  /* 中→英：題目的中文 */
-.ex .blank{display:inline-block;min-width:4em;height:1em;border-bottom:1.5px solid var(--ai);vertical-align:baseline}
-.choice .cw{font-family:var(--f-word);font-size:1.1rem;font-weight:400}   /* 中→英：英文選項 */
+.blank{display:inline-block;min-width:4em;height:1em;border-bottom:1.5px solid var(--ai);vertical-align:baseline}
+.choice .cw{font-family:var(--f-word);font-size:1.1rem;font-weight:400}   /* 中→英、克漏字：英文選項 */
+/* 克漏字：題目句子放在卡片中間，空格作答後填入正確答案；解析放在選項下面 */
+.cq{font-family:var(--f-word);font-size:1.25rem;line-height:1.6;color:var(--ink);text-align:left;max-width:36ch}
+.cq .fill{color:var(--ai);font-weight:600}
+.explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink-soft)}
+.explain .ez{color:var(--ink);margin-bottom:4px}
 .pos{
   font-family:var(--f-word);font-style:italic;font-weight:400;font-size:.85em;
   color:var(--shu);margin-right:.5em;   /* 詞性和後面的中文隔開一點 */
@@ -314,6 +319,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <button id="mode-card" aria-pressed="true" title="看英文，從四個中文意思選一個">英→中</button>
         <button id="mode-zh" aria-pressed="false" title="看中文，從四個英文單字選一個">中→英</button>
         <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個">聽音</button>
+        <button id="mode-cloze" aria-pressed="false" title="多益 Part 5 克漏字：句子挖一個空，從四個選項選一個">克漏字</button>
       </div>
       <button class="gear" id="gear" type="button" aria-expanded="false" aria-controls="prefs" title="設定" aria-label="設定">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -342,7 +348,7 @@ header{display:flex;flex-direction:column;gap:14px}
     </div>
   </header>
 
-  <section class="filters">
+  <section class="filters" id="filters">
     <div class="filters-head">
       <div class="presets">
         <button id="list-all" data-list="all" aria-pressed="true" title="三個字表合在一起，重複的字只算一次">全部<span class="cnt">5228</span></button>
@@ -368,6 +374,7 @@ header{display:flex;flex-direction:column;gap:14px}
         </svg>
       </button>
       <div class="card-main">
+        <div class="cq" id="cq" hidden></div>
         <div class="word" id="word">…</div>
         <div class="listen" id="listen" hidden>
           <span class="listen-btn">
@@ -388,6 +395,7 @@ header{display:flex;flex-direction:column;gap:14px}
     </div>
 
     <div class="choices" id="choices" hidden></div>
+    <div class="explain" id="explain" hidden></div>
 
     <button class="soundbtn" id="reset-count" type="button" title="答錯次數／答對次數，點一下可歸零">
       <span class="count-x">&#x2717;&#xFE0E;</span><span class="count-val" id="count-wrong">0</span>
@@ -439,6 +447,9 @@ header{display:flex;flex-direction:column;gap:14px}
     });
   }
 
+  /* 克漏字題目：public/cloze.json（原創題）。每題變成 {cloze:true, id, q, opts, a, w:正確選項, zh, why} */
+  var CLOZE = [];
+
   /* ---------- 狀態 ---------- */
   var KEY = "eng-flashcards-v1";
 
@@ -449,6 +460,7 @@ header{display:flex;flex-direction:column;gap:14px}
     sound:true, examples:true,
     weak:false,                                   // true＝常忘字：只練不熟過的字；false＝全部
     marks:{},                                     // 單字 -> {r:n,w:n,c:n}
+    clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
     right:0, wrong:0,
     rightBase:0, wrongBase:0,                     // 把「測驗結果」歸零當下的 right／wrong
     queue:[], current:null, revealed:false, last:null, reviewing:false
@@ -460,11 +472,12 @@ header{display:flex;flex-direction:column;gap:14px}
       if(!raw) return;
       var d = JSON.parse(raw);
       if(d && typeof d === "object"){
-        if(d.mode === "card" || d.mode === "zh" || d.mode === "listen") state.mode = d.mode;
+        if(d.mode === "card" || d.mode === "zh" || d.mode === "listen" || d.mode === "cloze") state.mode = d.mode;
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
         if(typeof d.weak === "boolean") state.weak = d.weak;
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
+        if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
         if(typeof d.right === "number") state.right = d.right;
         if(typeof d.wrong === "number") state.wrong = d.wrong;
         if(typeof d.rightBase === "number") state.rightBase = Math.min(d.rightBase, state.right);
@@ -477,7 +490,7 @@ header{display:flex;flex-direction:column;gap:14px}
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode,
         sound:state.sound, examples:state.examples, weak:state.weak,
-        marks:state.marks,
+        marks:state.marks, clozeMarks:state.clozeMarks,
         right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase
       }));
     }catch(e){}
@@ -620,6 +633,12 @@ header{display:flex;flex-direction:column;gap:14px}
 
   // 一般模式只出還沒熟的字；整個字表都熟了才全部拿出來複習。不熟的字多放一張，會比較常出現
   function refill(){
+    if(state.mode === "cloze"){                 // 克漏字：先出還沒答對過的題目，全部答對才拿出來複習
+      var qs = CLOZE.filter(function(q){ var m = state.clozeMarks[q.id] || {}; return !((m.r || 0) > (m.w || 0)); });
+      state.reviewing = !qs.length && CLOZE.length > 0;
+      state.queue = shuffle((qs.length ? qs : CLOZE).slice());
+      return;
+    }
     var cards = state.weak ? weakWords() : listWords();
     state.reviewing = false;
     if(!state.weak){
@@ -683,12 +702,14 @@ header{display:flex;flex-direction:column;gap:14px}
     state.current = state.queue.shift() || null;
     state.revealed = false;
     state.picked = null;
-    state.choices = state.current ? makeChoices(state.current) : [];
+    state.choices = !state.current ? []
+      : state.current.cloze ? state.current.opts.map(function(t){ return {w:t}; })   // 克漏字：照 A–D 原本的順序
+      : makeChoices(state.current);
     render();
     // 聽音：新題目自動唸一次。還沒點過畫面時瀏覽器不准出聲，等點喇叭再唸
     if(state.current && state.mode === "listen" && touched) speak(state.current.w, true);
     // 字卡：先把這張的發音載好，作答時馬上出聲（音訊還沒啟動時跳過，等第一次點擊）
-    else if(state.current && actx && state.sound) loadBuffer("/audio/w/" + audioName(state.current.w), actx).catch(function(){});
+    else if(state.current && !state.current.cloze && actx && state.sound) loadBuffer("/audio/w/" + audioName(state.current.w), actx).catch(function(){});
   }
 
   /* ---------- 四選一（字卡、聽音都是） ---------- */
@@ -720,14 +741,23 @@ header{display:flex;flex-direction:column;gap:14px}
     state.revealed = true;
     record(ok);
     render();
-    // 英→中、中→英：作答後唸單字（看「發音」開關）；聽音：答錯再唸一次
-    if(state.mode !== "listen") speak(state.current.w);
+    // 英→中、中→英：作答後唸單字（看「發音」開關）；聽音：答錯再唸一次；克漏字不唸
+    if(state.current.cloze){}
+    else if(state.mode !== "listen") speak(state.current.w);
     else if(!ok) speak(state.current.w, true);
     if(ok) quizTimer = setTimeout(nextCard, 1200);
   }
 
   /* ---------- 計分 ---------- */
   function record(ok){
+    if(state.current.cloze){                    // 克漏字：記在題號底下，只存本機
+      var cm = state.clozeMarks[state.current.id] || {r:0,w:0};
+      if(ok){ cm.r = (cm.r || 0) + 1; state.right++; }
+      else  { cm.w = (cm.w || 0) + 1; state.wrong++; }
+      state.clozeMarks[state.current.id] = cm;
+      save();
+      return;
+    }
     var k = state.current.w;
     var m = state.marks[k] || {r:0,w:0};
     if(ok){ m.r = (m.r || 0) + 1; state.right++; }
@@ -744,7 +774,8 @@ header{display:flex;flex-direction:column;gap:14px}
     card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), answer:$("answer"),
-    mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"),
+    mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
+    filters:$("filters"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
     weakCnt:$("weak-cnt"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakHint:$("weak-hint"), weakEmpty:$("weak-empty"),
@@ -807,6 +838,9 @@ header{display:flex;flex-direction:column;gap:14px}
     el.card.setAttribute("aria-label", state.revealed ? "按一下到下一題" : (zhMode ? "選出這個意思的英文單字" : "按一下聽發音"));
     el.listen.hidden = !(asking && c);
     el.word.hidden = (asking && !!c) || zhMode;
+    el.cq.hidden = true;
+    el.explain.hidden = true;
+    if(c && c.cloze){ renderCloze(c); return; }
     if(!c){
       el.word.textContent = "—";
       el.word.className = "word";
@@ -843,6 +877,35 @@ header{display:flex;flex-direction:column;gap:14px}
     }
   }
 
+  // 克漏字：卡片中間放題目，空格作答後填入正確答案；選項下面顯示翻譯和解析
+  function renderCloze(c){
+    el.card.setAttribute("aria-label", state.revealed ? "按一下到下一題" : "選出空格的答案");
+    el.word.hidden = el.ipa.hidden = el.zh.hidden = el.cardex.hidden = el.cardtag.hidden = el.listen.hidden = true;
+    el.cardNext.hidden = el.cardPrev.hidden = false;
+    el.cardPrev.disabled = !past.length || histPos === 0;
+    el.cq.hidden = false;
+    el.cq.textContent = "";
+    var parts = c.q.split("-------");
+    el.cq.appendChild(document.createTextNode(parts[0]));
+    var b = document.createElement("span");
+    if(state.revealed){ b.className = "fill"; b.textContent = c.w; } else b.className = "blank";
+    el.cq.appendChild(b);
+    el.cq.appendChild(document.createTextNode(parts.slice(1).join("-------")));
+    el.explain.hidden = !state.revealed;
+    el.explain.textContent = "";
+    if(state.revealed){
+      var z = document.createElement("div"); z.className = "ez"; z.textContent = c.zh;
+      var y = document.createElement("div"); y.textContent = c.why;
+      el.explain.appendChild(z); el.explain.appendChild(y);
+    }
+    el.answer.innerHTML = "";
+    if(state.reviewing){
+      var n = document.createElement("div"); n.className = "note";
+      n.textContent = "克漏字題目都答對過了，現在是複習。";
+      el.answer.appendChild(n);
+    }
+  }
+
   function renderChoices(){
     el.choices.hidden = !state.current;
     el.choices.innerHTML = "";
@@ -857,7 +920,7 @@ header{display:flex;flex-direction:column;gap:14px}
         else b.dataset.state = "done";
       }
       var z = document.createElement("span");
-      if(state.mode === "zh"){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, c.zh);
+      if(state.mode === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, c.zh);
       b.appendChild(z);
       b.addEventListener("click", function(){ pick(c); });
       el.choices.appendChild(b);
@@ -870,6 +933,8 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
+    el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
+    el.filters.hidden = state.mode === "cloze";         // 克漏字不分字表，字表那一排先收起來
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
@@ -946,7 +1011,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function tapCard(){
     if(!state.current) return;
     if(state.revealed) goNext();
-    else if(state.mode !== "zh") speak(state.current.w, true);
+    else if(state.mode !== "zh" && !state.current.cloze) speak(state.current.w, true);
   }
   el.card.addEventListener("click", tapCard);
   // 右邊的 >：直接換下一題（答錯後用它繼續；還沒作答時＝跳過，不計分）
@@ -1084,10 +1149,11 @@ header{display:flex;flex-direction:column;gap:14px}
   function setMode(m){
     if(state.mode === m) return;
     clearHistory();
-    state.mode = m; save(); nextCard();
+    state.mode = m; save(); refill(); nextCard();
   }
   el.mCard.addEventListener("click", function(){ setMode("card"); });
   el.mZh.addEventListener("click", function(){ setMode("zh"); });
+  el.mCloze.addEventListener("click", function(){ setMode("cloze"); });
   el.mListen.addEventListener("click", function(){ setMode("listen"); });
 
   Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
@@ -1203,10 +1269,15 @@ header{display:flex;flex-direction:column;gap:14px}
   checkVersion(false);
   load();
   render();
+  var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
+    CLOZE = (d && d.items || []).map(function(q){
+      return {cloze:true, id:q.id, q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:q.zh, why:q.why};
+    });
+  }).catch(function(){ CLOZE = []; });
   fetch("/words.json").then(function(res){
     if(!res.ok) throw new Error("HTTP " + res.status);
     return res.json();
-  }).then(function(d){
+  }).then(function(d){ return clozeLoad.then(function(){ return d; }); }).then(function(d){
     LIST_IDS.forEach(function(l){ LISTS[l] = d.lists[l] || []; });
     indexWords();
     refill();
