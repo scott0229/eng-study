@@ -15,7 +15,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14182A">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-/* 版面跟 jplt-study 一樣：上面選單字表，中間一張字卡，下面是常忘字和單字表 */
+/* 版面跟 jplt-study 一樣：上面選單字表，中間一張字卡，下面是加強複習和單字表 */
 :root{
   --paper:#F2F3F0;
   --card:#FFFFFF;
@@ -257,16 +257,16 @@ header{display:flex;flex-direction:column;gap:14px}
 .choice[data-state="wrong"]::after{content:"\2717\FE0E"}
 .choice[data-state]{cursor:default}
 
-/* ---- 常忘字 ---- */
+/* ---- 加強複習 ---- */
 .weak,.allcards{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--rule)}
 .weak-head{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
 .weak-head h2{margin:0;font-size:.95rem;font-weight:700;color:var(--ink);letter-spacing:.02em}
-/* 常忘字：跟單字表一樣一列一個字（.all-list／.all-item），最右邊是不熟／記得次數；點一下從清單移除 */
+/* 加強複習：跟單字表一樣一列一個字（.all-list／.all-item），最右邊是不熟／記得次數；點一下從清單移除 */
 .weak-item .az{flex:1}
 .weak-item .wn,.weak-item .wy{font-size:.7rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;flex:none}
 .weak-item .wn{color:var(--shu)}
 .weak-item .wy{color:var(--matcha)}
-/* 常忘字往左滑：字列（.wrow）往左移，露出後面紅色的「刪除」；點一列其他地方是發音 */
+/* 加強複習往左滑：字列（.wrow）往左移，露出後面紅色的「刪除」；點一列其他地方是發音 */
 .all-item.weak-item{position:relative;display:block;padding:0;overflow:hidden}   /* 要蓋過後面 .all-item 的 flex 和 padding */
 .all-item.weak-item:active{opacity:1}
 .weak-item .wrow{
@@ -355,7 +355,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <button id="list-ngsl" data-list="ngsl" aria-pressed="false" title="New General Service List 1.2：一般英文最常用的 2809 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NGSL<span class="cnt">2809</span></button>
         <button id="list-tsl" data-list="tsl" aria-pressed="false" title="TOEIC Service List 1.2：多益常考、NGSL 沒有的 1250 字（Browne &amp; Culligan，CC BY-SA 4.0）">TSL<span class="cnt">1250</span></button>
         <button id="list-bsl" data-list="bsl" aria-pressed="false" title="Business Service List 1.2：商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL（Browne &amp; Culligan，CC BY-SA 4.0）">BSL<span class="cnt">1744</span></button>
-        <button data-preset="weak" title="只練下面「常忘字」清單裡的字">常忘字<span class="cnt" id="weak-cnt">0</span></button>
+        <button data-preset="weak" title="只練下面「加強複習」清單裡的字">加強複習<span class="cnt" id="weak-cnt">0</span></button>
       </div>
     </div>
   </section>
@@ -407,7 +407,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   <section class="weak" aria-labelledby="weak-title">
     <div class="weak-head">
-      <h2 id="weak-title">常忘字</h2>
+      <h2 id="weak-title">加強複習</h2>
       <span class="weak-hint" id="weak-hint" hidden>點一下發音，往左滑刪除</span>
     </div>
     <ol class="all-list" id="weak-list"></ol>
@@ -417,7 +417,7 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="allcards" aria-labelledby="all-title">
     <div class="weak-head">
       <h2 id="all-title">單字表</h2>
-      <span class="all-legend"><span class="k">綠色</span>＝已熟　<span class="w">紅色</span>＝常忘字　點一下發音</span>
+      <span class="all-legend"><span class="k">綠色</span>＝已熟　<span class="w">紅色</span>＝加強複習　點一下發音</span>
     </div>
     <ol class="all-list" id="all-list"></ol>
   </section>
@@ -458,7 +458,7 @@ header{display:flex;flex-direction:column;gap:14px}
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true,
-    weak:false,                                   // true＝常忘字：只練不熟過的字；false＝全部
+    weak:false,                                   // true＝加強複習：只練不熟過的字；false＝全部
     marks:{},                                     // 單字 -> {r:n,w:n,c:n}
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
     right:0, wrong:0,
@@ -499,7 +499,7 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 熟練度 ---------- */
   function mark(w){ return state.marks[w] || {r:0,w:0}; }
 
-  /* 常忘字裡點掉的字：不把 w 歸零（同步時兩邊取較大值，歸零會被 D1 的舊數字蓋回來），
+  /* 加強複習裡點掉的字：不把 w 歸零（同步時兩邊取較大值，歸零會被 D1 的舊數字蓋回來），
      而是記下當時的 w 到 c。只看 w − c，之後再答錯就會重新出現。 */
   function weakCount(m){ return m ? Math.max(0, (m.w || 0) - (m.c || 0)) : 0; }
 
@@ -662,7 +662,7 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 上一題：看之前答過的題目 ----------
      每答完一題、換下一題時，把那一題（題目、選項、選了哪個）存進 past。
      按 < 往回看（只能看，不能重答），按 > 往後；回到最後就接回原本正在做的那一題。
-     換字表、換模式、切常忘字時清空，因為舊題目的選項樣式跟新模式不一樣。 */
+     換字表、換模式、切加強複習時清空，因為舊題目的選項樣式跟新模式不一樣。 */
   var past = [], histPos = -1, liveSnap = null, HIST_MAX = 50;
 
   function snap(){ return {current:state.current, choices:state.choices, picked:state.picked, revealed:state.revealed}; }
@@ -827,7 +827,7 @@ header{display:flex;flex-direction:column;gap:14px}
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
       b.setAttribute("aria-pressed", state.weak ? "true" : "false");
     });
-    // 常忘字的數量＝下面「常忘字」清單裡目前字表的字數
+    // 加強複習的數量＝下面「加強複習」清單裡目前字表的字數
     el.weakCnt.textContent = listWords().filter(function(c){ return weakCount(mark(c.w)) > 0; }).length;
   }
 
@@ -848,7 +848,7 @@ header{display:flex;flex-direction:column;gap:14px}
       el.answer.innerHTML = "";
       var p = document.createElement("div"); p.className = "placeholder";
       p.textContent = !LISTS.ngsl.length ? "載入單字中…"
-        : state.weak ? "還沒有常忘字。練習時選錯的字會加進來"
+        : state.weak ? "還沒有加強複習。練習時選錯的字會加進來"
         : "沒有可以練習的字";
       el.answer.appendChild(p);
       return;
@@ -951,8 +951,8 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     list.sort(function(a,b){ return (b.w - a.w) || (a.r - b.r) || (a.i - b.i); });
 
-    // 標題跟單字表一樣寫出字表和字數：常忘字（全部 4 字）
-    el.weakTitle.textContent = "常忘字" + (list.length ? "（" + LIST_NAME[state.list] + " " + list.length + " 字）" : "");
+    // 標題跟單字表一樣寫出字表和字數：加強複習（全部 4 字）
+    el.weakTitle.textContent = "加強複習" + (list.length ? "（" + LIST_NAME[state.list] + " " + list.length + " 字）" : "");
     el.weakEmpty.hidden = list.length > 0;
     el.weakHint.hidden = !list.length;
     el.weakList.hidden = !list.length;
@@ -969,7 +969,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var row = document.createElement("div"); row.className = "wrow";
       row.appendChild(no); row.appendChild(k); row.appendChild(z); row.appendChild(n); row.appendChild(y);
       var x = document.createElement("button"); x.className = "wdel"; x.type = "button";
-      x.textContent = "刪除"; x.setAttribute("aria-label", "把 " + it.c.w + " 從常忘字刪除");
+      x.textContent = "刪除"; x.setAttribute("aria-label", "把 " + it.c.w + " 從加強複習刪除");
       li.appendChild(x); li.appendChild(row);
       frag.appendChild(li);
     });
@@ -1049,8 +1049,8 @@ header{display:flex;flex-direction:column;gap:14px}
     litTimer = setTimeout(function(){ el.ex.classList.remove("lit"); }, 450);
   });
 
-  // 常忘字：點一下確認後移除（之後再答錯會重新出現）
-  /* ---- 常忘字：往左滑出現「刪除」，點一列＝發音 ----
+  // 加強複習：點一下確認後移除（之後再答錯會重新出現）
+  /* ---- 加強複習：往左滑出現「刪除」，點一列＝發音 ----
      滑超過一半就停在打開（露出刪除），不到一半彈回。一次只開一列；點別的地方就收回。
      按「刪除」直接移除（滑開＋按下已經是兩個動作，不再跳確認）。之後再答錯會重新出現。 */
   var DEL_W = 72, swipe = null, openRow = null, swallowWeakClick = false;
@@ -1095,7 +1095,7 @@ header{display:flex;flex-direction:column;gap:14px}
   el.weakList.addEventListener("pointerup", endSwipe);
   el.weakList.addEventListener("pointercancel", endSwipe);
 
-  // 點常忘字以外的地方：收回滑開的那一列
+  // 點加強複習以外的地方：收回滑開的那一列
   document.addEventListener("pointerdown", function(e){
     if(openRow && !(e.target.closest && e.target.closest(".weak-item") === openRow.parentNode)) closeOpenRow();
   }, true);
@@ -1142,7 +1142,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.sound && state.revealed && state.current) speak(state.current.w);
   });
 
-  // 點字表（含「全部」）＝練那個字表的字，並離開常忘字
+  // 點字表（含「全部」）＝練那個字表的字，並離開加強複習
   function setList(l){
     if(state.list === l && !state.weak) return;
     clearHistory();
@@ -1165,7 +1165,7 @@ header{display:flex;flex-direction:column;gap:14px}
   Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
     b.addEventListener("click", function(){
       clearHistory();
-      state.weak = !state.weak;    // 常忘字：只練目前字表裡不熟過的字，再點一次回到整個字表
+      state.weak = !state.weak;    // 加強複習：只練目前字表裡不熟過的字，再點一次回到整個字表
       save(); refill(); nextCard();
     });
   });
@@ -1183,7 +1183,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 存到 D1（自動同步） ----------
      每個字的答對次數（r）送到 /api/progress，跟 D1 裡的共用紀錄合併後拿回來，所以電腦和手機看到同一份。
-     答錯次數（w、c，也就是常忘字）和測驗結果（✗／✓ 總數）只存在這台裝置，不送到 D1（使用者 2026-12-03／12-04 指定）。
+     答錯次數（w、c，也就是加強複習）和測驗結果（✗／✓ 總數）只存在這台裝置，不送到 D1（使用者 2026-12-03／12-04 指定）。
      字表、模式、發音這些設定也只存在各裝置。
      合併規則：每個字的答對次數取較大的數字，所以合併不會讓紀錄變少。
      連不上時照常練習，下次連上自動合併。 */
