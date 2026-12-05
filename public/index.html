@@ -217,7 +217,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card.is-cloze .card-main{min-height:0}
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
 .explain .ez{color:var(--ink);margin-bottom:4px}
-.explain .ep{font-weight:700;color:var(--ai)}   /* 解析開頭的「考點：……」 */
+.explain .ep{margin-bottom:4px}   /* 第一行「考點：……」，一般字色、不加粗 */
 .pos{
   font-family:var(--f-word);font-style:italic;font-weight:400;font-size:.85em;
   color:var(--shu);margin-right:.5em;   /* 詞性和後面的中文隔開一點 */
@@ -934,12 +934,11 @@ header{display:flex;flex-direction:column;gap:14px}
     el.explain.hidden = !state.revealed;
     el.explain.textContent = "";
     if(state.revealed){
-      var z = document.createElement("div"); z.className = "ez"; z.textContent = c.zh;
-      // 解析先講考點，再講怎麼選
-      var y = document.createElement("div");
-      if(c.point){ var pt = document.createElement("span"); pt.className = "ep"; pt.textContent = "考點：" + c.point + "。"; y.appendChild(pt); }
-      y.appendChild(document.createTextNode(c.why));
-      el.explain.appendChild(z); el.explain.appendChild(y);
+      // 第一行考點、第二行解析、最後是整句翻譯
+      if(c.point){ var pt = document.createElement("div"); pt.className = "ep"; pt.textContent = "考點：" + c.point; el.explain.appendChild(pt); }
+      var y = document.createElement("div"); y.className = "ez"; y.textContent = c.why;
+      var z = document.createElement("div"); z.textContent = c.zh;
+      el.explain.appendChild(y); el.explain.appendChild(z);
     }
     el.answer.innerHTML = "";
     if(state.reviewing){
