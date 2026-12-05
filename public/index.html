@@ -774,7 +774,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.current.cloze){}
     else if(state.mode !== "listen") speak(state.current.w);
     else if(!ok) speak(state.current.w, true);
-    if(ok) quizTimer = setTimeout(nextCard, 1200);
+    if(ok && !state.current.cloze) quizTimer = setTimeout(nextCard, 1200);   // 克漏字答對也停著，讓你看解析，按 > 再換題
   }
 
   /* ---------- 計分 ---------- */
