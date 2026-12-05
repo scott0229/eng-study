@@ -173,15 +173,15 @@ header{display:flex;flex-direction:column;gap:14px}
 .card:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
 /* 字卡右邊的 >：換下一題（還沒作答時＝跳過，不計分） */
 .card-next{
-  appearance:none;position:absolute;right:4px;top:50%;transform:translateY(-50%);
-  width:2.4rem;height:3.4rem;padding:0;border:0;border-radius:6px;background:none;
+  appearance:none;position:absolute;right:0;top:50%;transform:translateY(-50%);   /* 貼近卡片邊緣 */
+  width:2.1rem;height:3.4rem;padding:0;border:0;border-radius:6px;background:none;
   display:grid;place-items:center;color:var(--ink-faint);cursor:pointer;
   touch-action:manipulation;transition:color .12s;
 }
 @media (hover:hover){.card-next:hover{color:var(--ink)}}   /* 滑過只變深，不加底色 */
 .card-next:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 字卡左邊的 <：回到上一題，看當時的作答結果（只能看，不能重答） */
-.card-next.prev{right:auto;left:4px}
+.card-next.prev{right:auto;left:0}
 /* 左上角的愛心：空心＝不在加強複習，實心＝在加強複習；點一下切換 */
 .card-heart{
   appearance:none;position:absolute;top:8px;left:8px;z-index:1;
