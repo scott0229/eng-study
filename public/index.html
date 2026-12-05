@@ -747,7 +747,7 @@ header{display:flex;flex-direction:column;gap:14px}
         }
       });
     }
-    take(state.weak ? weakWords() : listWords());
+    take((state.weak ? weakWords() : listWords()).slice());   // 複製一份再洗牌：listWords() 就是字表本身，直接洗會把字表順序打亂
     take(ENTRIES[c.list].slice());
     return shuffle(out);
   }
