@@ -30,6 +30,7 @@
   --shu-wash:#F7E6E1;
   --ai-wash:#E4EAF4;
   --matcha-wash:#E6EEE2;
+  --matcha-strong:#3D6A33;   /* 答對選項的字：比 --matcha 清楚 */
 
   --f-word:"Source Serif 4",Georgia,"Times New Roman",serif;
   --f-ipa:"Source Serif 4","Segoe UI","Lucida Sans Unicode","Arial Unicode MS",serif;
@@ -50,6 +51,7 @@
     --shu-wash:#36242A;
     --ai-wash:#1E2A45;
     --matcha-wash:#24322A;
+    --matcha-strong:#B9E8A4;
     color-scheme:dark;
   }
 }
@@ -260,7 +262,7 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
 .choice:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .choice .pos{color:var(--ink-faint)}
-.choice[data-state="right"]{background:var(--matcha-wash);color:var(--matcha)}   /* 框線維持原本的顏色 */
+.choice[data-state="right"]{background:var(--matcha-wash);color:var(--matcha-strong)}   /* 框線維持原本的顏色 */
 .choice[data-state="wrong"]{background:var(--shu-wash);color:var(--shu)}
 .choice[data-state="right"]::after,
 .choice[data-state="wrong"]::after{
