@@ -294,6 +294,15 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 .weak-empty{margin:0;font-size:.8rem;color:var(--ink-faint)}
 .weak-hint{font-size:.88rem;color:var(--ink-faint)}
+/* 加強複習標題列最右邊的「全部刪除」 */
+.weak-clear{
+  appearance:none;margin-left:auto;align-self:center;
+  border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);
+  color:var(--ink-soft);font-family:inherit;font-size:.8rem;padding:.25em .7em;cursor:pointer;
+  transition:border-color .12s,color .12s;
+}
+@media (hover:hover){.weak-clear:hover{border-color:var(--shu);color:var(--shu)}}
+.weak-clear:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 
 /* ---- 單字表：目前字表的全部單字，點一下發音 ---- */
 .all-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0 18px}
@@ -425,6 +434,7 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="weak-head">
       <h2 id="weak-title">加強複習</h2>
       <span class="weak-hint" id="weak-hint" hidden>點一下發音，往左滑刪除</span>
+      <button class="weak-clear" id="weak-clear" type="button" hidden>全部刪除</button>
     </div>
     <ol class="all-list" id="weak-list"></ol>
     <p class="weak-empty" id="weak-empty" hidden>還沒有不熟的字。選錯的字會記在這裡。</p>
@@ -799,7 +809,7 @@ header{display:flex;flex-direction:column;gap:14px}
     filters:$("filters"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
     weakCnt:$("weak-cnt"),
-    weakTitle:$("weak-title"), weakList:$("weak-list"), weakHint:$("weak-hint"), weakEmpty:$("weak-empty"),
+    weakTitle:$("weak-title"), weakList:$("weak-list"), weakHint:$("weak-hint"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right")
   };
@@ -981,6 +991,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.weakTitle.textContent = "加強複習" + (list.length ? "（" + LIST_NAME[state.list] + " " + list.length + " 字）" : "");
     el.weakEmpty.hidden = list.length > 0;
     el.weakHint.hidden = !list.length;
+    el.weakClear.hidden = !list.length;
     el.weakList.hidden = !list.length;
     var frag = document.createDocumentFragment();
     list.forEach(function(it, i){
@@ -1152,6 +1163,20 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     if(openRow){ var was = openRow.parentNode === li; closeOpenRow(); if(was) return; }   // 點開著的那列＝收回
     speak(k, true);
+  });
+
+  // 全部刪除：清掉目前字表在加強複習裡的字（先確認）。跟往左滑刪除一樣，之後再答錯會重新加進來
+  el.weakClear.addEventListener("click", function(){
+    var ws = listWords().filter(function(c){ return inReview(state.marks[c.w]); });
+    if(!ws.length) return;
+    if(!confirm("要把加強複習的 " + ws.length + " 個字全部刪除嗎？")) return;
+    ws.forEach(function(c){
+      var m = state.marks[c.w];
+      m.c = m.w || 0;
+      delete m.f;
+    });
+    save();
+    if(state.weak){ state.queue = []; nextCard(); } else render();
   });
 
   el.allList.addEventListener("click", function(e){
