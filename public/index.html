@@ -193,6 +193,16 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-heart[aria-pressed="true"]{color:var(--shu)}
 .card-heart[aria-pressed="true"] svg{fill:currentColor}
 .card-heart:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
+/* 克漏字右上角的「中」：點一下顯示／收起整句中文翻譯 */
+.card-zh{
+  appearance:none;position:absolute;top:10px;right:10px;z-index:1;
+  width:1.9rem;height:1.9rem;padding:0;border:1px solid var(--rule-strong);border-radius:6px;background:none;
+  display:grid;place-items:center;font-family:var(--f-ui);font-size:.85rem;font-weight:500;line-height:1;
+  color:var(--ink-faint);cursor:pointer;touch-action:manipulation;transition:color .12s,border-color .12s;
+}
+@media (hover:hover){.card-zh:hover{color:var(--ink);border-color:var(--ink-faint)}}
+.card-zh[aria-pressed="true"]{color:var(--ai);border-color:var(--ai)}
+.card-zh:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 .card-next:disabled{opacity:.25;cursor:default}
 @media (hover:hover){.card-next:disabled:hover{color:var(--ink-faint)}}
 .card-tag{
@@ -390,6 +400,7 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="stage">
     <div class="card" id="card" tabindex="0" role="button" aria-live="polite" aria-label="字卡，按一下顯示答案">
       <div class="card-tag" id="cardtag" hidden></div>
+      <button class="card-zh" id="card-zh" type="button" aria-pressed="false" title="顯示中文翻譯" aria-label="顯示中文翻譯" hidden>中</button>
       <button class="card-heart" id="card-heart" type="button" aria-pressed="false" title="加入加強複習" aria-label="加入加強複習">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7C19.5 15.9 12 20.5 12 20.5z"/>
@@ -496,7 +507,8 @@ header{display:flex;flex-direction:column;gap:14px}
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
     right:0, wrong:0,
     rightBase:0, wrongBase:0,                     // 把「測驗結果」歸零當下的 right／wrong
-    queue:[], current:null, revealed:false, last:null, reviewing:false
+    queue:[], current:null, revealed:false, last:null, reviewing:false,
+    showZh:false                                  // 克漏字：這一題有沒有按「中」顯示翻譯
   };
 
   function load(){
@@ -704,6 +716,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function snap(){ return {current:state.current, choices:state.choices, picked:state.picked, revealed:state.revealed}; }
   function applySnap(sn){
     state.current = sn.current; state.choices = sn.choices; state.picked = sn.picked; state.revealed = sn.revealed;
+    state.showZh = false;
     render();
   }
   function clearHistory(){
@@ -738,6 +751,7 @@ header{display:flex;flex-direction:column;gap:14px}
     state.current = state.queue.shift() || null;
     state.revealed = false;
     state.picked = null;
+    state.showZh = false;
     state.choices = !state.current ? []
       : state.current.cloze ? state.current.opts.map(function(t){ return {w:t}; })   // 克漏字：照 A–D 原本的順序
       : makeChoices(state.current);
@@ -811,7 +825,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var el = {
     card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
-    choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), answer:$("answer"),
+    choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardZh:$("card-zh"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
     filters:$("filters"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
@@ -878,6 +892,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.word.hidden = (asking && !!c) || zhMode;
     el.cq.hidden = true;
     el.explain.hidden = true;
+    el.cardZh.hidden = true;
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
     if(c && c.cloze){ renderCloze(c); return; }
     if(!c){
@@ -926,7 +941,11 @@ header{display:flex;flex-direction:column;gap:14px}
   function renderCloze(c){
     el.card.setAttribute("aria-label", "選出空格的答案");
     el.word.hidden = el.ipa.hidden = el.zh.hidden = el.cardtag.hidden = el.listen.hidden = el.cardHeart.hidden = true;
-    el.cardex.hidden = !state.revealed;       // 作答後在卡片下方放整句翻譯
+    el.cardex.hidden = !state.showZh;         // 按右上角的「中」才在卡片下方顯示整句翻譯
+    el.cardZh.hidden = false;
+    el.cardZh.setAttribute("aria-pressed", state.showZh ? "true" : "false");
+    el.cardZh.title = state.showZh ? "收起中文翻譯" : "顯示中文翻譯";
+    el.cardZh.setAttribute("aria-label", el.cardZh.title);
     el.ex.hidden = true;
     el.exz.hidden = false;
     el.exz.textContent = c.zh;
@@ -1076,6 +1095,11 @@ header{display:flex;flex-direction:column;gap:14px}
   el.cardNext.addEventListener("click", function(e){
     e.stopPropagation();
     if(state.current) goNext();
+  });
+  el.cardZh.addEventListener("click", function(e){
+    e.stopPropagation();
+    state.showZh = !state.showZh;
+    render();
   });
   el.cardHeart.addEventListener("click", function(e){
     e.stopPropagation();
