@@ -167,6 +167,7 @@ header{display:flex;flex-direction:column;gap:14px}
   transition:color .12s,background .12s;
 }
 @media (hover:hover){.setchip:hover{color:var(--ink)}}
+.sets .setchip{padding-top:.3em;padding-bottom:.3em}   /* 第二排（分數段）矮一點點；加強複習那顆 .weakchip 不在 .sets 裡，維持原本的高度 */
 .setchip[aria-pressed="true"]{background:var(--matcha-wash);color:var(--ink)}   /* 第二排用綠色，跟第一排的藍色分開 */
 .setchip,.setchip .cnt{font-weight:400}   /* 第二排不用粗體 */
 .setchip .band{font-weight:700}   /* 分數段的級距用粗體，字數不用 */
