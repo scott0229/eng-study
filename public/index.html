@@ -859,7 +859,9 @@ header{display:flex;flex-direction:column;gap:14px}
     render();
     // 聽音：新題目自動唸一次。還沒點過畫面時瀏覽器不准出聲，等點喇叭再唸
     if(state.current && state.mode === "listen" && touched) speak(state.current.w, true);
-    // 字卡：先把這張的發音載好，作答時馬上出聲（音訊還沒啟動時跳過，等第一次點擊）
+    // 英→中：切到新字就唸（看「發音」開關）。剛打開網站還沒點過畫面時瀏覽器不准出聲，所以第一張不唸
+    else if(state.current && state.mode === "card" && touched && state.sound) speak(state.current.w);
+    // 中→英：先把這張的發音載好，作答時馬上出聲（音訊還沒啟動時跳過，等第一次點擊）
     else if(state.current && !state.current.cloze && actx && state.sound) loadBuffer("/audio/w/" + audioName(state.current.w), actx).catch(function(){});
   }
 
@@ -892,9 +894,9 @@ header{display:flex;flex-direction:column;gap:14px}
     state.revealed = true;
     record(ok);
     render();
-    // 英→中、中→英：作答後唸單字（看「發音」開關）；聽音：答錯再唸一次；克漏字不唸
+    // 中→英：作答後唸單字（看「發音」開關），題目出來時唸會洩漏答案；英→中已經在換字時唸過；聽音：答錯再唸一次；克漏字不唸
     if(state.current.cloze){}
-    else if(state.mode !== "listen") speak(state.current.w);
+    else if(state.mode === "zh") speak(state.current.w);
     else if(!ok) speak(state.current.w, true);
     if(ok && !state.current.cloze) quizTimer = setTimeout(nextCard, 1200);   // 克漏字答對也停著，讓你看解析，按 > 再換題
   }
