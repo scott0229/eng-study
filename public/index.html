@@ -202,8 +202,15 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 字卡左邊的 <：回到上一題，看當時的作答結果（只能看，不能重答） */
 .card-next.prev{right:auto;left:0}
 /* 左上角的愛心：空心＝不在加強複習，實心＝在加強複習；點一下切換 */
+/* 左上角一排：閱讀測驗的題目編號（6-22）在最左邊，愛心接在它右邊；其他模式只有愛心 */
+.card-tl{position:absolute;top:8px;left:8px;z-index:1;display:flex;align-items:center}
+.card-no{
+  padding-left:6px;margin-right:2px;   /* 左邊跟只有愛心時的愛心圖案對齊 */
+  font-family:var(--f-ui);font-size:calc(.85rem + 1px);font-weight:500;line-height:1;   /* 跟右上角的「中」同一種字 */
+  color:var(--ink-faint);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
 .card-heart{
-  appearance:none;position:absolute;top:8px;left:8px;z-index:1;
+  appearance:none;flex:none;
   width:2.2rem;height:2.2rem;padding:0;border:0;border-radius:6px;background:none;
   display:grid;place-items:center;color:var(--ink-faint);cursor:pointer;
   touch-action:manipulation;transition:color .12s;
@@ -246,7 +253,6 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 克漏字：題目句子放在卡片中間，空格作答後填入正確答案；解析放在選項下面 */
 .cq{font-family:var(--f-word);font-size:1.25rem;line-height:1.6;color:var(--ink);text-align:left;max-width:36ch}
 .cq .fill{color:var(--ai);font-weight:600}
-.cq .qn{color:var(--ink-faint);margin-right:.4em}   /* 題目編號：28. */
 .card.is-cloze{min-height:220px}                 /* 克漏字只有一句題目，卡片矮一點 */
 .card.is-cloze .card-main{min-height:0}
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
@@ -451,11 +457,14 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="card" id="card" tabindex="0" role="button" aria-live="polite" aria-label="字卡，按一下顯示答案">
       <div class="card-tag" id="cardtag" hidden></div>
       <button class="card-zh" id="card-zh" type="button" aria-pressed="false" title="顯示中文翻譯" aria-label="顯示中文翻譯" hidden>中</button>
-      <button class="card-heart" id="card-heart" type="button" aria-pressed="false" title="加入加強複習" aria-label="加入加強複習">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7C19.5 15.9 12 20.5 12 20.5z"/>
-        </svg>
-      </button>
+      <div class="card-tl">
+        <span class="card-no" id="card-no" hidden></span>
+        <button class="card-heart" id="card-heart" type="button" aria-pressed="false" title="加入加強複習" aria-label="加入加強複習">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7C19.5 15.9 12 20.5 12 20.5z"/>
+          </svg>
+        </button>
+      </div>
       <button class="card-next prev" id="card-prev" type="button" title="上一題" aria-label="上一題">
         <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 5l-7 7 7 7"/>
@@ -1001,7 +1010,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var el = {
     card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
-    choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardZh:$("card-zh"), answer:$("answer"),
+    choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
@@ -1078,6 +1087,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cq.hidden = true;
     el.explain.hidden = true;
     el.cardZh.hidden = true;
+    el.cardNo.hidden = true;
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
     if(c && c.cloze){ renderCloze(c); return; }
     if(!c){
@@ -1128,6 +1138,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.card.setAttribute("aria-label", "選出空格的答案");
     el.word.hidden = el.ipa.hidden = el.zh.hidden = el.cardtag.hidden = el.listen.hidden = true;
     var onQ = inReview(state.clozeMarks[c.id]);
+    el.cardNo.hidden = false;
+    el.cardNo.textContent = c.no;             // 題目編號（test-題號，例如 6-22），在愛心左邊
     el.cardHeart.hidden = false;
     el.cardHeart.setAttribute("aria-pressed", onQ ? "true" : "false");
     el.cardHeart.title = onQ ? "已在加強複習，點一下移除" : "加入加強複習";
@@ -1144,8 +1156,6 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardPrev.disabled = !past.length || histPos === 0;
     el.cq.hidden = false;
     el.cq.textContent = "";
-    var qn = document.createElement("span"); qn.className = "qn"; qn.textContent = c.no;   // 題目編號：test-題號，例如 3-21
-    el.cq.appendChild(qn);
     var parts = c.q.split("-------");
     el.cq.appendChild(document.createTextNode(parts[0]));
     var b = document.createElement("span");
