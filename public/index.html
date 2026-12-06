@@ -423,7 +423,7 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="setchip" data-set="t30" data-group="toefl" aria-pressed="false" title="托福 3–3.5 分：CEFR B1，2139 字（舊制 0–120 約 44–71 分）">3–3.5<span class="cnt">2,139</span></button>
       <button class="setchip" data-set="t40" data-group="toefl" aria-pressed="false" title="托福 4–4.5 分：CEFR B2，2417 字（舊制 0–120 約 72–94 分）">4–4.5<span class="cnt">2,417</span></button>
       <button class="setchip" data-set="t50" data-group="toefl" aria-pressed="false" title="托福 5–5.5 分：CEFR C1，913 字（舊制 0–120 約 95–113 分）">5–5.5<span class="cnt">913</span></button>
-      <button class="setchip" data-set="t60" data-group="toefl" aria-pressed="false" title="托福 6 分：CEFR C2，875 字（舊制 0–120 約 114–120 分）">6<span class="cnt">875</span></button>
+      <button class="setchip" data-set="t60" data-group="toefl" aria-pressed="false" title="托福 6 分：CEFR C2，875 字（舊制 0–120 約 114–120 分）">6 以上<span class="cnt">875</span></button>
       <button class="setchip" data-set="i40" data-group="ielts" aria-pressed="false" title="雅思 4.0–5.0：CEFR A1–B1，4432 字">4.0–5.0<span class="cnt">4,432</span></button>
       <button class="setchip" data-set="i55" data-group="ielts" aria-pressed="false" title="雅思 5.5–6.5：CEFR B2，2417 字">5.5–6.5<span class="cnt">2,417</span></button>
       <button class="setchip" data-set="i70" data-group="ielts" aria-pressed="false" title="雅思 7.0–8.0：CEFR C1，913 字">7.0–8.0<span class="cnt">913</span></button>
@@ -514,7 +514,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var LISTS = {};
   var LIST_NAME = {ngsl:"NGSL", tsl:"TSL", bsl:"BSL", nawl:"NAWL", a1:"A1", a2:"A2", b1:"B1", b2:"B2", c1:"C1", c2:"C2",
     x120:"545 分", x550:"550–780 分", x785:"785–940 分", x945:"945 以上",
-    t10:"2.5 分", t30:"3–3.5 分", t40:"4–4.5 分", t50:"5–5.5 分", t60:"6 分",
+    t10:"2.5 分", t30:"3–3.5 分", t40:"4–4.5 分", t50:"5–5.5 分", t60:"6 以上",
     i40:"4.0–5.0", i55:"5.5–6.5", i70:"7.0–8.0", i85:"8.5 以上", all:"全部"};
   // 多益：ETS 官方的聽讀總分和 CEFR 對照：120＝A1、225＝A2（網站合成一段，標 545）、550＝B1、785＝B2、945＝C1；多益沒有 C2，所以不收 C2 的字
   //   https://www.es.ets.org/pdfs/toeic/toeic-mapping-cefr-reference.pdf
