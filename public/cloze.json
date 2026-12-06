@@ -3600,6 +3600,456 @@
       "zh": "Seasons 飯店的保全人員必須盡一切所能，確保員工和客人的安全。",
       "why": "do 後面缺受詞，whatever they can 是「他們能做的任何事」，do whatever one can 是「盡一切所能」，選 whatever。whenever（無論何時）、however（無論如何）、wherever（無論哪裡）是副詞，不能當 do 的受詞。",
       "point": "複合關係代名詞——whatever（任何……的事）"
+    },
+    {
+      "id": "q241",
+      "no": "9-1",
+      "q": "The football club's ------- news took its fans by surprise.",
+      "opts": [
+        "latest",
+        "lately",
+        "late",
+        "later"
+      ],
+      "a": 0,
+      "zh": "這支足球俱樂部的最新消息讓球迷大吃一驚。",
+      "why": "空格在所有格後面、名詞 news 前面，要放形容詞；latest 是「最新的」，the latest news 是「最新消息」，選 latest。lately 是副詞（最近）；late 是「晚的、已故的」；later 是「後來的」，都不跟 news 這樣搭配。",
+      "point": "單字——latest news（最新消息）"
+    },
+    {
+      "id": "q242",
+      "no": "9-2",
+      "q": "Mr. Son had studied ------- for six years before he created his first website.",
+      "opts": [
+        "will program",
+        "programming",
+        "programmed",
+        "been programming"
+      ],
+      "a": 1,
+      "zh": "孫先生學了六年的程式設計，才做出他的第一個網站。",
+      "why": "study 是及物動詞，後面要接受詞，programming（程式設計）是名詞，選 programming。will program、programmed 是動詞；been programming 前面要有 have。",
+      "point": "詞性——及物動詞後面接名詞（動名詞）"
+    },
+    {
+      "id": "q243",
+      "no": "9-3",
+      "q": "Please be advised that construction work is scheduled to begin ------- early November, weather permitting.",
+      "opts": [
+        "in",
+        "at",
+        "on",
+        "as"
+      ],
+      "a": 0,
+      "zh": "請注意，如果天氣許可，施工預定在十一月初開始。",
+      "why": "月份前面用 in，in early November 是「在十一月初」，選 in。at 接時刻；on 接日期或星期幾；as 是「作為」。",
+      "point": "介系詞——in + 月份"
+    },
+    {
+      "id": "q244",
+      "no": "9-4",
+      "q": "To ------- your safety, please keep your hands inside the carriage throughout the ride.",
+      "opts": [
+        "state",
+        "demand",
+        "certify",
+        "ensure"
+      ],
+      "a": 3,
+      "zh": "為了確保您的安全，搭乘期間請不要把手伸出車廂外。",
+      "why": "ensure 是「確保」，ensure your safety 是「確保您的安全」，選 ensure。state（陳述）、demand（要求）意思不合；certify（證明、認證）的對象是文件或資格，不是安全。",
+      "point": "單字搭配——ensure safety（確保安全）"
+    },
+    {
+      "id": "q245",
+      "no": "9-5",
+      "q": "Howard Electronic Gallery visitors are ------- to download copyrighted resources for personal use.",
+      "opts": [
+        "permit",
+        "permitted",
+        "permission",
+        "permitting"
+      ],
+      "a": 1,
+      "zh": "Howard Electronic Gallery 的訪客可以下載有版權的資源供個人使用。",
+      "why": "訪客是「被允許」的，be permitted to + 原形動詞是「獲准做某事」，選 permitted。permit 是原形動詞；permission 是名詞；permitting 接在 are 後面是主動的進行式，意思不對。",
+      "point": "語態——be permitted to + 原形動詞（被允許）"
+    },
+    {
+      "id": "q246",
+      "no": "9-6",
+      "q": "Almost ------- in our showroom will be on sale this weekend.",
+      "opts": [
+        "anyone",
+        "others",
+        "both",
+        "everything"
+      ],
+      "a": 3,
+      "zh": "這個週末，我們展示間裡幾乎所有的東西都會特價。",
+      "why": "almost 修飾 every-、all 這類表示「全部」的字，展示間裡特價的是東西，選 everything。anyone 指人；others、both 前面不能用 almost。",
+      "point": "代名詞——almost everything（幾乎所有的東西）"
+    },
+    {
+      "id": "q247",
+      "no": "9-7",
+      "q": "Applications for our service must be made by visiting one of our office locations ------- regular business hours.",
+      "opts": [
+        "during",
+        "while",
+        "until",
+        "for"
+      ],
+      "a": 0,
+      "zh": "申請我們的服務，必須在正常營業時間內親自到我們任何一個辦公據點辦理。",
+      "why": "空格後面是名詞 regular business hours，要放介系詞；during + 一段期間是「在……期間」，選 during。while 是連接詞，後面要接子句；until 是「直到」；for 後面接的是時間的長度（for two hours）。",
+      "point": "介系詞——during + 一段期間（在……期間）"
+    },
+    {
+      "id": "q248",
+      "no": "9-8",
+      "q": "The Tiffany Corporation celebrated the ------- of the brand's first store in Auckland, New Zealand, last week.",
+      "opts": [
+        "opens",
+        "opening",
+        "opened",
+        "openly"
+      ],
+      "a": 1,
+      "zh": "Tiffany 公司上週慶祝這個品牌在紐西蘭奧克蘭的第一家店開幕。",
+      "why": "空格在冠詞 the 和介系詞 of 中間，要放名詞，opening 是「開幕」，選 opening。opens、opened 是動詞；openly 是副詞。",
+      "point": "詞性——the 和 of 中間用名詞"
+    },
+    {
+      "id": "q249",
+      "no": "9-9",
+      "q": "The corporate restructure resulted in several different ------- merging together to form a single team.",
+      "opts": [
+        "boxes",
+        "accounts",
+        "piles",
+        "sections"
+      ],
+      "a": 3,
+      "zh": "公司改組之後，幾個不同的部門合併成一個團隊。",
+      "why": "會「合併成一個團隊」的是公司裡的部門，section 可以指「部門、科」，選 sections。boxes（箱子）、accounts（帳戶）、piles（一堆東西）不會組成團隊。",
+      "point": "單字——sections（部門、單位）"
+    },
+    {
+      "id": "q250",
+      "no": "9-10",
+      "q": "------- the poor weather, the annual staff picnic will be postponed until next Friday.",
+      "opts": [
+        "Despite",
+        "Now that",
+        "As a result of",
+        "Above all"
+      ],
+      "a": 2,
+      "zh": "由於天氣不好，年度員工野餐將延到下星期五。",
+      "why": "空格後面是名詞 the poor weather，要放介系詞；天氣不好是延期的原因，as a result of 是「由於」，選 As a result of。Despite（儘管）意思相反；Now that（既然）是連接詞，後面要接子句；Above all 是副詞（最重要的是）。",
+      "point": "介系詞——as a result of + 名詞（由於）"
+    },
+    {
+      "id": "q251",
+      "no": "9-11",
+      "q": "Signs that provide directions to the taxi stand ------- throughout the airport terminal.",
+      "opts": [
+        "have located",
+        "was locating",
+        "has been located",
+        "are located"
+      ],
+      "a": 3,
+      "zh": "指引計程車招呼站方向的指示牌，設置在機場航廈的各個地方。",
+      "why": "主詞是複數的 Signs，指示牌是「被設置」在各處，be located 是「位於」，要用被動、複數動詞，選 are located。have located 是主動；was locating、has been located 是單數動詞，跟 Signs 不一致。",
+      "point": "語態與主詞動詞一致——be located（位於）"
+    },
+    {
+      "id": "q252",
+      "no": "9-12",
+      "q": "As the owner of an Opal card, you can enjoy ------- use of public buses and many leisure facilities.",
+      "opts": [
+        "free",
+        "freely",
+        "freedom",
+        "freeing"
+      ],
+      "a": 0,
+      "zh": "持有 Opal 卡，您就可以免費搭乘公車和使用許多休閒設施。",
+      "why": "空格在動詞 enjoy 和名詞 use 中間，要放形容詞修飾 use，free use 是「免費使用」，選 free。freely 是副詞；freedom 是名詞；freeing 是動名詞或分詞。",
+      "point": "詞性——名詞前面要用形容詞"
+    },
+    {
+      "id": "q253",
+      "no": "9-13",
+      "q": "Mr. Moore would like his team members ------- committed to achieving their objectives.",
+      "opts": [
+        "remains",
+        "to remain",
+        "remained",
+        "had remained"
+      ],
+      "a": 1,
+      "zh": "摩爾先生希望他的團隊成員繼續全心投入、達成目標。",
+      "why": "would like + 受詞 + to + 原形動詞是「希望某人做某事」，選 to remain。remains、remained、had remained 是動詞，不能接在 would like + 受詞後面。",
+      "point": "句型——would like + 受詞 + to + 原形動詞"
+    },
+    {
+      "id": "q254",
+      "no": "9-14",
+      "q": "Please submit your job application ------- with a copy of your résumé by the end of the month.",
+      "opts": [
+        "instead",
+        "along",
+        "as well",
+        "to begin"
+      ],
+      "a": 1,
+      "zh": "請在月底前提交求職申請表，並附上一份履歷。",
+      "why": "along with 是「連同、和……一起」，選 along。instead 要說 instead of；as well 後面要接 as 才能接名詞；to begin with 是「首先」，意思不合。",
+      "point": "片語——along with（連同）"
+    },
+    {
+      "id": "q255",
+      "no": "9-15",
+      "q": "Employees who have worked for the same employer for a full year are entitled to two weeks of ------- vacation.",
+      "opts": [
+        "paid",
+        "clear",
+        "outstanding",
+        "unique"
+      ],
+      "a": 0,
+      "zh": "在同一個雇主底下工作滿一年的員工，可以享有兩週的有薪假。",
+      "why": "paid vacation 是「有薪假」，工作滿一年享有的福利就是這個，選 paid。clear（清楚的）、outstanding（傑出的；未付的）、unique（獨特的）都不跟 vacation 這樣搭配。",
+      "point": "單字搭配——paid vacation（有薪假）"
+    },
+    {
+      "id": "q256",
+      "no": "9-16",
+      "q": "King Pin's customers ------- to paying for services on a monthly basis, so they were disappointed when they were told to pay upfront.",
+      "opts": [
+        "accustomed",
+        "had been accustomed",
+        "will accustom",
+        "will have been accustomed"
+      ],
+      "a": 1,
+      "zh": "King Pin 的顧客原本習慣按月付服務費，所以被告知要預先付款時很失望。",
+      "why": "be accustomed to + V-ing 是「習慣於」，一定要有 be 動詞；「習慣按月付」發生在「被告知、失望」這些過去的事之前，要用過去完成式，選 had been accustomed。accustomed 單獨用沒有 be 動詞；will accustom、will have been accustomed 是未來式，跟後面的過去式不合。",
+      "point": "時態——過去完成式（比過去的事更早）"
+    },
+    {
+      "id": "q257",
+      "no": "9-17",
+      "q": "------- the new shop has only been open a week, it has already started to outperform the old one.",
+      "opts": [
+        "Although",
+        "If",
+        "Despite",
+        "Upon"
+      ],
+      "a": 0,
+      "zh": "雖然新店才開幕一個星期，業績已經開始超過舊店。",
+      "why": "空格後面是完整的子句，要放連接詞；「才開一週」和「已經超過舊店」是讓步的關係，選 Although。If（如果）意思不合；Despite、Upon 是介系詞，後面不能接子句。",
+      "point": "連接詞——although + 子句（雖然）"
+    },
+    {
+      "id": "q258",
+      "no": "9-18",
+      "q": "The security personnel ------- employees' use of company assets.",
+      "opts": [
+        "monitors",
+        "renovates",
+        "considers",
+        "invests"
+      ],
+      "a": 0,
+      "zh": "保全人員會監控員工使用公司資產的情形。",
+      "why": "保全人員做的事是「監控」員工怎麼使用公司資產，選 monitors。renovates（整修）、invests（投資）意思不合；considers（考慮）不是保全的工作。",
+      "point": "單字——monitor（監控）"
+    },
+    {
+      "id": "q259",
+      "no": "9-19",
+      "q": "Our International Package Service is an ------- way to send small packages to more than 180 countries.",
+      "opts": [
+        "economic",
+        "economical",
+        "economy",
+        "economically"
+      ],
+      "a": 1,
+      "zh": "我們的國際包裹服務，是把小型包裹寄到 180 多個國家的省錢方法。",
+      "why": "空格在冠詞 an 和名詞 way 中間，要放形容詞。economical 是「省錢的、划算的」，an economical way 是「省錢的方法」，選 economical。economic 也是形容詞，但意思是「經濟（方面）的」，例如 economic growth；economy 是名詞；economically 是副詞。",
+      "point": "詞性與字義——economical（省錢的）和 economic（經濟的）"
+    },
+    {
+      "id": "q260",
+      "no": "9-20",
+      "q": "When a legal document is translated into another language, the meaning must remain ------- the same.",
+      "opts": [
+        "exact",
+        "exactly",
+        "exacting",
+        "exacted"
+      ],
+      "a": 1,
+      "zh": "法律文件翻譯成另一種語言時，意思必須完全一樣。",
+      "why": "the same 前面用副詞加強，exactly the same 是「完全一樣」，選 exactly。exact 是形容詞；exacting 是「要求嚴格的」；exacted 是過去分詞。",
+      "point": "詞性——exactly the same（完全一樣）"
+    },
+    {
+      "id": "q261",
+      "no": "9-21",
+      "q": "We are specifically seeking those ------- have extensive experience in home repairs.",
+      "opts": [
+        "whose",
+        "who",
+        "which",
+        "what"
+      ],
+      "a": 1,
+      "zh": "我們特別想找在居家修繕方面有豐富經驗的人。",
+      "why": "those who… 是「……的那些人」，先行詞 those 指人，空格在子句裡當主詞（後面直接接動詞 have），要用 who。whose 後面要接名詞；which 的先行詞是事物；what 不能接在先行詞後面。",
+      "point": "關係代名詞——those who（……的人）"
+    },
+    {
+      "id": "q262",
+      "no": "9-22",
+      "q": "While Lion Gate Enterprises has suffered some setbacks in recent years, it is still ------- than its competitors.",
+      "opts": [
+        "establishing",
+        "establishes",
+        "more established",
+        "most established"
+      ],
+      "a": 2,
+      "zh": "雖然 Lion Gate Enterprises 近幾年遭遇了一些挫折，它的地位還是比競爭對手更穩固。",
+      "why": "後面有 than，前面要用比較級，established 當形容詞是「地位穩固的、有名望的」，選 more established。most established 是最高級，不接 than；establishing、establishes 是動詞的變化，接在 is still 後面不通。",
+      "point": "比較級——than 前面用比較級"
+    },
+    {
+      "id": "q263",
+      "no": "9-23",
+      "q": "One of the biggest strengths of the Finance Department is ------- low employee turnover rate.",
+      "opts": [
+        "it",
+        "her",
+        "those",
+        "its"
+      ],
+      "a": 3,
+      "zh": "財務部最大的優勢之一，是它很低的員工流動率。",
+      "why": "空格後面是名詞 low employee turnover rate，前面要用所有格；指的是 the Finance Department（單數的事物），選 its。it 是主格或受格；her 指女性；those 是複數，後面要接複數名詞。",
+      "point": "代名詞——名詞前面用所有格"
+    },
+    {
+      "id": "q264",
+      "no": "9-24",
+      "q": "According to the LTP employee manual, staff members cannot progress to senior management roles until they have ------- three years of experience.",
+      "opts": [
+        "at least",
+        "few",
+        "any of",
+        "less"
+      ],
+      "a": 0,
+      "zh": "根據 LTP 的員工手冊，員工至少要有三年的經驗，才能晉升到高階管理職位。",
+      "why": "at least + 數字是「至少」，at least three years of experience 是「至少三年的經驗」，選 at least。few 不放在確切的數字前面；any of 後面要接 the 或所有格；less 要說 less than。",
+      "point": "片語——at least + 數字（至少）"
+    },
+    {
+      "id": "q265",
+      "no": "9-25",
+      "q": "Mr. Brown has sent applications to city authorities to obtain the permits ------- to construct a new restaurant.",
+      "opts": [
+        "required",
+        "requiring",
+        "requires",
+        "requirement"
+      ],
+      "a": 0,
+      "zh": "布朗先生已經向市政府提出申請，要取得興建新餐廳所需要的許可證。",
+      "why": "空格到句尾是修飾 permits 的部分；許可證是「被需要」的，用過去分詞 required（＝which are required），the permits required to… 是「……所需的許可證」。requiring 是主動，後面要接受詞；requires 是動詞；requirement 是名詞。",
+      "point": "分詞——過去分詞修飾名詞（被動）"
+    },
+    {
+      "id": "q266",
+      "no": "9-26",
+      "q": "Opening the state-of-the-art production facility in Perth is part of an ------- expansion plan by the Lorraine Bakery Group.",
+      "opts": [
+        "ambitious",
+        "infrequent",
+        "envious",
+        "incoming"
+      ],
+      "a": 0,
+      "zh": "在伯斯啟用最先進的生產工廠，是 Lorraine Bakery 集團一項雄心勃勃的擴張計畫的一部分。",
+      "why": "ambitious 是「雄心勃勃的、規模宏大的」，常用來形容計畫，an ambitious expansion plan 是「雄心勃勃的擴張計畫」，選 ambitious。infrequent（不常發生的）、envious（羨慕的）、incoming（即將到來的）都不用來形容 plan。",
+      "point": "單字搭配——ambitious plan（雄心勃勃的計畫）"
+    },
+    {
+      "id": "q267",
+      "no": "9-27",
+      "q": "The diagram on this page shows an ------- of the anticipated electricity usage at the new facility.",
+      "opts": [
+        "association",
+        "interpretation",
+        "observation",
+        "approximation"
+      ],
+      "a": 3,
+      "zh": "這一頁的圖表顯示新廠預估用電量的大約數字。",
+      "why": "anticipated（預估的）用電量還不是確切的數字，approximation 是「近似值、大約的估計」，選 approximation。association（協會；關聯）、interpretation（解讀）、observation（觀察）意思不合。",
+      "point": "單字——approximation（近似值、粗估）"
+    },
+    {
+      "id": "q268",
+      "no": "9-28",
+      "q": "The quick response by our engineering team made the impact of the system failure -------.",
+      "opts": [
+        "minimized",
+        "examined",
+        "enhanced",
+        "appeared"
+      ],
+      "a": 0,
+      "zh": "我們工程團隊的快速應變，把系統故障的影響降到最低。",
+      "why": "make + 受詞 + 過去分詞是「使某物被……」，快速應變讓故障的影響「被降到最低」，選 minimized。examined（被檢查）、enhanced（被加強）意思不對；appear 是不及物動詞，沒有被動的用法。",
+      "point": "句型——make + 受詞 + 過去分詞（使……被……）"
+    },
+    {
+      "id": "q269",
+      "no": "9-29",
+      "q": "------- a national holiday falls on a Sunday, the following Monday will also be a holiday.",
+      "opts": [
+        "To",
+        "Even",
+        "Nearly",
+        "Whenever"
+      ],
+      "a": 3,
+      "zh": "每當國定假日碰到星期日，隔天星期一也放假。",
+      "why": "空格後面是完整的子句，要放連接詞；whenever 是「每當、只要」，選 Whenever。To 後面接原形動詞或名詞；Even、Nearly 是副詞，不能連接兩個子句。",
+      "point": "連接詞——whenever + 子句（每當）"
+    },
+    {
+      "id": "q270",
+      "no": "9-30",
+      "q": "General living costs in cities like Milan and Rome are ------- higher than those in rural areas, according to the federal Bureau of Labor Statistics.",
+      "opts": [
+        "very",
+        "more",
+        "so that",
+        "considerably"
+      ],
+      "a": 3,
+      "zh": "根據聯邦勞工統計局的資料，米蘭、羅馬這類城市的一般生活費，比鄉村地區高出許多。",
+      "why": "higher 是比較級，considerably（相當多地）可以用來加強比較級，選 considerably。very 修飾原級，不修飾比較級；more 不能再加在 higher 前面；so that 是連接詞。",
+      "point": "比較級——considerably 修飾比較級（……得多）"
     }
   ]
 }
