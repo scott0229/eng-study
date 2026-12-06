@@ -246,7 +246,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 克漏字：題目句子放在卡片中間，空格作答後填入正確答案；解析放在選項下面 */
 .cq{font-family:var(--f-word);font-size:1.25rem;line-height:1.6;color:var(--ink);text-align:left;max-width:36ch}
 .cq .fill{color:var(--ai);font-weight:600}
-.card.is-cloze{min-height:200px}                 /* 克漏字只有一句題目，卡片矮一點 */
+.card.is-cloze{min-height:220px}                 /* 克漏字只有一句題目，卡片矮一點 */
 .card.is-cloze .card-main{min-height:0}
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
 .explain .ez{color:var(--ink);margin-bottom:4px}
@@ -1257,7 +1257,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(inReview(m)) list.push({q:q, w:weakCount(m), r:m.r || 0, i:i, t:m.t || 0});
     });
     list.sort(function(a,b){ return (b.t - a.t) || (b.w - a.w) || (a.r - b.r) || (a.i - b.i); });
-    el.weakTitle.textContent = "加強複習" + (list.length ? "（閱讀測驗 " + list.length + " 題）" : "");
+    el.weakTitle.textContent = "加強複習" + (list.length ? "（" + list.length + " 題）" : "");
     el.weakEmpty.hidden = list.length > 0;
     el.weakClear.hidden = el.weakList.hidden = !list.length;
     var frag = document.createDocumentFragment();
