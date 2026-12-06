@@ -326,7 +326,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-item .wy{color:var(--matcha)}
 .all-item .aq{flex:1;min-width:0;font-family:var(--f-word);font-size:.98rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 克漏字：題目句子（加強複習和題目表都用） */
 .all-list.qlist{grid-template-columns:minmax(0,1fr)}   /* 題目表、閱讀測驗的加強複習：一列一題，不分欄 */
-.all-list.qlist .an{min-width:3.2em}   /* 編號（1-1 … 10-30）寬度不一樣，留固定的寬度讓題目對齊 */
+.all-list.qlist .an{min-width:2.6em}   /* 編號（1-1 … 10-30）寬度不一樣，留剛好放得下最寬的「10-30」的寬度讓題目對齊；test 編到三位數時要再加寬 */
+.all-list.qlist .all-item,.all-list.qlist .wrow{gap:.4em}   /* 編號和題目靠近一點 */
 /* 加強複習往左滑：字列（.wrow）往左移，露出後面紅色的「刪除」；點一列其他地方是發音 */
 .all-item.weak-item{position:relative;display:block;padding:0;overflow:hidden}   /* 要蓋過後面 .all-item 的 flex 和 padding */
 .all-item.weak-item:active{opacity:1}
