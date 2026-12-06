@@ -149,11 +149,12 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 @media (hover:hover){.presets button:hover{border-color:var(--ink-faint);color:var(--ink)}}
 .presets button[aria-pressed="true"]{font-weight:700}
-.presets button[data-preset="weak"][aria-pressed="true"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu)}
 /* 第一排：考試（大一點）；第二排：單字集，可以多選，跟 jplt-study 的「清音／行」一樣 */
 .presets button[data-exam]{font-size:.9rem;padding:.38em .95em}
 .presets button[data-exam][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
-.presets button[data-preset="weak"]{font-size:.9rem;padding:.38em .95em}
+/* 第二排最右邊的「加強複習」：每個考試各自一份 */
+.setchip.weakchip{margin-left:6px}
+.setchip.weakchip[aria-pressed="true"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu)}
 .sets{display:flex;gap:6px;flex-wrap:wrap}
 .setchip{
   appearance:none;border:1px solid var(--rule);border-radius:5px;background:var(--card);
@@ -400,10 +401,9 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="filters" id="filters">
     <div class="filters-head">
       <div class="presets">
-        <button data-exam="toeic" aria-pressed="true" title="多益：NGSL ＋ TSL ＋ BSL">備考多益</button>
-        <button data-exam="toefl" aria-pressed="false" title="托福：NGSL ＋ NAWL">備考托福</button>
-        <button data-exam="ielts" aria-pressed="false" title="雅思：NGSL ＋ NAWL">備考雅思</button>
-        <button data-preset="weak" title="只練下面「加強複習」清單裡的字">加強複習<span class="cnt" id="weak-cnt">0</span></button>
+        <button data-exam="toeic" aria-pressed="true" title="多益：NGSL ＋ TSL ＋ BSL">多益</button>
+        <button data-exam="toefl" aria-pressed="false" title="托福：NGSL ＋ NAWL">托福</button>
+        <button data-exam="ielts" aria-pressed="false" title="雅思：NGSL ＋ NAWL">雅思</button>
       </div>
     </div>
     <div class="sets" id="sets">
@@ -411,6 +411,7 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="setchip" data-set="tsl" aria-pressed="true" title="TOEIC Service List 1.2：多益常考、NGSL 沒有的 1250 字（Browne &amp; Culligan，CC BY-SA 4.0）">TSL<span class="cnt">1250</span></button>
       <button class="setchip" data-set="bsl" aria-pressed="true" title="Business Service List 1.2：商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL（Browne &amp; Culligan，CC BY-SA 4.0）">BSL<span class="cnt">1744</span></button>
       <button class="setchip" data-set="nawl" aria-pressed="false" title="New Academic Word List 1.2：學術文章常用、NGSL 沒有的 957 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NAWL<span class="cnt">957</span></button>
+      <button class="setchip weakchip" data-preset="weak" aria-pressed="false" title="只練這個考試的「加強複習」清單">加強複習<span class="cnt" id="weak-cnt">0</span></button>
     </div>
   </section>
 
@@ -519,7 +520,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var KEY = "eng-flashcards-v1";
 
   var state = {
-    exam:"toeic",                                 // toeic | toefl | ielts；每次打開都從「備考多益」開始，不記上次選的
+    exam:"toeic",                                 // toeic | toefl | ielts；每次打開都從「多益」開始，不記上次選的
     sets:["ngsl","tsl","bsl"],                    // 選了哪些單字集（可以多選），練習範圍＝這些單字集合起來、重複的只算一次
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
@@ -527,6 +528,7 @@ header{display:flex;flex-direction:column;gap:14px}
     weak:false,                                   // true＝加強複習：只練不熟過的字；false＝全部
     marks:{},                                     // 單字 -> {r:n,w:n,c:n}
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
+    review:{toeic:{}, toefl:{}, ielts:{}},        // 每個考試各自的加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}，只存本機
     right:0, wrong:0,
     rightBase:0, wrongBase:0,                     // 把「測驗結果」歸零當下的 right／wrong
     queue:[], current:null, revealed:false, last:null, reviewing:false,
@@ -545,6 +547,18 @@ header{display:flex;flex-direction:column;gap:14px}
         if(typeof d.weak === "boolean") state.weak = d.weak;
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
+        if(d.review && typeof d.review === "object"){
+          ["toeic","toefl","ielts"].forEach(function(x){ if(d.review[x] && typeof d.review[x] === "object") state.review[x] = d.review[x]; });
+        }else{
+          // 舊版只有一份加強複習（答錯沒移除、或按了愛心），搬到「多益」那一份
+          Object.keys(state.marks).forEach(function(k){
+            var m = state.marks[k];
+            if(m && (Math.max(0, (m.w || 0) - (m.c || 0)) > 0 || m.f)){
+              state.review.toeic[k] = {w:Math.max(0, (m.w || 0) - (m.c || 0)), t:m.t || 0};
+              if(m.f) state.review.toeic[k].f = 1;
+            }
+          });
+        }
         if(typeof d.right === "number") state.right = d.right;
         if(typeof d.wrong === "number") state.wrong = d.wrong;
         if(typeof d.rightBase === "number") state.rightBase = Math.min(d.rightBase, state.right);
@@ -557,7 +571,7 @@ header{display:flex;flex-direction:column;gap:14px}
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode,
         sound:state.sound, examples:state.examples, weak:state.weak,
-        marks:state.marks, clozeMarks:state.clozeMarks,
+        marks:state.marks, clozeMarks:state.clozeMarks, review:state.review,
         right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase
       }));
     }catch(e){}
@@ -575,6 +589,11 @@ header{display:flex;flex-direction:column;gap:14px}
 
   // 在加強複習裡：答錯過還沒移除，或是按了愛心（f，只存本機）
   function inReview(m){ return !!m && (weakCount(m) > 0 || !!m.f); }
+
+  // 單字的加強複習：每個考試各自一份
+  var EXAM_NAME = {toeic:"多益", toefl:"托福", ielts:"雅思"};
+  function examReview(){ return state.review[state.exam] || (state.review[state.exam] = {}); }
+  function inExamReview(w){ return !!examReview()[w]; }
 
   /* ---------- 發音 ----------
      主要：播預先錄好的音檔（Google Cloud TTS en-US-Neural2-F，scripts/make_audio.py 產生），
@@ -703,8 +722,8 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.sets.length === LIST_IDS.length) return "全部";
     return LIST_IDS.filter(function(l){ return state.sets.indexOf(l) !== -1; }).map(function(l){ return LIST_NAME[l]; }).join("＋");
   }
-  function weakWords(){
-    return listWords().filter(function(c){ return inReview(state.marks[c.w]); });
+  function weakWords(){                  // 這個考試加強複習裡的字（不看第二排選了哪些單字集）
+    return ENTRIES.all.filter(function(c){ return inExamReview(c.w); });
   }
 
   function shuffle(a){
@@ -854,10 +873,12 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     var k = state.current.w;
     var m = state.marks[k] || {r:0,w:0};
-    var wasIn = inReview(m);
     if(ok){ m.r = (m.r || 0) + 1; state.right++; }
     else  { m.w = (m.w || 0) + 1; state.wrong++; }
-    if(!ok && !wasIn) m.t = Date.now();       // 加進加強複習的時間（只存本機），清單照這個排
+    if(!ok){                                    // 答錯：加進這個考試的加強複習，記下加入時間（只存本機），清單照這個排
+      var rv = examReview()[k] || (examReview()[k] = {w:0, t:Date.now()});
+      rv.w = (rv.w || 0) + 1;
+    }
     state.marks[k] = m;
     state.last = k;
     save();
@@ -920,13 +941,13 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   function renderPresets(){
-    Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
       b.setAttribute("aria-pressed", state.weak ? "true" : "false");
     });
     // 加強複習的數量＝下面「加強複習」清單裡目前字表的字數
     el.weakCnt.textContent = state.mode === "cloze"
       ? CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); }).length
-      : listWords().filter(function(c){ return inReview(state.marks[c.w]); }).length;
+      : weakWords().length;
   }
 
   function renderCard(){
@@ -957,7 +978,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.word.className = "word" + (c.w.length > 11 ? " long" : "");
     el.cardNext.hidden = el.cardPrev.hidden = false;
     el.cardPrev.disabled = !past.length || histPos === 0;
-    var on = inReview(state.marks[c.w]);
+    var on = inExamReview(c.w);
     el.cardHeart.hidden = false;
     el.cardHeart.setAttribute("aria-pressed", on ? "true" : "false");
     el.cardHeart.title = on ? "已在加強複習，點一下移除" : "加入加強複習";
@@ -1050,10 +1071,9 @@ header{display:flex;flex-direction:column;gap:14px}
   function renderTop(){
     // 考試：選的單字集剛好等於這個考試的組合才算按下
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
-      var want = EXAMS[b.dataset.exam].slice().sort().join("+");
-      b.setAttribute("aria-pressed", !state.weak && state.exam === b.dataset.exam && want === setsKey() ? "true" : "false");
+      b.setAttribute("aria-pressed", state.exam === b.dataset.exam ? "true" : "false");   // 加強複習跟著考試走，所以一直標出目前的考試
     });
-    Array.prototype.forEach.call(document.querySelectorAll(".setchip"), function(b){
+    Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
       b.setAttribute("aria-pressed", state.sets.indexOf(b.dataset.set) !== -1 ? "true" : "false");
     });
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
@@ -1061,7 +1081,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
     // 克漏字不分字表：字表按鈕收起來，只留「加強複習」
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){ b.hidden = state.mode === "cloze"; });
-    el.sets.hidden = state.mode === "cloze";
+    Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){ b.hidden = state.mode === "cloze"; });
     el.allSection.hidden = state.mode === "cloze";     // 單字表跟克漏字無關；加強複習清單在克漏字會列出題目
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
@@ -1074,15 +1094,15 @@ header{display:flex;flex-direction:column;gap:14px}
   function renderWeak(){
     if(state.mode === "cloze"){ renderWeakCloze(); return; }
     el.weakHint.textContent = "點一下發音，往左滑刪除";
-    var list = [];
-    listWords().forEach(function(c, i){
-      var m = state.marks[c.w];
-      if(inReview(m)) list.push({c:c, w:weakCount(m), r:m.r || 0, i:i, t:m.t || 0});
+    var list = [], rvs = examReview();
+    weakWords().forEach(function(c, i){
+      var rv = rvs[c.w], m = state.marks[c.w] || {};
+      list.push({c:c, w:rv.w || 0, r:m.r || 0, i:i, t:rv.t || 0});
     });
     list.sort(function(a,b){ return (b.t - a.t) || (b.w - a.w) || (a.r - b.r) || (a.i - b.i); });
 
     // 標題跟單字表一樣寫出字表和字數：加強複習（全部 4 字）
-    el.weakTitle.textContent = "加強複習" + (list.length ? "（" + setsLabel() + " " + list.length + " 字）" : "");
+    el.weakTitle.textContent = "加強複習" + (list.length ? "（" + EXAM_NAME[state.exam] + " " + list.length + " 字）" : "");
     el.weakEmpty.hidden = list.length > 0;
     el.weakHint.hidden = !list.length;
     el.weakClear.hidden = !list.length;
@@ -1155,8 +1175,8 @@ header{display:flex;flex-direction:column;gap:14px}
   // 單字表：目前字表的全部單字。換字表或熟練度變了才重畫
   function renderAll(){
     var ws = listWords();
-    var sig = setsKey() + "|" + ws.map(function(c){
-      return isKnown(c.w) ? "k" : (inReview(state.marks[c.w]) ? "w" : "-");
+    var sig = state.exam + "|" + setsKey() + "|" + ws.map(function(c){
+      return isKnown(c.w) ? "k" : (inExamReview(c.w) ? "w" : "-");
     }).join("");
     if(el.allList.dataset.sig === sig) return;
     el.allList.dataset.sig = sig;
@@ -1165,7 +1185,7 @@ header{display:flex;flex-direction:column;gap:14px}
     ws.forEach(function(c, i){
       var li = document.createElement("li");
       li.className = "all-item"; li.dataset.word = c.w;
-      li.dataset.s = isKnown(c.w) ? "known" : (inReview(state.marks[c.w]) ? "weak" : "");
+      li.dataset.s = isKnown(c.w) ? "known" : (inExamReview(c.w) ? "weak" : "");
       var n = document.createElement("span"); n.className = "an"; n.textContent = (i + 1) + ".";
       var w = document.createElement("span"); w.className = "aw"; w.textContent = c.w;
       var z = document.createElement("span"); z.className = "az"; z.textContent = c.zh;
@@ -1208,13 +1228,18 @@ header{display:flex;flex-direction:column;gap:14px}
     e.stopPropagation();
     var c = state.current;
     if(!c) return;
-    var store = c.cloze ? state.clozeMarks : state.marks;   // 克漏字記在題號底下，單字記在單字底下
-    var key = c.cloze ? c.id : c.w;
-    var m = store[key] || {r:0, w:0};
-    if(inReview(m)){ m.c = m.w || 0; delete m.f; }   // 移除：跟清單往左滑刪除一樣
-    else{ m.f = 1; m.t = Date.now(); }                 // 加入，記下加入的時間
-    store[key] = m;
-    if(state.weak && !inReview(m)) state.queue = state.queue.filter(function(x){ return x !== c; });
+    var removed = false;
+    if(c.cloze){                                // 克漏字：記在題號底下
+      var m = state.clozeMarks[c.id] || {r:0, w:0};
+      if(inReview(m)){ m.c = m.w || 0; delete m.f; removed = true; }
+      else{ m.f = 1; m.t = Date.now(); }
+      state.clozeMarks[c.id] = m;
+    }else{                                      // 單字：記在這個考試的加強複習
+      var rvs = examReview();
+      if(rvs[c.w]){ delete rvs[c.w]; removed = true; }
+      else rvs[c.w] = {w:0, t:Date.now(), f:1};
+    }
+    if(state.weak && removed) state.queue = state.queue.filter(function(x){ return x !== c; });
     save(); render();
   });
   el.cardPrev.addEventListener("click", function(e){
@@ -1312,11 +1337,9 @@ header{display:flex;flex-direction:column;gap:14px}
     var k = li && li.dataset.word;
     if(!k) return;
     if(e.target.closest(".wdel")){
-      if(!state.marks[k]) return;
-      state.marks[k].c = state.marks[k].w || 0;
-      delete state.marks[k].f;
+      delete examReview()[k];                   // 只從這個考試的加強複習拿掉
       if(state.weak) state.queue = state.queue.filter(function(c){ return c.w !== k; });
-      save(); scheduleSync(); render();
+      save(); render();
       return;
     }
     if(openRow){ var was = openRow.parentNode === li; closeOpenRow(); if(was) return; }   // 點開著的那列＝收回
@@ -1334,14 +1357,10 @@ header{display:flex;flex-direction:column;gap:14px}
       if(state.weak){ state.queue = []; nextCard(); } else render();
       return;
     }
-    var ws = listWords().filter(function(c){ return inReview(state.marks[c.w]); });
+    var ws = weakWords();
     if(!ws.length) return;
-    if(!confirm("要把加強複習的 " + ws.length + " 個字全部刪除嗎？")) return;
-    ws.forEach(function(c){
-      var m = state.marks[c.w];
-      m.c = m.w || 0;
-      delete m.f;
-    });
+    if(!confirm("要把" + EXAM_NAME[state.exam] + "加強複習的 " + ws.length + " 個字全部刪除嗎？")) return;
+    state.review[state.exam] = {};
     save();
     if(state.weak){ state.queue = []; nextCard(); } else render();
   });
@@ -1386,7 +1405,7 @@ header{display:flex;flex-direction:column;gap:14px}
     });
   });
   // 第二排的單字集：點一下加入或取消（可以全部取消）
-  Array.prototype.forEach.call(document.querySelectorAll(".setchip"), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
     b.addEventListener("click", function(){
       var l = b.dataset.set, sets = state.sets.slice(), i = sets.indexOf(l);
       if(i === -1) sets.push(l); else sets.splice(i, 1);
@@ -1404,10 +1423,10 @@ header{display:flex;flex-direction:column;gap:14px}
   el.mCloze.addEventListener("click", function(){ setMode("cloze"); });
   el.mListen.addEventListener("click", function(){ setMode("listen"); });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-preset]"), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
     b.addEventListener("click", function(){
       clearHistory();
-      state.weak = !state.weak;    // 加強複習：只練目前字表裡不熟過的字，再點一次回到整個字表
+      state.weak = !state.weak;    // 加強複習：只練這個考試加強複習裡的字，再點一次回到單字集
       save(); refill(); nextCard();
     });
   });
