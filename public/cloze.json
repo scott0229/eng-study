@@ -3150,6 +3150,456 @@
       "zh": "依照資料保護法，我們網站上顧客推薦文裡所有可以辨識身分的資訊都已經移除。",
       "why": "為了保護個資，可辨識身分的資訊要從推薦文裡「移除」，be removed from 是「從……被移除」，選 removed。extended（延長）、produced（生產）、resolved（解決）意思不合，也不接 from。",
       "point": "單字——remove A from B（把 A 從 B 移除）"
+    },
+    {
+      "id": "q211",
+      "no": "8-1",
+      "q": "According to the latest news, HRT, Inc. is preparing for the ------- of a major new product.",
+      "opts": [
+        "enforcement",
+        "launch",
+        "itinerary",
+        "precaution"
+      ],
+      "a": 1,
+      "zh": "根據最新消息，HRT 公司正在準備推出一項重要的新產品。",
+      "why": "launch 是「（新產品的）推出、上市」，the launch of a new product 是常見說法，選 launch。enforcement（執行）、itinerary（行程）、precaution（預防措施）都不跟 product 搭配。",
+      "point": "單字——the launch of a product（產品的推出）"
+    },
+    {
+      "id": "q212",
+      "no": "8-2",
+      "q": "All donations to the charity will be gratefully -------.",
+      "opts": [
+        "accepted",
+        "accepts",
+        "accepting",
+        "accept"
+      ],
+      "a": 0,
+      "zh": "所有給這個慈善機構的捐款，我們都會心懷感激地收下。",
+      "why": "捐款是「被接受」的，will be 後面要接過去分詞構成被動語態，選 accepted。accepts、accept 是動詞；accepting 接在 be 後面是主動的進行式，後面要有受詞。",
+      "point": "語態——被動語態（be + 過去分詞）"
+    },
+    {
+      "id": "q213",
+      "no": "8-3",
+      "q": "Beginning on August 9, travelers who visit the Banff Visitor Center will be charged a fee ------- parking their cars.",
+      "opts": [
+        "to",
+        "for",
+        "as",
+        "by"
+      ],
+      "a": 1,
+      "zh": "從 8 月 9 日起，到 Banff 遊客中心的旅客停車要收費。",
+      "why": "a fee for + 名詞／動名詞是「某件事的費用」，a fee for parking 是「停車費」，選 for。to 後面要接原形動詞；as 是「作為」；by 表示方法，意思不對。",
+      "point": "介系詞——a fee for + 動名詞（……的費用）"
+    },
+    {
+      "id": "q214",
+      "no": "8-4",
+      "q": "The new mayor, Evan Woolley, gave a ------- speech to thank everyone who had voted for him.",
+      "opts": [
+        "briefly",
+        "briefed",
+        "brief",
+        "briefing"
+      ],
+      "a": 2,
+      "zh": "新任市長 Evan Woolley 發表了簡短的演說，感謝所有投票給他的人。",
+      "why": "空格在冠詞 a 和名詞 speech 中間，要放形容詞，選 brief（簡短的）。briefly 是副詞；briefed 是過去分詞（被簡報過的）；briefing 是名詞（簡報）。",
+      "point": "詞性——名詞前面要用形容詞"
+    },
+    {
+      "id": "q215",
+      "no": "8-5",
+      "q": "The expedition ------- by a qualified instructor who had a lot of experience climbing mountains.",
+      "opts": [
+        "leads",
+        "had led",
+        "was leading",
+        "was led"
+      ],
+      "a": 3,
+      "zh": "這支探險隊由一位登山經驗豐富的合格教練帶領。",
+      "why": "探險隊是「被帶領」的，後面有 by，要用被動語態，選 was led。leads、had led、was leading 都是主動，後面要接受詞，不會接 by。",
+      "point": "語態——被動語態（be + 過去分詞 + by）"
+    },
+    {
+      "id": "q216",
+      "no": "8-6",
+      "q": "Sarah ------- stands behind every team member and will support you if you encounter any difficulties.",
+      "opts": [
+        "activation",
+        "actively",
+        "activity",
+        "active"
+      ],
+      "a": 1,
+      "zh": "莎拉積極力挺每一位團隊成員，你遇到任何困難她都會支持你。",
+      "why": "空格在主詞 Sarah 和動詞 stands 中間，要放副詞修飾動詞，選 actively（積極地）。activation、activity 是名詞；active 是形容詞。",
+      "point": "詞性——主詞和動詞中間用副詞"
+    },
+    {
+      "id": "q217",
+      "no": "8-7",
+      "q": "Employees are provided ------- performance-related bonuses on a monthly basis.",
+      "opts": [
+        "of",
+        "across",
+        "with",
+        "on"
+      ],
+      "a": 2,
+      "zh": "員工每個月都會拿到跟績效掛鉤的獎金。",
+      "why": "provide + 人 + with + 東西是「提供某人某物」，改成被動是 be provided with + 東西，選 with。of、across、on 都不跟 provide 這樣搭配。",
+      "point": "介系詞——provide + 人 + with + 東西"
+    },
+    {
+      "id": "q218",
+      "no": "8-8",
+      "q": "Oia Cruises will make all the ------- for you to have a private sailing experience in Santorini.",
+      "opts": [
+        "arrangements",
+        "arranged",
+        "arranging",
+        "arrange"
+      ],
+      "a": 0,
+      "zh": "Oia Cruises 會替您安排好一切，讓您在聖托里尼享受私人航行的體驗。",
+      "why": "空格在 all the 後面，又是 make 的受詞，要放名詞，make arrangements 是「做安排」，選 arrangements。arranged 是過去分詞、arranging 是動名詞或分詞、arrange 是動詞。",
+      "point": "詞性——the 後面用名詞（make arrangements）"
+    },
+    {
+      "id": "q219",
+      "no": "8-9",
+      "q": "The store manager is responsible for ensuring all products are always in -------.",
+      "opts": [
+        "level",
+        "order",
+        "number",
+        "correction"
+      ],
+      "a": 1,
+      "zh": "店長負責確保所有商品隨時都擺放整齊。",
+      "why": "in order 是「整齊、井然有序、狀況正常」，店長要確保商品擺放整齊，選 order。in level、in number、in correction 放在這裡都不是表示狀態的片語。",
+      "point": "片語——in order（整齊、井然有序）"
+    },
+    {
+      "id": "q220",
+      "no": "8-10",
+      "q": "The farewell party for employees ------- the company this month is scheduled for this Friday.",
+      "opts": [
+        "leaves",
+        "leaving",
+        "left",
+        "will leave"
+      ],
+      "a": 1,
+      "zh": "這個月離職員工的歡送會訂在這個星期五舉行。",
+      "why": "句子的動詞是 is scheduled，空格到 this month 是修飾 employees 的部分；員工是主動「離開」公司，後面又有受詞 the company，要用現在分詞 leaving（＝who are leaving）。leaves、will leave 是動詞，會讓句子有兩個動詞；left 是過去分詞，表示被動。",
+      "point": "分詞——現在分詞修飾名詞（主動）"
+    },
+    {
+      "id": "q221",
+      "no": "8-11",
+      "q": "During your one-week induction, we will explain the complaint management ------- to you in full.",
+      "opts": [
+        "evidence",
+        "question",
+        "opposition",
+        "procedure"
+      ],
+      "a": 3,
+      "zh": "在為期一週的新人訓練期間，我們會向您完整說明客訴處理的程序。",
+      "why": "可以「被說明」的、又跟 complaint management（客訴處理）搭配的是「程序」，選 procedure。evidence（證據）、question（問題）、opposition（反對）意思不合。",
+      "point": "單字——procedure（程序）"
+    },
+    {
+      "id": "q222",
+      "no": "8-12",
+      "q": "Please note that the swimming pool will be closed for the rest of the week ------- extensive renovation work.",
+      "opts": [
+        "as to",
+        "contrary to",
+        "due to",
+        "under"
+      ],
+      "a": 2,
+      "zh": "請注意，游泳池因為大規模整修工程，本週剩下的幾天都不開放。",
+      "why": "整修工程是關閉的原因，due to + 名詞是「因為、由於」，選 due to。as to 是「關於」；contrary to 是「跟……相反」；under 可以說 under renovation（整修中），但不說 under renovation work 來表示原因。",
+      "point": "介系詞——due to + 名詞（因為）"
+    },
+    {
+      "id": "q223",
+      "no": "8-13",
+      "q": "In fact, there are many people who would ------- shop for groceries on weekdays than on weekends.",
+      "opts": [
+        "otherwise",
+        "rather",
+        "carefully",
+        "further"
+      ],
+      "a": 1,
+      "zh": "事實上，有很多人寧願平日去買菜，也不要週末去。",
+      "why": "would rather + 原形動詞 + than… 是「寧願……也不要……」，後面有 than，選 rather。otherwise（否則）、carefully（小心地）、further（進一步）都不跟 would … than 搭配。",
+      "point": "片語——would rather A than B（寧願 A 也不要 B）"
+    },
+    {
+      "id": "q224",
+      "no": "8-14",
+      "q": "Neil Gordon was awarded the Nature Farm Award in appreciation of ------- hard work and dedication to the Animal Care campaign.",
+      "opts": [
+        "he",
+        "his",
+        "him",
+        "himself"
+      ],
+      "a": 1,
+      "zh": "Neil Gordon 獲頒 Nature Farm 獎，以表揚他對 Animal Care 活動的努力與奉獻。",
+      "why": "空格後面是名詞 hard work and dedication，前面要用所有格 his（他的）。he 是主格、him 是受格、himself 是反身代名詞，都不能放在名詞前面。",
+      "point": "代名詞——名詞前面用所有格"
+    },
+    {
+      "id": "q225",
+      "no": "8-15",
+      "q": "If you do not bring your library card, you will be asked to ------- a form of identification before entering the library.",
+      "opts": [
+        "meet",
+        "work",
+        "show",
+        "revise"
+      ],
+      "a": 2,
+      "zh": "如果沒有帶借書證，進圖書館之前會被要求出示一種身分證明文件。",
+      "why": "沒帶借書證，就要「出示」其他身分證明，show identification 是固定搭配，選 show。meet（遇見；符合）、work（工作）、revise（修改）意思不合。",
+      "point": "單字——show identification（出示身分證明）"
+    },
+    {
+      "id": "q226",
+      "no": "8-16",
+      "q": "Health Canada concluded that it had no ------- to the sale of food derived from our innate biotech potatoes.",
+      "opts": [
+        "objecting",
+        "objected",
+        "object",
+        "objection"
+      ],
+      "a": 3,
+      "zh": "加拿大衛生部的結論是，對於販售用我們的 innate 生技馬鈴薯製成的食品，他們沒有異議。",
+      "why": "no 後面要接名詞，have no objection to 是「對……沒有異議」，選 objection。objecting 是動名詞或分詞、objected 是過去式；object 當名詞是「物體」，意思不對。",
+      "point": "詞性——no 後面接名詞（have no objection to）"
+    },
+    {
+      "id": "q227",
+      "no": "8-17",
+      "q": "The role of the account manager is to ------- communication between the client and the development team.",
+      "opts": [
+        "facilitate",
+        "automate",
+        "discard",
+        "stipulate"
+      ],
+      "a": 0,
+      "zh": "客戶經理的角色，是促進客戶和開發團隊之間的溝通。",
+      "why": "facilitate 是「促進、使順利進行」，facilitate communication 是常見搭配，選 facilitate。automate（使自動化）、discard（丟棄）、stipulate（規定）意思不合。",
+      "point": "單字搭配——facilitate communication（促進溝通）"
+    },
+    {
+      "id": "q228",
+      "no": "8-18",
+      "q": "The new product was launched on the ------- that there was going to be a significant demand for it by the existing customer base.",
+      "opts": [
+        "understands",
+        "understandably",
+        "understanding",
+        "understandable"
+      ],
+      "a": 2,
+      "zh": "這項新產品是在「現有客群會有大量需求」的認知下推出的。",
+      "why": "空格在冠詞 the 後面，要放名詞；on the understanding that… 是固定片語，意思是「在……的前提下、基於……的理解」，選 understanding。understands 是動詞、understandably 是副詞、understandable 是形容詞。",
+      "point": "片語——on the understanding that + 子句（在……的前提下）"
+    },
+    {
+      "id": "q229",
+      "no": "8-19",
+      "q": "Canada Telecom secured a contract to construct a new telecommunication network in Brazil, ------- in a significant increase in revenue.",
+      "opts": [
+        "result",
+        "resulted",
+        "resulting",
+        "will result"
+      ],
+      "a": 2,
+      "zh": "Canada Telecom 取得在巴西興建新電信網路的合約，使營收大幅增加。",
+      "why": "逗號後面沒有連接詞，不能再放一個動詞，要用分詞構句；「取得合約」這件事主動「造成」營收增加，用現在分詞 resulting（result in 是「造成」）。result、resulted、will result 是動詞，要有連接詞才能接在逗號後面。",
+      "point": "分詞構句——主動意思用現在分詞"
+    },
+    {
+      "id": "q230",
+      "no": "8-20",
+      "q": "All employees, including part-time workers, are ------- for gym membership at Fitness First.",
+      "opts": [
+        "renowned",
+        "entitled",
+        "eligible",
+        "received"
+      ],
+      "a": 2,
+      "zh": "所有員工（包括兼職人員）都有資格申請 Fitness First 的健身房會員。",
+      "why": "be eligible for + 名詞是「有資格得到……」，選 eligible。entitled 意思接近，但後面要接 to（be entitled to）；renowned for 是「以……聞名」；received 是過去分詞，意思不通。",
+      "point": "單字——be eligible for（有資格得到）"
+    },
+    {
+      "id": "q231",
+      "no": "8-21",
+      "q": "The new medication is currently in the testing ------- and won't be released for general sale until next year.",
+      "opts": [
+        "phase",
+        "method",
+        "attempt",
+        "degree"
+      ],
+      "a": 0,
+      "zh": "這款新藥目前還在測試階段，要到明年才會全面上市。",
+      "why": "phase 是「階段」，in the testing phase 是「在測試階段」，選 phase。method（方法）、attempt（嘗試）、degree（程度；學位）都不跟 in the testing … 這樣搭配。",
+      "point": "單字——the testing phase（測試階段）"
+    },
+    {
+      "id": "q232",
+      "no": "8-22",
+      "q": "------- concerns about its side effects, it was acknowledged that Bupropion could help smokers to stop smoking.",
+      "opts": [
+        "But",
+        "Even though",
+        "In spite of",
+        "However"
+      ],
+      "a": 2,
+      "zh": "儘管有人擔心它的副作用，一般還是承認 Bupropion 可以幫助吸菸者戒菸。",
+      "why": "空格後面是名詞 concerns…，要放介系詞；前後是「儘管有疑慮，還是承認有效」的關係，選 In spite of。Even though 是連接詞，後面要接子句；But 是連接詞，不放在句首接名詞；However 是副詞。",
+      "point": "介系詞——in spite of + 名詞（儘管）"
+    },
+    {
+      "id": "q233",
+      "no": "8-23",
+      "q": "The buyer and seller reached a ------- agreement on the price of the property, subject to a further inspection.",
+      "opts": [
+        "constructive",
+        "qualified",
+        "tentative",
+        "superb"
+      ],
+      "a": 2,
+      "zh": "買賣雙方就房產的價格達成了初步協議，但還要再做一次檢查才算數。",
+      "why": "後面說 subject to a further inspection（還要看進一步檢查的結果），表示協議還不是最後定案，tentative 是「暫定的、初步的」，選 tentative。constructive（有建設性的）、qualified（有資格的）、superb（極好的）都表達不出「暫定」的意思。",
+      "point": "單字搭配——tentative agreement（初步、暫定的協議）"
+    },
+    {
+      "id": "q234",
+      "no": "8-24",
+      "q": "Ms. Kimberley was asked to find out which gallery displays the works ------- are shown in the book of paintings.",
+      "opts": [
+        "such",
+        "that",
+        "about",
+        "what"
+      ],
+      "a": 1,
+      "zh": "Kimberley 女士被要求查出哪一家畫廊展出這本畫冊裡收錄的作品。",
+      "why": "先行詞 the works 是事物，空格在關係子句裡當主詞（後面直接接動詞 are），要用關係代名詞 that。what 不能接在先行詞後面；such、about 不能引導關係子句。",
+      "point": "關係代名詞——先行詞是事物、當主詞用 that"
+    },
+    {
+      "id": "q235",
+      "no": "8-25",
+      "q": "------- Wi-Fi connectivity is inexpensive, the cost per byte transmitted over a cellular connection can be quite costly.",
+      "opts": [
+        "Yet",
+        "Unless",
+        "Whereas",
+        "Whenever"
+      ],
+      "a": 2,
+      "zh": "Wi-Fi 連線很便宜，而透過行動網路傳輸，每個位元組的費用可能相當高。",
+      "why": "前後兩個子句在對比「Wi-Fi 便宜」和「行動網路貴」，要用表示對比的連接詞 Whereas。Yet 是對等連接詞，不能放在句首帶出從屬子句；Unless（除非）、Whenever（每當）意思不合。",
+      "point": "連接詞——whereas 表示對比（而）"
+    },
+    {
+      "id": "q236",
+      "no": "8-26",
+      "q": "Recent advances in cancer treatments have ------- improved the overall survival rate.",
+      "opts": [
+        "previously",
+        "steadily",
+        "evenly",
+        "highly"
+      ],
+      "a": 1,
+      "zh": "近年來癌症治療的進步，讓整體存活率穩定提升。",
+      "why": "存活率隨著治療進步「穩定地」提升，steadily improve 是常見搭配，選 steadily。previously（先前）不跟現在完成式這樣用；evenly（平均地）意思不合；highly 修飾形容詞，不修飾 improved。",
+      "point": "單字——steadily（穩定地）形容持續的變化"
+    },
+    {
+      "id": "q237",
+      "no": "8-27",
+      "q": "When employers offered flexible work hours, employees were ------- to take advantage of them.",
+      "opts": [
+        "mandatory",
+        "reluctant",
+        "capable",
+        "operational"
+      ],
+      "a": 1,
+      "zh": "雇主提供彈性工時的時候，員工卻不太願意利用。",
+      "why": "be reluctant to + 原形動詞是「不願意、不太情願做某事」，選 reluctant。capable 後面要接 of + V-ing，不接 to；mandatory（強制的）、operational（運作中的）的主詞不會是人。",
+      "point": "單字——be reluctant to + 原形動詞（不願意）"
+    },
+    {
+      "id": "q238",
+      "no": "8-28",
+      "q": "In compliance with the Smoke-Free Ontario Act, smoking is not permitted in ------- area in the building.",
+      "opts": [
+        "any",
+        "all",
+        "some",
+        "other"
+      ],
+      "a": 0,
+      "zh": "依照安大略省無菸法，這棟大樓內的任何區域都不准吸菸。",
+      "why": "否定句裡用 any，not … in any area 是「任何區域都不可以」，後面接單數名詞 area，選 any。all、some、other 後面接可數名詞時要用複數 areas。",
+      "point": "限定詞——not … any + 單數名詞（任何一個都不）"
+    },
+    {
+      "id": "q239",
+      "no": "8-29",
+      "q": "The board of directors ------- has not formed a project team; however, an announcement is expected by the end of the month.",
+      "opts": [
+        "soon",
+        "yet",
+        "still",
+        "any"
+      ],
+      "a": 2,
+      "zh": "董事會到現在還沒有組成專案小組，不過預計月底前會宣布。",
+      "why": "still 放在否定的助動詞前面，still has not… 是「到現在還沒有……」，選 still。yet 要放在 not 後面或句尾（has not yet／has not … yet）；soon（很快）不跟現在完成式的否定句搭配；any 不是副詞。",
+      "point": "單字——still + 否定（到現在還沒）"
+    },
+    {
+      "id": "q240",
+      "no": "8-30",
+      "q": "Security guards at the Seasons Hotel must do ------- they can to guarantee the wellbeing of the staff and guests.",
+      "opts": [
+        "whatever",
+        "whenever",
+        "however",
+        "wherever"
+      ],
+      "a": 0,
+      "zh": "Seasons 飯店的保全人員必須盡一切所能，確保員工和客人的安全。",
+      "why": "do 後面缺受詞，whatever they can 是「他們能做的任何事」，do whatever one can 是「盡一切所能」，選 whatever。whenever（無論何時）、however（無論如何）、wherever（無論哪裡）是副詞，不能當 do 的受詞。",
+      "point": "複合關係代名詞——whatever（任何……的事）"
     }
   ]
 }
