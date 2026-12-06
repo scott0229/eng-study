@@ -530,7 +530,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var KEY = "eng-flashcards-v1";
 
   var state = {
-    exam:"toeic",                                 // toeic | toefl | ielts；每次打開都從「多益」開始，不記上次選的
+    exam:"toeic",                                 // toeic | toefl | ielts | cefr；記在本機，重新整理後保留
     sets:["ngsl","tsl","bsl"],                    // 選了哪些單字集（可以多選），練習範圍＝這些單字集合起來、重複的只算一次
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
@@ -552,6 +552,9 @@ header{display:flex;flex-direction:column;gap:14px}
       var d = JSON.parse(raw);
       if(d && typeof d === "object"){
         if(d.mode === "card" || d.mode === "zh" || d.mode === "listen" || d.mode === "cloze") state.mode = d.mode;
+        // 上次選的考試和單字集（只存本機）
+        if(typeof d.exam === "string" && EXAMS[d.exam]) state.exam = d.exam;
+        if(Array.isArray(d.sets)) state.sets = d.sets.filter(function(l){ return LIST_IDS.indexOf(l) !== -1; });
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
         if(typeof d.weak === "boolean") state.weak = d.weak;
@@ -579,7 +582,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function save(){
     try{
       localStorage.setItem(KEY, JSON.stringify({
-        mode:state.mode,
+        mode:state.mode, exam:state.exam, sets:state.sets,
         sound:state.sound, examples:state.examples, weak:state.weak,
         marks:state.marks, clozeMarks:state.clozeMarks, review:state.review,
         right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase
