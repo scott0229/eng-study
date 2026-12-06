@@ -2488,7 +2488,7 @@
       ],
       "a": 3,
       "zh": "從 5 月 4 日星期一起，Coquitlam 公共圖書館將因整修而休館。",
-      "why": "beginning on + 日期是「從某天開始」，放在句首當副詞用，選 Beginning。Begins、Begin 是動詞，會讓句子有兩個動詞；Beginner（初學者）是名詞。",
+      "why": "beginning on + 日期是「從某天開始」，放在句首當副詞用，選 Beginning。Begins、Begin 是動詞，會讓句子有兩個動詞；Beginner（初學者）是名詞。同樣表示「從……起」的說法還有 starting、effective、as of。",
       "point": "片語——beginning (on) + 日期（從……開始）"
     },
     {
@@ -2578,7 +2578,7 @@
       ],
       "a": 3,
       "zh": "Link Industries 製造的產品，在外型和功能上都以最高品質聞名。",
-      "why": "句子的動詞是 have，空格到 Industries 是修飾 Products 的部分；產品是「被製造」的，後面又有 by，要用過去分詞 manufactured（＝which are manufactured）。manufacturing 是主動；will manufacture 是動詞；to manufacture 表示目的或未來，意思不對。",
+      "why": "句子的動詞是 have，空格到 Industries 是修飾 Products 的部分；manufacture 是及物動詞，空格後面沒有受詞，接的是 by，產品是「被製造」的，要用過去分詞 manufactured（＝which are manufactured）。manufacturing 是主動，後面要有受詞；will manufacture 是動詞，會讓句子有兩個動詞；to manufacture 後面也要有受詞，意思也不對。",
       "point": "分詞——過去分詞修飾名詞（被動）"
     },
     {
@@ -2593,7 +2593,7 @@
       ],
       "a": 3,
       "zh": "由於最近顧客的投訴增加，HRT 已經大力改善品質管制。",
-      "why": "空格後面是名詞 the recent increase…，要放介系詞；投訴增加是加強品管的原因，owing to 是「由於」，選 owing to。while、because 是連接詞，後面要接子句；since 表示原因時也是連接詞，後面要接子句。",
+      "why": "空格後面是名詞 the recent increase…，要放介系詞；投訴增加是加強品管的原因，owing to 是「由於」，選 owing to。while、because 是連接詞，後面要接子句。since 表示原因時也是連接詞，後面要接子句；since 當介系詞時是「自從」，後面要接過去的時間點（since last year），the recent increase 不是時間點，所以不合。",
       "point": "介系詞——owing to + 名詞（由於）"
     },
     {
