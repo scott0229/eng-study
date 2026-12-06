@@ -1309,7 +1309,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   // 克漏字的題目表：照題目編號列出全部題目，一列一題，句子太長就截斷；點一下跳到那一題。
-  // 答過的題目右邊顯示歷史統計：✗ 答錯的總次數、✓ 答對的總次數（標題列的「重新統計」可以全部歸零）
+  // 每一題右邊顯示歷史統計：✗ 答錯的總次數、✓ 答對的總次數（標題列的「重新統計」可以全部歸零）
   function renderAllCloze(){
     el.allList.classList.add("qlist");
     el.allReset.hidden = !CLOZE.length;
@@ -1328,11 +1328,10 @@ header{display:flex;flex-direction:column;gap:14px}
       var t = document.createElement("span"); t.className = "aq"; t.textContent = q.q.replace("-------", "____");
       li.appendChild(n); li.appendChild(t);
       var m = state.clozeMarks[q.id] || {}, w = m.w || 0, r = m.r || 0;
-      if(w || r){                               // 還沒答過的題目不顯示，清單比較好找
-        var x = document.createElement("span"); x.className = "wn"; x.textContent = "✗︎ " + w;
-        var y = document.createElement("span"); y.className = "wy"; y.textContent = "✓︎ " + r;
-        li.appendChild(x); li.appendChild(y);
-      }
+      // 每一題都顯示，還沒答過的是 ✗ 0 ✓ 0
+      var x = document.createElement("span"); x.className = "wn"; x.textContent = "✗︎ " + w;
+      var y = document.createElement("span"); y.className = "wy"; y.textContent = "✓︎ " + r;
+      li.appendChild(x); li.appendChild(y);
       frag.appendChild(li);
     });
     el.allList.innerHTML = "";
