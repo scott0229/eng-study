@@ -321,9 +321,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-head h2{margin:0;font-size:.95rem;font-weight:700;color:var(--ink);letter-spacing:.02em}
 /* 加強複習：跟單字表一樣一列一個字（.all-list／.all-item），最右邊是不熟／記得次數；點一下從清單移除 */
 .weak-item .az{flex:1}
-.weak-item .wn,.weak-item .wy{font-size:.7rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;flex:none}
-.weak-item .wn{color:var(--shu)}
-.weak-item .wy{color:var(--matcha)}
+/* ✗ 答錯次數、✓ 答對次數：加強複習和閱讀測驗的題目表都用 */
+.all-item .wn,.all-item .wy{font-size:.7rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;flex:none}
+.all-item .wn{color:var(--shu)}
+.all-item .wy{color:var(--matcha)}
 .all-item .aq{flex:1;min-width:0;font-family:var(--f-word);font-size:.98rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 克漏字：題目句子（加強複習和題目表都用） */
 .all-list.qlist{grid-template-columns:minmax(0,1fr)}   /* 題目表、閱讀測驗的加強複習：一列一題，不分欄 */
 .all-list.qlist .an{min-width:2.6em}   /* 編號（1-1 … 10-30）寬度不一樣，留剛好放得下最寬的「10-30」的寬度讓題目對齊；test 編到三位數時要再加寬 */
@@ -522,6 +523,7 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="allcards" id="all-section" aria-labelledby="all-title">
     <div class="weak-head">
       <h2 id="all-title">單字表</h2>
+      <button class="weak-clear" id="all-reset" type="button" hidden title="把題目表每一題的答對、答錯次數全部歸零">重新統計</button>
     </div>
     <ol class="all-list" id="all-list"></ol>
   </section>
@@ -1016,7 +1018,7 @@ header{display:flex;flex-direction:column;gap:14px}
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
-    allTitle:$("all-title"), allList:$("all-list"),
+    allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val")
   };
 
@@ -1306,10 +1308,15 @@ header{display:flex;flex-direction:column;gap:14px}
     window.scrollTo({top:0, behavior:"smooth"});
   }
 
-  // 克漏字的題目表：照題目編號列出全部題目，一列一題，句子太長就截斷；點一下跳到那一題
+  // 克漏字的題目表：照題目編號列出全部題目，一列一題，句子太長就截斷；點一下跳到那一題。
+  // 答過的題目右邊顯示歷史統計：✗ 答錯的總次數、✓ 答對的總次數（標題列的「重新統計」可以全部歸零）
   function renderAllCloze(){
     el.allList.classList.add("qlist");
-    var sig = "cloze|" + CLOZE.map(function(q){ return q.id; }).join(",");
+    el.allReset.hidden = !CLOZE.length;
+    var sig = "cloze|" + CLOZE.map(function(q){
+      var m = state.clozeMarks[q.id] || {};
+      return q.id + ":" + (m.w || 0) + "," + (m.r || 0);
+    }).join("|");
     if(el.allList.dataset.sig === sig) return;
     el.allList.dataset.sig = sig;
     el.allTitle.textContent = "題目表" + (CLOZE.length ? "（" + CLOZE.length + " 題）" : "");
@@ -1320,6 +1327,12 @@ header{display:flex;flex-direction:column;gap:14px}
       var n = document.createElement("span"); n.className = "an"; n.textContent = q.no;
       var t = document.createElement("span"); t.className = "aq"; t.textContent = q.q.replace("-------", "____");
       li.appendChild(n); li.appendChild(t);
+      var m = state.clozeMarks[q.id] || {}, w = m.w || 0, r = m.r || 0;
+      if(w || r){                               // 還沒答過的題目不顯示，清單比較好找
+        var x = document.createElement("span"); x.className = "wn"; x.textContent = "✗︎ " + w;
+        var y = document.createElement("span"); y.className = "wy"; y.textContent = "✓︎ " + r;
+        li.appendChild(x); li.appendChild(y);
+      }
       frag.appendChild(li);
     });
     el.allList.innerHTML = "";
@@ -1330,6 +1343,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function renderAll(){
     if(state.mode === "cloze"){ renderAllCloze(); return; }
     el.allList.classList.remove("qlist");
+    el.allReset.hidden = true;                  // 「重新統計」只給閱讀測驗的題目表用
     var ws = listWords();
     var sig = state.exam + "|" + setsKey() + "|" + ws.map(function(c){
       return isKnown(c.w) ? "k" : (inExamReview(c.w) ? "w" : "-");
@@ -1529,6 +1543,25 @@ header{display:flex;flex-direction:column;gap:14px}
       return;
     }
     speak(li.dataset.word, true);
+  });
+
+  /* 題目表的「重新統計」：把每一題的答對、答錯次數全部歸零（先確認），所有題目都回到「還沒答過」。
+     加強複習清單保留：清單裡的題目改成跟按愛心的一樣記著，次數一樣歸零。上面的 ✗／✓ 測驗結果不動（點它自己歸零）。 */
+  el.allReset.addEventListener("click", function(){
+    var n = Object.keys(state.clozeMarks).filter(function(k){
+      var m = state.clozeMarks[k];
+      return m && ((m.r || 0) > 0 || (m.w || 0) > 0);
+    }).length;
+    if(!n){ alert("目前沒有統計數字可以清除。"); return; }
+    if(!confirm("要把題目表的 ✗／✓ 次數全部歸零嗎？有 " + n + " 題有紀錄。加強複習清單裡的題目會保留。")) return;
+    Object.keys(state.clozeMarks).forEach(function(k){
+      var m = state.clozeMarks[k];
+      if(inReview(m)) state.clozeMarks[k] = {r:0, w:0, f:1, t:m.t || Date.now()};
+      else delete state.clozeMarks[k];
+    });
+    save();
+    if(!state.weak) state.queue = [];           // 下一題起重新排：所有題目都當成還沒答過
+    render();
   });
 
   // 測驗結果：點一下先確認再歸零（記下現在的數字當起點，同步才不會被蓋回去）
