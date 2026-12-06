@@ -420,6 +420,426 @@
       "zh": "除非需要轉給技術人員處理，否則一定要立即回覆顧客的詢問。",
       "why": "空格後面是 to a customer inquiry，reply to 是「對……的回覆」，an immediate reply 是「立即回覆」，選 reply。management（管理）、phase（階段）、estimate（估價）後面不接 to，意思也不合。",
       "point": "單字——reply to + 名詞（對……的回覆）"
+    },
+    {
+      "id": "s031",
+      "q": "Under the ------- of the new CEO Hiro Takashi, Toy & Joy Ltd. tripled its revenues.",
+      "opts": [
+        "direct",
+        "direction",
+        "directed",
+        "directly"
+      ],
+      "a": 1,
+      "zh": "在新任執行長 Hiro Takashi 的領導下，Toy & Joy 公司的營收成長為三倍。",
+      "why": "空格在冠詞 the 和介系詞 of 中間，要放名詞，選 direction（指導、領導）。under the direction of 是「在……的領導下」。direct 是形容詞或動詞、directed 是過去分詞、directly 是副詞。",
+      "point": "詞性——the 和 of 中間用名詞"
+    },
+    {
+      "id": "s032",
+      "q": "It is crucial that all customer orders be fulfilled in a ------- manner.",
+      "opts": [
+        "time",
+        "timely",
+        "timing",
+        "timed"
+      ],
+      "a": 1,
+      "zh": "所有顧客的訂單都必須及時處理完成，這一點非常重要。",
+      "why": "空格在冠詞 a 和名詞 manner 之間，要放形容詞。in a timely manner 是固定說法，意思是「及時地」，選 timely。timely 雖然是 -ly 結尾，卻是形容詞。time、timing 是名詞；timed 是「定時的」，意思不對。",
+      "point": "詞性——名詞前面要用形容詞（in a timely manner）"
+    },
+    {
+      "id": "s033",
+      "q": "The shop is open ------- twenty-four hours a day, seven days a week.",
+      "opts": [
+        "as",
+        "in",
+        "on",
+        "for"
+      ],
+      "a": 3,
+      "zh": "這家店每天二十四小時、每週七天營業。",
+      "why": "twenty-four hours 是一段時間，表示「持續多久」用 for，選 for。in + 一段時間是「在……之內／之後」；on 接日期或星期幾；as 是「作為」，意思都不對。",
+      "point": "介系詞——for + 一段時間"
+    },
+    {
+      "id": "s034",
+      "q": "The ------- benefit of the new machinery is that it reduces production time by seven hours per week.",
+      "opts": [
+        "relative",
+        "relation",
+        "relate",
+        "relatively"
+      ],
+      "a": 0,
+      "zh": "新機器相對的好處是，每週可以減少七小時的生產時間。",
+      "why": "空格在冠詞 the 和名詞 benefit 之間，要放形容詞修飾名詞，選 relative（相對的）。relation 是名詞、relate 是動詞、relatively 是副詞。",
+      "point": "詞性——名詞前面要用形容詞"
+    },
+    {
+      "id": "s035",
+      "q": "By protecting tropical forests, we can ------- reduce greenhouse gas emissions.",
+      "opts": [
+        "significant",
+        "signify",
+        "significantly",
+        "significance"
+      ],
+      "a": 2,
+      "zh": "藉由保護熱帶森林，我們可以大幅減少溫室氣體的排放。",
+      "why": "空格在助動詞 can 和動詞 reduce 中間，要放副詞修飾動詞，選 significantly（大幅地、顯著地）。significant 是形容詞、signify 是動詞、significance 是名詞。",
+      "point": "詞性——助動詞和動詞中間用副詞"
+    },
+    {
+      "id": "s036",
+      "q": "You may purchase a daily ticket ------- a weekend pass at the Minneapolis Convention Center.",
+      "opts": [
+        "so",
+        "or",
+        "but",
+        "if"
+      ],
+      "a": 1,
+      "zh": "您可以在明尼亞波利斯會議中心購買單日票或週末通行證。",
+      "why": "a daily ticket 和 a weekend pass 是兩種可以選的票，要用 or（或）連接兩個名詞。so（所以）、if（如果）後面要接子句；but 表示轉折，意思不對。",
+      "point": "連接詞——or 連接兩個選擇"
+    },
+    {
+      "id": "s037",
+      "q": "All ------- for the job posting must be submitted online before the end of September.",
+      "opts": [
+        "applying",
+        "applicable",
+        "applicant",
+        "applications"
+      ],
+      "a": 3,
+      "zh": "這個職缺的所有應徵文件都必須在九月底前在線上提交。",
+      "why": "all 後面要接複數名詞當主詞，而且能「被提交」的是申請文件，選 applications（申請書）。applicant（應徵者）是單數，人也不能被提交；applying 是動名詞或分詞；applicable 是形容詞。",
+      "point": "詞性——all 後面接複數名詞"
+    },
+    {
+      "id": "s038",
+      "q": "You should always ------- your flour somewhere cool and dry.",
+      "opts": [
+        "manage",
+        "store",
+        "suspect",
+        "judge"
+      ],
+      "a": 1,
+      "zh": "麵粉一定要存放在陰涼乾燥的地方。",
+      "why": "後面是 somewhere cool and dry（陰涼乾燥的地方），句意是把麵粉「存放」在那裡，選 store。manage（管理）、suspect（懷疑）、judge（判斷）意思都不合。",
+      "point": "單字——store（存放）"
+    },
+    {
+      "id": "s039",
+      "q": "The ------- of tigers that are found in the area has fallen a lot in the last few years.",
+      "opts": [
+        "launch",
+        "number",
+        "data",
+        "statistics"
+      ],
+      "a": 1,
+      "zh": "過去幾年，在這個地區發現的老虎數量大幅減少。",
+      "why": "the number of + 複數名詞是「……的數量」，動詞用單數，正好搭配後面的 has fallen（下降），選 number。launch 是「發表、推出」；data 和 statistics 沒有 the ------- of tigers 這種說法，statistics 也要搭配複數動詞。",
+      "point": "片語——the number of + 複數名詞（……的數量）"
+    },
+    {
+      "id": "s040",
+      "q": "All complaints concerning defective products must be reviewed ------- according to written procedures.",
+      "opts": [
+        "careful",
+        "care",
+        "carefully",
+        "careless"
+      ],
+      "a": 2,
+      "zh": "所有關於瑕疵品的客訴，都必須依照書面程序仔細審查。",
+      "why": "must be reviewed 已經是完整的被動動詞，後面要放副詞修飾 reviewed，選 carefully（仔細地）。careful、careless 是形容詞；care 是名詞或動詞。",
+      "point": "詞性——修飾動詞要用副詞"
+    },
+    {
+      "id": "s041",
+      "q": "SP Treatments is a ------- health services company which has developed a range of innovative products.",
+      "opts": [
+        "lasting",
+        "upcoming",
+        "leading",
+        "mounting"
+      ],
+      "a": 2,
+      "zh": "SP Treatments 是一家領先業界的醫療服務公司，已經開發出一系列創新的產品。",
+      "why": "leading 是「領先的、首屈一指的」，a leading company 是常見說法，也跟後面「開發出創新產品」的意思相合，選 leading。lasting（持久的）、upcoming（即將到來的）、mounting（逐漸增加的）都不用來形容公司。",
+      "point": "單字——leading company（領先的公司）"
+    },
+    {
+      "id": "s042",
+      "q": "Mobile Me, ------- was established in 2010, is now the biggest mobile phone provider in the area.",
+      "opts": [
+        "who",
+        "whose",
+        "which",
+        "what"
+      ],
+      "a": 2,
+      "zh": "Mobile Me 成立於 2010 年，現在是這個地區最大的行動電話業者。",
+      "why": "先行詞 Mobile Me 是公司（事物），空格在關係子句裡當主詞，前面又有逗號，要用 which。who 的先行詞是人；whose 後面要接名詞；what 不能接在先行詞後面。",
+      "point": "關係代名詞——先行詞是事物、有逗號用 which"
+    },
+    {
+      "id": "s043",
+      "q": "The Level Corporation continually ------- its strong reputation due to its focus on meeting customer requirements.",
+      "opts": [
+        "sustenance",
+        "sustains",
+        "sustainably",
+        "sustainable"
+      ],
+      "a": 1,
+      "zh": "Level 公司因為專注於滿足顧客的需求，一直維持著良好的聲譽。",
+      "why": "主詞是 The Level Corporation，後面有受詞 its strong reputation，中間缺動詞；副詞 continually 修飾的也是動詞，選 sustains（維持）。sustenance 是名詞、sustainably 是副詞、sustainable 是形容詞。",
+      "point": "詞性——句子缺動詞"
+    },
+    {
+      "id": "s044",
+      "q": "Despite looking ------- to other models, the Super Clear monitor is made of a brand-new lightweight material.",
+      "opts": [
+        "similarity",
+        "similarities",
+        "similar",
+        "similarly"
+      ],
+      "a": 2,
+      "zh": "Super Clear 螢幕雖然看起來跟其他機型很像，卻是用全新的輕量材質製成的。",
+      "why": "look 當「看起來」時是連綴動詞，後面接形容詞，選 similar。look similar to 是「看起來跟……很像」。similarity／similarities 是名詞；similarly 是副詞。",
+      "point": "詞性——look（看起來）後面接形容詞"
+    },
+    {
+      "id": "s045",
+      "q": "Tom's ------- to listen to his manager's instructions caused him to make a serious mistake with the paperwork.",
+      "opts": [
+        "failed",
+        "failure",
+        "fail",
+        "failing"
+      ],
+      "a": 1,
+      "zh": "湯姆沒有聽從主管的指示，結果在文件處理上犯了嚴重的錯誤。",
+      "why": "所有格 Tom's 後面要接名詞當主詞，選 failure。failure to + 原形動詞是「沒有做到某事」。failed 是過去式、fail 是動詞；failing 當名詞時是「缺點」，後面不接 to + 動詞。",
+      "point": "詞性——所有格後面接名詞（failure to + 原形動詞）"
+    },
+    {
+      "id": "s046",
+      "q": "This document aims to outline the measures by which employee ------- can be increased.",
+      "opts": [
+        "product",
+        "producing",
+        "productively",
+        "productivity"
+      ],
+      "a": 3,
+      "zh": "這份文件的目的是概述可以提高員工生產力的措施。",
+      "why": "空格是子句的主詞，要放名詞，而且「可以被提高」的是生產力，employee productivity 是「員工生產力」，選 productivity。product 是「產品」，意思不對；producing 是動名詞或分詞；productively 是副詞。",
+      "point": "詞性——複合名詞 employee productivity（員工生產力）"
+    },
+    {
+      "id": "s047",
+      "q": "Our company is an industry leader offering a ------- range of services in the Edmonton area.",
+      "opts": [
+        "diverse",
+        "long",
+        "comparable",
+        "descriptive"
+      ],
+      "a": 0,
+      "zh": "我們公司是業界的領導者，在艾德蒙頓地區提供多樣化的服務。",
+      "why": "a diverse range of + 名詞是「各式各樣的、多樣化的」，選 diverse。形容種類多會說 a wide range，不說 a long range；comparable（可相比的）、descriptive（描述性的）意思不合。",
+      "point": "單字搭配——a diverse range of（各式各樣的）"
+    },
+    {
+      "id": "s048",
+      "q": "In order for the interviewer to get to know the candidates better, they are asked to ------- themselves before taking the aptitude test.",
+      "opts": [
+        "let",
+        "introduce",
+        "announce",
+        "remind"
+      ],
+      "a": 1,
+      "zh": "為了讓面試官更了解應徵者，他們在做性向測驗之前會被要求先自我介紹。",
+      "why": "introduce oneself 是「自我介紹」，前面說要讓面試官更了解應徵者，選 introduce。let 後面要接受詞再加原形動詞；announce（宣布）、remind（提醒）接 themselves 意思不通。",
+      "point": "單字——introduce oneself（自我介紹）"
+    },
+    {
+      "id": "s049",
+      "q": "Harry's performance award ------- as recognition for the significant contribution he had made to the achievements of the organization.",
+      "opts": [
+        "will see",
+        "is seeing",
+        "was seen",
+        "being seen"
+      ],
+      "a": 2,
+      "zh": "哈利獲得的績效獎，被視為肯定他對組織成就所做出的重大貢獻。",
+      "why": "主詞 award（獎）是「被視為」，要用被動語態，be seen as 是「被看作」；後面的 had made 表示事情發生在過去，選 was seen。will see、is seeing 是主動；being seen 沒有 be 動詞，不能當句子的動詞。",
+      "point": "語態——被動語態（be + 過去分詞）"
+    },
+    {
+      "id": "s050",
+      "q": "The turnout for last week's music festival was much larger than expected, ------- the unfavorable weather conditions.",
+      "opts": [
+        "even",
+        "notwithstanding",
+        "concerning",
+        "through"
+      ],
+      "a": 1,
+      "zh": "儘管天氣不佳，上週音樂節的到場人數還是比預期的多很多。",
+      "why": "天氣不好，到場人數卻比預期多，前後是「儘管」的關係。notwithstanding 是介系詞，意思跟 despite 一樣，後面接名詞，選 notwithstanding。even 是副詞，不能接名詞；concerning 是「關於」；through 是「透過、經過」。",
+      "point": "介系詞——notwithstanding（儘管）"
+    },
+    {
+      "id": "s051",
+      "q": "The new product caused a great ------- among the customers, and sales exceeded our expectations.",
+      "opts": [
+        "sensation",
+        "compensation",
+        "determination",
+        "promotion"
+      ],
+      "a": 0,
+      "zh": "這項新產品在顧客之間造成很大的轟動，銷售量也超出我們的預期。",
+      "why": "cause a sensation 是「造成轟動」，跟後面「銷售超出預期」的意思相合，選 sensation。compensation（補償）、determination（決心）、promotion（促銷；升遷）都不跟 cause a great … among 搭配。",
+      "point": "單字搭配——cause a sensation（造成轟動）"
+    },
+    {
+      "id": "s052",
+      "q": "Since the new sugar-free foods were introduced, overall sales ------- at a steady rate.",
+      "opts": [
+        "increase",
+        "was increased",
+        "is being increased",
+        "have been increasing"
+      ],
+      "a": 3,
+      "zh": "自從推出新的無糖食品以來，整體銷售量一直穩定成長。",
+      "why": "since + 過去的時間點，表示「從那時到現在」，主要子句要用現在完成式或現在完成進行式，選 have been increasing。increase 是現在簡單式；was increased、is being increased 的 be 動詞是單數，跟複數主詞 sales 不一致，時態也不對。",
+      "point": "時態——since + 過去時間，主要子句用現在完成（進行）式"
+    },
+    {
+      "id": "s053",
+      "q": "Ms. June decided to recruit a freelancer ------- add an additional permanent employee to her team.",
+      "opts": [
+        "nor",
+        "instead",
+        "either",
+        "rather than"
+      ],
+      "a": 3,
+      "zh": "瓊女士決定找一位自由工作者，而不是在團隊裡多加一名正職員工。",
+      "why": "rather than 是「而不是」，前後連接對等的兩個動詞 recruit 和 add，選 rather than。nor 要搭配否定句；instead 是副詞，要說 instead of adding；either 要跟 or 一起用。",
+      "point": "片語——rather than + 原形動詞（而不是）"
+    },
+    {
+      "id": "s054",
+      "q": "According to the HR representative, employee turnover reduced -------.",
+      "opts": [
+        "comfortably",
+        "promptly",
+        "accurately",
+        "dramatically"
+      ],
+      "a": 3,
+      "zh": "根據人資代表的說法，員工流動率大幅下降了。",
+      "why": "形容數字、比率升降的幅度，常用 dramatically（大幅地、急劇地），選 dramatically。comfortably（舒適地）、promptly（迅速準時地）、accurately（準確地）都不用來形容流動率的下降。",
+      "point": "單字——dramatically（大幅地）形容數字的升降"
+    },
+    {
+      "id": "s055",
+      "q": "Make sure you lock away all personal belongings in the lockers provided to ensure they are kept -------.",
+      "opts": [
+        "safely",
+        "safe",
+        "save",
+        "saving"
+      ],
+      "a": 1,
+      "zh": "請務必把所有個人物品鎖在提供的置物櫃裡，確保物品安全。",
+      "why": "keep + 受詞 + 形容詞是「讓……保持某種狀態」，改成被動就是 be kept + 形容詞，空格要放形容詞 safe（安全的）。safely 是副詞；save 是動詞；saving 是動名詞或分詞。",
+      "point": "詞性——keep + 受詞 + 形容詞"
+    },
+    {
+      "id": "s056",
+      "q": "Kenyard Tea ------- that it will pay all employees a 20% bonus following the merger.",
+      "opts": [
+        "confirmed",
+        "contributed",
+        "contacted",
+        "concerned"
+      ],
+      "a": 0,
+      "zh": "Kenyard Tea 證實，合併之後會發給所有員工 20% 的獎金。",
+      "why": "空格後面接 that 子句，confirm that… 是「證實、確認某件事」，選 confirmed。contributed（貢獻）、contacted（聯絡）、concerned（使擔心）後面都不直接接 that 子句。",
+      "point": "單字——confirm that + 子句（證實）"
+    },
+    {
+      "id": "s057",
+      "q": "As anticipated, when Flowers, Inc. reduced its prices, the Hawes Garden Center did -------.",
+      "opts": [
+        "likewise",
+        "enough",
+        "officially",
+        "quite"
+      ],
+      "a": 0,
+      "zh": "正如預期，Flowers 公司降價之後，Hawes 園藝中心也跟著降價。",
+      "why": "do likewise 是「做同樣的事、照著做」，did likewise 在這裡代替前面的 reduced its prices，選 likewise。did enough 是「做得夠多」，意思不對；officially（正式地）、quite（相當）不能單獨放在 did 後面表達完整的意思。",
+      "point": "片語——do likewise（照著做）"
+    },
+    {
+      "id": "s058",
+      "q": "------- by poor weather conditions, the sailing team missed out on setting a world record.",
+      "opts": [
+        "To hamper",
+        "Hampered",
+        "Hampering",
+        "Hamper"
+      ],
+      "a": 1,
+      "zh": "受到惡劣天氣的阻礙，帆船隊錯失了創下世界紀錄的機會。",
+      "why": "逗號前面是分詞構句，主詞是後面的 the sailing team。帆船隊是「被」天氣阻礙，後面又有 by，要用過去分詞 Hampered。Hampering 是主動，後面要接受詞；To hamper 表示目的；Hamper 是原形動詞。",
+      "point": "分詞構句——被動意思用過去分詞"
+    },
+    {
+      "id": "s059",
+      "q": "The manager has decided to postpone the team meeting ------- most of the team members are currently away from the office on business.",
+      "opts": [
+        "because",
+        "once",
+        "although",
+        "therefore"
+      ],
+      "a": 0,
+      "zh": "因為大部分的團隊成員目前都出差不在辦公室，經理決定把團隊會議延期。",
+      "why": "後面的子句（大部分成員出差）是會議延期的原因，要用 because。once 是「一旦」；although 是「雖然」，意思相反；therefore 是副詞，不能連接兩個子句。",
+      "point": "連接詞——because 表示原因"
+    },
+    {
+      "id": "s060",
+      "q": "Our mission is to advance the health of Koreans ------- the development of safe and effective new drugs.",
+      "opts": [
+        "through",
+        "onto",
+        "beyond",
+        "until"
+      ],
+      "a": 0,
+      "zh": "我們的使命是透過開發安全有效的新藥，增進韓國人的健康。",
+      "why": "開發新藥是增進健康的「方法」，表示方法、手段用 through（透過），選 through。onto 是「到……上面」；beyond 是「超出」；until 是「直到」，意思都不對。",
+      "point": "介系詞——through 表示方法（透過）"
     }
   ]
 }
