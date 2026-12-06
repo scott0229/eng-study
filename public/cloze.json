@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編，下一個 test 從 q151 開始）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者貼的 test 4 第 121 題跟 test 3 的第 121 題一樣，照樣保留。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者貼的 test 4 第 121 題跟 test 3 的第 121 題一樣，照樣保留。",
   "items": [
     {
       "id": "s001",
@@ -2250,6 +2250,456 @@
       "zh": "電話調查克服了郵寄調查的一些缺點，但費用還是有點高。",
       "why": "overcome（克服）的受詞應該是不好的東西，shortcomings 是「缺點」，選 shortcomings。achievements（成就）、credits（功勞；學分）是好的東西，不會被克服；distresses（痛苦）不用來說調查方法。",
       "point": "單字——overcome shortcomings（克服缺點）"
+    },
+    {
+      "id": "q151",
+      "no": "6-1",
+      "q": "The ------- of a new CEO at Perillon Industrial will be announced before the investor meeting.",
+      "opts": [
+        "appoints",
+        "appoint",
+        "appointment",
+        "appointed"
+      ],
+      "a": 2,
+      "zh": "Perillon Industrial 新任執行長的人事任命，將在投資人會議之前宣布。",
+      "why": "空格在冠詞 the 和介系詞 of 中間，又是句子的主詞，要放名詞，選 appointment（任命）。appoints、appoint 是動詞；appointed 是過去式或過去分詞。",
+      "point": "詞性——the 和 of 中間用名詞"
+    },
+    {
+      "id": "q152",
+      "no": "6-2",
+      "q": "Commercial real estate is mostly purchased ------- real estate investors.",
+      "opts": [
+        "as",
+        "in",
+        "to",
+        "by"
+      ],
+      "a": 3,
+      "zh": "商用不動產大多是由不動產投資人購買的。",
+      "why": "is purchased 是被動語態，後面用 by 帶出「做這件事的人」，選 by。as 是「作為」；in、to 都不能表示被動句的行為者。",
+      "point": "介系詞——被動語態 + by + 行為者"
+    },
+    {
+      "id": "q153",
+      "no": "6-3",
+      "q": "This guidebook offers helpful ------- for women planning to travel abroad.",
+      "opts": [
+        "advisor",
+        "advised",
+        "advice",
+        "advisory"
+      ],
+      "a": 2,
+      "zh": "這本指南為打算出國旅行的女性提供實用的建議。",
+      "why": "空格在形容詞 helpful 後面，又是 offers 的受詞，要放名詞。advice（建議）是不可數名詞，前面不用冠詞，選 advice。advisor（顧問）是可數名詞，單數前面要有冠詞；advised 是過去分詞；advisory 是形容詞。",
+      "point": "詞性——形容詞後面接名詞"
+    },
+    {
+      "id": "q154",
+      "no": "6-4",
+      "q": "Sarah and her colleagues enjoyed a ------- day together at the city park.",
+      "opts": [
+        "relaxing",
+        "relaxation",
+        "relax",
+        "relaxes"
+      ],
+      "a": 0,
+      "zh": "莎拉和同事在市立公園一起度過了輕鬆的一天。",
+      "why": "空格在冠詞 a 和名詞 day 中間，要放形容詞。「令人放鬆的一天」用現在分詞 relaxing。relaxation 是名詞；relax、relaxes 是動詞。",
+      "point": "分詞形容詞——令人放鬆的用 -ing"
+    },
+    {
+      "id": "q155",
+      "no": "6-5",
+      "q": "Many visitors to the town are ------- surprised to learn about its fascinating history.",
+      "opts": [
+        "great",
+        "greater",
+        "greatest",
+        "greatly"
+      ],
+      "a": 3,
+      "zh": "許多來到這個小鎮的遊客，得知它迷人的歷史後都大感驚訝。",
+      "why": "are ------- surprised：be 動詞和 surprised 中間要放副詞，修飾 surprised，選 greatly（非常、大大地）。great、greater、greatest 是形容詞的原級、比較級和最高級。",
+      "point": "詞性——be 和過去分詞（形容詞）中間用副詞"
+    },
+    {
+      "id": "q156",
+      "no": "6-6",
+      "q": "You can pay for the car in full now ------- in monthly installments.",
+      "opts": [
+        "and",
+        "or",
+        "but",
+        "not"
+      ],
+      "a": 1,
+      "zh": "這輛車你可以現在一次付清，也可以按月分期付款。",
+      "why": "in full now（現在付清）和 in monthly installments（按月分期）是兩種付款方式，二選一，用 or 連接。and 會變成兩種都要；but 表示轉折；not 是副詞，不能連接。",
+      "point": "連接詞——or 連接兩個選擇"
+    },
+    {
+      "id": "q157",
+      "no": "6-7",
+      "q": "As of next year, Autocross Industries will have Dr. Ferguson as its new company -------.",
+      "opts": [
+        "physical",
+        "physically",
+        "physics",
+        "physician"
+      ],
+      "a": 3,
+      "zh": "從明年起，Ferguson 醫師將擔任 Autocross Industries 新的公司特約醫師。",
+      "why": "空格在 its new company 後面，要放名詞；as 後面說的是 Dr. Ferguson 的身分，要用表示「人」的名詞，選 physician（醫師）。physics（物理學）是學科；physical 是形容詞；physically 是副詞。",
+      "point": "詞性——複合名詞 company physician（公司的醫師）"
+    },
+    {
+      "id": "q158",
+      "no": "6-8",
+      "q": "The first thing managers need to do is learn how they can ------- with employees.",
+      "opts": [
+        "attend",
+        "state",
+        "inform",
+        "communicate"
+      ],
+      "a": 3,
+      "zh": "主管要做的第一件事，就是學習如何跟員工溝通。",
+      "why": "空格後面是 with employees，communicate with + 人是「跟某人溝通」，選 communicate。attend（參加）、state（陳述）、inform（通知）都是及物動詞，後面不接 with。",
+      "point": "單字——communicate with（跟……溝通）"
+    },
+    {
+      "id": "q159",
+      "no": "6-9",
+      "q": "To ensure easier ------- of large bags of garbage, the new bins have a lid that flips up.",
+      "opts": [
+        "allowance",
+        "rejection",
+        "disposal",
+        "dismissal"
+      ],
+      "a": 2,
+      "zh": "為了讓大袋垃圾更容易丟，新的垃圾桶裝了可以往上掀的蓋子。",
+      "why": "disposal 是「丟棄、處理（垃圾）」，disposal of garbage 是「丟垃圾」，選 disposal。allowance（津貼；允許的量）、rejection（拒絕）、dismissal（解雇）意思不合。",
+      "point": "單字——disposal of（丟棄、處理）"
+    },
+    {
+      "id": "q160",
+      "no": "6-10",
+      "q": "The Vertex Hotel provides a choice of pillows to ensure guests' ------- at night.",
+      "opts": [
+        "comfortably",
+        "comfortable",
+        "comforted",
+        "comfort"
+      ],
+      "a": 3,
+      "zh": "Vertex 飯店提供多種枕頭讓客人挑選，確保客人晚上睡得舒適。",
+      "why": "所有格 guests' 後面要接名詞，選 comfort（舒適）。comfortably 是副詞、comfortable 是形容詞、comforted 是過去分詞。",
+      "point": "詞性——所有格後面接名詞"
+    },
+    {
+      "id": "q161",
+      "no": "6-11",
+      "q": "Paper copies of information on the company's website are ------- at all of our branches.",
+      "opts": [
+        "additional",
+        "eager",
+        "empty",
+        "available"
+      ],
+      "a": 3,
+      "zh": "公司網站上的資料，在我們所有的分行都可以拿到紙本。",
+      "why": "紙本資料在各分行「可以拿到」，be available at + 地方是常見說法，選 available。additional（額外的）不放在 be 動詞後面這樣用；eager（渴望的）形容人；empty（空的）意思不合。",
+      "point": "單字——available（可以取得的）"
+    },
+    {
+      "id": "q162",
+      "no": "6-12",
+      "q": "Simon ------- informed the employee that his behavior would not be tolerated any longer.",
+      "opts": [
+        "assertion",
+        "asserting",
+        "asserts",
+        "assertively"
+      ],
+      "a": 3,
+      "zh": "賽門堅定地告訴那名員工，他的行為不會再被容忍。",
+      "why": "空格在主詞 Simon 和動詞 informed 中間，要放副詞修飾動詞，選 assertively（堅定地、果斷地）。assertion 是名詞；asserting 是分詞；asserts 是動詞，句子已經有動詞 informed 了。",
+      "point": "詞性——主詞和動詞中間用副詞"
+    },
+    {
+      "id": "q163",
+      "no": "6-13",
+      "q": "Passengers ------- to take all their personal belongings with them when they leave the plane.",
+      "opts": [
+        "to remind",
+        "are reminded",
+        "reminding",
+        "will remind"
+      ],
+      "a": 1,
+      "zh": "提醒各位乘客，下飛機時請帶走所有隨身物品。",
+      "why": "句子缺動詞，而且乘客是「被提醒」的，要用被動語態，選 are reminded。will remind 是主動，後面要接受詞（提醒誰）；to remind、reminding 不能當句子的動詞。",
+      "point": "語態——be reminded to + 原形動詞（被提醒）"
+    },
+    {
+      "id": "q164",
+      "no": "6-14",
+      "q": "The instructions ------- above each washing machine serve as references to customers.",
+      "opts": [
+        "posted",
+        "qualified",
+        "named",
+        "deserved"
+      ],
+      "a": 0,
+      "zh": "貼在每台洗衣機上方的使用說明，可以供顧客參考。",
+      "why": "空格的過去分詞修飾 instructions，後面是地點 above each washing machine，說明是「被張貼」在洗衣機上方，選 posted。qualified（有資格的）、named（被命名的）、deserved（應得的）意思不合。",
+      "point": "單字——posted（張貼的）"
+    },
+    {
+      "id": "q165",
+      "no": "6-15",
+      "q": "Maya's job application was unsuccessful because she did not have the right ------- for the position.",
+      "opts": [
+        "qualify",
+        "qualified",
+        "qualifications",
+        "qualifies"
+      ],
+      "a": 2,
+      "zh": "瑪雅應徵工作沒有成功，因為她不具備那個職位需要的資格。",
+      "why": "空格在 the right 後面，又是 have 的受詞，要放名詞，選 qualifications（資格、條件）。qualify、qualifies 是動詞；qualified 是形容詞或過去分詞。",
+      "point": "詞性——形容詞後面接名詞"
+    },
+    {
+      "id": "q166",
+      "no": "6-16",
+      "q": "------- on Monday, May 4, the Coquitlam Public Library will be closed for renovations.",
+      "opts": [
+        "Begins",
+        "Begin",
+        "Beginner",
+        "Beginning"
+      ],
+      "a": 3,
+      "zh": "從 5 月 4 日星期一起，Coquitlam 公共圖書館將因整修而休館。",
+      "why": "beginning on + 日期是「從某天開始」，放在句首當副詞用，選 Beginning。Begins、Begin 是動詞，會讓句子有兩個動詞；Beginner（初學者）是名詞。",
+      "point": "片語——beginning (on) + 日期（從……開始）"
+    },
+    {
+      "id": "q167",
+      "no": "6-17",
+      "q": "------- the mayor's office, the opening of the new bridge has been postponed until next Monday.",
+      "opts": [
+        "Except for",
+        "Rather than",
+        "According to",
+        "By way of"
+      ],
+      "a": 2,
+      "zh": "根據市長辦公室的說法，新橋的通車延到下星期一。",
+      "why": "the mayor's office 是消息的來源，according to 是「根據……的說法」，選 According to。Except for（除了）、Rather than（而不是）、By way of（經由）意思都不合。",
+      "point": "片語——according to + 消息來源（根據）"
+    },
+    {
+      "id": "q168",
+      "no": "6-18",
+      "q": "Mr. Palmer has been assigned to ------- the reason for the equipment malfunction at the plant.",
+      "opts": [
+        "inform",
+        "determine",
+        "prevent",
+        "conclude"
+      ],
+      "a": 1,
+      "zh": "帕爾默先生被指派去查明工廠設備故障的原因。",
+      "why": "determine 是「查明、確定」，determine the reason 是「查明原因」，選 determine。inform 的受詞要是人；prevent（預防）的對象是故障，不是原因；conclude（斷定）後面接 that 子句，不接 the reason。",
+      "point": "單字搭配——determine the reason（查明原因）"
+    },
+    {
+      "id": "q169",
+      "no": "6-19",
+      "q": "The annual event would not have been a success if we ------- the support of local residents.",
+      "opts": [
+        "do not have",
+        "will not have",
+        "have not had",
+        "had not had"
+      ],
+      "a": 3,
+      "zh": "如果沒有當地居民的支持，這場年度活動就不會成功。",
+      "why": "主要子句是 would not have been（would have + 過去分詞），表示跟過去事實相反的假設，if 子句要用過去完成式 had + 過去分詞，選 had not had。do not have、will not have、have not had 都不能搭配 would have + 過去分詞。",
+      "point": "假設語氣——與過去事實相反：if + had + 過去分詞"
+    },
+    {
+      "id": "q170",
+      "no": "6-20",
+      "q": "The device is not guaranteed against any damage that is caused by the customer's -------.",
+      "opts": [
+        "warranty",
+        "obstruction",
+        "default",
+        "negligence"
+      ],
+      "a": 3,
+      "zh": "因顧客的疏忽而造成的任何損壞，這項裝置都不在保固範圍內。",
+      "why": "保固不涵蓋的是顧客自己「疏忽」造成的損壞，選 negligence。warranty（保固）、obstruction（阻礙）意思不合；default 是「違約、沒有履行（付款）」，不會造成裝置損壞。",
+      "point": "單字——negligence（疏忽）"
+    },
+    {
+      "id": "q171",
+      "no": "6-21",
+      "q": "Although a few team members are unable to attend the Christmas party, ------- are expected to be present.",
+      "opts": [
+        "little",
+        "much",
+        "most",
+        "those"
+      ],
+      "a": 2,
+      "zh": "雖然有幾位團隊成員不能參加聖誕派對，但大部分的人預計都會出席。",
+      "why": "前面說「少數幾位不能來」，後面對比的是「大部分的人會來」，most 可以單獨當代名詞，搭配複數動詞 are，選 most。little、much 用在不可數名詞，要搭配單數動詞；those 後面要有修飾語（例如 those who…），單獨用不知道指誰。",
+      "point": "代名詞——most（大部分的人）"
+    },
+    {
+      "id": "q172",
+      "no": "6-22",
+      "q": "Products ------- by Link Industries have a reputation for the highest quality in form and function.",
+      "opts": [
+        "to manufacture",
+        "will manufacture",
+        "manufacturing",
+        "manufactured"
+      ],
+      "a": 3,
+      "zh": "Link Industries 製造的產品，在外型和功能上都以最高品質聞名。",
+      "why": "句子的動詞是 have，空格到 Industries 是修飾 Products 的部分；產品是「被製造」的，後面又有 by，要用過去分詞 manufactured（＝which are manufactured）。manufacturing 是主動；will manufacture 是動詞；to manufacture 表示目的或未來，意思不對。",
+      "point": "分詞——過去分詞修飾名詞（被動）"
+    },
+    {
+      "id": "q173",
+      "no": "6-23",
+      "q": "HRT has made a significant effort to improve quality control ------- the recent increase in customer complaints.",
+      "opts": [
+        "while",
+        "since",
+        "because",
+        "owing to"
+      ],
+      "a": 3,
+      "zh": "由於最近顧客的投訴增加，HRT 已經大力改善品質管制。",
+      "why": "空格後面是名詞 the recent increase…，要放介系詞；投訴增加是加強品管的原因，owing to 是「由於」，選 owing to。while、because 是連接詞，後面要接子句；since 表示原因時也是連接詞，後面要接子句。",
+      "point": "介系詞——owing to + 名詞（由於）"
+    },
+    {
+      "id": "q174",
+      "no": "6-24",
+      "q": "The research work, ------- is scheduled to begin in April, will receive ERC funding totaling two million euros.",
+      "opts": [
+        "which",
+        "whose",
+        "when",
+        "where"
+      ],
+      "a": 0,
+      "zh": "這項研究工作預定四月開始，將獲得 ERC 總額兩百萬歐元的經費。",
+      "why": "先行詞 the research work 是事物，空格在關係子句裡當主詞（後面直接接動詞 is），前面又有逗號，要用 which。whose 後面要接名詞；when、where 是關係副詞，後面要接完整的子句。",
+      "point": "關係代名詞——先行詞是事物、有逗號用 which"
+    },
+    {
+      "id": "q175",
+      "no": "6-25",
+      "q": "At Kaplan Optics, employees are ------- to learn from one another by sharing their experiences from previous design projects.",
+      "opts": [
+        "responded",
+        "excelled",
+        "maintained",
+        "encouraged"
+      ],
+      "a": 3,
+      "zh": "在 Kaplan Optics，公司鼓勵員工分享過去設計專案的經驗，互相學習。",
+      "why": "be encouraged to + 原形動詞是「被鼓勵去做某事」，選 encouraged。respond（回應）、excel（表現優異）是不及物動詞，不能用被動；maintained（維持）後面不接 to + 動詞。",
+      "point": "單字——be encouraged to + 原形動詞（被鼓勵）"
+    },
+    {
+      "id": "q176",
+      "no": "6-26",
+      "q": "------- in time for winter vacation, this brand-new hotel adjacent to the airport is offering Travelzoo members a Park-and-Fly deal.",
+      "opts": [
+        "As",
+        "Just",
+        "By",
+        "Only"
+      ],
+      "a": 1,
+      "zh": "這家緊鄰機場的全新飯店，正好趕在寒假前推出 Travelzoo 會員專屬的 Park-and-Fly 優惠。",
+      "why": "just in time for + 事情是「正好趕上」，選 Just。Only in time for 沒有這種說法；As、By 是介系詞或連接詞，放在 in time 前面不通。",
+      "point": "片語——just in time for（正好趕上）"
+    },
+    {
+      "id": "q177",
+      "no": "6-27",
+      "q": "Mr. Hiroshi was not required to attend the computer training ------- he had extensive previous experience in software programming.",
+      "opts": [
+        "afterward",
+        "before",
+        "on account of",
+        "since"
+      ],
+      "a": 3,
+      "zh": "Hiroshi 先生不需要參加電腦訓練，因為他之前在軟體程式設計方面有豐富的經驗。",
+      "why": "空格後面是完整的子句，要放連接詞；有豐富經驗是不用受訓的原因，since 可以表示「因為」，選 since。on account of（因為）是介系詞，後面接名詞；afterward 是副詞；before（在……之前）意思不合。",
+      "point": "連接詞——since + 子句（因為）"
+    },
+    {
+      "id": "q178",
+      "no": "6-28",
+      "q": "According to the management team, the employees have offered some ------- ideas about the proposed reorganization.",
+      "opts": [
+        "construction",
+        "constructive",
+        "construct",
+        "constructively"
+      ],
+      "a": 1,
+      "zh": "管理團隊表示，員工對這次提出的組織改組提供了一些有建設性的想法。",
+      "why": "空格在 some 和名詞 ideas 中間，要放形容詞修飾名詞，選 constructive（有建設性的）。construction 是名詞、construct 是動詞、constructively 是副詞。",
+      "point": "詞性——名詞前面要用形容詞"
+    },
+    {
+      "id": "q179",
+      "no": "6-29",
+      "q": "Mr. Fox was so ------- of everything his team had achieved that he decided to give a bonus to everyone on the team.",
+      "opts": [
+        "aware",
+        "known",
+        "responsible",
+        "proud"
+      ],
+      "a": 3,
+      "zh": "福克斯先生對團隊達成的一切感到非常驕傲，所以決定發獎金給團隊裡的每一個人。",
+      "why": "be proud of 是「以……為榮」，因為驕傲所以決定發獎金，意思連貫，選 proud。aware of 是「知道」，知道不會是發獎金的理由；responsible 要接 for；known 要接 for 或 as。",
+      "point": "單字——be proud of（以……為榮）"
+    },
+    {
+      "id": "q180",
+      "no": "6-30",
+      "q": "Various herbs have been ------- helpful in reducing allergy symptoms and can also improve the body's immune reaction to allergies.",
+      "opts": [
+        "enough",
+        "far",
+        "quite",
+        "early"
+      ],
+      "a": 2,
+      "zh": "各種藥草對減輕過敏症狀相當有幫助，也能改善身體對過敏的免疫反應。",
+      "why": "空格修飾形容詞 helpful，quite 是「相當」，放在形容詞前面，選 quite。enough 要放在形容詞後面（helpful enough）；far 用來修飾比較級；early（早）意思不合。",
+      "point": "單字——quite + 形容詞（相當）"
     }
   ]
 }
