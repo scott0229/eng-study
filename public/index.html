@@ -419,8 +419,7 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="setchip" data-set="b2" data-group="cefr" aria-pressed="false" title="CEFR B2：2417 字（CEFR-J Wordlist 1.5）">B2<span class="cnt">2,417</span></button>
       <button class="setchip" data-set="c1" data-group="cefr" aria-pressed="false" title="CEFR C1：913 字（Octanove Vocabulary Profile 1.0）">C1<span class="cnt">913</span></button>
       <button class="setchip" data-set="c2" data-group="cefr" aria-pressed="false" title="CEFR C2：875 字（Octanove Vocabulary Profile 1.0）">C2<span class="cnt">875</span></button>
-      <button class="setchip" data-set="t10" data-group="toefl" aria-pressed="false" title="托福 1–1.5 分：CEFR A1，1054 字（舊制 0–120 約 0–23 分）">1–1.5<span class="cnt">1,054</span></button>
-      <button class="setchip" data-set="t20" data-group="toefl" aria-pressed="false" title="托福 2–2.5 分：CEFR A2，1239 字（舊制 0–120 約 24–43 分）">2–2.5<span class="cnt">1,239</span></button>
+      <button class="setchip" data-set="t10" data-group="toefl" aria-pressed="false" title="托福 1–2.5 分：CEFR A1–A2，2293 字（舊制 0–120 約 0–43 分）">1–2.5<span class="cnt">2,293</span></button>
       <button class="setchip" data-set="t30" data-group="toefl" aria-pressed="false" title="托福 3–3.5 分：CEFR B1，2139 字（舊制 0–120 約 44–71 分）">3–3.5<span class="cnt">2,139</span></button>
       <button class="setchip" data-set="t40" data-group="toefl" aria-pressed="false" title="托福 4–4.5 分：CEFR B2，2417 字（舊制 0–120 約 72–94 分）">4–4.5<span class="cnt">2,417</span></button>
       <button class="setchip" data-set="t50" data-group="toefl" aria-pressed="false" title="托福 5–5.5 分：CEFR C1，913 字（舊制 0–120 約 95–113 分）">5–5.5<span class="cnt">913</span></button>
@@ -511,19 +510,19 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 資料：public/words.json（scripts/build_words.py 產生） ----------
      每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。 */
   // t10～t60 是托福、i40～i85 是雅思的分數段，不在 words.json 裡，載入後用 CEFR 等級組出來（BANDS）
-  var LIST_IDS = ["ngsl","tsl","bsl","nawl","a1","a2","b1","b2","c1","c2","t10","t20","t30","t40","t50","t60","i40","i55","i70","i85"];
+  var LIST_IDS = ["ngsl","tsl","bsl","nawl","a1","a2","b1","b2","c1","c2","t10","t30","t40","t50","t60","i40","i55","i70","i85"];
   var LISTS = {};
   var LIST_NAME = {ngsl:"NGSL", tsl:"TSL", bsl:"BSL", nawl:"NAWL", a1:"A1", a2:"A2", b1:"B1", b2:"B2", c1:"C1", c2:"C2",
-    t10:"1–1.5 分", t20:"2–2.5 分", t30:"3–3.5 分", t40:"4–4.5 分", t50:"5–5.5 分", t60:"6 分",
+    t10:"1–2.5 分", t30:"3–3.5 分", t40:"4–4.5 分", t50:"5–5.5 分", t60:"6 分",
     i40:"4.0–5.0", i55:"5.5–6.5", i70:"7.0–8.0", i85:"8.5 以上", all:"全部"};
-  // 托福：ETS 官方 1–6 分制和 CEFR 的對照（2026 年 1 月起）：1–1.5＝A1、2–2.5＝A2、3–3.5＝B1、4–4.5＝B2、5–5.5＝C1、6＝C2
+  // 托福：ETS 官方 1–6 分制和 CEFR 的對照（2026 年 1 月起）：1–1.5＝A1、2–2.5＝A2（網站合成 1–2.5 一段）、3–3.5＝B1、4–4.5＝B2、5–5.5＝C1、6＝C2
   //   https://www.ets.org/toefl/institutions/ibt/score-scale-update.html
   // 雅思：IELTS 官方的分數和 CEFR 對照：4.0–5.0＝B1、5.5–6.5＝B2、7.0–8.0＝C1、8.5 以上＝C2；A1、A2 的基本字也算在 4.0–5.0
   //   https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr
-  var BANDS = {t10:["a1"], t20:["a2"], t30:["b1"], t40:["b2"], t50:["c1"], t60:["c2"],
+  var BANDS = {t10:["a1","a2"], t30:["b1"], t40:["b2"], t50:["c1"], t60:["c2"],
                i40:["a1","a2","b1"], i55:["b2"], i70:["c1"], i85:["c2"]};
   // 第一排的考試＝一組單字集：多益用一般＋多益＋商業字表，托福、雅思用分數段
-  var EXAMS = {toeic:["ngsl","tsl","bsl"], toefl:["t10","t20","t30","t40","t50","t60"], ielts:["i40","i55","i70","i85"], cefr:["a1","a2","b1","b2","c1","c2"]};
+  var EXAMS = {toeic:["ngsl","tsl","bsl"], toefl:["t10","t30","t40","t50","t60"], ielts:["i40","i55","i70","i85"], cefr:["a1","a2","b1","b2","c1","c2"]};
   // 每個考試在第二排顯示哪一組單字集
   var EXAM_GROUP = {toeic:"core", toefl:"toefl", ielts:"ielts", cefr:"cefr"};
   var GROUP_SETS = {core:["ngsl","tsl","bsl","nawl"], toefl:EXAMS.toefl, ielts:EXAMS.ielts, cefr:EXAMS.cefr};
