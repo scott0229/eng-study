@@ -1,8 +1,9 @@
 {
-  "note": "多益 Part 5 風格的句子填空題。每題：q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。卡片上顯示的編號是題目在這個清單裡的順序（第一題是 1）。題號（id）：使用者提供的題目（答案、翻譯、考點、解析是 Claude 寫的），第 1–100 題是 s001–s100，第 101 題起改用 q 開頭（q101、q102……），數字跟卡片上的編號一樣；Claude 寫的原創題用 c 開頭，從 c009 開始。題號不要重複使用，因為各裝置的瀏覽器會留著每個題號的作答紀錄：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的題號，已經作廢，所以 101 以後才改用 q。q111 跟 s081 是同一題：使用者第四批貼的 121 題跟第三批的 121 題一樣，為了讓編號不位移先照樣保留。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編，下一個 test 從 q151 開始）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者貼的 test 4 第 121 題跟 test 3 的第 121 題一樣，照樣保留。",
   "items": [
     {
       "id": "s001",
+      "no": "1-1",
       "q": "Mr. June consistently offers an ------- view during the team's weekly meetings.",
       "opts": [
         "analysis",
@@ -17,6 +18,7 @@
     },
     {
       "id": "s002",
+      "no": "1-2",
       "q": "Our accounting software can track invoices, payments, ------- debt in multiple currencies.",
       "opts": [
         "and",
@@ -31,6 +33,7 @@
     },
     {
       "id": "s003",
+      "no": "1-3",
       "q": "The Nikko Hotel is ------- located within five minutes' walk of the subway station.",
       "opts": [
         "convenient",
@@ -45,6 +48,7 @@
     },
     {
       "id": "s004",
+      "no": "1-4",
       "q": "When it comes to Colin's ability to finish the project on time, his manager has no -------.",
       "opts": [
         "doubts",
@@ -59,6 +63,7 @@
     },
     {
       "id": "s005",
+      "no": "1-5",
       "q": "All employee timesheets must be submitted ------- the 3rd working day of the month at the latest.",
       "opts": [
         "by",
@@ -73,6 +78,7 @@
     },
     {
       "id": "s006",
+      "no": "1-6",
       "q": "Guests, including children, must have a ------- ticket with them at all times and show it upon request.",
       "opts": [
         "validate",
@@ -87,6 +93,7 @@
     },
     {
       "id": "s007",
+      "no": "1-7",
       "q": "Please do not contact me over the weekend unless it is absolutely -------.",
       "opts": [
         "necessary",
@@ -101,6 +108,7 @@
     },
     {
       "id": "s008",
+      "no": "1-8",
       "q": "Our latest product offerings ------- either on our website or at local retail stores.",
       "opts": [
         "can find",
@@ -115,6 +123,7 @@
     },
     {
       "id": "s009",
+      "no": "1-9",
       "q": "If you are the last person in the office at night, please ------- that the copier is turned off before you leave.",
       "opts": [
         "address",
@@ -129,6 +138,7 @@
     },
     {
       "id": "s010",
+      "no": "1-10",
       "q": "In the ------- the sales teams do not achieve their objectives, no bonuses will be awarded.",
       "opts": [
         "case",
@@ -143,6 +153,7 @@
     },
     {
       "id": "s011",
+      "no": "1-11",
       "q": "If you have questions regarding your purchase, please feel free to contact us at ------- time.",
       "opts": [
         "any",
@@ -157,6 +168,7 @@
     },
     {
       "id": "s012",
+      "no": "1-12",
       "q": "The roses that were planted in the front garden last summer are ------- than those in the back garden.",
       "opts": [
         "fragrant",
@@ -171,6 +183,7 @@
     },
     {
       "id": "s013",
+      "no": "1-13",
       "q": "Our team has designed several delicious food and beverage ------- to make your experience at Mosaic Stadium a memorable one.",
       "opts": [
         "tasks",
@@ -185,6 +198,7 @@
     },
     {
       "id": "s014",
+      "no": "1-14",
       "q": "Due to the ------- demand for our services, we will no longer be able to accept new orders.",
       "opts": [
         "authentic",
@@ -199,6 +213,7 @@
     },
     {
       "id": "s015",
+      "no": "1-15",
       "q": "We make every effort to fill orders ------- and get them shipped to our customers as soon as possible.",
       "opts": [
         "prompt",
@@ -213,6 +228,7 @@
     },
     {
       "id": "s016",
+      "no": "1-16",
       "q": "Monthly wages are paid on the first day of each month ------- travel expenses are reimbursed on a weekly basis.",
       "opts": [
         "whereas",
@@ -227,6 +243,7 @@
     },
     {
       "id": "s017",
+      "no": "1-17",
       "q": "Shipments that ------- in Australia are always held up at customs.",
       "opts": [
         "original",
@@ -241,6 +258,7 @@
     },
     {
       "id": "s018",
+      "no": "1-18",
       "q": "Please be aware that China Grill will be closed ------- a private function on Sunday, October 29.",
       "opts": [
         "among",
@@ -255,6 +273,7 @@
     },
     {
       "id": "s019",
+      "no": "1-19",
       "q": "------- of a reservation must be made at least 72 hours before your scheduled arrival date; otherwise, a charge will be incurred.",
       "opts": [
         "Cancel",
@@ -269,6 +288,7 @@
     },
     {
       "id": "s020",
+      "no": "1-20",
       "q": "Mrs. Davies is an ------- skilled copywriter and fantastic addition to the team.",
       "opts": [
         "inclusively",
@@ -283,6 +303,7 @@
     },
     {
       "id": "s021",
+      "no": "1-21",
       "q": "Ms. Roma established a reputation for ------- when her products were featured in Vogue magazine.",
       "opts": [
         "herself",
@@ -297,6 +318,7 @@
     },
     {
       "id": "s022",
+      "no": "1-22",
       "q": "Mary Aspen has ------- to Busan to take an administrative position after working in China for six years.",
       "opts": [
         "considered",
@@ -311,6 +333,7 @@
     },
     {
       "id": "s023",
+      "no": "1-23",
       "q": "Renewal of the membership card at Top Sports Club can be done at the reception desk ------- its expiration date.",
       "opts": [
         "still",
@@ -325,6 +348,7 @@
     },
     {
       "id": "s024",
+      "no": "1-24",
       "q": "After a three-month probationary period, hotel employees are eligible to ------- paid vacations.",
       "opts": [
         "take",
@@ -339,6 +363,7 @@
     },
     {
       "id": "s025",
+      "no": "1-25",
       "q": "The office was relocated to a place ------- visitors would benefit from good transportation connections.",
       "opts": [
         "its",
@@ -353,6 +378,7 @@
     },
     {
       "id": "s026",
+      "no": "1-26",
       "q": "The superiority of Orange Ltd.'s product has earned it an ------- position among its competitors.",
       "opts": [
         "insurable",
@@ -367,6 +393,7 @@
     },
     {
       "id": "s027",
+      "no": "1-27",
       "q": "The team has developed into a ------- experienced group of individuals who deliver exceptional customer service.",
       "opts": [
         "loyally",
@@ -381,6 +408,7 @@
     },
     {
       "id": "s028",
+      "no": "1-28",
       "q": "Sometimes customers are impressed with how ------- our staff members are regarding the products we sell.",
       "opts": [
         "knowledge",
@@ -395,6 +423,7 @@
     },
     {
       "id": "s029",
+      "no": "1-29",
       "q": "The customer ------- complained through a variety of channels before leaving a negative review on the website.",
       "opts": [
         "had",
@@ -409,6 +438,7 @@
     },
     {
       "id": "s030",
+      "no": "1-30",
       "q": "An immediate ------- to a customer inquiry is essential unless it needs to be forwarded to a technical representative.",
       "opts": [
         "management",
@@ -423,6 +453,7 @@
     },
     {
       "id": "s031",
+      "no": "2-1",
       "q": "Under the ------- of the new CEO Hiro Takashi, Toy & Joy Ltd. tripled its revenues.",
       "opts": [
         "direct",
@@ -437,6 +468,7 @@
     },
     {
       "id": "s032",
+      "no": "2-2",
       "q": "It is crucial that all customer orders be fulfilled in a ------- manner.",
       "opts": [
         "time",
@@ -451,6 +483,7 @@
     },
     {
       "id": "s033",
+      "no": "2-3",
       "q": "The shop is open ------- twenty-four hours a day, seven days a week.",
       "opts": [
         "as",
@@ -465,6 +498,7 @@
     },
     {
       "id": "s034",
+      "no": "2-4",
       "q": "The ------- benefit of the new machinery is that it reduces production time by seven hours per week.",
       "opts": [
         "relative",
@@ -479,6 +513,7 @@
     },
     {
       "id": "s035",
+      "no": "2-5",
       "q": "By protecting tropical forests, we can ------- reduce greenhouse gas emissions.",
       "opts": [
         "significant",
@@ -493,6 +528,7 @@
     },
     {
       "id": "s036",
+      "no": "2-6",
       "q": "You may purchase a daily ticket ------- a weekend pass at the Minneapolis Convention Center.",
       "opts": [
         "so",
@@ -507,6 +543,7 @@
     },
     {
       "id": "s037",
+      "no": "2-7",
       "q": "All ------- for the job posting must be submitted online before the end of September.",
       "opts": [
         "applying",
@@ -521,6 +558,7 @@
     },
     {
       "id": "s038",
+      "no": "2-8",
       "q": "You should always ------- your flour somewhere cool and dry.",
       "opts": [
         "manage",
@@ -535,6 +573,7 @@
     },
     {
       "id": "s039",
+      "no": "2-9",
       "q": "The ------- of tigers that are found in the area has fallen a lot in the last few years.",
       "opts": [
         "launch",
@@ -549,6 +588,7 @@
     },
     {
       "id": "s040",
+      "no": "2-10",
       "q": "All complaints concerning defective products must be reviewed ------- according to written procedures.",
       "opts": [
         "careful",
@@ -563,6 +603,7 @@
     },
     {
       "id": "s041",
+      "no": "2-11",
       "q": "SP Treatments is a ------- health services company which has developed a range of innovative products.",
       "opts": [
         "lasting",
@@ -577,6 +618,7 @@
     },
     {
       "id": "s042",
+      "no": "2-12",
       "q": "Mobile Me, ------- was established in 2010, is now the biggest mobile phone provider in the area.",
       "opts": [
         "who",
@@ -591,6 +633,7 @@
     },
     {
       "id": "s043",
+      "no": "2-13",
       "q": "The Level Corporation continually ------- its strong reputation due to its focus on meeting customer requirements.",
       "opts": [
         "sustenance",
@@ -605,6 +648,7 @@
     },
     {
       "id": "s044",
+      "no": "2-14",
       "q": "Despite looking ------- to other models, the Super Clear monitor is made of a brand-new lightweight material.",
       "opts": [
         "similarity",
@@ -619,6 +663,7 @@
     },
     {
       "id": "s045",
+      "no": "2-15",
       "q": "Tom's ------- to listen to his manager's instructions caused him to make a serious mistake with the paperwork.",
       "opts": [
         "failed",
@@ -633,6 +678,7 @@
     },
     {
       "id": "s046",
+      "no": "2-16",
       "q": "This document aims to outline the measures by which employee ------- can be increased.",
       "opts": [
         "product",
@@ -647,6 +693,7 @@
     },
     {
       "id": "s047",
+      "no": "2-17",
       "q": "Our company is an industry leader offering a ------- range of services in the Edmonton area.",
       "opts": [
         "diverse",
@@ -661,6 +708,7 @@
     },
     {
       "id": "s048",
+      "no": "2-18",
       "q": "In order for the interviewer to get to know the candidates better, they are asked to ------- themselves before taking the aptitude test.",
       "opts": [
         "let",
@@ -675,6 +723,7 @@
     },
     {
       "id": "s049",
+      "no": "2-19",
       "q": "Harry's performance award ------- as recognition for the significant contribution he had made to the achievements of the organization.",
       "opts": [
         "will see",
@@ -689,6 +738,7 @@
     },
     {
       "id": "s050",
+      "no": "2-20",
       "q": "The turnout for last week's music festival was much larger than expected, ------- the unfavorable weather conditions.",
       "opts": [
         "even",
@@ -703,6 +753,7 @@
     },
     {
       "id": "s051",
+      "no": "2-21",
       "q": "The new product caused a great ------- among the customers, and sales exceeded our expectations.",
       "opts": [
         "sensation",
@@ -717,6 +768,7 @@
     },
     {
       "id": "s052",
+      "no": "2-22",
       "q": "Since the new sugar-free foods were introduced, overall sales ------- at a steady rate.",
       "opts": [
         "increase",
@@ -731,6 +783,7 @@
     },
     {
       "id": "s053",
+      "no": "2-23",
       "q": "Ms. June decided to recruit a freelancer ------- add an additional permanent employee to her team.",
       "opts": [
         "nor",
@@ -745,6 +798,7 @@
     },
     {
       "id": "s054",
+      "no": "2-24",
       "q": "According to the HR representative, employee turnover reduced -------.",
       "opts": [
         "comfortably",
@@ -759,6 +813,7 @@
     },
     {
       "id": "s055",
+      "no": "2-25",
       "q": "Make sure you lock away all personal belongings in the lockers provided to ensure they are kept -------.",
       "opts": [
         "safely",
@@ -773,6 +828,7 @@
     },
     {
       "id": "s056",
+      "no": "2-26",
       "q": "Kenyard Tea ------- that it will pay all employees a 20% bonus following the merger.",
       "opts": [
         "confirmed",
@@ -787,6 +843,7 @@
     },
     {
       "id": "s057",
+      "no": "2-27",
       "q": "As anticipated, when Flowers, Inc. reduced its prices, the Hawes Garden Center did -------.",
       "opts": [
         "likewise",
@@ -801,6 +858,7 @@
     },
     {
       "id": "s058",
+      "no": "2-28",
       "q": "------- by poor weather conditions, the sailing team missed out on setting a world record.",
       "opts": [
         "To hamper",
@@ -815,6 +873,7 @@
     },
     {
       "id": "s059",
+      "no": "2-29",
       "q": "The manager has decided to postpone the team meeting ------- most of the team members are currently away from the office on business.",
       "opts": [
         "because",
@@ -829,6 +888,7 @@
     },
     {
       "id": "s060",
+      "no": "2-30",
       "q": "Our mission is to advance the health of Koreans ------- the development of safe and effective new drugs.",
       "opts": [
         "through",
@@ -843,6 +903,7 @@
     },
     {
       "id": "s061",
+      "no": "3-1",
       "q": "Ms. Moore noted that the company ------- valued every team member's contribution to the project.",
       "opts": [
         "equal",
@@ -857,6 +918,7 @@
     },
     {
       "id": "s062",
+      "no": "3-2",
       "q": "The results of the survey revealed that ------- were not happy with the level of service they had received from Hum Bug Deliveries.",
       "opts": [
         "consume",
@@ -871,6 +933,7 @@
     },
     {
       "id": "s063",
+      "no": "3-3",
       "q": "------- a dozen people reported feeling sick from a strong odor at the House Depot outlet, and three of them were taken to the hospital.",
       "opts": [
         "Nearing",
@@ -885,6 +948,7 @@
     },
     {
       "id": "s064",
+      "no": "3-4",
       "q": "The developer was very confident that the new software would be much more effective than the ------- version.",
       "opts": [
         "alternative",
@@ -899,6 +963,7 @@
     },
     {
       "id": "s065",
+      "no": "3-5",
       "q": "The widely popular café, Babe's Coffee, announced it will soon open a new ------- downtown on Green Avenue.",
       "opts": [
         "budget",
@@ -913,6 +978,7 @@
     },
     {
       "id": "s066",
+      "no": "3-6",
       "q": "The Hazel Garden Center launched a new marketing campaign that was designed ------- revenues.",
       "opts": [
         "increases",
@@ -927,6 +993,7 @@
     },
     {
       "id": "s067",
+      "no": "3-7",
       "q": "As an acknowledgment for the successful completion of the internship, Mr. Phillips wrote letters of ------- for the interns.",
       "opts": [
         "recommends",
@@ -941,6 +1008,7 @@
     },
     {
       "id": "s068",
+      "no": "3-8",
       "q": "The construction of 50 houses by a private investor in the West Vancouver region has been halted ------- a lack of funding.",
       "opts": [
         "as many as",
@@ -955,6 +1023,7 @@
     },
     {
       "id": "s069",
+      "no": "3-9",
       "q": "Teahouse International is proud to have been serving the community for ------- fifteen years.",
       "opts": [
         "over",
@@ -969,6 +1038,7 @@
     },
     {
       "id": "s070",
+      "no": "3-10",
       "q": "The new CEO introduced demanding new sales targets, but the majority of the team believed they were -------.",
       "opts": [
         "attains",
@@ -983,6 +1053,7 @@
     },
     {
       "id": "s071",
+      "no": "3-11",
       "q": "The newly revised employee rules and regulations will be ------- display throughout the facility.",
       "opts": [
         "in",
@@ -997,6 +1068,7 @@
     },
     {
       "id": "s072",
+      "no": "3-12",
       "q": "------- employee at NLC plays an important role in achieving our business objectives.",
       "opts": [
         "Just",
@@ -1011,6 +1083,7 @@
     },
     {
       "id": "s073",
+      "no": "3-13",
       "q": "To ensure your personal well-being, you should take short breaks from your desk -------.",
       "opts": [
         "alphabetically",
@@ -1025,6 +1098,7 @@
     },
     {
       "id": "s074",
+      "no": "3-14",
       "q": "The plant quarantine team at Narita Airport will ------- additional measures to curb the spread of the new crop disease.",
       "opts": [
         "implement",
@@ -1039,6 +1113,7 @@
     },
     {
       "id": "s075",
+      "no": "3-15",
       "q": "During times of economic downturns, India is ------- many tech companies locate their customer support centers.",
       "opts": [
         "how",
@@ -1053,6 +1128,7 @@
     },
     {
       "id": "s076",
+      "no": "3-16",
       "q": "The overall achievements of the social media marketing team ------- by the number of people following the organization on social channels.",
       "opts": [
         "could determine",
@@ -1067,6 +1143,7 @@
     },
     {
       "id": "s077",
+      "no": "3-17",
       "q": "If you would like to apply for the position, it is ------- that you submit your application before the end of the month.",
       "opts": [
         "exclusive",
@@ -1081,6 +1158,7 @@
     },
     {
       "id": "s078",
+      "no": "3-18",
       "q": "Although not all of the board members approved the business expansion plan, ------- went ahead on the basis of a majority vote.",
       "opts": [
         "he",
@@ -1095,6 +1173,7 @@
     },
     {
       "id": "s079",
+      "no": "3-19",
       "q": "Mr. Hoon, the managing director of PHM, Inc., was pleased to hear that the project would be completed much ------- than he had expected.",
       "opts": [
         "sooner",
@@ -1109,6 +1188,7 @@
     },
     {
       "id": "s080",
+      "no": "3-20",
       "q": "For every one hundred dollars ------- in our store this weekend, Woolsmith, Inc. will donate five cents to local charities.",
       "opts": [
         "credited",
@@ -1123,6 +1203,7 @@
     },
     {
       "id": "s081",
+      "no": "3-21",
       "q": "IPM, Inc. will be working in collaboration with H&M Limited, which has considerable ------- in this field.",
       "opts": [
         "expert",
@@ -1137,6 +1218,7 @@
     },
     {
       "id": "s082",
+      "no": "3-22",
       "q": "Members of Ms. Darlington's team appreciated her ------- and honest management approach.",
       "opts": [
         "opening",
@@ -1151,6 +1233,7 @@
     },
     {
       "id": "s083",
+      "no": "3-23",
       "q": "Unless the division needs to ------- the vacancy immediately, a replacement will not be hired until January next year.",
       "opts": [
         "fill",
@@ -1165,6 +1248,7 @@
     },
     {
       "id": "s084",
+      "no": "3-24",
       "q": "According to the Asia Real Estate report, Fukuoka is ------- the most attractive Asian cities for real estate investment and development.",
       "opts": [
         "among",
@@ -1179,6 +1263,7 @@
     },
     {
       "id": "s085",
+      "no": "3-25",
       "q": "Tim Anderson will no longer be a member of the board, ------- immediately.",
       "opts": [
         "reliant",
@@ -1193,6 +1278,7 @@
     },
     {
       "id": "s086",
+      "no": "3-26",
       "q": "Only applicants who ------- their application forms can now proceed to the interview process.",
       "opts": [
         "completes",
@@ -1207,6 +1293,7 @@
     },
     {
       "id": "s087",
+      "no": "3-27",
       "q": "Kim Legend, ------- performance in the musical Shadow Eyes attracted critical acclaim, is planning to retire next month.",
       "opts": [
         "whose",
@@ -1221,6 +1308,7 @@
     },
     {
       "id": "s088",
+      "no": "3-28",
       "q": "The seminar room's seating capacity is ------- forty, so Professor Lim's presentation should be delivered in the auditorium.",
       "opts": [
         "much",
@@ -1235,6 +1323,7 @@
     },
     {
       "id": "s089",
+      "no": "3-29",
       "q": "Job Network kindly requests that all registered users add their full contact details to their profiles ------- they can be provided with timely updates.",
       "opts": [
         "besides",
@@ -1249,6 +1338,7 @@
     },
     {
       "id": "s090",
+      "no": "3-30",
       "q": "Following weeks of -------, James Enterprises formally announced that it was going to acquire TSR, Inc. for $4.9 million.",
       "opts": [
         "education",
@@ -1263,6 +1353,7 @@
     },
     {
       "id": "s091",
+      "no": "4-1",
       "q": "The company's success has had a lot to do with the ------- between staff members and clients.",
       "opts": [
         "related",
@@ -1277,6 +1368,7 @@
     },
     {
       "id": "s092",
+      "no": "4-2",
       "q": "As shown by a national survey, the most ------- destination for vacationers this year is Canada.",
       "opts": [
         "popular",
@@ -1291,6 +1383,7 @@
     },
     {
       "id": "s093",
+      "no": "4-3",
       "q": "Orlistat is a medicine which can help ------- to lose weight if you are overweight.",
       "opts": [
         "you",
@@ -1305,6 +1398,7 @@
     },
     {
       "id": "s094",
+      "no": "4-4",
       "q": "Karen has not visited the Manchester site since she moved to New York two years -------.",
       "opts": [
         "else",
@@ -1319,6 +1413,7 @@
     },
     {
       "id": "s095",
+      "no": "4-5",
       "q": "I am writing to apply for the position of sales manager that was recently ------- in the Daily Herald.",
       "opts": [
         "advertise",
@@ -1333,6 +1428,7 @@
     },
     {
       "id": "s096",
+      "no": "4-6",
       "q": "Juniper, Inc. offers competitive salaries and attracts some of the best talent ------- the industry.",
       "opts": [
         "in",
@@ -1347,6 +1443,7 @@
     },
     {
       "id": "s097",
+      "no": "4-7",
       "q": "Please ------- to our monthly newsletter if you would like to learn about all the latest deals.",
       "opts": [
         "browse",
@@ -1361,6 +1458,7 @@
     },
     {
       "id": "s098",
+      "no": "4-8",
       "q": "Consumers have started to ------- whether TFM will ever deliver on its quality promise.",
       "opts": [
         "doubt",
@@ -1375,6 +1473,7 @@
     },
     {
       "id": "s099",
+      "no": "4-9",
       "q": "The ------- building will be closed for renovation work throughout December.",
       "opts": [
         "ultimate",
@@ -1389,6 +1488,7 @@
     },
     {
       "id": "s100",
+      "no": "4-10",
       "q": "The racehorse has been ------- faster since the new horse trainer joined the club.",
       "opts": [
         "much",
@@ -1403,6 +1503,7 @@
     },
     {
       "id": "q101",
+      "no": "4-11",
       "q": "Maintaining quality products and services along with a high level of customer satisfaction is ------- for business success.",
       "opts": [
         "criticize",
@@ -1417,6 +1518,7 @@
     },
     {
       "id": "q102",
+      "no": "4-12",
       "q": "The layout of the retail stores will be rearranged so that the shopping experience can be ------- aligned with consumers' shopping behavior.",
       "opts": [
         "strategize",
@@ -1431,6 +1533,7 @@
     },
     {
       "id": "q103",
+      "no": "4-13",
       "q": "Extended ------- to sunlight here in Barrosa can damage your skin, so always make sure to put on sunscreen before going out.",
       "opts": [
         "expose",
@@ -1445,6 +1548,7 @@
     },
     {
       "id": "q104",
+      "no": "4-14",
       "q": "Ms. Duncalf is currently in ------- of the firm's Osaka branch and manages all activities in the area.",
       "opts": [
         "responsibility",
@@ -1459,6 +1563,7 @@
     },
     {
       "id": "q105",
+      "no": "4-15",
       "q": "The friendly staff members at the Hotel Milo Surrey pride ------- on the excellent customer service and expertise they offer clients.",
       "opts": [
         "they",
@@ -1473,6 +1578,7 @@
     },
     {
       "id": "q106",
+      "no": "4-16",
       "q": "The Airport Trust Fund is the ------- funding source for federal aviation programs.",
       "opts": [
         "most",
@@ -1487,6 +1593,7 @@
     },
     {
       "id": "q107",
+      "no": "4-17",
       "q": "Faraday Jones was employed at the London branch of Katsin, Inc. ------- she went on maternity leave.",
       "opts": [
         "unless",
@@ -1501,6 +1608,7 @@
     },
     {
       "id": "q108",
+      "no": "4-18",
       "q": "The processing of admission applications can be done ------- receiving all the documents.",
       "opts": [
         "first",
@@ -1515,6 +1623,7 @@
     },
     {
       "id": "q109",
+      "no": "4-19",
       "q": "The research and development team that John ------- is now performing extremely well.",
       "opts": [
         "built",
@@ -1529,6 +1638,7 @@
     },
     {
       "id": "q110",
+      "no": "4-20",
       "q": "The government ------- all businesses to ensure their tax returns are completed on time.",
       "opts": [
         "urges",
@@ -1543,6 +1653,7 @@
     },
     {
       "id": "q111",
+      "no": "4-21",
       "q": "IPM, Inc. will be working in collaboration with H&M Limited, which has considerable ------- in this field.",
       "opts": [
         "expert",
@@ -1557,6 +1668,7 @@
     },
     {
       "id": "q112",
+      "no": "4-22",
       "q": "Unless another ------- applicant is found, Mr. Johns will be transferred to the office in China.",
       "opts": [
         "suitable",
@@ -1571,6 +1683,7 @@
     },
     {
       "id": "q113",
+      "no": "4-23",
       "q": "The purchasing manager did not buy the supplier's goods because they were ------- cost-effective nor of sufficient quality.",
       "opts": [
         "either",
@@ -1585,6 +1698,7 @@
     },
     {
       "id": "q114",
+      "no": "4-24",
       "q": "The shipment was ------- on time every week, and it was for this reason that the procurement team continually awarded contracts to the same company.",
       "opts": [
         "invariable",
@@ -1599,6 +1713,7 @@
     },
     {
       "id": "q115",
+      "no": "4-25",
       "q": "You cannot access the building unless you have been ------- by a member of the security team.",
       "opts": [
         "admired",
@@ -1613,6 +1728,7 @@
     },
     {
       "id": "q116",
+      "no": "4-26",
       "q": "Hotel guests may be offered a luxury room if ------- standard rooms are available.",
       "opts": [
         "no",
@@ -1627,6 +1743,7 @@
     },
     {
       "id": "q117",
+      "no": "4-27",
       "q": "Employees ------- on business purposes must ensure they submit their expense report before the required date.",
       "opts": [
         "travel",
@@ -1641,6 +1758,7 @@
     },
     {
       "id": "q118",
+      "no": "4-28",
       "q": "The store's annual sale event was a huge success as a result of the advertisements that were placed with local -------.",
       "opts": [
         "data",
@@ -1655,6 +1773,7 @@
     },
     {
       "id": "q119",
+      "no": "4-29",
       "q": "Tasty Coffee, Asia's largest coffee shop chain, today announced plans to expand its ------- into Vietnam.",
       "opts": [
         "audience",
@@ -1669,6 +1788,7 @@
     },
     {
       "id": "q120",
+      "no": "4-30",
       "q": "Even though your vehicle information may be on file with the Parking Services office, a valid permit must be ------- displayed in your vehicle.",
       "opts": [
         "nearly",
@@ -1683,6 +1803,7 @@
     },
     {
       "id": "q121",
+      "no": "5-1",
       "q": "When the apprentice attempted the task for the first time, he was ------- by Mrs. White.",
       "opts": [
         "guided",
@@ -1697,6 +1818,7 @@
     },
     {
       "id": "q122",
+      "no": "5-2",
       "q": "Once a repair is completed, the customer is ------- notified by e-mail.",
       "opts": [
         "automatic",
@@ -1711,6 +1833,7 @@
     },
     {
       "id": "q123",
+      "no": "5-3",
       "q": "All rental ------- must be paid 30 days prior to the event, or the event is subject to cancellation.",
       "opts": [
         "recommendations",
@@ -1725,6 +1848,7 @@
     },
     {
       "id": "q124",
+      "no": "5-4",
       "q": "The increase in revenues was attributed to the ------- of the pricing structure.",
       "opts": [
         "simply",
@@ -1739,6 +1863,7 @@
     },
     {
       "id": "q125",
+      "no": "5-5",
       "q": "Traditional marketing techniques do not always achieve the ------- results.",
       "opts": [
         "desire",
@@ -1753,6 +1878,7 @@
     },
     {
       "id": "q126",
+      "no": "5-6",
       "q": "John repeatedly tells his team members that ------- is the most effective way to resolve any issues.",
       "opts": [
         "talking",
@@ -1767,6 +1893,7 @@
     },
     {
       "id": "q127",
+      "no": "5-7",
       "q": "Once a seasonal item is sold out, it will not be available for purchase ------- the following year.",
       "opts": [
         "then",
@@ -1781,6 +1908,7 @@
     },
     {
       "id": "q128",
+      "no": "5-8",
       "q": "Following the fundraising event that was held last summer, the organization was able to ------- the construction of a new library in the area.",
       "opts": [
         "fund",
@@ -1795,6 +1923,7 @@
     },
     {
       "id": "q129",
+      "no": "5-9",
       "q": "Any customers ------- in buying the new X-10 series phone need to wait until next month.",
       "opts": [
         "interests",
@@ -1809,6 +1938,7 @@
     },
     {
       "id": "q130",
+      "no": "5-10",
       "q": "Upon the completion of the merger, HGB, Inc. will have to ------- all outstanding debts as well.",
       "opts": [
         "issue",
@@ -1823,6 +1953,7 @@
     },
     {
       "id": "q131",
+      "no": "5-11",
       "q": "------- quite a buzz among youths, the Bingo Lingo game became very popular in Singapore.",
       "opts": [
         "Creates",
@@ -1837,6 +1968,7 @@
     },
     {
       "id": "q132",
+      "no": "5-12",
       "q": "Management has approved additional funds for the budget, which means we can ------- the expense for placing a new advertisement.",
       "opts": [
         "affordability",
@@ -1851,6 +1983,7 @@
     },
     {
       "id": "q133",
+      "no": "5-13",
       "q": "Should we need to contact you, we will make several ------- to reach you directly.",
       "opts": [
         "aims",
@@ -1865,6 +1998,7 @@
     },
     {
       "id": "q134",
+      "no": "5-14",
       "q": "The new landscaping in the front of the building makes a much more positive ------- on visitors.",
       "opts": [
         "impress",
@@ -1879,6 +2013,7 @@
     },
     {
       "id": "q135",
+      "no": "5-15",
       "q": "Due to the ------- snowfall in December, the mountain routes have been shut down this winter.",
       "opts": [
         "extreme",
@@ -1893,6 +2028,7 @@
     },
     {
       "id": "q136",
+      "no": "5-16",
       "q": "In terms of customer base, Eversure Ltd. is ------- the leading firm in the film industry.",
       "opts": [
         "responsibly",
@@ -1907,6 +2043,7 @@
     },
     {
       "id": "q137",
+      "no": "5-17",
       "q": "Ms. Kelly has been working in the same position for 8 ------- years.",
       "opts": [
         "straight",
@@ -1921,6 +2058,7 @@
     },
     {
       "id": "q138",
+      "no": "5-18",
       "q": "The employees were encouraged to ------- give their feedback on the training course they had attended.",
       "opts": [
         "candid",
@@ -1935,6 +2073,7 @@
     },
     {
       "id": "q139",
+      "no": "5-19",
       "q": "The meeting is open to any employees ------- are interested in the development project underway.",
       "opts": [
         "who",
@@ -1949,6 +2088,7 @@
     },
     {
       "id": "q140",
+      "no": "5-20",
       "q": "Due to the strike at the World Library in Cleveland, the conference that was to be held there has been -------.",
       "opts": [
         "postponed",
@@ -1963,6 +2103,7 @@
     },
     {
       "id": "q141",
+      "no": "5-21",
       "q": "------- the current state of the economy, it is easy to understand why so many consumers are retaining their cars longer.",
       "opts": [
         "If",
@@ -1977,6 +2118,7 @@
     },
     {
       "id": "q142",
+      "no": "5-22",
       "q": "Our website includes a voice-over function that ------- people with reading difficulties to place online orders.",
       "opts": [
         "conducts",
@@ -1991,6 +2133,7 @@
     },
     {
       "id": "q143",
+      "no": "5-23",
       "q": "We provide not only home security systems but also commercial security, ------- security cameras, access control, and fire monitoring.",
       "opts": [
         "pertaining",
@@ -2005,6 +2148,7 @@
     },
     {
       "id": "q144",
+      "no": "5-24",
       "q": "Although employee turnover has significantly increased following the negative news coverage, the HR manager is confident ------- will return to previous levels.",
       "opts": [
         "it",
@@ -2019,6 +2163,7 @@
     },
     {
       "id": "q145",
+      "no": "5-25",
       "q": "You can conduct the interviews in Room C ------- you ensure the room is empty by 4 P.M.",
       "opts": [
         "despite",
@@ -2033,6 +2178,7 @@
     },
     {
       "id": "q146",
+      "no": "5-26",
       "q": "Easy Networks offers its customers a ------- range of affordable IT support services.",
       "opts": [
         "far",
@@ -2047,6 +2193,7 @@
     },
     {
       "id": "q147",
+      "no": "5-27",
       "q": "It is crucial that the employees understand ------- it is important to follow health and safety precautions at all times.",
       "opts": [
         "they",
@@ -2061,6 +2208,7 @@
     },
     {
       "id": "q148",
+      "no": "5-28",
       "q": "The marketing director recommended that the new smartphone be released ------- of schedule.",
       "opts": [
         "as",
@@ -2075,6 +2223,7 @@
     },
     {
       "id": "q149",
+      "no": "5-29",
       "q": "If the product is not under ------- but is repairable, a repair quote will be proposed before repairs begin.",
       "opts": [
         "guarantee",
@@ -2089,6 +2238,7 @@
     },
     {
       "id": "q150",
+      "no": "5-30",
       "q": "The phone survey overcomes some of the ------- of the mail survey but remains somewhat costly.",
       "opts": [
         "shortcomings",

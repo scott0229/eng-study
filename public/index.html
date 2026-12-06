@@ -320,6 +320,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-item .wy{color:var(--matcha)}
 .all-item .aq{flex:1;min-width:0;font-family:var(--f-word);font-size:.98rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 克漏字：題目句子（加強複習和題目表都用） */
 .all-list.qlist{grid-template-columns:minmax(0,1fr)}   /* 題目表：一列一題，不分欄 */
+.all-list.qlist .an{min-width:2.5em}   /* 編號（1-1 … 5-30）寬度不一樣，留固定的寬度讓題目對齊 */
 /* 加強複習往左滑：字列（.wrow）往左移，露出後面紅色的「刪除」；點一列其他地方是發音 */
 .all-item.weak-item{position:relative;display:block;padding:0;overflow:hidden}   /* 要蓋過後面 .all-item 的 flex 和 padding */
 .all-item.weak-item:active{opacity:1}
@@ -1143,7 +1144,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardPrev.disabled = !past.length || histPos === 0;
     el.cq.hidden = false;
     el.cq.textContent = "";
-    var qn = document.createElement("span"); qn.className = "qn"; qn.textContent = c.no + ".";   // 題目編號
+    var qn = document.createElement("span"); qn.className = "qn"; qn.textContent = c.no;   // 題目編號：test-題號，例如 3-21
     el.cq.appendChild(qn);
     var parts = c.q.split("-------");
     el.cq.appendChild(document.createTextNode(parts[0]));
@@ -1269,7 +1270,7 @@ header{display:flex;flex-direction:column;gap:14px}
     list.forEach(function(it, i){
       var li = document.createElement("li");
       li.className = "all-item weak-item"; li.dataset.qid = it.q.id; li.title = "點一下練這題";
-      var no = document.createElement("span"); no.className = "an"; no.textContent = it.q.no + ".";   // 題目編號，跟卡片和題目表一樣
+      var no = document.createElement("span"); no.className = "an"; no.textContent = it.q.no;   // 題目編號，跟卡片和題目表一樣
       var t = document.createElement("span"); t.className = "aq"; t.textContent = it.q.q.replace("-------", "____");
       var n = document.createElement("span"); n.className = "wn"; n.textContent = "✗︎ " + it.w;
       var y = document.createElement("span"); y.className = "wy"; y.textContent = "✓︎ " + it.r;
@@ -1307,7 +1308,7 @@ header{display:flex;flex-direction:column;gap:14px}
     CLOZE.forEach(function(q){
       var li = document.createElement("li");
       li.className = "all-item"; li.dataset.qid = q.id; li.title = "點一下練這題";
-      var n = document.createElement("span"); n.className = "an"; n.textContent = q.no + ".";
+      var n = document.createElement("span"); n.className = "an"; n.textContent = q.no;
       var t = document.createElement("span"); t.className = "aq"; t.textContent = q.q.replace("-------", "____");
       li.appendChild(n); li.appendChild(t);
       frag.appendChild(li);
@@ -1689,7 +1690,7 @@ header{display:flex;flex-direction:column;gap:14px}
   render();
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
-      return {cloze:true, id:q.id, no:i + 1, q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:q.zh, why:q.why, point:q.point || ""};
+      return {cloze:true, id:q.id, no:q.no || (i + 1) + ".", q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:q.zh, why:q.why, point:q.point || ""};
     });
   }).catch(function(){ CLOZE = []; });
   fetch("/words.json").then(function(res){
