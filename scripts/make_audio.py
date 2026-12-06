@@ -78,7 +78,7 @@ def synthesize(key, text, voice, rate):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", default="en-US-Neural2-F")
-    ap.add_argument("--word-rate", type=float, default=1.1)    # 單字稍快（原本 0.9 聽起來太慢）
+    ap.add_argument("--word-rate", type=float, default=1.0)    # 單字正常語速（原本 0.9 聽起來太慢）
     ap.add_argument("--ex-rate", type=float, default=1.0)      # 例句用正常語速，接近多益聽力
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--force", action="store_true")

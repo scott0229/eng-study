@@ -348,8 +348,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .all-item .an{font-size:.85rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;flex:none;margin-right:.1em}   /* 編號後面直接接單字，兩個清單的間距一樣 */
 .all-item .aw{font-family:var(--f-word);font-size:1.02rem;font-weight:600;flex:none}
 .all-item .az{font-size:.78rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.all-item[data-s="known"] .aw{color:var(--matcha)}
-.all-item[data-s="weak"] .aw{color:var(--shu)}
 
 /* 手機（觸控螢幕）：小按鈕放大、加粗 */
 @media (hover:none) and (pointer:coarse){
@@ -996,6 +994,13 @@ header{display:flex;flex-direction:column;gap:14px}
 
   // 中文解釋："n. 發票；請款單 v. 開發票給" → 詞性用斜體小字標出來
   var POS_RE = /(^|\s)(n|v|adj|adv|prep|conj|pron|art|det|aux|num|int|phr)\.\s*/g;
+  // 作答前的題目和選項：拿掉括號裡的英文，例如「（fall 的過去分詞）」「（a lot）」「（Mr.）」，不然等於提示答案。
+  // 作答後、單字表和加強複習清單照樣顯示完整的解釋
+  function quizZh(zh){
+    return zh.replace(/[（(][^（）()]*[A-Za-zÀ-ÿ][^（）()]*[）)]/g, " ")   // 換成空白，免得後面的詞性黏在前一個字上
+      .replace(/\s*；\s*/g, "；").replace(/；+/g, "；")
+      .replace(/；(?=\s|$)/g, "").replace(/(^|\s)；/g, "$1").replace(/\s+/g, " ").trim();
+  }
   function fillZh(node, zh){
     node.textContent = "";
     var parts = [], last = 0, m;
@@ -1084,7 +1089,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.ex.hidden = false;
     el.zh.hidden = !zhMode;
     el.zh.classList.toggle("big", zhMode);
-    if(zhMode) fillZh(el.zh, c.zh);
+    if(zhMode) fillZh(el.zh, state.revealed ? c.zh : quizZh(c.zh));
     el.ipa.hidden = asking || zhMode;
     el.ipa.textContent = c.ipa;
     var exOk = fillExample(el.ex, c.ex, c.w, zhMode);
@@ -1155,7 +1160,7 @@ header{display:flex;flex-direction:column;gap:14px}
         else b.dataset.state = "done";
       }
       var z = document.createElement("span");
-      if(state.mode === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, c.zh);
+      if(state.mode === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh));
       b.appendChild(z);
       b.addEventListener("click", function(){ pick(c); });
       el.choices.appendChild(b);
@@ -1282,7 +1287,6 @@ header{display:flex;flex-direction:column;gap:14px}
     ws.forEach(function(c, i){
       var li = document.createElement("li");
       li.className = "all-item"; li.dataset.word = c.w;
-      li.dataset.s = isKnown(c.w) ? "known" : (inExamReview(c.w) ? "weak" : "");
       var n = document.createElement("span"); n.className = "an"; n.textContent = (i + 1) + ".";
       var w = document.createElement("span"); w.className = "aw"; w.textContent = c.w;
       var z = document.createElement("span"); z.className = "az"; z.textContent = c.zh;

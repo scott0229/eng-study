@@ -29,7 +29,7 @@
 
 網頁播 `public/audio/` 的音檔（Google Cloud Text-to-Speech `en-US-Neural2-F`），所以 iPhone、Android、電腦聽到的都一樣，iPhone 開靜音也聽得到。找不到音檔時才退回瀏覽器內建的英文語音。
 
-- `public/audio/w/`：單字（語速 1.1，稍快）。播放時會跳過音檔開頭的空白，並預先載好下一張的發音，換字時馬上出聲。
+- `public/audio/w/`：單字（正常語速 1.0）。播放時會跳過音檔開頭的空白，並預先載好下一張的發音，換字時馬上出聲。
 - `public/audio/s/`：每個字的例句（正常語速）。帳號是 Workers Paid，一個網站最多 100,000 個檔案（免費方案是 20,000）；目前約 19,700 個。
 - 檔名是單字每個字元的 Unicode 碼位，例如 ice cream → `69-63-65-20-63-72-65-61-6d.mp3`。
 
