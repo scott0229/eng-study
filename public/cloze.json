@@ -1,4 +1,425 @@
 {
-  "note": "多益 Part 5 風格的句子填空題。s 開頭是使用者自己出的題目，c 開頭是 Claude 寫的原創題。每題：q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。2026-12-06 使用者要求清空全部題目（舊題在 git 紀錄裡）。舊題號 s101–s108、c001–c008 已經用過，各裝置上還留著那些題號的作答紀錄，新題目從 s109／c009 開始編。",
-  "items": []
+  "note": "多益 Part 5 風格的句子填空題。s 開頭是使用者提供的題目（答案、翻譯、考點、解析是 Claude 寫的），c 開頭是 Claude 寫的原創題。每題：q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題號從 s001 照順序編，不要重複使用：各裝置的瀏覽器會留著每個題號的作答紀錄。舊的 s101–s108、c001–c008 在 2026-12-06 清空時已經作廢，之後 s 編到 100 要跳到 s109，Claude 寫的題目從 c009 開始。",
+  "items": [
+    {
+      "id": "s001",
+      "q": "Mr. June consistently offers an ------- view during the team's weekly meetings.",
+      "opts": [
+        "analysis",
+        "analyze",
+        "analytic",
+        "analytically"
+      ],
+      "a": 2,
+      "zh": "瓊先生在團隊每週的會議上，總是提出有分析性的觀點。",
+      "why": "空格在冠詞 an 和名詞 view 之間，要放形容詞修飾名詞，選 analytic（分析的）。analysis 是名詞、analyze 是動詞、analytically 是副詞。",
+      "point": "詞性——名詞前面要用形容詞"
+    },
+    {
+      "id": "s002",
+      "q": "Our accounting software can track invoices, payments, ------- debt in multiple currencies.",
+      "opts": [
+        "and",
+        "but",
+        "nor",
+        "also"
+      ],
+      "a": 0,
+      "zh": "我們的會計軟體可以追蹤多種貨幣的發票、付款和債務。",
+      "why": "列舉三樣東西的句型是 A, B, and C，最後一項前面用 and。but 表示轉折；nor 要搭配否定句；also 是副詞，不能連接名詞。",
+      "point": "連接詞——列舉三項 A, B, and C"
+    },
+    {
+      "id": "s003",
+      "q": "The Nikko Hotel is ------- located within five minutes' walk of the subway station.",
+      "opts": [
+        "convenient",
+        "convenience",
+        "conveniently",
+        "conveniences"
+      ],
+      "a": 2,
+      "zh": "Nikko 飯店位置便利，離地鐵站走路五分鐘以內。",
+      "why": "is ------- located：be 動詞和過去分詞 located 中間要放副詞，修飾 located，選 conveniently（便利地）。convenient 是形容詞，convenience／conveniences 是名詞。",
+      "point": "詞性——修飾過去分詞要用副詞"
+    },
+    {
+      "id": "s004",
+      "q": "When it comes to Colin's ability to finish the project on time, his manager has no -------.",
+      "opts": [
+        "doubts",
+        "doubtful",
+        "doubtfully",
+        "doubtless"
+      ],
+      "a": 0,
+      "zh": "說到柯林能不能準時完成專案，他的主管毫不懷疑。",
+      "why": "no 後面要接名詞，選 doubts。have no doubts 是「毫無疑問」。doubtful 是形容詞；doubtfully 和 doubtless 是副詞。",
+      "point": "詞性——no 後面接名詞"
+    },
+    {
+      "id": "s005",
+      "q": "All employee timesheets must be submitted ------- the 3rd working day of the month at the latest.",
+      "opts": [
+        "by",
+        "toward",
+        "within",
+        "upon"
+      ],
+      "a": 0,
+      "zh": "所有員工的工時表最晚必須在每個月第三個工作天之前提交。",
+      "why": "by + 時間點＝「在……之前（截止）」，句尾的 at the latest（最晚）也在提示截止時間。toward 是「朝向」；within 後面接一段時間（within three days）；upon 是「一……就」。",
+      "point": "介系詞——by + 截止時間"
+    },
+    {
+      "id": "s006",
+      "q": "Guests, including children, must have a ------- ticket with them at all times and show it upon request.",
+      "opts": [
+        "validate",
+        "valid",
+        "validation",
+        "validly"
+      ],
+      "a": 1,
+      "zh": "所有來賓（包括兒童）都必須隨時帶著有效的票券，並在被要求時出示。",
+      "why": "空格在冠詞 a 和名詞 ticket 之間，要放形容詞，選 valid（有效的）。validate 是動詞、validation 是名詞、validly 是副詞。",
+      "point": "詞性——名詞前面要用形容詞"
+    },
+    {
+      "id": "s007",
+      "q": "Please do not contact me over the weekend unless it is absolutely -------.",
+      "opts": [
+        "necessary",
+        "general",
+        "legal",
+        "repeated"
+      ],
+      "a": 0,
+      "zh": "除非絕對必要，否則週末請不要聯絡我。",
+      "why": "absolutely necessary 是常見搭配，意思是「絕對必要」。general（一般的）、legal（合法的）、repeated（反覆的）放進句子都說不通。",
+      "point": "單字搭配——absolutely + 形容詞"
+    },
+    {
+      "id": "s008",
+      "q": "Our latest product offerings ------- either on our website or at local retail stores.",
+      "opts": [
+        "can find",
+        "can be found",
+        "is found",
+        "found"
+      ],
+      "a": 1,
+      "zh": "我們最新的產品可以在我們的網站上或當地的零售店找到。",
+      "why": "主詞 product offerings（產品）是「被找到」的，要用被動語態，選 can be found。can find 是主動；is found 的 is 跟複數主詞 offerings 不一致；found 單獨用時是主動的過去式。",
+      "point": "語態——被動語態（助動詞 + be + 過去分詞）"
+    },
+    {
+      "id": "s009",
+      "q": "If you are the last person in the office at night, please ------- that the copier is turned off before you leave.",
+      "opts": [
+        "address",
+        "begin",
+        "check",
+        "designate"
+      ],
+      "a": 2,
+      "zh": "如果你是晚上最後一個留在辦公室的人，離開前請確認影印機已經關掉。",
+      "why": "check that + 子句是「確認某件事」，句意是離開前確認影印機關了，選 check。address（處理；對……講話）、begin（開始）、designate（指定）接 that 子句，意思都說不通。",
+      "point": "單字——check that + 子句（確認）"
+    },
+    {
+      "id": "s010",
+      "q": "In the ------- the sales teams do not achieve their objectives, no bonuses will be awarded.",
+      "opts": [
+        "case",
+        "pause",
+        "event",
+        "function"
+      ],
+      "a": 2,
+      "zh": "萬一業務團隊沒有達成目標，就不會發放獎金。",
+      "why": "in the event (that) + 子句是固定用法，意思是「萬一、如果」，選 event。case 的慣用說法是 in case + 子句，前面不加 the；pause（暫停）、function（功能；活動）沒有這種用法。",
+      "point": "片語——in the event (that) + 子句（萬一）"
+    },
+    {
+      "id": "s011",
+      "q": "If you have questions regarding your purchase, please feel free to contact us at ------- time.",
+      "opts": [
+        "any",
+        "another",
+        "even",
+        "a lot"
+      ],
+      "a": 0,
+      "zh": "如果您對購買的商品有任何疑問，歡迎隨時與我們聯絡。",
+      "why": "at any time 是「隨時、任何時候」，跟 feel free（歡迎、不用客氣）的意思相合，選 any。at another time 是「改天」，意思不對；even 是副詞、a lot 是「很多」，都不能放在 at 和 time 中間。",
+      "point": "片語——at any time（隨時）"
+    },
+    {
+      "id": "s012",
+      "q": "The roses that were planted in the front garden last summer are ------- than those in the back garden.",
+      "opts": [
+        "fragrant",
+        "more fragrant",
+        "most fragrant",
+        "fragrance"
+      ],
+      "a": 1,
+      "zh": "去年夏天種在前院的玫瑰，比後院的玫瑰更香。",
+      "why": "後面有 than，前面要用比較級，選 more fragrant（比較香）。fragrant 是原級；most fragrant 是最高級，前面要加 the，也不接 than；fragrance 是名詞（香味）。",
+      "point": "比較級——than 前面用比較級"
+    },
+    {
+      "id": "s013",
+      "q": "Our team has designed several delicious food and beverage ------- to make your experience at Mosaic Stadium a memorable one.",
+      "opts": [
+        "tasks",
+        "options",
+        "fees",
+        "answers"
+      ],
+      "a": 1,
+      "zh": "我們的團隊設計了幾種美味的餐飲選擇，讓您在 Mosaic 體育場留下難忘的體驗。",
+      "why": "能被「設計」出來、又能用 delicious 形容的是餐飲的「選擇」，food and beverage options 是「餐飲選擇」，選 options。tasks（任務）、fees（費用）、answers（答案）跟 delicious food and beverage 搭不起來。",
+      "point": "單字——food and beverage options（餐飲選擇）"
+    },
+    {
+      "id": "s014",
+      "q": "Due to the ------- demand for our services, we will no longer be able to accept new orders.",
+      "opts": [
+        "authentic",
+        "famous",
+        "unprecedented",
+        "cooperative"
+      ],
+      "a": 2,
+      "zh": "由於我們的服務需求空前地高，我們將無法再接受新的訂單。",
+      "why": "因為需求太大，所以接不了新訂單。unprecedented demand 是「前所未有的需求」，選 unprecedented。authentic（真正的）、famous（有名的）、cooperative（合作的）都不用來形容 demand。",
+      "point": "單字搭配——unprecedented demand（空前的需求）"
+    },
+    {
+      "id": "s015",
+      "q": "We make every effort to fill orders ------- and get them shipped to our customers as soon as possible.",
+      "opts": [
+        "prompt",
+        "promptly",
+        "promptness",
+        "prompter"
+      ],
+      "a": 1,
+      "zh": "我們盡一切努力迅速處理訂單，並盡快把貨寄給顧客。",
+      "why": "fill orders（處理訂單）已經有動詞和受詞，後面要放副詞修飾動詞 fill，選 promptly（迅速地）。prompt 是形容詞或動詞、promptness 是名詞、prompter 是形容詞的比較級，都不能修飾動詞。",
+      "point": "詞性——修飾動詞要用副詞"
+    },
+    {
+      "id": "s016",
+      "q": "Monthly wages are paid on the first day of each month ------- travel expenses are reimbursed on a weekly basis.",
+      "opts": [
+        "whereas",
+        "likewise",
+        "whether",
+        "in case"
+      ],
+      "a": 0,
+      "zh": "月薪在每個月的第一天發放，而差旅費則是每週報銷。",
+      "why": "前後兩個子句在對比「月薪每月發」和「差旅費每週報銷」，要用表示對比的連接詞 whereas（而、然而）。likewise 是副詞，不能連接兩個子句；whether 是「是否」；in case 是「以防萬一」，意思不對。",
+      "point": "連接詞——whereas 表示對比（而）"
+    },
+    {
+      "id": "s017",
+      "q": "Shipments that ------- in Australia are always held up at customs.",
+      "opts": [
+        "original",
+        "originate",
+        "originally",
+        "originating"
+      ],
+      "a": 1,
+      "zh": "來自澳洲的貨物總是在海關被耽擱。",
+      "why": "that ------- in Australia 是修飾 shipments 的關係子句，that 後面要有動詞；主詞 shipments 是複數，選 originate（來自、源自）。original 是形容詞、originally 是副詞；originating 是分詞，不能單獨當子句的動詞。",
+      "point": "詞性——關係代名詞 that 後面要有動詞"
+    },
+    {
+      "id": "s018",
+      "q": "Please be aware that China Grill will be closed ------- a private function on Sunday, October 29.",
+      "opts": [
+        "among",
+        "by",
+        "to",
+        "for"
+      ],
+      "a": 3,
+      "zh": "請注意，China Grill 將於 10 月 29 日星期日因私人活動而不對外營業。",
+      "why": "closed for + 活動＝「因為某個活動而不營業」，for 表示原因或目的，選 for。a private function 是「私人活動、包場」。among 是「在……之中」；by 表示方法或截止時間；closed to 後面接的是對象（closed to the public）。",
+      "point": "介系詞——for 表示原因、目的"
+    },
+    {
+      "id": "s019",
+      "q": "------- of a reservation must be made at least 72 hours before your scheduled arrival date; otherwise, a charge will be incurred.",
+      "opts": [
+        "Cancel",
+        "Cancellation",
+        "To cancel",
+        "Canceled"
+      ],
+      "a": 1,
+      "zh": "取消訂位必須在預定抵達日至少 72 小時前辦理，否則將會收取費用。",
+      "why": "空格是句子的主詞，後面又接 of a reservation，要用名詞，選 Cancellation（取消）。Cancel 是動詞；To cancel 後面要直接接受詞（to cancel a reservation），不接 of；Canceled 是過去分詞。",
+      "point": "詞性——主詞的位置、of 前面用名詞"
+    },
+    {
+      "id": "s020",
+      "q": "Mrs. Davies is an ------- skilled copywriter and fantastic addition to the team.",
+      "opts": [
+        "inclusively",
+        "obviously",
+        "exceptionally",
+        "affordably"
+      ],
+      "a": 2,
+      "zh": "戴維斯太太是一位技巧格外純熟的文案撰稿人，也是團隊很棒的新成員。",
+      "why": "空格的副詞修飾形容詞 skilled，表示程度。exceptionally skilled 是「格外熟練、技巧非常好」，選 exceptionally。inclusively（包含地）、affordably（負擔得起地）意思不合；obviously（顯然地）不是表示程度的副詞，稱讚的語氣也不如 exceptionally 貼切。",
+      "point": "單字——exceptionally skilled（格外熟練）"
+    },
+    {
+      "id": "s021",
+      "q": "Ms. Roma established a reputation for ------- when her products were featured in Vogue magazine.",
+      "opts": [
+        "herself",
+        "her",
+        "hers",
+        "she"
+      ],
+      "a": 0,
+      "zh": "羅馬女士的產品登上 Vogue 雜誌後，她為自己建立了名聲。",
+      "why": "介系詞 for 後面的受詞和主詞 Ms. Roma 是同一個人，要用反身代名詞 herself。establish a reputation for oneself 是「為自己建立名聲」。her 當受詞時指的是另一個人；hers 是所有格代名詞（她的東西）；she 是主格，不能放在介系詞後面。",
+      "point": "代名詞——受詞和主詞是同一個人用反身代名詞"
+    },
+    {
+      "id": "s022",
+      "q": "Mary Aspen has ------- to Busan to take an administrative position after working in China for six years.",
+      "opts": [
+        "considered",
+        "returned",
+        "removed",
+        "visited"
+      ],
+      "a": 1,
+      "zh": "瑪麗・艾斯本在中國工作六年後，回到釜山擔任行政職務。",
+      "why": "空格後面是 to Busan，return to + 地點是「回到某地」，句意是在中國工作六年後回釜山任職，選 returned。visited 是及物動詞，後面直接接地點，不加 to；considered（考慮）、removed（移除）意思不合。",
+      "point": "單字——return to + 地點（回到）"
+    },
+    {
+      "id": "s023",
+      "q": "Renewal of the membership card at Top Sports Club can be done at the reception desk ------- its expiration date.",
+      "opts": [
+        "still",
+        "unless",
+        "prior to",
+        "whether"
+      ],
+      "a": 2,
+      "zh": "Top Sports Club 的會員卡可以在到期日之前到櫃台辦理續卡。",
+      "why": "空格後面是名詞 its expiration date（到期日），要放介系詞。prior to 是「在……之前」，選 prior to。still 是副詞；unless（除非）和 whether（是否）是連接詞，後面要接子句，不能只接名詞。",
+      "point": "介系詞——prior to + 名詞（在……之前）"
+    },
+    {
+      "id": "s024",
+      "q": "After a three-month probationary period, hotel employees are eligible to ------- paid vacations.",
+      "opts": [
+        "take",
+        "taking",
+        "be taken",
+        "being taken"
+      ],
+      "a": 0,
+      "zh": "三個月的試用期結束後，飯店員工就有資格休有薪假。",
+      "why": "be eligible to 後面接原形動詞；員工是主動「休」假，後面又有受詞 paid vacations，要用主動的 take。taking、being taken 不是原形；be taken 是被動，後面不能再接受詞。",
+      "point": "不定詞——be eligible to + 原形動詞"
+    },
+    {
+      "id": "s025",
+      "q": "The office was relocated to a place ------- visitors would benefit from good transportation connections.",
+      "opts": [
+        "its",
+        "why",
+        "that",
+        "where"
+      ],
+      "a": 3,
+      "zh": "辦公室搬到了一個訪客可以享有便利交通的地點。",
+      "why": "空格前面的先行詞是地點 a place，後面的子句 visitors would benefit from… 本身已經完整（不缺主詞、受詞），要用關係副詞 where（在那裡）。that 當關係代名詞時，後面的子句要缺主詞或受詞；why 的先行詞是 reason；its 是所有格，不能引導子句。",
+      "point": "關係副詞——先行詞是地點用 where"
+    },
+    {
+      "id": "s026",
+      "q": "The superiority of Orange Ltd.'s product has earned it an ------- position among its competitors.",
+      "opts": [
+        "insurable",
+        "unwarranted",
+        "unintentional",
+        "enviable"
+      ],
+      "a": 3,
+      "zh": "Orange 公司產品的優越性，讓它在競爭對手之間贏得了令人羨慕的地位。",
+      "why": "因為產品優越而「贏得」的應該是好的地位。enviable position 是「令人羨慕的地位」，選 enviable。insurable（可投保的）、unwarranted（沒有根據的、不應得的）、unintentional（不是故意的）意思都不合。",
+      "point": "單字搭配——enviable position（令人羨慕的地位）"
+    },
+    {
+      "id": "s027",
+      "q": "The team has developed into a ------- experienced group of individuals who deliver exceptional customer service.",
+      "opts": [
+        "loyally",
+        "densely",
+        "closely",
+        "highly"
+      ],
+      "a": 3,
+      "zh": "這個團隊已經發展成一群經驗非常豐富、能提供卓越顧客服務的人。",
+      "why": "空格的副詞修飾形容詞 experienced，表示程度。highly experienced 是固定搭配，意思是「經驗非常豐富」，選 highly。loyally（忠誠地）、densely（密集地）、closely（緊密地）都不跟 experienced 搭配。",
+      "point": "單字搭配——highly experienced（經驗非常豐富）"
+    },
+    {
+      "id": "s028",
+      "q": "Sometimes customers are impressed with how ------- our staff members are regarding the products we sell.",
+      "opts": [
+        "knowledge",
+        "known",
+        "knowledgeable",
+        "knowingly"
+      ],
+      "a": 2,
+      "zh": "有時候顧客會對我們員工對所售產品的了解程度印象深刻。",
+      "why": "how ------- our staff members are 是「how + 形容詞 + 主詞 + be 動詞」的句型，空格是 are 的補語，要用形容詞；意思是「很懂產品」，選 knowledgeable（知識豐富的）。knowledge 是名詞；knowingly 是副詞；known 是「有名的、已知的」，意思不對。",
+      "point": "詞性——how + 形容詞 + 主詞 + be 動詞"
+    },
+    {
+      "id": "s029",
+      "q": "The customer ------- complained through a variety of channels before leaving a negative review on the website.",
+      "opts": [
+        "had",
+        "did",
+        "was",
+        "will"
+      ],
+      "a": 0,
+      "zh": "這位顧客在網站上留下負評之前，已經透過各種管道投訴過了。",
+      "why": "complained 是過去分詞，而且投訴發生在「留下負評」這個過去的動作之前，要用過去完成式 had complained，選 had。did 和 will 後面要接原形動詞 complain；was complained 是被動，但 complain 在這裡是不及物動詞，不能用被動。",
+      "point": "時態——過去完成式 had + 過去分詞"
+    },
+    {
+      "id": "s030",
+      "q": "An immediate ------- to a customer inquiry is essential unless it needs to be forwarded to a technical representative.",
+      "opts": [
+        "management",
+        "reply",
+        "phase",
+        "estimate"
+      ],
+      "a": 1,
+      "zh": "除非需要轉給技術人員處理，否則一定要立即回覆顧客的詢問。",
+      "why": "空格後面是 to a customer inquiry，reply to 是「對……的回覆」，an immediate reply 是「立即回覆」，選 reply。management（管理）、phase（階段）、estimate（估價）後面不接 to，意思也不合。",
+      "point": "單字——reply to + 名詞（對……的回覆）"
+    }
+  ]
 }
