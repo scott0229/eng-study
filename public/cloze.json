@@ -4050,6 +4050,456 @@
       "zh": "根據聯邦勞工統計局的資料，米蘭、羅馬這類城市的一般生活費，比鄉村地區高出許多。",
       "why": "higher 是比較級，considerably（相當多地）可以用來加強比較級，選 considerably。very 修飾原級，不修飾比較級；more 不能再加在 higher 前面；so that 是連接詞。",
       "point": "比較級——considerably 修飾比較級（……得多）"
+    },
+    {
+      "id": "q271",
+      "no": "10-1",
+      "q": "Other businesses offered neither free delivery ------- an unlimited guarantee.",
+      "opts": [
+        "or",
+        "nor",
+        "but",
+        "and"
+      ],
+      "a": 1,
+      "zh": "其他業者既沒有提供免運費，也沒有提供無限期的保固。",
+      "why": "前面有 neither，後面要用 nor 搭配，neither A nor B 是「既不 A 也不 B」，選 nor。or 搭配 either；but、and 都不跟 neither 搭配。",
+      "point": "連接詞——neither A nor B（既不……也不……）"
+    },
+    {
+      "id": "q272",
+      "no": "10-2",
+      "q": "Whole Foods no longer allows customers to use more than ------- coupon at a time.",
+      "opts": [
+        "along",
+        "once",
+        "final",
+        "one"
+      ],
+      "a": 3,
+      "zh": "Whole Foods 不再允許顧客一次使用超過一張折價券。",
+      "why": "more than 後面要接數量，coupon 是單數，more than one coupon 是「超過一張折價券」，選 one。once（一次）是副詞；along 是介系詞；final（最後的）意思不通。",
+      "point": "單字——more than one + 單數名詞（超過一個）"
+    },
+    {
+      "id": "q273",
+      "no": "10-3",
+      "q": "Erowa Technology guarantees the performance of ------- machines and tests them under strict quality standards.",
+      "opts": [
+        "it",
+        "them",
+        "they",
+        "its"
+      ],
+      "a": 3,
+      "zh": "Erowa Technology 保證自家機器的性能，並依照嚴格的品質標準進行測試。",
+      "why": "空格後面是名詞 machines，前面要用所有格；指的是 Erowa Technology 這家公司（單數的事物），選 its。it、them 是受格，they 是主格，都不能放在名詞前面。",
+      "point": "代名詞——名詞前面用所有格"
+    },
+    {
+      "id": "q274",
+      "no": "10-4",
+      "q": "The members of the sales team and the marketing department were recognized for their ------- effort on the project.",
+      "opts": [
+        "collaborate",
+        "collaborative",
+        "collaboration",
+        "collaboratively"
+      ],
+      "a": 1,
+      "zh": "業務團隊和行銷部門的成員，因為在這個專案上的合作努力而受到表揚。",
+      "why": "空格在所有格 their 和名詞 effort 中間，要放形容詞，選 collaborative（合作的）。collaborate 是動詞、collaboration 是名詞、collaboratively 是副詞。",
+      "point": "詞性——名詞前面要用形容詞"
+    },
+    {
+      "id": "q275",
+      "no": "10-5",
+      "q": "Ms. Kim will ------- a 10% pay increase in recognition of her long service to the company.",
+      "opts": [
+        "entitle",
+        "receive",
+        "remove",
+        "object"
+      ],
+      "a": 1,
+      "zh": "為了肯定金女士長期為公司服務，她將獲得 10% 的加薪。",
+      "why": "金女士是「得到」加薪的人，receive a pay increase 是「獲得加薪」，選 receive。entitle 是「給……權利」，主詞不會是得到的人（要說 be entitled to）；remove（移除）意思不合；object 要接 to。",
+      "point": "單字——receive a pay increase（獲得加薪）"
+    },
+    {
+      "id": "q276",
+      "no": "10-6",
+      "q": "The Salem Literary Festival takes place each November and ------- a number of prominent authors.",
+      "opts": [
+        "has been attracted",
+        "was attracted",
+        "attracts",
+        "attracting"
+      ],
+      "a": 2,
+      "zh": "Salem 文學節每年十一月舉行，吸引了許多知名作家。",
+      "why": "and 前面是現在簡單式的 takes place，後面要用對等的動詞；文學節主動「吸引」作家，後面又有受詞，選 attracts。has been attracted、was attracted 是被動，後面不能接受詞；attracting 不能當句子的動詞。",
+      "point": "動詞一致——and 連接兩個對等的動詞"
+    },
+    {
+      "id": "q277",
+      "no": "10-7",
+      "q": "All managers are asked to explain the ------- of the reduction in sales last quarter.",
+      "opts": [
+        "processes",
+        "upgrades",
+        "causes",
+        "apologies"
+      ],
+      "a": 2,
+      "zh": "所有經理都被要求說明上一季銷售下滑的原因。",
+      "why": "要經理「說明」的是銷售下滑的「原因」，the cause of 是「……的原因」，選 causes。processes（流程）、upgrades（升級）、apologies（道歉）意思不合。",
+      "point": "單字——the causes of（……的原因）"
+    },
+    {
+      "id": "q278",
+      "no": "10-8",
+      "q": "Any payments that are ------- at the end of the month will incur a late fee.",
+      "opts": [
+        "outstanding",
+        "effective",
+        "representative",
+        "disposable"
+      ],
+      "a": 0,
+      "zh": "月底還沒付清的款項，都會被收取滯納金。",
+      "why": "outstanding 除了「傑出的」，還有「尚未付清的」意思，沒付清才會有滯納金，選 outstanding。effective（有效的）、representative（有代表性的）、disposable（用完即丟的）意思不合。",
+      "point": "單字——outstanding（尚未付清的）"
+    },
+    {
+      "id": "q279",
+      "no": "10-9",
+      "q": "The event coordinator will need to change the venue ------- there are more attendees than expected.",
+      "opts": [
+        "although",
+        "if",
+        "despite",
+        "upon"
+      ],
+      "a": 1,
+      "zh": "如果出席人數比預期多，活動統籌人員就需要更換場地。",
+      "why": "空格後面是完整的子句，要放連接詞；「人數比預期多」是換場地的條件，選 if。although（雖然）意思不合；despite、upon 是介系詞，後面不能接子句。",
+      "point": "連接詞——if + 子句（如果）"
+    },
+    {
+      "id": "q280",
+      "no": "10-10",
+      "q": "Our new product line is available in a range of color and size -------.",
+      "opts": [
+        "vary",
+        "variable",
+        "various",
+        "variations"
+      ],
+      "a": 3,
+      "zh": "我們的新產品系列有多種顏色和尺寸可以選擇。",
+      "why": "a range of 後面要接複數名詞，color and size 修飾後面的名詞，選 variations（變化、款式）。vary 是動詞；variable、various 是形容詞，不能放在句尾當 of 的受詞。",
+      "point": "詞性——複合名詞 color and size variations（顏色和尺寸的變化）"
+    },
+    {
+      "id": "q281",
+      "no": "10-11",
+      "q": "Jillian Huffington was ------- to beat last year's sales performance or at least match it.",
+      "opts": [
+        "determine",
+        "determined",
+        "determination",
+        "determining"
+      ],
+      "a": 1,
+      "zh": "Jillian Huffington 下定決心要超越去年的銷售業績，至少也要打平。",
+      "why": "be determined to + 原形動詞是「下定決心要做某事」，選 determined。determine 是原形動詞；determination 是名詞；determining 接在 was 後面是主動的進行式，後面要接受詞。",
+      "point": "片語——be determined to + 原形動詞（決心）"
+    },
+    {
+      "id": "q282",
+      "no": "10-12",
+      "q": "Sales have dramatically increased ------- the new sales director was appointed to the role.",
+      "opts": [
+        "and",
+        "since",
+        "although",
+        "now that"
+      ],
+      "a": 1,
+      "zh": "自從新的業務總監上任以來，銷售額大幅成長。",
+      "why": "主要子句是現在完成式 have increased，後面的子句是過去式 was appointed，這是「自從……以來」的句型，選 since。and 只是並列；although（雖然）意思不合；now that（既然）後面通常接現在的狀況。",
+      "point": "連接詞——現在完成式 + since + 過去式（自從）"
+    },
+    {
+      "id": "q283",
+      "no": "10-13",
+      "q": "All employees are required to ------- the annual training session that is taking place next Friday.",
+      "opts": [
+        "give",
+        "attend",
+        "go",
+        "come"
+      ],
+      "a": 1,
+      "zh": "所有員工都必須參加下星期五舉行的年度訓練課程。",
+      "why": "attend 是及物動詞，後面直接接活動，attend a training session 是「參加訓練課程」，選 attend。go、come 是不及物動詞，要加 to 才能接地點或活動；give a session 是「主講」，不是所有員工都要做的事。",
+      "point": "單字——attend + 活動（參加）"
+    },
+    {
+      "id": "q284",
+      "no": "10-14",
+      "q": "In order to improve customer satisfaction levels, we need to introduce a new system through which orders can be -------.",
+      "opts": [
+        "expedite",
+        "expediting",
+        "expedited",
+        "expedites"
+      ],
+      "a": 2,
+      "zh": "為了提高顧客滿意度，我們需要導入一套可以加快訂單處理的新系統。",
+      "why": "訂單是「被加快處理」的，can be 後面要接過去分詞構成被動語態，選 expedited。expedite、expedites 是動詞；expediting 接在 be 後面是主動的進行式，後面要有受詞。",
+      "point": "語態——助動詞 + be + 過去分詞"
+    },
+    {
+      "id": "q285",
+      "no": "10-15",
+      "q": "Dealers are allowed ------- customer and sales information via the recently installed database system.",
+      "opts": [
+        "share",
+        "being shared",
+        "sharing",
+        "to share"
+      ],
+      "a": 3,
+      "zh": "經銷商可以透過最近安裝的資料庫系統分享顧客和銷售資訊。",
+      "why": "be allowed to + 原形動詞是「獲准做某事」，選 to share。share 是原形動詞；sharing 不能接在 allowed 後面；being shared 是被動，後面不能接受詞。",
+      "point": "不定詞——be allowed to + 原形動詞（獲准）"
+    },
+    {
+      "id": "q286",
+      "no": "10-16",
+      "q": "The purpose of this section is to provide all the information that you need ------- repairs.",
+      "opts": [
+        "among",
+        "once",
+        "even",
+        "regarding"
+      ],
+      "a": 3,
+      "zh": "這一節的目的是提供您需要的所有維修相關資訊。",
+      "why": "空格後面是名詞 repairs，要放介系詞；regarding 是「關於」，information regarding repairs 是「關於維修的資訊」，選 regarding。among 是「在……之中」；once 是連接詞或副詞；even 是副詞。",
+      "point": "介系詞——regarding + 名詞（關於）"
+    },
+    {
+      "id": "q287",
+      "no": "10-17",
+      "q": "The creative team, led by our remarkable director John Duval, has produced a show ------- for the Lyric Theater.",
+      "opts": [
+        "specify",
+        "specifying",
+        "specified",
+        "specifically"
+      ],
+      "a": 3,
+      "zh": "由我們傑出的導演 John Duval 帶領的創作團隊，專門為 Lyric 劇院製作了一齣戲。",
+      "why": "句子到 a show 已經完整，空格修飾後面的介系詞片語 for the Lyric Theater，要用副詞，specifically for 是「專門為了」，選 specifically。specify 是動詞；specifying 是分詞；specified 後面不會接 for 這樣用。",
+      "point": "詞性——修飾介系詞片語用副詞"
+    },
+    {
+      "id": "q288",
+      "no": "10-18",
+      "q": "Visitors are asked to sign their names at the reception desk and to put on visitors' badges ------- entering the factory.",
+      "opts": [
+        "though",
+        "nearly",
+        "moreover",
+        "before"
+      ],
+      "a": 3,
+      "zh": "訪客在進入工廠之前，請先在接待櫃台簽名並配戴訪客證。",
+      "why": "空格後面是動名詞 entering，簽名和戴訪客證要在進工廠「之前」做，選 before。though 是連接詞，意思也不合；nearly（幾乎）、moreover（此外）是副詞，不能接動名詞。",
+      "point": "介系詞——before + 動名詞（在……之前）"
+    },
+    {
+      "id": "q289",
+      "no": "10-19",
+      "q": "The property has floor-to-ceiling windows and ------- amazing views of the lake.",
+      "opts": [
+        "cuts",
+        "invests",
+        "spoils",
+        "boasts"
+      ],
+      "a": 3,
+      "zh": "這棟房子有落地窗，還擁有令人讚嘆的湖景。",
+      "why": "boast 用在地方或建築物時，意思是「擁有（值得誇耀的特色）」，boasts amazing views 是「擁有絕佳的景觀」，選 boasts。cuts（切）、invests（投資）、spoils（破壞）意思不合。",
+      "point": "單字——boast（擁有令人驕傲的東西）"
+    },
+    {
+      "id": "q290",
+      "no": "10-20",
+      "q": "The team leader reacted ------- to the suggestion that employees would perform better if they were provided with flexible working hours.",
+      "opts": [
+        "positively",
+        "positive",
+        "positiveness",
+        "positivity"
+      ],
+      "a": 0,
+      "zh": "對於「提供彈性工時能讓員工表現更好」的建議，組長的反應很正面。",
+      "why": "react 是不及物動詞，空格要放副詞修飾 reacted，react positively to 是「對……反應正面」，選 positively。positive 是形容詞；positiveness、positivity 是名詞。",
+      "point": "詞性——修飾動詞要用副詞"
+    },
+    {
+      "id": "q291",
+      "no": "10-21",
+      "q": "Employees should be aware of hazards that exist in the workplace and follow the ------- safety standards.",
+      "opts": [
+        "establish",
+        "establishing",
+        "established",
+        "establishes"
+      ],
+      "a": 2,
+      "zh": "員工應該留意工作場所裡的危險，並遵守既定的安全標準。",
+      "why": "空格在 the 和名詞 safety standards 中間，要放形容詞；標準是「被訂立」的，用過去分詞 established，the established safety standards 是「既定的安全標準」。establishing 是主動；establish、establishes 是動詞。",
+      "point": "分詞形容詞——被動意思用過去分詞（-ed）"
+    },
+    {
+      "id": "q292",
+      "no": "10-22",
+      "q": "The upgraded printing system by Western Solutions features improved maintenance efficiency ------- to previous models.",
+      "opts": [
+        "dedicated",
+        "accustomed",
+        "referred",
+        "compared"
+      ],
+      "a": 3,
+      "zh": "Western Solutions 升級後的列印系統，跟之前的機型相比，維護效率提高了。",
+      "why": "compared to + 名詞是「跟……相比」，前面有 improved（改善了），後面跟舊機型比較，選 compared。dedicated to 是「致力於」；accustomed to 是「習慣於」；referred to 是「被提到」，意思都不合。",
+      "point": "片語——compared to（跟……相比）"
+    },
+    {
+      "id": "q293",
+      "no": "10-23",
+      "q": "Technique Ltd. would like to thank ------- employees for their hard work, and a special dinner is scheduled to be held next Friday.",
+      "opts": [
+        "every",
+        "each",
+        "all",
+        "another"
+      ],
+      "a": 2,
+      "zh": "Technique 公司想感謝所有員工的辛勞，預定下星期五舉辦一場特別的晚宴。",
+      "why": "空格後面是複數名詞 employees，all 可以直接接複數名詞，選 all。every、each、another 後面都要接單數名詞。",
+      "point": "限定詞——all + 複數名詞"
+    },
+    {
+      "id": "q294",
+      "no": "10-24",
+      "q": "Delivery times will vary ------- the location of the shipping address.",
+      "opts": [
+        "as for",
+        "prior to",
+        "depending on",
+        "in contrast to"
+      ],
+      "a": 2,
+      "zh": "送達時間會依收件地址的所在地而有所不同。",
+      "why": "depending on 是「取決於、視……而定」，vary depending on 是「依……而不同」，選 depending on。as for 是「至於」；prior to 是「在……之前」；in contrast to 是「跟……形成對比」。",
+      "point": "片語——vary depending on（依……而不同）"
+    },
+    {
+      "id": "q295",
+      "no": "10-25",
+      "q": "The County Hotel is located on Elm Street, directly ------- the world-renowned Shakespeare Theater.",
+      "opts": [
+        "opposite",
+        "among",
+        "with",
+        "across"
+      ],
+      "a": 0,
+      "zh": "County 飯店位於 Elm 街上，就在舉世聞名的 Shakespeare 劇院正對面。",
+      "why": "opposite 當介系詞是「在……對面」，後面直接接名詞，directly opposite 是「正對面」，選 opposite。across 要說 across from 才能表示「在……對面」；among 是「在……之中」；with 意思不合。",
+      "point": "介系詞——directly opposite（在……正對面）"
+    },
+    {
+      "id": "q296",
+      "no": "10-26",
+      "q": "Since the local mines are closing down, miners at the Iron Materials Company will soon have to ------- other job opportunities.",
+      "opts": [
+        "pursue",
+        "initiate",
+        "endure",
+        "improve"
+      ],
+      "a": 0,
+      "zh": "由於當地的礦場即將關閉，Iron Materials 公司的礦工很快就得另外尋找工作機會。",
+      "why": "pursue 是「追求、尋求」，pursue job opportunities 是「尋求工作機會」，選 pursue。initiate（發起）、endure（忍受）、improve（改善）都不跟 job opportunities 搭配。",
+      "point": "單字搭配——pursue opportunities（尋求機會）"
+    },
+    {
+      "id": "q297",
+      "no": "10-27",
+      "q": "After conducting ------- research, we are convinced that Icy System is the best insulation product on the market.",
+      "opts": [
+        "exhausted",
+        "exhaustive",
+        "exhaust",
+        "exhaustedly"
+      ],
+      "a": 1,
+      "zh": "經過徹底的研究之後，我們確信 Icy System 是市面上最好的隔熱產品。",
+      "why": "空格在動名詞 conducting 和名詞 research 中間，要放形容詞。exhaustive 是「徹底的、詳盡的」，exhaustive research 是「徹底的研究」，選 exhaustive。exhausted 是「筋疲力盡的」，用來形容人；exhaust 是動詞；exhaustedly 是副詞。",
+      "point": "詞性與字義——exhaustive（徹底的）和 exhausted（筋疲力盡的）"
+    },
+    {
+      "id": "q298",
+      "no": "10-28",
+      "q": "The introduction of an online support function indicated that customers had a ------- variety of methods by which they could contact customer services.",
+      "opts": [
+        "long",
+        "wide",
+        "thick",
+        "high"
+      ],
+      "a": 1,
+      "zh": "推出線上支援功能，表示顧客有各式各樣的方法可以聯絡客服。",
+      "why": "a wide variety of 是固定搭配，意思是「各式各樣的」，選 wide。long、thick、high 都不跟 variety 搭配。",
+      "point": "單字搭配——a wide variety of（各式各樣的）"
+    },
+    {
+      "id": "q299",
+      "no": "10-29",
+      "q": "All employees must display the security IDs ------- were issued to them before entering the company premises.",
+      "opts": [
+        "what",
+        "whose",
+        "that",
+        "who"
+      ],
+      "a": 2,
+      "zh": "所有員工在進入公司之前，都必須出示發給他們的安全識別證。",
+      "why": "先行詞 the security IDs 是事物，空格在關係子句裡當主詞（後面直接接動詞 were），要用 that。who 的先行詞是人；whose 後面要接名詞；what 不能接在先行詞後面。",
+      "point": "關係代名詞——先行詞是事物、當主詞用 that"
+    },
+    {
+      "id": "q300",
+      "no": "10-30",
+      "q": "The Qualified Franchise Certification is a widely recognized qualification made ------- for those in the franchising industry.",
+      "opts": [
+        "exclusively",
+        "rarely",
+        "significantly",
+        "effectively"
+      ],
+      "a": 0,
+      "zh": "Qualified Franchise Certification 是一項廣受認可的資格認證，專門為加盟產業的從業人員設立。",
+      "why": "exclusively 是「專門地、只限於」，made exclusively for 是「專門為……設立」，選 exclusively。rarely（很少）、significantly（顯著地）、effectively（有效地）接 for those… 意思都不通。",
+      "point": "單字——exclusively for（專門給、只給）"
     }
   ]
 }
