@@ -1,13 +1,13 @@
 # eng-study
 
-英文單字字卡網站，目標多益 900。單字表用 NGSL（一般英文最常用的 2809 字）、TSL（多益常考、NGSL 沒有的 1250 字）和 BSL（商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL）。TSL 和 BSL 重複的字熟練度共用。
+英文單字字卡網站，目標多益 900。單字表用 NGSL（一般英文最常用的 2809 字）、TSL（多益常考、NGSL 沒有的 1250 字）、BSL（商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL）和 NAWL（學術文章常用的 957 字，給托福、雅思用）。TSL 和 BSL 重複的字熟練度共用。
 
 網址：https://eng.scottlee.app
 
 （https://eng-study.scott-sh-lee.workers.dev 也能用，但熟練度以外的設定是分開存的，請固定用正式網址。）
 
 ## 功能
-- **考試與單字集**：第一排選考試（備考多益＝NGSL＋TSL＋BSL；備考托福、備考雅思目前先用 NGSL），第二排的單字集可以多選，練習範圍是選了的單字集合起來、重複的字只算一次。每次打開都從「備考多益」開始。
+- **考試與單字集**：第一排選考試（備考多益＝NGSL＋TSL＋BSL；備考托福、備考雅思＝NGSL＋NAWL），第二排的單字集可以多選，練習範圍是選了的單字集合起來、重複的字只算一次。每次打開都從「備考多益」開始。
 
 - **英→中**：看英文單字、音標和英文例句，從四個中文意思選一個。選完畫面不變，只在選項上標 ✓／✗，並唸出單字。
 - **中→英**：看中文意思和挖空的英文例句，從四個英文單字選一個。作答前點卡片或例句不會唸（會洩漏答案）。
@@ -44,8 +44,8 @@ python scripts/make_audio.py          # 只產生還沒有的；改了例句要�
 
 ## 單字資料
 
-- `data/source/`：官方 CSV（NGSL 1.2、TSL 1.2、BSL 1.2 的 stats 版，從 https://www.newgeneralservicelist.com 下載）。
-- `data/ngsl.txt`、`data/tsl.txt`、`data/bsl.txt`：`scripts/make_lists.py` 整理出的乾淨清單（照頻率排名，修正 Excel 把 true／false 變成 TRUE／FALSE、TSL 的 Latin-1 編碼）。
+- `data/source/`：官方 CSV（NGSL 1.2、TSL 1.2、BSL 1.2、NAWL 1.2 的 stats 版，從 https://www.newgeneralservicelist.com 下載）。
+- `data/ngsl.txt`、`data/tsl.txt`、`data/bsl.txt`、`data/nawl.txt`：`scripts/make_lists.py` 整理出的乾淨清單（照頻率排名，修正 Excel 把 true／false 變成 TRUE／FALSE、TSL 的 Latin-1 編碼）。
 - `data/gloss/*.json`：每個字的音標、中文、例句、例句中文（另外整理）。
 - 修改後重新產生網頁用的資料：
 
@@ -55,9 +55,9 @@ python scripts/build_words.py
 
 ## 授權
 
-單字表 NGSL 1.2（Browne, C., Culligan, B., & Phillips, J.）、TSL 1.2 與 BSL 1.2（Browne, C., & Culligan, B.），
+單字表 NGSL 1.2 與 NAWL 1.2（Browne, C., Culligan, B., & Phillips, J.）、TSL 1.2 與 BSL 1.2（Browne, C., & Culligan, B.），
 來源 https://www.newgeneralservicelist.com ，依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授權。
-`data/` 和 `public/words.json` 是由這三份清單衍生，同樣以 CC BY-SA 4.0 釋出。
+`data/` 和 `public/words.json` 是由這四份清單衍生，同樣以 CC BY-SA 4.0 釋出。
 
 ## 紀錄
 

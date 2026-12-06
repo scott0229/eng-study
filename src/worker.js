@@ -15,7 +15,7 @@ const SHARED_ID = "shared";
 // 單字：英文字母開頭，可含空白、連字號、撇號、重音字母（ice cream、e-book、o'clock、résumé）
 const WORD_KEY = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' .\-]{0,31}$/;
 const MAX_BODY = 1024 * 1024;
-const MAX_KEYS = 6000;                                  // NGSL 2809 + TSL 1250 + BSL 新字 1169 = 5228，留餘裕
+const MAX_KEYS = 8000;                                  // NGSL＋TSL＋BSL＋NAWL 不重複共 5620 字，留餘裕
 const MAX_COUNT = 1_000_000;
 
 export default {

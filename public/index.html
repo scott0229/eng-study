@@ -401,8 +401,8 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="filters-head">
       <div class="presets">
         <button data-exam="toeic" aria-pressed="true" title="多益：NGSL ＋ TSL ＋ BSL">備考多益</button>
-        <button data-exam="toefl" aria-pressed="false" title="托福：目前先用 NGSL">備考托福</button>
-        <button data-exam="ielts" aria-pressed="false" title="雅思：目前先用 NGSL">備考雅思</button>
+        <button data-exam="toefl" aria-pressed="false" title="托福：NGSL ＋ NAWL">備考托福</button>
+        <button data-exam="ielts" aria-pressed="false" title="雅思：NGSL ＋ NAWL">備考雅思</button>
         <button data-preset="weak" title="只練下面「加強複習」清單裡的字">加強複習<span class="cnt" id="weak-cnt">0</span></button>
       </div>
     </div>
@@ -410,6 +410,7 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="setchip" data-set="ngsl" aria-pressed="true" title="New General Service List 1.2：一般英文最常用的 2809 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NGSL<span class="cnt">2809</span></button>
       <button class="setchip" data-set="tsl" aria-pressed="true" title="TOEIC Service List 1.2：多益常考、NGSL 沒有的 1250 字（Browne &amp; Culligan，CC BY-SA 4.0）">TSL<span class="cnt">1250</span></button>
       <button class="setchip" data-set="bsl" aria-pressed="true" title="Business Service List 1.2：商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL（Browne &amp; Culligan，CC BY-SA 4.0）">BSL<span class="cnt">1744</span></button>
+      <button class="setchip" data-set="nawl" aria-pressed="false" title="New Academic Word List 1.2：學術文章常用、NGSL 沒有的 957 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NAWL<span class="cnt">957</span></button>
     </div>
   </section>
 
@@ -490,14 +491,14 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 資料：public/words.json（scripts/build_words.py 產生） ----------
      每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。 */
-  var LIST_IDS = ["ngsl","tsl","bsl"];
-  var LISTS = {ngsl:[], tsl:[], bsl:[]};
-  var LIST_NAME = {ngsl:"NGSL", tsl:"TSL", bsl:"BSL", all:"全部"};
-  // 第一排的考試＝一組單字集（托福、雅思目前只有 NGSL，之後加學術字表再補）
-  var EXAMS = {toeic:["ngsl","tsl","bsl"], toefl:["ngsl"], ielts:["ngsl"]};
+  var LIST_IDS = ["ngsl","tsl","bsl","nawl"];
+  var LISTS = {ngsl:[], tsl:[], bsl:[], nawl:[]};
+  var LIST_NAME = {ngsl:"NGSL", tsl:"TSL", bsl:"BSL", nawl:"NAWL", all:"全部"};
+  // 第一排的考試＝一組單字集：多益用一般＋多益＋商業字表，托福、雅思用一般＋學術字表
+  var EXAMS = {toeic:["ngsl","tsl","bsl"], toefl:["ngsl","nawl"], ielts:["ngsl","nawl"]};
   var IN_LIST = {};               // 單字 -> {ngsl:true, tsl:true, ...}：這個字在哪些單字集裡
   // TSL 和 BSL 有 575 個字重複：每個字表各有自己的一份（排名不同），熟練度照單字共用
-  var ENTRIES = {ngsl:[], tsl:[], bsl:[], all:[]};   // 字表 -> [{w, ipa, zh, ex, exz, list, rank}]；all＝三個合併、重複的只留一個
+  var ENTRIES = {ngsl:[], tsl:[], bsl:[], nawl:[], all:[]};   // 字表 -> [{w, ipa, zh, ex, exz, list, rank}]；all＝全部合併、重複的只留一個
   var BY_WORD = {};               // 單字 -> 第一個出現的字表裡的那一份
 
   function indexWords(){
@@ -699,8 +700,8 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   // 標題用的名稱：三個都選＝全部，不然把選的串起來
   function setsLabel(){
-    if(state.sets.length === 3) return "全部";
-    return ["ngsl","tsl","bsl"].filter(function(l){ return state.sets.indexOf(l) !== -1; }).map(function(l){ return LIST_NAME[l]; }).join("＋");
+    if(state.sets.length === LIST_IDS.length) return "全部";
+    return LIST_IDS.filter(function(l){ return state.sets.indexOf(l) !== -1; }).map(function(l){ return LIST_NAME[l]; }).join("＋");
   }
   function weakWords(){
     return listWords().filter(function(c){ return inReview(state.marks[c.w]); });
