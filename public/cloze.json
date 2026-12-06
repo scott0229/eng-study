@@ -840,6 +840,426 @@
       "zh": "我們的使命是透過開發安全有效的新藥，增進韓國人的健康。",
       "why": "開發新藥是增進健康的「方法」，表示方法、手段用 through（透過），選 through。onto 是「到……上面」；beyond 是「超出」；until 是「直到」，意思都不對。",
       "point": "介系詞——through 表示方法（透過）"
+    },
+    {
+      "id": "s061",
+      "q": "Ms. Moore noted that the company ------- valued every team member's contribution to the project.",
+      "opts": [
+        "equal",
+        "equally",
+        "equaling",
+        "equaled"
+      ],
+      "a": 1,
+      "zh": "摩爾女士指出，公司同樣重視每一位團隊成員對這個專案的貢獻。",
+      "why": "空格在主詞 the company 和動詞 valued 中間，要放副詞修飾動詞，選 equally（同樣地、平等地）。equal 是形容詞或動詞；equaling 是分詞；equaled 是過去式，句子已經有動詞 valued 了。",
+      "point": "詞性——主詞和動詞中間用副詞"
+    },
+    {
+      "id": "s062",
+      "q": "The results of the survey revealed that ------- were not happy with the level of service they had received from Hum Bug Deliveries.",
+      "opts": [
+        "consume",
+        "consumption",
+        "consumer",
+        "consumers"
+      ],
+      "a": 3,
+      "zh": "調查結果顯示，消費者對 Hum Bug Deliveries 提供的服務水準並不滿意。",
+      "why": "空格是 that 子句的主詞，要放名詞；動詞是 were，後面又用 they 代稱，所以要複數名詞 consumers（消費者）。consume 是動詞；consumption（消費）是不可數名詞，也不會「不滿意」；consumer 是單數。",
+      "point": "詞性——主詞的位置用名詞，動詞 were 搭配複數"
+    },
+    {
+      "id": "s063",
+      "q": "------- a dozen people reported feeling sick from a strong odor at the House Depot outlet, and three of them were taken to the hospital.",
+      "opts": [
+        "Nearing",
+        "Nearer",
+        "Nearly",
+        "Near"
+      ],
+      "a": 2,
+      "zh": "將近十二個人表示在 House Depot 賣場因為聞到強烈的氣味而身體不適，其中三人被送到醫院。",
+      "why": "空格修飾數量 a dozen（十二個），要放副詞，nearly a dozen 是「將近十二個」，選 Nearly。Near 是介系詞或形容詞，意思是「在……附近」；Nearer 是比較級；Nearing 是分詞（接近）。",
+      "point": "詞性——修飾數量要用副詞 nearly（將近）"
+    },
+    {
+      "id": "s064",
+      "q": "The developer was very confident that the new software would be much more effective than the ------- version.",
+      "opts": [
+        "alternative",
+        "previous",
+        "defective",
+        "cheapest"
+      ],
+      "a": 1,
+      "zh": "開發人員很有信心，新軟體會比前一個版本有效得多。",
+      "why": "句子在比較「新軟體」和另一個版本，跟 new 相對的是 previous（先前的），the previous version 是「前一個版本」，選 previous。alternative（替代的）、defective（有瑕疵的）、cheapest（最便宜的）跟 new 的對比不合。",
+      "point": "單字——previous version（前一個版本）"
+    },
+    {
+      "id": "s065",
+      "q": "The widely popular café, Babe's Coffee, announced it will soon open a new ------- downtown on Green Avenue.",
+      "opts": [
+        "budget",
+        "location",
+        "employee",
+        "schedule"
+      ],
+      "a": 1,
+      "zh": "廣受歡迎的咖啡店 Babe's Coffee 宣布，即將在市中心的 Green Avenue 開設新的分店。",
+      "why": "咖啡店要在市中心「開」的是新的店面，location 在這裡是「分店、據點」，open a new location 是常見說法，選 location。budget（預算）、employee（員工）、schedule（時程）都不是可以「開」在某個地點的東西。",
+      "point": "單字——open a new location（開新的分店）"
+    },
+    {
+      "id": "s066",
+      "q": "The Hazel Garden Center launched a new marketing campaign that was designed ------- revenues.",
+      "opts": [
+        "increases",
+        "to increase",
+        "increasingly",
+        "will increase"
+      ],
+      "a": 1,
+      "zh": "Hazel 園藝中心推出了一項新的行銷活動，目的是增加營收。",
+      "why": "be designed to + 原形動詞是「設計來……、目的是……」，選 to increase。increases 和 will increase 是動詞，前面已經有 was designed，不能再接；increasingly 是副詞，放進去後面的 revenues 就接不上了。",
+      "point": "不定詞——be designed to + 原形動詞"
+    },
+    {
+      "id": "s067",
+      "q": "As an acknowledgment for the successful completion of the internship, Mr. Phillips wrote letters of ------- for the interns.",
+      "opts": [
+        "recommends",
+        "recommended",
+        "recommending",
+        "recommendation"
+      ],
+      "a": 3,
+      "zh": "為了肯定實習生順利完成實習，菲利普斯先生替他們寫了推薦信。",
+      "why": "介系詞 of 後面要接名詞，a letter of recommendation 是「推薦信」，選 recommendation。recommends 是動詞、recommended 是過去式或過去分詞；recommending 是動名詞，但推薦信的固定說法是 letter of recommendation。",
+      "point": "詞性——介系詞 of 後面接名詞"
+    },
+    {
+      "id": "s068",
+      "q": "The construction of 50 houses by a private investor in the West Vancouver region has been halted ------- a lack of funding.",
+      "opts": [
+        "as many as",
+        "even so",
+        "as of",
+        "due to"
+      ],
+      "a": 3,
+      "zh": "一位私人投資者在西溫哥華地區興建 50 棟房屋的工程，因為資金不足而停工。",
+      "why": "資金不足是停工的原因，due to + 名詞是「因為、由於」，選 due to。as many as 是「多達」，後面接數字；even so 是副詞（即使如此）；as of 是「從……起」，後面接日期。",
+      "point": "介系詞——due to + 名詞（因為）"
+    },
+    {
+      "id": "s069",
+      "q": "Teahouse International is proud to have been serving the community for ------- fifteen years.",
+      "opts": [
+        "over",
+        "none",
+        "more",
+        "every"
+      ],
+      "a": 0,
+      "zh": "Teahouse International 很榮幸已經為社區服務超過十五年。",
+      "why": "over + 數字是「超過」，for over fifteen years 是「超過十五年」，選 over。more 要說 more than fifteen years；none（沒有一個）、every（每一）放在 fifteen years 前面意思不通。",
+      "point": "單字——over + 數字（超過）"
+    },
+    {
+      "id": "s070",
+      "q": "The new CEO introduced demanding new sales targets, but the majority of the team believed they were -------.",
+      "opts": [
+        "attains",
+        "attaining",
+        "attainable",
+        "attainably"
+      ],
+      "a": 2,
+      "zh": "新任執行長訂出了很高的新業績目標，但團隊裡大多數的人相信這些目標是可以達成的。",
+      "why": "空格在 be 動詞 were 後面當補語，說明 they（業績目標）怎麼樣，要用形容詞 attainable（可以達成的）。attains 是動詞；attaining 是分詞，目標不會自己去「達成」；attainably 是副詞。",
+      "point": "詞性——be 動詞後面用形容詞"
+    },
+    {
+      "id": "s071",
+      "q": "The newly revised employee rules and regulations will be ------- display throughout the facility.",
+      "opts": [
+        "in",
+        "on",
+        "at",
+        "between"
+      ],
+      "a": 1,
+      "zh": "新修訂的員工規章將張貼在整個設施的各處。",
+      "why": "on display 是固定片語，意思是「展示中、陳列出來」，選 on。in、at、between 都不跟 display 這樣搭配。",
+      "point": "片語——on display（展示、張貼出來）"
+    },
+    {
+      "id": "s072",
+      "q": "------- employee at NLC plays an important role in achieving our business objectives.",
+      "opts": [
+        "Just",
+        "For",
+        "Other",
+        "Every"
+      ],
+      "a": 3,
+      "zh": "NLC 的每一位員工在達成我們的營運目標上都扮演重要的角色。",
+      "why": "空格後面是單數名詞 employee，動詞 plays 也是單數，要用 Every（每一個）。Other 後面要接複數名詞；Just（只是）是副詞，單數可數名詞 employee 前面還缺冠詞；For 是介系詞，放了句子就沒有主詞。",
+      "point": "限定詞——every + 單數名詞 + 單數動詞"
+    },
+    {
+      "id": "s073",
+      "q": "To ensure your personal well-being, you should take short breaks from your desk -------.",
+      "opts": [
+        "alphabetically",
+        "comparably",
+        "recently",
+        "regularly"
+      ],
+      "a": 3,
+      "zh": "為了維護個人的身心健康，你應該定時離開座位短暫休息。",
+      "why": "為了健康，應該「定期」休息，選 regularly。alphabetically（照字母順序）、comparably（可相比地）意思不合；recently（最近）要搭配過去式或現在完成式，不能跟 should 一起用。",
+      "point": "單字——regularly（定期地）"
+    },
+    {
+      "id": "s074",
+      "q": "The plant quarantine team at Narita Airport will ------- additional measures to curb the spread of the new crop disease.",
+      "opts": [
+        "implement",
+        "implemented",
+        "implementing",
+        "to implement"
+      ],
+      "a": 0,
+      "zh": "成田機場的植物檢疫小組將實施額外的措施，以遏止新的農作物病害擴散。",
+      "why": "助動詞 will 後面要接原形動詞，選 implement（實施）。implemented 是過去式或過去分詞；implementing 是分詞；to implement 是不定詞，都不能直接接在 will 後面。",
+      "point": "詞性——助動詞後面接原形動詞"
+    },
+    {
+      "id": "s075",
+      "q": "During times of economic downturns, India is ------- many tech companies locate their customer support centers.",
+      "opts": [
+        "how",
+        "why",
+        "when",
+        "where"
+      ],
+      "a": 3,
+      "zh": "在經濟不景氣的時候，印度是許多科技公司設置客服中心的地方。",
+      "why": "主詞 India 是地點，空格後面的子句是完整的（locate 已經有受詞），要用 where，意思是「……的地方」。how 是方法、why 是原因、when 是時間，跟地點 India 都不合。",
+      "point": "關係副詞——where 表示地點（＝the place where）"
+    },
+    {
+      "id": "s076",
+      "q": "The overall achievements of the social media marketing team ------- by the number of people following the organization on social channels.",
+      "opts": [
+        "could determine",
+        "can be determined",
+        "to be determined",
+        "is determining"
+      ],
+      "a": 1,
+      "zh": "社群媒體行銷團隊的整體成果，可以用在社群平台上追蹤這個組織的人數來衡量。",
+      "why": "主詞 achievements（成果）是「被衡量」的，後面又有 by，要用被動語態，選 can be determined。could determine 和 is determining 是主動，is 也跟複數主詞不一致；to be determined 是不定詞，不能當句子的動詞。",
+      "point": "語態——被動語態（助動詞 + be + 過去分詞）"
+    },
+    {
+      "id": "s077",
+      "q": "If you would like to apply for the position, it is ------- that you submit your application before the end of the month.",
+      "opts": [
+        "exclusive",
+        "mutual",
+        "crucial",
+        "eligible"
+      ],
+      "a": 2,
+      "zh": "如果你想應徵這個職位，務必要在月底前提交申請。",
+      "why": "it is crucial that… 是「……非常重要」，後面的子句用原形動詞（submit），選 crucial。exclusive（獨家的）、mutual（互相的）意思不合；eligible（有資格的）的主詞要是人，不能用 it is eligible that。",
+      "point": "句型——it is crucial that + 主詞 + 原形動詞"
+    },
+    {
+      "id": "s078",
+      "q": "Although not all of the board members approved the business expansion plan, ------- went ahead on the basis of a majority vote.",
+      "opts": [
+        "he",
+        "it",
+        "we",
+        "they"
+      ],
+      "a": 1,
+      "zh": "雖然不是所有董事都贊成這項業務擴張計畫，計畫還是依照多數決繼續進行。",
+      "why": "go ahead 是「（計畫）照常進行」，進行的是前面的 the business expansion plan，單數的事物用 it 代替，選 it。he、we 在句子裡找不到指的對象；they 會指董事們，但前面才說不是所有董事都贊成，意思不合。",
+      "point": "代名詞——it 代替前面的單數名詞"
+    },
+    {
+      "id": "s079",
+      "q": "Mr. Hoon, the managing director of PHM, Inc., was pleased to hear that the project would be completed much ------- than he had expected.",
+      "opts": [
+        "sooner",
+        "soon",
+        "fewer",
+        "less"
+      ],
+      "a": 0,
+      "zh": "PHM 公司的常務董事胡恩先生很高興聽到，專案會比他預期的早很多完成。",
+      "why": "後面有 than，前面要用比較級；much 用來加強比較級，句意是「比預期早完成」，選 sooner。soon 是原級；fewer、less 是「比較少」，用來比數量，不能修飾 completed。",
+      "point": "比較級——much + 比較級 + than"
+    },
+    {
+      "id": "s080",
+      "q": "For every one hundred dollars ------- in our store this weekend, Woolsmith, Inc. will donate five cents to local charities.",
+      "opts": [
+        "credited",
+        "cashed",
+        "paid",
+        "spent"
+      ],
+      "a": 3,
+      "zh": "這個週末在本店每消費一百美元，Woolsmith 公司就會捐五分錢給當地的慈善機構。",
+      "why": "空格的過去分詞修飾前面的 one hundred dollars，「在店裡花掉的錢」用 spent，選 spent。paid 的搭配是 pay for + 東西，不說 paid in our store；credited（記入帳戶）、cashed（兌現）意思不合。",
+      "point": "單字——spend + 金額 + in + 地方（在……消費）"
+    },
+    {
+      "id": "s081",
+      "q": "IPM, Inc. will be working in collaboration with H&M Limited, which has considerable ------- in this field.",
+      "opts": [
+        "expert",
+        "expertise",
+        "expertizing",
+        "expertized"
+      ],
+      "a": 1,
+      "zh": "IPM 公司將與 H&M Limited 合作，後者在這個領域擁有相當豐富的專業知識。",
+      "why": "空格在形容詞 considerable 後面，又是 has 的受詞，要放名詞。considerable 修飾不可數名詞，選 expertise（專業知識）。expert 是可數名詞（專家），單數前面要有冠詞；expertizing、expertized 是動詞的變化形。",
+      "point": "詞性——形容詞後面接名詞"
+    },
+    {
+      "id": "s082",
+      "q": "Members of Ms. Darlington's team appreciated her ------- and honest management approach.",
+      "opts": [
+        "opening",
+        "openly",
+        "open",
+        "opened"
+      ],
+      "a": 2,
+      "zh": "達林頓女士團隊的成員很欣賞她開明又誠實的管理方式。",
+      "why": "and 前後要對等，後面是形容詞 honest，空格也要放形容詞，一起修飾 management approach，選 open（開放的、坦率的）。openly 是副詞；opening 是名詞（開幕；職缺）；opened 是「被打開的」，意思不對。",
+      "point": "詞性——and 連接兩個形容詞"
+    },
+    {
+      "id": "s083",
+      "q": "Unless the division needs to ------- the vacancy immediately, a replacement will not be hired until January next year.",
+      "opts": [
+        "fill",
+        "check",
+        "customize",
+        "renovate"
+      ],
+      "a": 0,
+      "zh": "除非部門需要立刻補上這個職缺，否則要到明年一月才會聘用接替的人。",
+      "why": "fill a vacancy 是「補上職缺」的固定搭配，選 fill。check（檢查）、customize（客製化）、renovate（整修）都不跟 vacancy 搭配。",
+      "point": "單字搭配——fill a vacancy（補上職缺）"
+    },
+    {
+      "id": "s084",
+      "q": "According to the Asia Real Estate report, Fukuoka is ------- the most attractive Asian cities for real estate investment and development.",
+      "opts": [
+        "among",
+        "within",
+        "one",
+        "similar"
+      ],
+      "a": 0,
+      "zh": "根據 Asia Real Estate 的報告，福岡是亞洲最吸引房地產投資與開發的城市之一。",
+      "why": "be among + the 最高級 + 複數名詞，意思是「是最……的其中之一」，選 among。one 要說 one of the most…，少了 of；within 是「在……範圍內」；similar 後面要接 to。",
+      "point": "介系詞——among + the 最高級 + 複數名詞（……之一）"
+    },
+    {
+      "id": "s085",
+      "q": "Tim Anderson will no longer be a member of the board, ------- immediately.",
+      "opts": [
+        "reliant",
+        "forceful",
+        "capable",
+        "effective"
+      ],
+      "a": 3,
+      "zh": "提姆・安德森不再擔任董事會成員，即刻生效。",
+      "why": "effective immediately 是公告常用的說法，意思是「即刻生效」，選 effective。reliant（依賴的）、forceful（強而有力的）、capable（有能力的）都不跟 immediately 這樣搭配。",
+      "point": "片語——effective immediately（即刻生效）"
+    },
+    {
+      "id": "s086",
+      "q": "Only applicants who ------- their application forms can now proceed to the interview process.",
+      "opts": [
+        "completes",
+        "be completed",
+        "have completed",
+        "have been completed"
+      ],
+      "a": 2,
+      "zh": "只有已經填完申請表的應徵者，現在可以進入面試階段。",
+      "why": "關係代名詞 who 指的是複數的 applicants，應徵者是主動「填完」表格，後面又有受詞 their application forms，要用主動的 have completed。completes 是單數動詞；be completed、have been completed 是被動，後面不能再接受詞。",
+      "point": "語態與主詞動詞一致——關係子句用主動的現在完成式"
+    },
+    {
+      "id": "s087",
+      "q": "Kim Legend, ------- performance in the musical Shadow Eyes attracted critical acclaim, is planning to retire next month.",
+      "opts": [
+        "whose",
+        "which",
+        "who",
+        "what"
+      ],
+      "a": 0,
+      "zh": "在音樂劇 Shadow Eyes 裡的演出廣受好評的 Kim Legend，計畫下個月退休。",
+      "why": "空格後面是名詞 performance，意思是「Kim Legend 的演出」，要用所有格關係代名詞 whose。which、who 後面不能直接接名詞當主詞；what 不能接在先行詞後面。",
+      "point": "關係代名詞——whose + 名詞（……的）"
+    },
+    {
+      "id": "s088",
+      "q": "The seminar room's seating capacity is ------- forty, so Professor Lim's presentation should be delivered in the auditorium.",
+      "opts": [
+        "much",
+        "only",
+        "very",
+        "then"
+      ],
+      "a": 1,
+      "zh": "研討室只能容納四十人，所以林教授的演講應該改在禮堂舉行。",
+      "why": "後面說要改到禮堂，表示研討室「只」坐得下四十人，only 可以放在數字前面，選 only。much、very 不能直接修飾數字；then（然後）意思不通。",
+      "point": "單字——only + 數字（只有）"
+    },
+    {
+      "id": "s089",
+      "q": "Job Network kindly requests that all registered users add their full contact details to their profiles ------- they can be provided with timely updates.",
+      "opts": [
+        "besides",
+        "so that",
+        "therefore",
+        "once"
+      ],
+      "a": 1,
+      "zh": "Job Network 懇請所有註冊的使用者在個人檔案裡填上完整的聯絡資料，這樣才能及時收到最新消息。",
+      "why": "填聯絡資料的目的是能收到最新消息，so that + 子句表示目的（以便、這樣才能），選 so that。besides（此外）、therefore（因此）是副詞，不能連接兩個子句；once 是「一旦」，意思不合。",
+      "point": "連接詞——so that + 子句（以便）"
+    },
+    {
+      "id": "s090",
+      "q": "Following weeks of -------, James Enterprises formally announced that it was going to acquire TSR, Inc. for $4.9 million.",
+      "opts": [
+        "education",
+        "speculation",
+        "performance",
+        "regulation"
+      ],
+      "a": 1,
+      "zh": "經過幾個星期的揣測之後，James Enterprises 正式宣布將以 490 萬美元收購 TSR 公司。",
+      "why": "「正式宣布」之前的幾個星期，外界是在「揣測」收購的消息，weeks of speculation 是常見說法，選 speculation。education（教育）、performance（表現）、regulation（法規）意思都不合。",
+      "point": "單字——speculation（揣測、傳聞）"
     }
   ]
 }
