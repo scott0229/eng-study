@@ -164,6 +164,7 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.setchip:hover{color:var(--ink)}}
 .setchip[aria-pressed="true"]{background:var(--matcha-wash);color:var(--ink)}   /* 第二排用綠色，跟第一排的藍色分開 */
 .setchip,.setchip .cnt{font-weight:400}   /* 第二排不用粗體 */
+.setchip .band{text-decoration:underline;text-underline-offset:3px}   /* 分數段的級距加底線 */
 
 
 /* ---- 字卡 ---- */
@@ -415,19 +416,19 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="setchip" data-set="b2" data-group="cefr" aria-pressed="false" title="CEFR B2：2417 字（CEFR-J Wordlist 1.5）">B2<span class="cnt">2,417</span></button>
       <button class="setchip" data-set="c1" data-group="cefr" aria-pressed="false" title="CEFR C1：913 字（Octanove Vocabulary Profile 1.0）">C1<span class="cnt">913</span></button>
       <button class="setchip" data-set="c2" data-group="cefr" aria-pressed="false" title="CEFR C2：875 字（Octanove Vocabulary Profile 1.0）">C2<span class="cnt">875</span></button>
-      <button class="setchip" data-set="x120" data-group="toeic" aria-pressed="false" title="多益 545 分以下：CEFR A1–A2，2293 字">545<span class="cnt">2,293</span></button>
-      <button class="setchip" data-set="x550" data-group="toeic" aria-pressed="false" title="多益 550–780 分：CEFR B1，2139 字">550–780<span class="cnt">2,139</span></button>
-      <button class="setchip" data-set="x785" data-group="toeic" aria-pressed="false" title="多益 785–940 分：CEFR B2，2417 字">785–940<span class="cnt">2,417</span></button>
-      <button class="setchip" data-set="x945" data-group="toeic" aria-pressed="false" title="多益 945 分以上：CEFR C1，913 字">945 以上<span class="cnt">913</span></button>
-      <button class="setchip" data-set="t10" data-group="toefl" aria-pressed="false" title="托福 2.5 分以下：CEFR A1–A2，2293 字（舊制 0–120 約 0–43 分）">2.5<span class="cnt">2,293</span></button>
-      <button class="setchip" data-set="t30" data-group="toefl" aria-pressed="false" title="托福 3–3.5 分：CEFR B1，2139 字（舊制 0–120 約 44–71 分）">3–3.5<span class="cnt">2,139</span></button>
-      <button class="setchip" data-set="t40" data-group="toefl" aria-pressed="false" title="托福 4–4.5 分：CEFR B2，2417 字（舊制 0–120 約 72–94 分）">4–4.5<span class="cnt">2,417</span></button>
-      <button class="setchip" data-set="t50" data-group="toefl" aria-pressed="false" title="托福 5–5.5 分：CEFR C1，913 字（舊制 0–120 約 95–113 分）">5–5.5<span class="cnt">913</span></button>
-      <button class="setchip" data-set="t60" data-group="toefl" aria-pressed="false" title="托福 6 分：CEFR C2，875 字（舊制 0–120 約 114–120 分）">6 以上<span class="cnt">875</span></button>
-      <button class="setchip" data-set="i40" data-group="ielts" aria-pressed="false" title="雅思 4.0–5.0：CEFR A1–B1，4432 字">4.0–5.0<span class="cnt">4,432</span></button>
-      <button class="setchip" data-set="i55" data-group="ielts" aria-pressed="false" title="雅思 5.5–6.5：CEFR B2，2417 字">5.5–6.5<span class="cnt">2,417</span></button>
-      <button class="setchip" data-set="i70" data-group="ielts" aria-pressed="false" title="雅思 7.0–8.0：CEFR C1，913 字">7.0–8.0<span class="cnt">913</span></button>
-      <button class="setchip" data-set="i85" data-group="ielts" aria-pressed="false" title="雅思 8.5 以上：CEFR C2，875 字">8.5 以上<span class="cnt">875</span></button>
+      <button class="setchip" data-set="x120" data-group="toeic" aria-pressed="false" title="多益 545 分以下：CEFR A1–A2，2293 字"><span class="band">545</span><span class="cnt">2,293</span></button>
+      <button class="setchip" data-set="x550" data-group="toeic" aria-pressed="false" title="多益 550–780 分：CEFR B1，2139 字"><span class="band">550–780</span><span class="cnt">2,139</span></button>
+      <button class="setchip" data-set="x785" data-group="toeic" aria-pressed="false" title="多益 785–940 分：CEFR B2，2417 字"><span class="band">785–940</span><span class="cnt">2,417</span></button>
+      <button class="setchip" data-set="x945" data-group="toeic" aria-pressed="false" title="多益 945 分以上：CEFR C1，913 字"><span class="band">945 以上</span><span class="cnt">913</span></button>
+      <button class="setchip" data-set="t10" data-group="toefl" aria-pressed="false" title="托福 2.5 分以下：CEFR A1–A2，2293 字（舊制 0–120 約 0–43 分）"><span class="band">2.5</span><span class="cnt">2,293</span></button>
+      <button class="setchip" data-set="t30" data-group="toefl" aria-pressed="false" title="托福 3–3.5 分：CEFR B1，2139 字（舊制 0–120 約 44–71 分）"><span class="band">3–3.5</span><span class="cnt">2,139</span></button>
+      <button class="setchip" data-set="t40" data-group="toefl" aria-pressed="false" title="托福 4–4.5 分：CEFR B2，2417 字（舊制 0–120 約 72–94 分）"><span class="band">4–4.5</span><span class="cnt">2,417</span></button>
+      <button class="setchip" data-set="t50" data-group="toefl" aria-pressed="false" title="托福 5–5.5 分：CEFR C1，913 字（舊制 0–120 約 95–113 分）"><span class="band">5–5.5</span><span class="cnt">913</span></button>
+      <button class="setchip" data-set="t60" data-group="toefl" aria-pressed="false" title="托福 6 分：CEFR C2，875 字（舊制 0–120 約 114–120 分）"><span class="band">6 以上</span><span class="cnt">875</span></button>
+      <button class="setchip" data-set="i40" data-group="ielts" aria-pressed="false" title="雅思 4.0–5.0：CEFR A1–B1，4432 字"><span class="band">4.0–5.0</span><span class="cnt">4,432</span></button>
+      <button class="setchip" data-set="i55" data-group="ielts" aria-pressed="false" title="雅思 5.5–6.5：CEFR B2，2417 字"><span class="band">5.5–6.5</span><span class="cnt">2,417</span></button>
+      <button class="setchip" data-set="i70" data-group="ielts" aria-pressed="false" title="雅思 7.0–8.0：CEFR C1，913 字"><span class="band">7.0–8.0</span><span class="cnt">913</span></button>
+      <button class="setchip" data-set="i85" data-group="ielts" aria-pressed="false" title="雅思 8.5 以上：CEFR C2，875 字"><span class="band">8.5 以上</span><span class="cnt">875</span></button>
       <button class="setchip weakchip" data-preset="weak" aria-pressed="false" title="只練這個考試的「加強複習」清單">加強複習<span class="cnt" id="weak-cnt">0</span></button>
     </div>
   </section>
