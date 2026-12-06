@@ -121,6 +121,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 測驗結果：✗ 答錯 / ✓ 答對 */
 .count-x{color:var(--shu);font-weight:700}
 .count-v{color:var(--matcha);font-weight:700}
+.count-rate{margin-left:.6em}   /* 正確率＝答對 ÷（答對＋答錯） */
 
 /* 設定按鈕（三個直立的點）：第一排最右邊 */
 .gear{
@@ -472,10 +473,11 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="choices" id="choices" hidden></div>
     <div class="explain" id="explain" hidden></div>
 
-    <button class="soundbtn" id="reset-count" type="button" title="答錯次數／答對次數，點一下可歸零">
+    <button class="soundbtn" id="reset-count" type="button" title="答錯次數／答對次數／正確率，點一下可歸零">
       <span class="count-x">&#x2717;&#xFE0E;</span><span class="count-val" id="count-wrong">0</span>
       /
       <span class="count-v">&#x2713;&#xFE0E;</span><span class="count-val" id="count-right">0</span>
+      <span class="count-rate" id="count-rate" hidden>正確率 <span class="count-val" id="count-rate-val">0%</span></span>
     </button>
     <div class="answer" id="answer"></div>
   </section>
@@ -808,13 +810,45 @@ header{display:flex;flex-direction:column;gap:14px}
     state.queue = bag;
   }
 
-  /* ---------- 上一題：看之前答過的題目 ----------
-     每答完一題、換下一題時，把那一題（題目、選項、選了哪個）存進 past。
+  /* ---------- 上一題：看之前出過的題目 ----------
+     換下一題時，把那一題（題目、選項、選了哪個）存進 past；按 > 跳過沒答的也存，往回看時直接標出正確答案。
      按 < 往回看（只能看，不能重答），按 > 往後；回到最後就接回原本正在做的那一題。
+     紀錄存在 sessionStorage，重新整理（包括有新版本時的自動更新）後還能往回看。
      換字表、換模式、切加強複習時清空，因為舊題目的選項樣式跟新模式不一樣。 */
-  var past = [], histPos = -1, liveSnap = null, HIST_MAX = 50;
+  var past = [], histPos = -1, liveSnap = null, HIST_MAX = 200, histSkip = false;
+  var HKEY = "eng-history-v1";
 
   function snap(){ return {current:state.current, choices:state.choices, picked:state.picked, revealed:state.revealed}; }
+  function pushPast(){
+    var sn = snap();
+    if(!sn.revealed){ sn.revealed = true; sn.picked = null; }   // 跳過沒答的：往回看時標出正確答案
+    past.push(sn);
+    if(past.length > HIST_MAX) past.shift();
+    saveHist();
+  }
+  function saveHist(){
+    try{
+      sessionStorage.setItem(HKEY, JSON.stringify({mode:state.mode, items:past.map(function(sn){
+        return {c:sn.current.cloze ? "q:" + sn.current.id : sn.current.w, ch:sn.choices.map(function(x){ return x.w; }), p:sn.picked};
+      })}));
+    }catch(e){}
+  }
+  function loadHist(){                   // 單字和克漏字都載入之後呼叫
+    try{
+      var d = JSON.parse(sessionStorage.getItem(HKEY) || "null");
+      if(!d || d.mode !== state.mode || !Array.isArray(d.items)) return;
+      var byId = {};
+      CLOZE.forEach(function(q){ byId["q:" + q.id] = q; });
+      past = d.items.map(function(it){
+        var cur = byId[it.c] || BY_WORD[it.c];
+        if(!cur) return null;
+        var ch = cur.cloze ? cur.opts.map(function(t){ return {w:t}; })
+          : (it.ch || []).map(function(w){ return BY_WORD[w]; });
+        if(!ch.length || ch.some(function(x){ return !x; })) return null;
+        return {current:cur, choices:ch, picked:it.p || null, revealed:true};
+      }).filter(Boolean).slice(-HIST_MAX);
+    }catch(e){ past = []; }
+  }
   function applySnap(sn){
     state.current = sn.current; state.choices = sn.choices; state.picked = sn.picked; state.revealed = sn.revealed;
     state.showZh = false;
@@ -823,7 +857,9 @@ header{display:flex;flex-direction:column;gap:14px}
   function clearHistory(){
     if(histPos !== -1 && liveSnap) applySnap(liveSnap);
     past = []; histPos = -1; liveSnap = null;
-    state.revealed = false;              // 接下來的 nextCard 不要把舊題目存進新的紀錄
+    state.revealed = false;
+    histSkip = true;                     // 接下來的 nextCard 不要把舊題目存進新的紀錄
+    saveHist();
   }
   function goBack(){
     if(!past.length || histPos === 0) return;
@@ -842,12 +878,10 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   function nextCard(){
-    if(updateReady){ location.reload(); return; }   // 有新版本：趁換下一張時更新
     clearTimeout(quizTimer);
-    if(histPos === -1 && state.current && state.revealed){
-      past.push(snap());
-      if(past.length > HIST_MAX) past.shift();
-    }
+    if(histPos === -1 && state.current && !histSkip) pushPast();   // 答過的、跳過的都存
+    histSkip = false;
+    if(updateReady){ location.reload(); return; }   // 有新版本：趁換下一張時更新（紀錄已經存進 sessionStorage）
     if(!state.queue.length) refill();
     state.current = state.queue.shift() || null;
     state.revealed = false;
@@ -939,7 +973,7 @@ header{display:flex;flex-direction:column;gap:14px}
     weakCnt:$("weak-cnt"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"),
-    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right")
+    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val")
   };
 
   // 中文解釋："n. 發票；請款單 v. 開發票給" → 詞性用斜體小字標出來
@@ -1131,8 +1165,11 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
-    el.countWrong.textContent = state.wrong - state.wrongBase;
-    el.countRight.textContent = state.right - state.rightBase;
+    var nW = state.wrong - state.wrongBase, nR = state.right - state.rightBase;
+    el.countWrong.textContent = nW;
+    el.countRight.textContent = nR;
+    el.countRate.hidden = !(nW + nR);                 // 還沒作答時不顯示正確率
+    if(nW + nR) el.countRateVal.textContent = Math.round(nR / (nW + nR) * 100) + "%";
   }
 
   // 只列目前字表的字，最近加進來的排最上面。沒有加入時間的舊紀錄排在後面，照答錯多、答對少、字表順序排
@@ -1206,7 +1243,7 @@ header{display:flex;flex-direction:column;gap:14px}
   // 直接跳到某一題克漏字（從加強複習清單點進來）
   function jumpToCloze(q){
     if(histPos !== -1){ histPos = -1; liveSnap = null; }   // 正在看舊題目時，直接跳出來
-    else if(state.current && state.revealed){ past.push(snap()); if(past.length > HIST_MAX) past.shift(); }
+    else if(state.current) pushPast();
     clearTimeout(quizTimer);
     state.current = q; state.revealed = false; state.picked = null; state.showZh = false;
     state.choices = q.opts.map(function(t){ return {w:t}; });
@@ -1598,6 +1635,7 @@ header{display:flex;flex-direction:column;gap:14px}
       sp.textContent = fmt(Object.keys(seen).length);
     });
     refill();
+    loadHist();                           // 重新整理前看過的題目，按 < 還看得到
     nextCard();
     syncNow();
   }).catch(function(){
