@@ -1568,10 +1568,10 @@ header{display:flex;flex-direction:column;gap:14px}
     LIST_IDS.forEach(function(l){ LISTS[l] = d.lists[l] || []; });
     indexWords();
     listCache.key = null;                 // 單字還沒載入前算過一次（空的），載入後要重算
-    // 第一排固定顯示每個考試的總字數（它那一組單字集合起來、重複的只算一次），不跟著第二排變動
+    // 第一排固定顯示總字數：第二排那一組單字集全部選起來的字數（重複的只算一次），不管第二排實際選了哪些
     Array.prototype.forEach.call(document.querySelectorAll("[data-exam-cnt]"), function(sp){
       var seen = {};
-      EXAMS[sp.dataset.examCnt].forEach(function(l){ ENTRIES[l].forEach(function(c){ seen[c.w] = true; }); });
+      GROUP_SETS[EXAM_GROUP[sp.dataset.examCnt]].forEach(function(l){ ENTRIES[l].forEach(function(c){ seen[c.w] = true; }); });
       sp.textContent = fmt(Object.keys(seen).length);
     });
     refill();
