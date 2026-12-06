@@ -246,6 +246,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 克漏字：題目句子放在卡片中間，空格作答後填入正確答案；解析放在選項下面 */
 .cq{font-family:var(--f-word);font-size:1.25rem;line-height:1.6;color:var(--ink);text-align:left;max-width:36ch}
 .cq .fill{color:var(--ai);font-weight:600}
+.cq .qn{color:var(--ink-faint);margin-right:.4em}   /* 題目編號：28. */
 .card.is-cloze{min-height:220px}                 /* 克漏字只有一句題目，卡片矮一點 */
 .card.is-cloze .card-main{min-height:0}
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
@@ -317,7 +318,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-item .wn,.weak-item .wy{font-size:.7rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;flex:none}
 .weak-item .wn{color:var(--shu)}
 .weak-item .wy{color:var(--matcha)}
-.weak-item .aq{flex:1;min-width:0;font-family:var(--f-word);font-size:.98rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 克漏字：題目句子 */
+.all-item .aq{flex:1;min-width:0;font-family:var(--f-word);font-size:.98rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 克漏字：題目句子（加強複習和題目表都用） */
+.all-list.qlist{grid-template-columns:minmax(0,1fr)}   /* 題目表：一列一題，不分欄 */
 /* 加強複習往左滑：字列（.wrow）往左移，露出後面紅色的「刪除」；點一列其他地方是發音 */
 .all-item.weak-item{position:relative;display:block;padding:0;overflow:hidden}   /* 要蓋過後面 .all-item 的 flex 和 padding */
 .all-item.weak-item:active{opacity:1}
@@ -1141,6 +1143,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardPrev.disabled = !past.length || histPos === 0;
     el.cq.hidden = false;
     el.cq.textContent = "";
+    var qn = document.createElement("span"); qn.className = "qn"; qn.textContent = c.no + ".";   // 題目編號
+    el.cq.appendChild(qn);
     var parts = c.q.split("-------");
     el.cq.appendChild(document.createTextNode(parts[0]));
     var b = document.createElement("span");
@@ -1202,7 +1206,7 @@ header{display:flex;flex-direction:column;gap:14px}
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
       b.hidden = state.mode === "cloze" || b.dataset.group !== EXAM_GROUP[state.exam];
     });
-    el.allSection.hidden = state.mode === "cloze";     // 單字表跟克漏字無關；加強複習清單在克漏字會列出題目
+    el.allSection.hidden = state.mode === "cloze" && !CLOZE.length;   // 克漏字：這一區換成題目表（列出全部題目），沒有題目就收起來
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
@@ -1265,7 +1269,7 @@ header{display:flex;flex-direction:column;gap:14px}
     list.forEach(function(it, i){
       var li = document.createElement("li");
       li.className = "all-item weak-item"; li.dataset.qid = it.q.id; li.title = "點一下練這題";
-      var no = document.createElement("span"); no.className = "an"; no.textContent = (i + 1) + ".";
+      var no = document.createElement("span"); no.className = "an"; no.textContent = it.q.no + ".";   // 題目編號，跟卡片和題目表一樣
       var t = document.createElement("span"); t.className = "aq"; t.textContent = it.q.q.replace("-------", "____");
       var n = document.createElement("span"); n.className = "wn"; n.textContent = "✗︎ " + it.w;
       var y = document.createElement("span"); y.className = "wy"; y.textContent = "✓︎ " + it.r;
@@ -1292,8 +1296,30 @@ header{display:flex;flex-direction:column;gap:14px}
     window.scrollTo({top:0, behavior:"smooth"});
   }
 
+  // 克漏字的題目表：照題目編號列出全部題目，一列一題，句子太長就截斷；點一下跳到那一題
+  function renderAllCloze(){
+    el.allList.classList.add("qlist");
+    var sig = "cloze|" + CLOZE.map(function(q){ return q.id; }).join(",");
+    if(el.allList.dataset.sig === sig) return;
+    el.allList.dataset.sig = sig;
+    el.allTitle.textContent = "題目表" + (CLOZE.length ? "（" + CLOZE.length + " 題）" : "");
+    var frag = document.createDocumentFragment();
+    CLOZE.forEach(function(q){
+      var li = document.createElement("li");
+      li.className = "all-item"; li.dataset.qid = q.id; li.title = "點一下練這題";
+      var n = document.createElement("span"); n.className = "an"; n.textContent = q.no + ".";
+      var t = document.createElement("span"); t.className = "aq"; t.textContent = q.q.replace("-------", "____");
+      li.appendChild(n); li.appendChild(t);
+      frag.appendChild(li);
+    });
+    el.allList.innerHTML = "";
+    el.allList.appendChild(frag);
+  }
+
   // 單字表：目前字表的全部單字。換字表或熟練度變了才重畫
   function renderAll(){
+    if(state.mode === "cloze"){ renderAllCloze(); return; }
+    el.allList.classList.remove("qlist");
     var ws = listWords();
     var sig = state.exam + "|" + setsKey() + "|" + ws.map(function(c){
       return isKnown(c.w) ? "k" : (inExamReview(c.w) ? "w" : "-");
@@ -1486,7 +1512,13 @@ header{display:flex;flex-direction:column;gap:14px}
 
   el.allList.addEventListener("click", function(e){
     var li = e.target.closest && e.target.closest(".all-item");
-    if(li) speak(li.dataset.word, true);
+    if(!li) return;
+    if(li.dataset.qid){                         // 題目表的列：跳到那一題
+      var q = CLOZE.filter(function(x){ return x.id === li.dataset.qid; })[0];
+      if(q) jumpToCloze(q);
+      return;
+    }
+    speak(li.dataset.word, true);
   });
 
   // 測驗結果：點一下先確認再歸零（記下現在的數字當起點，同步才不會被蓋回去）
@@ -1656,8 +1688,8 @@ header{display:flex;flex-direction:column;gap:14px}
   load();
   render();
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
-    CLOZE = (d && d.items || []).map(function(q){
-      return {cloze:true, id:q.id, q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:q.zh, why:q.why, point:q.point || ""};
+    CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
+      return {cloze:true, id:q.id, no:i + 1, q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:q.zh, why:q.why, point:q.point || ""};
     });
   }).catch(function(){ CLOZE = []; });
   fetch("/words.json").then(function(res){
