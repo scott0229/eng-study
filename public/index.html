@@ -408,14 +408,14 @@ header{display:flex;flex-direction:column;gap:14px}
       </div>
     </div>
     <div class="sets" id="sets">
-      <button class="setchip" data-set="ngsl" data-group="core" aria-pressed="true" title="New General Service List 1.2：一般英文最常用的 2809 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NGSL<span class="cnt">2809</span></button>
-      <button class="setchip" data-set="tsl" data-group="core" aria-pressed="true" title="TOEIC Service List 1.2：多益常考、NGSL 沒有的 1250 字（Browne &amp; Culligan，CC BY-SA 4.0）">TSL<span class="cnt">1250</span></button>
-      <button class="setchip" data-set="bsl" data-group="core" aria-pressed="true" title="Business Service List 1.2：商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL（Browne &amp; Culligan，CC BY-SA 4.0）">BSL<span class="cnt">1744</span></button>
+      <button class="setchip" data-set="ngsl" data-group="core" aria-pressed="true" title="New General Service List 1.2：一般英文最常用的 2809 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NGSL<span class="cnt">2,809</span></button>
+      <button class="setchip" data-set="tsl" data-group="core" aria-pressed="true" title="TOEIC Service List 1.2：多益常考、NGSL 沒有的 1250 字（Browne &amp; Culligan，CC BY-SA 4.0）">TSL<span class="cnt">1,250</span></button>
+      <button class="setchip" data-set="bsl" data-group="core" aria-pressed="true" title="Business Service List 1.2：商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL（Browne &amp; Culligan，CC BY-SA 4.0）">BSL<span class="cnt">1,744</span></button>
       <button class="setchip" data-set="nawl" data-group="core" aria-pressed="false" title="New Academic Word List 1.2：學術文章常用、NGSL 沒有的 957 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NAWL<span class="cnt">957</span></button>
-      <button class="setchip" data-set="a1" data-group="cefr" aria-pressed="false" title="CEFR A1：1054 字（CEFR-J Wordlist 1.5）">A1<span class="cnt">1054</span></button>
-      <button class="setchip" data-set="a2" data-group="cefr" aria-pressed="false" title="CEFR A2：1239 字（CEFR-J Wordlist 1.5）">A2<span class="cnt">1239</span></button>
-      <button class="setchip" data-set="b1" data-group="cefr" aria-pressed="false" title="CEFR B1：2139 字（CEFR-J Wordlist 1.5）">B1<span class="cnt">2139</span></button>
-      <button class="setchip" data-set="b2" data-group="cefr" aria-pressed="false" title="CEFR B2：2417 字（CEFR-J Wordlist 1.5）">B2<span class="cnt">2417</span></button>
+      <button class="setchip" data-set="a1" data-group="cefr" aria-pressed="false" title="CEFR A1：1054 字（CEFR-J Wordlist 1.5）">A1<span class="cnt">1,054</span></button>
+      <button class="setchip" data-set="a2" data-group="cefr" aria-pressed="false" title="CEFR A2：1239 字（CEFR-J Wordlist 1.5）">A2<span class="cnt">1,239</span></button>
+      <button class="setchip" data-set="b1" data-group="cefr" aria-pressed="false" title="CEFR B1：2139 字（CEFR-J Wordlist 1.5）">B1<span class="cnt">2,139</span></button>
+      <button class="setchip" data-set="b2" data-group="cefr" aria-pressed="false" title="CEFR B2：2417 字（CEFR-J Wordlist 1.5）">B2<span class="cnt">2,417</span></button>
       <button class="setchip" data-set="c1" data-group="cefr" aria-pressed="false" title="CEFR C1：913 字（Octanove Vocabulary Profile 1.0）">C1<span class="cnt">913</span></button>
       <button class="setchip" data-set="c2" data-group="cefr" aria-pressed="false" title="CEFR C2：875 字（Octanove Vocabulary Profile 1.0）">C2<span class="cnt">875</span></button>
       <button class="setchip weakchip" data-preset="weak" aria-pressed="false" title="只練這個考試的「加強複習」清單">加強複習<span class="cnt" id="weak-cnt">0</span></button>
@@ -717,6 +717,7 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 牌堆 ---------- */
   // 練習範圍：選了的單字集合起來，照單字集的順序，重複的字只留一個
   var listCache = {key:null, words:[]};
+  function fmt(n){ return Number(n).toLocaleString("en-US"); }   // 數字加千分位：8,637
   function setsKey(){ return state.sets.slice().sort().join("+"); }
   function listWords(){
     var key = setsKey();
@@ -959,9 +960,9 @@ header{display:flex;flex-direction:column;gap:14px}
       b.setAttribute("aria-pressed", state.weak ? "true" : "false");
     });
     // 加強複習的數量＝下面「加強複習」清單裡目前字表的字數
-    el.weakCnt.textContent = state.mode === "cloze"
+    el.weakCnt.textContent = fmt(state.mode === "cloze"
       ? CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); }).length
-      : weakWords().length;
+      : weakWords().length);
   }
 
   function renderCard(){
@@ -1118,7 +1119,7 @@ header{display:flex;flex-direction:column;gap:14px}
     list.sort(function(a,b){ return (b.t - a.t) || (b.w - a.w) || (a.r - b.r) || (a.i - b.i); });
 
     // 標題跟單字表一樣寫出字表和字數：加強複習（全部 4 字）
-    el.weakTitle.textContent = "加強複習" + (list.length ? "（" + EXAM_NAME[state.exam] + " " + list.length + " 字）" : "");
+    el.weakTitle.textContent = "加強複習" + (list.length ? "（" + EXAM_NAME[state.exam] + " " + fmt(list.length) + " 字）" : "");
     el.weakEmpty.hidden = list.length > 0;
     el.weakHint.hidden = !list.length;
     el.weakClear.hidden = !list.length;
@@ -1196,7 +1197,7 @@ header{display:flex;flex-direction:column;gap:14px}
     }).join("");
     if(el.allList.dataset.sig === sig) return;
     el.allList.dataset.sig = sig;
-    el.allTitle.textContent = "單字表" + (ws.length ? "（" + setsLabel() + " " + ws.length + " 字）" : "");
+    el.allTitle.textContent = "單字表" + (ws.length ? "（" + setsLabel() + " " + fmt(ws.length) + " 字）" : "");
     var frag = document.createDocumentFragment();
     ws.forEach(function(c, i){
       var li = document.createElement("li");
@@ -1567,7 +1568,7 @@ header{display:flex;flex-direction:column;gap:14px}
     Array.prototype.forEach.call(document.querySelectorAll("[data-exam-cnt]"), function(sp){
       var seen = {};
       EXAMS[sp.dataset.examCnt].forEach(function(l){ ENTRIES[l].forEach(function(c){ seen[c.w] = true; }); });
-      sp.textContent = Object.keys(seen).length;
+      sp.textContent = fmt(Object.keys(seen).length);
     });                 // 單字還沒載入前算過一次（空的），載入後要重算
     refill();
     nextCard();

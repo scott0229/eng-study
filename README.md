@@ -30,7 +30,7 @@
 網頁播 `public/audio/` 的音檔（Google Cloud Text-to-Speech `en-US-Neural2-F`），所以 iPhone、Android、電腦聽到的都一樣，iPhone 開靜音也聽得到。找不到音檔時才退回瀏覽器內建的英文語音。
 
 - `public/audio/w/`：單字（語速 0.9）
-- `public/audio/s/`：每個字的例句（正常語速）。只出現在 CEFR C1／C2 的字沒有錄例句（網頁會改用瀏覽器語音），因為 Cloudflare 免費方案一個網站最多 20,000 個檔案。
+- `public/audio/s/`：每個字的例句（正常語速）。帳號是 Workers Paid，一個網站最多 100,000 個檔案（免費方案是 20,000）；目前約 19,700 個。
 - 檔名是單字每個字元的 Unicode 碼位，例如 ice cream → `69-63-65-20-63-72-65-61-6d.mp3`。
 
 新增或修改單字、例句後，重新產生缺的音檔：

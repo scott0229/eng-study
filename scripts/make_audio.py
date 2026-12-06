@@ -82,8 +82,9 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", nargs="*", help="只做這幾個字（單字和例句都做）")
-    # Cloudflare 免費方案一個網站最多 20,000 個檔案：只出現在這些字表的字，例句不錄音（網頁會退回瀏覽器語音）
-    ap.add_argument("--no-ex-if-only", default="c1,c2", help="只在這些字表的字不錄例句，逗號分隔；空字串＝全部都錄")
+    # 帳號是 Workers Paid（一個網站最多 100,000 個檔案），所以預設全部都錄。
+    # 檔案數要省的時候可以用 --no-ex-if-only c1,c2：只出現在這些字表的字不錄例句（網頁會退回瀏覽器語音）
+    ap.add_argument("--no-ex-if-only", default="", help="只在這些字表的字不錄例句，逗號分隔；預設空字串＝全部都錄")
     args = ap.parse_args()
 
     key = read_key()
