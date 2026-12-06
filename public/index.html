@@ -512,7 +512,7 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="weak-head">
       <h2 id="weak-title">加強複習</h2>
       <button class="weak-clear" id="weak-clear" type="button" hidden title="把這個清單的字全部刪除">刪除</button>
-      <button class="setchip weakchip" data-preset="weak" type="button" aria-pressed="false" title="只練這個考試的「加強複習」清單，再點一次回到單字集">加強複習<span class="cnt" id="weak-cnt">0</span></button>
+      <button class="setchip weakchip" data-preset="weak" type="button" aria-pressed="false" title="只練這個考試的「加強複習」清單，再點一次回到單字集">加強複習</button>
     </div>
     <ol class="all-list" id="weak-list"></ol>
     <p class="weak-empty" id="weak-empty" hidden>還沒有不熟的字。選錯的字會記在這裡。</p>
@@ -1014,7 +1014,6 @@ header{display:flex;flex-direction:column;gap:14px}
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
-    weakCnt:$("weak-cnt"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val")
@@ -1071,10 +1070,7 @@ header{display:flex;flex-direction:column;gap:14px}
     Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
       b.setAttribute("aria-pressed", state.weak ? "true" : "false");
     });
-    // 加強複習的數量＝下面「加強複習」清單裡目前字表的字數
-    el.weakCnt.textContent = fmt(state.mode === "cloze"
-      ? CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); }).length
-      : weakWords().length);
+    // 按鈕上不顯示數量：左邊的標題已經寫了「加強複習（N 題／N 字）」
   }
 
   function renderCard(){
