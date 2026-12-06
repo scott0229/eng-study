@@ -402,23 +402,23 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="filters" id="filters">
     <div class="filters-head">
       <div class="presets">
-        <button data-exam="toeic" aria-pressed="true" title="多益：NGSL ＋ TSL ＋ BSL">多益<span class="cnt" data-exam-cnt="toeic"></span></button>
+        <button data-exam="toeic" aria-pressed="true" title="多益：照 ETS 官方的聽讀總分和 CEFR 對照分級（120＝A1，225＝A2，550＝B1，785＝B2，945＝C1；多益沒有 C2）">多益<span class="cnt" data-exam-cnt="toeic"></span></button>
         <button data-exam="toefl" aria-pressed="false" title="托福：2026 年 1 月起的 1–6 分制，照 ETS 官方的分數和 CEFR 對照分級（1–1.5＝A1，2–2.5＝A2，3–3.5＝B1，4–4.5＝B2，5–5.5＝C1，6＝C2）">托福</button>
         <button data-exam="ielts" aria-pressed="false" title="雅思：依官方的分數和 CEFR 對照分級（4.0–5.0＝A1–B1，5.5–6.5＝B2，7.0–8.0＝C1，8.5 以上＝C2）">雅思</button>
         <button data-exam="cefr" aria-pressed="false" title="CEFR 分級：A1–B2 用 CEFR-J，C1–C2 用 Octanove">CEFR<span class="cnt" data-exam-cnt="cefr"></span></button>
       </div>
     </div>
     <div class="sets" id="sets">
-      <button class="setchip" data-set="ngsl" data-group="core" aria-pressed="true" title="New General Service List 1.2：一般英文最常用的 2809 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NGSL<span class="cnt">2,809</span></button>
-      <button class="setchip" data-set="tsl" data-group="core" aria-pressed="true" title="TOEIC Service List 1.2：多益常考、NGSL 沒有的 1250 字（Browne &amp; Culligan，CC BY-SA 4.0）">TSL<span class="cnt">1,250</span></button>
-      <button class="setchip" data-set="bsl" data-group="core" aria-pressed="true" title="Business Service List 1.2：商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL（Browne &amp; Culligan，CC BY-SA 4.0）">BSL<span class="cnt">1,744</span></button>
-      <button class="setchip" data-set="nawl" data-group="core" aria-pressed="false" title="New Academic Word List 1.2：學術文章常用、NGSL 沒有的 957 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NAWL<span class="cnt">957</span></button>
       <button class="setchip" data-set="a1" data-group="cefr" aria-pressed="false" title="CEFR A1：1054 字（CEFR-J Wordlist 1.5）">A1<span class="cnt">1,054</span></button>
       <button class="setchip" data-set="a2" data-group="cefr" aria-pressed="false" title="CEFR A2：1239 字（CEFR-J Wordlist 1.5）">A2<span class="cnt">1,239</span></button>
       <button class="setchip" data-set="b1" data-group="cefr" aria-pressed="false" title="CEFR B1：2139 字（CEFR-J Wordlist 1.5）">B1<span class="cnt">2,139</span></button>
       <button class="setchip" data-set="b2" data-group="cefr" aria-pressed="false" title="CEFR B2：2417 字（CEFR-J Wordlist 1.5）">B2<span class="cnt">2,417</span></button>
       <button class="setchip" data-set="c1" data-group="cefr" aria-pressed="false" title="CEFR C1：913 字（Octanove Vocabulary Profile 1.0）">C1<span class="cnt">913</span></button>
       <button class="setchip" data-set="c2" data-group="cefr" aria-pressed="false" title="CEFR C2：875 字（Octanove Vocabulary Profile 1.0）">C2<span class="cnt">875</span></button>
+      <button class="setchip" data-set="x120" data-group="toeic" aria-pressed="false" title="多益 120–545 分：CEFR A1–A2，2293 字">120–545<span class="cnt">2,293</span></button>
+      <button class="setchip" data-set="x550" data-group="toeic" aria-pressed="false" title="多益 550–780 分：CEFR B1，2139 字">550–780<span class="cnt">2,139</span></button>
+      <button class="setchip" data-set="x785" data-group="toeic" aria-pressed="false" title="多益 785–940 分：CEFR B2，2417 字">785–940<span class="cnt">2,417</span></button>
+      <button class="setchip" data-set="x945" data-group="toeic" aria-pressed="false" title="多益 945 分以上：CEFR C1，913 字">945 以上<span class="cnt">913</span></button>
       <button class="setchip" data-set="t10" data-group="toefl" aria-pressed="false" title="托福 1–2.5 分：CEFR A1–A2，2293 字（舊制 0–120 約 0–43 分）">1–2.5<span class="cnt">2,293</span></button>
       <button class="setchip" data-set="t30" data-group="toefl" aria-pressed="false" title="托福 3–3.5 分：CEFR B1，2139 字（舊制 0–120 約 44–71 分）">3–3.5<span class="cnt">2,139</span></button>
       <button class="setchip" data-set="t40" data-group="toefl" aria-pressed="false" title="托福 4–4.5 分：CEFR B2，2417 字（舊制 0–120 約 72–94 分）">4–4.5<span class="cnt">2,417</span></button>
@@ -510,22 +510,26 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 資料：public/words.json（scripts/build_words.py 產生） ----------
      每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。 */
   // t10～t60 是托福、i40～i85 是雅思的分數段，不在 words.json 裡，載入後用 CEFR 等級組出來（BANDS）
-  var LIST_IDS = ["ngsl","tsl","bsl","nawl","a1","a2","b1","b2","c1","c2","t10","t30","t40","t50","t60","i40","i55","i70","i85"];
+  var LIST_IDS = ["ngsl","tsl","bsl","nawl","a1","a2","b1","b2","c1","c2","x120","x550","x785","x945","t10","t30","t40","t50","t60","i40","i55","i70","i85"];
   var LISTS = {};
   var LIST_NAME = {ngsl:"NGSL", tsl:"TSL", bsl:"BSL", nawl:"NAWL", a1:"A1", a2:"A2", b1:"B1", b2:"B2", c1:"C1", c2:"C2",
+    x120:"120–545 分", x550:"550–780 分", x785:"785–940 分", x945:"945 以上",
     t10:"1–2.5 分", t30:"3–3.5 分", t40:"4–4.5 分", t50:"5–5.5 分", t60:"6 分",
     i40:"4.0–5.0", i55:"5.5–6.5", i70:"7.0–8.0", i85:"8.5 以上", all:"全部"};
+  // 多益：ETS 官方的聽讀總分和 CEFR 對照：120＝A1、225＝A2（網站合成 120–545 一段）、550＝B1、785＝B2、945＝C1；多益沒有 C2，所以不收 C2 的字
+  //   https://www.es.ets.org/pdfs/toeic/toeic-mapping-cefr-reference.pdf
   // 托福：ETS 官方 1–6 分制和 CEFR 的對照（2026 年 1 月起）：1–1.5＝A1、2–2.5＝A2（網站合成 1–2.5 一段）、3–3.5＝B1、4–4.5＝B2、5–5.5＝C1、6＝C2
   //   https://www.ets.org/toefl/institutions/ibt/score-scale-update.html
   // 雅思：IELTS 官方的分數和 CEFR 對照：4.0–5.0＝B1、5.5–6.5＝B2、7.0–8.0＝C1、8.5 以上＝C2；A1、A2 的基本字也算在 4.0–5.0
   //   https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr
-  var BANDS = {t10:["a1","a2"], t30:["b1"], t40:["b2"], t50:["c1"], t60:["c2"],
+  var BANDS = {x120:["a1","a2"], x550:["b1"], x785:["b2"], x945:["c1"],
+               t10:["a1","a2"], t30:["b1"], t40:["b2"], t50:["c1"], t60:["c2"],
                i40:["a1","a2","b1"], i55:["b2"], i70:["c1"], i85:["c2"]};
-  // 第一排的考試＝一組單字集：多益用一般＋多益＋商業字表，托福、雅思用分數段
-  var EXAMS = {toeic:["ngsl","tsl","bsl"], toefl:["t10","t30","t40","t50","t60"], ielts:["i40","i55","i70","i85"], cefr:["a1","a2","b1","b2","c1","c2"]};
+  // 第一排的考試＝一組分數段（CEFR 等級組成的）；NGSL／TSL／BSL／NAWL 不再出現在畫面上，只用來顯示以前加強複習裡的字
+  var EXAMS = {toeic:["x120","x550","x785","x945"], toefl:["t10","t30","t40","t50","t60"], ielts:["i40","i55","i70","i85"], cefr:["a1","a2","b1","b2","c1","c2"]};
   // 每個考試在第二排顯示哪一組單字集
-  var EXAM_GROUP = {toeic:"core", toefl:"toefl", ielts:"ielts", cefr:"cefr"};
-  var GROUP_SETS = {core:["ngsl","tsl","bsl","nawl"], toefl:EXAMS.toefl, ielts:EXAMS.ielts, cefr:EXAMS.cefr};
+  var EXAM_GROUP = {toeic:"toeic", toefl:"toefl", ielts:"ielts", cefr:"cefr"};
+  var GROUP_SETS = {toeic:EXAMS.toeic, toefl:EXAMS.toefl, ielts:EXAMS.ielts, cefr:EXAMS.cefr};
   var IN_LIST = {};               // 單字 -> {ngsl:true, tsl:true, ...}：這個字在哪些單字集裡
   // TSL 和 BSL 有 575 個字重複：每個字表各有自己的一份（排名不同），熟練度照單字共用
   var ENTRIES = {all:[]};          // 字表 -> [{w, ipa, zh, ex, exz, list, rank}]；all＝全部合併、重複的只留一個
@@ -551,7 +555,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   var state = {
     exam:"toeic",                                 // toeic | toefl | ielts | cefr；記在本機，重新整理後保留
-    sets:["ngsl","tsl","bsl"],                    // 選了哪些單字集（可以多選），練習範圍＝這些單字集合起來、重複的只算一次
+    sets:EXAMS.toeic.slice(),                     // 選了哪些單字集（可以多選），練習範圍＝這些單字集合起來、重複的只算一次
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true,
@@ -575,7 +579,7 @@ header{display:flex;flex-direction:column;gap:14px}
         // 上次選的考試和單字集（只存本機）
         if(typeof d.exam === "string" && EXAMS[d.exam]) state.exam = d.exam;
         if(Array.isArray(d.sets)) state.sets = d.sets.filter(function(l){ return LIST_IDS.indexOf(l) !== -1; });
-        // 存的單字集不在這個考試的第二排（例如以前托福、雅思是 NGSL＋NAWL），就換回這個考試預設的組合
+        // 存的單字集不在這個考試的第二排（例如以前多益是 NGSL＋TSL＋BSL），就換回這個考試預設的組合
         if(state.sets.some(function(l){ return GROUP_SETS[EXAM_GROUP[state.exam]].indexOf(l) === -1; })) state.sets = EXAMS[state.exam].slice();
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;

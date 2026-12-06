@@ -1,13 +1,13 @@
 # eng-study
 
-英文單字字卡網站，目標多益 900。單字表用 NGSL（一般英文最常用的 2809 字）、TSL（多益常考、NGSL 沒有的 1250 字）、BSL（商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL）、NAWL（學術文章常用的 957 字，給托福、雅思用），以及 CEFR 分級字表 A1–C2（A1–B2 用 CEFR-J Wordlist 1.5，C1–C2 用 Octanove Vocabulary Profile 1.0）。全部合起來 9849 個不重複的字。TSL 和 BSL 重複的字熟練度共用。
+英文單字字卡網站，目標多益 900。練習範圍是 CEFR 分級字表 A1–C2，多益、托福、雅思照官方的分數和 CEFR 對照分成分數段。NGSL、TSL、BSL、NAWL 已經不在畫面上出現，資料還留著，用來顯示以前加強複習裡的字。資料來源：NGSL（一般英文最常用的 2809 字）、TSL（多益常考、NGSL 沒有的 1250 字）、BSL（商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL）、NAWL（學術文章常用的 957 字，給托福、雅思用），以及 CEFR 分級字表 A1–C2（A1–B2 用 CEFR-J Wordlist 1.5，C1–C2 用 Octanove Vocabulary Profile 1.0）。全部合起來 9849 個不重複的字。TSL 和 BSL 重複的字熟練度共用。
 
 網址：https://eng.scottlee.app
 
 （https://eng-study.scott-sh-lee.workers.dev 也能用，但熟練度以外的設定是分開存的，請固定用正式網址。）
 
 ## 功能
-- **考試與單字集**：第一排選考試（多益＝NGSL＋TSL＋BSL；托福的第二排是 2026 年 1 月起的 1–6 分制分數段 1–2.5｜3–3.5｜4–4.5｜5–5.5｜6，照 ETS 官方的對照分別是 A1–A2、B1、B2、C1、C2（[ETS](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)）；雅思的第二排是分數段 4.0–5.0｜5.5–6.5｜7.0–8.0｜8.5 以上，照 IELTS 官方的對照分別是 A1–B1、B2、C1、C2（[IELTS](https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr)，A1、A2 的基本字也算在 4.0–5.0）；CEFR＝A1–C2，第二排換成六個等級），第二排的單字集可以多選，練習範圍是選了的單字集合起來、重複的字只算一次。第一排考試按鈕上的數字固定是第二排全部選起來的總字數，不管第二排實際選了哪些。選的考試和單字集記在本機，重新整理後保留。第二排最右邊是「加強複習」，每個考試各自一份。
+- **考試與單字集**：第一排選考試（多益的第二排是聽讀總分的分數段 120–545｜550–780｜785–940｜945 以上，照 ETS 官方的對照分別是 A1–A2、B1、B2、C1，多益沒有 C2 所以不收 C2 的字（[ETS](https://www.es.ets.org/pdfs/toeic/toeic-mapping-cefr-reference.pdf)）；托福的第二排是 2026 年 1 月起的 1–6 分制分數段 1–2.5｜3–3.5｜4–4.5｜5–5.5｜6，照 ETS 官方的對照分別是 A1–A2、B1、B2、C1、C2（[ETS](https://www.ets.org/toefl/institutions/ibt/score-scale-update.html)）；雅思的第二排是分數段 4.0–5.0｜5.5–6.5｜7.0–8.0｜8.5 以上，照 IELTS 官方的對照分別是 A1–B1、B2、C1、C2（[IELTS](https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr)，A1、A2 的基本字也算在 4.0–5.0）；CEFR＝A1–C2，第二排換成六個等級），第二排的單字集可以多選，練習範圍是選了的單字集合起來、重複的字只算一次。第一排考試按鈕上的數字固定是第二排全部選起來的總字數，不管第二排實際選了哪些。選的考試和單字集記在本機，重新整理後保留。第二排最右邊是「加強複習」，每個考試各自一份。
 
 - **英→中**：看英文單字、音標和英文例句，從四個中文意思選一個。選完畫面不變，只在選項上標 ✓／✗，並唸出單字。
 - **中→英**：看中文意思和挖空的英文例句，從四個英文單字選一個。作答前點卡片或例句不會唸（會洩漏答案）。
