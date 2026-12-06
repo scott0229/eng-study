@@ -1084,6 +1084,7 @@ header{display:flex;flex-direction:column;gap:14px}
       el.answer.innerHTML = "";
       var p = document.createElement("div"); p.className = "placeholder";
       p.textContent = !LISTS.ngsl.length ? "載入單字中…"
+        : state.mode === "cloze" && !CLOZE.length ? "句子填空還沒有題目"
         : state.weak ? "還沒有加強複習。練習時選錯的字會加進來"
         : "點上面的單字集，選要練習的字";
       el.answer.appendChild(p);
