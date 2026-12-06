@@ -404,13 +404,20 @@ header{display:flex;flex-direction:column;gap:14px}
         <button data-exam="toeic" aria-pressed="true" title="多益：NGSL ＋ TSL ＋ BSL">多益</button>
         <button data-exam="toefl" aria-pressed="false" title="托福：NGSL ＋ NAWL">托福</button>
         <button data-exam="ielts" aria-pressed="false" title="雅思：NGSL ＋ NAWL">雅思</button>
+        <button data-exam="cefr" aria-pressed="false" title="CEFR 分級：A1–B2 用 CEFR-J，C1–C2 用 Octanove">CEFR</button>
       </div>
     </div>
     <div class="sets" id="sets">
-      <button class="setchip" data-set="ngsl" aria-pressed="true" title="New General Service List 1.2：一般英文最常用的 2809 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NGSL<span class="cnt">2809</span></button>
-      <button class="setchip" data-set="tsl" aria-pressed="true" title="TOEIC Service List 1.2：多益常考、NGSL 沒有的 1250 字（Browne &amp; Culligan，CC BY-SA 4.0）">TSL<span class="cnt">1250</span></button>
-      <button class="setchip" data-set="bsl" aria-pressed="true" title="Business Service List 1.2：商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL（Browne &amp; Culligan，CC BY-SA 4.0）">BSL<span class="cnt">1744</span></button>
-      <button class="setchip" data-set="nawl" aria-pressed="false" title="New Academic Word List 1.2：學術文章常用、NGSL 沒有的 957 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NAWL<span class="cnt">957</span></button>
+      <button class="setchip" data-set="ngsl" data-group="core" aria-pressed="true" title="New General Service List 1.2：一般英文最常用的 2809 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NGSL<span class="cnt">2809</span></button>
+      <button class="setchip" data-set="tsl" data-group="core" aria-pressed="true" title="TOEIC Service List 1.2：多益常考、NGSL 沒有的 1250 字（Browne &amp; Culligan，CC BY-SA 4.0）">TSL<span class="cnt">1250</span></button>
+      <button class="setchip" data-set="bsl" data-group="core" aria-pressed="true" title="Business Service List 1.2：商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL（Browne &amp; Culligan，CC BY-SA 4.0）">BSL<span class="cnt">1744</span></button>
+      <button class="setchip" data-set="nawl" data-group="core" aria-pressed="false" title="New Academic Word List 1.2：學術文章常用、NGSL 沒有的 957 字（Browne, Culligan &amp; Phillips，CC BY-SA 4.0）">NAWL<span class="cnt">957</span></button>
+      <button class="setchip" data-set="a1" data-group="cefr" aria-pressed="false" title="CEFR A1：1054 字（CEFR-J Wordlist 1.5）">A1<span class="cnt">1054</span></button>
+      <button class="setchip" data-set="a2" data-group="cefr" aria-pressed="false" title="CEFR A2：1239 字（CEFR-J Wordlist 1.5）">A2<span class="cnt">1239</span></button>
+      <button class="setchip" data-set="b1" data-group="cefr" aria-pressed="false" title="CEFR B1：2139 字（CEFR-J Wordlist 1.5）">B1<span class="cnt">2139</span></button>
+      <button class="setchip" data-set="b2" data-group="cefr" aria-pressed="false" title="CEFR B2：2417 字（CEFR-J Wordlist 1.5）">B2<span class="cnt">2417</span></button>
+      <button class="setchip" data-set="c1" data-group="cefr" aria-pressed="false" title="CEFR C1：913 字（Octanove Vocabulary Profile 1.0）">C1<span class="cnt">913</span></button>
+      <button class="setchip" data-set="c2" data-group="cefr" aria-pressed="false" title="CEFR C2：875 字（Octanove Vocabulary Profile 1.0）">C2<span class="cnt">875</span></button>
       <button class="setchip weakchip" data-preset="weak" aria-pressed="false" title="只練這個考試的「加強複習」清單">加強複習<span class="cnt" id="weak-cnt">0</span></button>
     </div>
   </section>
@@ -492,14 +499,17 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 資料：public/words.json（scripts/build_words.py 產生） ----------
      每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。 */
-  var LIST_IDS = ["ngsl","tsl","bsl","nawl"];
-  var LISTS = {ngsl:[], tsl:[], bsl:[], nawl:[]};
-  var LIST_NAME = {ngsl:"NGSL", tsl:"TSL", bsl:"BSL", nawl:"NAWL", all:"全部"};
+  var LIST_IDS = ["ngsl","tsl","bsl","nawl","a1","a2","b1","b2","c1","c2"];
+  var LISTS = {ngsl:[], tsl:[], bsl:[], nawl:[], a1:[], a2:[], b1:[], b2:[], c1:[], c2:[]};
+  var LIST_NAME = {ngsl:"NGSL", tsl:"TSL", bsl:"BSL", nawl:"NAWL", a1:"A1", a2:"A2", b1:"B1", b2:"B2", c1:"C1", c2:"C2", all:"全部"};
   // 第一排的考試＝一組單字集：多益用一般＋多益＋商業字表，托福、雅思用一般＋學術字表
-  var EXAMS = {toeic:["ngsl","tsl","bsl"], toefl:["ngsl","nawl"], ielts:["ngsl","nawl"]};
+  var EXAMS = {toeic:["ngsl","tsl","bsl"], toefl:["ngsl","nawl"], ielts:["ngsl","nawl"], cefr:["a1","a2","b1","b2","c1","c2"]};
+  // 每個考試在第二排顯示哪一組單字集
+  var EXAM_GROUP = {toeic:"core", toefl:"core", ielts:"core", cefr:"cefr"};
+  var GROUP_SETS = {core:["ngsl","tsl","bsl","nawl"], cefr:["a1","a2","b1","b2","c1","c2"]};
   var IN_LIST = {};               // 單字 -> {ngsl:true, tsl:true, ...}：這個字在哪些單字集裡
   // TSL 和 BSL 有 575 個字重複：每個字表各有自己的一份（排名不同），熟練度照單字共用
-  var ENTRIES = {ngsl:[], tsl:[], bsl:[], nawl:[], all:[]};   // 字表 -> [{w, ipa, zh, ex, exz, list, rank}]；all＝全部合併、重複的只留一個
+  var ENTRIES = {ngsl:[], tsl:[], bsl:[], nawl:[], a1:[], a2:[], b1:[], b2:[], c1:[], c2:[], all:[]};   // 字表 -> [{w, ipa, zh, ex, exz, list, rank}]；all＝全部合併、重複的只留一個
   var BY_WORD = {};               // 單字 -> 第一個出現的字表裡的那一份
 
   function indexWords(){
@@ -528,7 +538,7 @@ header{display:flex;flex-direction:column;gap:14px}
     weak:false,                                   // true＝加強複習：只練不熟過的字；false＝全部
     marks:{},                                     // 單字 -> {r:n,w:n,c:n}
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
-    review:{toeic:{}, toefl:{}, ielts:{}},        // 每個考試各自的加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}，只存本機
+    review:{toeic:{}, toefl:{}, ielts:{}, cefr:{}},        // 每個考試各自的加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}，只存本機
     right:0, wrong:0,
     rightBase:0, wrongBase:0,                     // 把「測驗結果」歸零當下的 right／wrong
     queue:[], current:null, revealed:false, last:null, reviewing:false,
@@ -548,7 +558,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
         if(d.review && typeof d.review === "object"){
-          ["toeic","toefl","ielts"].forEach(function(x){ if(d.review[x] && typeof d.review[x] === "object") state.review[x] = d.review[x]; });
+          ["toeic","toefl","ielts","cefr"].forEach(function(x){ if(d.review[x] && typeof d.review[x] === "object") state.review[x] = d.review[x]; });
         }else{
           // 舊版只有一份加強複習（答錯沒移除、或按了愛心），搬到「多益」那一份
           Object.keys(state.marks).forEach(function(k){
@@ -591,7 +601,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function inReview(m){ return !!m && (weakCount(m) > 0 || !!m.f); }
 
   // 單字的加強複習：每個考試各自一份
-  var EXAM_NAME = {toeic:"多益", toefl:"托福", ielts:"雅思"};
+  var EXAM_NAME = {toeic:"多益", toefl:"托福", ielts:"雅思", cefr:"CEFR"};
   function examReview(){ return state.review[state.exam] || (state.review[state.exam] = {}); }
   function inExamReview(w){ return !!examReview()[w]; }
 
@@ -705,21 +715,25 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   /* ---------- 牌堆 ---------- */
-  // 練習範圍：選了的單字集合起來，照 NGSL、TSL、BSL 的順序，重複的字只留一個
+  // 練習範圍：選了的單字集合起來，照單字集的順序，重複的字只留一個
   var listCache = {key:null, words:[]};
   function setsKey(){ return state.sets.slice().sort().join("+"); }
   function listWords(){
     var key = setsKey();
     if(listCache.key !== key){
-      listCache = {key:key, words:ENTRIES.all.filter(function(c){
-        return state.sets.some(function(l){ return IN_LIST[c.w] && IN_LIST[c.w][l]; });
-      })};
+      var seen = {}, words = [];
+      LIST_IDS.forEach(function(l){
+        if(state.sets.indexOf(l) === -1) return;
+        ENTRIES[l].forEach(function(c){ if(!seen[c.w]){ seen[c.w] = true; words.push(BY_WORD[c.w]); } });
+      });
+      listCache = {key:key, words:words};
     }
     return listCache.words;
   }
-  // 標題用的名稱：三個都選＝全部，不然把選的串起來
+  // 標題用的名稱：這一組全選＝全部（CEFR 寫 A1–C2），不然把選的串起來
   function setsLabel(){
-    if(state.sets.length === LIST_IDS.length) return "全部";
+    var g = GROUP_SETS[EXAM_GROUP[state.exam]];
+    if(g.every(function(l){ return state.sets.indexOf(l) !== -1; }) && state.sets.length === g.length) return state.exam === "cefr" ? "A1–C2" : "全部";
     return LIST_IDS.filter(function(l){ return state.sets.indexOf(l) !== -1; }).map(function(l){ return LIST_NAME[l]; }).join("＋");
   }
   function weakWords(){                  // 這個考試加強複習裡的字（不看第二排選了哪些單字集）
@@ -1081,7 +1095,9 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
     // 克漏字不分字表：字表按鈕收起來，只留「加強複習」
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){ b.hidden = state.mode === "cloze"; });
-    Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){ b.hidden = state.mode === "cloze"; });
+    Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
+      b.hidden = state.mode === "cloze" || b.dataset.group !== EXAM_GROUP[state.exam];
+    });
     el.allSection.hidden = state.mode === "cloze";     // 單字表跟克漏字無關；加強複習清單在克漏字會列出題目
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");

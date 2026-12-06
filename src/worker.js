@@ -13,9 +13,9 @@
 
 const SHARED_ID = "shared";
 // 單字：英文字母開頭，可含空白、連字號、撇號、重音字母（ice cream、e-book、o'clock、résumé）
-const WORD_KEY = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' .\-]{0,31}$/;
+const WORD_KEY = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9' .\-]{0,31}$/;   // 數字也可以（MP3 player）
 const MAX_BODY = 1024 * 1024;
-const MAX_KEYS = 8000;                                  // NGSL＋TSL＋BSL＋NAWL 不重複共 5620 字，留餘裕
+const MAX_KEYS = 12000;                                 // NGSL＋TSL＋BSL＋NAWL＋CEFR A1–C2 不重複約 9850 字，留餘裕
 const MAX_COUNT = 1_000_000;
 
 export default {

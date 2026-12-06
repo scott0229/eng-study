@@ -82,14 +82,18 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", nargs="*", help="只做這幾個字（單字和例句都做）")
+    # Cloudflare 免費方案一個網站最多 20,000 個檔案：只出現在這些字表的字，例句不錄音（網頁會退回瀏覽器語音）
+    ap.add_argument("--no-ex-if-only", default="c1,c2", help="只在這些字表的字不錄例句，逗號分隔；空字串＝全部都錄")
     args = ap.parse_args()
 
     key = read_key()
     lists = json.loads(WORDS.read_text(encoding="utf-8"))["lists"]
-    entries = {}
+    entries, member = {}, {}
     for name in lists:
         for e in lists[name]:
-            entries.setdefault(e[0], e)          # TSL 和 BSL 重複的字只做一次
+            entries.setdefault(e[0], e)          # 重複的字只做一次
+            member.setdefault(e[0], set()).add(name)
+    skip_ex = {x for x in args.no_ex_if_only.split(",") if x}
     if args.only:
         missing = [w for w in args.only if w not in entries]
         if missing:
@@ -99,6 +103,8 @@ def main():
     jobs = []
     for w, e in entries.items():
         jobs.append((OUT / "w" / audio_name(w), w, args.word_rate))
+        if skip_ex and member.get(w, set()) <= skip_ex:
+            continue                             # 只在 C1／C2 的字：不錄例句
         jobs.append((OUT / "s" / audio_name(w), e[3], args.ex_rate))
     (OUT / "w").mkdir(parents=True, exist_ok=True)
     (OUT / "s").mkdir(parents=True, exist_ok=True)

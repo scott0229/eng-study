@@ -1,13 +1,13 @@
 # eng-study
 
-英文單字字卡網站，目標多益 900。單字表用 NGSL（一般英文最常用的 2809 字）、TSL（多益常考、NGSL 沒有的 1250 字）、BSL（商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL）和 NAWL（學術文章常用的 957 字，給托福、雅思用）。TSL 和 BSL 重複的字熟練度共用。
+英文單字字卡網站，目標多益 900。單字表用 NGSL（一般英文最常用的 2809 字）、TSL（多益常考、NGSL 沒有的 1250 字）、BSL（商業文章常用、NGSL 沒有的 1744 字，其中 575 字也在 TSL）、NAWL（學術文章常用的 957 字，給托福、雅思用），以及 CEFR 分級字表 A1–C2（A1–B2 用 CEFR-J Wordlist 1.5，C1–C2 用 Octanove Vocabulary Profile 1.0）。全部合起來 9849 個不重複的字。TSL 和 BSL 重複的字熟練度共用。
 
 網址：https://eng.scottlee.app
 
 （https://eng-study.scott-sh-lee.workers.dev 也能用，但熟練度以外的設定是分開存的，請固定用正式網址。）
 
 ## 功能
-- **考試與單字集**：第一排選考試（多益＝NGSL＋TSL＋BSL；托福、雅思＝NGSL＋NAWL），第二排的單字集可以多選，練習範圍是選了的單字集合起來、重複的字只算一次。每次打開都從「多益」開始。第二排最右邊是「加強複習」，每個考試各自一份。
+- **考試與單字集**：第一排選考試（多益＝NGSL＋TSL＋BSL；托福、雅思＝NGSL＋NAWL；CEFR＝A1–C2，第二排換成六個等級），第二排的單字集可以多選，練習範圍是選了的單字集合起來、重複的字只算一次。每次打開都從「多益」開始。第二排最右邊是「加強複習」，每個考試各自一份。
 
 - **英→中**：看英文單字、音標和英文例句，從四個中文意思選一個。選完畫面不變，只在選項上標 ✓／✗，並唸出單字。
 - **中→英**：看中文意思和挖空的英文例句，從四個英文單字選一個。作答前點卡片或例句不會唸（會洩漏答案）。
@@ -30,7 +30,7 @@
 網頁播 `public/audio/` 的音檔（Google Cloud Text-to-Speech `en-US-Neural2-F`），所以 iPhone、Android、電腦聽到的都一樣，iPhone 開靜音也聽得到。找不到音檔時才退回瀏覽器內建的英文語音。
 
 - `public/audio/w/`：單字（語速 0.9）
-- `public/audio/s/`：每個字的例句（正常語速）
+- `public/audio/s/`：每個字的例句（正常語速）。只出現在 CEFR C1／C2 的字沒有錄例句（網頁會改用瀏覽器語音），因為 Cloudflare 免費方案一個網站最多 20,000 個檔案。
 - 檔名是單字每個字元的 Unicode 碼位，例如 ice cream → `69-63-65-20-63-72-65-61-6d.mp3`。
 
 新增或修改單字、例句後，重新產生缺的音檔：
@@ -45,6 +45,7 @@ python scripts/make_audio.py          # 只產生還沒有的；改了例句要�
 ## 單字資料
 
 - `data/source/`：官方 CSV（NGSL 1.2、TSL 1.2、BSL 1.2、NAWL 1.2 的 stats 版，從 https://www.newgeneralservicelist.com 下載）。
+- `data/source/cefrj-vocabulary-profile-1.5.csv`、`data/source/octanove-vocabulary-profile-c1c2-1.0.csv`：CEFR 分級字表（來自 GitHub openlanguageprofiles/olp-en-cefrj）。`make_lists.py` 會產生 `data/cefr_a1.txt`…`cefr_c2.txt`：一個字出現在好幾級時算最低那一級；拼法並列的（behavior/behaviour）取第一個；be 動詞變化和縮寫不收。
 - `data/ngsl.txt`、`data/tsl.txt`、`data/bsl.txt`、`data/nawl.txt`：`scripts/make_lists.py` 整理出的乾淨清單（照頻率排名，修正 Excel 把 true／false 變成 TRUE／FALSE、TSL 的 Latin-1 編碼）。
 - `data/gloss/*.json`：每個字的音標、中文、例句、例句中文（另外整理）。
 - 修改後重新產生網頁用的資料：
@@ -58,6 +59,8 @@ python scripts/build_words.py
 單字表 NGSL 1.2 與 NAWL 1.2（Browne, C., Culligan, B., & Phillips, J.）、TSL 1.2 與 BSL 1.2（Browne, C., & Culligan, B.），
 來源 https://www.newgeneralservicelist.com ，依 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 授權。
 `data/` 和 `public/words.json` 是由這四份清單衍生，同樣以 CC BY-SA 4.0 釋出。
+
+CEFR 分級：The CEFR-J Wordlist Version 1.5, compiled by Yukio Tono, Tokyo University of Foreign Studies（研究與商業用途免費，需註明出處；著作權屬東京外國語大學投野研究室）；Octanove Vocabulary Profile C1/C2 1.0 by Octanove Labs（CC BY-SA 4.0）。兩者取自 https://github.com/openlanguageprofiles/olp-en-cefrj 。
 
 ## 紀錄
 
