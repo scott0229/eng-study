@@ -162,7 +162,8 @@ header{display:flex;flex-direction:column;gap:14px}
   transition:color .12s,background .12s;
 }
 @media (hover:hover){.setchip:hover{color:var(--ink)}}
-.setchip[aria-pressed="true"]{background:var(--matcha-wash);color:var(--ink);font-weight:600}   /* 第二排用綠色，跟第一排的藍色分開 */
+.setchip[aria-pressed="true"]{background:var(--matcha-wash);color:var(--ink)}   /* 第二排用綠色，跟第一排的藍色分開 */
+.setchip,.setchip .cnt{font-weight:400}   /* 第二排不用粗體 */
 
 
 /* ---- 字卡 ---- */
