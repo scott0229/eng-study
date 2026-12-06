@@ -216,7 +216,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-zh{
   appearance:none;position:absolute;top:9px;right:10px;z-index:1;   /* 中文字在框裡偏低，往上 1px 跟愛心對齊 */
   width:1.9rem;height:1.9rem;padding:0;border:0;border-radius:6px;background:none;
-  display:grid;place-items:center;font-family:var(--f-ui);font-size:.85rem;font-weight:500;line-height:1;
+  display:grid;place-items:center;font-family:var(--f-ui);font-size:calc(.85rem + 1px);font-weight:500;line-height:1;
   color:var(--ink-faint);cursor:pointer;touch-action:manipulation;transition:color .12s;
 }
 @media (hover:hover){.card-zh:hover{color:var(--ink)}}
