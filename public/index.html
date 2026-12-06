@@ -212,15 +212,15 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-heart[aria-pressed="true"]{color:var(--shu)}
 .card-heart[aria-pressed="true"] svg{fill:currentColor}
 .card-heart:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
-/* 克漏字右上角的「中」：點一下顯示／收起整句中文翻譯 */
+/* 克漏字右上角的「中」：點一下顯示／收起整句中文翻譯。沒有框，按下時字變藍 */
 .card-zh{
   appearance:none;position:absolute;top:10px;right:10px;z-index:1;
-  width:1.9rem;height:1.9rem;padding:0;border:1px solid var(--rule-strong);border-radius:6px;background:none;
+  width:1.9rem;height:1.9rem;padding:0;border:0;border-radius:6px;background:none;
   display:grid;place-items:center;font-family:var(--f-ui);font-size:.85rem;font-weight:500;line-height:1;
-  color:var(--ink-faint);cursor:pointer;touch-action:manipulation;transition:color .12s,border-color .12s;
+  color:var(--ink-faint);cursor:pointer;touch-action:manipulation;transition:color .12s;
 }
-@media (hover:hover){.card-zh:hover{color:var(--ink);border-color:var(--ink-faint)}}
-.card-zh[aria-pressed="true"]{color:var(--ai);border-color:var(--ai)}
+@media (hover:hover){.card-zh:hover{color:var(--ink)}}
+.card-zh[aria-pressed="true"]{color:var(--ai)}
 .card-zh:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 .card-next:disabled{opacity:.25;cursor:default}
 @media (hover:hover){.card-next:disabled:hover{color:var(--ink-faint)}}
