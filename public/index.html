@@ -325,7 +325,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-item .wn{color:var(--shu)}
 .weak-item .wy{color:var(--matcha)}
 .all-item .aq{flex:1;min-width:0;font-family:var(--f-word);font-size:.98rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 克漏字：題目句子（加強複習和題目表都用） */
-.all-list.qlist{grid-template-columns:minmax(0,1fr)}   /* 題目表：一列一題，不分欄 */
+.all-list.qlist{grid-template-columns:minmax(0,1fr)}   /* 題目表、閱讀測驗的加強複習：一列一題，不分欄 */
 .all-list.qlist .an{min-width:3.2em}   /* 編號（1-1 … 10-30）寬度不一樣，留固定的寬度讓題目對齊 */
 /* 加強複習往左滑：字列（.wrow）往左移，露出後面紅色的「刪除」；點一列其他地方是發音 */
 .all-item.weak-item{position:relative;display:block;padding:0;overflow:hidden}   /* 要蓋過後面 .all-item 的 flex 和 padding */
@@ -1231,6 +1231,7 @@ header{display:flex;flex-direction:column;gap:14px}
   // 只列目前字表的字，最近加進來的排最上面。沒有加入時間的舊紀錄排在後面，照答錯多、答對少、字表順序排
   function renderWeak(){
     if(state.mode === "cloze"){ renderWeakCloze(); return; }
+    el.weakList.classList.remove("qlist");
     var list = [], rvs = examReview();
     weakWords().forEach(function(c, i){
       var rv = rvs[c.w], m = state.marks[c.w] || {};
@@ -1267,6 +1268,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   // 克漏字的加強複習：一列一題，句子太長就截斷；點一下跳到那一題，往左滑刪除
   function renderWeakCloze(){
+    el.weakList.classList.add("qlist");       // 跟題目表一樣一列一題、不分欄，題目句子才放得下
     var list = [];
     CLOZE.forEach(function(q, i){
       var m = state.clozeMarks[q.id];
