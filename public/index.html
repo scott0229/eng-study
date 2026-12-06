@@ -285,9 +285,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .answer .note,.answer .placeholder{font-size:.8rem;color:var(--ink-faint);max-width:40ch}
 
 /* ---- 聽音：先發音，從四個中文意思選一個 ---- */
-/* 選項一律一樣高：同一題四個一樣高（grid-auto-rows:1fr，有一個換行就全部跟著變高）；
-   英文選項字比較大，不能把按鈕撐高，所以文字垂直置中，高度用 min-height 固定成中文選項一行的高度 */
-.choices{display:grid;grid-template-columns:1fr;grid-auto-rows:1fr;gap:10px;width:100%;max-width:440px;margin-top:10px}
+/* 一行字的選項一律一樣高：英文選項字比較大，不能把按鈕撐高，所以文字垂直置中，高度用 min-height 固定成中文選項一行的高度。
+   意思太長換成兩行的選項，只有它自己變高，其他三個維持原本的高度（不用 grid-auto-rows:1fr，那樣四個會一起被拉高，畫面會跳） */
+.choices{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:440px;margin-top:10px}
 .choice{
   position:relative;
   appearance:none;
