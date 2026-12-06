@@ -118,7 +118,7 @@
       ],
       "a": 1,
       "zh": "我們最新的產品可以在我們的網站上或當地的零售店找到。",
-      "why": "主詞 product offerings（產品）是「被找到」的，要用被動語態，選 can be found。can find 是主動；is found 的 is 跟複數主詞 offerings 不一致；found 單獨用時是主動的過去式。",
+      "why": "find 是及物動詞，主動的時候後面要有受詞；空格後面沒有受詞，而且主詞 product offerings（產品）是「被找到」的，要用被動語態，選 can be found。can find 是主動，後面缺受詞；is found 的 is 跟複數主詞 offerings 不一致；found 單獨用時是主動的過去式，後面也缺受詞。",
       "point": "語態——被動語態（助動詞 + be + 過去分詞）"
     },
     {
@@ -328,8 +328,8 @@
       ],
       "a": 1,
       "zh": "瑪麗・艾斯本在中國工作六年後，回到釜山擔任行政職務。",
-      "why": "空格後面是 to Busan，return to + 地點是「回到某地」，句意是在中國工作六年後回釜山任職，選 returned。visited 是及物動詞，後面直接接地點，不加 to；considered（考慮）、removed（移除）意思不合。",
-      "point": "單字——return to + 地點（回到）"
+      "why": "空格後面是介系詞 to（to Busan），要放不及物動詞；return to + 地點是「回到某地」，句意是在中國工作六年後回釜山任職，選 returned。considered（考慮）、removed（移除）、visited（拜訪）都是及物動詞，後面要直接接受詞，不能接 to。",
+      "point": "單字——不及物動詞 return to + 地點（回到）"
     },
     {
       "id": "s023",
