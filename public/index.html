@@ -401,10 +401,10 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="filters" id="filters">
     <div class="filters-head">
       <div class="presets">
-        <button data-exam="toeic" aria-pressed="true" title="多益：NGSL ＋ TSL ＋ BSL">多益</button>
-        <button data-exam="toefl" aria-pressed="false" title="托福：NGSL ＋ NAWL">托福</button>
-        <button data-exam="ielts" aria-pressed="false" title="雅思：NGSL ＋ NAWL">雅思</button>
-        <button data-exam="cefr" aria-pressed="false" title="CEFR 分級：A1–B2 用 CEFR-J，C1–C2 用 Octanove">CEFR</button>
+        <button data-exam="toeic" aria-pressed="true" title="多益：NGSL ＋ TSL ＋ BSL">多益<span class="cnt" data-exam-cnt="toeic"></span></button>
+        <button data-exam="toefl" aria-pressed="false" title="托福：NGSL ＋ NAWL">托福<span class="cnt" data-exam-cnt="toefl"></span></button>
+        <button data-exam="ielts" aria-pressed="false" title="雅思：NGSL ＋ NAWL">雅思<span class="cnt" data-exam-cnt="ielts"></span></button>
+        <button data-exam="cefr" aria-pressed="false" title="CEFR 分級：A1–B2 用 CEFR-J，C1–C2 用 Octanove">CEFR<span class="cnt" data-exam-cnt="cefr"></span></button>
       </div>
     </div>
     <div class="sets" id="sets">
@@ -1563,7 +1563,12 @@ header{display:flex;flex-direction:column;gap:14px}
   }).then(function(d){ return clozeLoad.then(function(){ return d; }); }).then(function(d){
     LIST_IDS.forEach(function(l){ LISTS[l] = d.lists[l] || []; });
     indexWords();
-    listCache.key = null;                 // 單字還沒載入前算過一次（空的），載入後要重算
+    listCache.key = null;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-exam-cnt]"), function(sp){
+      var seen = {};
+      EXAMS[sp.dataset.examCnt].forEach(function(l){ ENTRIES[l].forEach(function(c){ seen[c.w] = true; }); });
+      sp.textContent = Object.keys(seen).length;
+    });                 // 單字還沒載入前算過一次（空的），載入後要重算
     refill();
     nextCard();
     syncNow();
