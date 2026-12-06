@@ -2700,6 +2700,456 @@
       "zh": "各種藥草對減輕過敏症狀相當有幫助，也能改善身體對過敏的免疫反應。",
       "why": "空格修飾形容詞 helpful，quite 是「相當」，放在形容詞前面，選 quite。enough 要放在形容詞後面（helpful enough）；far 用來修飾比較級；early（早）意思不合。",
       "point": "單字——quite + 形容詞（相當）"
+    },
+    {
+      "id": "q181",
+      "no": "7-1",
+      "q": "Based on recent deals, Athena Footwear's marketing effort has been clearly -------.",
+      "opts": [
+        "success",
+        "successful",
+        "successive",
+        "succeed"
+      ],
+      "a": 1,
+      "zh": "從最近成交的案子來看，Athena Footwear 的行銷努力顯然很成功。",
+      "why": "空格在 has been 後面當補語，前面的副詞 clearly 修飾的也是形容詞，選 successful（成功的）。success 是名詞；successive 是「連續的」，意思不對；succeed 是動詞。",
+      "point": "詞性——be 動詞後面用形容詞"
+    },
+    {
+      "id": "q182",
+      "no": "7-2",
+      "q": "The warranty for all Buddy passenger cars is ------- for two years from the date of purchase.",
+      "opts": [
+        "comparable",
+        "valid",
+        "distinctive",
+        "promotional"
+      ],
+      "a": 1,
+      "zh": "所有 Buddy 小客車的保固，從購買日起兩年內有效。",
+      "why": "保固「有效」兩年，be valid for + 一段時間是固定說法，選 valid。comparable（可相比的）、distinctive（獨特的）、promotional（促銷的）意思不合。",
+      "point": "單字——valid for + 一段時間（有效期）"
+    },
+    {
+      "id": "q183",
+      "no": "7-3",
+      "q": "Market analysts forecast a ------- in profitability in the industry during the next financial year.",
+      "opts": [
+        "deteriorate",
+        "deteriorated",
+        "deteriorating",
+        "deterioration"
+      ],
+      "a": 3,
+      "zh": "市場分析師預測，下一個會計年度這個產業的獲利能力會惡化。",
+      "why": "空格在冠詞 a 後面、介系詞 in 前面，又是 forecast 的受詞，要放名詞，選 deterioration（惡化）。deteriorate 是動詞；deteriorated、deteriorating 是分詞。",
+      "point": "詞性——冠詞後面、介系詞前面用名詞"
+    },
+    {
+      "id": "q184",
+      "no": "7-4",
+      "q": "The seller of the car is only willing to consider offers ------- $35,000.",
+      "opts": [
+        "after",
+        "until",
+        "throughout",
+        "above"
+      ],
+      "a": 3,
+      "zh": "這輛車的賣家只願意考慮 35,000 美元以上的出價。",
+      "why": "above + 金額是「高於、超過」，offers above $35,000 是「三萬五千美元以上的出價」，選 above。after、until 接時間；throughout 是「遍及、整個期間」，都不能接金額。",
+      "point": "介系詞——above + 數字（高於）"
+    },
+    {
+      "id": "q185",
+      "no": "7-5",
+      "q": "Customers can log into ------- membership accounts online at any time.",
+      "opts": [
+        "them",
+        "theirs",
+        "themselves",
+        "their"
+      ],
+      "a": 3,
+      "zh": "顧客隨時可以在線上登入自己的會員帳戶。",
+      "why": "空格後面是名詞 membership accounts，前面要用所有格 their（他們的）。them 是受格；theirs 是所有格代名詞，後面不能再接名詞；themselves 是反身代名詞。",
+      "point": "代名詞——名詞前面用所有格"
+    },
+    {
+      "id": "q186",
+      "no": "7-6",
+      "q": "Although we expect Global Airline will ------- be merging with Air Euro, no official confirmation has been released.",
+      "opts": [
+        "already",
+        "soon",
+        "very",
+        "just"
+      ],
+      "a": 1,
+      "zh": "雖然我們預期 Global Airline 很快就會和 Air Euro 合併，但目前還沒有正式的確認消息。",
+      "why": "will be merging 是未來的事，soon（很快、不久）搭配未來式，選 soon。already（已經）用在已經發生的事；very 不能修飾動詞；just（剛剛）搭配過去式或完成式。",
+      "point": "單字——soon 搭配未來式（很快）"
+    },
+    {
+      "id": "q187",
+      "no": "7-7",
+      "q": "An extension on the deadline has been granted, meaning that the new ------- date is January 18.",
+      "opts": [
+        "completion",
+        "completed",
+        "completing",
+        "completely"
+      ],
+      "a": 0,
+      "zh": "截止期限已經獲准延後，也就是說新的完成日期是 1 月 18 日。",
+      "why": "completion date 是「完成日期」，名詞 completion 放在 date 前面構成複合名詞，選 completion。completed date、completing date 都沒有這種說法；completely 是副詞。",
+      "point": "詞性——複合名詞 completion date（完成日期）"
+    },
+    {
+      "id": "q188",
+      "no": "7-8",
+      "q": "Discounts are available ------- a range of items, including shoes and clothing.",
+      "opts": [
+        "beyond",
+        "on",
+        "from",
+        "by"
+      ],
+      "a": 1,
+      "zh": "多種商品都有折扣，包括鞋子和服飾。",
+      "why": "說「某樣商品有折扣」用 on，discounts on shoes 是「鞋子的折扣」，選 on。beyond 是「超出」；from 是「來自」；by 表示方法，都不這樣搭配。",
+      "point": "介系詞——discount on + 商品"
+    },
+    {
+      "id": "q189",
+      "no": "7-9",
+      "q": "Once the plant is ------- operational, it will become the largest car manufacturing facility in North America.",
+      "opts": [
+        "adversely",
+        "shortly",
+        "fully",
+        "carefully"
+      ],
+      "a": 2,
+      "zh": "這座工廠全面運轉之後，將成為北美最大的汽車製造廠。",
+      "why": "fully operational 是固定搭配，意思是「全面運作、完全啟用」，選 fully。adversely（不利地）、shortly（不久）、carefully（小心地）都不用來修飾 operational。",
+      "point": "單字搭配——fully operational（全面運作）"
+    },
+    {
+      "id": "q190",
+      "no": "7-10",
+      "q": "If you would like leather seats in your new car, you will be required to make an ------- payment.",
+      "opts": [
+        "additionally",
+        "adding",
+        "additional",
+        "addition"
+      ],
+      "a": 2,
+      "zh": "如果你的新車想要皮椅，就需要另外加付一筆費用。",
+      "why": "空格在冠詞 an 和名詞 payment 中間，要放形容詞，選 additional（額外的）。additionally 是副詞；adding 是動名詞或分詞；addition 是名詞。",
+      "point": "詞性——名詞前面要用形容詞"
+    },
+    {
+      "id": "q191",
+      "no": "7-11",
+      "q": "Employees who have exceeded expectations ------- at a special dinner at the end of the month.",
+      "opts": [
+        "will recognize",
+        "to be recognizing",
+        "will be recognized",
+        "been recognized"
+      ],
+      "a": 2,
+      "zh": "表現超出預期的員工，將在月底的特別晚宴上接受表揚。",
+      "why": "句子缺動詞；員工是「被表揚」的，後面也沒有受詞，要用被動語態，選 will be recognized。will recognize 是主動，後面要接受詞；to be recognizing、been recognized 不能當句子的動詞。",
+      "point": "語態——被動語態（will be + 過去分詞）"
+    },
+    {
+      "id": "q192",
+      "no": "7-12",
+      "q": "In response to student demand, online educational opportunities have increased ------- in the past decade.",
+      "opts": [
+        "substantially",
+        "substance",
+        "substantial",
+        "substantiate"
+      ],
+      "a": 0,
+      "zh": "為了因應學生的需求，過去十年線上學習的機會大幅增加。",
+      "why": "have increased 是不及物動詞，後面不需要受詞，空格要放副詞修飾 increased，選 substantially（大幅地）。substance 是名詞、substantial 是形容詞、substantiate 是動詞。",
+      "point": "詞性——修飾動詞要用副詞"
+    },
+    {
+      "id": "q193",
+      "no": "7-13",
+      "q": "Mr. Sato has been ------- a new job; however, it is in a different city.",
+      "opts": [
+        "enjoyed",
+        "offered",
+        "allowed",
+        "placed"
+      ],
+      "a": 1,
+      "zh": "佐藤先生得到一個新的工作機會，但是在另一個城市。",
+      "why": "offer + 人 + 東西，改成被動是 be offered + 東西，be offered a job 是「得到工作機會」，選 offered。enjoyed（享受）、placed（安置）改成被動後面不能再接 a new job；allowed 後面要接 to + 動詞。",
+      "point": "單字——be offered a job（得到工作機會）"
+    },
+    {
+      "id": "q194",
+      "no": "7-14",
+      "q": "After manufacturing 30,000 units last year, the Canadian subsidiary was able ------- on its own as a producer.",
+      "opts": [
+        "had stood",
+        "to stand",
+        "standing",
+        "stood"
+      ],
+      "a": 1,
+      "zh": "去年生產了三萬台之後，加拿大子公司已經有能力以生產商的身分獨立運作。",
+      "why": "be able to + 原形動詞是「能夠」，選 to stand。stand on its own 是「獨立、自立」。had stood、stood 是動詞，前面已經有 was；standing 不能接在 able 後面。",
+      "point": "不定詞——be able to + 原形動詞"
+    },
+    {
+      "id": "q195",
+      "no": "7-15",
+      "q": "The Welcome Committee always strives to extend ------- to new members.",
+      "opts": [
+        "absence",
+        "hospitality",
+        "solution",
+        "cause"
+      ],
+      "a": 1,
+      "zh": "迎新委員會總是盡力熱情款待新成員。",
+      "why": "extend hospitality to + 人是「款待某人、對某人表示歡迎」，迎新委員會做的正是這件事，選 hospitality。absence（缺席）、solution（解決方法）、cause（原因）意思不合。",
+      "point": "單字搭配——extend hospitality to（款待）"
+    },
+    {
+      "id": "q196",
+      "no": "7-16",
+      "q": "Employees are encouraged to attend a training session ------- to their jobs at least every three months.",
+      "opts": [
+        "relevant",
+        "consistent",
+        "accountable",
+        "significant"
+      ],
+      "a": 0,
+      "zh": "公司鼓勵員工至少每三個月參加一次跟自己工作相關的訓練課程。",
+      "why": "relevant to + 名詞是「跟……相關的」，從後面修飾 training session，選 relevant。consistent 要接 with；accountable 是「（人）要負責的」；significant（重要的）後面不這樣接 to their jobs。",
+      "point": "單字——relevant to（跟……相關）"
+    },
+    {
+      "id": "q197",
+      "no": "7-17",
+      "q": "Employee relations are being ------- strained following the announcement that holiday entitlements will be reduced.",
+      "opts": [
+        "increasing",
+        "increase",
+        "increasingly",
+        "increment"
+      ],
+      "a": 2,
+      "zh": "公司宣布要減少休假天數之後，勞資關係變得越來越緊張。",
+      "why": "are being ------- strained：空格在 being 和過去分詞 strained 中間，要放副詞，選 increasingly（越來越）。increasing 是分詞；increase 是動詞或名詞；increment 是名詞。",
+      "point": "詞性——be 和過去分詞中間用副詞"
+    },
+    {
+      "id": "q198",
+      "no": "7-18",
+      "q": "Never leave work early ------- you have permission from your manager to do so.",
+      "opts": [
+        "provided",
+        "unless",
+        "now that",
+        "as soon as"
+      ],
+      "a": 1,
+      "zh": "除非得到主管的許可，否則絕對不要提早下班。",
+      "why": "「不要早退」和「得到許可」之間是「除非」的關係，選 unless。provided（只要）放進否定句意思相反；now that 是「既然」；as soon as 是「一……就」。",
+      "point": "連接詞——unless（除非）"
+    },
+    {
+      "id": "q199",
+      "no": "7-19",
+      "q": "According to corporate guidelines, all customer calls should ------- within two minutes.",
+      "opts": [
+        "be answering",
+        "answer",
+        "be answered",
+        "answers"
+      ],
+      "a": 2,
+      "zh": "根據公司的規定，所有顧客的來電都應該在兩分鐘內接聽。",
+      "why": "電話是「被接聽」的，後面也沒有受詞，要用被動語態；should 後面接原形，選 be answered。be answering、answer 是主動；answers 不能接在 should 後面。",
+      "point": "語態——助動詞 + be + 過去分詞"
+    },
+    {
+      "id": "q200",
+      "no": "7-20",
+      "q": "Please be assured that ------- employees affected by the schedule changes will be assisted in every way possible.",
+      "opts": [
+        "each",
+        "those",
+        "much",
+        "plenty"
+      ],
+      "a": 1,
+      "zh": "請放心，受到班表異動影響的員工，都會得到一切可能的協助。",
+      "why": "空格後面是複數名詞 employees，those employees affected by… 是「那些受到……影響的員工」，選 those。each 後面接單數名詞；much 接不可數名詞；plenty 要說 plenty of。",
+      "point": "限定詞——those + 複數名詞（那些……的）"
+    },
+    {
+      "id": "q201",
+      "no": "7-21",
+      "q": "The manager was pleased that his team had made a significant ------- to the fundraising event.",
+      "opts": [
+        "contribution",
+        "termination",
+        "affection",
+        "perfection"
+      ],
+      "a": 0,
+      "zh": "經理很高興他的團隊對這場募款活動做出了重大的貢獻。",
+      "why": "make a contribution to 是「對……做出貢獻」，選 contribution。termination（終止）、affection（喜愛）、perfection（完美）都不跟 make … to 這樣搭配。",
+      "point": "片語——make a contribution to（對……做出貢獻）"
+    },
+    {
+      "id": "q202",
+      "no": "7-22",
+      "q": "All employees ------- security passwords have not been changed for over a month are urged to change them immediately.",
+      "opts": [
+        "why",
+        "whose",
+        "who",
+        "whomever"
+      ],
+      "a": 1,
+      "zh": "所有超過一個月沒有更改安全密碼的員工，請立刻更改。",
+      "why": "空格後面是名詞 security passwords，意思是「員工的密碼」，要用所有格關係代名詞 whose。who 後面要直接接動詞；why 的先行詞是 reason；whomever 不能接在先行詞後面。",
+      "point": "關係代名詞——whose + 名詞（……的）"
+    },
+    {
+      "id": "q203",
+      "no": "7-23",
+      "q": "The new software was released on the market after extensive ------- over a 12-month period.",
+      "opts": [
+        "distribution",
+        "testing",
+        "safety",
+        "certificate"
+      ],
+      "a": 1,
+      "zh": "這套新軟體經過長達十二個月的大量測試之後才上市。",
+      "why": "軟體上市前要經過的是「測試」，extensive testing 是「大量、全面的測試」，選 testing。distribution（發行）是上市之後的事；safety（安全）不能說「歷時十二個月的安全」；certificate（證書）是可數名詞，前面要有冠詞。",
+      "point": "單字——extensive testing（大量的測試）"
+    },
+    {
+      "id": "q204",
+      "no": "7-24",
+      "q": "The shipment is ------- to arrive on Wednesday; however, if it is late, customer delivery times will be delayed.",
+      "opts": [
+        "expect",
+        "expected",
+        "expecting",
+        "expectation"
+      ],
+      "a": 1,
+      "zh": "這批貨預計星期三到；不過如果晚到，送到顧客手上的時間也會延後。",
+      "why": "be expected to + 原形動詞是「預計會……」，貨物是「被預期」的，選 expected。expecting 接在 is 後面是主動的進行式，意思不對；expect 是原形動詞；expectation 是名詞。",
+      "point": "語態——be expected to + 原形動詞（預計會）"
+    },
+    {
+      "id": "q205",
+      "no": "7-25",
+      "q": "Sarah wished there were more people ------- to work weekends because she was suffering from a severe manpower shortage.",
+      "opts": [
+        "regarding",
+        "approaching",
+        "willing",
+        "following"
+      ],
+      "a": 2,
+      "zh": "莎拉希望有更多人願意在週末上班，因為她正苦於人手嚴重不足。",
+      "why": "willing to + 原形動詞是「願意做某事」，people willing to work weekends 是「願意週末上班的人」，選 willing。regarding（關於）、approaching（接近）、following（在……之後）後面都不接 to + 動詞。",
+      "point": "單字——willing to + 原形動詞（願意）"
+    },
+    {
+      "id": "q206",
+      "no": "7-26",
+      "q": "------- are employees' medical expenses covered by the corporate medical insurance, but so are those of their spouses and children.",
+      "opts": [
+        "Up to",
+        "As",
+        "Not only",
+        "As soon as"
+      ],
+      "a": 2,
+      "zh": "公司的醫療保險不只給付員工的醫療費用，配偶和子女的醫療費用也在給付範圍內。",
+      "why": "空格後面的 are employees' medical expenses covered 是動詞在主詞前面的倒裝句，Not only 放在句首時後面要倒裝，後半句的 but 也跟它呼應，選 Not only。Up to（最多）、As、As soon as 後面都不用倒裝。",
+      "point": "倒裝——Not only 放句首，主詞和動詞倒裝"
+    },
+    {
+      "id": "q207",
+      "no": "7-27",
+      "q": "We will be changing the store layout with the ------- of encouraging shoppers to spend more time browsing the products.",
+      "opts": [
+        "trial",
+        "fact",
+        "aim",
+        "sequence"
+      ],
+      "a": 2,
+      "zh": "我們將調整店面的動線配置，目的是鼓勵顧客花更多時間瀏覽商品。",
+      "why": "with the aim of + V-ing 是「目的是……、為了……」，選 aim。trial（試驗）、fact（事實）、sequence（順序）都不跟 with the … of 構成表示目的的片語。",
+      "point": "片語——with the aim of + 動名詞（目的是）"
+    },
+    {
+      "id": "q208",
+      "no": "7-28",
+      "q": "------- parking attendants on duty, all employees will gather to hear the announcement from the general manager.",
+      "opts": [
+        "Rather than",
+        "Apart from",
+        "Between",
+        "Instead of"
+      ],
+      "a": 1,
+      "zh": "除了值班的停車場管理員之外，所有員工都要集合聽總經理宣布事情。",
+      "why": "值班的停車管理員不能離開，其他人都要集合，apart from 是「除了……之外」，選 Apart from。Rather than、Instead of 是「而不是」，意思不對；Between 是「在兩者之間」。",
+      "point": "介系詞——apart from（除了……之外）"
+    },
+    {
+      "id": "q209",
+      "no": "7-29",
+      "q": "Thanks to its ------- experience in the sector, the Turanti Group is now an innovative leader in developing automated systems for food processing.",
+      "opts": [
+        "extensive",
+        "prospective",
+        "acceptable",
+        "punctual"
+      ],
+      "a": 0,
+      "zh": "憑著在這個領域的豐富經驗，Turanti 集團現在是開發食品加工自動化系統的創新領導者。",
+      "why": "extensive experience 是「豐富的經驗」，選 extensive。prospective（未來的、可能的）、acceptable（可以接受的）、punctual（準時的）都不用來形容 experience。",
+      "point": "單字搭配——extensive experience（豐富的經驗）"
+    },
+    {
+      "id": "q210",
+      "no": "7-30",
+      "q": "In accordance with the Data Protection Act, all identifying information has been ------- from client testimonials on our website.",
+      "opts": [
+        "extended",
+        "produced",
+        "resolved",
+        "removed"
+      ],
+      "a": 3,
+      "zh": "依照資料保護法，我們網站上顧客推薦文裡所有可以辨識身分的資訊都已經移除。",
+      "why": "為了保護個資，可辨識身分的資訊要從推薦文裡「移除」，be removed from 是「從……被移除」，選 removed。extended（延長）、produced（生產）、resolved（解決）意思不合，也不接 from。",
+      "point": "單字——remove A from B（把 A 從 B 移除）"
     }
   ]
 }
