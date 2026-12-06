@@ -152,9 +152,9 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 第一排：考試（大一點）；第二排：單字集，可以多選，跟 jplt-study 的「清音／行」一樣 */
 .presets button[data-exam]{font-size:.9rem;padding:.38em .95em}
 .presets button[data-exam][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
-/* 加強複習標題列最右邊（「全部刪除」右邊）的「加強複習」開關：每個考試各自一份 */
+/* 加強複習標題列最右邊（「刪除」右邊）的「加強複習」開關：每個考試各自一份 */
 .weak-head .weakchip{margin-left:auto;align-self:center}
-.weak-clear:not([hidden]) + .weakchip{margin-left:0}   /* 有「全部刪除」時，由它靠右 */
+.weak-clear:not([hidden]) + .weakchip{margin-left:0}   /* 有「刪除」時，由它靠右 */
 .setchip.weakchip[aria-pressed="true"]{background:var(--shu-wash);color:var(--shu)}
 .sets{display:flex;gap:6px;flex-wrap:wrap}
 .setchip{
@@ -326,7 +326,7 @@ header{display:flex;flex-direction:column;gap:14px}
   font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;
 }
 .weak-empty{margin:0;font-size:calc(.8rem + 1px);color:var(--ink-faint)}
-/* 加強複習標題列最右邊的「全部刪除」 */
+/* 加強複習標題列的「刪除」：整個清單刪除 */
 .weak-clear{
   appearance:none;margin-left:auto;align-self:center;
   border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);
@@ -349,9 +349,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .all-item .az{font-size:.78rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .all-item[data-s="known"] .aw{color:var(--matcha)}
 .all-item[data-s="weak"] .aw{color:var(--shu)}
-.all-legend{font-size:.88rem;color:var(--ink-faint);flex-basis:100%}   /* 說明放到標題下一行 */
-.all-legend .k{color:var(--matcha);font-weight:700}
-.all-legend .w{color:var(--shu);font-weight:700}
 
 /* 手機（觸控螢幕）：小按鈕放大、加粗 */
 @media (hover:none) and (pointer:coarse){
@@ -486,7 +483,7 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="weak" id="weak-section" aria-labelledby="weak-title">
     <div class="weak-head">
       <h2 id="weak-title">加強複習</h2>
-      <button class="weak-clear" id="weak-clear" type="button" hidden>全部刪除</button>
+      <button class="weak-clear" id="weak-clear" type="button" hidden title="把這個清單的字全部刪除">刪除</button>
       <button class="setchip weakchip" data-preset="weak" type="button" aria-pressed="false" title="只練這個考試的「加強複習」清單，再點一次回到單字集">加強複習<span class="cnt" id="weak-cnt">0</span></button>
     </div>
     <ol class="all-list" id="weak-list"></ol>
@@ -496,7 +493,6 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="allcards" id="all-section" aria-labelledby="all-title">
     <div class="weak-head">
       <h2 id="all-title">單字表</h2>
-      <span class="all-legend"><span class="k">綠色</span>＝已熟　<span class="w">紅色</span>＝加強複習　點一下發音</span>
     </div>
     <ol class="all-list" id="all-list"></ol>
   </section>
@@ -1390,7 +1386,7 @@ header{display:flex;flex-direction:column;gap:14px}
     speak(k, true);
   });
 
-  // 全部刪除：清掉目前字表在加強複習裡的字（先確認）。跟往左滑刪除一樣，之後再答錯會重新加進來
+  // 「刪除」（整個清單）：清掉目前字表在加強複習裡的字（先確認）。跟往左滑刪除一樣，之後再答錯會重新加進來
   el.weakClear.addEventListener("click", function(){
     if(state.mode === "cloze"){
       var qs = CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); });
