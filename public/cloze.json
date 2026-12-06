@@ -1680,6 +1680,426 @@
       "zh": "即使停車服務處可能已經有您的車輛資料，有效的停車證還是必須清楚地放在車內看得到的地方。",
       "why": "停車證要放在讓人「看得清楚」的地方，clearly displayed 是固定搭配，選 clearly。nearly（幾乎）、highly（非常）、sharply（急劇地）都不跟 displayed 搭配。",
       "point": "單字搭配——clearly displayed（清楚地展示）"
+    },
+    {
+      "id": "q121",
+      "q": "When the apprentice attempted the task for the first time, he was ------- by Mrs. White.",
+      "opts": [
+        "guided",
+        "guides",
+        "guide",
+        "guiding"
+      ],
+      "a": 0,
+      "zh": "學徒第一次嘗試這項工作時，由懷特太太從旁指導。",
+      "why": "空格在 was 後面，後面又有 by Mrs. White，學徒是「被指導」的，要用過去分詞構成被動語態，選 guided。guides、guide 是動詞或名詞，不能接在 was 後面；guiding 是主動的進行式，後面要接受詞。",
+      "point": "語態——被動語態（be + 過去分詞）"
+    },
+    {
+      "id": "q122",
+      "q": "Once a repair is completed, the customer is ------- notified by e-mail.",
+      "opts": [
+        "automatic",
+        "automatically",
+        "automate",
+        "automation"
+      ],
+      "a": 1,
+      "zh": "維修一完成，系統就會自動用電子郵件通知顧客。",
+      "why": "is ------- notified：be 動詞和過去分詞 notified 中間要放副詞，選 automatically（自動地）。automatic 是形容詞、automate 是動詞、automation 是名詞。",
+      "point": "詞性——be 和過去分詞中間用副詞"
+    },
+    {
+      "id": "q123",
+      "q": "All rental ------- must be paid 30 days prior to the event, or the event is subject to cancellation.",
+      "opts": [
+        "recommendations",
+        "agencies",
+        "fees",
+        "periods"
+      ],
+      "a": 2,
+      "zh": "所有租借費用必須在活動前 30 天付清，否則活動可能會被取消。",
+      "why": "能「被支付」（be paid）的是費用，rental fees 是「租借費用」，選 fees。recommendations（推薦）、agencies（代理機構）、periods（期間）都不能用 paid。",
+      "point": "單字——rental fees（租金、租借費用）"
+    },
+    {
+      "id": "q124",
+      "q": "The increase in revenues was attributed to the ------- of the pricing structure.",
+      "opts": [
+        "simply",
+        "simple",
+        "simplify",
+        "simplification"
+      ],
+      "a": 3,
+      "zh": "營收增加要歸功於定價結構的簡化。",
+      "why": "空格在冠詞 the 和介系詞 of 中間，要放名詞，選 simplification（簡化）。simply 是副詞、simple 是形容詞、simplify 是動詞。",
+      "point": "詞性——the 和 of 中間用名詞"
+    },
+    {
+      "id": "q125",
+      "q": "Traditional marketing techniques do not always achieve the ------- results.",
+      "opts": [
+        "desire",
+        "desiring",
+        "desired",
+        "desirably"
+      ],
+      "a": 2,
+      "zh": "傳統的行銷手法不一定能達到想要的效果。",
+      "why": "空格在 the 和名詞 results 中間，要放形容詞。結果是「被期望」的，用過去分詞 desired，the desired results 是「想要的結果」。desire 是動詞或名詞；desiring 是主動的「渴望著的」，意思不對；desirably 是副詞。",
+      "point": "分詞形容詞——被動意思用過去分詞（-ed）"
+    },
+    {
+      "id": "q126",
+      "q": "John repeatedly tells his team members that ------- is the most effective way to resolve any issues.",
+      "opts": [
+        "talking",
+        "has talked",
+        "talks",
+        "will talk"
+      ],
+      "a": 0,
+      "zh": "約翰一再告訴他的團隊成員，溝通是解決任何問題最有效的方法。",
+      "why": "空格是 that 子句的主詞，後面已經有動詞 is，要用動名詞 talking（談話、溝通）當主詞。has talked、will talk 是動詞，不能當主詞；talks 當動詞不行，當名詞是複數，也跟 is 不一致。",
+      "point": "詞性——動名詞當主詞"
+    },
+    {
+      "id": "q127",
+      "q": "Once a seasonal item is sold out, it will not be available for purchase ------- the following year.",
+      "opts": [
+        "then",
+        "about",
+        "until",
+        "since"
+      ],
+      "a": 2,
+      "zh": "季節性商品一旦賣完，要到隔年才會再開放購買。",
+      "why": "not … until + 時間是「直到……才」，選 until。then 是副詞；about 是「關於、大約」；since 是「自從」，要搭配完成式，意思也不對。",
+      "point": "介系詞——not … until（直到……才）"
+    },
+    {
+      "id": "q128",
+      "q": "Following the fundraising event that was held last summer, the organization was able to ------- the construction of a new library in the area.",
+      "opts": [
+        "fund",
+        "emerge",
+        "appear",
+        "imply"
+      ],
+      "a": 0,
+      "zh": "去年夏天舉辦募款活動之後，這個組織才有能力出資在當地興建一座新的圖書館。",
+      "why": "前面說辦了募款活動，所以有錢「出資」蓋圖書館，fund 當動詞是「提供資金」，選 fund。emerge（出現）、appear（出現）是不及物動詞，後面不能接受詞；imply（暗示）意思不合。",
+      "point": "單字——fund（提供資金）"
+    },
+    {
+      "id": "q129",
+      "q": "Any customers ------- in buying the new X-10 series phone need to wait until next month.",
+      "opts": [
+        "interests",
+        "interesting",
+        "interestingly",
+        "interested"
+      ],
+      "a": 3,
+      "zh": "有興趣購買新款 X-10 系列手機的顧客，需要等到下個月。",
+      "why": "句子的動詞是 need，空格到 phone 是修飾 customers 的部分。人「感到有興趣」用 interested，customers interested in…＝customers who are interested in…，選 interested。interesting 是「令人感興趣的」，用來形容事物；interests 是動詞或名詞；interestingly 是副詞。",
+      "point": "分詞——be interested in 省略成 interested in 修飾名詞"
+    },
+    {
+      "id": "q130",
+      "q": "Upon the completion of the merger, HGB, Inc. will have to ------- all outstanding debts as well.",
+      "opts": [
+        "issue",
+        "consult",
+        "assume",
+        "affix"
+      ],
+      "a": 2,
+      "zh": "合併完成後，HGB 公司也必須承擔所有尚未清償的債務。",
+      "why": "assume 除了「假設」，還有「承擔（責任、債務）」的意思，assume debts 是「承擔債務」，選 assume。issue（發行；發布）、consult（請教）、affix（貼上）都不跟 debts 這樣搭配。",
+      "point": "單字搭配——assume debts（承擔債務）"
+    },
+    {
+      "id": "q131",
+      "q": "------- quite a buzz among youths, the Bingo Lingo game became very popular in Singapore.",
+      "opts": [
+        "Creates",
+        "Creating",
+        "Created",
+        "Create"
+      ],
+      "a": 1,
+      "zh": "Bingo Lingo 這款遊戲在年輕人之間引起不小的話題，在新加坡變得非常受歡迎。",
+      "why": "逗號前面是分詞構句，主詞是後面的 the Bingo Lingo game。遊戲是主動「引起」話題，後面又有受詞 quite a buzz，要用現在分詞 Creating。Created 是被動，後面不能接受詞；Creates、Create 是動詞，會讓句子有兩個動詞。",
+      "point": "分詞構句——主動意思用現在分詞"
+    },
+    {
+      "id": "q132",
+      "q": "Management has approved additional funds for the budget, which means we can ------- the expense for placing a new advertisement.",
+      "opts": [
+        "affordability",
+        "affordable",
+        "afford",
+        "affordably"
+      ],
+      "a": 2,
+      "zh": "管理階層已經核准追加預算，也就是說我們負擔得起刊登新廣告的費用了。",
+      "why": "助動詞 can 後面要接原形動詞，選 afford（負擔得起）。affordability 是名詞、affordable 是形容詞、affordably 是副詞。",
+      "point": "詞性——助動詞後面接原形動詞"
+    },
+    {
+      "id": "q133",
+      "q": "Should we need to contact you, we will make several ------- to reach you directly.",
+      "opts": [
+        "aims",
+        "experiences",
+        "attempts",
+        "pursuits"
+      ],
+      "a": 2,
+      "zh": "如果我們需要聯絡您，會多次嘗試直接與您聯繫。",
+      "why": "make an attempt to + 原形動詞是「嘗試做某事」，make several attempts 是「試了好幾次」，選 attempts。aims（目標）、experiences（經驗）、pursuits（追求；嗜好）都不這樣搭配。",
+      "point": "片語——make an attempt to + 原形動詞（嘗試）"
+    },
+    {
+      "id": "q134",
+      "q": "The new landscaping in the front of the building makes a much more positive ------- on visitors.",
+      "opts": [
+        "impress",
+        "impressively",
+        "impression",
+        "impressive"
+      ],
+      "a": 2,
+      "zh": "大樓前面新的景觀造景，讓訪客留下好得多的印象。",
+      "why": "空格在形容詞 positive 後面，又是 makes 的受詞，要放名詞，選 impression。make an impression on + 人是「讓某人留下印象」。impress 是動詞、impressively 是副詞、impressive 是形容詞。",
+      "point": "詞性——形容詞後面接名詞（make an impression on）"
+    },
+    {
+      "id": "q135",
+      "q": "Due to the ------- snowfall in December, the mountain routes have been shut down this winter.",
+      "opts": [
+        "extreme",
+        "feasible",
+        "vague",
+        "utmost"
+      ],
+      "a": 0,
+      "zh": "由於十二月的降雪量非常大，今年冬天山區的道路都封閉了。",
+      "why": "雪下到要封路，表示雪量「非常大」，extreme snowfall 是「極大的降雪」，選 extreme。feasible（可行的）、vague（模糊的）意思不合；utmost（最大的）只跟抽象名詞搭配，例如 utmost importance。",
+      "point": "單字——extreme（極端的、非常大的）"
+    },
+    {
+      "id": "q136",
+      "q": "In terms of customer base, Eversure Ltd. is ------- the leading firm in the film industry.",
+      "opts": [
+        "responsibly",
+        "undoubtedly",
+        "mutually",
+        "cooperatively"
+      ],
+      "a": 1,
+      "zh": "就客戶數量來說，Eversure 公司無疑是電影產業的龍頭。",
+      "why": "空格的副詞修飾整個判斷「是龍頭公司」，undoubtedly 是「毫無疑問地」，選 undoubtedly。responsibly（負責地）、mutually（互相地）、cooperatively（合作地）是形容做事的方式，放在 is 後面意思不通。",
+      "point": "單字——undoubtedly（無疑地）"
+    },
+    {
+      "id": "q137",
+      "q": "Ms. Kelly has been working in the same position for 8 ------- years.",
+      "opts": [
+        "straight",
+        "direct",
+        "connected",
+        "timely"
+      ],
+      "a": 0,
+      "zh": "凱利女士已經在同一個職位上連續工作了八年。",
+      "why": "straight 放在數字和時間單位中間，意思是「連續的」，8 straight years 是「連續八年」，選 straight。direct（直接的）、connected（相連的）、timely（及時的）都沒有這種用法。",
+      "point": "單字——數字 + straight + 時間（連續）"
+    },
+    {
+      "id": "q138",
+      "q": "The employees were encouraged to ------- give their feedback on the training course they had attended.",
+      "opts": [
+        "candid",
+        "candidness",
+        "be candid",
+        "candidly"
+      ],
+      "a": 3,
+      "zh": "公司鼓勵員工對參加過的訓練課程坦白地提出意見。",
+      "why": "空格在 to 和動詞 give 中間，要放副詞修飾動詞，選 candidly（坦白地）。candid 是形容詞、candidness 是名詞；be candid 後面不能再接動詞 give。",
+      "point": "詞性——to 和原形動詞中間用副詞"
+    },
+    {
+      "id": "q139",
+      "q": "The meeting is open to any employees ------- are interested in the development project underway.",
+      "opts": [
+        "who",
+        "whose",
+        "whoever",
+        "whichever"
+      ],
+      "a": 0,
+      "zh": "這場會議開放給所有對進行中的開發專案有興趣的員工參加。",
+      "why": "先行詞 employees 是人，空格在關係子句裡當主詞（後面直接接動詞 are），要用 who。whose 後面要接名詞；whoever、whichever 本身就包含先行詞，前面不能再有 employees。",
+      "point": "關係代名詞——先行詞是人、當主詞用 who"
+    },
+    {
+      "id": "q140",
+      "q": "Due to the strike at the World Library in Cleveland, the conference that was to be held there has been -------.",
+      "opts": [
+        "postponed",
+        "continued",
+        "addressed",
+        "featured"
+      ],
+      "a": 0,
+      "zh": "由於克里夫蘭的 World Library 發生罷工，原定在那裡舉行的會議已經延期。",
+      "why": "場地罷工，會議沒辦法如期舉行，所以是「被延期」，選 postponed。continued（繼續）意思相反；addressed（處理；致詞）、featured（以……為特色）意思不合。",
+      "point": "單字——postpone（延期）"
+    },
+    {
+      "id": "q141",
+      "q": "------- the current state of the economy, it is easy to understand why so many consumers are retaining their cars longer.",
+      "opts": [
+        "If",
+        "Given",
+        "Considered",
+        "Provided"
+      ],
+      "a": 1,
+      "zh": "考慮到目前的經濟狀況，就不難理解為什麼這麼多消費者把車子開得更久。",
+      "why": "given 可以當介系詞，意思是「考慮到、有鑑於」，後面接名詞，選 Given。If 和 Provided 是連接詞，後面要接子句；「考慮到」要說 Considering，不是 Considered。",
+      "point": "介系詞——given + 名詞（考慮到）"
+    },
+    {
+      "id": "q142",
+      "q": "Our website includes a voice-over function that ------- people with reading difficulties to place online orders.",
+      "opts": [
+        "conducts",
+        "enables",
+        "lets",
+        "shares"
+      ],
+      "a": 1,
+      "zh": "我們的網站有語音朗讀功能，讓有閱讀困難的人也能在線上訂購。",
+      "why": "enable + 受詞 + to + 原形動詞是「讓某人能夠做某事」，後面有 to place，選 enables。lets 的意思雖然接近，但 let + 受詞後面要接原形動詞，不加 to；conducts（進行）、shares（分享）意思不合。",
+      "point": "單字——enable + 受詞 + to + 原形動詞（讓……能夠）"
+    },
+    {
+      "id": "q143",
+      "q": "We provide not only home security systems but also commercial security, ------- security cameras, access control, and fire monitoring.",
+      "opts": [
+        "pertaining",
+        "following",
+        "including",
+        "considering"
+      ],
+      "a": 2,
+      "zh": "我們不只提供居家保全系統，也提供商用保全，包括監視攝影機、門禁管制和火災監控。",
+      "why": "空格後面是在列舉 commercial security 的項目，including 是「包括」，選 including。pertaining 要接 to（關於）；following 是「在……之後」；considering 是「考慮到」，意思都不合。",
+      "point": "介系詞——including + 名詞（包括）"
+    },
+    {
+      "id": "q144",
+      "q": "Although employee turnover has significantly increased following the negative news coverage, the HR manager is confident ------- will return to previous levels.",
+      "opts": [
+        "it",
+        "those",
+        "us",
+        "his"
+      ],
+      "a": 0,
+      "zh": "雖然在負面新聞報導之後員工流動率大幅上升，人資經理仍然有信心流動率會回到之前的水準。",
+      "why": "confident 後面省略了 that，空格是子句的主詞，要用主格；會「回到之前的水準」的是前面的 employee turnover（不可數、單數），用 it 代替，選 it。those 是複數；us 是受格；his 是所有格。",
+      "point": "代名詞——it 代替前面的單數名詞"
+    },
+    {
+      "id": "q145",
+      "q": "You can conduct the interviews in Room C ------- you ensure the room is empty by 4 P.M.",
+      "opts": [
+        "despite",
+        "while",
+        "still",
+        "provided"
+      ],
+      "a": 3,
+      "zh": "你可以在 C 會議室進行面試，只要你確保下午四點前把會議室空出來。",
+      "why": "空格後面是完整的子句，要放連接詞；意思是「只要四點前空出來，就可以用」，provided (that) 是「只要、前提是」，選 provided。despite 是介系詞，後面接名詞；while（當……的時候；雖然）意思不合；still 是副詞。",
+      "point": "連接詞——provided (that) + 子句（只要、前提是）"
+    },
+    {
+      "id": "q146",
+      "q": "Easy Networks offers its customers a ------- range of affordable IT support services.",
+      "opts": [
+        "far",
+        "high",
+        "broad",
+        "close"
+      ],
+      "a": 2,
+      "zh": "Easy Networks 為顧客提供各式各樣價格實惠的 IT 支援服務。",
+      "why": "a broad range of 和 a wide range of 一樣，意思是「各式各樣的」，選 broad。far（遠的）、high（高的）、close（近的）都不跟 range of 這樣搭配。",
+      "point": "單字搭配——a broad range of（各式各樣的、範圍很廣的）"
+    },
+    {
+      "id": "q147",
+      "q": "It is crucial that the employees understand ------- it is important to follow health and safety precautions at all times.",
+      "opts": [
+        "they",
+        "why",
+        "them",
+        "what"
+      ],
+      "a": 1,
+      "zh": "員工一定要了解，為什麼隨時遵守健康與安全的防護措施很重要。",
+      "why": "空格引導的子句是 understand 的受詞，後面的 it is important to… 已經是完整的句子，意思是「了解為什麼很重要」，選 why。what 後面的子句要缺主詞或受詞；they、them 是代名詞，不能引導子句。",
+      "point": "名詞子句——why + 完整子句（為什麼）"
+    },
+    {
+      "id": "q148",
+      "q": "The marketing director recommended that the new smartphone be released ------- of schedule.",
+      "opts": [
+        "as",
+        "ahead",
+        "from",
+        "some"
+      ],
+      "a": 1,
+      "zh": "行銷總監建議新款智慧型手機提前上市。",
+      "why": "ahead of schedule 是固定片語，意思是「比預定的時間早、提前」，選 ahead。as、from、some 接 of schedule 都不成片語。",
+      "point": "片語——ahead of schedule（比預定時間早）"
+    },
+    {
+      "id": "q149",
+      "q": "If the product is not under ------- but is repairable, a repair quote will be proposed before repairs begin.",
+      "opts": [
+        "guarantee",
+        "deadline",
+        "correspondence",
+        "segment"
+      ],
+      "a": 0,
+      "zh": "如果產品不在保固期內但還可以修，維修開始前會先提供維修報價。",
+      "why": "under guarantee（＝under warranty）是「在保固期內」，不在保固內才需要先報價，選 guarantee。deadline（期限）、correspondence（書信往來）、segment（部分）都不跟 under 這樣搭配。",
+      "point": "片語——under guarantee（在保固期內）"
+    },
+    {
+      "id": "q150",
+      "q": "The phone survey overcomes some of the ------- of the mail survey but remains somewhat costly.",
+      "opts": [
+        "shortcomings",
+        "achievements",
+        "distresses",
+        "credits"
+      ],
+      "a": 0,
+      "zh": "電話調查克服了郵寄調查的一些缺點，但費用還是有點高。",
+      "why": "overcome（克服）的受詞應該是不好的東西，shortcomings 是「缺點」，選 shortcomings。achievements（成就）、credits（功勞；學分）是好的東西，不會被克服；distresses（痛苦）不用來說調查方法。",
+      "point": "單字——overcome shortcomings（克服缺點）"
     }
   ]
 }
