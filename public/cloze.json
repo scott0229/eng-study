@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題。s 開頭是使用者提供的題目（答案、翻譯、考點、解析是 Claude 寫的），c 開頭是 Claude 寫的原創題。每題：q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題號從 s001 照順序編，不要重複使用：各裝置的瀏覽器會留著每個題號的作答紀錄。舊的 s101–s108、c001–c008 在 2026-12-06 清空時已經作廢，之後 s 編到 100 要跳到 s109，Claude 寫的題目從 c009 開始。",
+  "note": "多益 Part 5 風格的句子填空題。每題：q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。卡片上顯示的編號是題目在這個清單裡的順序（第一題是 1）。題號（id）：使用者提供的題目（答案、翻譯、考點、解析是 Claude 寫的），第 1–100 題是 s001–s100，第 101 題起改用 q 開頭（q101、q102……），數字跟卡片上的編號一樣；Claude 寫的原創題用 c 開頭，從 c009 開始。題號不要重複使用，因為各裝置的瀏覽器會留著每個題號的作答紀錄：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的題號，已經作廢，所以 101 以後才改用 q。q111 跟 s081 是同一題：使用者第四批貼的 121 題跟第三批的 121 題一樣，為了讓編號不位移先照樣保留。",
   "items": [
     {
       "id": "s001",
@@ -1260,6 +1260,426 @@
       "zh": "經過幾個星期的揣測之後，James Enterprises 正式宣布將以 490 萬美元收購 TSR 公司。",
       "why": "「正式宣布」之前的幾個星期，外界是在「揣測」收購的消息，weeks of speculation 是常見說法，選 speculation。education（教育）、performance（表現）、regulation（法規）意思都不合。",
       "point": "單字——speculation（揣測、傳聞）"
+    },
+    {
+      "id": "s091",
+      "q": "The company's success has had a lot to do with the ------- between staff members and clients.",
+      "opts": [
+        "related",
+        "relationship",
+        "relative",
+        "relate"
+      ],
+      "a": 1,
+      "zh": "這家公司的成功，跟員工與客戶之間的關係有很大的關聯。",
+      "why": "空格在冠詞 the 後面、介系詞 between 前面，要放名詞，選 relationship（關係）。the relationship between A and B 是「A 和 B 之間的關係」。related 是形容詞、relate 是動詞；relative 當名詞是「親戚」，意思不對。",
+      "point": "詞性——the 後面、介系詞前面用名詞"
+    },
+    {
+      "id": "s092",
+      "q": "As shown by a national survey, the most ------- destination for vacationers this year is Canada.",
+      "opts": [
+        "popular",
+        "popularly",
+        "popularity",
+        "popularize"
+      ],
+      "a": 0,
+      "zh": "一項全國性的調查顯示，今年最受度假旅客歡迎的目的地是加拿大。",
+      "why": "空格在 the most 和名詞 destination 中間，要放形容詞構成最高級，選 popular（受歡迎的）。popularly 是副詞、popularity 是名詞、popularize 是動詞。",
+      "point": "詞性——the most + 形容詞 + 名詞"
+    },
+    {
+      "id": "s093",
+      "q": "Orlistat is a medicine which can help ------- to lose weight if you are overweight.",
+      "opts": [
+        "you",
+        "your",
+        "yourself",
+        "yours"
+      ],
+      "a": 0,
+      "zh": "Orlistat 是一種藥，如果你體重過重，它可以幫助你減重。",
+      "why": "help + 受詞 + (to) + 原形動詞是「幫助某人做某事」，空格是 help 的受詞，要用受格 you。your 是所有格，後面要接名詞；yours 是所有格代名詞；yourself 要在主詞也是 you 的時候才用，這裡主詞是 medicine。",
+      "point": "代名詞——動詞後面用受格"
+    },
+    {
+      "id": "s094",
+      "q": "Karen has not visited the Manchester site since she moved to New York two years -------.",
+      "opts": [
+        "else",
+        "soon",
+        "ago",
+        "already"
+      ],
+      "a": 2,
+      "zh": "凱倫自從兩年前搬到紐約之後，就沒有再去過曼徹斯特的據點。",
+      "why": "一段時間 + ago 是「……以前」，two years ago 是「兩年前」，搭配過去式 moved，選 ago。else（其他）、soon（很快）、already（已經）都不能接在 two years 後面。",
+      "point": "單字——一段時間 + ago（……以前）"
+    },
+    {
+      "id": "s095",
+      "q": "I am writing to apply for the position of sales manager that was recently ------- in the Daily Herald.",
+      "opts": [
+        "advertise",
+        "advertising",
+        "advertised",
+        "to advertise"
+      ],
+      "a": 2,
+      "zh": "我寫這封信是要應徵最近刊登在 Daily Herald 上的業務經理一職。",
+      "why": "職缺是「被刊登」的，was 後面要接過去分詞構成被動語態，選 advertised。advertise 是原形；advertising 接在 was 後面是主動的進行式，意思不對；to advertise 是不定詞。",
+      "point": "語態——被動語態（be + 過去分詞）"
+    },
+    {
+      "id": "s096",
+      "q": "Juniper, Inc. offers competitive salaries and attracts some of the best talent ------- the industry.",
+      "opts": [
+        "in",
+        "by",
+        "from",
+        "at"
+      ],
+      "a": 0,
+      "zh": "Juniper 公司提供有競爭力的薪資，吸引了業界一些最頂尖的人才。",
+      "why": "最高級後面用 in 表示範圍，the best talent in the industry 是「業界最好的人才」，選 in。by 表示方法或行為者；from 是「來自」；at 用在比較小的地點，不跟 industry 搭配。",
+      "point": "介系詞——最高級 + in + 範圍"
+    },
+    {
+      "id": "s097",
+      "q": "Please ------- to our monthly newsletter if you would like to learn about all the latest deals.",
+      "opts": [
+        "browse",
+        "subscribe",
+        "conform",
+        "retrieve"
+      ],
+      "a": 1,
+      "zh": "如果想知道所有最新的優惠，請訂閱我們的每月電子報。",
+      "why": "subscribe to + 刊物是「訂閱」，後面是 to our monthly newsletter，選 subscribe。browse（瀏覽）是及物動詞，不接 to；conform to 是「遵守」；retrieve（取回）意思不合。",
+      "point": "單字——subscribe to（訂閱）"
+    },
+    {
+      "id": "s098",
+      "q": "Consumers have started to ------- whether TFM will ever deliver on its quality promise.",
+      "opts": [
+        "doubt",
+        "doubter",
+        "doubtful",
+        "doubtfully"
+      ],
+      "a": 0,
+      "zh": "消費者已經開始懷疑 TFM 到底會不會兌現品質方面的承諾。",
+      "why": "start to + 原形動詞，空格要放動詞，後面的 whether 子句是它的受詞，選 doubt（懷疑）。doubter 是名詞（懷疑的人）、doubtful 是形容詞、doubtfully 是副詞。",
+      "point": "詞性——to 後面接原形動詞"
+    },
+    {
+      "id": "s099",
+      "q": "The ------- building will be closed for renovation work throughout December.",
+      "opts": [
+        "ultimate",
+        "whole",
+        "prompt",
+        "perfect"
+      ],
+      "a": 1,
+      "zh": "整棟大樓在十二月期間都會因為整修工程而關閉。",
+      "why": "the whole building 是「整棟大樓」，選 whole。ultimate（最終的）、prompt（迅速的）、perfect（完美的）用來形容 building 意思都不通。",
+      "point": "單字——the whole + 名詞（整個）"
+    },
+    {
+      "id": "s100",
+      "q": "The racehorse has been ------- faster since the new horse trainer joined the club.",
+      "opts": [
+        "much",
+        "very",
+        "so",
+        "such"
+      ],
+      "a": 0,
+      "zh": "自從新的馴馬師加入俱樂部之後，這匹賽馬變得快多了。",
+      "why": "faster 是比較級，加強比較級要用 much（……得多），選 much。very、so 修飾原級（very fast、so fast）；such 後面要接名詞。",
+      "point": "比較級——much 修飾比較級"
+    },
+    {
+      "id": "q101",
+      "q": "Maintaining quality products and services along with a high level of customer satisfaction is ------- for business success.",
+      "opts": [
+        "criticize",
+        "criticism",
+        "critical",
+        "critically"
+      ],
+      "a": 2,
+      "zh": "維持高品質的產品和服務，同時保持很高的顧客滿意度，對事業成功非常重要。",
+      "why": "空格在 be 動詞 is 後面當補語，要用形容詞，be critical for 是「對……非常重要」，選 critical。criticize 是動詞；criticism（批評）是名詞，意思不對；critically 是副詞。",
+      "point": "詞性——be 動詞後面用形容詞"
+    },
+    {
+      "id": "q102",
+      "q": "The layout of the retail stores will be rearranged so that the shopping experience can be ------- aligned with consumers' shopping behavior.",
+      "opts": [
+        "strategize",
+        "strategy",
+        "more strategic",
+        "more strategically"
+      ],
+      "a": 3,
+      "zh": "零售店的動線配置將重新調整，讓購物體驗能更有策略地配合消費者的購物行為。",
+      "why": "can be ------- aligned：be 動詞和過去分詞 aligned 中間要放副詞，選 more strategically（更有策略地）。strategize 是動詞、strategy 是名詞、more strategic 是形容詞，都不能修飾過去分詞。",
+      "point": "詞性——be 和過去分詞中間用副詞"
+    },
+    {
+      "id": "q103",
+      "q": "Extended ------- to sunlight here in Barrosa can damage your skin, so always make sure to put on sunscreen before going out.",
+      "opts": [
+        "expose",
+        "exposed",
+        "exposure",
+        "exposing"
+      ],
+      "a": 2,
+      "zh": "在巴羅薩這裡長時間曬太陽會傷害皮膚，所以出門前一定要擦防曬乳。",
+      "why": "空格在形容詞 extended（長時間的）後面，又是 can damage 的主詞，要放名詞，exposure to 是「暴露在……之下」，選 exposure。expose 是動詞、exposed 是過去分詞；exposing 是動名詞，後面要直接接受詞，不接 to。",
+      "point": "詞性——形容詞後面、主詞的位置用名詞"
+    },
+    {
+      "id": "q104",
+      "q": "Ms. Duncalf is currently in ------- of the firm's Osaka branch and manages all activities in the area.",
+      "opts": [
+        "responsibility",
+        "touch",
+        "charge",
+        "supervision"
+      ],
+      "a": 2,
+      "zh": "鄧卡夫女士目前負責公司的大阪分公司，管理那個地區的所有業務。",
+      "why": "in charge of 是「負責、掌管」，後面說她管理那個地區的所有業務，選 charge。in touch 要接 with（保持聯絡）；responsibility 的說法是 have responsibility for；supervision 的說法是 under the supervision of（在……的監督下）。",
+      "point": "片語——in charge of（負責）"
+    },
+    {
+      "id": "q105",
+      "q": "The friendly staff members at the Hotel Milo Surrey pride ------- on the excellent customer service and expertise they offer clients.",
+      "opts": [
+        "they",
+        "them",
+        "themselves",
+        "theirs"
+      ],
+      "a": 2,
+      "zh": "Hotel Milo Surrey 親切的員工，對他們提供給客人的優質服務和專業能力感到自豪。",
+      "why": "pride oneself on 是固定用法，意思是「以……自豪」，受詞和主詞 staff members 是同一群人，要用反身代名詞 themselves。they 是主格、them 是受格（指別人）、theirs 是所有格代名詞。",
+      "point": "代名詞——pride oneself on（以……自豪）"
+    },
+    {
+      "id": "q106",
+      "q": "The Airport Trust Fund is the ------- funding source for federal aviation programs.",
+      "opts": [
+        "most",
+        "early",
+        "surrounding",
+        "primary"
+      ],
+      "a": 3,
+      "zh": "Airport Trust Fund 是聯邦航空計畫主要的資金來源。",
+      "why": "primary 是「主要的」，the primary funding source 是「主要的資金來源」，選 primary。most 不能直接放在 the 和名詞中間當形容詞；early（早的）、surrounding（周圍的）意思不合。",
+      "point": "單字——primary source（主要來源）"
+    },
+    {
+      "id": "q107",
+      "q": "Faraday Jones was employed at the London branch of Katsin, Inc. ------- she went on maternity leave.",
+      "opts": [
+        "unless",
+        "on",
+        "until",
+        "rather"
+      ],
+      "a": 2,
+      "zh": "Faraday Jones 在請產假之前，一直在 Katsin 公司的倫敦分公司工作。",
+      "why": "空格後面是完整的子句，要放連接詞；她在那裡工作「直到」請產假為止，選 until。unless（除非）意思不合；on 是介系詞、rather 是副詞，都不能接子句。",
+      "point": "連接詞——until + 子句（直到）"
+    },
+    {
+      "id": "q108",
+      "q": "The processing of admission applications can be done ------- receiving all the documents.",
+      "opts": [
+        "first",
+        "soon",
+        "next",
+        "upon"
+      ],
+      "a": 3,
+      "zh": "收到所有文件之後，就可以開始處理入學申請。",
+      "why": "空格後面是動名詞 receiving，要放介系詞，upon + V-ing 是「一……就、在……之後」，選 upon。first、soon、next 是副詞，不能接動名詞。",
+      "point": "介系詞——upon + 動名詞（一……就）"
+    },
+    {
+      "id": "q109",
+      "q": "The research and development team that John ------- is now performing extremely well.",
+      "opts": [
+        "built",
+        "will build",
+        "to build",
+        "building"
+      ],
+      "a": 0,
+      "zh": "約翰建立的研發團隊現在表現得非常好。",
+      "why": "that John ------- 是修飾 team 的關係子句，缺一個動詞；團隊現在表現很好，表示已經建立了，要用過去式 built。will build 是未來式，還沒建立的團隊不會「現在表現很好」；to build 和 building 不能單獨當子句的動詞。",
+      "point": "時態——關係子句的動詞用過去式"
+    },
+    {
+      "id": "q110",
+      "q": "The government ------- all businesses to ensure their tax returns are completed on time.",
+      "opts": [
+        "urges",
+        "makes",
+        "suspends",
+        "serves"
+      ],
+      "a": 0,
+      "zh": "政府呼籲所有企業務必準時完成報稅。",
+      "why": "urge + 受詞 + to + 原形動詞是「敦促某人做某事」，句型和意思都符合，選 urges。make + 受詞後面要接原形動詞，不加 to；suspends（暫停）、serves（服務）意思不合。",
+      "point": "單字——urge + 受詞 + to + 原形動詞（敦促）"
+    },
+    {
+      "id": "q111",
+      "q": "IPM, Inc. will be working in collaboration with H&M Limited, which has considerable ------- in this field.",
+      "opts": [
+        "expert",
+        "expertise",
+        "expertizing",
+        "expertized"
+      ],
+      "a": 1,
+      "zh": "IPM 公司將與 H&M Limited 合作，後者在這個領域擁有相當豐富的專業知識。",
+      "why": "空格在形容詞 considerable 後面，又是 has 的受詞，要放名詞。considerable 修飾不可數名詞，選 expertise（專業知識）。expert 是可數名詞（專家），單數前面要有冠詞；expertizing、expertized 是動詞的變化形。",
+      "point": "詞性——形容詞後面接名詞"
+    },
+    {
+      "id": "q112",
+      "q": "Unless another ------- applicant is found, Mr. Johns will be transferred to the office in China.",
+      "opts": [
+        "suitable",
+        "durable",
+        "incapable",
+        "accessible"
+      ],
+      "a": 0,
+      "zh": "除非找到另一位合適的人選，否則約翰斯先生將被調到中國的辦公室。",
+      "why": "suitable 是「合適的」，a suitable applicant 是「合適的應徵者」，選 suitable。durable（耐用的）是形容東西；incapable（沒有能力的）意思相反；accessible（容易到達的、可使用的）不用來形容應徵者。",
+      "point": "單字——suitable applicant（合適的應徵者）"
+    },
+    {
+      "id": "q113",
+      "q": "The purchasing manager did not buy the supplier's goods because they were ------- cost-effective nor of sufficient quality.",
+      "opts": [
+        "either",
+        "neither",
+        "both",
+        "only"
+      ],
+      "a": 1,
+      "zh": "採購經理沒有買那家供應商的貨，因為那些貨既不划算，品質也不夠好。",
+      "why": "後面有 nor，要跟 neither 搭配，neither A nor B 是「既不 A 也不 B」，選 neither。either 搭配 or；both 搭配 and；only 不跟 nor 搭配。",
+      "point": "連接詞——neither A nor B（既不……也不……）"
+    },
+    {
+      "id": "q114",
+      "q": "The shipment was ------- on time every week, and it was for this reason that the procurement team continually awarded contracts to the same company.",
+      "opts": [
+        "invariable",
+        "invariant",
+        "invariably",
+        "invariability"
+      ],
+      "a": 2,
+      "zh": "貨物每個星期總是準時送達，採購團隊就是因為這樣才一直把合約給同一家公司。",
+      "why": "was 後面已經有補語 on time（準時），空格要放副詞修飾，選 invariably（總是、一直不變地）。invariable、invariant 是形容詞；invariability 是名詞。",
+      "point": "詞性——be 動詞和補語中間用副詞"
+    },
+    {
+      "id": "q115",
+      "q": "You cannot access the building unless you have been ------- by a member of the security team.",
+      "opts": [
+        "admired",
+        "announced",
+        "abandoned",
+        "authorized"
+      ],
+      "a": 3,
+      "zh": "除非得到保全人員的許可，否則你不能進入這棟大樓。",
+      "why": "進入大樓需要保全人員的「許可」，authorize 是「授權、准許」，選 authorized。admired（欽佩）、announced（宣布）、abandoned（拋棄）意思都不合。",
+      "point": "單字——be authorized by（得到……的許可）"
+    },
+    {
+      "id": "q116",
+      "q": "Hotel guests may be offered a luxury room if ------- standard rooms are available.",
+      "opts": [
+        "no",
+        "each",
+        "none",
+        "any"
+      ],
+      "a": 0,
+      "zh": "如果沒有標準客房了，飯店的客人可能會被安排住豪華客房。",
+      "why": "沒有標準房才會改給豪華房，no + 名詞是「沒有……」，選 no。none 是代名詞，要說 none of the standard rooms；each 後面接單數名詞；any 放進去變成「有標準房的話」，意思相反。",
+      "point": "限定詞——no + 名詞（沒有）"
+    },
+    {
+      "id": "q117",
+      "q": "Employees ------- on business purposes must ensure they submit their expense report before the required date.",
+      "opts": [
+        "travel",
+        "travels",
+        "traveling",
+        "traveled"
+      ],
+      "a": 2,
+      "zh": "出差的員工務必在規定的日期前提交費用報告。",
+      "why": "句子的動詞是 must ensure，空格到 purposes 是修飾 Employees 的部分；員工是主動「出差」，要用現在分詞 traveling（＝who travel）。travel、travels 是動詞，會讓句子有兩個動詞；traveled 是過去分詞，表示被動。",
+      "point": "分詞——現在分詞修飾名詞（主動）"
+    },
+    {
+      "id": "q118",
+      "q": "The store's annual sale event was a huge success as a result of the advertisements that were placed with local -------.",
+      "opts": [
+        "data",
+        "media",
+        "advice",
+        "evidence"
+      ],
+      "a": 1,
+      "zh": "這家店的年度特賣活動非常成功，要歸功於在當地媒體刊登的廣告。",
+      "why": "廣告是刊登在「媒體」上的，place an advertisement with local media 是「在當地媒體登廣告」，選 media。data（資料）、advice（建議）、evidence（證據）都不是可以登廣告的地方。",
+      "point": "單字——place an advertisement with + 媒體（在媒體上登廣告）"
+    },
+    {
+      "id": "q119",
+      "q": "Tasty Coffee, Asia's largest coffee shop chain, today announced plans to expand its ------- into Vietnam.",
+      "opts": [
+        "audience",
+        "transportation",
+        "presence",
+        "difference"
+      ],
+      "a": 2,
+      "zh": "亞洲最大的連鎖咖啡店 Tasty Coffee 今天宣布，計畫把事業版圖擴展到越南。",
+      "why": "presence 在商業上指「（在某個市場的）據點、事業版圖」，expand its presence into + 地方是「把版圖擴展到某地」，選 presence。audience（觀眾）、transportation（交通運輸）、difference（差異）意思不合。",
+      "point": "單字搭配——expand its presence（擴大據點、版圖）"
+    },
+    {
+      "id": "q120",
+      "q": "Even though your vehicle information may be on file with the Parking Services office, a valid permit must be ------- displayed in your vehicle.",
+      "opts": [
+        "nearly",
+        "highly",
+        "sharply",
+        "clearly"
+      ],
+      "a": 3,
+      "zh": "即使停車服務處可能已經有您的車輛資料，有效的停車證還是必須清楚地放在車內看得到的地方。",
+      "why": "停車證要放在讓人「看得清楚」的地方，clearly displayed 是固定搭配，選 clearly。nearly（幾乎）、highly（非常）、sharply（急劇地）都不跟 displayed 搭配。",
+      "point": "單字搭配——clearly displayed（清楚地展示）"
     }
   ]
 }
