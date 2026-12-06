@@ -676,10 +676,18 @@ header{display:flex;flex-direction:column;gap:14px}
         return res.arrayBuffer();
       }).then(function(data){
         return new Promise(function(resolve, reject){ ctx.decodeAudioData(data, resolve, reject); });
-      });
+      }).then(function(buf){ return {buf:buf, lead:leadSilence(buf)}; });
       bufferCache[path].catch(function(){ delete bufferCache[path]; });   // 失敗的不要記住，下次再試
     }
     return bufferCache[path];
+  }
+
+  // 音檔開頭的空白（Google 語音和 MP3 編碼都會留一點）：播放時跳過，換字時聲音馬上出來
+  function leadSilence(buf){
+    var d = buf.getChannelData(0), max = Math.min(d.length, Math.floor(buf.sampleRate * 0.6)), i = 0;
+    while(i < max && Math.abs(d[i]) < 0.02) i++;
+    if(i >= max) return 0;
+    return Math.max(0, i / buf.sampleRate - 0.02);   // 留 0.02 秒，不要切到字的開頭
   }
 
   /* iPhone 主畫面 App 切到背景再回來，舊的 AudioContext 常常卡住（jplt-study 遇過），
@@ -725,16 +733,17 @@ header{display:flex;flex-direction:column;gap:14px}
       var r = ctx.resume();
       if(r && r.catch) r.catch(function(){});
     }
-    loadBuffer(path, ctx).then(function(buf){
+    loadBuffer(path, ctx).then(function(a){
       if(my !== speakSeq || ctx !== actx) return; // 已經換下一個了，或音訊已經重建
+      var buf = a.buf;
       var src = ctx.createBufferSource();
       src.buffer = buf;
       src.connect(outNode);
       // 安靜一陣子之後，iPhone／藍牙耳機要一點時間叫醒聲音輸出，開頭會被吃掉：超過 1 秒沒出聲時先空 0.25 秒
       var now = ctx.currentTime;
       var when = now - lastEnd > 1 ? now + 0.25 : 0;
-      src.start(when);
-      lastEnd = Math.max(when, now) + buf.duration;
+      src.start(when, a.lead);                     // 跳過開頭的空白
+      lastEnd = Math.max(when, now) + buf.duration - a.lead;
       playing = src;
     }, function(){
       if(my === speakSeq && ctx === actx) speakWithVoice(text);   // 檔案不存在、網路斷：退回內建語音
@@ -867,11 +876,17 @@ header{display:flex;flex-direction:column;gap:14px}
     if(histPos === -1){ liveSnap = snap(); histPos = past.length - 1; }
     else histPos--;
     applySnap(past[histPos]);
+    sayShown();
+  }
+  // 英→中：用 < > 切到前面的題目時也唸那個字（看「發音」開關）
+  function sayShown(){
+    if(state.mode === "card" && state.current && !state.current.cloze) speak(state.current.w);
   }
   function goNext(){
     if(histPos !== -1){
       if(histPos < past.length - 1){ histPos++; applySnap(past[histPos]); }
       else{ histPos = -1; var l = liveSnap; liveSnap = null; applySnap(l); }
+      sayShown();
       return;
     }
     nextCard();
@@ -897,6 +912,9 @@ header{display:flex;flex-direction:column;gap:14px}
     else if(state.current && state.mode === "card" && touched && state.sound) speak(state.current.w);
     // 中→英：先把這張的發音載好，作答時馬上出聲（音訊還沒啟動時跳過，等第一次點擊）
     else if(state.current && !state.current.cloze && actx && state.sound) loadBuffer("/audio/w/" + audioName(state.current.w), actx).catch(function(){});
+    // 下一張的發音先載好，換過去時馬上出聲，不用等下載
+    var nx = state.queue[0];
+    if(nx && !nx.cloze && actx && (state.sound || state.mode === "listen")) loadBuffer("/audio/w/" + audioName(nx.w), actx).catch(function(){});
   }
 
   /* ---------- 四選一（字卡、聽音都是） ---------- */

@@ -5,6 +5,7 @@
     python scripts/make_audio.py                     # 只產生還沒有的
     python scripts/make_audio.py --only invoice budget   # 只做這幾個字（試聽用）
     python scripts/make_audio.py --force             # 全部重做
+    python scripts/make_audio.py --force --words-only   # 只重做單字（改單字語速時）
 
 檔案位置：
     public/audio/w/<碼位>.mp3   單字
@@ -77,11 +78,12 @@ def synthesize(key, text, voice, rate):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", default="en-US-Neural2-F")
-    ap.add_argument("--word-rate", type=float, default=0.9)    # 單字稍慢，聽得清楚
+    ap.add_argument("--word-rate", type=float, default=1.1)    # 單字稍快（原本 0.9 聽起來太慢）
     ap.add_argument("--ex-rate", type=float, default=1.0)      # 例句用正常語速，接近多益聽力
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", nargs="*", help="只做這幾個字（單字和例句都做）")
+    ap.add_argument("--words-only", action="store_true", help="只做單字，不做例句（例如只改單字語速時配 --force）")
     # 帳號是 Workers Paid（一個網站最多 100,000 個檔案），所以預設全部都錄。
     # 檔案數要省的時候可以用 --no-ex-if-only c1,c2：只出現在這些字表的字不錄例句（網頁會退回瀏覽器語音）
     ap.add_argument("--no-ex-if-only", default="", help="只在這些字表的字不錄例句，逗號分隔；預設空字串＝全部都錄")
@@ -104,6 +106,8 @@ def main():
     jobs = []
     for w, e in entries.items():
         jobs.append((OUT / "w" / audio_name(w), w, args.word_rate))
+        if args.words_only:
+            continue
         if skip_ex and member.get(w, set()) <= skip_ex:
             continue                             # 只在 C1／C2 的字：不錄例句
         jobs.append((OUT / "s" / audio_name(w), e[3], args.ex_rate))
