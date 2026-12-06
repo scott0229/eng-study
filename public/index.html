@@ -404,7 +404,7 @@ header{display:flex;flex-direction:column;gap:14px}
       <div class="presets">
         <button data-exam="toeic" aria-pressed="true" title="多益：NGSL ＋ TSL ＋ BSL">多益<span class="cnt" data-exam-cnt="toeic"></span></button>
         <button data-exam="toefl" aria-pressed="false" title="托福：NGSL ＋ NAWL">托福<span class="cnt" data-exam-cnt="toefl"></span></button>
-        <button data-exam="ielts" aria-pressed="false" title="雅思：NGSL ＋ NAWL">雅思<span class="cnt" data-exam-cnt="ielts"></span></button>
+        <button data-exam="ielts" aria-pressed="false" title="雅思：依官方的分數和 CEFR 對照分級（4.0–5.0＝A1–B1，5.5–6.5＝B2，7.0–8.0＝C1，8.5 以上＝C2）">雅思<span class="cnt" data-exam-cnt="ielts"></span></button>
         <button data-exam="cefr" aria-pressed="false" title="CEFR 分級：A1–B2 用 CEFR-J，C1–C2 用 Octanove">CEFR<span class="cnt" data-exam-cnt="cefr"></span></button>
       </div>
     </div>
@@ -419,6 +419,10 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="setchip" data-set="b2" data-group="cefr" aria-pressed="false" title="CEFR B2：2417 字（CEFR-J Wordlist 1.5）">B2<span class="cnt">2,417</span></button>
       <button class="setchip" data-set="c1" data-group="cefr" aria-pressed="false" title="CEFR C1：913 字（Octanove Vocabulary Profile 1.0）">C1<span class="cnt">913</span></button>
       <button class="setchip" data-set="c2" data-group="cefr" aria-pressed="false" title="CEFR C2：875 字（Octanove Vocabulary Profile 1.0）">C2<span class="cnt">875</span></button>
+      <button class="setchip" data-set="i40" data-group="ielts" aria-pressed="false" title="雅思 4.0–5.0：CEFR A1–B1，4432 字">4.0–5.0<span class="cnt">4,432</span></button>
+      <button class="setchip" data-set="i55" data-group="ielts" aria-pressed="false" title="雅思 5.5–6.5：CEFR B2，2417 字">5.5–6.5<span class="cnt">2,417</span></button>
+      <button class="setchip" data-set="i70" data-group="ielts" aria-pressed="false" title="雅思 7.0–8.0：CEFR C1，913 字">7.0–8.0<span class="cnt">913</span></button>
+      <button class="setchip" data-set="i85" data-group="ielts" aria-pressed="false" title="雅思 8.5 以上：CEFR C2，875 字">8.5 以上<span class="cnt">875</span></button>
       <button class="setchip weakchip" data-preset="weak" aria-pressed="false" title="只練這個考試的「加強複習」清單">加強複習<span class="cnt" id="weak-cnt">0</span></button>
     </div>
   </section>
@@ -500,17 +504,20 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 資料：public/words.json（scripts/build_words.py 產生） ----------
      每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。 */
-  var LIST_IDS = ["ngsl","tsl","bsl","nawl","a1","a2","b1","b2","c1","c2"];
-  var LISTS = {ngsl:[], tsl:[], bsl:[], nawl:[], a1:[], a2:[], b1:[], b2:[], c1:[], c2:[]};
-  var LIST_NAME = {ngsl:"NGSL", tsl:"TSL", bsl:"BSL", nawl:"NAWL", a1:"A1", a2:"A2", b1:"B1", b2:"B2", c1:"C1", c2:"C2", all:"全部"};
-  // 第一排的考試＝一組單字集：多益用一般＋多益＋商業字表，托福、雅思用一般＋學術字表
-  var EXAMS = {toeic:["ngsl","tsl","bsl"], toefl:["ngsl","nawl"], ielts:["ngsl","nawl"], cefr:["a1","a2","b1","b2","c1","c2"]};
+  // i40～i85 是雅思的分數段，不在 words.json 裡，載入後用 CEFR 等級組出來（IELTS_BANDS）
+  var LIST_IDS = ["ngsl","tsl","bsl","nawl","a1","a2","b1","b2","c1","c2","i40","i55","i70","i85"];
+  var LISTS = {ngsl:[], tsl:[], bsl:[], nawl:[], a1:[], a2:[], b1:[], b2:[], c1:[], c2:[], i40:[], i55:[], i70:[], i85:[]};
+  var LIST_NAME = {ngsl:"NGSL", tsl:"TSL", bsl:"BSL", nawl:"NAWL", a1:"A1", a2:"A2", b1:"B1", b2:"B2", c1:"C1", c2:"C2", i40:"4.0–5.0", i55:"5.5–6.5", i70:"7.0–8.0", i85:"8.5 以上", all:"全部"};
+  // 雅思官方的分數和 CEFR 對照：4.0–5.0＝B1、5.5–6.5＝B2、7.0–8.0＝C1、8.5 以上＝C2；A1、A2 的基本字也算在 4.0–5.0
+  var IELTS_BANDS = {i40:["a1","a2","b1"], i55:["b2"], i70:["c1"], i85:["c2"]};
+  // 第一排的考試＝一組單字集：多益用一般＋多益＋商業字表，托福用一般＋學術字表，雅思用分數段
+  var EXAMS = {toeic:["ngsl","tsl","bsl"], toefl:["ngsl","nawl"], ielts:["i40","i55","i70","i85"], cefr:["a1","a2","b1","b2","c1","c2"]};
   // 每個考試在第二排顯示哪一組單字集
-  var EXAM_GROUP = {toeic:"core", toefl:"core", ielts:"core", cefr:"cefr"};
-  var GROUP_SETS = {core:["ngsl","tsl","bsl","nawl"], cefr:["a1","a2","b1","b2","c1","c2"]};
+  var EXAM_GROUP = {toeic:"core", toefl:"core", ielts:"ielts", cefr:"cefr"};
+  var GROUP_SETS = {core:["ngsl","tsl","bsl","nawl"], ielts:["i40","i55","i70","i85"], cefr:["a1","a2","b1","b2","c1","c2"]};
   var IN_LIST = {};               // 單字 -> {ngsl:true, tsl:true, ...}：這個字在哪些單字集裡
   // TSL 和 BSL 有 575 個字重複：每個字表各有自己的一份（排名不同），熟練度照單字共用
-  var ENTRIES = {ngsl:[], tsl:[], bsl:[], nawl:[], a1:[], a2:[], b1:[], b2:[], c1:[], c2:[], all:[]};   // 字表 -> [{w, ipa, zh, ex, exz, list, rank}]；all＝全部合併、重複的只留一個
+  var ENTRIES = {ngsl:[], tsl:[], bsl:[], nawl:[], a1:[], a2:[], b1:[], b2:[], c1:[], c2:[], i40:[], i55:[], i70:[], i85:[], all:[]};   // 字表 -> [{w, ipa, zh, ex, exz, list, rank}]；all＝全部合併、重複的只留一個
   var BY_WORD = {};               // 單字 -> 第一個出現的字表裡的那一份
 
   function indexWords(){
@@ -556,6 +563,8 @@ header{display:flex;flex-direction:column;gap:14px}
         // 上次選的考試和單字集（只存本機）
         if(typeof d.exam === "string" && EXAMS[d.exam]) state.exam = d.exam;
         if(Array.isArray(d.sets)) state.sets = d.sets.filter(function(l){ return LIST_IDS.indexOf(l) !== -1; });
+        // 存的單字集不在這個考試的第二排（例如以前雅思是 NGSL＋NAWL），就換回這個考試預設的組合
+        if(state.sets.some(function(l){ return GROUP_SETS[EXAM_GROUP[state.exam]].indexOf(l) === -1; })) state.sets = EXAMS[state.exam].slice();
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
         if(typeof d.weak === "boolean") state.weak = d.weak;
@@ -1567,6 +1576,7 @@ header{display:flex;flex-direction:column;gap:14px}
     return res.json();
   }).then(function(d){ return clozeLoad.then(function(){ return d; }); }).then(function(d){
     LIST_IDS.forEach(function(l){ LISTS[l] = d.lists[l] || []; });
+    Object.keys(IELTS_BANDS).forEach(function(b){ LISTS[b] = [].concat.apply([], IELTS_BANDS[b].map(function(l){ return LISTS[l]; })); });
     indexWords();
     listCache.key = null;                 // 單字還沒載入前算過一次（空的），載入後要重算
     // 第一排固定顯示總字數：第二排那一組單字集全部選起來的字數（重複的只算一次），不管第二排實際選了哪些
