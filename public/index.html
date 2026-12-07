@@ -1667,20 +1667,16 @@ header{display:flex;flex-direction:column;gap:14px}
   });
 
   // 測驗結果：點一下先確認再歸零（記下現在的數字當起點，同步才不會被蓋回去）
-  /* 各等級正確率：每一列都包含比它低的等級（例如多益 780分＝545分以下＋550–780分的字）。
+  /* 各等級正確率：一列一個分數段，名稱跟第二排的按鈕一樣（545分、550–780分…）；
+     每一列都包含比它低的段（例如多益 550–780分＝545分以下＋550–780分的字）。
      照目前選的考試分列；閱讀測驗的題目沒有等級，不算在裡面 */
-  var LV_ROWS = {
-    toeic:[["545分",["a1","a2"]], ["780分",["b1"]], ["940分",["b2"]], ["990分",["c1"]]],
-    toefl:[["2.5分",["a1","a2"]], ["3.5分",["b1"]], ["4.5分",["b2"]], ["5.5分",["c1"]], ["6分",["c2"]]],
-    ielts:[["5.0分",["a1","a2","b1"]], ["6.5分",["b2"]], ["8.0分",["c1"]], ["9分",["c2"]]],
-    cefr:[["A1級",["a1"]], ["A2級",["a2"]], ["B1級",["b1"]], ["B2級",["b2"]], ["C1級",["c1"]], ["C2級",["c2"]]]
-  };
   function renderLvStats(){
     var r = 0, w = 0, frag = document.createDocumentFragment();
-    LV_ROWS[state.exam].forEach(function(row){
-      row[1].forEach(function(l){ var x = state.lvStats[l]; if(x){ r += x.r || 0; w += x.w || 0; } });
+    GROUP_SETS[EXAM_GROUP[state.exam]].forEach(function(id){
+      var chip = document.querySelector('.setchip[data-set="' + id + '"] .band');
+      (BANDS[id] || [id]).forEach(function(l){ var x = state.lvStats[l]; if(x){ r += x.r || 0; w += x.w || 0; } });   // CEFR 的按鈕本身就是等級
       var div = document.createElement("div"); div.className = "lvrow";
-      var a = document.createElement("span"); a.className = "lvname"; a.textContent = row[0];
+      var a = document.createElement("span"); a.className = "lvname"; a.textContent = chip ? chip.textContent : id;
       var b = document.createElement("span"); b.className = "lvrate";
       b.textContent = "正確率 " + (r + w ? Math.round(r / (r + w) * 100) + "%" : "—");
       div.appendChild(a); div.appendChild(b); frag.appendChild(div);
