@@ -155,12 +155,15 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvrow{display:flex;justify-content:space-between;gap:20px}
 .lvrow .lvname{color:var(--ink)}
 .lvrow .lvrate{font-variant-numeric:tabular-nums}
-.lvbtns{display:flex;justify-content:center;gap:10px;margin-top:4px}
+.lvbtns{display:flex;justify-content:center;gap:12px;margin-top:8px}
 .lvreset{
-  appearance:none;cursor:pointer;
-  border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);
-  color:var(--ink-soft);font-family:inherit;font-size:.8rem;padding:.25em .9em;transition:border-color .12s,color .12s;
+  appearance:none;cursor:pointer;min-width:6.5em;
+  border:1px solid var(--rule-strong);border-radius:6px;background:var(--card);
+  color:var(--ink-soft);font-family:inherit;font-size:.88rem;padding:.55em 1.3em;transition:border-color .12s,color .12s;
 }
+.lvreset:focus{outline:none}                          /* 打開對話框時不要預設亮著哪一顆 */
+.lvreset:focus-visible{outline:2px solid var(--ai);outline-offset:2px}   /* 用鍵盤 Tab 過去才顯示 */
+.lvstats:focus{outline:none}
 @media (hover:hover){.lvreset:hover{border-color:var(--shu);color:var(--shu)}.lvclose:hover{border-color:var(--ink-faint);color:var(--ink)}}
 
 /* 設定按鈕（三個直立的點）：第一排最右邊 */
@@ -598,7 +601,7 @@ header{display:flex;flex-direction:column;gap:14px}
       <span class="count-rate" id="count-rate" hidden>正確率 <span class="count-val" id="count-rate-val">0%</span></span>
     </button>
     <!-- 點上面的計數：跳出對話框，列出各等級的正確率（每一級都包含比它低的等級）＋重新統計／離開 -->
-    <dialog class="lvstats" id="lvstats" aria-label="各等級正確率">
+    <dialog class="lvstats" id="lvstats" aria-label="各等級正確率" tabindex="-1">
       <div class="lvrows" id="lvrows"></div>
       <div class="lvbtns">
         <button class="lvreset" id="lvreset" type="button">重新統計</button>
@@ -1696,6 +1699,7 @@ header{display:flex;flex-direction:column;gap:14px}
       renderLvStats();
       if(!el.lvStats.open){
         if(el.lvStats.showModal) el.lvStats.showModal(); else el.lvStats.setAttribute("open", "");
+        el.lvStats.focus();                               // 焦點放在對話框本身，兩顆按鈕都不會預設亮著
       }
     }else if(el.lvStats.open){
       if(el.lvStats.close) el.lvStats.close(); else el.lvStats.removeAttribute("open");
