@@ -22,6 +22,7 @@
   --ink:#1B2030;
   --ink-soft:#5A6275;
   --ink-faint:#99A0B0;
+  --ink-icon:color-mix(in srgb, var(--ink-faint) 65%, var(--ink-soft));   /* 字卡左上角愛心、星星和右上角 X：比 ink-faint 稍微明顯一點 */
   --rule:#DADDD7;
   --rule-strong:#C3C7BF;
   --shu:#C33F29;
@@ -250,7 +251,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-heart{
   appearance:none;flex:none;
   width:2.2rem;height:2.2rem;padding:0;border:0;border-radius:6px;background:none;
-  display:grid;place-items:center;color:var(--ink-faint);cursor:pointer;
+  display:grid;place-items:center;color:var(--ink-icon);cursor:pointer;
   touch-action:manipulation;transition:color .12s;
 }
 @media (hover:hover){.card-heart:hover{color:var(--ink)}}
@@ -271,7 +272,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-skip{
   appearance:none;position:absolute;top:4px;right:8px;z-index:1;   /* 跟左上角的愛心同高 */
   width:2.2rem;height:2.2rem;padding:0;border:0;border-radius:6px;background:none;
-  display:grid;place-items:center;color:var(--ink-faint);cursor:pointer;
+  display:grid;place-items:center;color:var(--ink-icon);cursor:pointer;
   touch-action:manipulation;transition:color .12s;
 }
 @media (hover:hover){.card-skip:hover{color:var(--ink)}}
@@ -281,7 +282,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 字卡左上角、愛心右邊的難度星星：A1 1 顆 … B2 4 顆，C1／C2 5 顆；跟愛心同色 */
 .card-level{
   display:inline-flex;align-items:center;gap:2px;margin-left:2px;
-  font-size:calc(.85rem + 1px);line-height:1;color:var(--ink-faint);white-space:nowrap;   /* 星星大小跟著字級：1em；顏色跟旁邊的愛心外框一樣 */
+  font-size:calc(.85rem + 1px);line-height:1;color:var(--ink-icon);white-space:nowrap;   /* 星星大小跟著字級：1em；顏色跟旁邊的愛心外框一樣 */
 }
 .card-level svg{display:block;flex:none}
 .card-next:disabled{opacity:.25;cursor:default}
