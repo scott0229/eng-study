@@ -2212,7 +2212,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.lvRows.appendChild(frag);
     // 這個模式從上次重新統計以來答的題數，和其中不重複的單字（題目）數
     var uniq = Object.keys(state.seen[state.mode] || {}).length;
-    el.lvTotal.textContent = MODE_NAME[state.mode] + "：總共 " + (ms.r + ms.w) + " 題，" + (state.mode === "cloze" ? "不重複 " + uniq + " 題" : uniq + " 個單字");
+    el.lvTotal.textContent = MODE_NAME[state.mode] + "：總共 " + (ms.r + ms.w) + " 題・" + (state.mode === "cloze" ? "不重複 " + uniq + " 題" : uniq + " 個單字");   // 用「・」隔開，跟下面的計數一樣
   }
   function showLvStats(open){
     if(open){
