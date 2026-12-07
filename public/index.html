@@ -265,9 +265,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-skip:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 字卡左上角、愛心右邊的難度星星：A1 1 顆 … B2 4 顆，C1／C2 5 顆；跟單字同色 */
 .card-level{
-  margin-left:2px;
-  font-family:var(--f-ui);font-size:.85rem;line-height:1;letter-spacing:2px;color:var(--ink);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:2px;margin-left:2px;
+  font-size:calc(.85rem + 1px);line-height:1;color:var(--ink);white-space:nowrap;   /* 星星大小跟著字級：1em */
 }
+.card-level svg{display:block;flex:none}
 .card-next:disabled{opacity:.25;cursor:default}
 @media (hover:hover){.card-next:disabled:hover{color:var(--ink-faint)}}
 .card-tag{
@@ -651,6 +652,7 @@ header{display:flex;flex-direction:column;gap:14px}
     });
   }
   var STARS = {};                 // 單字 -> 1～5
+  var STAR_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.17 3.25 1.18-6.88-5-4.87 6.9-1L12 2l3.09 6.25 6.9 1-5 4.87 1.18 6.88z"/></svg>';
 
   /* 克漏字題目：public/cloze.json（原創題）。每題變成 {cloze:true, id, q, opts, a, w:正確選項, zh, why} */
   var CLOZE = [];
@@ -1216,7 +1218,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var lv = STARS[c.w] || 0;                         // 愛心右邊的難度星星
     el.cardLevel.hidden = !lv;
     if(lv){
-      el.cardLevel.textContent = "★".repeat(lv);
+      el.cardLevel.innerHTML = STAR_SVG.repeat(lv);      // 空心星星，線條跟愛心同一種畫法
       el.cardLevel.title = "難度 " + ["", "A1", "A2", "B1", "B2", "C1／C2"][lv] + "（" + lv + " 顆星）";
       el.cardLevel.setAttribute("aria-label", el.cardLevel.title);
     }
