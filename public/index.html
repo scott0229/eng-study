@@ -119,19 +119,24 @@ header{display:flex;flex-direction:column;gap:14px}
 #sound[aria-pressed="true"] .slash{display:inline}
 /* 設定：答錯的字隔幾題再出（10／20／30），樣式跟旁邊的「發音」一樣是圓角膠囊 */
 .againbox{
-  display:inline-flex;align-items:center;
+  position:relative;display:inline-flex;align-items:center;cursor:pointer;
   border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);
   color:var(--ink-soft);font-size:.8rem;padding:.3em .4em .3em 1em;
 }
 .againbox .againlbl{white-space:nowrap}
-/* 題數用下拉選單（10／20／30），比三個按鈕窄 */
+/* 顯示用的數字（10／20／30）；真正的下拉選單是透明的，蓋在整顆膠囊上 */
+.againbox .againval{
+  display:inline-flex;align-items:center;gap:.2em;margin-left:.35em;
+  border-radius:6px;background:var(--ai-wash);color:var(--ai);
+  font-weight:600;font-variant-numeric:tabular-nums;padding:.2em .4em;
+}
 .againbox select{
-  border:0;border-radius:6px;background:var(--ai-wash);color:var(--ai);
-  font-family:inherit;font-size:inherit;font-weight:600;font-variant-numeric:tabular-nums;
-  padding:.2em .2em .2em .4em;margin:0 0 0 .35em;cursor:pointer;   /* 選單在最右邊，右邊不用再留空 */
+  position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;
+  -webkit-appearance:none;appearance:none;border:0;margin:0;
+  font-size:16px;                     /* iPhone 點小於 16px 的選單會把畫面放大；選單是透明的，字大小看不到 */
 }
 .againbox select option{background:var(--card);color:var(--ink)}
-.againbox select:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
+.againbox:focus-within{outline:2px solid var(--ai);outline-offset:1px}
 #reset-count{margin-top:6px}
 .count-val{color:var(--ink);font-variant-numeric:tabular-nums}
 /* 測驗結果：✗ 答錯 / ✓ 答對 */
@@ -408,7 +413,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 手機（觸控螢幕）：小按鈕放大、加粗 */
 @media (hover:none) and (pointer:coarse){
   .seg button,.soundbtn,.presets button,.againbox{font-size:.85rem;font-weight:500}
-  .againbox select{-webkit-appearance:none;appearance:none;padding:.2em .55em}   /* 手機（iPhone）的下拉箭頭不好看：藏起來，只留數字 */
+  .againbox .againchev{display:none}   /* 手機（iPhone）不放下拉箭頭，只留數字 */
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -450,8 +455,10 @@ header{display:flex;flex-direction:column;gap:14px}
         </svg>
         <span id="sound-label">發音</span>
       </button>
-      <div class="againbox" role="group" aria-label="答錯的字隔幾題再出" title="複習頻率：答錯的字隔幾題再出一次；那次答對，再隔兩倍的題數出一次">
-        <span class="againlbl">複習頻率</span>
+      <div class="againbox" title="複習頻率：答錯的字隔幾題再出一次；那次答對，再隔兩倍的題數出一次">
+        <span class="againlbl" aria-hidden="true">複習頻率</span>
+        <span class="againval" aria-hidden="true"><span id="again-val">10</span><svg class="againchev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        <!-- 透明的下拉選單蓋住整顆膠囊：點「複習頻率」或數字都會打開選單 -->
         <select id="again" aria-label="複習頻率：答錯的字隔幾題再出">
           <option value="10">10</option>
           <option value="20">20</option>
@@ -1092,7 +1099,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), again:$("again"),
+    gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), again:$("again"), againVal:$("again-val"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val")
@@ -1301,6 +1308,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.soundLabel.textContent = state.sound ? "發音" : "靜音";      // 預設發音（喇叭有聲波）；點了變靜音（喇叭打叉）
     el.sound.title = state.sound ? "目前會發音，點一下改成靜音" : "目前靜音，點一下改成發音";
     el.again.value = String(state.again);
+    el.againVal.textContent = state.again;
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
     var nW = state.wrong - state.wrongBase, nR = state.right - state.rightBase;
     el.countWrong.textContent = nW;
@@ -1686,7 +1694,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.gear.setAttribute("aria-expanded", open ? "true" : "false");
   });
   el.examples.addEventListener("click", function(){ state.examples = !state.examples; save(); render(); });
-  el.again.addEventListener("change", function(){ state.again = Number(el.again.value) || 10; save(); });
+  el.again.addEventListener("change", function(){ state.again = Number(el.again.value) || 10; el.againVal.textContent = state.again; save(); });
   el.sound.addEventListener("click", function(){
     state.sound = !state.sound;
     save(); render();
