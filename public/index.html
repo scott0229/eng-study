@@ -527,13 +527,25 @@ header{display:flex;flex-direction:column;gap:14px}
     </div>
     <!-- 不常調的設定：點右上角三個點才出現 -->
     <div class="modebar prefs" id="prefs" hidden>
+      <!-- 帳號，放在這一排最左邊（使用者 2026-12-07 指定）：沒登入是「登入」，按了轉到 Google 的登入畫面；
+           登入後顯示名字，按了跳出帳號對話框（可以登出）。
+           還不知道網站有沒有登入功能、這台裝置也沒有記得的帳號時先不顯示（見 renderAccount） -->
+      <button class="soundbtn" id="acct" type="button" hidden>
+        <!-- 小頭像：跟旁邊「例句」的圖示一樣大、一樣是線條 -->
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20.5c0-3.6 3.6-6 8-6s8 2.4 8 6"/>
+        </svg>
+        <span id="acct-label">登入</span>
+      </button>
       <button class="soundbtn" id="examples" type="button" aria-pressed="true" title="在字卡上顯示例句">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h10"/>
         </svg>
         例句
       </button>
-      <button class="soundbtn" id="sound" type="button" aria-pressed="false" title="目前會發音，點一下改成靜音">
+      <!-- 發音／靜音的開關：使用者 2026-12-07 說隱藏。按鈕和程式都留著（hidden），發音固定是開的（見 load） -->
+      <button class="soundbtn" id="sound" type="button" aria-pressed="false" title="目前會發音，點一下改成靜音" hidden>
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M11 5 6 9H2v6h4l5 4V5z"/>
           <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
@@ -546,9 +558,6 @@ header{display:flex;flex-direction:column;gap:14px}
         <span class="againlbl">複習</span>
         <span class="againval" id="again-val">10・90%</span>
       </button>
-      <!-- 帳號：沒登入是「登入」，按了轉到 Google 的登入畫面；登入後顯示名字，按了跳出帳號對話框（可以登出）。
-           還不知道網站有沒有登入功能、這台裝置也沒有記得的帳號時先不顯示（見 renderAccount） -->
-      <button class="soundbtn" id="acct" type="button" hidden>登入</button>
     </div>
     <!-- 帳號對話框：這台裝置現在登入的是誰、登出。樣式跟複習頻率的對話框一樣 -->
     <dialog class="lvstats rfdlg" id="acctdlg" aria-label="帳號" tabindex="-1">
@@ -842,7 +851,7 @@ header{display:flex;flex-direction:column;gap:14px}
           });
         }
         state.examSets[state.exam] = state.sets.slice();
-        if(typeof d.sound === "boolean") state.sound = d.sound;
+        // 發音的開關隱藏了（2026-12-07），所以不讀存下來的值，一律是開的：不然之前按成靜音的裝置會沒辦法開回來
         if(typeof d.examples === "boolean") state.examples = d.examples;
         if(d.again === 5 || d.again === 10 || d.again === 20 || d.again === 30) state.again = d.again;
         // 存在 retention2。第一版存在 retention，但那是還沒選過就自動存下的預設值 95%；預設改成 90% 之後不沿用，大家都從 90% 開始
@@ -1459,7 +1468,7 @@ header{display:flex;flex-direction:column;gap:14px}
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
-    acct:$("acct"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctName:$("acct-name"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
+    acct:$("acct"), acctLabel:$("acct-label"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctName:$("acct-name"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countTotal:$("count-total"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
@@ -2329,7 +2338,7 @@ header{display:flex;flex-direction:column;gap:14px}
     // 還沒問到伺服器（剛打開、或離線）：照上次記得的顯示
     var u = account.ready ? (signedIn() ? account.user : null) : state.account;
     el.acct.hidden = !(u || account.enabled);
-    el.acct.textContent = u ? shortName(u) : "登入";
+    el.acctLabel.textContent = u ? shortName(u) : "登入";
     el.acct.title = u ? u.email + "：點一下看帳號、登出" : "用 Google 帳號登入，學習紀錄就會在你的每台裝置之間同步";
     el.acctName.textContent = u ? (u.name || shortName(u)) : "";
     el.acctEmail.textContent = u ? u.email : "";
