@@ -118,21 +118,29 @@ header{display:flex;flex-direction:column;gap:14px}
 .soundbtn .slash{display:none}
 #sound[aria-pressed="true"] .wave{display:none}
 #sound[aria-pressed="true"] .slash{display:inline}
-/* 設定：複習頻率。樣式跟旁邊的「發音」一樣是圓角膠囊，點了跳出對話框 */
-.againbox{
-  appearance:none;display:inline-flex;align-items:center;cursor:pointer;
-  border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);
-  color:var(--ink-soft);font-family:inherit;font-size:.8rem;padding:0 .4em 0 1em;   /* 上下不留空：高度跟旁邊的「發音」一樣（這一排會拉成最高的那顆） */
+/* 帳號對話框裡的設定（使用者 2026-12-07 指定從 ⋮ 搬進來）：一列一個，左邊名稱、右邊開關或數值，列跟列之間一條線 */
+.setrows{display:flex;flex-direction:column;border-top:1px solid var(--rule);margin-top:4px}
+.setrow{
+  appearance:none;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  padding:10px 0;border:0;background:none;cursor:pointer;text-align:left;
+  font-family:inherit;font-size:inherit;color:var(--ink);
 }
-.againbox .againlbl{white-space:nowrap}
-/* 目前的兩個設定：剛答錯的字隔幾題・目標記憶保留率（例如 10・90%） */
-.againbox .againval{
-  display:inline-flex;align-items:center;margin-left:.35em;white-space:nowrap;
+.setrow + .setrow{border-top:1px solid var(--rule)}
+.setrow:focus{outline:none}
+.setrow:focus-visible{outline:2px solid var(--ai);outline-offset:2px;border-radius:4px}
+/* 開關：打開時亮起來、圓點在右邊 */
+.tgl{position:relative;flex:none;width:34px;height:20px;border-radius:999px;background:var(--rule-strong);transition:background .12s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--card);transition:transform .12s}
+.setrow[aria-checked="true"] .tgl{background:var(--ai)}
+.setrow[aria-checked="true"] .tgl::after{transform:translateX(14px)}
+.setval{display:inline-flex;align-items:center;gap:2px;color:var(--ink-icon)}
+/* 目前的兩個複習設定：剛答錯的字隔幾題・目標記憶保留率（例如 10・90%） */
+.againval{
+  display:inline-flex;align-items:center;white-space:nowrap;
   border-radius:6px;background:var(--ai-wash);color:var(--ai);
   font-weight:600;font-variant-numeric:tabular-nums;padding:.2em .4em;
 }
-.againbox:focus{outline:none}
-.againbox:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
+#acct-title{font-size:1rem}   /* 沒登入時最上面的「還沒登入」：跟登入後的名字一樣大 */
 /* 複習頻率的對話框（外框、X、「離開」沿用正確率對話框的樣式）：兩組選項，中間一條線隔開 */
 .lvstats.rfdlg{width:340px;padding-top:26px;padding-bottom:14px}   /* 沒有標題：上面多留一點；右上角的 X 留在原本的角落（使用者指定不要跟著往下）。
                                                   要寫 .lvstats.rfdlg：只寫 .rfdlg 會被後面 .lvstats 的 padding 蓋掉 */
@@ -222,17 +230,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvstats:focus{outline:none}
 @media (hover:hover){.lvreset:hover{border-color:var(--shu);color:var(--shu)}.lvclose:hover{border-color:var(--ink-faint);color:var(--ink)}}
 
-/* 設定按鈕（三個直立的點）：第一排最右邊 */
-.gear{
-  appearance:none;margin-left:auto;align-self:center;width:2rem;height:2rem;flex:none;
-  display:inline-grid;place-items:center;padding:0;
-  border:0;border-radius:999px;background:none;
-  color:var(--ink-soft);cursor:pointer;
-  transition:color .12s,background .12s;
-}
-@media (hover:hover){.gear:hover{color:var(--ink)}}
-.gear:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
-.gear[aria-expanded="true"]{color:var(--ai);background:var(--ai-wash)}   /* 設定那一排打開時：圓形底色亮起來 */
 
 /* ---- 字表 ---- */
 .filters{display:flex;flex-direction:column;gap:10px;margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
@@ -515,7 +512,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
 /* 手機（觸控螢幕）：小按鈕放大、加粗 */
 @media (hover:none) and (pointer:coarse){
-  .seg button,.soundbtn,.presets button,.againbox{font-size:.85rem;font-weight:500}
+  .seg button,.soundbtn,.presets button{font-size:.85rem;font-weight:500}
 }
 /* 右下角的「回到最上面」：往下滑超過一個畫面高才出現 */
 .totop{
@@ -588,46 +585,39 @@ header{display:flex;flex-direction:column;gap:14px}
         <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個">聽音</button>
         <button id="mode-cloze" aria-pressed="false" title="多益考題：句子填空、段落填空、閱讀理解">考題</button>
       </div>
-      <button class="gear" id="gear" type="button" aria-expanded="false" aria-controls="prefs" title="設定" aria-label="設定">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-          <circle cx="12" cy="5" r="2"/>
-          <circle cx="12" cy="12" r="2"/>
-          <circle cx="12" cy="19" r="2"/>
-        </svg>
-      </button>
     </div>
-    <!-- 不常調的設定：點右上角三個點才出現 -->
-    <div class="modebar prefs" id="prefs" hidden>
-      <button class="soundbtn" id="examples" type="button" aria-pressed="true" title="在字卡上顯示例句">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h10"/>
-        </svg>
-        例句
-      </button>
-      <!-- 發音／靜音的開關：使用者 2026-12-07 說隱藏。按鈕和程式都留著（hidden），發音固定是開的（見 load） -->
-      <button class="soundbtn" id="sound" type="button" aria-pressed="false" title="目前會發音，點一下改成靜音" hidden>
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M11 5 6 9H2v6h4l5 4V5z"/>
-          <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
-          <path class="slash" d="M22 9l-6 6M16 9l6 6"/>
-        </svg>
-        <span id="sound-label">發音</span>
-      </button>
-      <!-- 複習：膠囊上顯示目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框 -->
-      <button class="againbox" id="freq" type="button" aria-haspopup="dialog" title="複習頻率：剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
-        <span class="againlbl">複習</span>
-        <span class="againval" id="again-val">10・90%</span>
-      </button>
-    </div>
-    <!-- 帳號對話框：這台裝置現在登入的是誰、登出。樣式跟複習頻率的對話框一樣 -->
+    <!-- 帳號對話框：這台裝置現在登入的是誰、登出／登入，還有例句、複習頻率兩個設定。樣式跟複習頻率的對話框一樣 -->
     <dialog class="lvstats rfdlg" id="acctdlg" aria-label="帳號" tabindex="-1">
       <button class="lvx" id="acct-x" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <div class="rfsec">
         <input class="acct-nick" id="acct-nick" type="text" maxlength="20" autocomplete="off" spellcheck="false" aria-label="名字" title="點一下改名字，按 Enter 存起來">
+        <div class="rfh" id="acct-title" hidden>還沒登入</div>
         <div class="rfd" id="acct-email"></div>
-        <div class="rfd">單字的學習紀錄和複習設定會同步到這個帳號登入的每台裝置。</div>
+        <div class="rfd" id="acct-note">單字的學習紀錄和複習設定會同步到這個帳號登入的每台裝置。</div>
+      </div>
+      <!-- 設定：原本在 ⋮ 打開的那一排，使用者 2026-12-07 指定搬進帳號對話框（沒登入也能打開這個對話框來改） -->
+      <div class="setrows">
+        <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
+          <span>字卡顯示例句</span><span class="tgl" aria-hidden="true"></span>
+        </button>
+        <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡 -->
+        <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
+          <span>複習頻率</span>
+          <span class="setval"><span class="againval" id="again-val">10・90%</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </button>
+        <!-- 發音／靜音的開關：使用者 2026-12-07 說隱藏。按鈕和程式都留著（hidden），發音固定是開的（見 load） -->
+        <button class="soundbtn" id="sound" type="button" aria-pressed="false" title="目前會發音，點一下改成靜音" hidden>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+            <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path class="slash" d="M22 9l-6 6M16 9l6 6"/>
+          </svg>
+          <span id="sound-label">發音</span>
+        </button>
       </div>
       <div class="lvbtns">
         <button class="lvreset" id="acct-out" type="button">登出</button>
@@ -1588,9 +1578,9 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
+    examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
-    acct:$("acct"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
+    acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
@@ -1819,7 +1809,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.soundLabel.textContent = state.sound ? "發音" : "靜音";      // 預設發音（喇叭有聲波）；點了變靜音（喇叭打叉）
     el.sound.title = state.sound ? "目前會發音，點一下改成靜音" : "目前靜音，點一下改成發音";
     el.againVal.textContent = state.again + "・" + Math.round(state.retention * 100) + "%";   // 複習頻率膠囊：兩個設定
-    el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
+    el.examples.setAttribute("aria-checked", state.examples ? "true" : "false");
     var ms = modeStat(), nW = ms.w, nR = ms.r;        // 只顯示目前這個模式的
     el.countWrong.textContent = nW;
     el.countRight.textContent = nR;
@@ -2320,17 +2310,10 @@ header{display:flex;flex-direction:column;gap:14px}
     scheduleSync();
   });
 
-  el.gear.addEventListener("click", function(){
-    var open = el.prefs.hidden;
-    el.prefs.hidden = !open;
-    el.gear.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  // 開始用下面的字卡（點卡片、發音、作答、換題、愛心、X）：設定那一排、分數段那一排都自動收起來
+  // 開始用下面的字卡（點卡片、發音、作答、換題、愛心、X）：分數段那一排自動收起來
+  //（原本 ⋮ 打開的設定那一排也一起收；那些設定 2026-12-07 搬進帳號對話框了）
   function closePrefs(){
     el.sets.classList.add("folded");
-    if(el.prefs.hidden) return;
-    el.prefs.hidden = true;
-    el.gear.setAttribute("aria-expanded", "false");
   }
   el.card.addEventListener("click", closePrefs, true);      // capture：卡片裡的按鈕會擋掉往上傳的 click，所以在往下傳時就先收
   el.choices.addEventListener("click", closePrefs, true);
@@ -2374,6 +2357,8 @@ header{display:flex;flex-direction:column;gap:14px}
     }
   }
   el.freq.addEventListener("click", function(){ showFreq(true); });
+  // 從帳號對話框打開的：關掉後回到帳號對話框，焦點放在對話框本身，「複習頻率」那一列不要亮著外框
+  el.rfDlg.addEventListener("close", function(){ if(el.acctDlg.open) el.acctDlg.focus(); });
   el.rfDlg.addEventListener("click", function(e){        // 點對話框外面的暗色區域：關掉
     if(e.target === el.rfDlg){
       var r = el.rfDlg.getBoundingClientRect();
@@ -2550,10 +2535,19 @@ header{display:flex;flex-direction:column;gap:14px}
     // 還沒問到伺服器（剛打開、或離線）：照上次記得的顯示
     var u = account.ready ? (signedIn() ? account.user : null) : state.account;
     var nick = state.nick.v;                                // 自己設定的名字：右上角整個顯示（太長才截斷），沒設定就用 Google 名字的第一段
-    el.acct.hidden = !(u || account.enabled);
+    el.acct.hidden = false;                                 // 設定也在這個對話框裡，所以一直顯示（沒登入也能打開）
     var name = u ? (nick ? (nick.length > 12 ? nick.slice(0, 12) + "…" : nick) : shortName(u)) : "";
-    el.acct.setAttribute("aria-label", u ? "帳號：" + name : "登入");   // 鈕上只有頭像，名字放在提示裡
-    el.acct.title = u ? name + "（" + u.email + "）：點一下看帳號、改名字、登出" : "登入：用 Google 帳號登入，學習紀錄就會在你的每台裝置之間同步";
+    el.acct.setAttribute("aria-label", u ? "帳號和設定：" + name : "登入和設定");   // 鈕上只有頭像，名字放在提示裡
+    el.acct.title = u ? name + "（" + u.email + "）：點一下看帳號、改名字、設定" : "登入和設定";
+    // 沒登入：最上面寫「還沒登入」，「登出」換成「登入」；網站沒有登入功能時連「登入」都不放
+    el.acctNick.hidden = !u; el.acctEmail.hidden = !u;
+    el.acctTitle.hidden = !!u;
+    el.acctTitle.textContent = account.enabled ? "還沒登入" : "設定";
+    el.acctNote.hidden = !u && !account.enabled;
+    el.acctNote.textContent = u ? "單字的學習紀錄和複習設定會同步到這個帳號登入的每台裝置。"
+      : "用 Google 帳號登入後，單字的學習紀錄和複習設定會同步到你的每台裝置。";
+    el.acctOut.textContent = u ? "登出" : "登入";
+    el.acctOut.hidden = !u && !account.enabled;
     el.acctNick.placeholder = u ? (u.name || shortName(u)) : "";
     if(document.activeElement !== el.acctNick) el.acctNick.value = u ? (nick || u.name || shortName(u)) : "";
     el.acctEmail.textContent = u ? u.email : "";
@@ -2642,10 +2636,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(el.acctDlg.close) el.acctDlg.close(); else el.acctDlg.removeAttribute("open");
     }
   }
-  el.acct.addEventListener("click", function(){
-    if(account.ready ? signedIn() : !!state.account) showAcct(true);
-    else location.href = "/api/auth/start";                // 整頁轉到 Google 登入，登入完會回到首頁
-  });
+  el.acct.addEventListener("click", function(){ showAcct(true); });   // 沒登入也打開（設定在裡面），登入鈕在對話框下面
   el.acctDlg.addEventListener("click", function(e){       // 點對話框外面的暗色區域：關掉
     if(e.target === el.acctDlg){
       var r = el.acctDlg.getBoundingClientRect();
@@ -2660,7 +2651,10 @@ header{display:flex;flex-direction:column;gap:14px}
   });
   el.acctClose.addEventListener("click", function(){ commitNick(); showAcct(false); });   // 確定：名字有改就存起來，關掉對話框
   el.acctX.addEventListener("click", function(){ showAcct(false); });
-  el.acctOut.addEventListener("click", function(){ showAcct(false); signOut(); });
+  el.acctOut.addEventListener("click", function(){
+    if(account.ready ? signedIn() : !!state.account){ showAcct(false); signOut(); }
+    else location.href = "/api/auth/start";                // 登入：整頁轉到 Google 登入，登入完會回到首頁
+  });
   // 從 Google 回來但沒登入成功（/?login=failed）：說一聲，把網址清乾淨。自己按取消的（login=cancelled）不用說
   (function(){
     var m = /[?&]login=(\w+)/.exec(location.search);
