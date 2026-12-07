@@ -1569,15 +1569,15 @@ header{display:flex;flex-direction:column;gap:14px}
     el.allList.appendChild(frag);
   }
 
-  // 單字表：目前字表的全部單字。換字表或熟練度變了才重畫
+  /* 單字表：目前字表的全部單字。只有換考試、換單字集（或單字剛載入）才重畫。
+     以前每個字的「已熟／在加強複習」也算進去，所以每答一題就把幾千列整個重畫一次（電腦約 0.1 秒，手機更久），
+     按答案、按 > 會頓一下。現在每一列畫的東西（編號、單字、中文、X）跟熟不熟無關，X 的狀態由 toggleSkip 自己更新，不用重畫。 */
   function renderAll(){
     if(state.mode === "cloze"){ renderAllCloze(); return; }
     el.allList.classList.remove("qlist");
     el.allReset.hidden = true;                  // 「重新統計」只給閱讀測驗的題目表用
     var ws = listWords();
-    var sig = state.exam + "|" + setsKey() + "|" + ws.map(function(c){
-      return isKnown(c.w) ? "k" : (inExamReview(c.w) ? "w" : "-");
-    }).join("");
+    var sig = state.exam + "|" + setsKey() + "|" + ws.length;
     if(el.allList.dataset.sig === sig) return;
     el.allList.dataset.sig = sig;
     el.allTitle.textContent = "單字表" + (ws.length ? "（" + fmt(ws.length) + " 字）" : "");   // 只寫總字數
