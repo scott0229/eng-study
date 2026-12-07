@@ -759,6 +759,7 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="weak-head">
       <h2 id="all-title">單字表</h2>
       <button class="weak-clear" id="all-reset" type="button" hidden title="把題目表每一題的答對、答錯次數全部歸零">重新統計</button>
+      <button class="weak-clear" id="all-unskip" type="button" hidden title="把所有打了 X 的字都取消，這些字又會出題">清除標記</button>
     </div>
     <ol class="all-list" id="all-list"></ol>
   </section>
@@ -1541,7 +1542,7 @@ header{display:flex;flex-direction:column;gap:14px}
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctLabel:$("acct-label"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
-    allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
+    allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
   };
 
@@ -1865,6 +1866,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function renderAllCloze(){
     el.allList.classList.add("qlist");   // （renderAll 已經拿掉單字表的 chunked）
     el.allReset.hidden = !CLOZE.length;
+    el.allUnskip.hidden = true;           // 「清除標記」只給單字表用
     var sig = "cloze|" + CLOZE.map(function(q){
       var m = state.clozeMarks[q.id] || {};
       return q.id + ":" + (m.w || 0) + "," + (m.r || 0);
@@ -1901,6 +1903,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.mode === "cloze"){ el.allList.classList.remove("chunked"); renderAllCloze(); return; }
     el.allList.classList.remove("qlist");
     el.allReset.hidden = true;                  // 「重新統計」只給閱讀測驗的題目表用
+    el.allUnskip.hidden = !Object.keys(state.skip).length;   // 有打 X 的字才顯示「清除標記」
     var ws = listWords();
     var sig = state.exam + "|" + setsKey() + "|" + ws.length;
     if(el.allList.dataset.sig === sig) return;
@@ -1956,6 +1959,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   // 單字表那一列和字卡右上角的 X 照目前的狀態重畫
   function refreshSkipBtns(w){
+    if(state.mode !== "cloze") el.allUnskip.hidden = !Object.keys(state.skip).length;
     var row = el.allList.querySelector('.all-item[data-word="' + CSS.escape(w) + '"] .askip');
     if(row) setSkipBtn(row, w);
     if(state.current && !state.current.cloze && state.current.w === w) setSkipBtn(el.cardSkip, w);
@@ -2158,6 +2162,15 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* 題目表的「重新統計」：把每一題的答對、答錯次數全部歸零（先確認），所有題目都回到「還沒答過」。
      加強複習清單保留：清單裡的題目改成跟按愛心的一樣記著，次數一樣歸零。上面的 ✗／✓ 測驗結果不動（點它自己歸零）。 */
+  // 單字表右上角的「清除標記」：所有打了 X 的字一次取消（先確認）。登入時會同步到其他裝置
+  el.allUnskip.addEventListener("click", function(){
+    var ws = Object.keys(state.skip);
+    if(!ws.length) return;
+    if(!confirm("要把 " + ws.length + " 個打了 X 的字全部取消嗎？取消後這些字又會出題。")) return;
+    state.skip = {};
+    save();                                       // 存檔時會把每個取消的字記成「刪掉了」，同步出去
+    ws.forEach(refreshSkipBtns);
+  });
   el.allReset.addEventListener("click", function(){
     var n = Object.keys(state.clozeMarks).filter(function(k){
       var m = state.clozeMarks[k];
