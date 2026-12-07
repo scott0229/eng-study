@@ -125,7 +125,7 @@ header{display:flex;flex-direction:column;gap:14px}
   color:var(--ink-soft);font-family:inherit;font-size:.8rem;padding:0 .4em 0 1em;   /* 上下不留空：高度跟旁邊的「發音」一樣（這一排會拉成最高的那顆） */
 }
 .againbox .againlbl{white-space:nowrap}
-/* 目前的兩個設定：剛答錯的字隔幾題・目標記憶保留率（例如 10・95%） */
+/* 目前的兩個設定：剛答錯的字隔幾題・目標記憶保留率（例如 10・90%） */
 .againbox .againval{
   display:inline-flex;align-items:center;margin-left:.35em;white-space:nowrap;
   border-radius:6px;background:var(--ai-wash);color:var(--ai);
@@ -134,11 +134,12 @@ header{display:flex;flex-direction:column;gap:14px}
 .againbox:focus{outline:none}
 .againbox:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 複習頻率的對話框（外框、X、「離開」沿用正確率對話框的樣式）：兩組選項，中間一條線隔開 */
-.rfdlg{width:340px}
+.rfdlg{width:340px;padding-top:18px}   /* 沒有標題：第一行「剛答錯的字」直接跟右上角的 X 同一排 */
+.rfdlg .rfsec:first-of-type .rfh{padding-right:2rem}
 .rfsec{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
 .rfsec + .rfsec{border-top:1px solid var(--rule);padding-top:14px}
 .rfh{color:var(--ink);font-weight:600}
-.rfd{font-size:.86rem}
+.rfd{font-size:.86rem;margin-top:4px}   /* 說明跟上面的標題（剛答錯的字、FSRS 目標記憶保留率）多隔一點 */
 .rfopts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
 .rfopt{
   appearance:none;cursor:pointer;min-width:3.4em;
@@ -149,7 +150,15 @@ header{display:flex;flex-direction:column;gap:14px}
 .rfopt[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:600}
 .rfopt:focus{outline:none}
 .rfopt:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
-.rfn{font-size:.84rem;line-height:1.5}
+.rfn{font-size:.8rem;line-height:1.5}
+/* 保留率的對照表：85%／90%／95% 各一列，目前選的那一列用藍色 */
+.rftable{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums;margin-top:2px}
+.rftable th{font-weight:500;text-align:left;vertical-align:bottom;padding:.3em .5em .4em;border-bottom:1px solid var(--rule-strong)}
+.rftable td{padding:.45em .5em;border-bottom:1px solid var(--rule)}
+.rftable tr:last-child td{border-bottom:0}
+.rftable th:first-child,.rftable td:first-child{padding-left:0;white-space:nowrap}
+.rftable th:last-child,.rftable td:last-child{padding-right:0;text-align:right}
+.rftable tr.on td{color:var(--ai);font-weight:600}
 #reset-count{margin-top:6px;font-size:.88rem;padding:.55em 1.3em}   /* 測驗結果的膠囊比旁邊的設定鈕大一點 */
 .count-val{color:var(--ink);font-variant-numeric:tabular-nums}
 /* 測驗結果：✗ 答錯 / ✓ 答對 */
@@ -523,10 +532,10 @@ header{display:flex;flex-direction:column;gap:14px}
         </svg>
         <span id="sound-label">發音</span>
       </button>
-      <!-- 複習頻率：膠囊上顯示目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出對話框 -->
+      <!-- 複習：膠囊上顯示目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框 -->
       <button class="againbox" id="freq" type="button" aria-haspopup="dialog" title="複習頻率：剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
-        <span class="againlbl">複習頻率</span>
-        <span class="againval" id="again-val">10・95%</span>
+        <span class="againlbl">複習</span>
+        <span class="againval" id="again-val">10・90%</span>
       </button>
     </div>
     <!-- 複習頻率的對話框：兩個設定，點了馬上生效。樣式跟正確率的對話框一樣 -->
@@ -534,28 +543,30 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="lvx" id="rf-x" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
-      <div class="lvtotal">複習頻率</div>
       <div class="rfsec">
         <div class="rfh">剛答錯的字</div>
-        <div class="rfd">隔幾題再出一次</div>
+        <div class="rfd" id="rf-again-desc">隔 10 題再出一次，那次答對再隔 20 題出一次</div>
         <div class="rfopts" id="rf-again" role="group" aria-label="剛答錯的字隔幾題再出一次">
           <button class="rfopt" type="button" data-v="5">5</button>
           <button class="rfopt" type="button" data-v="10">10</button>
           <button class="rfopt" type="button" data-v="20">20</button>
           <button class="rfopt" type="button" data-v="30">30</button>
         </div>
-        <div class="rfn" id="rf-again-note"></div>
       </div>
       <div class="rfsec">
-        <div class="rfh">目標記憶保留率</div>
+        <div class="rfh">FSRS 目標記憶保留率</div>
         <div class="rfd">估計記得的機率低於這個數字，就排進複習</div>
         <div class="rfopts" id="rf-ret" role="group" aria-label="目標記憶保留率">
           <button class="rfopt" type="button" data-v="0.85">85%</button>
           <button class="rfopt" type="button" data-v="0.9">90%</button>
           <button class="rfopt" type="button" data-v="0.95">95%</button>
         </div>
-        <div class="rfn" id="rf-ret-note"></div>
-        <div class="rfn" id="rf-count"></div>
+        <!-- 三個選項各自的效果：目前選的那一列亮起來 -->
+        <table class="rftable">
+          <thead><tr><th>目標保留率</th><th>答對間隔</th><th>30 天新字</th></tr></thead>
+          <tbody id="rf-tbody"></tbody>
+        </table>
+        <div class="rfn">新字數是模擬：從零開始，每天答 100 題、答對九成</div>
       </div>
       <div class="lvbtns">
         <button class="lvreset lvclose" id="rf-close" type="button">離開</button>
@@ -768,10 +779,10 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:[], picked:null,
     sound:true, examples:true,
     again:10,                                     // 剛答錯的字隔幾題再出：5／10／20／30，只存本機
-    retention:0.95,                               // 目標記憶保留率（FSRS）：0.85／0.9／0.95，只存本機。四選一比自己回想容易，預設取高一點
+    retention:0.9,                                // 目標記憶保留率（FSRS）：0.85／0.9／0.95，預設 90%（使用者 2026-12-07 指定），只存本機
     weak:false,                                   // true＝加強複習：只練不熟過的字；false＝全部
     marks:{},                                     // 單字 -> {r:n,w:n,c:n}
-    fsrs:{},                                      // 單字 -> [S, D, 上次作答時間（秒）, 起始狀態?]，FSRS 的記憶狀態，只存本機
+    fsrs:{},                                      // 單字 -> [S, D, 上次作答時間（秒）(, 起始狀態的到期日)]，FSRS 的記憶狀態，只存本機
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
     skip:{},                                      // 單字表按了 X 的字：單字 -> 1，不出題（英→中、中→英、聽音、加強複習都不出），只存本機
     review:{toeic:{}, toefl:{}, ielts:{}, cefr:{}},        // 每個考試各自的加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}，只存本機
@@ -804,13 +815,24 @@ header{display:flex;flex-direction:column;gap:14px}
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
         if(d.again === 5 || d.again === 10 || d.again === 20 || d.again === 30) state.again = d.again;
-        if(RETENTIONS.indexOf(d.retention) !== -1) state.retention = d.retention;
+        // 存在 retention2。第一版存在 retention，但那是還沒選過就自動存下的預設值 95%；預設改成 90% 之後不沿用，大家都從 90% 開始
+        if(RETENTIONS.indexOf(d.retention2) !== -1) state.retention = d.retention2;
         if(typeof d.weak === "boolean") state.weak = d.weak;
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
+        var fixed = false;
         if(d.fsrs && typeof d.fsrs === "object"){
-          Object.keys(d.fsrs).forEach(function(k){   // 只收格式對的：[S, D, 時間]，S 和 D 要在合理範圍內
+          var nowSec = Math.round(Date.now() / 1000);
+          var oldRet = RETENTIONS.indexOf(d.retention) !== -1 ? d.retention : 0.95;   // 第一版給起始狀態時用的保留率（到期日照它算）
+          Object.keys(d.fsrs).forEach(function(k){   // 只收格式對的：[S, D, 時間(, 到期日)]，S 和 D 要在合理範圍內
             var x = d.fsrs[k];
-            if(Array.isArray(x) && x[0] >= FSRS_S_MIN && x[1] >= 1 && x[1] <= 10 && isFinite(x[2])) state.fsrs[k] = x;
+            if(!(Array.isArray(x) && x[0] >= FSRS_S_MIN && x[1] >= 1 && x[1] <= 10 && isFinite(x[2]))) return;
+            if(x.length > 3 && x[3] === 1){
+              /* 2026-12-07 第一版的起始狀態：第四格只是記號，時間是假的（往後挪到到期日前一天，可能還沒到）。
+                 換成現在的格式：到期日照舊，時間改成現在，到期那天作答才會算進實際隔了幾天 */
+              x = [x[0], x[1], Math.min(x[2], nowSec), dayIndex(x[2] * 1000) + fsrsInterval(x[0], oldRet)];
+              fixed = true;
+            }else if(x.length > 3 && !isFinite(x[3])) x = x.slice(0, 3);
+            state.fsrs[k] = x;
           });
         }
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
@@ -834,7 +856,8 @@ header{display:flex;flex-direction:column;gap:14px}
             if(s && typeof s === "object") state.modeStats[m] = {r:num(s.r), w:num(s.w), lv:s.lv && typeof s.lv === "object" ? s.lv : {}};
           });
         }
-        seedFsrs();                               // 以前答過、還沒有 FSRS 狀態的字：給起始狀態（存檔等下一次作答或同步時一起存）
+        // 以前答過、還沒有 FSRS 狀態的字：給起始狀態，馬上存起來（不然重新整理一次，隨機分散的到期日就變一次）
+        if(seedFsrs() || fixed) save();
       }
     }catch(e){ /* 無痕視窗或封鎖 storage：照常運作 */ }
   }
@@ -842,7 +865,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
-        sound:state.sound, examples:state.examples, again:state.again, retention:state.retention, weak:state.weak,
+        sound:state.sound, examples:state.examples, again:state.again, retention2:state.retention, weak:state.weak,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats
       }));
@@ -861,7 +884,7 @@ header{display:flex;flex-direction:column;gap:14px}
      每個字記「穩定度 S」（過幾天後，記得的機率會掉到 90%）、「難度 D」（1–10）和上次作答的時間。
      答對 S 變大，下次隔更久才出；答錯 S 掉回很小，隔天就再出。四選一只有對／錯，對應 FSRS 的 Good(3)／Again(1)。
      時間以「天」為單位（凌晨 4 點換日）：同一天內再答幾次，S 幾乎不變，不會因為狂刷就變熟。
-     state.fsrs：單字 -> [S, D, 上次作答時間（秒）]；第四格是 1 表示這是「起始狀態」（見 seedFsrs），還沒真的照 FSRS 答過。
+     state.fsrs：單字 -> [S, D, 上次作答時間（秒）]；「起始狀態」（見 seedFsrs，還沒真的照 FSRS 答過）多一格：到期日（第幾天，見 dayIndex）。
      只存本機；英→中、中→英、聽音和加強複習共用同一份。 */
   //#fsrs-begin
   var FSRS_W = [0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796, 1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542];
@@ -897,11 +920,14 @@ header{display:flex;flex-direction:column;gap:14px}
   //#fsrs-end
 
   var RETENTIONS = [0.85, 0.9, 0.95];                  // 目標記憶保留率的選項
+  /* 對話框對照表的「30 天學到的新字」：模擬出來的（沒辦法當場算），從零開始、每天答 100 題、答對九成，跑 30 天。
+     改了出題方式要重新模擬再更新。 */
+  var RETENTION_NEW = {0.85:"1,150", 0.9:"800", 0.95:"500"};   // 2026-12-07 模擬兩次的平均（1,144／1,187、772／832、498／537），取到 50
   var TZ_MS = new Date().getTimezoneOffset() * 60000;
   // 這個時間是「第幾天」：凌晨 4 點換日（跟 Anki 一樣），半夜練到過 12 點還算同一天
   function dayIndex(ms){ return Math.floor((ms - TZ_MS - 4 * 3600000) / DAY_MS); }
-  // 這個字哪一天到期：上次作答那天＋照目標記憶保留率算出來的間隔
-  function fsrsDueDay(st){ return dayIndex(st[2] * 1000) + fsrsInterval(st[0], state.retention); }
+  // 這個字哪一天到期：上次作答那天＋照目標記憶保留率算出來的間隔；起始狀態直接用第四格記的那一天
+  function fsrsDueDay(st){ return st.length > 3 ? st[3] : dayIndex(st[2] * 1000) + fsrsInterval(st[0], state.retention); }
   // 作答之後更新這個字的 FSRS 狀態（record 呼叫）
   function fsrsAnswer(w, ok){
     var now = Date.now(), st = state.fsrs[w];
@@ -910,20 +936,21 @@ header{display:flex;flex-direction:column;gap:14px}
     state.fsrs[w] = [Math.round(n[0] * 10000) / 10000, Math.round(n[1] * 1000) / 1000, Math.round(now / 1000)];
   }
   /* 起始狀態：還沒有 FSRS 以前答過的字、在別台裝置答對後同步過來的字，沒有作答時間可以算，先給一個起點：
-     答對比答錯多的（以前算「已熟」）：當成答對過一次，到期日分散在未來 60 天，陸續回來複習一次，不會同一天全部湧進來；
-     其他的（答錯過、還沒補回來）：當成剛忘記，今天就到期。
-     真的照 FSRS 答過一次之後，就照實際的作答時間算。 */
+     答對比答錯多的（以前算「已熟」）：當成「現在」答對過一次，到期日分散在明天起的 60 天，陸續回來複習一次，不會同一天全部湧進來；
+     其他的（答錯過、還沒補回來）：當成昨天答錯，今天就到期。
+     起始狀態多一格（第四格）記到期日，不照 S 算。上次作答時間是真的給起點的時間，所以到期那天作答時，
+     FSRS 會算進中間實際隔了幾天：隔了一個月還答對，下次就隔得很久（約兩週），不會從 1、3、8 天一格一格重爬。
+     真的照 FSRS 答過一次之後，第四格就拿掉，照實際的作答時間算。 */
   var SEED_SPREAD = 60;
   function seedFsrs(){
-    var today = dayIndex(Date.now()), changed = false;
+    var now = Date.now(), today = dayIndex(now), changed = false;
     Object.keys(state.marks).forEach(function(w){
       var m = state.marks[w];
       if(state.fsrs[w] || !m || !((m.r || 0) + (m.w || 0))) return;
       var known = (m.r || 0) > weakCount(m);
       var n = fsrsNext(null, 0, known ? 3 : 1);
       var due = known ? today + 1 + Math.floor(Math.random() * SEED_SPREAD) : today;
-      var day = due - fsrsInterval(n[0], state.retention);          // 假裝是這一天下午 4 點答的（離凌晨 4 點的換日時間最遠），到期日就會落在 due
-      state.fsrs[w] = [n[0], Math.round(n[1] * 1000) / 1000, Math.round((day * DAY_MS + 16 * 3600000 + TZ_MS) / 1000), 1];
+      state.fsrs[w] = [n[0], Math.round(n[1] * 1000) / 1000, Math.round((known ? now : now - DAY_MS) / 1000), due];
       changed = true;
     });
     return changed;
@@ -1392,7 +1419,7 @@ header{display:flex;flex-direction:column;gap:14px}
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
-    rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainNote:$("rf-again-note"), rfRetNote:$("rf-ret-note"), rfCount:$("rf-count"),
+    rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countTotal:$("count-total"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
@@ -2071,25 +2098,23 @@ header{display:flex;flex-direction:column;gap:14px}
     el.againVal.textContent = state.again + "・" + Math.round(state.retention * 100) + "%";
     Array.prototype.forEach.call(el.rfAgain.children, function(b){ b.setAttribute("aria-pressed", Number(b.dataset.v) === state.again ? "true" : "false"); });
     Array.prototype.forEach.call(el.rfRet.children, function(b){ b.setAttribute("aria-pressed", Number(b.dataset.v) === state.retention ? "true" : "false"); });
-    el.rfAgainNote.textContent = "那次答對，再隔 " + state.again * 2 + " 題出一次";
-    // 一個新字每次都準時答對的話，隔幾天再出：照現在的保留率實際算五次
-    var st = fsrsNext(null, 0, 3), days = [];
-    for(var i = 0; i < 5; i++){
-      var n = fsrsInterval(st[0], state.retention);
-      days.push(n);
-      st = fsrsNext(st, n, 3);
-    }
-    el.rfRetNote.textContent = "一直答對的字，大約隔 " + days.join("、") + " 天再出一次。答錯的字隔天就再出。";
-    // 目前練習範圍裡：今天到期幾個字、學過幾個字、還有幾個新字
-    var today = dayIndex(Date.now()), due = 0, seen = 0, fresh = 0;
-    listWords().forEach(function(c){
-      if(state.skip[c.w]) return;
-      var x = state.fsrs[c.w];
-      if(!x){ fresh++; return; }
-      seen++;
-      if(fsrsDueDay(x) <= today) due++;
+    el.rfAgainDesc.textContent = "隔 " + state.again + " 題再出一次，那次答對再隔 " + state.again * 2 + " 題出一次";
+    // 對照表：每個保留率一列。隔幾天：一個新字每次都準時答對，照那個保留率實際算四次
+    el.rfTbody.textContent = "";
+    RETENTIONS.forEach(function(ret){
+      var st = fsrsNext(null, 0, 3), days = [];
+      for(var i = 0; i < 4; i++){
+        var n = fsrsInterval(st[0], ret);
+        days.push(n);
+        st = fsrsNext(st, n, 3);
+      }
+      var tr = document.createElement("tr");
+      if(ret === state.retention) tr.className = "on";
+      [Math.round(ret * 100) + "%", days.join("、"), "約 " + RETENTION_NEW[ret] + " 個"].forEach(function(t){
+        var td = document.createElement("td"); td.textContent = t; tr.appendChild(td);
+      });
+      el.rfTbody.appendChild(tr);
     });
-    el.rfCount.textContent = "目前的練習範圍：今天到期 " + fmt(due) + " 字，學過 " + fmt(seen) + " 字，新字 " + fmt(fresh) + " 字";
   }
   function showFreq(open){
     if(open){
