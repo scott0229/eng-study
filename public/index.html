@@ -116,6 +116,21 @@ header{display:flex;flex-direction:column;gap:14px}
 .soundbtn .slash{display:none}
 .soundbtn[aria-pressed="false"] .wave{display:none}
 .soundbtn[aria-pressed="false"] .slash{display:inline}
+/* 設定：答錯的字隔幾題再出（10／20／30），樣式跟旁邊的「發音」一樣是圓角膠囊 */
+.againbox{
+  display:inline-flex;align-items:center;gap:2px;
+  border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);
+  color:var(--ink-soft);font-size:.8rem;padding:.2em .4em .2em 1em;
+}
+.againbox .againlbl{white-space:nowrap}
+.againbox .againlbl:last-child{padding-right:.6em}
+.againbox button{
+  appearance:none;border:0;background:none;border-radius:999px;cursor:pointer;
+  font-family:inherit;font-size:inherit;color:var(--ink-soft);font-variant-numeric:tabular-nums;
+  padding:.25em .6em;transition:color .12s,background .12s;
+}
+@media (hover:hover){.againbox button:hover{color:var(--ink)}}
+.againbox button[aria-pressed="true"]{background:var(--ai-wash);color:var(--ai);font-weight:600}
 #reset-count{margin-top:6px}
 .count-val{color:var(--ink);font-variant-numeric:tabular-nums}
 /* 測驗結果：✗ 答錯 / ✓ 答對 */
@@ -391,7 +406,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
 /* 手機（觸控螢幕）：小按鈕放大、加粗 */
 @media (hover:none) and (pointer:coarse){
-  .seg button,.soundbtn,.presets button{font-size:.85rem;font-weight:500}
+  .seg button,.soundbtn,.presets button,.againbox{font-size:.85rem;font-weight:500}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -433,6 +448,13 @@ header{display:flex;flex-direction:column;gap:14px}
         </svg>
         發音
       </button>
+      <div class="againbox" role="group" aria-label="答錯的字隔幾題再出" title="答錯的字隔幾題再出一次；那次答對，再隔兩倍的題數出一次">
+        <span class="againlbl">答錯隔</span>
+        <button type="button" data-again="10" aria-pressed="true">10</button>
+        <button type="button" data-again="20" aria-pressed="false">20</button>
+        <button type="button" data-again="30" aria-pressed="false">30</button>
+        <span class="againlbl">題再出</span>
+      </div>
     </div>
   </header>
 
@@ -613,6 +635,7 @@ header{display:flex;flex-direction:column;gap:14px}
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true,
+    again:10,                                     // 答錯的字隔幾題再出：10／20／30，只存本機
     weak:false,                                   // true＝加強複習：只練不熟過的字；false＝全部
     marks:{},                                     // 單字 -> {r:n,w:n,c:n}
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
@@ -638,6 +661,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(state.sets.some(function(l){ return GROUP_SETS[EXAM_GROUP[state.exam]].indexOf(l) === -1; })) state.sets = EXAMS[state.exam].slice();
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
+        if(d.again === 10 || d.again === 20 || d.again === 30) state.again = d.again;
         if(typeof d.weak === "boolean") state.weak = d.weak;
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
@@ -665,7 +689,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets,
-        sound:state.sound, examples:state.examples, weak:state.weak,
+        sound:state.sound, examples:state.examples, again:state.again, weak:state.weak,
         marks:state.marks, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase
       }));
@@ -1003,12 +1027,32 @@ header{display:flex;flex-direction:column;gap:14px}
     state.picked = c.w;
     state.revealed = true;
     record(ok);
+    if(!state.current.cloze) requeue(state.current, ok);
     render();
     // 中→英：作答後唸單字（看「發音」開關），題目出來時唸會洩漏答案；英→中已經在換字時唸過；聽音：答錯再唸一次；克漏字不唸
     if(state.current.cloze){}
     else if(state.mode === "zh") speak(state.current.w);
     else if(!ok) speak(state.current.w, true);
     if(ok && !state.current.cloze) quizTimer = setTimeout(nextCard, 1200);   // 克漏字答對也停著，讓你看解析，按 > 再換題
+  }
+
+  /* 答錯的字隔 N 題（設定裡選 10／20／30）再出一次；那次答對，再隔 2N 題出一次；再答對就回到一般的輪流。
+     中間任何一次答錯，都從「隔 N 題」重來。只記在這次練習裡，重新整理就重來。 */
+  var relearn = {};                     // 單字 -> 1（答錯後等著再出）／2（再出那次答對了，等著隔久一點再出）
+  function requeue(c, ok){
+    var w = c.w, n = state.again;
+    if(state.skip[w]) return;                                   // 打了 X 的字不再出
+    if(!ok) relearn[w] = 1;
+    else if(relearn[w] === 1){ relearn[w] = 2; n = n * 2; }
+    else{ delete relearn[w]; return; }
+    var q = state.queue.filter(function(x){ return x.w !== w; });   // 牌堆後面原本排到的同一個字先拿掉，照這裡排的時間出
+    if(q.length < n){                                           // 這一輪剩下的不夠 N 題：先把下一輪接上來
+      state.queue = [];
+      refill();
+      q = q.concat(state.queue.filter(function(x){ return x.w !== w; }));
+    }
+    q.splice(Math.min(n, q.length), 0, c);                     // 前面隔 N 題
+    state.queue = q;
   }
 
   /* ---------- 計分 ---------- */
@@ -1251,6 +1295,9 @@ header{display:flex;flex-direction:column;gap:14px}
     el.allSection.hidden = state.mode === "cloze" && !CLOZE.length;   // 克漏字：這一區換成題目表（列出全部題目），沒有題目就收起來
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-again]"), function(b){
+      b.setAttribute("aria-pressed", Number(b.dataset.again) === state.again ? "true" : "false");
+    });
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
     var nW = state.wrong - state.wrongBase, nR = state.right - state.rightBase;
     el.countWrong.textContent = nW;
@@ -1636,6 +1683,9 @@ header{display:flex;flex-direction:column;gap:14px}
     el.gear.setAttribute("aria-expanded", open ? "true" : "false");
   });
   el.examples.addEventListener("click", function(){ state.examples = !state.examples; save(); render(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-again]"), function(b){
+    b.addEventListener("click", function(){ state.again = Number(b.dataset.again); save(); render(); });
+  });
   el.sound.addEventListener("click", function(){
     state.sound = !state.sound;
     save(); render();
