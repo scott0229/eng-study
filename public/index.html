@@ -396,6 +396,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .card:not(.is-cloze) .card-ex{display:block}   /* 字卡：例句和中文翻譯連在同一段，不換行 */
 .card:not(.is-cloze) .ex,.card:not(.is-cloze) .exz{display:inline}
 .card:not(.is-cloze) .exz{cursor:pointer;margin-left:.5em}   /* 點英文例句才出現的中文翻譯，接在英文後面 */
+.exz-head{white-space:nowrap}
+.exz-arrow{display:inline-block;vertical-align:-.15em;margin-right:.3em;color:var(--ink-icon)}   /* ↳ 箭頭：跟愛心、X 同色 */
 
 /* ---- 回答 ---- */
 .answer{
@@ -820,6 +822,17 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   var STARS = {};                 // 單字 -> 1～5
   var LEVEL = {};                 // 單字 -> a1～c2（各等級正確率用）
+  // 例句中文翻譯開頭的 ↳ 箭頭（粗線）：箭頭和中文第一個字包在一起不換行，箭頭不會單獨留在上一行的行尾
+  var EXZ_ARROW = '<svg class="exz-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v7a3 3 0 0 0 3 3h10M15 11l4 4-4 4"/></svg>';
+  function fillExz(text){
+    el.exz.textContent = "";
+    if(!text) return;
+    var head = document.createElement("span"); head.className = "exz-head";
+    head.innerHTML = EXZ_ARROW;
+    head.appendChild(document.createTextNode(text.charAt(0)));
+    el.exz.appendChild(head);
+    el.exz.appendChild(document.createTextNode(text.slice(1)));
+  }
   var STAR_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.17 3.25 1.18-6.88-5-4.87 6.9-1L12 2l3.09 6.25 6.9 1-5 4.87 1.18 6.88z"/></svg>';
 
   /* 克漏字題目：public/cloze.json（原創題）。每題變成 {cloze:true, id, q, opts, a, w:正確選項, zh, why} */
@@ -1663,7 +1676,7 @@ header{display:flex;flex-direction:column;gap:14px}
     // 聽音作答後把喇叭換成單字和音標。中文看選項就有，不另外顯示
     el.cardtag.hidden = true;
     el.exz.hidden = !state.showZh || !c.exz;        // 點英文例句才在下面顯示中文翻譯（再點一次收起來）
-    el.exz.textContent = c.exz || "";
+    fillExz(c.exz || "");
     el.ex.hidden = false;
     el.zh.hidden = !zhMode;
     el.zh.classList.toggle("big", zhMode);
