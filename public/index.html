@@ -1961,6 +1961,14 @@ header{display:flex;flex-direction:column;gap:14px}
     });
   });
 
+  /* 用滑鼠（或手指）點過的字卡、按鈕不要留著焦點：不然接著按鍵盤（例如空白鍵）時，瀏覽器會把剛點過的那個用藍框框起來。
+     用鍵盤 Tab 移過去的焦點框不受影響（鍵盤觸發的 click，detail 是 0）；對話框裡的按鈕、下拉選單也不動。 */
+  document.addEventListener("click", function(e){
+    if(!e.detail) return;
+    var a = document.activeElement;
+    if(a && (a.tagName === "BUTTON" || a === el.card) && !(a.closest && a.closest("dialog"))) a.blur();
+  });
+
   document.addEventListener("keydown", function(e){
     if(e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
