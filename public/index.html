@@ -263,9 +263,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-skip[aria-pressed="true"]{color:var(--shu)}
 .card-skip[aria-pressed="true"] svg{stroke-width:2.6}
 .card-skip:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
-/* 字卡左上角、愛心左邊的難度星星：A1 1 顆 … B2 4 顆，C1／C2 5 顆；跟單字同色 */
+/* 字卡左上角、愛心右邊的難度星星：A1 1 顆 … B2 4 顆，C1／C2 5 顆；跟單字同色 */
 .card-level{
-  padding-left:6px;margin-right:2px;   /* 左邊跟只有愛心時的愛心圖案對齊，跟閱讀測驗的題號一樣 */
+  margin-left:2px;
   font-family:var(--f-ui);font-size:.85rem;line-height:1;letter-spacing:2px;color:var(--ink);white-space:nowrap;
 }
 .card-next:disabled{opacity:.25;cursor:default}
@@ -529,13 +529,13 @@ header{display:flex;flex-direction:column;gap:14px}
         </svg>
       </button>
       <div class="card-tl">
-        <span class="card-level" id="card-level" hidden></span>
         <span class="card-no" id="card-no" hidden></span>
         <button class="card-heart" id="card-heart" type="button" aria-pressed="false" title="加入加強複習" aria-label="加入加強複習">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7C19.5 15.9 12 20.5 12 20.5z"/>
           </svg>
         </button>
+        <span class="card-level" id="card-level" hidden></span>
       </div>
       <button class="card-next prev" id="card-prev" type="button" title="上一題" aria-label="上一題">
         <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1213,7 +1213,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardHeart.setAttribute("aria-label", el.cardHeart.title);
     el.cardSkip.hidden = false;
     setSkipBtn(el.cardSkip, c.w);
-    var lv = STARS[c.w] || 0;                         // 愛心左邊的難度星星
+    var lv = STARS[c.w] || 0;                         // 愛心右邊的難度星星
     el.cardLevel.hidden = !lv;
     if(lv){
       el.cardLevel.textContent = "★".repeat(lv);
