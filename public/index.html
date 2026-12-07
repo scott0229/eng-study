@@ -146,9 +146,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .count-rate{margin-left:.6em}   /* 正確率＝答對 ÷（答對＋答錯） */
 /* 各等級的正確率：點計數打開，點別的地方收起來 */
 .lvstats{   /* <dialog>：在畫面正中間跳出來，後面蓋一層暗色 */
-  min-width:240px;max-width:calc(100vw - 32px);
+  min-width:320px;max-width:calc(100vw - 32px);   /* 寬一點，左右兩欄不會擠在一起 */
   border:1px solid var(--rule-strong);border-radius:10px;background:var(--card);
-  padding:40px 20px 14px;font-size:.92rem;color:var(--ink-soft);   /* 上面留位置給右上角的 X */
+  padding:6px 20px 14px;font-size:.92rem;color:var(--ink-soft);   /* 最上面一行「總共 N 題」跟右上角的 X 同一排 */
 }
 /* 對話框右上角的 X：跟「離開」一樣關掉 */
 .lvx{
@@ -161,6 +161,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvx:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 .lvstats[open]{display:flex;flex-direction:column;gap:8px}   /* 沒打開時照 dialog 預設隱藏 */
 .lvstats::backdrop{background:rgba(0,0,0,.55)}
+.lvtotal{min-height:2rem;display:flex;align-items:center;padding-right:2rem;margin-bottom:4px;color:var(--ink);font-weight:600}   /* 跟 X 一樣高、置中對齊 */
 .lvrows{display:flex;flex-direction:column;gap:10px}   /* 每一行之間留空 */
 .lvrow{display:flex;justify-content:space-between;gap:20px}
 .lvrow .lvname{color:var(--ink)}
@@ -619,6 +620,7 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="lvx" id="lvx" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
+      <div class="lvtotal" id="lvtotal">總共 0 題</div>
       <div class="lvrows" id="lvrows"></div>
       <div class="lvbtns">
         <button class="lvreset" id="lvreset" type="button">重新統計</button>
@@ -1173,7 +1175,7 @@ header{display:flex;flex-direction:column;gap:14px}
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), again:$("again"), againVal:$("again-val"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
-    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx")
+    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
   };
 
   // 中文解釋："n. 發票；請款單 v. 開發票給" → 詞性用斜體小字標出來
@@ -1731,6 +1733,9 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     el.lvRows.innerHTML = "";
     el.lvRows.appendChild(frag);
+    var all = 0;                                          // 總共：所有等級（不分考試）從上次重新統計以來答的題數
+    Object.keys(state.lvStats).forEach(function(l){ var x = state.lvStats[l]; all += (x.r || 0) + (x.w || 0); });
+    el.lvTotal.textContent = "總共 " + all + " 題";
   }
   function showLvStats(open){
     if(open){
