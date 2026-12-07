@@ -113,9 +113,10 @@ header{display:flex;flex-direction:column;gap:14px}
   transition:border-color .12s,color .12s,background .12s;
 }
 .soundbtn[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:500}
+/* 發音按鈕：按下（亮起來）＝靜音，喇叭打叉；平常（發音）不亮，喇叭有聲波 */
 .soundbtn .slash{display:none}
-.soundbtn[aria-pressed="false"] .wave{display:none}
-.soundbtn[aria-pressed="false"] .slash{display:inline}
+#sound[aria-pressed="true"] .wave{display:none}
+#sound[aria-pressed="true"] .slash{display:inline}
 /* 設定：答錯的字隔幾題再出（10／20／30），樣式跟旁邊的「發音」一樣是圓角膠囊 */
 .againbox{
   display:inline-flex;align-items:center;
@@ -441,7 +442,7 @@ header{display:flex;flex-direction:column;gap:14px}
         </svg>
         顯示例句
       </button>
-      <button class="soundbtn" id="sound" type="button" aria-pressed="true" title="翻牌時發音">
+      <button class="soundbtn" id="sound" type="button" aria-pressed="false" title="目前會發音，點一下改成靜音">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M11 5 6 9H2v6h4l5 4V5z"/>
           <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
@@ -1297,7 +1298,7 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     el.allSection.hidden = state.mode === "cloze" && !CLOZE.length;   // 克漏字：這一區換成題目表（列出全部題目），沒有題目就收起來
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
-    el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    el.sound.setAttribute("aria-pressed", state.sound ? "false" : "true");   // 只有靜音時亮起來
     el.soundLabel.textContent = state.sound ? "發音" : "靜音";      // 預設發音（喇叭有聲波）；點了變靜音（喇叭打叉）
     el.sound.title = state.sound ? "目前會發音，點一下改成靜音" : "目前靜音，點一下改成發音";
     el.again.value = String(state.again);
