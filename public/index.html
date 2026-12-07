@@ -124,12 +124,11 @@ header{display:flex;flex-direction:column;gap:14px}
   color:var(--ink-soft);font-size:.8rem;padding:.3em .4em .3em 1em;
 }
 .againbox .againlbl{white-space:nowrap}
-.againbox .againlbl:last-child{padding-right:.6em}
 /* 題數用下拉選單（10／20／30），比三個按鈕窄 */
 .againbox select{
   border:0;border-radius:6px;background:var(--ai-wash);color:var(--ai);
   font-family:inherit;font-size:inherit;font-weight:600;font-variant-numeric:tabular-nums;
-  padding:.2em .2em .2em .4em;margin:0 .35em;cursor:pointer;
+  padding:.2em .2em .2em .4em;margin:0 0 0 .35em;cursor:pointer;   /* 選單在最右邊，右邊不用再留空 */
 }
 .againbox select option{background:var(--card);color:var(--ink)}
 .againbox select:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
@@ -450,14 +449,13 @@ header{display:flex;flex-direction:column;gap:14px}
         </svg>
         <span id="sound-label">發音</span>
       </button>
-      <div class="againbox" role="group" aria-label="答錯的字隔幾題再出" title="答錯的字隔幾題再出一次；那次答對，再隔兩倍的題數出一次">
-        <span class="againlbl">答錯隔</span>
-        <select id="again" aria-label="答錯的字隔幾題再出">
+      <div class="againbox" role="group" aria-label="答錯的字隔幾題再出" title="複習頻率：答錯的字隔幾題再出一次；那次答對，再隔兩倍的題數出一次">
+        <span class="againlbl">複習頻率</span>
+        <select id="again" aria-label="複習頻率：答錯的字隔幾題再出">
           <option value="10">10</option>
           <option value="20">20</option>
           <option value="30">30</option>
         </select>
-        <span class="againlbl">題再出</span>
       </div>
     </div>
   </header>
