@@ -5,7 +5,7 @@
 // GET  /api/auth/start     → 轉到 Google 的登入畫面
 // POST /api/auth/callback  → Google 登入完把 id_token 送回這裡（form_post），建立登入狀態後轉回首頁
 // POST /api/auth/logout    → 登出這台裝置
-// POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "sk":{…}, "pull":true}
+// POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "sk":{…}, "nick":{…}, "pull":true}
 //                            跟這個帳號在 D1 裡的紀錄合併；pull 是 true 就回傳合併後的整份紀錄（加上版本 rev），不然只回 {"ok":true,"rev","prev"}。
 //                            pull 時帶 since＝網頁手上的版本：別的裝置沒改過就只回 {"ok":true,"same":true,"rev"}，所以網頁可以每分鐘問一次。
 //
@@ -31,6 +31,7 @@
 //          每台裝置只管自己答的次數，網頁顯示的是所有裝置加起來。ws 是所有裝置合起來答過哪些（不重複），統計面板標題的「N 個單字」。
 //   rv   ：加強複習清單。考試 -> 單字 -> {w: 答錯次數, t: 加入時間, f: 按了愛心, m: 最後改的時間}，刪掉的留 {x:1, m}
 //   cz   ：閱讀測驗每一題的紀錄。題號 -> {r, w, c, f, t, m}，刪掉的留 {x:1, m}
+//   nick ：自己設定的名字 {v: 名字（最多 20 字，空字串＝用 Google 的名字）, t: 改的時間（毫秒）}，後改的贏（2026-12-07 起）
 //   sk   ：單字表／字卡打了 X、不出題的字。單字 -> {m}，取消 X 的留 {x:1, m}（2026-12-07 起同步）
 //   （2026-12-03／12-04 使用者原本指定答錯次數和測驗結果不進 D1；2026-12-07 改成登入後 stats、rv 都要同步，cz 跟著 rv 一起。）
 // 合併規則（送舊資料上來不會讓紀錄倒退，兩台裝置各自練習後也能合在一起）：
@@ -224,7 +225,7 @@ async function progress(request, env, url) {
 
   // 最常見的請求：開著的網頁每分鐘問一次「別台裝置有沒有改過」。只讀版本號，沒變就回一句話，不讀整份紀錄
   // （一個答過全部單字的帳號，整份紀錄約 500 KB，每次都讀進來、解析一遍要幾十毫秒）
-  const hasData = ["marks", "fsrs", "prefs", "stats", "rv", "cz", "sk"].some((k) => body[k] && typeof body[k] === "object" && Object.keys(body[k]).length);
+  const hasData = ["marks", "fsrs", "prefs", "stats", "rv", "cz", "sk", "nick"].some((k) => body[k] && typeof body[k] === "object" && Object.keys(body[k]).length);
   if (body.pull && !hasData && Number(body.since) > 0) {
     const v = await env.DB.prepare("SELECT updated_at FROM progress WHERE id = ?1").bind(key).first();
     if (v && Number(v.updated_at) === Number(body.since)) return json({ ok: true, same: true, rev: Number(v.updated_at) });
@@ -273,12 +274,13 @@ function storedUser(row) {
   const obj = (x) => x && typeof x === "object" && !Array.isArray(x);
   for (const k of ["marks", "fsrs", "stats", "cz", "sk"]) if (obj(row[k])) out[k] = row[k];
   if (obj(row.prefs)) out.prefs = row.prefs;
+  if (obj(row.nick)) out.nick = row.nick;
   if (obj(row.rv)) for (const x of EXAM_IDS) if (obj(row.rv[x])) out.rv[x] = row.rv[x];
   return out;
 }
 
 function emptyUser() {
-  return { marks: {}, fsrs: {}, prefs: null, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {}, sk: {} };
+  return { marks: {}, fsrs: {}, prefs: null, nick: null, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {}, sk: {} };
 }
 
 // 時間（毫秒）：不是正整數就當 0，也不收離現在太遠的未來
@@ -375,6 +377,8 @@ function cleanUser(body) {
     const t = Math.floor(Number(p.t));
     out.prefs = { again: p.again, retention: p.retention, t: Number.isFinite(t) && t > 0 ? Math.min(t, Date.now() + 2 * DAY * 1000) : 0 };
   }
+  const nk = body.nick;                                 // 自己設定的名字
+  if (nk && typeof nk === "object" && stamp(nk.t)) out.nick = { v: str(nk.v, 20).trim(), t: stamp(nk.t) };
   // 測驗結果。D1 裡的是 {e, d:{裝置:{…}}}；網頁送來的是 {e, r, w, lv}，裝置代號在 body.dev
   const stats = body.stats && typeof body.stats === "object" ? body.stats : {};
   for (const mode of MODES) {
@@ -434,6 +438,7 @@ function mergeInto(merged, incoming) {
     if (keep !== merged.fsrs[k]) { merged.fsrs[k] = keep; changed = true; }
   }
   if (incoming.prefs && (!merged.prefs || incoming.prefs.t > merged.prefs.t)) { merged.prefs = incoming.prefs; changed = true; }
+  if (incoming.nick && (!merged.nick || incoming.nick.t > merged.nick.t)) { merged.nick = incoming.nick; changed = true; }
   for (const mode of MODES) {
     const b = incoming.stats[mode];
     if (!b) continue;

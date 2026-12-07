@@ -140,6 +140,13 @@ header{display:flex;flex-direction:column;gap:14px}
 .rfdlg .rfsec:last-of-type{padding-bottom:0}   /* 表格和「離開」之間、「離開」下面都不要留太多（使用者 2026-12-07） */
 .rfdlg .lvbtns{margin-top:4px}
 #acctdlg .lvbtns{margin-top:14px}
+/* 帳號對話框最上面的名字：看起來像標題，點了就能改（下面一條虛線提示可以改） */
+.acct-nick{
+  width:calc(100% - 2rem);margin:0;padding:2px 0 3px;
+  appearance:none;border:0;border-bottom:1px dashed var(--rule-strong);border-radius:0;background:none;
+  font-family:inherit;font-size:1rem;font-weight:600;color:var(--ink);
+}
+.acct-nick:focus{outline:none;border-bottom:1px solid var(--ai)}
 #acct-email{margin-top:0;overflow-wrap:anywhere}   /* 表格到「離開」：8px（flex gap）＋4px */
 .rfsec{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
 .rfsec + .rfsec{border-top:1px solid var(--rule);padding-top:14px}
@@ -575,7 +582,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <div class="rfsec">
-        <div class="rfh" id="acct-name"></div>
+        <input class="acct-nick" id="acct-nick" type="text" maxlength="20" autocomplete="off" spellcheck="false" aria-label="名字（顯示在右上角）" title="點一下改名字，按 Enter 存起來">
         <div class="rfd" id="acct-email"></div>
         <div class="rfd">單字的學習紀錄和複習設定會同步到這個帳號登入的每台裝置。</div>
       </div>
@@ -834,6 +841,7 @@ header{display:flex;flex-direction:column;gap:14px}
        account＝上次問到的 {id,name,email}，還沒問到伺服器（或離線）時先照它顯示。
        dirty＝改過、還沒送上去的單字；prefsT＝複習設定最後一次改的時間（毫秒），prefsDirty＝改了還沒送 */
     owner:null, account:null, dirty:{}, prefsT:0, prefsDirty:false,
+    nick:{v:"", t:0}, nickDirty:false,           // 自己設定的名字（右上角帳號鈕、帳號對話框）；空字串＝用 Google 帳號的名字。跟著帳號同步，後改的贏
     /* 測驗結果的同步（見「存到 D1」那一段）：modeStats 是畫面上的數字＝這個帳號所有裝置加起來；
        statsMine＝這台裝置自己答的（模式 -> {r,w,lv}），送上去的是這個；statsEpoch＝模式 -> 上次「重新統計」的時間；
        statsDirty＝改了還沒送的模式；deviceId＝這台裝置（這一份紀錄）的代號，亂數 */
@@ -886,6 +894,8 @@ header{display:flex;flex-direction:column;gap:14px}
         }
         if(Array.isArray(d.dirty)) d.dirty.forEach(function(w){ if(typeof w === "string") state.dirty[w] = 1; });
         state.prefsT = num(d.prefsT); state.prefsDirty = !!d.prefsDirty;
+        if(d.nick && typeof d.nick === "object") state.nick = {v:String(d.nick.v || "").slice(0, 20), t:num(d.nick.t)};
+        state.nickDirty = !!d.nickDirty;
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         var fixed = false;
         if(d.fsrs && typeof d.fsrs === "object"){
@@ -959,6 +969,7 @@ header{display:flex;flex-direction:column;gap:14px}
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
+        nick:state.nick, nickDirty:state.nickDirty,
         deviceId:state.deviceId, statsMine:state.statsMine, statsEpoch:state.statsEpoch, statsDirty:Object.keys(state.statsDirty),
         seen:state.seen, seenNew:state.seenNew, statsAdopt:state.statsAdopt,
         lww:state.lww, lwwDirty:Object.keys(state.lwwDirty)
@@ -1526,7 +1537,7 @@ header{display:flex;flex-direction:column;gap:14px}
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
-    acct:$("acct"), acctLabel:$("acct-label"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctName:$("acct-name"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
+    acct:$("acct"), acctLabel:$("acct-label"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countTotal:$("count-total"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
@@ -2423,11 +2434,25 @@ header{display:flex;flex-direction:column;gap:14px}
   function renderAccount(){
     // 還沒問到伺服器（剛打開、或離線）：照上次記得的顯示
     var u = account.ready ? (signedIn() ? account.user : null) : state.account;
+    var nick = state.nick.v;                                // 自己設定的名字：右上角整個顯示（太長才截斷），沒設定就用 Google 名字的第一段
     el.acct.hidden = !(u || account.enabled);
-    el.acctLabel.textContent = u ? shortName(u) : "登入";
-    el.acct.title = u ? u.email + "：點一下看帳號、登出" : "用 Google 帳號登入，學習紀錄就會在你的每台裝置之間同步";
-    el.acctName.textContent = u ? (u.name || shortName(u)) : "";
+    el.acctLabel.textContent = u ? (nick ? (nick.length > 12 ? nick.slice(0, 12) + "…" : nick) : shortName(u)) : "登入";
+    el.acct.title = u ? u.email + "：點一下看帳號、改名字、登出" : "用 Google 帳號登入，學習紀錄就會在你的每台裝置之間同步";
+    el.acctNick.placeholder = u ? (u.name || shortName(u)) : "";
+    if(document.activeElement !== el.acctNick) el.acctNick.value = u ? (nick || u.name || shortName(u)) : "";
     el.acctEmail.textContent = u ? u.email : "";
+  }
+  // 改名字：按 Enter 或離開輸入框就存；清空（或改回 Google 的名字）＝用 Google 帳號的名字
+  function commitNick(){
+    var u = account.ready ? (signedIn() ? account.user : null) : state.account;
+    if(!u) return;
+    var v = el.acctNick.value.trim().slice(0, 20);
+    if(v === (u.name || "")) v = "";
+    if(v !== state.nick.v){
+      state.nick = {v:v, t:Date.now()}; state.nickDirty = true;
+      save(); scheduleSync();
+    }
+    renderAccount();
   }
   // 現在用的這一份收起來（先存檔，裡面有還沒送出去的修改，下次拿出來會接著送）
   function stashBlob(owner){
@@ -2510,6 +2535,12 @@ header{display:flex;flex-direction:column;gap:14px}
       var r = el.acctDlg.getBoundingClientRect();
       if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showAcct(false);
     }
+  });
+  el.acctNick.addEventListener("change", commitNick);
+  el.acctNick.addEventListener("blur", commitNick);                     // 離開輸入框就存（沒改就什麼都不做）
+  el.acctNick.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); commitNick(); el.acctNick.blur(); }   // Enter：存起來
+    e.stopPropagation();                                               // 打字時不要觸發字卡的快速鍵
   });
   el.acctClose.addEventListener("click", function(){ showAcct(false); });
   el.acctX.addEventListener("click", function(){ showAcct(false); });
@@ -2725,6 +2756,9 @@ header{display:flex;flex-direction:column;gap:14px}
       state.again = rp.again; state.retention = rp.retention;
       state.prefsT = rt; state.prefsDirty = false;
     }else if(state.prefsT > rt) state.prefsDirty = true;
+    var rn = remote && remote.nick, rnt = rn && typeof rn === "object" ? num(rn.t) : 0;   // 名字：後改的贏
+    if(rnt > state.nick.t){ state.nick = {v:String(rn.v || "").slice(0, 20), t:rnt}; state.nickDirty = false; renderAccount(); }
+    else if(state.nick.t > rnt) state.nickDirty = true;
     return changed;
   }
 
@@ -2736,9 +2770,9 @@ header{display:flex;flex-direction:column;gap:14px}
     if(typeof fetch !== "function" || !LISTS.ngsl.length || !signedIn()) return;
     if(sync.busy){ sync.again = true; sync.pull = sync.pull || pull; return; }
     clearTimeout(sync.timer);
-    var words = Object.keys(state.dirty), sentPrefs = state.prefsDirty, body = {};
+    var words = Object.keys(state.dirty), sentPrefs = state.prefsDirty, sentNick = state.nickDirty, body = {};
     var statModes = Object.keys(state.statsDirty), lwwKeys = Object.keys(state.lwwDirty), sentStats = {}, sentLww = {};
-    if(!pull && !words.length && !sentPrefs && !statModes.length && !lwwKeys.length) return;       // 沒有東西要送
+    if(!pull && !words.length && !sentPrefs && !sentNick && !statModes.length && !lwwKeys.length) return;       // 沒有東西要送
     if(words.length){
       body.marks = {}; body.fsrs = {};
       words.forEach(function(w){
@@ -2748,6 +2782,7 @@ header{display:flex;flex-direction:column;gap:14px}
       });
     }
     if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, t:state.prefsT};
+    if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(statModes.length){
       body.dev = state.deviceId; body.stats = {};
       statModes.forEach(function(mode){ body.stats[mode] = statWire(mode); sentStats[mode] = body.stats[mode]; });
@@ -2774,6 +2809,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(!data) return;                                    // 沒送成：下面會把這批放回 dirty
       sync.sending = null;
       if(sentPrefs && state.prefsT === body.prefs.t) state.prefsDirty = false;
+      if(sentNick && state.nick.t === body.nick.t) state.nickDirty = false;
       // 送出去之後沒有再改的，才算送完
       Object.keys(sentStats).forEach(function(mode){
         var sent = sentStats[mode], now = statWire(mode);
@@ -2796,7 +2832,7 @@ header{display:flex;flex-direction:column;gap:14px}
       }else if(sync.redraw) render();                      // 只有統計數字或加強複習清單變了
       if(sync.redraw && el.lvStats.open) renderLvStats();
       sync.redraw = false;
-      if(Object.keys(state.dirty).length || state.prefsDirty || Object.keys(state.statsDirty).length || Object.keys(state.lwwDirty).length) scheduleSync();   // 這台比較新的：再送上去
+      if(Object.keys(state.dirty).length || state.prefsDirty || state.nickDirty || Object.keys(state.statsDirty).length || Object.keys(state.lwwDirty).length) scheduleSync();   // 這台比較新的：再送上去
     }).catch(function(){ /* 連不上：紀錄先留在這台，下次再送 */ }).then(function(){
       if(sync.sending){
         Object.keys(sync.sending).forEach(function(w){ state.dirty[w] = 1; });
