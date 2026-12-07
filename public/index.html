@@ -408,6 +408,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 手機（觸控螢幕）：小按鈕放大、加粗 */
 @media (hover:none) and (pointer:coarse){
   .seg button,.soundbtn,.presets button,.againbox{font-size:.85rem;font-weight:500}
+  .againbox select{-webkit-appearance:none;appearance:none;padding:.2em .55em}   /* 手機（iPhone）的下拉箭頭不好看：藏起來，只留數字 */
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
