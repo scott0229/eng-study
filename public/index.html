@@ -153,12 +153,13 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvrow{display:flex;justify-content:space-between;gap:20px}
 .lvrow .lvname{color:var(--ink)}
 .lvrow .lvrate{font-variant-numeric:tabular-nums}
+.lvbtns{display:flex;justify-content:center;gap:10px;margin-top:4px}
 .lvreset{
-  align-self:center;margin-top:4px;appearance:none;cursor:pointer;
+  appearance:none;cursor:pointer;
   border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);
   color:var(--ink-soft);font-family:inherit;font-size:.8rem;padding:.25em .9em;transition:border-color .12s,color .12s;
 }
-@media (hover:hover){.lvreset:hover{border-color:var(--shu);color:var(--shu)}}
+@media (hover:hover){.lvreset:hover{border-color:var(--shu);color:var(--shu)}.lvclose:hover{border-color:var(--ink-faint);color:var(--ink)}}
 
 /* 設定按鈕（三個直立的點）：第一排最右邊 */
 .gear{
@@ -597,7 +598,10 @@ header{display:flex;flex-direction:column;gap:14px}
     <!-- 點上面的計數：各等級的正確率（每一級都包含比它低的等級）＋重新統計 -->
     <div class="lvstats" id="lvstats" hidden>
       <div class="lvrows" id="lvrows"></div>
-      <button class="lvreset" id="lvreset" type="button">重新統計</button>
+      <div class="lvbtns">
+        <button class="lvreset" id="lvreset" type="button">重新統計</button>
+        <button class="lvreset lvclose" id="lvclose" type="button">離開</button>
+      </div>
     </div>
     <div class="answer" id="answer"></div>
   </section>
@@ -1145,7 +1149,7 @@ header{display:flex;flex-direction:column;gap:14px}
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), again:$("again"), againVal:$("again-val"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
-    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset")
+    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose")
   };
 
   // 中文解釋："n. 發票；請款單 v. 開發票給" → 詞性用斜體小字標出來
@@ -1696,6 +1700,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(e.target.closest("#lvstats") || e.target.closest("#reset-count")) return;
     showLvStats(false);
   });
+  el.lvClose.addEventListener("click", function(){ showLvStats(false); });   // 離開：收起面板
   // 重新統計：上面的 ✗／✓／正確率和各等級的正確率一起從 0 開始
   el.lvReset.addEventListener("click", function(){
     state.rightBase = state.right;
