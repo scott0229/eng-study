@@ -204,7 +204,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-next.prev{right:auto;left:0}
 /* 左上角的愛心：空心＝不在加強複習，實心＝在加強複習；點一下切換 */
 /* 左上角一排：閱讀測驗的題目編號（6-22）在最左邊，愛心接在它右邊；其他模式只有愛心 */
-.card-tl{position:absolute;top:8px;left:8px;z-index:1;display:flex;align-items:center}
+.card-tl{position:absolute;top:4px;left:8px;z-index:1;display:flex;align-items:center}
 .card-no{
   padding-left:6px;margin-right:2px;   /* 左邊跟只有愛心時的愛心圖案對齊 */
   font-family:var(--f-ui);font-size:calc(.85rem + 1px);font-weight:500;line-height:1;   /* 跟右上角的「中」同一種字 */
@@ -222,7 +222,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-heart:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 克漏字右上角的「中」：點一下顯示／收起整句中文翻譯。沒有框，按下時字變藍 */
 .card-zh{
-  appearance:none;position:absolute;top:9px;right:10px;z-index:1;   /* 中文字在框裡偏低，往上 1px 跟愛心對齊 */
+  appearance:none;position:absolute;top:5px;right:10px;z-index:1;   /* 中文字在框裡偏低，比左上角那排高 1px 才跟愛心對齊 */
   width:1.9rem;height:1.9rem;padding:0;border:0;border-radius:6px;background:none;
   display:grid;place-items:center;font-family:var(--f-ui);font-size:calc(.85rem + 1px);font-weight:500;line-height:1;
   color:var(--ink-faint);cursor:pointer;touch-action:manipulation;transition:color .12s;
