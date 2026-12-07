@@ -425,6 +425,9 @@ header{display:flex;flex-direction:column;gap:14px}
   box-shadow:0 4px 14px rgba(0,0,0,.35);transition:color .12s,border-color .12s;
 }
 @media (hover:hover){.totop:hover{color:var(--ink);border-color:var(--ink-faint)}}
+/* 點下去亮一下：按著時（:active）和點完的 0.4 秒（.hit，iPhone 不一定會套 :active）變藍、縮一點 */
+.totop:active,.totop.hit{background:var(--ai-wash);color:var(--ai);border-color:var(--ai);transform:scale(.92)}
+.totop{transition:color .12s,border-color .12s,background .12s,transform .12s}
 .totop:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -1839,7 +1842,13 @@ header{display:flex;flex-direction:column;gap:14px}
   function updateToTop(){ toTop.hidden = window.scrollY < window.innerHeight; }   // 往下滑超過一個畫面高才出現
   window.addEventListener("scroll", updateToTop, {passive:true});
   window.addEventListener("resize", updateToTop);
-  toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  var toTopTimer = null;
+  toTop.addEventListener("click", function(){
+    toTop.classList.add("hit");                              // 亮一下，讓人知道有點到
+    clearTimeout(toTopTimer);
+    toTopTimer = setTimeout(function(){ toTop.classList.remove("hit"); }, 400);
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
 
   /* ---------- 自動更新 ----------
      /api/version 回傳這次部署的版本號。回到頁面時有新版本就立刻重新整理；
