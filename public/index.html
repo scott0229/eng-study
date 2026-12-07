@@ -166,6 +166,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvrow .lvname{color:var(--ink)}
 .lvrow .lvcnt{color:var(--ink-soft);font-variant-numeric:tabular-nums}   /* 跟右邊「正確率」同色 */
 .lvrow .lvrate{font-variant-numeric:tabular-nums}
+.lvrow .lvrate.low{color:var(--shu)}   /* 正確率不到 90% 用紅色 */
 .lvbtns{display:flex;justify-content:center;gap:12px;margin-top:8px}
 .lvreset{
   appearance:none;cursor:pointer;min-width:6.5em;
@@ -1720,7 +1721,9 @@ header{display:flex;flex-direction:column;gap:14px}
       var n = document.createElement("span"); n.className = "lvcnt"; n.textContent = " (" + (r + w) + "題)";   // 這一段（含以下）答了幾題
       a.appendChild(n);
       var b = document.createElement("span"); b.className = "lvrate";
-      b.textContent = "正確率 " + (r + w ? Math.round(r / (r + w) * 100) + "%" : "—");
+      var pct = r + w ? Math.round(r / (r + w) * 100) : null;
+      b.textContent = "正確率 " + (pct === null ? "—" : pct + "%");
+      if(pct !== null && r / (r + w) < 0.9) b.classList.add("low");   // 不到 9 成：紅色
       div.appendChild(a); div.appendChild(b); frag.appendChild(div);
     });
     el.lvRows.innerHTML = "";
