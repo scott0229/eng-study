@@ -5,7 +5,7 @@
 // GET  /api/auth/start     → 轉到 Google 的登入畫面
 // POST /api/auth/callback  → Google 登入完把 id_token 送回這裡（form_post），建立登入狀態後轉回首頁
 // POST /api/auth/logout    → 登出這台裝置
-// POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "pull":true}
+// POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "sk":{…}, "pull":true}
 //                            跟這個帳號在 D1 裡的紀錄合併；pull 是 true 就回傳合併後的整份紀錄（加上版本 rev），不然只回 {"ok":true,"rev","prev"}。
 //                            pull 時帶 since＝網頁手上的版本：別的裝置沒改過就只回 {"ok":true,"same":true,"rev"}，所以網頁可以每分鐘問一次。
 //
@@ -31,13 +31,14 @@
 //          每台裝置只管自己答的次數，網頁顯示的是所有裝置加起來。ws 是所有裝置合起來答過哪些（不重複），統計面板標題的「N 個單字」。
 //   rv   ：加強複習清單。考試 -> 單字 -> {w: 答錯次數, t: 加入時間, f: 按了愛心, m: 最後改的時間}，刪掉的留 {x:1, m}
 //   cz   ：閱讀測驗每一題的紀錄。題號 -> {r, w, c, f, t, m}，刪掉的留 {x:1, m}
+//   sk   ：單字表／字卡打了 X、不出題的字。單字 -> {m}，取消 X 的留 {x:1, m}（2026-12-07 起同步）
 //   （2026-12-03／12-04 使用者原本指定答錯次數和測驗結果不進 D1；2026-12-07 改成登入後 stats、rv 都要同步，cz 跟著 rv 一起。）
 // 合併規則（送舊資料上來不會讓紀錄倒退，兩台裝置各自練習後也能合在一起）：
 //   marks：r 取較大值。
 //   fsrs ：真的答過的贏過起始狀態；兩邊都答過，上次作答時間比較晚的贏；兩邊都是起始狀態，留 D1 原本的。
 //   prefs：改的時間比較晚的贏。
 //   stats：e 比較新的整個取代（重新統計過了，舊的不算）；e 一樣就各裝置各自取較大值（次數只會增加），ws 取聯集；e 比較舊的不理。
-//   rv、cz：每一格看 m，比較晚改的贏；刪除也是一種修改（留著 {x:1, m}，別台的舊資料才不會把它加回來）。
+//   rv、cz、sk：每一格看 m，比較晚改的贏；刪除也是一種修改（留著 {x:1, m}，別台的舊資料才不會把它加回來）。
 
 const USER = "u:", SESSION = "s:";
 // 單字：英文字母開頭，可含空白、連字號、撇號、重音字母（ice cream、e-book、o'clock、résumé）
@@ -223,7 +224,7 @@ async function progress(request, env, url) {
 
   // 最常見的請求：開著的網頁每分鐘問一次「別台裝置有沒有改過」。只讀版本號，沒變就回一句話，不讀整份紀錄
   // （一個答過全部單字的帳號，整份紀錄約 500 KB，每次都讀進來、解析一遍要幾十毫秒）
-  const hasData = ["marks", "fsrs", "prefs", "stats", "rv", "cz"].some((k) => body[k] && typeof body[k] === "object" && Object.keys(body[k]).length);
+  const hasData = ["marks", "fsrs", "prefs", "stats", "rv", "cz", "sk"].some((k) => body[k] && typeof body[k] === "object" && Object.keys(body[k]).length);
   if (body.pull && !hasData && Number(body.since) > 0) {
     const v = await env.DB.prepare("SELECT updated_at FROM progress WHERE id = ?1").bind(key).first();
     if (v && Number(v.updated_at) === Number(body.since)) return json({ ok: true, same: true, rev: Number(v.updated_at) });
@@ -270,14 +271,14 @@ function storedUser(row) {
   const out = emptyUser();
   if (!row || typeof row !== "object") return out;
   const obj = (x) => x && typeof x === "object" && !Array.isArray(x);
-  for (const k of ["marks", "fsrs", "stats", "cz"]) if (obj(row[k])) out[k] = row[k];
+  for (const k of ["marks", "fsrs", "stats", "cz", "sk"]) if (obj(row[k])) out[k] = row[k];
   if (obj(row.prefs)) out.prefs = row.prefs;
   if (obj(row.rv)) for (const x of EXAM_IDS) if (obj(row.rv[x])) out.rv[x] = row.rv[x];
   return out;
 }
 
 function emptyUser() {
-  return { marks: {}, fsrs: {}, prefs: null, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {} };
+  return { marks: {}, fsrs: {}, prefs: null, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {}, sk: {} };
 }
 
 // 時間（毫秒）：不是正整數就當 0，也不收離現在太遠的未來
@@ -315,6 +316,13 @@ function cleanReview(x) {
   const out = { w: count(x.w), t: stamp(x.t), m };
   if (x.f) out.f = 1;
   return out;
+}
+
+// 打了 X、不出題的字：{m}；取消 X 的是 {x:1, m}
+function cleanSkip(x) {
+  if (!x || typeof x !== "object") return null;
+  const m = stamp(x.m);
+  return x.x ? { x: 1, m } : { m };
 }
 
 // 閱讀測驗一題的紀錄。刪掉的是 {x:1, m}
@@ -396,6 +404,11 @@ function cleanUser(body) {
     const x = QID.test(k) ? cleanCloze(cz[k]) : null;
     if (x) out.cz[k] = x;
   }
+  const sk = body.sk && typeof body.sk === "object" ? body.sk : {};
+  for (const k of Object.keys(sk).slice(0, MAX_KEYS)) {
+    const x = WORD_KEY.test(k) ? cleanSkip(sk[k]) : null;
+    if (x) out.sk[k] = x;
+  }
   return out;
 }
 
@@ -448,6 +461,10 @@ function mergeInto(merged, incoming) {
   for (const [k, x] of Object.entries(incoming.cz)) {
     const a = merged.cz[k];
     if (!a || x.m > (a.m || 0)) { merged.cz[k] = x; changed = true; }
+  }
+  for (const [k, x] of Object.entries(incoming.sk)) {   // 打 X／取消 X：比較晚改的贏
+    const a = merged.sk[k];
+    if (!a || x.m > (a.m || 0)) { merged.sk[k] = x; changed = true; }
   }
   return changed;
 }
