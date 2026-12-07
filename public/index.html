@@ -145,11 +145,13 @@ header{display:flex;flex-direction:column;gap:14px}
 .count-v{color:var(--matcha);font-weight:700}
 .count-rate{margin-left:.6em}   /* 正確率＝答對 ÷（答對＋答錯） */
 /* 各等級的正確率：點計數打開，點別的地方收起來 */
-.lvstats{
-  display:flex;flex-direction:column;gap:6px;min-width:220px;margin-top:2px;
-  border:1px solid var(--rule-strong);border-radius:8px;background:var(--card);
-  padding:10px 16px 12px;font-size:.88rem;color:var(--ink-soft);
+.lvstats{   /* <dialog>：在畫面正中間跳出來，後面蓋一層暗色 */
+  min-width:240px;max-width:calc(100vw - 32px);
+  border:1px solid var(--rule-strong);border-radius:10px;background:var(--card);
+  padding:16px 20px 14px;font-size:.92rem;color:var(--ink-soft);
 }
+.lvstats[open]{display:flex;flex-direction:column;gap:8px}   /* 沒打開時照 dialog 預設隱藏 */
+.lvstats::backdrop{background:rgba(0,0,0,.55)}
 .lvrow{display:flex;justify-content:space-between;gap:20px}
 .lvrow .lvname{color:var(--ink)}
 .lvrow .lvrate{font-variant-numeric:tabular-nums}
@@ -595,14 +597,14 @@ header{display:flex;flex-direction:column;gap:14px}
       <span class="count-v">&#x2713;&#xFE0E;</span><span class="count-val" id="count-right">0</span>
       <span class="count-rate" id="count-rate" hidden>正確率 <span class="count-val" id="count-rate-val">0%</span></span>
     </button>
-    <!-- 點上面的計數：各等級的正確率（每一級都包含比它低的等級）＋重新統計 -->
-    <div class="lvstats" id="lvstats" hidden>
+    <!-- 點上面的計數：跳出對話框，列出各等級的正確率（每一級都包含比它低的等級）＋重新統計／離開 -->
+    <dialog class="lvstats" id="lvstats" aria-label="各等級正確率">
       <div class="lvrows" id="lvrows"></div>
       <div class="lvbtns">
         <button class="lvreset" id="lvreset" type="button">重新統計</button>
         <button class="lvreset lvclose" id="lvclose" type="button">離開</button>
       </div>
-    </div>
+    </dialog>
     <div class="answer" id="answer"></div>
   </section>
 
@@ -1690,17 +1692,25 @@ header{display:flex;flex-direction:column;gap:14px}
     el.lvRows.appendChild(frag);
   }
   function showLvStats(open){
-    el.lvStats.hidden = !open;
+    if(open){
+      renderLvStats();
+      if(!el.lvStats.open){
+        if(el.lvStats.showModal) el.lvStats.showModal(); else el.lvStats.setAttribute("open", "");
+      }
+    }else if(el.lvStats.open){
+      if(el.lvStats.close) el.lvStats.close(); else el.lvStats.removeAttribute("open");
+    }
     el.resetCount.setAttribute("aria-expanded", open ? "true" : "false");
-    if(open) renderLvStats();
   }
-  el.resetCount.addEventListener("click", function(){ showLvStats(el.lvStats.hidden); });
-  document.addEventListener("click", function(e){   // 點面板和計數以外的地方：收起來
-    if(el.lvStats.hidden || !e.target.closest) return;
-    if(e.target.closest("#lvstats") || e.target.closest("#reset-count")) return;
-    showLvStats(false);
+  el.resetCount.addEventListener("click", function(){ showLvStats(true); });
+  el.lvStats.addEventListener("click", function(e){   // 點對話框外面的暗色區域：關掉
+    if(e.target === el.lvStats){
+      var r = el.lvStats.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showLvStats(false);
+    }
   });
-  el.lvClose.addEventListener("click", function(){ showLvStats(false); });   // 離開：收起面板
+  el.lvStats.addEventListener("close", function(){ el.resetCount.setAttribute("aria-expanded", "false"); });   // 按 Esc 關掉時
+  el.lvClose.addEventListener("click", function(){ showLvStats(false); });   // 離開：關掉對話框
   // 重新統計：上面的 ✗／✓／正確率和各等級的正確率一起從 0 開始
   el.lvReset.addEventListener("click", function(){
     state.rightBase = state.right;
