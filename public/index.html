@@ -2201,9 +2201,8 @@ header{display:flex;flex-direction:column;gap:14px}
       CLOZE.forEach(function(q){ var t = String(q.no).split("-")[0]; if(tests.indexOf(t) === -1) tests.push(t); });
       tests.forEach(function(t){ var x = lv[t] || {}; row("Test " + t, x.r || 0, x.w || 0); });
     }else{
-      var r = 0, w = 0;
-      GROUP_SETS[EXAM_GROUP[state.exam]].forEach(function(id){
-        var chip = document.querySelector('.setchip[data-set="' + id + '"] .band');
+      GROUP_SETS[EXAM_GROUP[state.exam]].forEach(function(id){   // 每一段各算各的（使用者 2026-12-07 指定，不再包含比它低的段），各列加起來＝總數
+        var chip = document.querySelector('.setchip[data-set="' + id + '"] .band'), r = 0, w = 0;
         (BANDS[id] || [id]).forEach(function(l){ var x = lv[l]; if(x){ r += x.r || 0; w += x.w || 0; } });   // CEFR 的按鈕本身就是等級
         row(chip ? chip.textContent : id, r, w);
       });
