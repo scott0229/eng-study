@@ -392,7 +392,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .ex b{font-weight:600;color:var(--ai)}
 .ex.lit{color:var(--shu);transition:none}
 .exz{font-size:.85rem;color:var(--ink-soft)}
-.card:not(.is-cloze) .exz{cursor:pointer;margin-top:4px}   /* 字卡：點英文例句才出現的中文翻譯 */
+.card:not(.is-cloze) .card-ex{display:block}   /* 字卡：例句和中文翻譯連在同一段，不換行 */
+.card:not(.is-cloze) .ex,.card:not(.is-cloze) .exz{display:inline}
+.card:not(.is-cloze) .exz{cursor:pointer;margin-left:.5em}   /* 點英文例句才出現的中文翻譯，接在英文後面 */
 
 /* ---- 回答 ---- */
 .answer{
