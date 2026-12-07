@@ -723,6 +723,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var state = {
     exam:"toeic",                                 // toeic | toefl | ielts | cefr；記在本機，重新整理後保留
     sets:EXAMS.toeic.slice(),                     // 選了哪些單字集（可以多選），練習範圍＝這些單字集合起來、重複的只算一次
+    examSets:{},                                  // 每個考試上次選的單字集：考試 -> [單字集]。換考試再換回來時用，只存本機
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true,
@@ -751,6 +752,13 @@ header{display:flex;flex-direction:column;gap:14px}
         if(Array.isArray(d.sets)) state.sets = d.sets.filter(function(l){ return LIST_IDS.indexOf(l) !== -1; });
         // 存的單字集不在這個考試的第二排（例如以前多益是 NGSL＋TSL＋BSL），就換回這個考試預設的組合
         if(state.sets.some(function(l){ return GROUP_SETS[EXAM_GROUP[state.exam]].indexOf(l) === -1; })) state.sets = EXAMS[state.exam].slice();
+        // 每個考試各自記著上次選的單字集；目前這個考試的那一份就是 state.sets
+        if(d.examSets && typeof d.examSets === "object"){
+          Object.keys(EXAMS).forEach(function(x){
+            if(Array.isArray(d.examSets[x])) state.examSets[x] = d.examSets[x].filter(function(l){ return EXAMS[x].indexOf(l) !== -1; });
+          });
+        }
+        state.examSets[state.exam] = state.sets.slice();
         if(typeof d.sound === "boolean") state.sound = d.sound;
         if(typeof d.examples === "boolean") state.examples = d.examples;
         if(d.again === 10 || d.again === 20 || d.again === 30) state.again = d.again;
@@ -781,7 +789,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function save(){
     try{
       localStorage.setItem(KEY, JSON.stringify({
-        mode:state.mode, exam:state.exam, sets:state.sets,
+        mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
         sound:state.sound, examples:state.examples, again:state.again, weak:state.weak,
         marks:state.marks, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase, lvStats:state.lvStats
@@ -1878,6 +1886,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function applySets(sets){
     clearHistory();
     state.sets = sets; state.weak = false; listCache.key = null;
+    state.examSets[state.exam] = sets.slice();               // 記下這個考試選了哪些，換到別的考試再換回來時用
     save(); refill(); nextCard();
   }
   // 第一排的考試：選那個考試的單字集組合
@@ -1886,8 +1895,11 @@ header{display:flex;flex-direction:column;gap:14px}
       var folded = el.sets.classList.contains("folded");
       el.sets.classList.remove("folded");                    // 點第一排一定把分數段那一排打開
       if(folded && b.dataset.exam === state.exam) return;    // 收起來時點目前的考試：只打開，不重設選了哪些分數段
-      state.exam = b.dataset.exam;
-      applySets(EXAMS[b.dataset.exam].slice());
+      var ex = b.dataset.exam, same = ex === state.exam;
+      state.exam = ex;
+      // 換到別的考試：回到那個考試上次選的分數段（沒選過，或上次全部取消了，就全選）。點目前的考試：全選
+      var saved = (state.examSets[ex] || []).filter(function(l){ return EXAMS[ex].indexOf(l) !== -1; });
+      applySets(!same && saved.length ? saved : EXAMS[ex].slice());
     });
   });
   // 第二排的單字集：點一下加入或取消（可以全部取消）
