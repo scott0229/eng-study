@@ -1045,6 +1045,7 @@ header{display:flex;flex-direction:column;gap:14px}
   // 選了一個：對的變綠、錯的變紅，記進熟練度；答對自動下一題，答錯等按字卡右邊的 >
   function pick(c){
     if(!state.current || state.revealed) return;
+    closePrefs();                                  // 用鍵盤 1–4 作答也收起設定
     var ok = c.w === state.current.w;
     state.picked = c.w;
     state.revealed = true;
@@ -1714,6 +1715,14 @@ header{display:flex;flex-direction:column;gap:14px}
     el.prefs.hidden = !open;
     el.gear.setAttribute("aria-expanded", open ? "true" : "false");
   });
+  // 開始用下面的字卡（點卡片、發音、作答、換題、愛心、X）：設定那一排自動收起來
+  function closePrefs(){
+    if(el.prefs.hidden) return;
+    el.prefs.hidden = true;
+    el.gear.setAttribute("aria-expanded", "false");
+  }
+  el.card.addEventListener("click", closePrefs, true);      // capture：卡片裡的按鈕會擋掉往上傳的 click，所以在往下傳時就先收
+  el.choices.addEventListener("click", closePrefs, true);
   el.examples.addEventListener("click", function(){ state.examples = !state.examples; save(); render(); });
   el.again.addEventListener("change", function(){ state.again = Number(el.again.value) || 10; el.againVal.textContent = state.again; save(); });
   el.sound.addEventListener("click", function(){
