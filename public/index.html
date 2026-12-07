@@ -230,6 +230,17 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.card-zh:hover{color:var(--ink)}}
 .card-zh[aria-pressed="true"]{color:var(--ai)}
 .card-zh:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
+/* 字卡右上角的 X：跟單字表每列的 X 同一件事，按下＝這個字不用考（變紅），再點一次取消。閱讀測驗那裡放的是「中」 */
+.card-skip{
+  appearance:none;position:absolute;top:4px;right:8px;z-index:1;   /* 跟左上角的愛心同高 */
+  width:2.2rem;height:2.2rem;padding:0;border:0;border-radius:6px;background:none;
+  display:grid;place-items:center;color:var(--ink-faint);cursor:pointer;
+  touch-action:manipulation;transition:color .12s;
+}
+@media (hover:hover){.card-skip:hover{color:var(--ink)}}
+.card-skip[aria-pressed="true"]{color:var(--shu)}
+.card-skip[aria-pressed="true"] svg{stroke-width:2.6}
+.card-skip:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 .card-next:disabled{opacity:.25;cursor:default}
 @media (hover:hover){.card-next:disabled:hover{color:var(--ink-faint)}}
 .card-tag{
@@ -470,6 +481,11 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="card" id="card" tabindex="0" role="button" aria-live="polite" aria-label="字卡，按一下顯示答案">
       <div class="card-tag" id="cardtag" hidden></div>
       <button class="card-zh" id="card-zh" type="button" aria-pressed="false" title="顯示中文翻譯" aria-label="顯示中文翻譯" hidden>中</button>
+      <button class="card-skip" id="card-skip" type="button" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"/>
+        </svg>
+      </button>
       <div class="card-tl">
         <span class="card-no" id="card-no" hidden></span>
         <button class="card-heart" id="card-heart" type="button" aria-pressed="false" title="加入加強複習" aria-label="加入加強複習">
@@ -1026,7 +1042,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var el = {
     card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
-    choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), answer:$("answer"),
+    choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
@@ -1099,6 +1115,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cq.hidden = true;
     el.explain.hidden = true;
     el.cardZh.hidden = true;
+    el.cardSkip.hidden = true;
     el.cardNo.hidden = true;
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
     if(c && c.cloze){ renderCloze(c); return; }
@@ -1124,6 +1141,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardHeart.setAttribute("aria-pressed", on ? "true" : "false");
     el.cardHeart.title = on ? "已在加強複習，點一下移除" : "加入加強複習";
     el.cardHeart.setAttribute("aria-label", el.cardHeart.title);
+    el.cardSkip.hidden = false;
+    setSkipBtn(el.cardSkip, c.w);
 
     // 作答後卡片不變，只在選項上打勾：字卡一開始就顯示單字、音標、英文例句；
     // 聽音作答後把喇叭換成單字和音標。中文看選項就有，不另外顯示
@@ -1378,6 +1397,18 @@ header{display:flex;flex-direction:column;gap:14px}
     el.allList.innerHTML = "";
     el.allList.appendChild(frag);
   }
+  // 這個字不用考／取消：單字表的 X 和字卡右上角的 X 都走這裡，兩邊一起更新
+  function toggleSkip(w){
+    if(state.skip[w]) delete state.skip[w];
+    else{
+      state.skip[w] = 1;
+      state.queue = state.queue.filter(function(c){ return c.w !== w; });   // 已經排好的牌裡也拿掉（正在考的這張不動）
+    }
+    save();
+    var row = el.allList.querySelector('.all-item[data-word="' + CSS.escape(w) + '"] .askip');
+    if(row) setSkipBtn(row, w);
+    if(state.current && !state.current.cloze && state.current.w === w) setSkipBtn(el.cardSkip, w);
+  }
   function setSkipBtn(x, w){
     var on = !!state.skip[w];
     x.setAttribute("aria-pressed", on ? "true" : "false");
@@ -1412,6 +1443,10 @@ header{display:flex;flex-direction:column;gap:14px}
     e.stopPropagation();
     state.showZh = !state.showZh;
     render();
+  });
+  el.cardSkip.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(state.current && !state.current.cloze) toggleSkip(state.current.w);
   });
   el.cardHeart.addEventListener("click", function(e){
     e.stopPropagation();
@@ -1558,17 +1593,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var li = e.target.closest && e.target.closest(".all-item");
     if(!li) return;
     var x = e.target.closest(".askip");
-    if(x){                                      // 右邊的 X：這個字不用考／取消，不發音
-      var w = li.dataset.word;
-      if(state.skip[w]) delete state.skip[w];
-      else{
-        state.skip[w] = 1;
-        state.queue = state.queue.filter(function(c){ return c.w !== w; });   // 已經排好的牌裡也拿掉（正在考的這張不動）
-      }
-      save();
-      setSkipBtn(x, w);
-      return;
-    }
+    if(x){ toggleSkip(li.dataset.word); return; }   // 右邊的 X：這個字不用考／取消，不發音
     if(li.dataset.qid){                         // 題目表的列：跳到那一題
       var q = CLOZE.filter(function(x){ return x.id === li.dataset.qid; })[0];
       if(q) jumpToCloze(q);
