@@ -121,7 +121,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .againbox{
   position:relative;display:inline-flex;align-items:center;cursor:pointer;
   border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);
-  color:var(--ink-soft);font-size:.8rem;padding:.3em .4em .3em 1em;
+  color:var(--ink-soft);font-size:.8rem;padding:0 .4em 0 1em;   /* 上下不留空：高度跟旁邊的「發音」一樣（這一排會拉成最高的那顆） */
 }
 .againbox .againlbl{white-space:nowrap}
 /* 顯示用的數字（10／20／30）；真正的下拉選單是透明的，蓋在整顆膠囊上 */
