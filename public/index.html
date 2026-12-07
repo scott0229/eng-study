@@ -590,7 +590,7 @@ header{display:flex;flex-direction:column;gap:14px}
       </div>
       <div class="lvbtns">
         <button class="lvreset" id="acct-out" type="button">登出</button>
-        <button class="lvreset lvclose" id="acct-close" type="button">離開</button>
+        <button class="lvreset lvclose" id="acct-close" type="button">確定</button>
       </div>
     </dialog>
     <!-- 複習頻率的對話框：兩個設定，點了馬上生效。樣式跟正確率的對話框一樣 -->
@@ -2557,7 +2557,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(e.key === "Enter"){ e.preventDefault(); commitNick(); el.acctNick.blur(); }   // Enter：存起來
     e.stopPropagation();                                               // 打字時不要觸發字卡的快速鍵
   });
-  el.acctClose.addEventListener("click", function(){ showAcct(false); });
+  el.acctClose.addEventListener("click", function(){ commitNick(); showAcct(false); });   // 確定：名字有改就存起來，關掉對話框
   el.acctX.addEventListener("click", function(){ showAcct(false); });
   el.acctOut.addEventListener("click", function(){ showAcct(false); signOut(); });
   // 從 Google 回來但沒登入成功（/?login=failed）：說一聲，把網址清乾淨。自己按取消的（login=cancelled）不用說
