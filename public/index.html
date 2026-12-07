@@ -1130,13 +1130,21 @@ header{display:flex;flex-direction:column;gap:14px}
   document.addEventListener("pointerdown", function(){ touched = true; }, true);
   document.addEventListener("keydown", function(){ touched = true; }, true);
 
-  // 答案＋三個意思不同的字：先從正在練的字裡挑，不夠再從整個字表補
+  // 中文意思拆成一個一個的詞：去掉詞性（n.、adj.…）和括號裡的補充說明，用；、，和空白切開
+  function zhTerms(zh){
+    return String(zh || "").replace(/（[^）]*）|\([^)]*\)|〈[^〉]*〉/g, "").replace(/[A-Za-z]+\./g, " ").split(/[；;、，,\s／\/]+/).filter(Boolean);
+  }
+  /* 答案＋三個意思不同的字：先從正在練的字裡挑，不夠再從整個字表補。
+     跟答案有任何一個中文意思相同的字不拿來當選項（例如 intent「意圖；目的」和 intention「意圖；打算；目的」），
+     不然會出現兩個都說得通的選項。三種單字模式都用這裡挑選項 */
   function makeChoices(c){
-    var out = [c], used = {};
+    var out = [c], used = {}, mine = {};
     used[c.zh] = true; used["w:" + c.w.toLowerCase()] = true;
+    zhTerms(c.zh).forEach(function(t){ mine[t] = true; });
+    function sameMeaning(x){ return zhTerms(x.zh).some(function(t){ return mine[t]; }); }
     function take(pool){
       shuffle(pool).forEach(function(x){
-        if(out.length < 4 && !used[x.zh] && !used["w:" + x.w.toLowerCase()]){
+        if(out.length < 4 && !used[x.zh] && !used["w:" + x.w.toLowerCase()] && !sameMeaning(x)){
           used[x.zh] = true; used["w:" + x.w.toLowerCase()] = true; out.push(x);
         }
       });
