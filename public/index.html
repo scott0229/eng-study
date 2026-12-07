@@ -584,7 +584,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <button id="mode-card" aria-pressed="true" title="看英文，從四個中文意思選一個">英→中</button>
         <button id="mode-zh" aria-pressed="false" title="看中文，從四個英文單字選一個">中→英</button>
         <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個">聽音</button>
-        <button id="mode-cloze" aria-pressed="false" title="多益閱讀測驗：句子填空、段落填空、閱讀理解">閱讀測驗</button>
+        <button id="mode-cloze" aria-pressed="false" title="多益考題：句子填空、段落填空、閱讀理解">考題</button>
       </div>
       <button class="gear" id="gear" type="button" aria-expanded="false" aria-controls="prefs" title="設定" aria-label="設定">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -855,7 +855,7 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 狀態 ---------- */
   var KEY = "eng-flashcards-v1";
   var MODE_IDS = ["card", "zh", "listen", "cloze"];
-  var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", cloze:"閱讀測驗"};
+  var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", cloze:"考題"};   // 閱讀測驗改叫「考題」（使用者 2026-12-07 指定）
 
   var state = {
     exam:"toeic",                                 // toeic | toefl | ielts | cefr；記在本機，重新整理後保留
@@ -1749,7 +1749,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.answer.innerHTML = "";
     if(state.reviewing){
       var n = document.createElement("div"); n.className = "note";
-      n.textContent = "閱讀測驗題目都答對過了，現在是複習。";
+      n.textContent = "考題都答對過了，現在是複習。";
       el.answer.appendChild(n);
     }
   }
@@ -1785,7 +1785,7 @@ header{display:flex;flex-direction:column;gap:14px}
       b.setAttribute("aria-pressed", on ? "true" : "false");   // 加強複習跟著考試走，所以一直標出目前的考試
       if(b.dataset.t0 === undefined) b.dataset.t0 = b.title;
       b.disabled = cloze && !on;
-      b.title = b.disabled ? "閱讀測驗只有多益的題目" : b.dataset.t0;
+      b.title = b.disabled ? "考題只有多益的" : b.dataset.t0;
       // 目前的考試後面寫第二排選了幾個字（重複的只算一次，跟單字表的總數一樣）；其他考試不寫（使用者 2026-12-07 指定）；閱讀測驗不寫
       var cnt = b.querySelector(".cnt");
       if(!cnt){ cnt = document.createElement("span"); cnt.className = "cnt"; b.appendChild(cnt); }
@@ -2183,7 +2183,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.mode === "cloze"){
       var qs = CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); });
       if(!qs.length) return;
-      if(!confirm("要把加強複習的 " + qs.length + " 題閱讀測驗全部刪除嗎？")) return;
+      if(!confirm("要把加強複習的 " + qs.length + " 題考題全部刪除嗎？")) return;
       qs.forEach(function(q){ var cm = state.clozeMarks[q.id]; cm.c = cm.w || 0; delete cm.f; });
       save();
       if(state.weak){ state.queue = []; nextCard(); } else render();
