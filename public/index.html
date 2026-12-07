@@ -182,6 +182,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-clear:not([hidden]) + .weakchip{margin-left:0}   /* 有「刪除」時，由它靠右 */
 .setchip.weakchip[aria-pressed="true"]{background:var(--shu-wash);color:var(--shu)}
 .sets{display:flex;gap:6px;flex-wrap:wrap}
+.sets.folded{display:none}   /* 開始用字卡之後收起來；點第一排目前的考試再打開 */
 .setchip{
   appearance:none;border:1px solid transparent;border-radius:5px;background:var(--card);   /* 第二排不要邊框 */
   color:var(--ink-faint);font-family:inherit;font-size:.85rem;padding:.4em .75em;cursor:pointer;
@@ -1715,8 +1716,9 @@ header{display:flex;flex-direction:column;gap:14px}
     el.prefs.hidden = !open;
     el.gear.setAttribute("aria-expanded", open ? "true" : "false");
   });
-  // 開始用下面的字卡（點卡片、發音、作答、換題、愛心、X）：設定那一排自動收起來
+  // 開始用下面的字卡（點卡片、發音、作答、換題、愛心、X）：設定那一排、分數段那一排都自動收起來
   function closePrefs(){
+    el.sets.classList.add("folded");
     if(el.prefs.hidden) return;
     el.prefs.hidden = true;
     el.gear.setAttribute("aria-expanded", "false");
@@ -1740,6 +1742,9 @@ header{display:flex;flex-direction:column;gap:14px}
   // 第一排的考試：選那個考試的單字集組合
   Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
     b.addEventListener("click", function(){
+      var folded = el.sets.classList.contains("folded");
+      el.sets.classList.remove("folded");                    // 點第一排一定把分數段那一排打開
+      if(folded && b.dataset.exam === state.exam) return;    // 收起來時點目前的考試：只打開，不重設選了哪些分數段
       state.exam = b.dataset.exam;
       applySets(EXAMS[b.dataset.exam].slice());
     });
