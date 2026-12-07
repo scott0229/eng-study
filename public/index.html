@@ -238,6 +238,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .filters{display:flex;flex-direction:column;gap:10px;margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
 /* 考試和分數段放在最上面，練習方式那一排在它下面（使用者 2026-12-07 指定：先選成績，再選測驗方法）；分隔線改畫在練習方式那一排上面 */
 #filters{margin-top:0;padding-top:0;border-top:0}
+#parts{margin-top:-8px;padding-top:0;border-top:0}   /* 考題的三個部分緊接在練習方式下面，不畫分隔線（使用者 2026-12-07 指定）；間距 14px 跟設定那一排一樣 */
 #filters:not([hidden]) + header{margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
 .filters-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 /* 帳號：第一排最右邊的圓形頭像鈕 */
