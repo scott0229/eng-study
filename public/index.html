@@ -237,7 +237,7 @@ header{display:flex;flex-direction:column;gap:14px}
 #filters{margin-top:0;padding-top:0;border-top:0}
 #parts{margin-top:-8px;padding-top:0;border-top:0}   /* 考題的三個部分緊接在練習方式下面，不畫分隔線（使用者 2026-12-07 指定）；間距 14px 跟設定那一排一樣 */
 #filters:not([hidden]) + header{margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
-.filters-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.filters-head{display:flex;align-items:flex-start;gap:10px}   /* 不換行：放不下時是考試按鈕自己折成兩行，頭像鈕一直留在第一排最右邊 */
 /* 帳號：第一排最右邊的圓形頭像鈕 */
 .acctbtn{margin-left:auto;flex:none;justify-content:center;padding:0;width:31px;height:31px}   /* 跟考試按鈕一樣高 */
 .presets{display:flex;gap:6px;flex-wrap:wrap}
@@ -254,6 +254,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .presets button[aria-pressed="true"]{font-weight:700}
 /* 第一排：考試（大一點）；第二排：單字集，可以多選，跟 jplt-study 的「清音／行」一樣 */
 .presets button[data-exam],.presets button[data-part]{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
+/* 窄手機（iPhone SE／mini 的 375px、Android 常見的 360px）：考試按鈕左右留白少一點，四顆考試加頭像鈕才排得進同一排
+   （375px 原本只剩 4px 左右，字型稍微寬一點就會折行；360px 會折行） */
+@media (max-width:389px){.presets button[data-exam]{padding-inline:.75em}}
 .presets button[data-part]{font-size:calc(.9rem - 1px)}   /* 考題的三個部分比考試按鈕小 1px（使用者 2026-12-07 指定） */
 .presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
@@ -544,10 +547,10 @@ header{display:flex;flex-direction:column;gap:14px}
         <button data-exam="ielts" aria-pressed="false" title="雅思：依官方的分數和 CEFR 對照分級（4.0–5.0＝A1–B1，5.5–6.5＝B2，7.0–8.0＝C1，8.5 以上＝C2）">雅思</button>
         <button data-exam="cefr" aria-pressed="false" title="CEFR 分級：A1–B2 用 CEFR-J，C1–C2 用 Octanove">CEFR</button>
       </div>
-      <!-- 帳號：第一排最右邊，只放頭像圖示（使用者 2026-12-07 指定）。沒登入時按了轉到 Google 的登入畫面；
-           登入後按了跳出帳號對話框（改名字、登出）。名字放在滑鼠停留的提示和 aria-label 裡。
-           還不知道網站有沒有登入功能、這台裝置也沒有記得的帳號時先不顯示（見 renderAccount） -->
-      <button class="soundbtn acctbtn" id="acct" type="button" aria-label="登入" hidden>
+      <!-- 帳號和設定：第一排最右邊，只放頭像圖示（使用者 2026-12-07 指定）。按了跳出帳號對話框：
+           登入後是改名字、登出；沒登入是「登入」鈕；兩種都有例句、複習頻率兩個設定，所以這顆鈕一直顯示。
+           名字放在滑鼠停留的提示和 aria-label 裡（見 renderAccount） -->
+      <button class="soundbtn acctbtn" id="acct" type="button" aria-label="登入和設定">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="8" r="4"/>
           <path d="M4 20.5c0-3.6 3.6-6 8-6s8 2.4 8 6"/>
@@ -2432,7 +2435,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(ex === "toeic"){ el.sets.classList.toggle("folded"); return; }
         el.sets.classList.remove("folded");
         if(ex === state.exam){ setMode("card"); return; }
-        state.mode = "card";                                 // 下面換考試時會重新出題
+        clearHistory(); state.mode = "card";                 // 跟 setMode 一樣先收掉回溯再換模式；下面換考試時會重新出題
       }else if(ex === state.exam){ el.sets.classList.toggle("folded"); return; }   // 點目前的考試：分數段那一排收合／打開，不動選了哪些分數段
       el.sets.classList.remove("folded");                    // 換考試一定把分數段那一排打開
       state.exam = ex;
