@@ -143,6 +143,21 @@ header{display:flex;flex-direction:column;gap:14px}
 .count-x{color:var(--shu);font-weight:700}
 .count-v{color:var(--matcha);font-weight:700}
 .count-rate{margin-left:.6em}   /* 正確率＝答對 ÷（答對＋答錯） */
+/* 各等級的正確率：點計數打開，點別的地方收起來 */
+.lvstats{
+  display:flex;flex-direction:column;gap:6px;min-width:220px;margin-top:2px;
+  border:1px solid var(--rule-strong);border-radius:8px;background:var(--card);
+  padding:10px 16px 12px;font-size:.88rem;color:var(--ink-soft);
+}
+.lvrow{display:flex;justify-content:space-between;gap:20px}
+.lvrow .lvname{color:var(--ink)}
+.lvrow .lvrate{font-variant-numeric:tabular-nums}
+.lvreset{
+  align-self:center;margin-top:4px;appearance:none;cursor:pointer;
+  border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);
+  color:var(--ink-soft);font-family:inherit;font-size:.8rem;padding:.25em .9em;transition:border-color .12s,color .12s;
+}
+@media (hover:hover){.lvreset:hover{border-color:var(--shu);color:var(--shu)}}
 
 /* 設定按鈕（三個直立的點）：第一排最右邊 */
 .gear{
@@ -263,10 +278,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-skip[aria-pressed="true"]{color:var(--shu)}
 .card-skip[aria-pressed="true"] svg{stroke-width:2.6}
 .card-skip:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
-/* 字卡左上角、愛心右邊的難度星星：A1 1 顆 … B2 4 顆，C1／C2 5 顆；跟單字同色 */
+/* 字卡左上角、愛心右邊的難度星星：A1 1 顆 … B2 4 顆，C1／C2 5 顆；跟愛心同色 */
 .card-level{
   display:inline-flex;align-items:center;gap:2px;margin-left:2px;
-  font-size:calc(.85rem + 1px);line-height:1;color:var(--ink);white-space:nowrap;   /* 星星大小跟著字級：1em */
+  font-size:calc(.85rem + 1px);line-height:1;color:var(--ink-faint);white-space:nowrap;   /* 星星大小跟著字級：1em；顏色跟旁邊的愛心外框一樣 */
 }
 .card-level svg{display:block;flex:none}
 .card-next:disabled{opacity:.25;cursor:default}
@@ -572,12 +587,17 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="choices" id="choices" hidden></div>
     <div class="explain" id="explain" hidden></div>
 
-    <button class="soundbtn" id="reset-count" type="button" title="答錯次數／答對次數／正確率，點一下可歸零">
+    <button class="soundbtn" id="reset-count" type="button" aria-expanded="false" title="答錯次數／答對次數／正確率，點一下看各等級的正確率">
       <span class="count-x">&#x2717;&#xFE0E;</span><span class="count-val" id="count-wrong">0</span>
       /
       <span class="count-v">&#x2713;&#xFE0E;</span><span class="count-val" id="count-right">0</span>
       <span class="count-rate" id="count-rate" hidden>正確率 <span class="count-val" id="count-rate-val">0%</span></span>
     </button>
+    <!-- 點上面的計數：各等級的正確率（每一級都包含比它低的等級）＋重新統計 -->
+    <div class="lvstats" id="lvstats" hidden>
+      <div class="lvrows" id="lvrows"></div>
+      <button class="lvreset" id="lvreset" type="button">重新統計</button>
+    </div>
     <div class="answer" id="answer"></div>
   </section>
 
@@ -648,10 +668,11 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     // 每個字的難度星等（CEFR）：A1 1 顆、A2 2、B1 3、B2 4、C1／C2 5；不在 CEFR 字表的字沒有
     [["a1",1],["a2",2],["b1",3],["b2",4],["c1",5],["c2",5]].forEach(function(p){
-      LISTS[p[0]].forEach(function(a){ if(!STARS[a[0]]) STARS[a[0]] = p[1]; });
+      LISTS[p[0]].forEach(function(a){ if(!STARS[a[0]]){ STARS[a[0]] = p[1]; LEVEL[a[0]] = p[0]; } });
     });
   }
   var STARS = {};                 // 單字 -> 1～5
+  var LEVEL = {};                 // 單字 -> a1～c2（各等級正確率用）
   var STAR_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.17 3.25 1.18-6.88-5-4.87 6.9-1L12 2l3.09 6.25 6.9 1-5 4.87 1.18 6.88z"/></svg>';
 
   /* 克漏字題目：public/cloze.json（原創題）。每題變成 {cloze:true, id, q, opts, a, w:正確選項, zh, why} */
@@ -674,6 +695,7 @@ header{display:flex;flex-direction:column;gap:14px}
     review:{toeic:{}, toefl:{}, ielts:{}, cefr:{}},        // 每個考試各自的加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}，只存本機
     right:0, wrong:0,
     rightBase:0, wrongBase:0,                     // 把「測驗結果」歸零當下的 right／wrong
+    lvStats:{},                                   // CEFR 等級（a1…c2）-> {r:答對, w:答錯}，從上次「重新統計」算起，只存本機
     queue:[], current:null, revealed:false, last:null, reviewing:false,
     showZh:false                                  // 克漏字：這一題有沒有按「中」顯示翻譯
   };
@@ -713,6 +735,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(typeof d.wrong === "number") state.wrong = d.wrong;
         if(typeof d.rightBase === "number") state.rightBase = Math.min(d.rightBase, state.right);
         if(typeof d.wrongBase === "number") state.wrongBase = Math.min(d.wrongBase, state.wrong);
+        if(d.lvStats && typeof d.lvStats === "object") state.lvStats = d.lvStats;
       }
     }catch(e){ /* 無痕視窗或封鎖 storage：照常運作 */ }
   }
@@ -722,7 +745,7 @@ header{display:flex;flex-direction:column;gap:14px}
         mode:state.mode, exam:state.exam, sets:state.sets,
         sound:state.sound, examples:state.examples, again:state.again, weak:state.weak,
         marks:state.marks, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
-        right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase
+        right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase, lvStats:state.lvStats
       }));
     }catch(e){}
   }
@@ -1098,6 +1121,8 @@ header{display:flex;flex-direction:column;gap:14px}
     var m = state.marks[k] || {r:0,w:0};
     if(ok){ m.r = (m.r || 0) + 1; state.right++; }
     else  { m.w = (m.w || 0) + 1; state.wrong++; }
+    var lc = LEVEL[k];                          // 各等級正確率：記到這個字的 CEFR 等級
+    if(lc){ var ls = state.lvStats[lc] || (state.lvStats[lc] = {r:0, w:0}); if(ok) ls.r++; else ls.w++; }
     if(!ok){                                    // 答錯：加進這個考試的加強複習，記下加入時間（只存本機），清單照這個排
       var rv = examReview()[k] || (examReview()[k] = {w:0, t:Date.now()});
       rv.w = (rv.w || 0) + 1;
@@ -1119,7 +1144,7 @@ header{display:flex;flex-direction:column;gap:14px}
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), again:$("again"), againVal:$("again-val"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
-    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val")
+    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset")
   };
 
   // 中文解釋："n. 發票；請款單 v. 開發票給" → 詞性用斜體小字標出來
@@ -1642,12 +1667,45 @@ header{display:flex;flex-direction:column;gap:14px}
   });
 
   // 測驗結果：點一下先確認再歸零（記下現在的數字當起點，同步才不會被蓋回去）
-  el.resetCount.addEventListener("click", function(){
-    var w = state.wrong - state.wrongBase, n = state.right - state.rightBase + w;
-    if(!confirm("要把測驗結果歸零嗎？目前答錯 " + w + " 次、答對 " + (n - w) + " 次。")) return;
+  /* 各等級正確率：每一列都包含比它低的等級（例如多益 780分＝545分以下＋550–780分的字）。
+     照目前選的考試分列；閱讀測驗的題目沒有等級，不算在裡面 */
+  var LV_ROWS = {
+    toeic:[["545分",["a1","a2"]], ["780分",["b1"]], ["940分",["b2"]], ["990分",["c1"]]],
+    toefl:[["2.5分",["a1","a2"]], ["3.5分",["b1"]], ["4.5分",["b2"]], ["5.5分",["c1"]], ["6分",["c2"]]],
+    ielts:[["5.0分",["a1","a2","b1"]], ["6.5分",["b2"]], ["8.0分",["c1"]], ["9分",["c2"]]],
+    cefr:[["A1級",["a1"]], ["A2級",["a2"]], ["B1級",["b1"]], ["B2級",["b2"]], ["C1級",["c1"]], ["C2級",["c2"]]]
+  };
+  function renderLvStats(){
+    var r = 0, w = 0, frag = document.createDocumentFragment();
+    LV_ROWS[state.exam].forEach(function(row){
+      row[1].forEach(function(l){ var x = state.lvStats[l]; if(x){ r += x.r || 0; w += x.w || 0; } });
+      var div = document.createElement("div"); div.className = "lvrow";
+      var a = document.createElement("span"); a.className = "lvname"; a.textContent = row[0];
+      var b = document.createElement("span"); b.className = "lvrate";
+      b.textContent = "正確率 " + (r + w ? Math.round(r / (r + w) * 100) + "%" : "—");
+      div.appendChild(a); div.appendChild(b); frag.appendChild(div);
+    });
+    el.lvRows.innerHTML = "";
+    el.lvRows.appendChild(frag);
+  }
+  function showLvStats(open){
+    el.lvStats.hidden = !open;
+    el.resetCount.setAttribute("aria-expanded", open ? "true" : "false");
+    if(open) renderLvStats();
+  }
+  el.resetCount.addEventListener("click", function(){ showLvStats(el.lvStats.hidden); });
+  document.addEventListener("click", function(e){   // 點面板和計數以外的地方：收起來
+    if(el.lvStats.hidden || !e.target.closest) return;
+    if(e.target.closest("#lvstats") || e.target.closest("#reset-count")) return;
+    showLvStats(false);
+  });
+  // 重新統計：上面的 ✗／✓／正確率和各等級的正確率一起從 0 開始
+  el.lvReset.addEventListener("click", function(){
     state.rightBase = state.right;
     state.wrongBase = state.wrong;
+    state.lvStats = {};
     save(); scheduleSync(); render();
+    renderLvStats();
   });
 
   el.gear.addEventListener("click", function(){
