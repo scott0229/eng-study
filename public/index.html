@@ -822,6 +822,13 @@ header{display:flex;flex-direction:column;gap:14px}
        account＝上次問到的 {id,name,email}，還沒問到伺服器（或離線）時先照它顯示。
        dirty＝改過、還沒送上去的單字；prefsT＝複習設定最後一次改的時間（毫秒），prefsDirty＝改了還沒送 */
     owner:null, account:null, dirty:{}, prefsT:0, prefsDirty:false,
+    /* 測驗結果的同步（見「存到 D1」那一段）：modeStats 是畫面上的數字＝這個帳號所有裝置加起來；
+       statsMine＝這台裝置自己答的（模式 -> {r,w,lv}），送上去的是這個；statsEpoch＝模式 -> 上次「重新統計」的時間；
+       statsDirty＝改了還沒送的模式；deviceId＝這台裝置（這一份紀錄）的代號，亂數 */
+    deviceId:null, statsMine:{}, statsEpoch:{}, statsDirty:{},
+    /* 加強複習清單和閱讀測驗紀錄的同步：lww＝每一格最後改的時間和當時的內容摘要（"rv.toeic"／"cz" -> 鍵 -> [時間, 摘要]，
+       摘要是空字串＝刪掉了）；lwwDirty＝改了還沒送的（"rv.toeic|word" -> 1）。見 scanLww */
+    lww:{}, lwwDirty:{},
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
     skip:{},                                      // 單字表按了 X 的字：單字 -> 1，不出題（英→中、中→英、聽音、加強複習都不出），只存本機
     review:{toeic:{}, toefl:{}, ielts:{}, cefr:{}},        // 每個考試各自的加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}，只存本機
@@ -901,19 +908,39 @@ header{display:flex;flex-direction:column;gap:14px}
             if(s && typeof s === "object") state.modeStats[m] = {r:num(s.r), w:num(s.w), lv:s.lv && typeof s.lv === "object" ? s.lv : {}};
           });
         }
+        // 測驗結果裡「這台裝置自己答的」。第一次有這一欄時，畫面上的數字全部都是這台自己答的（以前不同步）
+        if(d.statsMine && typeof d.statsMine === "object"){
+          MODE_IDS.forEach(function(m){
+            var s = d.statsMine[m];
+            if(s && typeof s === "object") state.statsMine[m] = {r:num(s.r), w:num(s.w), lv:s.lv && typeof s.lv === "object" ? s.lv : {}};
+          });
+        }else{
+          MODE_IDS.forEach(function(m){
+            var s = state.modeStats[m];
+            if(s && (s.r || s.w)){ state.statsMine[m] = JSON.parse(JSON.stringify(s)); state.statsDirty[m] = 1; }
+          });
+        }
+        if(d.statsEpoch && typeof d.statsEpoch === "object") MODE_IDS.forEach(function(m){ if(num(d.statsEpoch[m])) state.statsEpoch[m] = num(d.statsEpoch[m]); });
+        if(Array.isArray(d.statsDirty)) d.statsDirty.forEach(function(m){ if(MODE_IDS.indexOf(m) !== -1) state.statsDirty[m] = 1; });
+        if(typeof d.deviceId === "string" && /^[a-z0-9]{8,32}$/.test(d.deviceId)) state.deviceId = d.deviceId;
+        if(d.lww && typeof d.lww === "object") state.lww = d.lww;
+        if(Array.isArray(d.lwwDirty)) d.lwwDirty.forEach(function(k){ if(typeof k === "string") state.lwwDirty[k] = 1; });
         // 以前答過、還沒有 FSRS 狀態的字：給起始狀態，馬上存起來（不然重新整理一次，隨機分散的到期日就變一次）
         if(seedFsrs() || fixed) save();
       }
     }catch(e){ /* 無痕視窗或封鎖 storage：照常運作 */ }
   }
   function save(){
+    if(scanLww()) scheduleSync();                 // 加強複習、閱讀測驗的紀錄有沒有改：有就記下時間，等一下送上去（刪除、按愛心這些不會自己觸發同步）
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
         sound:state.sound, examples:state.examples, again:state.again, retention2:state.retention, weak:state.weak,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
-        owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty
+        owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
+        deviceId:state.deviceId, statsMine:state.statsMine, statsEpoch:state.statsEpoch, statsDirty:Object.keys(state.statsDirty),
+        lww:state.lww, lwwDirty:Object.keys(state.lwwDirty)
       }));
     }catch(e){}
   }
@@ -1417,17 +1444,22 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 計分 ---------- */
   // 目前這個模式自己的測驗結果（沒有就建一份空的）
-  function modeStat(){
-    var s = state.modeStats[state.mode];
-    if(!s || typeof s !== "object") s = state.modeStats[state.mode] = {r:0, w:0, lv:{}};
+  function statOf(map, mode){
+    var s = map[mode];
+    if(!s || typeof s !== "object") s = map[mode] = {r:0, w:0, lv:{}};
     if(!s.lv || typeof s.lv !== "object") s.lv = {};
     return s;
   }
+  function modeStat(){ return statOf(state.modeStats, state.mode); }
+  function bumpStat(s, ok, key){
+    if(ok) s.r++; else s.w++;
+    if(key){ var x = s.lv[key] || (s.lv[key] = {r:0, w:0}); if(ok) x.r++; else x.w++; }
+  }
   // 記一次作答到目前這個模式：key 是細項（單字的 CEFR 等級，或閱讀測驗的 test 編號），沒有就只記總數
   function countAnswer(ok, key){
-    var ms = modeStat();
-    if(ok) ms.r++; else ms.w++;
-    if(key){ var x = ms.lv[key] || (ms.lv[key] = {r:0, w:0}); if(ok) x.r++; else x.w++; }
+    bumpStat(modeStat(), ok, key);                          // 畫面上的數字（這個帳號所有裝置加起來）
+    bumpStat(statOf(state.statsMine, state.mode), ok, key); // 這台裝置自己答的：同步時送這個
+    state.statsDirty[state.mode] = 1;
   }
   function record(ok){
     if(state.current.cloze){                    // 克漏字：記在題號底下，只存本機
@@ -2146,8 +2178,13 @@ header{display:flex;flex-direction:column;gap:14px}
   // 重新統計：只把目前這個模式的 ✗／✓／正確率和細項歸零，其他三個模式的不動
   el.lvReset.addEventListener("click", function(){
     state.modeStats[state.mode] = {r:0, w:0, lv:{}};
+    state.statsMine[state.mode] = {r:0, w:0, lv:{}};
+    // 重新統計也會同步：記下時間，這個帳號其他裝置在這之前的數字都不算了
+    state.statsEpoch[state.mode] = Math.max(Date.now(), (state.statsEpoch[state.mode] || 0) + 1);
+    state.statsDirty[state.mode] = 1;
     save(); render();
     renderLvStats();
+    scheduleSync();
   });
 
   el.gear.addEventListener("click", function(){
@@ -2434,9 +2471,13 @@ header{display:flex;flex-direction:column;gap:14px}
 
   /* ---------- 存到 D1（登入後自動同步） ----------
      登入後，這個帳號的紀錄存在 D1，跟它登入的每台裝置合併（沒登入就不送，紀錄只留在這台裝置）：
-       每個字的答對次數（marks 的 r）、FSRS 記憶狀態（fsrs）、複習頻率的兩個設定（prefs）。
-     答錯次數（w、c，也就是加強複習）、測驗結果（✗／✓ 總數）和閱讀測驗的紀錄只存在這台裝置，不送到 D1（使用者 2026-12-03／12-04 指定）。
-     考試、單字集、模式、發音這些設定也只存在各裝置。
+       每個字的答對次數（marks 的 r）、FSRS 記憶狀態（fsrs）、複習頻率的兩個設定（prefs）、
+       測驗結果（選項下面的 ✗／✓ 和細項）、加強複習清單（四個考試各一份）、閱讀測驗每一題的紀錄。
+       （使用者 2026-12-03／12-04 原本指定答錯次數和測驗結果不進 D1；2026-12-07 改成測驗結果和加強複習都要同步，
+         閱讀測驗的加強複習是從每一題的紀錄算出來的，所以那些紀錄一起同步。）
+     每個字的答錯次數（marks 的 w、c）、不用考的字，還有考試、單字集、模式、例句這些設定只存在各裝置。
+     測驗結果：每台裝置只送自己答的次數，畫面顯示所有裝置加起來的；「重新統計」會同步到每台裝置。
+     加強複習、閱讀測驗紀錄：一格一格同步，比較晚改的贏，刪除也會同步。
      怎麼送：作答後只送改過的字（state.dirty），伺服器回 {ok:true}；
        打開網頁、回到網頁、網路恢復時「拉」一次（pull）：伺服器回整份紀錄，跟這台的合併，這台比較新或伺服器沒有的再送上去。
      合併規則跟 src/worker.js 一樣：答對次數取較大的；FSRS 真的答過的贏過起始狀態、兩邊都答過就上次作答比較晚的贏、
@@ -2464,9 +2505,117 @@ header{display:flex;flex-direction:column;gap:14px}
     if(aSeed) return b;                                    // 兩邊都是起始狀態：用帳號裡的
     return b[2] > a[2] ? b : a;                            // 兩邊都答過：上次作答比較晚的
   }
+  /* 加強複習清單（每個考試一份）和閱讀測驗每一題的紀錄：一格一格同步，比較晚改的贏，刪除也算一種修改。
+     不在每個會改到它們的地方記時間，而是每次存檔時掃一遍（scanLww）：內容跟上次記的摘要不一樣，就當成「現在」改的；
+     上次有、現在沒有，就是刪掉了。資料本身的格式（state.review、state.clozeMarks）不變。 */
+  var LWW_NS = ["rv.toeic", "rv.toefl", "rv.ielts", "rv.cefr", "cz"];
+  function lwwMap(ns){
+    if(ns === "cz") return state.clozeMarks;
+    var x = ns.slice(3);
+    return state.review[x] || (state.review[x] = {});
+  }
+  function lwwMeta(ns){ return state.lww[ns] || (state.lww[ns] = {}); }
+  function lwwSig(ns, e){
+    return ns === "cz" ? [e.r || 0, e.w || 0, e.c || 0, e.f ? 1 : 0, e.t || 0].join("|") : [e.w || 0, e.t || 0, e.f ? 1 : 0].join("|");
+  }
+  function scanLww(){
+    var now = Date.now(), found = false;
+    LWW_NS.forEach(function(ns){
+      var map = lwwMap(ns), meta = lwwMeta(ns);
+      Object.keys(map).forEach(function(k){
+        var e = map[k];
+        if(!e || typeof e !== "object") return;
+        var sig = lwwSig(ns, e), m = meta[k];
+        if(!m || m[1] !== sig){ meta[k] = [now, sig]; state.lwwDirty[ns + "|" + k] = 1; found = true; }
+      });
+      Object.keys(meta).forEach(function(k){
+        if(meta[k][1] !== "" && !map[k]){ meta[k] = [now, ""]; state.lwwDirty[ns + "|" + k] = 1; found = true; }
+      });
+    });
+    return found;
+  }
+  // 送上去的格式：內容＋最後改的時間 m；刪掉的是 {x:1, m}
+  function lwwWire(ns, k){
+    var meta = lwwMeta(ns)[k], e = lwwMap(ns)[k];
+    if(!meta) return null;
+    if(meta[1] === "" || !e) return {x:1, m:meta[0]};
+    var out = ns === "cz" ? {r:num(e.r), w:num(e.w), m:meta[0]} : {w:num(e.w), t:num(e.t), m:meta[0]};
+    if(ns === "cz"){ if(num(e.c)) out.c = num(e.c); if(num(e.t)) out.t = num(e.t); }
+    if(e.f) out.f = 1;
+    return out;
+  }
+  function lwwUnwire(ns, r){
+    var out = ns === "cz" ? {r:num(r.r), w:num(r.w)} : {w:num(r.w), t:num(r.t)};
+    if(ns === "cz"){ if(num(r.c)) out.c = num(r.c); if(num(r.t)) out.t = num(r.t); }
+    if(r.f) out.f = 1;
+    return out;
+  }
+  // 測驗結果：把 s 的次數加到 t 上
+  function addStat(t, s){
+    t.r += num(s && s.r); t.w += num(s && s.w);
+    var lv = s && s.lv && typeof s.lv === "object" ? s.lv : {};
+    Object.keys(lv).forEach(function(k){
+      var x = t.lv[k] || (t.lv[k] = {r:0, w:0});
+      x.r += num(lv[k] && lv[k].r); x.w += num(lv[k] && lv[k].w);
+    });
+  }
+  function statKey(s){
+    var lv = s && s.lv && typeof s.lv === "object" ? s.lv : {};
+    return num(s && s.r) + "/" + num(s && s.w) + "/" + Object.keys(lv).sort().map(function(k){ return k + ":" + num(lv[k] && lv[k].r) + "," + num(lv[k] && lv[k].w); }).join(";");
+  }
+  // 這台送上去的格式：這台自己答的次數＋上次重新統計的時間
+  function statWire(mode){
+    var s = statOf(state.statsMine, mode);
+    return {e:state.statsEpoch[mode] || 0, r:s.r, w:s.w, lv:s.lv};
+  }
+  /* 測驗結果：帳號裡每台裝置各有一份次數（d），畫面顯示的是全部加起來。
+     帳號裡的「重新統計」時間（e）比這台新：別台重新統計過了，這台自己的也歸零。比這台舊：這台剛重新統計，等一下送上去。 */
+  function mergeStats(remote){
+    var shown = false, rs = remote && remote.stats && typeof remote.stats === "object" ? remote.stats : {};
+    MODE_IDS.forEach(function(mode){
+      var r = rs[mode] && typeof rs[mode] === "object" ? rs[mode] : null;
+      var re = r ? num(r.e) : 0, le = state.statsEpoch[mode] || 0;
+      if(re > le){ state.statsMine[mode] = {r:0, w:0, lv:{}}; state.statsEpoch[mode] = re; delete state.statsDirty[mode]; }
+      else if(re < le){ state.statsDirty[mode] = 1; r = null; }
+      var mine = statOf(state.statsMine, mode), d = r && r.d && typeof r.d === "object" ? r.d : {};
+      var total = {r:0, w:0, lv:{}};
+      addStat(total, mine);
+      Object.keys(d).forEach(function(dev){ if(dev !== state.deviceId) addStat(total, d[dev]); });
+      if(statKey(d[state.deviceId]) !== statKey(mine) && (mine.r || mine.w || d[state.deviceId])) state.statsDirty[mode] = 1;
+      if(statKey(total) !== statKey(state.modeStats[mode])){ state.modeStats[mode] = total; shown = true; }
+    });
+    return shown;
+  }
+  // 加強複習清單和閱讀測驗紀錄：一格一格看誰比較晚改
+  function mergeLww(remote){
+    var shown = false;
+    scanLww();
+    LWW_NS.forEach(function(ns){
+      var src = ns === "cz" ? (remote && remote.cz) : (remote && remote.rv && remote.rv[ns.slice(3)]);
+      var rmap = src && typeof src === "object" ? src : {}, map = lwwMap(ns), meta = lwwMeta(ns);
+      Object.keys(rmap).forEach(function(k){
+        var r = rmap[k];
+        if(!r || typeof r !== "object") return;
+        var rm = num(r.m), lm = meta[k] ? meta[k][0] : 0;
+        var rsig = r.x ? "" : lwwSig(ns, lwwUnwire(ns, r));
+        // 時間一樣但內容不同：用帳號裡的（伺服器遇到一樣的時間留原本的），兩台才會變成一樣
+        if(rm > lm || (rm === lm && (!meta[k] || meta[k][1] !== rsig))){
+          if(r.x){ delete map[k]; meta[k] = [rm, ""]; }
+          else{ map[k] = lwwUnwire(ns, r); meta[k] = [rm, lwwSig(ns, map[k])]; }
+          delete state.lwwDirty[ns + "|" + k];
+          shown = true;
+        }else if(rm < lm) state.lwwDirty[ns + "|" + k] = 1;
+      });
+      Object.keys(meta).forEach(function(k){ if(!rmap[k]) state.lwwDirty[ns + "|" + k] = 1; });
+    });
+    return shown;
+  }
+
   // 把帳號裡的整份紀錄併進這台；這台比較新、或帳號裡沒有的，記到 dirty 等一下送上去。回傳這台有沒有變
   function mergeRemote(remote){
     var changed = false;
+    if(mergeStats(remote)) sync.redraw = true;             // 畫面上的數字、清單變了：只要重畫，不用重新排牌
+    if(mergeLww(remote)) sync.redraw = true;
     var rm = remote && remote.marks && typeof remote.marks === "object" ? remote.marks : {};
     var rf = remote && remote.fsrs && typeof remote.fsrs === "object" ? remote.fsrs : {};
     Object.keys(rm).forEach(function(k){
@@ -2501,7 +2650,7 @@ header{display:flex;flex-direction:column;gap:14px}
     return changed;
   }
 
-  var sync = {busy:false, again:false, pull:false, timer:null, sending:null};
+  var sync = {busy:false, again:false, pull:false, timer:null, sending:null, redraw:false};
   // pull＝true：順便把帳號裡的整份紀錄拿回來合併（打開網頁、回到網頁時）；不然只把改過的送上去
   function syncNow(pull){
     pull = pull === true;
@@ -2509,7 +2658,8 @@ header{display:flex;flex-direction:column;gap:14px}
     if(sync.busy){ sync.again = true; sync.pull = sync.pull || pull; return; }
     clearTimeout(sync.timer);
     var words = Object.keys(state.dirty), sentPrefs = state.prefsDirty, body = {};
-    if(!pull && !words.length && !sentPrefs) return;       // 沒有東西要送
+    var statModes = Object.keys(state.statsDirty), lwwKeys = Object.keys(state.lwwDirty), sentStats = {}, sentLww = {};
+    if(!pull && !words.length && !sentPrefs && !statModes.length && !lwwKeys.length) return;       // 沒有東西要送
     if(words.length){
       body.marks = {}; body.fsrs = {};
       words.forEach(function(w){
@@ -2519,6 +2669,17 @@ header{display:flex;flex-direction:column;gap:14px}
       });
     }
     if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, t:state.prefsT};
+    if(statModes.length){
+      body.dev = state.deviceId; body.stats = {};
+      statModes.forEach(function(mode){ body.stats[mode] = statWire(mode); sentStats[mode] = JSON.stringify(body.stats[mode]); });
+    }
+    lwwKeys.forEach(function(id){
+      var i = id.indexOf("|"), ns = id.slice(0, i), k = id.slice(i + 1), x = lwwWire(ns, k);
+      if(!x){ delete state.lwwDirty[id]; return; }
+      if(ns === "cz") (body.cz || (body.cz = {}))[k] = x;
+      else{ body.rv = body.rv || {}; (body.rv[ns.slice(3)] || (body.rv[ns.slice(3)] = {}))[k] = x; }
+      sentLww[id] = x.m;
+    });
     if(pull) body.pull = true;
     sync.busy = true;
     sync.sending = state.dirty; state.dirty = {};
@@ -2533,13 +2694,21 @@ header{display:flex;flex-direction:column;gap:14px}
       if(!data) return;                                    // 沒送成：下面會把這批放回 dirty
       sync.sending = null;
       if(sentPrefs && state.prefsT === body.prefs.t) state.prefsDirty = false;
+      // 送出去之後沒有再改的，才算送完
+      Object.keys(sentStats).forEach(function(mode){ if(JSON.stringify(statWire(mode)) === sentStats[mode]) delete state.statsDirty[mode]; });
+      Object.keys(sentLww).forEach(function(id){
+        var i = id.indexOf("|"), meta = lwwMeta(id.slice(0, i))[id.slice(i + 1)];
+        if(meta && meta[0] === sentLww[id]) delete state.lwwDirty[id];
+      });
       var changed = pull && mergeRemote(data);
       if(changed) seedFsrs();                              // 帳號裡只有答對次數、沒有 FSRS 狀態的字：給起始狀態
       save();
       if(changed){
         if(!state.current){ refill(); nextCard(); } else{ rebuildQueue(); render(); }   // 到期的字變了：後面的牌重新排
-      }
-      if(Object.keys(state.dirty).length || state.prefsDirty) scheduleSync();           // 這台比較新的：再送上去
+      }else if(sync.redraw) render();                      // 只有統計數字或加強複習清單變了
+      if(sync.redraw && el.lvStats.open) renderLvStats();
+      sync.redraw = false;
+      if(Object.keys(state.dirty).length || state.prefsDirty || Object.keys(state.statsDirty).length || Object.keys(state.lwwDirty).length) scheduleSync();   // 這台比較新的：再送上去
     }).catch(function(){ /* 連不上：紀錄先留在這台，下次再送 */ }).then(function(){
       if(sync.sending){
         Object.keys(sync.sending).forEach(function(w){ state.dirty[w] = 1; });
@@ -2607,6 +2776,10 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 啟動 ---------- */
   checkVersion(false);
   load();
+  if(!state.deviceId){                    // 這一份紀錄的代號：亂數，只用來在帳號裡分辨「哪一台答的」
+    state.deviceId = "";
+    for(var di = 0; di < 16; di++) state.deviceId += Math.floor(Math.random() * 16).toString(16);
+  }
   render();
   renderAccount();                        // 先照上次記得的帳號顯示；單字載入後 checkAccount 再跟伺服器確認
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){

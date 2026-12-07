@@ -5,7 +5,7 @@
 // GET  /api/auth/start     → 轉到 Google 的登入畫面
 // POST /api/auth/callback  → Google 登入完把 id_token 送回這裡（form_post），建立登入狀態後轉回首頁
 // POST /api/auth/logout    → 登出這台裝置
-// POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "pull":true}
+// POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "pull":true}
 //                            跟這個帳號在 D1 裡的紀錄合併；pull 是 true 就回傳合併後的整份紀錄，不然只回 {"ok":true}。
 //
 // 每個 Google 帳號一份紀錄，各自同步（2026-12-07 起；之前整個網站共用 id = "shared" 那一列，不用登入）。
@@ -23,13 +23,20 @@
 // 登入代碼是亂數，只放在瀏覽器的 HttpOnly cookie（sid）裡；D1 只存它的雜湊，看得到 D1 也冒用不了。
 //
 // 每個帳號的紀錄：
-//   marks：單字 -> {r: 答對次數}。答錯次數（加強複習）和測驗結果（✗／✓）只存在各裝置，不進 D1（使用者 2026-12-03／12-04 指定）。
+//   marks：單字 -> {r: 答對次數}。
 //   fsrs ：單字 -> [S, D, 上次作答時間（秒）]，起始狀態多一格到期日（見 public/index.html 的 seedFsrs）。
 //   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, t: 改的時間（毫秒）}
+//   stats：測驗結果（選項下面的 ✗／✓ 和細項）。模式 -> {e: 上次「重新統計」的時間, d: {裝置代號: {r, w, lv:{細項:{r,w}}}}}
+//          每台裝置只管自己答的次數，網頁顯示的是所有裝置加起來。
+//   rv   ：加強複習清單。考試 -> 單字 -> {w: 答錯次數, t: 加入時間, f: 按了愛心, m: 最後改的時間}，刪掉的留 {x:1, m}
+//   cz   ：閱讀測驗每一題的紀錄。題號 -> {r, w, c, f, t, m}，刪掉的留 {x:1, m}
+//   （2026-12-03／12-04 使用者原本指定答錯次數和測驗結果不進 D1；2026-12-07 改成登入後 stats、rv 都要同步，cz 跟著 rv 一起。）
 // 合併規則（送舊資料上來不會讓紀錄倒退，兩台裝置各自練習後也能合在一起）：
 //   marks：r 取較大值。
 //   fsrs ：真的答過的贏過起始狀態；兩邊都答過，上次作答時間比較晚的贏；兩邊都是起始狀態，留 D1 原本的。
 //   prefs：改的時間比較晚的贏。
+//   stats：e 比較新的整個取代（重新統計過了，舊的不算）；e 一樣就各裝置各自取較大值（次數只會增加）；e 比較舊的不理。
+//   rv、cz：每一格看 m，比較晚改的贏；刪除也是一種修改（留著 {x:1, m}，別台的舊資料才不會把它加回來）。
 
 const USER = "u:", SESSION = "s:";
 // 單字：英文字母開頭，可含空白、連字號、撇號、重音字母（ice cream、e-book、o'clock、résumé）
@@ -38,6 +45,11 @@ const MAX_BODY = 1024 * 1024;
 const MAX_KEYS = 12000;                                 // NGSL＋TSL＋BSL＋NAWL＋CEFR A1–C2 不重複約 9850 字，留餘裕
 const MAX_COUNT = 1_000_000;
 const AGAINS = [5, 10, 20, 30], RETENTIONS = [0.85, 0.9, 0.95];
+const MODES = ["card", "zh", "listen", "cloze"], EXAM_IDS = ["toeic", "toefl", "ielts", "cefr"];
+const DEV_ID = /^[a-z0-9]{8,32}$/;                       // 裝置代號：網頁自己產生的亂數
+const QID = /^[a-z][a-z0-9]{1,7}$/;                      // 閱讀測驗的題號：s001、q300
+const LV_KEY = /^[a-z0-9]{1,6}$/;                        // 細項：CEFR 等級 a1…c2，或閱讀測驗的 test 編號
+const MAX_DEVICES = 64, MAX_QUESTIONS = 5000, MAX_LV = 40;
 const S_MIN = 0.001, S_MAX = 36500;
 
 const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -211,7 +223,56 @@ async function progress(request, env, url) {
 }
 
 function emptyUser() {
-  return { marks: {}, fsrs: {}, prefs: null };
+  return { marks: {}, fsrs: {}, prefs: null, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {} };
+}
+
+// 時間（毫秒）：不是正整數就當 0，也不收離現在太遠的未來
+function stamp(x) {
+  const n = Math.floor(Number(x));
+  return Number.isFinite(n) && n > 0 ? Math.min(n, Date.now() + 2 * DAY * 1000) : 0;
+}
+
+// 一台裝置在一個模式答的次數：{r, w, lv:{細項:{r,w}}}
+function cleanCounts(x) {
+  const out = { r: count(x && x.r), w: count(x && x.w), lv: {} };
+  const lv = x && x.lv && typeof x.lv === "object" ? x.lv : {};
+  for (const k of Object.keys(lv).slice(0, MAX_LV)) {
+    if (!LV_KEY.test(k) || !lv[k] || typeof lv[k] !== "object") continue;
+    const r = count(lv[k].r), w = count(lv[k].w);
+    if (r || w) out.lv[k] = { r, w };
+  }
+  return out;
+}
+
+function maxCounts(a, b) {
+  const out = { r: Math.max(a.r, b.r), w: Math.max(a.w, b.w), lv: {} };
+  for (const k of new Set([...Object.keys(a.lv), ...Object.keys(b.lv)])) {
+    const x = a.lv[k] || { r: 0, w: 0 }, y = b.lv[k] || { r: 0, w: 0 };
+    out.lv[k] = { r: Math.max(x.r, y.r), w: Math.max(x.w, y.w) };
+  }
+  return out;
+}
+
+// 加強複習的一格。刪掉的是 {x:1, m}
+function cleanReview(x) {
+  if (!x || typeof x !== "object") return null;
+  const m = stamp(x.m);
+  if (x.x) return { x: 1, m };
+  const out = { w: count(x.w), t: stamp(x.t), m };
+  if (x.f) out.f = 1;
+  return out;
+}
+
+// 閱讀測驗一題的紀錄。刪掉的是 {x:1, m}
+function cleanCloze(x) {
+  if (!x || typeof x !== "object") return null;
+  const m = stamp(x.m);
+  if (x.x) return { x: 1, m };
+  const out = { r: count(x.r), w: count(x.w), m };
+  if (count(x.c)) out.c = count(x.c);
+  if (x.f) out.f = 1;
+  if (stamp(x.t)) out.t = stamp(x.t);
+  return out;
 }
 
 function count(x) {
@@ -252,6 +313,33 @@ function cleanUser(body) {
     const t = Math.floor(Number(p.t));
     out.prefs = { again: p.again, retention: p.retention, t: Number.isFinite(t) && t > 0 ? Math.min(t, Date.now() + 2 * DAY * 1000) : 0 };
   }
+  // 測驗結果。D1 裡的是 {e, d:{裝置:{…}}}；網頁送來的是 {e, r, w, lv}，裝置代號在 body.dev
+  const stats = body.stats && typeof body.stats === "object" ? body.stats : {};
+  for (const mode of MODES) {
+    const st = stats[mode];
+    if (!st || typeof st !== "object") continue;
+    const e = stamp(st.e);
+    if (st.d && typeof st.d === "object") {
+      const d = {};
+      for (const dev of Object.keys(st.d).slice(0, MAX_DEVICES)) if (DEV_ID.test(dev)) d[dev] = cleanCounts(st.d[dev]);
+      out.stats[mode] = { e, d };
+    } else if (typeof body.dev === "string" && DEV_ID.test(body.dev)) {
+      out.stats[mode] = { e, d: { [body.dev]: cleanCounts(st) } };
+    }
+  }
+  const rv = body.rv && typeof body.rv === "object" ? body.rv : {};
+  for (const exam of EXAM_IDS) {
+    const list = rv[exam] && typeof rv[exam] === "object" ? rv[exam] : {};
+    for (const k of Object.keys(list).slice(0, MAX_KEYS)) {
+      const x = WORD_KEY.test(k) ? cleanReview(list[k]) : null;
+      if (x) out.rv[exam][k] = x;
+    }
+  }
+  const cz = body.cz && typeof body.cz === "object" ? body.cz : {};
+  for (const k of Object.keys(cz).slice(0, MAX_QUESTIONS)) {
+    const x = QID.test(k) ? cleanCloze(cz[k]) : null;
+    if (x) out.cz[k] = x;
+  }
   return out;
 }
 
@@ -265,7 +353,12 @@ function pickFsrs(a, b) {
 }
 
 function merge(stored, incoming) {
-  const merged = { marks: { ...stored.marks }, fsrs: { ...stored.fsrs }, prefs: stored.prefs };
+  const merged = {
+    marks: { ...stored.marks }, fsrs: { ...stored.fsrs }, prefs: stored.prefs,
+    stats: JSON.parse(JSON.stringify(stored.stats)),
+    rv: Object.fromEntries(EXAM_IDS.map((x) => [x, { ...stored.rv[x] }])),
+    cz: { ...stored.cz },
+  };
   let changed = false;
   for (const [k, m] of Object.entries(incoming.marks)) {
     const a = merged.marks[k] || { r: 0 };
@@ -277,6 +370,29 @@ function merge(stored, incoming) {
     if (keep !== merged.fsrs[k]) { merged.fsrs[k] = keep; changed = true; }
   }
   if (incoming.prefs && (!merged.prefs || incoming.prefs.t > merged.prefs.t)) { merged.prefs = incoming.prefs; changed = true; }
+  for (const mode of MODES) {
+    const b = incoming.stats[mode];
+    if (!b) continue;
+    const a = merged.stats[mode];
+    if (!a || b.e > a.e) { merged.stats[mode] = b; changed = true; continue; }   // 第一次，或重新統計過：整個換掉
+    if (b.e < a.e) continue;                                                      // 重新統計之前的舊數字：不理
+    for (const [dev, c] of Object.entries(b.d)) {
+      const cur = a.d[dev];
+      if (!cur) { if (Object.keys(a.d).length < MAX_DEVICES) { a.d[dev] = c; changed = true; } continue; }
+      const mx = maxCounts(cur, c);
+      if (JSON.stringify(mx) !== JSON.stringify(cur)) { a.d[dev] = mx; changed = true; }
+    }
+  }
+  for (const exam of EXAM_IDS) {
+    for (const [k, x] of Object.entries(incoming.rv[exam])) {
+      const a = merged.rv[exam][k];
+      if (!a || x.m > a.m) { merged.rv[exam][k] = x; changed = true; }
+    }
+  }
+  for (const [k, x] of Object.entries(incoming.cz)) {
+    const a = merged.cz[k];
+    if (!a || x.m > a.m) { merged.cz[k] = x; changed = true; }
+  }
   return { merged, changed };
 }
 
