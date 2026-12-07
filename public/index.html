@@ -904,7 +904,8 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 上一題：看之前出過的題目 ----------
      換下一題時，把那一題（題目、選項、選了哪個）存進 past；按 > 跳過沒答的也存，往回看時直接標出正確答案。
      按 < 往回看（只能看，不能重答），按 > 往後；回到最後就接回原本正在做的那一題。
-     紀錄存在 sessionStorage，重新整理（包括有新版本時的自動更新）後還能往回看。
+     紀錄存在 localStorage（這台裝置），重新整理、有新版本時的自動更新、關掉再打開都還能往回看。
+     （以前存在 sessionStorage，只跟著那一個分頁，開新分頁或手機 App 被關掉就沒了）
      換字表、換模式、切加強複習時清空，因為舊題目的選項樣式跟新模式不一樣。 */
   var past = [], histPos = -1, liveSnap = null, HIST_MAX = 200, histSkip = false;
   var HKEY = "eng-history-v1";
@@ -919,14 +920,14 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   function saveHist(){
     try{
-      sessionStorage.setItem(HKEY, JSON.stringify({mode:state.mode, items:past.map(function(sn){
+      localStorage.setItem(HKEY, JSON.stringify({mode:state.mode, items:past.map(function(sn){
         return {c:sn.current.cloze ? "q:" + sn.current.id : sn.current.w, ch:sn.choices.map(function(x){ return x.w; }), p:sn.picked};
       })}));
     }catch(e){}
   }
   function loadHist(){                   // 單字和克漏字都載入之後呼叫
     try{
-      var d = JSON.parse(sessionStorage.getItem(HKEY) || "null");
+      var d = JSON.parse(localStorage.getItem(HKEY) || sessionStorage.getItem(HKEY) || "null");   // 舊版存在 sessionStorage 的也接過來
       if(!d || d.mode !== state.mode || !Array.isArray(d.items)) return;
       var byId = {};
       CLOZE.forEach(function(q){ byId["q:" + q.id] = q; });
@@ -978,7 +979,7 @@ header{display:flex;flex-direction:column;gap:14px}
     clearTimeout(quizTimer);
     if(histPos === -1 && state.current && !histSkip) pushPast();   // 答過的、跳過的都存
     histSkip = false;
-    if(updateReady){ location.reload(); return; }   // 有新版本：趁換下一張時更新（紀錄已經存進 sessionStorage）
+    if(updateReady){ location.reload(); return; }   // 有新版本：趁換下一張時更新（紀錄已經存起來）
     if(!state.queue.length) refill();
     state.current = state.queue.shift() || null;
     state.revealed = false;
@@ -1829,7 +1830,10 @@ header{display:flex;flex-direction:column;gap:14px}
       if(!v) return;
       if(loadedVersion === null){ loadedVersion = v; return; }
       if(v === loadedVersion) return;
-      if(reloadNow) location.reload();
+      if(reloadNow){
+        if(histPos === -1 && state.current && !histSkip) pushPast();   // 回到頁面就更新：先把畫面上這一題存進紀錄，按 < 還看得到
+        location.reload();
+      }
       else updateReady = true;
     }).catch(function(){}).then(function(){ checkingVersion = false; });
   }
