@@ -166,7 +166,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvrow .lvname{color:var(--ink)}
 .lvrow .lvcnt{color:var(--ink-soft);font-variant-numeric:tabular-nums}   /* 跟右邊「正確率」同色 */
 .lvrow .lvrate{font-variant-numeric:tabular-nums}
-.lvrow .lvrate.low{color:var(--shu)}   /* 正確率不到 90% 用紅色 */
+.lvrow .lvrate .low{color:var(--shu)}      /* 正確率的數字：不到 90% 紅色 */
+.lvrow .lvrate .good{color:var(--matcha)}  /* 90%（含）以上綠色 */
 .lvbtns{display:flex;justify-content:center;gap:12px;margin-top:8px}
 .lvreset{
   appearance:none;cursor:pointer;min-width:6.5em;
@@ -1722,8 +1723,10 @@ header{display:flex;flex-direction:column;gap:14px}
       a.appendChild(n);
       var b = document.createElement("span"); b.className = "lvrate";
       var pct = r + w ? Math.round(r / (r + w) * 100) : null;
-      b.textContent = "正確率 " + (pct === null ? "—" : pct + "%");
-      if(pct !== null && r / (r + w) < 0.9) b.classList.add("low");   // 不到 9 成：紅色
+      b.textContent = "正確率 ";
+      var v = document.createElement("span"); v.textContent = pct === null ? "—" : pct + "%";
+      if(pct !== null) v.className = r / (r + w) < 0.9 ? "low" : "good";   // 只有數字上色：不到 9 成紅色，9 成（含）以上綠色
+      b.appendChild(v);
       div.appendChild(a); div.appendChild(b); frag.appendChild(div);
     });
     el.lvRows.innerHTML = "";
