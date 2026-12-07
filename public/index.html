@@ -213,9 +213,9 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
 .presets button:disabled{opacity:.45;cursor:default}
 @media (hover:hover){.presets button:disabled:hover{border-color:var(--rule-strong);color:var(--ink-soft)}}
-/* 加強複習標題列最右邊（「刪除」右邊）的「加強複習」開關：每個考試各自一份 */
+/* 加強複習標題列最右邊（「刪除全部」右邊）的「加強複習」開關：每個考試各自一份 */
 .weak-head .weakchip{margin-left:auto;align-self:center}
-.weak-clear:not([hidden]) + .weakchip{margin-left:0}   /* 有「刪除」時，由它靠右 */
+.weak-clear:not([hidden]) + .weakchip{margin-left:0}   /* 有「刪除全部」時，由它靠右 */
 .setchip.weakchip[aria-pressed="true"]{background:var(--shu-wash);color:var(--shu)}
 .sets{display:flex;gap:6px;flex-wrap:wrap}
 .sets.folded{display:none}   /* 開始用字卡之後收起來；點第一排目前的考試再打開 */
@@ -421,7 +421,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-empty{margin:0;font-size:calc(.8rem + 1px);color:var(--ink-faint)}
 /* 標題下面第二行的說明（清單有東西時才顯示）：點擊發音，長按刪除 */
 .weak-hint{margin:-4px 0 0;font-size:calc(.8rem + 1px);color:var(--ink-faint)}
-/* 加強複習標題列的「刪除」：整個清單刪除 */
+/* 加強複習標題列的「刪除全部」：整個清單刪除 */
 .weak-clear{
   appearance:none;margin-left:auto;align-self:center;
   border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);
@@ -642,7 +642,7 @@ header{display:flex;flex-direction:column;gap:14px}
   <section class="weak" id="weak-section" aria-labelledby="weak-title">
     <div class="weak-head">
       <h2 id="weak-title">加強複習</h2>
-      <button class="weak-clear" id="weak-clear" type="button" hidden title="把這個清單的字全部刪除">刪除</button>
+      <button class="weak-clear" id="weak-clear" type="button" hidden title="把這個清單的字全部刪除">刪除全部</button>
       <button class="setchip weakchip" data-preset="weak" type="button" aria-pressed="false" title="只練這個考試的「加強複習」清單，再點一次回到單字集">加強複習</button>
     </div>
     <p class="weak-hint" id="weak-hint" hidden>點擊發音，長按刪除</p>
@@ -1743,7 +1743,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(k) speak(k, true);
   });
 
-  // 「刪除」（整個清單）：清掉目前字表在加強複習裡的字（先確認）。之後再答錯會重新加進來
+  // 「刪除全部」（整個清單）：清掉目前字表在加強複習裡的字（先確認）。之後再答錯會重新加進來
   el.weakClear.addEventListener("click", function(){
     if(state.mode === "cloze"){
       var qs = CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); });
