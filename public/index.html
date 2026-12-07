@@ -1243,6 +1243,15 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     return listCache.words;
   }
+  // 這幾個單字集合起來有幾個字（重複的只算一次）：考題時第一排的多益用（目前的考試不是多益時，state.sets 不是多益的）
+  function countWords(sets){
+    var seen = {}, n = 0;
+    LIST_IDS.forEach(function(l){
+      if(sets.indexOf(l) === -1) return;
+      ENTRIES[l].forEach(function(c){ if(!seen[c.w]){ seen[c.w] = true; n++; } });
+    });
+    return n;
+  }
   function weakWords(){                  // 這個考試加強複習裡的字（不看第二排選了哪些單字集）
     return ENTRIES.all.filter(function(c){ return inExamReview(c.w); });
   }
@@ -1779,31 +1788,30 @@ header{display:flex;flex-direction:column;gap:14px}
 
   function renderTop(){
     // 考試：選的單字集剛好等於這個考試的組合才算按下
-    var cloze = state.mode === "cloze";
+    // 考題只有多益的題目：考題時第一排一律標出多益、第二排是多益的分數段（使用者 2026-12-07 指定）。
+    // 只是顯示，在第二排選了分數段才真的換成多益（toeicForCloze）；點別的考試會切到英→中（見第一排的 click）
+    var cloze = state.mode === "cloze", shown = cloze ? "toeic" : state.exam;
+    var shownSets = state.exam === shown ? state.sets : savedSets(shown);
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
-      // 閱讀測驗只有多益的題目：多益亮起來、其他考試變灰按不下去（使用者 2026-12-07 指定）；
-      // 只是顯示，不改 state.exam，切回單字模式時回到原本選的考試
-      var on = cloze ? b.dataset.exam === "toeic" : state.exam === b.dataset.exam;
+      var on = b.dataset.exam === shown;
       b.setAttribute("aria-pressed", on ? "true" : "false");   // 加強複習跟著考試走，所以一直標出目前的考試
       if(b.dataset.t0 === undefined) b.dataset.t0 = b.title;
-      b.disabled = cloze && !on;
-      b.title = b.disabled ? "考題只有多益的" : b.dataset.t0;
-      // 目前的考試後面寫第二排選了幾個字（重複的只算一次，跟單字表的總數一樣）；其他考試不寫（使用者 2026-12-07 指定）；閱讀測驗不寫
+      b.title = cloze && !on ? "考題只有多益的；點一下切到英→中練這個考試的單字" : b.dataset.t0;
+      // 目前的考試後面寫第二排選了幾個字（重複的只算一次，跟單字表的總數一樣）；其他考試不寫（使用者 2026-12-07 指定）
       var cnt = b.querySelector(".cnt");
       if(!cnt){ cnt = document.createElement("span"); cnt.className = "cnt"; b.appendChild(cnt); }
-      cnt.textContent = on && !cloze && LISTS.ngsl.length ? fmt(listWords().length) : "";
+      cnt.textContent = on && LISTS.ngsl.length ? fmt(state.exam === shown ? listWords().length : countWords(shownSets)) : "";
       cnt.hidden = !cnt.textContent;
     });
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
-      b.setAttribute("aria-pressed", state.sets.indexOf(b.dataset.set) !== -1 ? "true" : "false");
+      b.setAttribute("aria-pressed", shownSets.indexOf(b.dataset.set) !== -1 ? "true" : "false");
     });
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
-    el.sets.hidden = cloze;                            // 閱讀測驗不分分數段：第二排收起來（第一排照樣顯示，見上面）
     el.parts.hidden = state.mode !== "cloze";          // 換成閱讀測驗的三個部分
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
-      b.hidden = state.mode === "cloze" || b.dataset.group !== EXAM_GROUP[state.exam];
+      b.hidden = b.dataset.group !== EXAM_GROUP[shown];
     });
     el.allSection.hidden = state.mode === "cloze" && !CLOZE.length;   // 克漏字：這一區換成題目表（列出全部題目），沒有題目就收起來
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
@@ -2411,30 +2419,45 @@ header{display:flex;flex-direction:column;gap:14px}
 
   // 換練習範圍：清掉上一題紀錄、離開加強複習、重新發牌
   function applySets(sets){
-    clearHistory();
-    state.sets = sets; state.weak = false; listCache.key = null;
+    var cloze = state.mode === "cloze";                     // 考題不是從單字表出題：只記下選擇，不重新出題
+    if(!cloze){ clearHistory(); state.weak = false; }
+    state.sets = sets; listCache.key = null;
     state.examSets[state.exam] = sets.slice();               // 記下這個考試選了哪些，換到別的考試再換回來時用
     state.selT = Date.now(); state.selDirty = true;           // 選擇跟著帳號同步
-    save(); refill(); nextCard();
+    save();
+    if(cloze) render(); else { refill(); nextCard(); }
     scheduleSync();
+  }
+  // 這個考試上次選的分數段（沒選過，或上次全部取消了，就全選）
+  function savedSets(ex){
+    var saved = (state.examSets[ex] || []).filter(function(l){ return EXAMS[ex].indexOf(l) !== -1; });
+    return saved.length ? saved : EXAMS[ex].slice();
+  }
+  // 考題時在第二排選分數段：第二排顯示的是多益的，所以先把目前的考試換成多益
+  function toeicForCloze(){
+    if(state.exam === "toeic") return;
+    state.exam = "toeic"; state.sets = savedSets("toeic"); listCache.key = null;
   }
   // 第一排的考試：選那個考試的單字集組合
   Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
     b.addEventListener("click", function(){
-      // 點目前的考試：分數段那一排收合／打開，不動選了哪些分數段
-      if(state.mode === "cloze") return;                     // 閱讀測驗：第一排只是標出多益，按了不做事
-      if(b.dataset.exam === state.exam){ el.sets.classList.toggle("folded"); return; }
-      el.sets.classList.remove("folded");                    // 換考試一定把分數段那一排打開
       var ex = b.dataset.exam;
+      if(state.mode === "cloze"){
+        // 考題：點多益＝分數段那一排收合／打開（可以選分數段）；點別的考試＝切到英→中練那個考試的單字（使用者 2026-12-07 指定）
+        if(ex === "toeic"){ el.sets.classList.toggle("folded"); return; }
+        el.sets.classList.remove("folded");
+        if(ex === state.exam){ setMode("card"); return; }
+        state.mode = "card";                                 // 下面換考試時會重新出題
+      }else if(ex === state.exam){ el.sets.classList.toggle("folded"); return; }   // 點目前的考試：分數段那一排收合／打開，不動選了哪些分數段
+      el.sets.classList.remove("folded");                    // 換考試一定把分數段那一排打開
       state.exam = ex;
-      // 換到別的考試：回到那個考試上次選的分數段（沒選過，或上次全部取消了，就全選）
-      var saved = (state.examSets[ex] || []).filter(function(l){ return EXAMS[ex].indexOf(l) !== -1; });
-      applySets(saved.length ? saved : EXAMS[ex].slice());
+      applySets(savedSets(ex));                              // 換到別的考試：回到那個考試上次選的分數段
     });
   });
   // 第二排的單字集：點一下加入或取消（可以全部取消）
   Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
     b.addEventListener("click", function(){
+      if(state.mode === "cloze") toeicForCloze();
       var l = b.dataset.set, sets = state.sets.slice(), i = sets.indexOf(l);
       if(i === -1) sets.push(l); else sets.splice(i, 1);
       applySets(sets);
