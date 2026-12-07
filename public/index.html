@@ -406,10 +406,11 @@ header{display:flex;flex-direction:column;gap:14px}
 .all-list.qlist{grid-template-columns:minmax(0,1fr)}   /* 題目表、閱讀測驗的加強複習：一列一題，不分欄 */
 .all-list.qlist .an{min-width:2.6em}   /* 編號（1-1 … 10-30）寬度不一樣，留剛好放得下最寬的「10-30」的寬度讓題目對齊；test 編到三位數時要再加寬 */
 .all-list.qlist .all-item,.all-list.qlist .wrow{gap:.4em}   /* 編號和題目靠近一點 */
-/* 加強複習的一列：字列（.wrow）放在 li 裡；點一列是發音（閱讀測驗是跳到那一題）。個別刪除拿掉了，要移除就在字卡上取消愛心 */
+/* 加強複習的一列：字列（.wrow）放在 li 裡；點一列是發音（閱讀測驗是跳到那一題），長按一列是確認後從清單刪除。
+   長按時不要選到文字，也不要跳出系統的選單（iPhone 的放大鏡、複製選單） */
 .all-item.weak-item{display:block;padding:0}   /* 要蓋過後面 .all-item 的 flex 和 padding */
 .all-item.weak-item:active{opacity:1}
-.weak-item .wrow{display:flex;align-items:baseline;gap:.6em;padding:.35em 0}
+.weak-item .wrow{display:flex;align-items:baseline;gap:.6em;padding:.35em 0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .weak-item .wrow:active{opacity:.5}
 /* 單字的加強複習：一行一個字，編號、單字、音標、中文（太長截斷）、難度星星、✗／✓ */
 .all-list.wlist{grid-template-columns:minmax(0,1fr)}
@@ -1425,7 +1426,7 @@ header{display:flex;flex-direction:column;gap:14px}
     list.forEach(function(it, i){
       var li = document.createElement("li");
       li.className = "all-item weak-item"; li.dataset.word = it.c.w;   // 單字用一般顏色，不標紅
-      li.title = "點一下發音";
+      li.title = "點一下發音，長按刪除";
       var no = document.createElement("span"); no.className = "an"; no.textContent = (i + 1) + ".";
       var k = document.createElement("span"); k.className = "aw"; k.textContent = it.c.w;
       var ipa = document.createElement("span"); ipa.className = "aipa"; ipa.textContent = it.c.ipa || "";   // 音標
@@ -1459,7 +1460,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var frag = document.createDocumentFragment();
     list.forEach(function(it, i){
       var li = document.createElement("li");
-      li.className = "all-item weak-item"; li.dataset.qid = it.q.id; li.title = "點一下練這題";
+      li.className = "all-item weak-item"; li.dataset.qid = it.q.id; li.title = "點一下練這題，長按刪除";
       var no = document.createElement("span"); no.className = "an"; no.textContent = it.q.no;   // 題目編號，跟卡片和題目表一樣
       var t = document.createElement("span"); t.className = "aq"; t.textContent = it.q.q.replace("-------", "____");
       var n = document.createElement("span"); n.className = "wn"; n.textContent = "✗︎ " + it.w;
@@ -1656,9 +1657,52 @@ header{display:flex;flex-direction:column;gap:14px}
     litTimer = setTimeout(function(){ el.ex.classList.remove("lit"); }, 450);
   });
 
-  // 加強複習：點一下確認後移除（之後再答錯會重新出現）
-  /* ---- 加強複習：點一列＝發音（閱讀測驗＝跳到那一題）。往左滑刪除個別單字的功能拿掉了 ---- */
+  /* ---- 加強複習：點一列＝發音（閱讀測驗＝跳到那一題）；長按一列＝確認後把那個字（那一題）從清單刪除，之後再答錯會重新出現 ---- */
+  var LONG_MS = 600;                             // 按住超過這麼久算長按
+  var lp = {timer:null, li:null, x:0, y:0, firedAt:0};
+  function lpCancel(){ clearTimeout(lp.timer); lp.timer = null; lp.li = null; }
+  function removeFromReview(li){
+    if(li.dataset.qid){                         // 閱讀測驗的題目
+      var qid = li.dataset.qid, cm = state.clozeMarks[qid];
+      var q = CLOZE.filter(function(x){ return x.id === qid; })[0];
+      if(!cm || !q) return;
+      if(!confirm("要把 " + q.no + " 這一題從加強複習刪除嗎？")) return;
+      cm.c = cm.w || 0; delete cm.f;
+      if(state.weak) state.queue = state.queue.filter(function(x){ return x.id !== qid; });
+    }else{                                      // 單字：只從這個考試的加強複習拿掉
+      var k = li.dataset.word;
+      if(!k || !examReview()[k]) return;
+      if(!confirm("要把「" + k + "」從加強複習刪除嗎？")) return;
+      delete examReview()[k];
+      if(state.weak) state.queue = state.queue.filter(function(c){ return c.w !== k; });
+    }
+    save(); render();
+  }
+  el.weakList.addEventListener("pointerdown", function(e){
+    if(e.pointerType === "mouse" && e.button !== 0) return;
+    var li = e.target.closest && e.target.closest(".weak-item");
+    if(!li) return;
+    lpCancel();
+    lp.li = li; lp.x = e.clientX; lp.y = e.clientY;
+    lp.timer = setTimeout(function(){
+      var target = lp.li;
+      lp.timer = null; lp.li = null;
+      if(!target) return;
+      lp.firedAt = Date.now();                  // 放開手指時的那一下 click 不要再發音／跳題
+      removeFromReview(target);                 // 裡面會先跳確認
+      lp.firedAt = Date.now();                  // 確認視窗關掉之後才放開手指的，也一樣不算點擊
+    }, LONG_MS);
+  });
+  el.weakList.addEventListener("pointermove", function(e){
+    // 手指在動就是在捲動畫面，不算長按
+    if(lp.timer && (Math.abs(e.clientX - lp.x) > 10 || Math.abs(e.clientY - lp.y) > 10)) lpCancel();
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function(t){ el.weakList.addEventListener(t, lpCancel); });
+  el.weakList.addEventListener("contextmenu", function(e){   // Android 長按會跳選單：這幾列不要
+    if(e.target.closest && e.target.closest(".weak-item")) e.preventDefault();
+  });
   el.weakList.addEventListener("click", function(e){
+    if(Date.now() - lp.firedAt < 700) return;   // 剛剛是長按，不是點一下
     var li = e.target.closest && e.target.closest(".weak-item");
     if(li && li.dataset.qid){                   // 克漏字的列：跳到那一題
       var qid = li.dataset.qid;
