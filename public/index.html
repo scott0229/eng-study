@@ -1512,11 +1512,16 @@ header{display:flex;flex-direction:column;gap:14px}
       else rvs[c.w] = {w:0, t:Date.now(), f:1};
     }
     if(state.weak && removed) state.queue = state.queue.filter(function(x){ return x !== c; });
-    // 還沒作答就按愛心（加進加強複習）：直接公佈答案，標出正確的選項，不算答錯；按 > 換下一題
+    // 還沒作答就按愛心（加進加強複習）：直接公佈答案，標出正確的選項，算一次答錯（跟選錯一樣：✗ 加 1、隔幾題再出）；按 > 換下一題
     var reveal = !removed && !state.revealed;
-    if(reveal){ state.revealed = true; state.picked = null; }
+    if(reveal){
+      clearTimeout(quizTimer);
+      state.revealed = true; state.picked = null;
+      record(false);
+      if(!c.cloze) requeue(c, false);
+    }
     save(); render();
-    if(reveal && !c.cloze && state.mode === "zh") speak(c.w);   // 中→英：跟作答後一樣唸出單字
+    if(reveal && !c.cloze) speak(c.w, state.mode !== "zh");   // 跟選錯一樣唸出單字（中→英看「發音」開關）
   });
   el.cardPrev.addEventListener("click", function(e){
     e.stopPropagation();
