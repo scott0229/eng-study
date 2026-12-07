@@ -240,6 +240,8 @@ header{display:flex;flex-direction:column;gap:14px}
 #filters{margin-top:0;padding-top:0;border-top:0}
 #filters:not([hidden]) + header{margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
 .filters-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* 帳號：第一排最右邊的圓形頭像鈕 */
+.acctbtn{margin-left:auto;flex:none;justify-content:center;padding:0;width:31px;height:31px}   /* 跟考試按鈕一樣高 */
 .presets{display:flex;gap:6px;flex-wrap:wrap}
 .presets button{
   appearance:none;
@@ -543,6 +545,15 @@ header{display:flex;flex-direction:column;gap:14px}
         <button data-exam="ielts" aria-pressed="false" title="雅思：依官方的分數和 CEFR 對照分級（4.0–5.0＝A1–B1，5.5–6.5＝B2，7.0–8.0＝C1，8.5 以上＝C2）">雅思</button>
         <button data-exam="cefr" aria-pressed="false" title="CEFR 分級：A1–B2 用 CEFR-J，C1–C2 用 Octanove">CEFR</button>
       </div>
+      <!-- 帳號：第一排最右邊，只放頭像圖示（使用者 2026-12-07 指定）。沒登入時按了轉到 Google 的登入畫面；
+           登入後按了跳出帳號對話框（改名字、登出）。名字放在滑鼠停留的提示和 aria-label 裡。
+           還不知道網站有沒有登入功能、這台裝置也沒有記得的帳號時先不顯示（見 renderAccount） -->
+      <button class="soundbtn acctbtn" id="acct" type="button" aria-label="登入" hidden>
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20.5c0-3.6 3.6-6 8-6s8 2.4 8 6"/>
+        </svg>
+      </button>
     </div>
     <div class="sets" id="sets">
       <button class="setchip" data-set="a1" data-group="cefr" aria-pressed="false" title="CEFR A1：1054 字（CEFR-J Wordlist 1.5）"><span class="band">A1級</span><span class="cnt">1,054</span></button>
@@ -585,17 +596,6 @@ header{display:flex;flex-direction:column;gap:14px}
     </div>
     <!-- 不常調的設定：點右上角三個點才出現 -->
     <div class="modebar prefs" id="prefs" hidden>
-      <!-- 帳號，放在這一排最左邊（使用者 2026-12-07 指定）：沒登入是「登入」，按了轉到 Google 的登入畫面；
-           登入後顯示名字，按了跳出帳號對話框（可以登出）。
-           還不知道網站有沒有登入功能、這台裝置也沒有記得的帳號時先不顯示（見 renderAccount） -->
-      <button class="soundbtn" id="acct" type="button" hidden>
-        <!-- 小頭像：跟旁邊「例句」的圖示一樣大、一樣是線條 -->
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M4 20.5c0-3.6 3.6-6 8-6s8 2.4 8 6"/>
-        </svg>
-        <span id="acct-label">登入</span>
-      </button>
       <button class="soundbtn" id="examples" type="button" aria-pressed="true" title="在字卡上顯示例句">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 6h16M4 12h16M4 18h10"/>
@@ -623,7 +623,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
       <div class="rfsec">
-        <input class="acct-nick" id="acct-nick" type="text" maxlength="20" autocomplete="off" spellcheck="false" aria-label="名字（顯示在右上角）" title="點一下改名字，按 Enter 存起來">
+        <input class="acct-nick" id="acct-nick" type="text" maxlength="20" autocomplete="off" spellcheck="false" aria-label="名字" title="點一下改名字，按 Enter 存起來">
         <div class="rfd" id="acct-email"></div>
         <div class="rfd">單字的學習紀錄和複習設定會同步到這個帳號登入的每台裝置。</div>
       </div>
@@ -1579,7 +1579,7 @@ header{display:flex;flex-direction:column;gap:14px}
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
-    acct:$("acct"), acctLabel:$("acct-label"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
+    acct:$("acct"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
@@ -1793,7 +1793,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
     // 克漏字不分字表：字表按鈕收起來，只留「加強複習」
-    el.filters.hidden = state.mode === "cloze";        // 克漏字不分考試和單字集，整個區塊收起來
+    el.filters.hidden = state.mode === "cloze" && el.acct.hidden;   // 克漏字不分考試和單字集：只留第一排最右邊的帳號鈕（沒有帳號鈕就整個區塊收起來）
+    el.sets.hidden = state.mode === "cloze";
     el.parts.hidden = state.mode !== "cloze";          // 換成閱讀測驗的三個部分
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){ b.hidden = state.mode === "cloze"; });
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
@@ -2521,8 +2522,10 @@ header{display:flex;flex-direction:column;gap:14px}
     var u = account.ready ? (signedIn() ? account.user : null) : state.account;
     var nick = state.nick.v;                                // 自己設定的名字：右上角整個顯示（太長才截斷），沒設定就用 Google 名字的第一段
     el.acct.hidden = !(u || account.enabled);
-    el.acctLabel.textContent = u ? (nick ? (nick.length > 12 ? nick.slice(0, 12) + "…" : nick) : shortName(u)) : "登入";
-    el.acct.title = u ? u.email + "：點一下看帳號、改名字、登出" : "用 Google 帳號登入，學習紀錄就會在你的每台裝置之間同步";
+    var name = u ? (nick ? (nick.length > 12 ? nick.slice(0, 12) + "…" : nick) : shortName(u)) : "";
+    el.acct.setAttribute("aria-label", u ? "帳號：" + name : "登入");   // 鈕上只有頭像，名字放在提示裡
+    el.acct.title = u ? name + "（" + u.email + "）：點一下看帳號、改名字、登出" : "登入：用 Google 帳號登入，學習紀錄就會在你的每台裝置之間同步";
+    el.filters.hidden = state.mode === "cloze" && el.acct.hidden;   // 閱讀測驗時第一排只剩這顆鈕
     el.acctNick.placeholder = u ? (u.name || shortName(u)) : "";
     if(document.activeElement !== el.acctNick) el.acctNick.value = u ? (nick || u.name || shortName(u)) : "";
     el.acctEmail.textContent = u ? u.email : "";
