@@ -366,6 +366,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 滑過變色只給有滑鼠的裝置：手機點完後 hover 會黏在最後點的位置 */
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
 .choice:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.choice.kb{border-color:var(--ai);box-shadow:inset 0 0 0 1px var(--ai)}   /* 鍵盤 ↑↓ 選到的選項 */
 .choice .pos{color:var(--ink-faint)}
 .choice[data-state="right"]{background:var(--matcha-wash);color:var(--matcha-strong)}   /* 框線維持原本的顏色 */
 .choice[data-state="wrong"]{background:var(--shu-wash);color:var(--shu-strong)}
@@ -1003,6 +1004,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function applySnap(sn){
     state.current = sn.current; state.choices = sn.choices; state.picked = sn.picked; state.revealed = sn.revealed;
     state.showZh = false;
+    kbIdx = -1;
     render();
   }
   function clearHistory(){
@@ -1044,6 +1046,7 @@ header{display:flex;flex-direction:column;gap:14px}
     state.revealed = false;
     state.picked = null;
     state.showZh = false;
+    kbIdx = -1;
     state.choices = !state.current ? []
       : state.current.cloze ? state.current.opts.map(function(t){ return {w:t}; })   // 克漏字：照 A–D 原本的順序
       : makeChoices(state.current);
@@ -1330,7 +1333,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(el.choices.hidden) return;
     state.choices.forEach(function(c){
       var b = document.createElement("button");
-      b.className = "choice"; b.type = "button";
+      b.className = "choice" + (!state.revealed && state.choices.indexOf(c) === kbIdx ? " kb" : ""); b.type = "button";
       // 作答後只標 ✓（正確答案）和 ✗（選錯的），版面不變
       if(state.revealed){
         if(c.w === state.current.w) b.dataset.state = "right";
@@ -1447,7 +1450,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(histPos !== -1){ histPos = -1; liveSnap = null; }   // 正在看舊題目時，直接跳出來
     else if(state.current) pushPast();
     clearTimeout(quizTimer);
-    state.current = q; state.revealed = false; state.picked = null; state.showZh = false;
+    state.current = q; state.revealed = false; state.picked = null; state.showZh = false; kbIdx = -1;
     state.choices = q.opts.map(function(t){ return {w:t}; });
     render();
     window.scrollTo({top:0, behavior:"smooth"});
@@ -1546,6 +1549,19 @@ header{display:flex;flex-direction:column;gap:14px}
     if(!state.current) return;
     if(state.revealed) goNext(); else tapCard();
   }
+  /* 電腦鍵盤：↑↓ 在四個選項之間移動（框起來），Enter 作答；作答後 Enter＝下一題 */
+  var kbIdx = -1;                       // ↑↓ 選到的選項（-1＝還沒選）
+  function kbMove(step){
+    var n = state.choices.length;
+    if(!state.current || state.revealed || !n) return false;
+    kbIdx = kbIdx < 0 ? (step > 0 ? 0 : n - 1) : (kbIdx + step + n) % n;
+    Array.prototype.forEach.call(el.choices.children, function(b, i){ b.classList.toggle("kb", i === kbIdx); });
+    return true;
+  }
+  function keyEnter(){
+    if(state.current && !state.revealed && kbIdx >= 0 && state.choices[kbIdx]) pick(state.choices[kbIdx]);
+    else keyNext();
+  }
   el.card.addEventListener("click", tapCard);
   // 右邊的 >：直接換下一題（答錯後用它繼續；還沒作答時＝跳過，不計分）
   el.cardNext.addEventListener("click", function(e){
@@ -1593,7 +1609,7 @@ header{display:flex;flex-direction:column;gap:14px}
     goBack();
   });
   el.card.addEventListener("keydown", function(e){
-    if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); keyNext(); }
+    if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); keyEnter(); }
   });
 
   // 點音標：重播單字；點例句：唸整句。都不會換下一題
@@ -1794,8 +1810,10 @@ header{display:flex;flex-direction:column;gap:14px}
     if(e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
     if(tag === "INPUT" || tag === "TEXTAREA") return;
-    // 1–4 選答案，空白鍵 聽發音／下一題，→ 下一題
+    // 1–4 選答案，↑↓ 移動選項＋Enter 作答，空白鍵 聽發音／下一題，→ 下一題
     if(e.code === "Space"){ e.preventDefault(); keyNext(); }
+    else if((e.key === "ArrowDown" || e.key === "ArrowUp") && kbMove(e.key === "ArrowDown" ? 1 : -1)) e.preventDefault();
+    else if(e.key === "Enter" && (tag === "BODY" || (e.target.closest && e.target.closest("#choices")))){ e.preventDefault(); keyEnter(); }
     else if(e.key === "ArrowRight" && state.current){ e.preventDefault(); goNext(); }
     else if(e.key === "ArrowLeft"){ e.preventDefault(); goBack(); }
     else if(/^[1-4]$/.test(e.key) && state.choices[+e.key - 1]){ e.preventDefault(); pick(state.choices[+e.key - 1]); }
