@@ -364,6 +364,16 @@ header{display:flex;flex-direction:column;gap:14px}
   cursor:pointer;min-width:0;
 }
 .all-item:active{opacity:.5}
+/* 單字表每列最右邊的 X：平常很淡；按下去（這個字不用考）變紅、變明顯，再點一次取消 */
+.all-item .askip{
+  appearance:none;flex:none;margin-left:auto;align-self:center;
+  border:0;background:none;padding:.15em .35em;border-radius:4px;
+  font-family:var(--f-ui);font-size:.85rem;line-height:1;color:var(--rule-strong);cursor:pointer;
+  transition:color .12s;
+}
+@media (hover:hover){.all-item .askip:hover{color:var(--ink-soft)}}
+.all-item .askip[aria-pressed="true"]{color:var(--shu);font-weight:700}
+.all-item .askip:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 .all-item .an{font-size:.85rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;flex:none;margin-right:.1em}   /* 編號後面直接接單字，兩個清單的間距一樣 */
 .all-item .aw{font-family:var(--f-word);font-size:1.02rem;font-weight:600;flex:none}
 .all-item .az{font-size:.78rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -590,6 +600,7 @@ header{display:flex;flex-direction:column;gap:14px}
     weak:false,                                   // true＝加強複習：只練不熟過的字；false＝全部
     marks:{},                                     // 單字 -> {r:n,w:n,c:n}
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
+    skip:{},                                      // 單字表按了 X 的字：單字 -> 1，不出題（英→中、中→英、聽音、加強複習都不出），只存本機
     review:{toeic:{}, toefl:{}, ielts:{}, cefr:{}},        // 每個考試各自的加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}，只存本機
     right:0, wrong:0,
     rightBase:0, wrongBase:0,                     // 把「測驗結果」歸零當下的 right／wrong
@@ -614,6 +625,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(typeof d.weak === "boolean") state.weak = d.weak;
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
+        if(d.skip && typeof d.skip === "object") state.skip = d.skip;
         if(d.review && typeof d.review === "object"){
           ["toeic","toefl","ielts","cefr"].forEach(function(x){ if(d.review[x] && typeof d.review[x] === "object") state.review[x] = d.review[x]; });
         }else{
@@ -638,7 +650,7 @@ header{display:flex;flex-direction:column;gap:14px}
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets,
         sound:state.sound, examples:state.examples, weak:state.weak,
-        marks:state.marks, clozeMarks:state.clozeMarks, review:state.review,
+        marks:state.marks, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         right:state.right, wrong:state.wrong, rightBase:state.rightBase, wrongBase:state.wrongBase
       }));
     }catch(e){}
@@ -829,7 +841,7 @@ header{display:flex;flex-direction:column;gap:14px}
       state.queue = shuffle((qs.length ? qs : CLOZE).slice());
       return;
     }
-    var cards = state.weak ? weakWords() : listWords();
+    var cards = (state.weak ? weakWords() : listWords()).filter(function(c){ return !state.skip[c.w]; });   // 單字表按了 X 的不出題
     state.reviewing = false;
     if(!state.weak){
       var fresh = cards.filter(function(c){ return !isKnown(c.w); });
@@ -1358,11 +1370,19 @@ header{display:flex;flex-direction:column;gap:14px}
       var n = document.createElement("span"); n.className = "an"; n.textContent = (i + 1) + ".";
       var w = document.createElement("span"); w.className = "aw"; w.textContent = c.w;
       var z = document.createElement("span"); z.className = "az"; z.textContent = c.zh;
-      li.appendChild(n); li.appendChild(w); li.appendChild(z);
+      var x = document.createElement("button"); x.className = "askip"; x.type = "button"; x.textContent = "✕";
+      setSkipBtn(x, c.w);
+      li.appendChild(n); li.appendChild(w); li.appendChild(z); li.appendChild(x);
       frag.appendChild(li);
     });
     el.allList.innerHTML = "";
     el.allList.appendChild(frag);
+  }
+  function setSkipBtn(x, w){
+    var on = !!state.skip[w];
+    x.setAttribute("aria-pressed", on ? "true" : "false");
+    x.title = on ? "這個字不考：再點一次取消" : "點一下：這個字不用考";
+    x.setAttribute("aria-label", (on ? "取消不考 " : "不用考 ") + w);
   }
 
   function render(){
@@ -1537,6 +1557,18 @@ header{display:flex;flex-direction:column;gap:14px}
   el.allList.addEventListener("click", function(e){
     var li = e.target.closest && e.target.closest(".all-item");
     if(!li) return;
+    var x = e.target.closest(".askip");
+    if(x){                                      // 右邊的 X：這個字不用考／取消，不發音
+      var w = li.dataset.word;
+      if(state.skip[w]) delete state.skip[w];
+      else{
+        state.skip[w] = 1;
+        state.queue = state.queue.filter(function(c){ return c.w !== w; });   // 已經排好的牌裡也拿掉（正在考的這張不動）
+      }
+      save();
+      setSkipBtn(x, w);
+      return;
+    }
     if(li.dataset.qid){                         // 題目表的列：跳到那一題
       var q = CLOZE.filter(function(x){ return x.id === li.dataset.qid; })[0];
       if(q) jumpToCloze(q);
