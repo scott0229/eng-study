@@ -118,19 +118,20 @@ header{display:flex;flex-direction:column;gap:14px}
 .soundbtn[aria-pressed="false"] .slash{display:inline}
 /* 設定：答錯的字隔幾題再出（10／20／30），樣式跟旁邊的「發音」一樣是圓角膠囊 */
 .againbox{
-  display:inline-flex;align-items:center;gap:2px;
+  display:inline-flex;align-items:center;
   border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);
-  color:var(--ink-soft);font-size:.8rem;padding:.2em .4em .2em 1em;
+  color:var(--ink-soft);font-size:.8rem;padding:.3em .4em .3em 1em;
 }
 .againbox .againlbl{white-space:nowrap}
 .againbox .againlbl:last-child{padding-right:.6em}
-.againbox button{
-  appearance:none;border:0;background:none;border-radius:999px;cursor:pointer;
-  font-family:inherit;font-size:inherit;color:var(--ink-soft);font-variant-numeric:tabular-nums;
-  padding:.25em .6em;transition:color .12s,background .12s;
+/* 題數用下拉選單（10／20／30），比三個按鈕窄 */
+.againbox select{
+  border:0;border-radius:6px;background:var(--ai-wash);color:var(--ai);
+  font-family:inherit;font-size:inherit;font-weight:600;font-variant-numeric:tabular-nums;
+  padding:.2em .2em .2em .4em;margin:0 .35em;cursor:pointer;
 }
-@media (hover:hover){.againbox button:hover{color:var(--ink)}}
-.againbox button[aria-pressed="true"]{background:var(--ai-wash);color:var(--ai);font-weight:600}
+.againbox select option{background:var(--card);color:var(--ink)}
+.againbox select:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 #reset-count{margin-top:6px}
 .count-val{color:var(--ink);font-variant-numeric:tabular-nums}
 /* 測驗結果：✗ 答錯 / ✓ 答對 */
@@ -450,9 +451,11 @@ header{display:flex;flex-direction:column;gap:14px}
       </button>
       <div class="againbox" role="group" aria-label="答錯的字隔幾題再出" title="答錯的字隔幾題再出一次；那次答對，再隔兩倍的題數出一次">
         <span class="againlbl">答錯隔</span>
-        <button type="button" data-again="10" aria-pressed="true">10</button>
-        <button type="button" data-again="20" aria-pressed="false">20</button>
-        <button type="button" data-again="30" aria-pressed="false">30</button>
+        <select id="again" aria-label="答錯的字隔幾題再出">
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="30">30</option>
+        </select>
         <span class="againlbl">題再出</span>
       </div>
     </div>
@@ -1089,7 +1092,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"),
+    gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), again:$("again"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val")
@@ -1295,9 +1298,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.allSection.hidden = state.mode === "cloze" && !CLOZE.length;   // 克漏字：這一區換成題目表（列出全部題目），沒有題目就收起來
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
-    Array.prototype.forEach.call(document.querySelectorAll("[data-again]"), function(b){
-      b.setAttribute("aria-pressed", Number(b.dataset.again) === state.again ? "true" : "false");
-    });
+    el.again.value = String(state.again);
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
     var nW = state.wrong - state.wrongBase, nR = state.right - state.rightBase;
     el.countWrong.textContent = nW;
@@ -1683,9 +1684,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.gear.setAttribute("aria-expanded", open ? "true" : "false");
   });
   el.examples.addEventListener("click", function(){ state.examples = !state.examples; save(); render(); });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-again]"), function(b){
-    b.addEventListener("click", function(){ state.again = Number(b.dataset.again); save(); render(); });
-  });
+  el.again.addEventListener("change", function(){ state.again = Number(el.again.value) || 10; save(); });
   el.sound.addEventListener("click", function(){
     state.sound = !state.sound;
     save(); render();
