@@ -1777,13 +1777,19 @@ header{display:flex;flex-direction:column;gap:14px}
 
   function renderTop(){
     // 考試：選的單字集剛好等於這個考試的組合才算按下
+    var cloze = state.mode === "cloze";
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
-      var on = state.exam === b.dataset.exam;
+      // 閱讀測驗只有多益的題目：多益亮起來、其他考試變灰按不下去（使用者 2026-12-07 指定）；
+      // 只是顯示，不改 state.exam，切回單字模式時回到原本選的考試
+      var on = cloze ? b.dataset.exam === "toeic" : state.exam === b.dataset.exam;
       b.setAttribute("aria-pressed", on ? "true" : "false");   // 加強複習跟著考試走，所以一直標出目前的考試
-      // 目前的考試後面寫第二排選了幾個字（重複的只算一次，跟單字表的總數一樣）；其他考試不寫（使用者 2026-12-07 指定）
+      if(b.dataset.t0 === undefined) b.dataset.t0 = b.title;
+      b.disabled = cloze && !on;
+      b.title = b.disabled ? "閱讀測驗只有多益的題目" : b.dataset.t0;
+      // 目前的考試後面寫第二排選了幾個字（重複的只算一次，跟單字表的總數一樣）；其他考試不寫（使用者 2026-12-07 指定）；閱讀測驗不寫
       var cnt = b.querySelector(".cnt");
       if(!cnt){ cnt = document.createElement("span"); cnt.className = "cnt"; b.appendChild(cnt); }
-      cnt.textContent = on && LISTS.ngsl.length ? fmt(listWords().length) : "";
+      cnt.textContent = on && !cloze && LISTS.ngsl.length ? fmt(listWords().length) : "";
       cnt.hidden = !cnt.textContent;
     });
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
@@ -1792,11 +1798,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
-    // 克漏字不分字表：字表按鈕收起來，只留「加強複習」
-    el.filters.hidden = state.mode === "cloze" && el.acct.hidden;   // 克漏字不分考試和單字集：只留第一排最右邊的帳號鈕（沒有帳號鈕就整個區塊收起來）
-    el.sets.hidden = state.mode === "cloze";
+    el.sets.hidden = cloze;                            // 閱讀測驗不分分數段：第二排收起來（第一排照樣顯示，見上面）
     el.parts.hidden = state.mode !== "cloze";          // 換成閱讀測驗的三個部分
-    Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){ b.hidden = state.mode === "cloze"; });
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
       b.hidden = state.mode === "cloze" || b.dataset.group !== EXAM_GROUP[state.exam];
     });
@@ -2417,6 +2420,7 @@ header{display:flex;flex-direction:column;gap:14px}
   Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
     b.addEventListener("click", function(){
       // 點目前的考試：分數段那一排收合／打開，不動選了哪些分數段
+      if(state.mode === "cloze") return;                     // 閱讀測驗：第一排只是標出多益，按了不做事
       if(b.dataset.exam === state.exam){ el.sets.classList.toggle("folded"); return; }
       el.sets.classList.remove("folded");                    // 換考試一定把分數段那一排打開
       var ex = b.dataset.exam;
@@ -2525,7 +2529,6 @@ header{display:flex;flex-direction:column;gap:14px}
     var name = u ? (nick ? (nick.length > 12 ? nick.slice(0, 12) + "…" : nick) : shortName(u)) : "";
     el.acct.setAttribute("aria-label", u ? "帳號：" + name : "登入");   // 鈕上只有頭像，名字放在提示裡
     el.acct.title = u ? name + "（" + u.email + "）：點一下看帳號、改名字、登出" : "登入：用 Google 帳號登入，學習紀錄就會在你的每台裝置之間同步";
-    el.filters.hidden = state.mode === "cloze" && el.acct.hidden;   // 閱讀測驗時第一排只剩這顆鈕
     el.acctNick.placeholder = u ? (u.name || shortName(u)) : "";
     if(document.activeElement !== el.acctNick) el.acctNick.value = u ? (nick || u.name || shortName(u)) : "";
     el.acctEmail.textContent = u ? u.email : "";
