@@ -134,7 +134,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .againbox:focus{outline:none}
 .againbox:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 複習頻率的對話框（外框、X、「離開」沿用正確率對話框的樣式）：兩組選項，中間一條線隔開 */
-.rfdlg{width:340px;padding-top:18px}   /* 沒有標題：第一行「剛答錯的字」直接跟右上角的 X 同一排 */
+.lvstats.rfdlg{width:340px;padding-top:26px;padding-bottom:22px}   /* 沒有標題：上下多留一點，差不多寬；右上角的 X 留在原本的角落（使用者指定不要跟著往下）。
+                                                  要寫 .lvstats.rfdlg：只寫 .rfdlg 會被後面 .lvstats 的 padding 蓋掉 */
 .rfdlg .rfsec:first-of-type .rfh{padding-right:2rem}
 .rfsec{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
 .rfsec + .rfsec{border-top:1px solid var(--rule);padding-top:14px}
@@ -150,7 +151,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .rfopt[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:600}
 .rfopt:focus{outline:none}
 .rfopt:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
-.rfn{font-size:.8rem;line-height:1.5}
 /* 保留率的對照表：85%／90%／95% 各一列，目前選的那一列用藍色 */
 .rftable{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums;margin-top:2px}
 .rftable th{font-weight:500;text-align:left;vertical-align:bottom;padding:.3em .5em .4em;border-bottom:1px solid var(--rule-strong)}
@@ -566,7 +566,6 @@ header{display:flex;flex-direction:column;gap:14px}
           <thead><tr><th>目標保留率</th><th>答對間隔</th><th>30 天新字</th></tr></thead>
           <tbody id="rf-tbody"></tbody>
         </table>
-        <div class="rfn">新字數是模擬：從零開始，每天答 100 題、答對九成</div>
       </div>
       <div class="lvbtns">
         <button class="lvreset lvclose" id="rf-close" type="button">離開</button>
