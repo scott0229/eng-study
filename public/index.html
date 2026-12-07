@@ -419,6 +419,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .wlist .astars{display:inline-flex;gap:2px;align-self:center;flex:none;color:var(--ink-icon);font-size:calc(.8rem - 2px)}
 .wlist .astars svg{display:block}
 .weak-empty{margin:0;font-size:calc(.8rem + 1px);color:var(--ink-faint)}
+/* 標題下面第二行的說明（清單有東西時才顯示）：點擊發音，長按刪除 */
+.weak-hint{margin:-4px 0 0;font-size:calc(.8rem + 1px);color:var(--ink-faint)}
 /* 加強複習標題列的「刪除」：整個清單刪除 */
 .weak-clear{
   appearance:none;margin-left:auto;align-self:center;
@@ -643,6 +645,7 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="weak-clear" id="weak-clear" type="button" hidden title="把這個清單的字全部刪除">刪除</button>
       <button class="setchip weakchip" data-preset="weak" type="button" aria-pressed="false" title="只練這個考試的「加強複習」清單，再點一次回到單字集">加強複習</button>
     </div>
+    <p class="weak-hint" id="weak-hint" hidden>點擊發音，長按刪除</p>
     <ol class="all-list" id="weak-list"></ol>
     <p class="weak-empty" id="weak-empty" hidden>還沒有不熟的字。選錯的字會記在這裡。</p>
   </section>
@@ -1204,7 +1207,7 @@ header{display:flex;flex-direction:column;gap:14px}
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), again:$("again"), againVal:$("again-val"),
-    weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
+    weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
   };
@@ -1444,6 +1447,7 @@ header{display:flex;flex-direction:column;gap:14px}
     // 標題跟單字表一樣寫出字表和字數：加強複習（全部 4 字）
     el.weakTitle.textContent = "加強複習" + (list.length ? "（" + fmt(list.length) + " 字）" : "");   // 只寫字數，不寫考試名稱
     el.weakEmpty.hidden = list.length > 0;
+    el.weakHint.hidden = !list.length; el.weakHint.textContent = "點擊發音，長按刪除";
     el.weakClear.hidden = !list.length;
     el.weakList.hidden = !list.length;
     var frag = document.createDocumentFragment();
@@ -1480,6 +1484,7 @@ header{display:flex;flex-direction:column;gap:14px}
     list.sort(function(a,b){ return (b.t - a.t) || (b.w - a.w) || (a.r - b.r) || (a.i - b.i); });
     el.weakTitle.textContent = "加強複習" + (list.length ? "（" + list.length + " 題）" : "");
     el.weakEmpty.hidden = list.length > 0;
+    el.weakHint.hidden = !list.length; el.weakHint.textContent = "點擊練這題，長按刪除";   // 閱讀測驗點一列是跳到那一題，不是發音
     el.weakClear.hidden = el.weakList.hidden = !list.length;
     var frag = document.createDocumentFragment();
     list.forEach(function(it, i){
