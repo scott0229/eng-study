@@ -1766,8 +1766,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.countRate.hidden = !(nW + nR);                 // 還沒作答時不顯示「N 題・M 個單字・正確率」
     if(nW + nR){
       el.countUniq.textContent = Object.keys(state.seen[state.mode] || {}).length;   // 不重複的單字（題目），跟統計面板標題的數字一樣
-      el.countUniqPre.textContent = state.mode === "cloze" ? "不重複 " : "";
-      el.countUniqPost.textContent = state.mode === "cloze" ? " 題" : " 個單字";
+      el.countUniqPre.textContent = state.mode === "cloze" ? "不重複 " : "單字數 ";   // 「單字數 7」（使用者 2026-12-07 指定）；閱讀測驗是「不重複 N 題」
+      el.countUniqPost.textContent = state.mode === "cloze" ? " 題" : "";
       el.countRateVal.textContent = Math.round(nR / (nW + nR) * 100) + "%";
     }
     fitCount();
