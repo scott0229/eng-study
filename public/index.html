@@ -1635,7 +1635,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.mode === "zh" && !state.revealed) return;
     speak(state.current.w, true);
   }
-  // 鍵盤：空白鍵／Enter 作答前是聽發音，作答後是下一題
+  // 鍵盤的 Enter（沒有用 ↑↓ 選到選項時）：作答前是聽發音，作答後是下一題。空白鍵不走這裡，它一律是聽發音
   function keyNext(){
     if(!state.current) return;
     if(state.revealed) goNext(); else tapCard();
@@ -1965,14 +1965,14 @@ header{display:flex;flex-direction:column;gap:14px}
     if(e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    // 1–4 選答案，↑↓ 移動選項＋Enter（或 →）作答，空白鍵 聽發音／下一題，→ 下一題，Esc＝按愛心
+    // 1–4 選答案，↑↓ 移動選項＋Enter（或 →）作答，空白鍵＝聽發音（作答前後都是，不會換題），→ 下一題，Esc＝按愛心
     if(e.key === "Escape"){
       if(el.lvStats.open || !state.current) return;      // 正確率對話框開著時，Esc 是關對話框
       e.preventDefault();
       el.cardHeart.click();                               // 跟點愛心一樣：加進／移出加強複習，還沒作答就公佈答案
       return;
     }
-    if(e.code === "Space"){ e.preventDefault(); keyNext(); }
+    if(e.code === "Space"){ e.preventDefault(); tapCard(); }   // 跟點卡片一樣：唸這個字（中→英作答前不唸，閱讀測驗沒有發音）
     else if((e.key === "ArrowDown" || e.key === "ArrowUp") && kbMove(e.key === "ArrowDown" ? 1 : -1)) e.preventDefault();
     else if(e.key === "Enter" && (tag === "BODY" || (e.target.closest && e.target.closest("#choices")))){ e.preventDefault(); keyEnter(); }
     else if(e.key === "ArrowRight" && state.current){   // →：用 ↑↓ 選到選項時＝作答（跟 Enter 一樣），不然＝下一題
