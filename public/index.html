@@ -138,7 +138,9 @@ header{display:flex;flex-direction:column;gap:14px}
                                                   要寫 .lvstats.rfdlg：只寫 .rfdlg 會被後面 .lvstats 的 padding 蓋掉 */
 .rfdlg .rfsec:first-of-type .rfh{padding-right:2rem}
 .rfdlg .rfsec:last-of-type{padding-bottom:0}   /* 表格和「離開」之間、「離開」下面都不要留太多（使用者 2026-12-07） */
-.rfdlg .lvbtns{margin-top:4px}   /* 表格到「離開」：8px（flex gap）＋4px */
+.rfdlg .lvbtns{margin-top:4px}
+#acctdlg .lvbtns{margin-top:14px}
+#acct-email{margin-top:0;overflow-wrap:anywhere}   /* 表格到「離開」：8px（flex gap）＋4px */
 .rfsec{display:flex;flex-direction:column;gap:6px;padding-bottom:6px}
 .rfsec + .rfsec{border-top:1px solid var(--rule);padding-top:14px}
 .rfh{color:var(--ink);font-weight:600}
@@ -544,7 +546,25 @@ header{display:flex;flex-direction:column;gap:14px}
         <span class="againlbl">複習</span>
         <span class="againval" id="again-val">10・90%</span>
       </button>
+      <!-- 帳號：沒登入是「登入」，按了轉到 Google 的登入畫面；登入後顯示名字，按了跳出帳號對話框（可以登出）。
+           還不知道網站有沒有登入功能、這台裝置也沒有記得的帳號時先不顯示（見 renderAccount） -->
+      <button class="soundbtn" id="acct" type="button" hidden>登入</button>
     </div>
+    <!-- 帳號對話框：這台裝置現在登入的是誰、登出。樣式跟複習頻率的對話框一樣 -->
+    <dialog class="lvstats rfdlg" id="acctdlg" aria-label="帳號" tabindex="-1">
+      <button class="lvx" id="acct-x" type="button" title="關閉" aria-label="關閉">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="rfsec">
+        <div class="rfh" id="acct-name"></div>
+        <div class="rfd" id="acct-email"></div>
+        <div class="rfd">單字的學習紀錄和複習設定會同步到這個帳號登入的每台裝置。</div>
+      </div>
+      <div class="lvbtns">
+        <button class="lvreset" id="acct-out" type="button">登出</button>
+        <button class="lvreset lvclose" id="acct-close" type="button">離開</button>
+      </div>
+    </dialog>
     <!-- 複習頻率的對話框：兩個設定，點了馬上生效。樣式跟正確率的對話框一樣 -->
     <dialog class="lvstats rfdlg" id="rfdlg" aria-label="複習頻率" tabindex="-1">
       <button class="lvx" id="rf-x" type="button" title="關閉" aria-label="關閉">
@@ -788,7 +808,11 @@ header{display:flex;flex-direction:column;gap:14px}
     retention:0.9,                                // 目標記憶保留率（FSRS）：0.85／0.9／0.95，預設 90%（使用者 2026-12-07 指定），只存本機
     weak:false,                                   // true＝加強複習：只練不熟過的字；false＝全部
     marks:{},                                     // 單字 -> {r:n,w:n,c:n}
-    fsrs:{},                                      // 單字 -> [S, D, 上次作答時間（秒）(, 起始狀態的到期日)]，FSRS 的記憶狀態，只存本機
+    fsrs:{},                                      // 單字 -> [S, D, 上次作答時間（秒）(, 起始狀態的到期日)]，FSRS 的記憶狀態；登入後跟著帳號同步
+    /* 帳號（見「帳號」那一段）。這一份紀錄是誰的：owner＝帳號的代號，null＝沒登入時練的。
+       account＝上次問到的 {id,name,email}，還沒問到伺服器（或離線）時先照它顯示。
+       dirty＝改過、還沒送上去的單字；prefsT＝複習設定最後一次改的時間（毫秒），prefsDirty＝改了還沒送 */
+    owner:null, account:null, dirty:{}, prefsT:0, prefsDirty:false,
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
     skip:{},                                      // 單字表按了 X 的字：單字 -> 1，不出題（英→中、中→英、聽音、加強複習都不出），只存本機
     review:{toeic:{}, toefl:{}, ielts:{}, cefr:{}},        // 每個考試各自的加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}，只存本機
@@ -824,6 +848,12 @@ header{display:flex;flex-direction:column;gap:14px}
         // 存在 retention2。第一版存在 retention，但那是還沒選過就自動存下的預設值 95%；預設改成 90% 之後不沿用，大家都從 90% 開始
         if(RETENTIONS.indexOf(d.retention2) !== -1) state.retention = d.retention2;
         if(typeof d.weak === "boolean") state.weak = d.weak;
+        if(typeof d.owner === "string" && d.owner) state.owner = d.owner;
+        if(state.owner && d.account && typeof d.account === "object" && d.account.id === state.owner){
+          state.account = {id:state.owner, name:String(d.account.name || ""), email:String(d.account.email || "")};
+        }
+        if(Array.isArray(d.dirty)) d.dirty.forEach(function(w){ if(typeof w === "string") state.dirty[w] = 1; });
+        state.prefsT = num(d.prefsT); state.prefsDirty = !!d.prefsDirty;
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         var fixed = false;
         if(d.fsrs && typeof d.fsrs === "object"){
@@ -873,7 +903,8 @@ header{display:flex;flex-direction:column;gap:14px}
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
         sound:state.sound, examples:state.examples, again:state.again, retention2:state.retention, weak:state.weak,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
-        modeStats:state.modeStats
+        modeStats:state.modeStats,
+        owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty
       }));
     }catch(e){}
   }
@@ -957,6 +988,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var n = fsrsNext(null, 0, known ? 3 : 1);
       var due = known ? today + 1 + Math.floor(Math.random() * SEED_SPREAD) : today;
       state.fsrs[w] = [n[0], Math.round(n[1] * 1000) / 1000, Math.round((known ? now : now - DAY_MS) / 1000), due];
+      state.dirty[w] = 1;                         // 起始狀態也送上去：每台裝置用同一個到期日
       changed = true;
     });
     return changed;
@@ -1411,6 +1443,7 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     state.marks[k] = m;
     fsrsAnswer(k, ok);                          // FSRS：更新這個字的記憶狀態，決定下次哪一天到期
+    state.dirty[k] = 1;                         // 這個字改過了：登入的話等一下送上去
     state.last = k;
     save();
     scheduleSync();
@@ -1426,6 +1459,7 @@ header{display:flex;flex-direction:column;gap:14px}
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
+    acct:$("acct"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctName:$("acct-name"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countTotal:$("count-total"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
@@ -2173,6 +2207,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var b = e.target.closest && e.target.closest(".rfopt");
     if(!b) return;
     state.again = Number(b.dataset.v) || 10;
+    prefsChanged();
     save(); renderFreq();
   });
   el.rfRet.addEventListener("click", function(e){
@@ -2180,10 +2215,12 @@ header{display:flex;flex-direction:column;gap:14px}
     var v = b ? Number(b.dataset.v) : 0;
     if(RETENTIONS.indexOf(v) === -1 || v === state.retention) return;
     state.retention = v;
+    prefsChanged();
     save();
     rebuildQueue();                                       // 到期的字變了：後面的牌重新排（畫面上這一題不動）
     renderFreq();
   });
+  function prefsChanged(){ state.prefsT = Date.now(); state.prefsDirty = true; scheduleSync(); }   // 複習設定跟著帳號同步：後改的贏
   el.sound.addEventListener("click", function(){
     state.sound = !state.sound;
     save(); render();
@@ -2249,7 +2286,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    if(el.rfDlg.open) return;                             // 複習頻率的對話框開著：按鍵留給對話框（Esc 關掉、空白鍵按按鈕），不要動到後面的字卡
+    if(el.rfDlg.open || el.acctDlg.open) return;                             // 複習頻率的對話框開著：按鍵留給對話框（Esc 關掉、空白鍵按按鈕），不要動到後面的字卡
     // 1–4 選答案，↑↓ 移動選項＋Enter（或 →）作答，空白鍵＝聽發音（作答前後都是，不會換題），→ 下一題，Esc＝按愛心
     if(e.key === "Escape"){
       if(el.lvStats.open || !state.current) return;      // 正確率對話框開著時，Esc 是關對話框
@@ -2269,26 +2306,160 @@ header{display:flex;flex-direction:column;gap:14px}
     else if(/^[1-4]$/.test(e.key) && state.choices[+e.key - 1]){ e.preventDefault(); pick(state.choices[+e.key - 1]); }
   });
 
-  /* ---------- 存到 D1（自動同步） ----------
-     每個字的答對次數（r）送到 /api/progress，跟 D1 裡的共用紀錄合併後拿回來，所以電腦和手機看到同一份。
-     答錯次數（w、c，也就是加強複習）和測驗結果（✗／✓ 總數）只存在這台裝置，不送到 D1（使用者 2026-12-03／12-04 指定）。
-     字表、模式、發音這些設定也只存在各裝置。
-     合併規則：每個字的答對次數取較大的數字，所以合併不會讓紀錄變少。
-     連不上時照常練習，下次連上自動合併。 */
+  /* ---------- 帳號 ----------
+     用 Google 帳號登入（/api/auth/start → Google → /api/auth/callback，整頁跳轉；見 src/worker.js）。每個帳號一份紀錄，各自同步。
+     沒登入也能練習，紀錄只留在這台裝置，不同步。
+     這台裝置上可以放好幾份紀錄，同一台電腦兩個人輪流用也不會混在一起：
+       localStorage 的 KEY 是「現在用的這一份」，裡面的 owner 記著它是哪個帳號的（null＝沒登入時練的）；
+       換人登入或登出時，把現在這一份收到 KEY:<帳號代號>（沒登入的收到 KEY:guest），再把要用的那一份拿出來，然後重新整理。
+       所以只存本機的東西（加強複習清單、✗／✓ 統計、閱讀測驗的紀錄）也是各人各一份。
+     第一次登入時，這台裝置上已經有沒登入時練的紀錄：問要不要併入這個帳號。併入就整份歸給這個帳號；
+       不併入就把它收到 guest，登出後還看得到。 */
+  var account = {enabled:false, user:null, ready:false};   // enabled＝網站有沒有設定登入；user＝伺服器說現在登入的是誰；ready＝問到了沒
+  function signedIn(){ return !!(account.user && account.user.id === state.owner); }
+  function hasProgress(){
+    return Object.keys(state.marks).length > 0 || Object.keys(state.fsrs).length > 0 || Object.keys(state.clozeMarks).length > 0;
+  }
+  // 名字太長只留第一段（Scott Lee → Scott），沒有名字就用 email @ 前面那一段
+  function shortName(u){
+    var n = String(u.name || "").trim().split(/\s+/)[0] || String(u.email || "").split("@")[0] || "帳號";
+    return n.length > 12 ? n.slice(0, 12) + "…" : n;
+  }
+  function renderAccount(){
+    // 還沒問到伺服器（剛打開、或離線）：照上次記得的顯示
+    var u = account.ready ? (signedIn() ? account.user : null) : state.account;
+    el.acct.hidden = !(u || account.enabled);
+    el.acct.textContent = u ? shortName(u) : "登入";
+    el.acct.title = u ? u.email + "：點一下看帳號、登出" : "用 Google 帳號登入，學習紀錄就會在你的每台裝置之間同步";
+    el.acctName.textContent = u ? (u.name || shortName(u)) : "";
+    el.acctEmail.textContent = u ? u.email : "";
+  }
+  // 現在用的這一份收起來（先存檔，裡面有還沒送出去的修改，下次拿出來會接著送）
+  function stashBlob(owner){
+    save();
+    try{ localStorage.setItem(KEY + ":" + (owner || "guest"), localStorage.getItem(KEY)); }catch(e){}
+  }
+  // 把另一份拿出來當現在用的（沒有就開一份新的，只帶著這台裝置的考試、模式、發音這些設定），然後重新整理
+  function switchBlob(owner, user){
+    var blob = null;
+    try{ blob = JSON.parse(localStorage.getItem(KEY + ":" + (owner || "guest")) || "null"); }catch(e){}
+    if(!blob || typeof blob !== "object"){
+      blob = {mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets, sound:state.sound, examples:state.examples};
+    }
+    blob.owner = owner || null;
+    blob.account = user || null;
+    try{
+      localStorage.setItem(KEY, JSON.stringify(blob));
+      localStorage.removeItem(KEY + ":" + (owner || "guest"));
+      localStorage.removeItem(HKEY);                       // 「上一題」的紀錄是前一個人的
+    }catch(e){}
+    location.reload();
+  }
+  // 伺服器說現在登入的是 user，但這一份紀錄不是他的
+  function adoptAccount(user){
+    var mine = null;                                       // 這個帳號以前在這台裝置上留下來的那一份（登出時收起來的）
+    try{ mine = localStorage.getItem(KEY + ":" + user.id); }catch(e){}
+    if(state.owner === null && !mine && (!hasProgress() || confirm(
+        "這台裝置上已經有練習紀錄。\n\n要把這些紀錄併入 " + user.email + " 的帳號嗎？\n\n" +
+        "「確定」：併入這個帳號，之後會同步到你登入的每台裝置。\n" +
+        "「取消」：不併入。這些紀錄留在這台裝置的「未登入」底下，登出後還在。"))){
+      state.owner = user.id; state.account = user;
+      save(); renderAccount();
+      syncNow(true);
+      return;
+    }
+    stashBlob(state.owner);
+    switchBlob(user.id, user);
+  }
+  function checkAccount(){
+    if(typeof fetch !== "function") return;
+    fetch("/api/me", {cache:"no-store"}).then(function(res){
+      return res.ok ? res.json() : null;
+    }).then(function(d){
+      if(!d) return;
+      account.enabled = !!d.login; account.user = d.user && d.user.id ? d.user : null; account.ready = true;
+      if(account.user && account.user.id !== state.owner){ adoptAccount(account.user); return; }
+      if(account.user){ state.account = account.user; save(); }
+      renderAccount();
+      syncNow(true);
+    }).catch(function(){ /* 連不上：照常練習，等連上再說 */ });
+  }
+  function signOut(){
+    fetch("/api/auth/logout", {method:"POST"}).then(function(res){
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      stashBlob(state.owner);                              // 這個帳號在這台裝置上的那一份收起來，下次登入再拿出來
+      switchBlob(null, null);                              // 換回沒登入時的那一份
+    }).catch(function(){ alert("登出沒有成功，請確認網路後再試一次。"); });
+  }
+  function showAcct(open){
+    if(open){
+      renderAccount();
+      if(!el.acctDlg.open){
+        if(el.acctDlg.showModal) el.acctDlg.showModal(); else el.acctDlg.setAttribute("open", "");
+        el.acctDlg.focus();
+      }
+    }else if(el.acctDlg.open){
+      if(el.acctDlg.close) el.acctDlg.close(); else el.acctDlg.removeAttribute("open");
+    }
+  }
+  el.acct.addEventListener("click", function(){
+    if(account.ready ? signedIn() : !!state.account) showAcct(true);
+    else location.href = "/api/auth/start";                // 整頁轉到 Google 登入，登入完會回到首頁
+  });
+  el.acctDlg.addEventListener("click", function(e){       // 點對話框外面的暗色區域：關掉
+    if(e.target === el.acctDlg){
+      var r = el.acctDlg.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showAcct(false);
+    }
+  });
+  el.acctClose.addEventListener("click", function(){ showAcct(false); });
+  el.acctX.addEventListener("click", function(){ showAcct(false); });
+  el.acctOut.addEventListener("click", function(){ showAcct(false); signOut(); });
+  // 從 Google 回來但沒登入成功（/?login=failed）：說一聲，把網址清乾淨。自己按取消的（login=cancelled）不用說
+  (function(){
+    var m = /[?&]login=(\w+)/.exec(location.search);
+    if(!m) return;
+    try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    if(m[1] === "failed") setTimeout(function(){ alert("Google 登入沒有成功，請再試一次。"); }, 0);
+  })();
+
+  /* ---------- 存到 D1（登入後自動同步） ----------
+     登入後，這個帳號的紀錄存在 D1，跟它登入的每台裝置合併（沒登入就不送，紀錄只留在這台裝置）：
+       每個字的答對次數（marks 的 r）、FSRS 記憶狀態（fsrs）、複習頻率的兩個設定（prefs）。
+     答錯次數（w、c，也就是加強複習）、測驗結果（✗／✓ 總數）和閱讀測驗的紀錄只存在這台裝置，不送到 D1（使用者 2026-12-03／12-04 指定）。
+     考試、單字集、模式、發音這些設定也只存在各裝置。
+     怎麼送：作答後只送改過的字（state.dirty），伺服器回 {ok:true}；
+       打開網頁、回到網頁、網路恢復時「拉」一次（pull）：伺服器回整份紀錄，跟這台的合併，這台比較新或伺服器沒有的再送上去。
+     合併規則跟 src/worker.js 一樣：答對次數取較大的；FSRS 真的答過的贏過起始狀態、兩邊都答過就上次作答比較晚的贏、
+       兩邊都是起始狀態用伺服器的（每台裝置的到期日才會一樣）；複習設定後改的贏。
+     連不上時照常練習，改過的字記在 dirty（存在 localStorage），下次連上再送。 */
   function num(x){ x = Number(x); return isFinite(x) && x > 0 ? Math.floor(x) : 0; }
 
-  // 只送答對次數：{"invoice":{"r":2}}
-  function rightOnly(){
-    var out = {};
-    Object.keys(state.marks).forEach(function(k){
-      var r = num(state.marks[k] && state.marks[k].r);
-      if(r) out[k] = {r:r};
-    });
+  // 還沒送成功的字：等著送的＋正在送的（存檔用；正在送的那批如果沒送成會放回 dirty）
+  function dirtyWords(){
+    var out = Object.keys(state.dirty);
+    if(sync && sync.sending) Object.keys(sync.sending).forEach(function(w){ if(!state.dirty[w]) out.push(w); });
     return out;
   }
-
+  function validFsrs(x){
+    return Array.isArray(x) && (x.length === 3 || x.length === 4) && x[0] >= FSRS_S_MIN && x[1] >= 1 && x[1] <= 10 && isFinite(x[2]) && (x.length === 3 || isFinite(x[3]));
+  }
+  function sameFsrs(a, b){
+    return !!a && !!b && a.length === b.length && a[0] === b[0] && a[1] === b[1] && a[2] === b[2] && a[3] === b[3];
+  }
+  // a＝這台的、b＝帳號裡的：回傳要留哪一個
+  function pickFsrs(a, b){
+    if(!a) return b;
+    var aSeed = a.length > 3, bSeed = b.length > 3;
+    if(aSeed !== bSeed) return aSeed ? b : a;              // 真的答過的贏過起始狀態
+    if(aSeed) return b;                                    // 兩邊都是起始狀態：用帳號裡的
+    return b[2] > a[2] ? b : a;                            // 兩邊都答過：上次作答比較晚的
+  }
+  // 把帳號裡的整份紀錄併進這台；這台比較新、或帳號裡沒有的，記到 dirty 等一下送上去。回傳這台有沒有變
   function mergeRemote(remote){
-    var changed = false, rm = remote && typeof remote.marks === "object" && remote.marks ? remote.marks : {};
+    var changed = false;
+    var rm = remote && remote.marks && typeof remote.marks === "object" ? remote.marks : {};
+    var rf = remote && remote.fsrs && typeof remote.fsrs === "object" ? remote.fsrs : {};
     Object.keys(rm).forEach(function(k){
       if(!BY_WORD[k] || !rm[k] || typeof rm[k] !== "object") return;
       var a = state.marks[k] || {r:0,w:0};
@@ -2299,40 +2470,88 @@ header{display:flex;flex-direction:column;gap:14px}
         changed = true;
       }
     });
+    Object.keys(state.marks).forEach(function(k){
+      var r = num(state.marks[k] && state.marks[k].r);
+      if(r && r > num(rm[k] && rm[k].r)) state.dirty[k] = 1;
+    });
+    Object.keys(rf).forEach(function(k){
+      var b = rf[k];
+      if(!BY_WORD[k] || !validFsrs(b)) return;
+      var a = state.fsrs[k];
+      if(pickFsrs(a, b) === b && !sameFsrs(a, b)){ state.fsrs[k] = b; changed = true; }
+    });
+    Object.keys(state.fsrs).forEach(function(k){
+      if(!sameFsrs(state.fsrs[k], rf[k])) state.dirty[k] = 1;
+    });
+    var rp = remote && remote.prefs, rt = rp && typeof rp === "object" ? num(rp.t) : 0;
+    if(rt > state.prefsT && [5, 10, 20, 30].indexOf(rp.again) !== -1 && RETENTIONS.indexOf(rp.retention) !== -1){
+      if(state.again !== rp.again || state.retention !== rp.retention) changed = true;
+      state.again = rp.again; state.retention = rp.retention;
+      state.prefsT = rt; state.prefsDirty = false;
+    }else if(state.prefsT > rt) state.prefsDirty = true;
     return changed;
   }
 
-  var sync = {busy:false, again:false, timer:null};
-  function syncNow(){
-    if(typeof fetch !== "function" || !LISTS.ngsl.length) return;
-    if(sync.busy){ sync.again = true; return; }
+  var sync = {busy:false, again:false, pull:false, timer:null, sending:null};
+  // pull＝true：順便把帳號裡的整份紀錄拿回來合併（打開網頁、回到網頁時）；不然只把改過的送上去
+  function syncNow(pull){
+    pull = pull === true;
+    if(typeof fetch !== "function" || !LISTS.ngsl.length || !signedIn()) return;
+    if(sync.busy){ sync.again = true; sync.pull = sync.pull || pull; return; }
     clearTimeout(sync.timer);
+    var words = Object.keys(state.dirty), sentPrefs = state.prefsDirty, body = {};
+    if(!pull && !words.length && !sentPrefs) return;       // 沒有東西要送
+    if(words.length){
+      body.marks = {}; body.fsrs = {};
+      words.forEach(function(w){
+        var r = num(state.marks[w] && state.marks[w].r);
+        if(r) body.marks[w] = {r:r};
+        if(state.fsrs[w]) body.fsrs[w] = state.fsrs[w];
+      });
+    }
+    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, t:state.prefsT};
+    if(pull) body.pull = true;
     sync.busy = true;
+    sync.sending = state.dirty; state.dirty = {};
     fetch("/api/progress", {
       method:"POST",
       headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({marks:rightOnly()})
+      body:JSON.stringify(body)
     }).then(function(res){
+      if(res.status === 401){ account.user = null; renderAccount(); }   // 登入過期了，或在別的地方登出了：變回「登入」
       return res.ok ? res.json() : null;
     }).then(function(data){
-      if(data && mergeRemote(data)){
-        seedFsrs();                                       // 別台裝置答對的字同步進來了：還沒有 FSRS 狀態的給起始狀態
-        save();
-        if(!state.current){ refill(); nextCard(); } else{ rebuildQueue(); render(); }   // 這些字不再是新字：後面的牌重新排
+      if(!data) return;                                    // 沒送成：下面會把這批放回 dirty
+      sync.sending = null;
+      if(sentPrefs && state.prefsT === body.prefs.t) state.prefsDirty = false;
+      var changed = pull && mergeRemote(data);
+      if(changed) seedFsrs();                              // 帳號裡只有答對次數、沒有 FSRS 狀態的字：給起始狀態
+      save();
+      if(changed){
+        if(!state.current){ refill(); nextCard(); } else{ rebuildQueue(); render(); }   // 到期的字變了：後面的牌重新排
       }
-    }).catch(function(){ /* 連不上：紀錄先留在這台，下次再合併 */ }).then(function(){
+      if(Object.keys(state.dirty).length || state.prefsDirty) scheduleSync();           // 這台比較新的：再送上去
+    }).catch(function(){ /* 連不上：紀錄先留在這台，下次再送 */ }).then(function(){
+      if(sync.sending){
+        Object.keys(sync.sending).forEach(function(w){ state.dirty[w] = 1; });
+        sync.sending = null;
+        save();
+      }
       sync.busy = false;
-      if(sync.again){ sync.again = false; syncNow(); }
+      if(sync.again){ var p = sync.pull; sync.again = false; sync.pull = false; syncNow(p); }
     });
   }
   function scheduleSync(){
+    if(!signedIn()) return;
     clearTimeout(sync.timer);
     sync.timer = setTimeout(syncNow, 800);
   }
+  // 回到網頁、網路恢復：拉一次。剛打開時沒問到伺服器（離線）的話，先問現在登入的是誰
+  function resync(){ if(account.ready) syncNow(true); else checkAccount(); }
   document.addEventListener("visibilitychange", function(){
-    if(document.visibilityState === "visible") syncNow();
+    if(document.visibilityState === "visible") resync();
   });
-  window.addEventListener("online", syncNow);
+  window.addEventListener("online", resync);
 
   /* ---------- 回到最上面 ---------- */
   var toTop = $("totop");
@@ -2380,6 +2599,7 @@ header{display:flex;flex-direction:column;gap:14px}
   checkVersion(false);
   load();
   render();
+  renderAccount();                        // 先照上次記得的帳號顯示；單字載入後 checkAccount 再跟伺服器確認
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
       return {cloze:true, id:q.id, no:q.no || (i + 1) + ".", q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:q.zh, why:q.why, point:q.point || ""};
@@ -2397,7 +2617,7 @@ header{display:flex;flex-direction:column;gap:14px}
     refill();
     loadHist();                           // 重新整理前看過的題目，按 < 還看得到
     nextCard();
-    syncNow();
+    checkAccount();                       // 問伺服器現在登入的是誰；登入了就同步
   }).catch(function(){
     el.answer.textContent = "單字載入失敗，請重新整理。";
   });
