@@ -2390,6 +2390,19 @@ header{display:flex;flex-direction:column;gap:14px}
     if(a && (a.tagName === "BUTTON" || a === el.card) && !(a.closest && a.closest("dialog"))) a.blur();
   });
 
+  /* 單獨按一下 Ctrl（按下再放開，中間沒按別的鍵）＝顯示／收起例句的中文翻譯（閱讀測驗＝右上角的「中」）。
+     放開時才算，所以 Ctrl+C、Ctrl+V 這些組合鍵不會觸發 */
+  var ctrlAlone = false;
+  document.addEventListener("keydown", function(e){ ctrlAlone = e.key === "Control" && !e.shiftKey && !e.altKey && !e.metaKey; }, true);
+  document.addEventListener("keyup", function(e){
+    if(e.key !== "Control" || !ctrlAlone) return;
+    ctrlAlone = false;
+    var tag = (e.target && e.target.tagName) || "";
+    if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if(el.rfDlg.open || el.acctDlg.open || el.lvStats.open || !state.current) return;
+    state.showZh = !state.showZh;
+    render();
+  });
   document.addEventListener("keydown", function(e){
     if(e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
