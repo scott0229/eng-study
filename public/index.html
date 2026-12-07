@@ -168,6 +168,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 測驗結果：✗ 答錯 / ✓ 答對 */
 .count-x{color:var(--shu);font-weight:700}
 .count-v{color:var(--matcha);font-weight:700}
+.count-sep{margin:0 -6px}   /* 「・」自己左右就有留白：把膠囊每格之間的 6px 抵掉，間距才跟後面「題・個單字」裡的一樣 */
 .count-rate{margin-left:.6em;white-space:nowrap}   /* N 題（答對＋答錯）・M 個單字・正確率＝答對 ÷（答對＋答錯）。整段不拆開 */
 /* 太寬（手機上數字變大時）：「N 題・M 個單字・正確率」整段換到第二行，兩行置中，不會從字中間斷開 */
 #reset-count{flex-wrap:wrap;justify-content:center;row-gap:2px}
@@ -710,7 +711,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
     <button class="soundbtn" id="reset-count" type="button" aria-expanded="false" title="這個模式的答錯次數／答對次數／總題數／正確率，點一下看細項">
       <span class="count-x">&#x2717;&#xFE0E;</span><span class="count-val" id="count-wrong">0</span>
-      /
+      <span class="count-sep">・</span><!-- ✗ 和 ✓ 中間也用「・」，不用「/」（使用者 2026-12-07 指定） -->
       <span class="count-v">&#x2713;&#xFE0E;</span><span class="count-val" id="count-right">0</span>
       <!-- N 題・M 個單字・正確率（閱讀測驗的 M 寫成「不重複 M 題」）。分隔用「・」，跟「複習 10・90%」一樣，前面不寫「共」（使用者 2026-12-07 指定） -->
       <span class="count-rate" id="count-rate" hidden><span class="count-val" id="count-total">0</span> 題・<span id="count-uniq-pre"></span><span class="count-val" id="count-uniq">0</span><span id="count-uniq-post"> 個單字</span>・正確率 <span class="count-val" id="count-rate-val">0%</span></span>
