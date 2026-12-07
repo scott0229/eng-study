@@ -1775,7 +1775,13 @@ header{display:flex;flex-direction:column;gap:14px}
   function renderTop(){
     // 考試：選的單字集剛好等於這個考試的組合才算按下
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
-      b.setAttribute("aria-pressed", state.exam === b.dataset.exam ? "true" : "false");   // 加強複習跟著考試走，所以一直標出目前的考試
+      var on = state.exam === b.dataset.exam;
+      b.setAttribute("aria-pressed", on ? "true" : "false");   // 加強複習跟著考試走，所以一直標出目前的考試
+      // 目前的考試後面寫第二排選了幾個字（重複的只算一次，跟單字表的總數一樣）；其他考試不寫（使用者 2026-12-07 指定）
+      var cnt = b.querySelector(".cnt");
+      if(!cnt){ cnt = document.createElement("span"); cnt.className = "cnt"; b.appendChild(cnt); }
+      cnt.textContent = on && LISTS.ngsl.length ? fmt(listWords().length) : "";
+      cnt.hidden = !cnt.textContent;
     });
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
       b.setAttribute("aria-pressed", state.sets.indexOf(b.dataset.set) !== -1 ? "true" : "false");
