@@ -2412,14 +2412,14 @@ header{display:flex;flex-direction:column;gap:14px}
   // 第一排的考試：選那個考試的單字集組合
   Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
     b.addEventListener("click", function(){
-      var folded = el.sets.classList.contains("folded");
-      el.sets.classList.remove("folded");                    // 點第一排一定把分數段那一排打開
-      if(folded && b.dataset.exam === state.exam) return;    // 收起來時點目前的考試：只打開，不重設選了哪些分數段
-      var ex = b.dataset.exam, same = ex === state.exam;
+      // 點目前的考試：分數段那一排收合／打開，不動選了哪些分數段
+      if(b.dataset.exam === state.exam){ el.sets.classList.toggle("folded"); return; }
+      el.sets.classList.remove("folded");                    // 換考試一定把分數段那一排打開
+      var ex = b.dataset.exam;
       state.exam = ex;
-      // 換到別的考試：回到那個考試上次選的分數段（沒選過，或上次全部取消了，就全選）。點目前的考試：全選
+      // 換到別的考試：回到那個考試上次選的分數段（沒選過，或上次全部取消了，就全選）
       var saved = (state.examSets[ex] || []).filter(function(l){ return EXAMS[ex].indexOf(l) !== -1; });
-      applySets(!same && saved.length ? saved : EXAMS[ex].slice());
+      applySets(saved.length ? saved : EXAMS[ex].slice());
     });
   });
   // 第二排的單字集：點一下加入或取消（可以全部取消）
