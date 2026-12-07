@@ -385,6 +385,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .ex b{font-weight:600;color:var(--ai)}
 .ex.lit{color:var(--shu);transition:none}
 .exz{font-size:.85rem;color:var(--ink-soft)}
+.card:not(.is-cloze) .exz{cursor:pointer;margin-top:4px}   /* 字卡：點英文例句才出現的中文翻譯 */
 
 /* ---- 回答 ---- */
 .answer{
@@ -1634,7 +1635,9 @@ header{display:flex;flex-direction:column;gap:14px}
 
     // 作答後卡片不變，只在選項上打勾：字卡一開始就顯示單字、音標、英文例句；
     // 聽音作答後把喇叭換成單字和音標。中文看選項就有，不另外顯示
-    el.cardtag.hidden = el.exz.hidden = true;
+    el.cardtag.hidden = true;
+    el.exz.hidden = !state.showZh || !c.exz;        // 點英文例句才在下面顯示中文翻譯（再點一次收起來）
+    el.exz.textContent = c.exz || "";
     el.ex.hidden = false;
     el.zh.hidden = !zhMode;
     el.zh.classList.toggle("big", zhMode);
@@ -2033,16 +2036,15 @@ header{display:flex;flex-direction:column;gap:14px}
     e.stopPropagation();
     if(state.current) speak(state.current.w, true);
   });
-  var litTimer = null;
-  el.ex.addEventListener("click", function(e){
+  // 點英文例句（或下面的中文）：顯示／收起這句的中文翻譯。換到下一題會自動收起來
+  function toggleExZh(e){
     e.stopPropagation();
-    if(!state.current) return;
-    if(state.mode === "zh" && !state.revealed) return;   // 中→英還沒作答：唸出例句等於說出答案
-    speak(state.current.w, true, true);
-    el.ex.classList.add("lit");
-    clearTimeout(litTimer);
-    litTimer = setTimeout(function(){ el.ex.classList.remove("lit"); }, 450);
-  });
+    if(!state.current || state.current.cloze) return;
+    state.showZh = !state.showZh;
+    render();
+  }
+  el.ex.addEventListener("click", toggleExZh);
+  el.exz.addEventListener("click", toggleExZh);
 
   /* ---- 加強複習：點一列＝發音（閱讀測驗＝跳到那一題）；長按一列＝確認後把那個字（那一題）從清單刪除，之後再答錯會重新出現 ---- */
   var LONG_MS = 600;                             // 按住超過這麼久算長按
