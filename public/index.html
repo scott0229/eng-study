@@ -1060,12 +1060,36 @@ header{display:flex;flex-direction:column;gap:14px}
     nextCard();
   }
 
+  /* 同一個字（同一題）不連續出兩次。會連續出現的情況：一輪出完重新洗牌，新一輪的第一張剛好是剛剛那張；
+     不熟的字在牌堆裡放了兩張、洗牌後剛好排在一起；答錯重排時把下一輪接上來，交界的兩張剛好一樣。
+     做法：要出的下一張跟剛剛那張一樣，就先出後面第一張不一樣的。這一輪剩下的全是同一個字時，直接開始下一輪；
+     整個範圍真的只有一個字（例如加強複習只剩一個字）就沒辦法，照出。 */
+  function sameCard(a, b){
+    return !!a && !!b && (a.cloze ? (!!b.cloze && a.id === b.id) : (!b.cloze && a.w === b.w));
+  }
+  function avoidRepeat(prev){
+    if(!sameCard(state.queue[0], prev)) return;
+    function firstDifferent(){
+      for(var i = 1; i < state.queue.length; i++) if(!sameCard(state.queue[i], prev)) return i;
+      return -1;
+    }
+    var i = firstDifferent();
+    if(i === -1){                                 // 這一輪剩下的全是剛剛那個字：那幾張不出了，直接開始下一輪
+      state.queue = []; refill();                 // （不把下一輪接在後面：字很少時同一個字會越積越多）
+      if(!sameCard(state.queue[0], prev)) return;
+      i = firstDifferent();
+    }
+    if(i > 0) state.queue.unshift(state.queue.splice(i, 1)[0]);
+  }
+
   function nextCard(){
     clearTimeout(quizTimer);
     if(histPos === -1 && state.current && !histSkip) pushPast();   // 答過的、跳過的都存
     histSkip = false;
     if(updateReady){ location.reload(); return; }   // 有新版本：趁換下一張時更新（紀錄已經存起來）
+    var prev = state.current;
     if(!state.queue.length) refill();
+    avoidRepeat(prev);
     state.current = state.queue.shift() || null;
     state.revealed = false;
     state.picked = null;
