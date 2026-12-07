@@ -5,7 +5,7 @@
 // GET  /api/auth/start     → 轉到 Google 的登入畫面
 // POST /api/auth/callback  → Google 登入完把 id_token 送回這裡（form_post），建立登入狀態後轉回首頁
 // POST /api/auth/logout    → 登出這台裝置
-// POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "sk":{…}, "nick":{…}, "lr":時間, "lrNew":1, "pull":true}
+// POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "sk":{…}, "nick":{…}, "sel":{…}, "lr":時間, "lrNew":1, "pull":true}
 //                            跟這個帳號在 D1 裡的紀錄合併；pull 是 true 就回傳合併後的整份紀錄（加上版本 rev），不然只回 {"ok":true,"rev","prev"}。
 //                            pull 時帶 since＝網頁手上的版本：別的裝置沒改過就只回 {"ok":true,"same":true,"rev"}，所以網頁可以每分鐘問一次。
 //
@@ -33,6 +33,7 @@
 //   cz   ：閱讀測驗每一題的紀錄。題號 -> {r, w, c, f, t, m}，刪掉的留 {x:1, m}
 //   lr   ：上次「清除學習紀錄」的時間（毫秒）。網頁送來比較晚的 lr 加上 lrNew＝這個帳號的 marks、fsrs 全部清掉；
 //          網頁送來的 lr 比帳號的舊＝那台還沒清，它送的 marks、fsrs 不收（等它拿到新的 lr 自己清掉）。2026-12-07 起
+//   sel  ：選的考試和每個考試選了哪些分數段 {exam, sets:{考試:[分數段]}, t: 改的時間（毫秒）}，後改的贏（2026-12-07 起）
 //   nick ：自己設定的名字 {v: 名字（最多 20 字，空字串＝用 Google 的名字）, t: 改的時間（毫秒）}，後改的贏（2026-12-07 起）
 //   sk   ：單字表／字卡打了 X、不出題的字。單字 -> {m}，取消 X 的留 {x:1, m}（2026-12-07 起同步）
 //   （2026-12-03／12-04 使用者原本指定答錯次數和測驗結果不進 D1；2026-12-07 改成登入後 stats、rv 都要同步，cz 跟著 rv 一起。）
@@ -227,7 +228,7 @@ async function progress(request, env, url) {
 
   // 最常見的請求：開著的網頁每分鐘問一次「別台裝置有沒有改過」。只讀版本號，沒變就回一句話，不讀整份紀錄
   // （一個答過全部單字的帳號，整份紀錄約 500 KB，每次都讀進來、解析一遍要幾十毫秒）
-  const hasData = !!body.lrNew || ["marks", "fsrs", "prefs", "stats", "rv", "cz", "sk", "nick"].some((k) => body[k] && typeof body[k] === "object" && Object.keys(body[k]).length);
+  const hasData = !!body.lrNew || ["marks", "fsrs", "prefs", "stats", "rv", "cz", "sk", "nick", "sel"].some((k) => body[k] && typeof body[k] === "object" && Object.keys(body[k]).length);
   if (body.pull && !hasData && Number(body.since) > 0) {
     const v = await env.DB.prepare("SELECT updated_at FROM progress WHERE id = ?1").bind(key).first();
     if (v && Number(v.updated_at) === Number(body.since)) return json({ ok: true, same: true, rev: Number(v.updated_at) });
@@ -277,13 +278,14 @@ function storedUser(row) {
   for (const k of ["marks", "fsrs", "stats", "cz", "sk"]) if (obj(row[k])) out[k] = row[k];
   if (obj(row.prefs)) out.prefs = row.prefs;
   if (obj(row.nick)) out.nick = row.nick;
+  if (obj(row.sel)) out.sel = row.sel;
   out.lr = stamp(row.lr);
   if (obj(row.rv)) for (const x of EXAM_IDS) if (obj(row.rv[x])) out.rv[x] = row.rv[x];
   return out;
 }
 
 function emptyUser() {
-  return { marks: {}, fsrs: {}, prefs: null, nick: null, lr: 0, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {}, sk: {} };
+  return { marks: {}, fsrs: {}, prefs: null, nick: null, sel: null, lr: 0, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {}, sk: {} };
 }
 
 // 時間（毫秒）：不是正整數就當 0，也不收離現在太遠的未來
@@ -382,6 +384,15 @@ function cleanUser(body) {
   }
   out.lr = stamp(body.lr);                              // 送來的那台上次清除學習紀錄的時間
   out.lrNew = !!body.lrNew;
+  const sl = body.sel;                                  // 選的考試和分數段
+  if (sl && typeof sl === "object" && EXAM_IDS.includes(sl.exam) && stamp(sl.t)) {
+    const sets = {};
+    for (const x of EXAM_IDS) {
+      const a = sl.sets && Array.isArray(sl.sets[x]) ? sl.sets[x] : null;
+      if (a) sets[x] = [...new Set(a.filter((l) => typeof l === "string" && /^[a-z][a-z0-9]{1,4}$/.test(l)))].slice(0, 10);
+    }
+    out.sel = { exam: sl.exam, sets, t: stamp(sl.t) };
+  }
   const nk = body.nick;                                 // 自己設定的名字
   if (nk && typeof nk === "object" && stamp(nk.t)) out.nick = { v: str(nk.v, 20).trim(), t: stamp(nk.t) };
   // 測驗結果。D1 裡的是 {e, d:{裝置:{…}}}；網頁送來的是 {e, r, w, lv}，裝置代號在 body.dev
@@ -448,6 +459,7 @@ function mergeInto(merged, incoming) {
   }
   if (incoming.prefs && (!merged.prefs || incoming.prefs.t > merged.prefs.t)) { merged.prefs = incoming.prefs; changed = true; }
   if (incoming.nick && (!merged.nick || incoming.nick.t > merged.nick.t)) { merged.nick = incoming.nick; changed = true; }
+  if (incoming.sel && (!merged.sel || incoming.sel.t > merged.sel.t)) { merged.sel = incoming.sel; changed = true; }
   for (const mode of MODES) {
     const b = incoming.stats[mode];
     if (!b) continue;

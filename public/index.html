@@ -833,7 +833,8 @@ header{display:flex;flex-direction:column;gap:14px}
   var state = {
     exam:"toeic",                                 // toeic | toefl | ielts | cefr；記在本機，重新整理後保留
     sets:EXAMS.toeic.slice(),                     // 選了哪些單字集（可以多選），練習範圍＝這些單字集合起來、重複的只算一次
-    examSets:{},                                  // 每個考試上次選的單字集：考試 -> [單字集]。換考試再換回來時用，只存本機
+    examSets:{},                                  // 每個考試上次選的單字集：考試 -> [單字集]。換考試再換回來時用
+    selT:0, selDirty:false,                       // 選的考試和分數段（exam、examSets）最後改的時間：登入時跟著帳號同步，後改的贏（使用者 2026-12-07 指定）
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true,
@@ -903,6 +904,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(d.nick && typeof d.nick === "object") state.nick = {v:String(d.nick.v || "").slice(0, 20), t:num(d.nick.t)};
         state.nickDirty = !!d.nickDirty;
         state.learnReset = num(d.learnReset); state.learnResetDirty = !!d.learnResetDirty;
+        state.selT = num(d.selT); state.selDirty = !!d.selDirty;
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         var fixed = false;
         if(d.fsrs && typeof d.fsrs === "object"){
@@ -976,7 +978,7 @@ header{display:flex;flex-direction:column;gap:14px}
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
-        nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty,
+        nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty, selT:state.selT, selDirty:state.selDirty,
         deviceId:state.deviceId, statsMine:state.statsMine, statsEpoch:state.statsEpoch, statsDirty:Object.keys(state.statsDirty),
         seen:state.seen, seenNew:state.seenNew, statsAdopt:state.statsAdopt,
         lww:state.lww, lwwDirty:Object.keys(state.lwwDirty)
@@ -2372,7 +2374,9 @@ header{display:flex;flex-direction:column;gap:14px}
     clearHistory();
     state.sets = sets; state.weak = false; listCache.key = null;
     state.examSets[state.exam] = sets.slice();               // 記下這個考試選了哪些，換到別的考試再換回來時用
+    state.selT = Date.now(); state.selDirty = true;           // 選擇跟著帳號同步
     save(); refill(); nextCard();
+    scheduleSync();
   }
   // 第一排的考試：選那個考試的單字集組合
   Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
@@ -2770,6 +2774,19 @@ header{display:flex;flex-direction:column;gap:14px}
   // 把帳號裡的整份紀錄併進這台；這台比較新、或帳號裡沒有的，記到 dirty 等一下送上去。回傳這台有沒有變
   function mergeRemote(remote){
     var changed = false;
+    var rs = remote && remote.sel, rst = rs && typeof rs === "object" ? num(rs.t) : 0;   // 選的考試和分數段：後改的贏
+    if(rst > state.selT && EXAMS[rs.exam]){
+      var es = {};
+      Object.keys(EXAMS).forEach(function(x){
+        var a = rs.sets && Array.isArray(rs.sets[x]) ? rs.sets[x].filter(function(l){ return EXAMS[x].indexOf(l) !== -1; }) : null;
+        if(a) es[x] = a;
+      });
+      var nsets = es[rs.exam] || EXAMS[rs.exam].slice();
+      if(rs.exam !== state.exam || nsets.join() !== state.sets.join()){ state.exam = rs.exam; state.sets = nsets; listCache.key = null; changed = true; }
+      state.examSets = es; state.examSets[state.exam] = state.sets.slice();
+      state.selT = rst; state.selDirty = false;
+      sync.redraw = true;
+    }else if(state.selT > rst) state.selDirty = true;
     var rlr = num(remote && remote.lr);                    // 別台清除過學習紀錄（比這台上次清的晚）：這台也清掉，再併帳號裡清除之後的紀錄
     if(rlr > state.learnReset){ wipeLearning(rlr); state.learnResetDirty = false; changed = true; }
     else if(state.learnReset > rlr) state.learnResetDirty = true;
@@ -2820,9 +2837,9 @@ header{display:flex;flex-direction:column;gap:14px}
     if(typeof fetch !== "function" || !LISTS.ngsl.length || !signedIn()) return;
     if(sync.busy){ sync.again = true; sync.pull = sync.pull || pull; return; }
     clearTimeout(sync.timer);
-    var words = Object.keys(state.dirty), sentPrefs = state.prefsDirty, sentNick = state.nickDirty, sentLr = state.learnResetDirty, body = {};
+    var words = Object.keys(state.dirty), sentPrefs = state.prefsDirty, sentNick = state.nickDirty, sentLr = state.learnResetDirty, sentSel = state.selDirty, body = {};
     var statModes = Object.keys(state.statsDirty), lwwKeys = Object.keys(state.lwwDirty), sentStats = {}, sentLww = {};
-    if(!pull && !words.length && !sentPrefs && !sentNick && !sentLr && !statModes.length && !lwwKeys.length) return;       // 沒有東西要送
+    if(!pull && !words.length && !sentPrefs && !sentNick && !sentLr && !sentSel && !statModes.length && !lwwKeys.length) return;       // 沒有東西要送
     if(words.length){
       body.marks = {}; body.fsrs = {};
       words.forEach(function(w){
@@ -2833,6 +2850,7 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
+    if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, t:state.selT};
     body.lr = state.learnReset;                            // 這台上次清除學習紀錄的時間：比帳號的舊，伺服器就不收這台送的答對次數和 FSRS（還沒清的舊紀錄）
     if(sentLr) body.lrNew = 1;                             // 這台剛清除：請伺服器把帳號裡的也清掉
     if(statModes.length){
@@ -2862,6 +2880,7 @@ header{display:flex;flex-direction:column;gap:14px}
       sync.sending = null;
       if(sentPrefs && state.prefsT === body.prefs.t) state.prefsDirty = false;
       if(sentNick && state.nick.t === body.nick.t) state.nickDirty = false;
+      if(sentSel && state.selT === body.sel.t) state.selDirty = false;
       if(sentLr && state.learnReset === body.lr) state.learnResetDirty = false;
       // 送出去之後沒有再改的，才算送完
       Object.keys(sentStats).forEach(function(mode){
@@ -2885,7 +2904,7 @@ header{display:flex;flex-direction:column;gap:14px}
       }else if(sync.redraw) render();                      // 只有統計數字或加強複習清單變了
       if(sync.redraw && el.lvStats.open) renderLvStats();
       sync.redraw = false;
-      if(Object.keys(state.dirty).length || state.prefsDirty || state.nickDirty || state.learnResetDirty || Object.keys(state.statsDirty).length || Object.keys(state.lwwDirty).length) scheduleSync();   // 這台比較新的：再送上去
+      if(Object.keys(state.dirty).length || state.prefsDirty || state.nickDirty || state.learnResetDirty || state.selDirty || Object.keys(state.statsDirty).length || Object.keys(state.lwwDirty).length) scheduleSync();   // 這台比較新的：再送上去
     }).catch(function(){ /* 連不上：紀錄先留在這台，下次再送 */ }).then(function(){
       if(sync.sending){
         Object.keys(sync.sending).forEach(function(w){ state.dirty[w] = 1; });
