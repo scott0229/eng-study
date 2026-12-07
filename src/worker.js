@@ -27,8 +27,8 @@
 //   marks：單字 -> {r: 答對次數}。
 //   fsrs ：單字 -> [S, D, 上次作答時間（秒）]，起始狀態多一格到期日（見 public/index.html 的 seedFsrs）。
 //   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, t: 改的時間（毫秒）}
-//   stats：測驗結果（選項下面的 ✗／✓ 和細項）。模式 -> {e: 上次「重新統計」的時間, d: {裝置代號: {r, w, lv:{細項:{r,w}}}}}
-//          每台裝置只管自己答的次數，網頁顯示的是所有裝置加起來。
+//   stats：測驗結果（選項下面的 ✗／✓ 和細項）。模式 -> {e: 上次「重新統計」的時間, d: {裝置代號: {r, w, lv:{細項:{r,w}}}}, ws: [答過的單字或題號]}
+//          每台裝置只管自己答的次數，網頁顯示的是所有裝置加起來。ws 是所有裝置合起來答過哪些（不重複），統計面板標題的「N 個單字」。
 //   rv   ：加強複習清單。考試 -> 單字 -> {w: 答錯次數, t: 加入時間, f: 按了愛心, m: 最後改的時間}，刪掉的留 {x:1, m}
 //   cz   ：閱讀測驗每一題的紀錄。題號 -> {r, w, c, f, t, m}，刪掉的留 {x:1, m}
 //   （2026-12-03／12-04 使用者原本指定答錯次數和測驗結果不進 D1；2026-12-07 改成登入後 stats、rv 都要同步，cz 跟著 rv 一起。）
@@ -36,7 +36,7 @@
 //   marks：r 取較大值。
 //   fsrs ：真的答過的贏過起始狀態；兩邊都答過，上次作答時間比較晚的贏；兩邊都是起始狀態，留 D1 原本的。
 //   prefs：改的時間比較晚的贏。
-//   stats：e 比較新的整個取代（重新統計過了，舊的不算）；e 一樣就各裝置各自取較大值（次數只會增加）；e 比較舊的不理。
+//   stats：e 比較新的整個取代（重新統計過了，舊的不算）；e 一樣就各裝置各自取較大值（次數只會增加），ws 取聯集；e 比較舊的不理。
 //   rv、cz：每一格看 m，比較晚改的贏；刪除也是一種修改（留著 {x:1, m}，別台的舊資料才不會把它加回來）。
 
 const USER = "u:", SESSION = "s:";
@@ -129,9 +129,14 @@ async function authCallback(request, env) {
 
   const profile = { email: str(claims.email, 254), name: str(claims.name, 80) || str(claims.email, 254).split("@")[0] };
   const key = USER + claims.sub;
-  const row = await get(env, key);
-  const user = row ? cleanUser(row) : emptyUser();
-  if (!row || JSON.stringify(row.profile) !== JSON.stringify(profile)) await put(env, key, { profile, ...user });
+  for (let attempt = 0; attempt < 5; attempt++) {           // 新帳號建一列；名字或 email 改了才改，其他不動
+    const found = await env.DB.prepare("SELECT data, updated_at FROM progress WHERE id = ?1").bind(key).first();
+    let row = null;
+    if (found) { try { row = JSON.parse(found.data); } catch { row = null; } }
+    if (row && JSON.stringify(row.profile) === JSON.stringify(profile)) break;
+    const rev = Math.max(Date.now(), (found ? Number(found.updated_at) || 0 : 0) + 1);
+    if (await writeIfUnchanged(env, key, found, { profile, ...storedUser(row) }, rev)) break;
+  }
 
   const sid = randomId(32);
   await put(env, SESSION + (await sha256hex(sid)), {
@@ -213,27 +218,62 @@ async function progress(request, env, url) {
   if (text.length > MAX_BODY) return json({ error: "too_large" }, 413);
   let body;
   try { body = JSON.parse(text); } catch { return json({ error: "bad_json" }, 400); }
-  const incoming = cleanUser(body);
-
+  if (!body || typeof body !== "object") return json({ error: "bad_json" }, 400);
   const key = USER + s.sub;
-  const found = await env.DB.prepare("SELECT data, updated_at FROM progress WHERE id = ?1").bind(key).first();
-  let row = null;
-  if (found) { try { row = JSON.parse(found.data); } catch { row = null; } }
-  const stored = row ? cleanUser(row) : emptyUser();
-  const { merged, changed } = merge(stored, incoming);
-  // rev＝這份紀錄的版本（最後寫入的時間）。網頁記著它上次拿到的版本，沒變就不用再整份傳一次
-  const prev = found ? Number(found.updated_at) || 0 : 0;
-  let rev = prev;
-  if (!row || changed) {
-    rev = Math.max(Date.now(), prev + 1);
-    await put(env, key, { profile: (row && row.profile) || { email: s.email, name: s.name }, ...merged }, rev);
+
+  // 最常見的請求：開著的網頁每分鐘問一次「別台裝置有沒有改過」。只讀版本號，沒變就回一句話，不讀整份紀錄
+  // （一個答過全部單字的帳號，整份紀錄約 500 KB，每次都讀進來、解析一遍要幾十毫秒）
+  const hasData = ["marks", "fsrs", "prefs", "stats", "rv", "cz"].some((k) => body[k] && typeof body[k] === "object" && Object.keys(body[k]).length);
+  if (body.pull && !hasData && Number(body.since) > 0) {
+    const v = await env.DB.prepare("SELECT updated_at FROM progress WHERE id = ?1").bind(key).first();
+    if (v && Number(v.updated_at) === Number(body.since)) return json({ ok: true, same: true, rev: Number(v.updated_at) });
   }
-  if (body && body.pull) {
-    // 網頁手上的版本（since）就是這次寫入前的版本：除了它自己剛送來的，沒有別的裝置改過，不用回整份
-    if (found && Number(body.since) === prev) return json({ ok: true, same: true, rev });
-    return json({ ...merged, rev });
+
+  const incoming = cleanUser(body);
+  // 讀出來、合併、寫回去。寫的時候確認這中間沒有別的請求（例如另一台裝置）先寫過；有的話重讀、重新合併，不然會蓋掉它
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const found = await env.DB.prepare("SELECT data, updated_at FROM progress WHERE id = ?1").bind(key).first();
+    let row = null;
+    if (found) { try { row = JSON.parse(found.data); } catch { row = null; } }
+    const merged = storedUser(row);
+    const changed = mergeInto(merged, incoming);
+    // rev＝這份紀錄的版本（最後寫入的時間，一定比上一版大）。網頁記著它上次拿到的版本，沒變就不用再整份傳一次
+    const prev = found ? Number(found.updated_at) || 0 : 0;
+    let rev = prev;
+    if (!row || changed) {
+      rev = Math.max(Date.now(), prev + 1);
+      const profile = (row && row.profile) || { email: s.email, name: s.name };
+      if (!(await writeIfUnchanged(env, key, found, { profile, ...merged }, rev))) continue;
+    }
+    if (body.pull) {
+      // 網頁手上的版本（since）就是這次寫入前的版本：除了它自己剛送來的，沒有別的裝置改過，不用回整份
+      if (found && Number(body.since) === prev) return json({ ok: true, same: true, rev });
+      merged.rev = rev;
+      return json(merged);
+    }
+    return json({ ok: true, rev, prev });
   }
-  return json({ ok: true, rev, prev });
+  return json({ error: "busy" }, 503);                 // 一直被別的請求搶先：網頁會留著這些修改，下次再送
+}
+
+// 寫回帳號的紀錄，但只在它還是剛剛讀到的那一版時才寫（found＝剛剛讀到的那一列，null＝當時還沒有）。回傳有沒有寫成
+async function writeIfUnchanged(env, key, found, data, rev) {
+  const text = JSON.stringify(data);
+  const r = found
+    ? await env.DB.prepare("UPDATE progress SET data = ?2, updated_at = ?3 WHERE id = ?1 AND updated_at = ?4").bind(key, text, rev, found.updated_at).run()
+    : await env.DB.prepare("INSERT INTO progress (id, data, updated_at) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO NOTHING").bind(key, text, rev).run();
+  return !!(r && r.meta && r.meta.changes > 0);
+}
+
+// D1 裡存的紀錄：都是這支程式清理過、合併過才寫進去的，所以不再一格一格檢查（太花時間），只確定每一塊都在
+function storedUser(row) {
+  const out = emptyUser();
+  if (!row || typeof row !== "object") return out;
+  const obj = (x) => x && typeof x === "object" && !Array.isArray(x);
+  for (const k of ["marks", "fsrs", "stats", "cz"]) if (obj(row[k])) out[k] = row[k];
+  if (obj(row.prefs)) out.prefs = row.prefs;
+  if (obj(row.rv)) for (const x of EXAM_IDS) if (obj(row.rv[x])) out.rv[x] = row.rv[x];
+  return out;
 }
 
 function emptyUser() {
@@ -333,12 +373,14 @@ function cleanUser(body) {
     const st = stats[mode];
     if (!st || typeof st !== "object") continue;
     const e = stamp(st.e);
+    const okKey = mode === "cloze" ? QID : WORD_KEY;   // 閱讀測驗記題號，其他模式記單字
+    const ws = Array.isArray(st.ws) ? [...new Set(st.ws.filter((k) => typeof k === "string" && okKey.test(k)))].slice(0, MAX_KEYS) : [];
     if (st.d && typeof st.d === "object") {
       const d = {};
       for (const dev of Object.keys(st.d).slice(0, MAX_DEVICES)) if (DEV_ID.test(dev)) d[dev] = cleanCounts(st.d[dev]);
-      out.stats[mode] = { e, d };
+      out.stats[mode] = { e, d, ws };
     } else if (typeof body.dev === "string" && DEV_ID.test(body.dev)) {
-      out.stats[mode] = { e, d: { [body.dev]: cleanCounts(st) } };
+      out.stats[mode] = { e, d: { [body.dev]: cleanCounts(st) }, ws };
     }
   }
   const rv = body.rv && typeof body.rv === "object" ? body.rv : {};
@@ -366,13 +408,8 @@ function pickFsrs(a, b) {
   return b[2] > a[2] ? b : a;
 }
 
-function merge(stored, incoming) {
-  const merged = {
-    marks: { ...stored.marks }, fsrs: { ...stored.fsrs }, prefs: stored.prefs,
-    stats: JSON.parse(JSON.stringify(stored.stats)),
-    rv: Object.fromEntries(EXAM_IDS.map((x) => [x, { ...stored.rv[x] }])),
-    cz: { ...stored.cz },
-  };
+// 把送上來的（incoming，清理過的）併進 merged（D1 裡讀出來的那一份，直接改它）。回傳有沒有變
+function mergeInto(merged, incoming) {
   let changed = false;
   for (const [k, m] of Object.entries(incoming.marks)) {
     const a = merged.marks[k] || { r: 0 };
@@ -388,26 +425,31 @@ function merge(stored, incoming) {
     const b = incoming.stats[mode];
     if (!b) continue;
     const a = merged.stats[mode];
-    if (!a || b.e > a.e) { merged.stats[mode] = b; changed = true; continue; }   // 第一次，或重新統計過：整個換掉
-    if (b.e < a.e) continue;                                                      // 重新統計之前的舊數字：不理
+    if (!a || !a.d || typeof a.d !== "object" || b.e > (a.e || 0)) { merged.stats[mode] = b; changed = true; continue; }   // 第一次，或重新統計過：整個換掉
+    if (b.e < (a.e || 0)) continue;                                               // 重新統計之前的舊數字：不理
+    if (b.ws.length) {                                                            // 不重複的單字：聯集
+      const have = new Set(Array.isArray(a.ws) ? a.ws : []), before = have.size;
+      for (const k of b.ws) if (have.size < MAX_KEYS) have.add(k);
+      if (have.size !== before) { a.ws = [...have]; changed = true; }
+    }
     for (const [dev, c] of Object.entries(b.d)) {
       const cur = a.d[dev];
       if (!cur) { if (Object.keys(a.d).length < MAX_DEVICES) { a.d[dev] = c; changed = true; } continue; }
-      const mx = maxCounts(cur, c);
+      const mx = maxCounts(cleanCounts(cur), c);
       if (JSON.stringify(mx) !== JSON.stringify(cur)) { a.d[dev] = mx; changed = true; }
     }
   }
   for (const exam of EXAM_IDS) {
     for (const [k, x] of Object.entries(incoming.rv[exam])) {
       const a = merged.rv[exam][k];
-      if (!a || x.m > a.m) { merged.rv[exam][k] = x; changed = true; }
+      if (!a || x.m > (a.m || 0)) { merged.rv[exam][k] = x; changed = true; }
     }
   }
   for (const [k, x] of Object.entries(incoming.cz)) {
     const a = merged.cz[k];
-    if (!a || x.m > a.m) { merged.cz[k] = x; changed = true; }
+    if (!a || x.m > (a.m || 0)) { merged.cz[k] = x; changed = true; }
   }
-  return { merged, changed };
+  return changed;
 }
 
 /* ---------- 小工具 ---------- */
