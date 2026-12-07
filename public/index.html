@@ -447,7 +447,7 @@ header{display:flex;flex-direction:column;gap:14px}
           <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
           <path class="slash" d="M22 9l-6 6M16 9l6 6"/>
         </svg>
-        發音
+        <span id="sound-label">發音</span>
       </button>
       <div class="againbox" role="group" aria-label="答錯的字隔幾題再出" title="答錯的字隔幾題再出一次；那次答對，再隔兩倍的題數出一次">
         <span class="againlbl">答錯隔</span>
@@ -1092,7 +1092,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), again:$("again"),
+    gear:$("gear"), prefs:$("prefs"), examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), again:$("again"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countRateVal:$("count-rate-val")
@@ -1298,6 +1298,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.allSection.hidden = state.mode === "cloze" && !CLOZE.length;   // 克漏字：這一區換成題目表（列出全部題目），沒有題目就收起來
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.sound.setAttribute("aria-pressed", state.sound ? "true" : "false");
+    el.soundLabel.textContent = state.sound ? "發音" : "靜音";      // 預設發音（喇叭有聲波）；點了變靜音（喇叭打叉）
+    el.sound.title = state.sound ? "目前會發音，點一下改成靜音" : "目前靜音，點一下改成發音";
     el.again.value = String(state.again);
     el.examples.setAttribute("aria-pressed", state.examples ? "true" : "false");
     var nW = state.wrong - state.wrongBase, nR = state.right - state.rightBase;
