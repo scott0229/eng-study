@@ -256,6 +256,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .presets button[aria-pressed="true"]{font-weight:700}
 /* 第一排：考試（大一點）；第二排：單字集，可以多選，跟 jplt-study 的「清音／行」一樣 */
 .presets button[data-exam],.presets button[data-part]{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
+.presets button[data-part]{font-size:calc(.9rem - 1px)}   /* 考題的三個部分比考試按鈕小 1px（使用者 2026-12-07 指定） */
 .presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
 .presets button:disabled{opacity:.45;cursor:default}
