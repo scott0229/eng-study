@@ -6,7 +6,8 @@
 // POST /api/auth/callback  → Google 登入完把 id_token 送回這裡（form_post），建立登入狀態後轉回首頁
 // POST /api/auth/logout    → 登出這台裝置
 // POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "pull":true}
-//                            跟這個帳號在 D1 裡的紀錄合併；pull 是 true 就回傳合併後的整份紀錄，不然只回 {"ok":true}。
+//                            跟這個帳號在 D1 裡的紀錄合併；pull 是 true 就回傳合併後的整份紀錄（加上版本 rev），不然只回 {"ok":true,"rev","prev"}。
+//                            pull 時帶 since＝網頁手上的版本：別的裝置沒改過就只回 {"ok":true,"same":true,"rev"}，所以網頁可以每分鐘問一次。
 //
 // 每個 Google 帳號一份紀錄，各自同步（2026-12-07 起；之前整個網站共用 id = "shared" 那一列，不用登入）。
 // 沒登入的裝置不同步，紀錄只留在那台裝置的瀏覽器。舊的 "shared" 那一列留著沒刪，但不再讀寫。
@@ -215,11 +216,24 @@ async function progress(request, env, url) {
   const incoming = cleanUser(body);
 
   const key = USER + s.sub;
-  const row = await get(env, key);
+  const found = await env.DB.prepare("SELECT data, updated_at FROM progress WHERE id = ?1").bind(key).first();
+  let row = null;
+  if (found) { try { row = JSON.parse(found.data); } catch { row = null; } }
   const stored = row ? cleanUser(row) : emptyUser();
   const { merged, changed } = merge(stored, incoming);
-  if (!row || changed) await put(env, key, { profile: (row && row.profile) || { email: s.email, name: s.name }, ...merged });
-  return json(body && body.pull ? merged : { ok: true });
+  // rev＝這份紀錄的版本（最後寫入的時間）。網頁記著它上次拿到的版本，沒變就不用再整份傳一次
+  const prev = found ? Number(found.updated_at) || 0 : 0;
+  let rev = prev;
+  if (!row || changed) {
+    rev = Math.max(Date.now(), prev + 1);
+    await put(env, key, { profile: (row && row.profile) || { email: s.email, name: s.name }, ...merged }, rev);
+  }
+  if (body && body.pull) {
+    // 網頁手上的版本（since）就是這次寫入前的版本：除了它自己剛送來的，沒有別的裝置改過，不用回整份
+    if (found && Number(body.since) === prev) return json({ ok: true, same: true, rev });
+    return json({ ...merged, rev });
+  }
+  return json({ ok: true, rev, prev });
 }
 
 function emptyUser() {
@@ -404,12 +418,12 @@ async function get(env, id) {
   try { return JSON.parse(row.data); } catch { return null; }
 }
 
-async function put(env, id, data) {
+async function put(env, id, data, at) {
   await env.DB.prepare(
     "INSERT INTO progress (id, data, updated_at) VALUES (?1, ?2, ?3) " +
       "ON CONFLICT(id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at"
   )
-    .bind(id, JSON.stringify(data), Date.now())
+    .bind(id, JSON.stringify(data), at || Date.now())
     .run();
 }
 

@@ -2650,7 +2650,8 @@ header{display:flex;flex-direction:column;gap:14px}
     return changed;
   }
 
-  var sync = {busy:false, again:false, pull:false, timer:null, sending:null, redraw:false};
+  // rev＝這台手上的是帳號紀錄的哪一版（伺服器給的）；lastPull＝上次去拿整份紀錄的時間
+  var sync = {busy:false, again:false, pull:false, timer:null, sending:null, redraw:false, rev:0, lastPull:0};
   // pull＝true：順便把帳號裡的整份紀錄拿回來合併（打開網頁、回到網頁時）；不然只把改過的送上去
   function syncNow(pull){
     pull = pull === true;
@@ -2680,7 +2681,7 @@ header{display:flex;flex-direction:column;gap:14px}
       else{ body.rv = body.rv || {}; (body.rv[ns.slice(3)] || (body.rv[ns.slice(3)] = {}))[k] = x; }
       sentLww[id] = x.m;
     });
-    if(pull) body.pull = true;
+    if(pull){ body.pull = true; body.since = sync.rev; sync.lastPull = Date.now(); }
     sync.busy = true;
     sync.sending = state.dirty; state.dirty = {};
     fetch("/api/progress", {
@@ -2700,7 +2701,10 @@ header{display:flex;flex-direction:column;gap:14px}
         var i = id.indexOf("|"), meta = lwwMeta(id.slice(0, i))[id.slice(i + 1)];
         if(meta && meta[0] === sentLww[id]) delete state.lwwDirty[id];
       });
-      var changed = pull && mergeRemote(data);
+      // 版本：拉的時候伺服器說「沒有別的裝置改過」（same）就不用合併；只送不拉的時候，中間沒有別人寫過才能跟著往前
+      if(pull){ if(num(data.rev)) sync.rev = num(data.rev); }
+      else if(num(data.rev) && num(data.prev) === sync.rev) sync.rev = num(data.rev);
+      var changed = pull && !data.same && mergeRemote(data);
       if(changed) seedFsrs();                              // 帳號裡只有答對次數、沒有 FSRS 狀態的字：給起始狀態
       save();
       if(changed){
@@ -2730,6 +2734,12 @@ header{display:flex;flex-direction:column;gap:14px}
     if(document.visibilityState === "visible") resync();
   });
   window.addEventListener("online", resync);
+  /* 網頁一直開著沒切走（電腦上很常見）也要拿到別台裝置的新紀錄：視窗回到前景時拉一次，開著的時候每分鐘問一次。
+     伺服器發現沒有別的裝置改過就只回一個很小的回應，所以常問沒關係。離上次不到 10 秒就不重複問 */
+  function resyncSoon(){ if(Date.now() - sync.lastPull >= 10000) resync(); }
+  window.addEventListener("focus", resyncSoon);
+  window.addEventListener("pageshow", function(e){ if(e && e.persisted) resyncSoon(); });   // 手機從「上一頁」的快取回來
+  setInterval(function(){ if(document.visibilityState === "visible") resyncSoon(); }, 60 * 1000);
 
   /* ---------- 回到最上面 ---------- */
   var toTop = $("totop");
