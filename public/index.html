@@ -725,9 +725,9 @@ header{display:flex;flex-direction:column;gap:14px}
       <span class="count-x">&#x2717;&#xFE0E;</span><span class="count-val" id="count-wrong">0</span>
       <span class="count-sep">・</span><!-- ✗ 和 ✓ 中間也用「・」，不用「/」（使用者 2026-12-07 指定） -->
       <span class="count-v">&#x2713;&#xFE0E;</span><span class="count-val" id="count-right">0</span>
-      <!-- ・N 題・M 個單字・正確率（閱讀測驗的 M 寫成「不重複 M 題」）。分隔用「・」，跟「複習 10・90%」一樣，前面不寫「共」，
+      <!-- ・M 個單字・正確率（閱讀測驗的 M 寫成「不重複 M 題」；「N 題」不寫，使用者 2026-12-07 指定）。分隔用「・」，跟「複習 10・90%」一樣，前面不寫「共」，
            跟 ✓ 的數字之間也用「・」隔開（使用者 2026-12-07 指定） -->
-      <span class="count-rate" id="count-rate" hidden><span id="count-sep2">・</span><span class="count-val" id="count-total">0</span> 題・<span id="count-uniq-pre"></span><span class="count-val" id="count-uniq">0</span><span id="count-uniq-post"> 個單字</span>・正確率 <span class="count-val" id="count-rate-val">0%</span></span>
+      <span class="count-rate" id="count-rate" hidden><span id="count-sep2">・</span><span id="count-uniq-pre"></span><span class="count-val" id="count-uniq">0</span><span id="count-uniq-post"> 個單字</span>・正確率 <span class="count-val" id="count-rate-val">0%</span></span>
     </button>
     <!-- 點上面的計數：跳出對話框，列出目前這個模式的正確率細項（單字：各分數段，每一段都包含比它低的；閱讀測驗：各 test）＋重新統計／離開 -->
     <dialog class="lvstats" id="lvstats" aria-label="各等級正確率" tabindex="-1">
@@ -1542,7 +1542,7 @@ header{display:flex;flex-direction:column;gap:14px}
     acct:$("acct"), acctLabel:$("acct-label"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
     allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"),
-    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countTotal:$("count-total"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
+    resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
   };
 
   // 中文解釋："n. 發票；請款單 v. 開發票給" → 詞性用斜體小字標出來
@@ -1764,7 +1764,6 @@ header{display:flex;flex-direction:column;gap:14px}
     el.countRight.textContent = nR;
     el.countRate.hidden = !(nW + nR);                 // 還沒作答時不顯示「N 題・M 個單字・正確率」
     if(nW + nR){
-      el.countTotal.textContent = nW + nR;
       el.countUniq.textContent = Object.keys(state.seen[state.mode] || {}).length;   // 不重複的單字（題目），跟統計面板標題的數字一樣
       el.countUniqPre.textContent = state.mode === "cloze" ? "不重複 " : "";
       el.countUniqPost.textContent = state.mode === "cloze" ? " 題" : " 個單字";
