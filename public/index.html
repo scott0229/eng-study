@@ -415,6 +415,17 @@ header{display:flex;flex-direction:column;gap:14px}
   .seg button,.soundbtn,.presets button,.againbox{font-size:.85rem;font-weight:500}
   .againbox .againchev{display:none}   /* 手機（iPhone）不放下拉箭頭，只留數字 */
 }
+/* 右下角的「回到最上面」：往下滑超過一個畫面高才出現 */
+.totop{
+  position:fixed;z-index:20;
+  right:calc(16px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));
+  width:44px;height:44px;padding:0;border-radius:50%;
+  appearance:none;border:1px solid var(--rule-strong);background:var(--card);color:var(--ink-soft);
+  display:grid;place-items:center;cursor:pointer;touch-action:manipulation;
+  box-shadow:0 4px 14px rgba(0,0,0,.35);transition:color .12s,border-color .12s;
+}
+@media (hover:hover){.totop:hover{color:var(--ink);border-color:var(--ink-faint)}}
+.totop:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
@@ -588,6 +599,13 @@ header{display:flex;flex-direction:column;gap:14px}
   </section>
 
 </div>
+
+<!-- 往下滑到單字表時，右下角出現 ^，點一下回到最上面 -->
+<button class="totop" id="totop" type="button" title="回到最上面" aria-label="回到最上面" hidden>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6 15l6-6 6 6"/>
+  </svg>
+</button>
 
 <script>
 (function(){
@@ -1815,6 +1833,13 @@ header{display:flex;flex-direction:column;gap:14px}
     if(document.visibilityState === "visible") syncNow();
   });
   window.addEventListener("online", syncNow);
+
+  /* ---------- 回到最上面 ---------- */
+  var toTop = $("totop");
+  function updateToTop(){ toTop.hidden = window.scrollY < window.innerHeight; }   // 往下滑超過一個畫面高才出現
+  window.addEventListener("scroll", updateToTop, {passive:true});
+  window.addEventListener("resize", updateToTop);
+  toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
 
   /* ---------- 自動更新 ----------
      /api/version 回傳這次部署的版本號。回到頁面時有新版本就立刻重新整理；
