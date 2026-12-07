@@ -397,6 +397,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card:not(.is-cloze) .ex,.card:not(.is-cloze) .exz{display:inline}
 .card:not(.is-cloze) .exz{cursor:pointer;margin-left:.5em}   /* 點英文例句才出現的中文翻譯，接在英文後面 */
 .exz-head{white-space:nowrap}
+.card:not(.is-cloze) .exz.own-line{display:block;margin-left:0;margin-top:2px}   /* 英文只有一行：中文自己一行 */
 .exz-arrow{display:inline-block;vertical-align:-.15em;margin-right:.3em}   /* ↳ 箭頭：跟中文翻譯同色（currentColor） */
 
 /* ---- 回答 ---- */
@@ -824,6 +825,16 @@ header{display:flex;flex-direction:column;gap:14px}
   var LEVEL = {};                 // 單字 -> a1～c2（各等級正確率用）
   // 例句中文翻譯開頭的 ↳ 箭頭（粗線）：箭頭和中文第一個字包在一起不換行，箭頭不會單獨留在上一行的行尾
   var EXZ_ARROW = '<svg class="exz-arrow" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v7a3 3 0 0 0 3 3h10M15 11l4 4-4 4"/></svg>';
+  /* 中文翻譯放哪裡：英文例句只有一行 → 中文自己換到下一行；英文有兩行以上 → 中文直接接在英文後面（使用者 2026-12-07 指定）。
+     要等英文排好版才量得到幾行，所以每次畫字卡、視窗大小變了都重量一次 */
+  function layoutExz(){
+    if(el.exz.hidden || el.cardex.hidden) return;
+    el.exz.classList.remove("own-line");
+    var tops = {};
+    Array.prototype.forEach.call(el.ex.getClientRects(), function(r){ tops[Math.round(r.top)] = 1; });   // 英文每一行一個方框
+    if(Object.keys(tops).length <= 1) el.exz.classList.add("own-line");
+  }
+  window.addEventListener("resize", function(){ layoutExz(); });
   function fillExz(text){
     el.exz.textContent = "";
     if(!text) return;
@@ -1685,6 +1696,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.ipa.textContent = c.ipa;
     var exOk = fillExample(el.ex, c.ex, c.w, zhMode);
     el.cardex.hidden = !state.examples || state.mode === "listen" || !c.ex || !exOk;   // 聽音不放例句（例句裡有答案）
+    layoutExz();
 
     el.answer.innerHTML = "";
     if(state.reviewing && !state.weak){
