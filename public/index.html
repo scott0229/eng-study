@@ -140,6 +140,8 @@ header{display:flex;flex-direction:column;gap:14px}
   border-radius:6px;background:var(--ai-wash);color:var(--ai);
   font-weight:600;font-variant-numeric:tabular-nums;padding:.2em .4em;
 }
+/* 選項難度是「一般」時，右邊那一格不亮 */
+#hard[aria-checked="false"] .againval{background:none;color:var(--ink-soft);font-weight:400;border:1px solid var(--rule-strong);padding:calc(.2em - 1px) calc(.4em - 1px)}
 #acct-title{font-size:1rem}   /* 沒登入時最上面的「還沒登入」：跟登入後的名字一樣大 */
 /* 複習頻率的對話框（外框、X、「離開」沿用正確率對話框的樣式）：兩組選項，中間一條線隔開 */
 .lvstats.rfdlg{width:340px;padding-top:26px;padding-bottom:14px}   /* 沒有標題：上面多留一點；右上角的 X 留在原本的角落（使用者指定不要跟著往下）。
@@ -622,6 +624,10 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
           <span>字卡顯示例句</span><span class="tgl" aria-hidden="true"></span>
         </button>
+        <!-- 選項難度（使用者 2026-12-08 指定）：點一下在「一般」「困難」之間切換。困難＝錯的選項挑長得像、同詞性、同等級的字（見 makeChoices） -->
+        <button class="setrow" id="hard" type="button" role="switch" aria-checked="false" title="困難：錯的選項會挑長得像的字，以及同詞性、同等級的字。點一下切換">
+          <span>選項難度</span><span class="setval"><span class="againval" id="hard-val">一般</span></span>
+        </button>
         <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡 -->
         <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
           <span>複習頻率</span>
@@ -898,7 +904,8 @@ header{display:flex;flex-direction:column;gap:14px}
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true,
-    mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑），只存本機
+    mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
+    hard:false,                                    // 選項難度：false＝一般（隨機挑），true＝困難（長得像、同詞性、同等級）；跟著帳號同步
     again:10,                                     // 剛答錯的字隔幾題再出：5／10／20／30，只存本機
     retention:0.9,                                // 目標記憶保留率（FSRS）：0.85／0.9／0.95，預設 90%（使用者 2026-12-07 指定），只存本機
     weak:false,                                   // true＝加強複習：只練不熟過的字；false＝全部
@@ -952,6 +959,7 @@ header{display:flex;flex-direction:column;gap:14px}
         state.examSets[state.exam] = state.sets.slice();
         // 發音的開關隱藏了（2026-12-07），所以不讀存下來的值，一律是開的：不然之前按成靜音的裝置會沒辦法開回來
         if(typeof d.examples === "boolean") state.examples = d.examples;
+        if(typeof d.hard === "boolean") state.hard = d.hard;
         if(Array.isArray(d.mixModes)){
           var mm = d.mixModes.filter(function(m){ return m === "card" || m === "zh" || m === "listen"; });
           if(mm.length) state.mixModes = mm;
@@ -1039,7 +1047,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
-        sound:state.sound, examples:state.examples, mixModes:state.mixModes, again:state.again, retention2:state.retention, weak:state.weak,
+        sound:state.sound, examples:state.examples, mixModes:state.mixModes, hard:state.hard, again:state.again, retention2:state.retention, weak:state.weak,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
@@ -1555,16 +1563,63 @@ header{display:flex;flex-direction:column;gap:14px}
     used[c.zh] = true; used["w:" + c.w.toLowerCase()] = true;
     zhTerms(c.zh).forEach(function(t){ mine[t] = true; });
     function sameMeaning(x){ return zhTerms(x.zh).some(function(t){ return mine[t]; }); }
-    function take(pool){
+    function ok(x){ return !used[x.zh] && !used["w:" + x.w.toLowerCase()] && !sameMeaning(x); }
+    function add(x){ used[x.zh] = true; used["w:" + x.w.toLowerCase()] = true; out.push(x); }
+    function take(pool, max){                    // max：最多再拿幾個（不給就拿到滿四個）
+      var n = 0;
       shuffle(pool).forEach(function(x){
-        if(out.length < 4 && !used[x.zh] && !used["w:" + x.w.toLowerCase()] && !sameMeaning(x)){
-          used[x.zh] = true; used["w:" + x.w.toLowerCase()] = true; out.push(x);
-        }
+        if(out.length < 4 && (max === undefined || n < max) && ok(x)){ add(x); n++; }
       });
     }
-    take((state.weak ? weakWords() : listWords()).slice());   // 複製一份再洗牌：listWords() 就是字表本身，直接洗會把字表順序打亂
+    var range = state.weak ? weakWords() : listWords();
+    if(state.hard){
+      /* 選項難度「困難」（使用者 2026-12-08 指定）：兩個長得像的字（combination 配 combustion、compensation…），
+         加一個同詞性、同等級的字，不能再靠詞性或「哪個字看起來最難」刪掉選項。不三個都挑長得像的，
+         免得看到一排很像的字就知道在考哪一個。挑不滿的照同詞性 → 一般的順序補 */
+      var looks = lookAlikes(c).filter(ok);
+      shuffle(looks.slice(0, 6)).slice(0, 2).forEach(function(x){ if(out.length < 4 && ok(x)) add(x); });
+      var myPos = posOf(c), lv = LEVEL[c.w];
+      var samePos = function(x){ var p = posOf(x); return myPos.some(function(t){ return p.indexOf(t) !== -1; }); };
+      take(range.filter(function(x){ return samePos(x) && LEVEL[x.w] === lv; }), 1);
+      take(range.filter(samePos));
+      take(ENTRIES[c.list].filter(samePos));
+    }
+    take(range.slice());   // 複製一份再洗牌：listWords() 就是字表本身，直接洗會把字表順序打亂
     take(ENTRIES[c.list].slice());
     return shuffle(out);
+  }
+  // 這個字有哪些詞性（從中文意思前面的 n.、v.、adj.… 抓出來），算過就記在那個字上
+  function posOf(c){
+    if(!c._pos) c._pos = (String(c.zh || "").match(/[A-Za-z]+\./g) || []).map(function(t){ return t.toLowerCase(); });
+    return c._pos;
+  }
+  /* 長得像的字，最像的排前面：看開頭一樣幾個字母、結尾一樣幾個字母、差幾個字母（編輯距離）、長度差多少。
+     開頭至少兩個字母一樣，或結尾至少三個字母一樣才算。從整個字表找（不限目前選的單字集），
+     片語（有空白的）只跟片語比、單字只跟單字比。每個字算一次就記起來 */
+  function lookAlikes(c){
+    if(c._look) return c._look;
+    var w = c.w.toLowerCase(), phrase = w.indexOf(" ") !== -1, list = [];
+    ENTRIES.all.forEach(function(x){
+      var v = x.w.toLowerCase();
+      if(v === w || (v.indexOf(" ") !== -1) !== phrase || Math.abs(v.length - w.length) > 4) return;
+      var n = Math.min(w.length, v.length), pre = 0, suf = 0;
+      while(pre < n && w.charCodeAt(pre) === v.charCodeAt(pre)) pre++;
+      while(suf < n - pre && w.charCodeAt(w.length - 1 - suf) === v.charCodeAt(v.length - 1 - suf)) suf++;
+      if(pre < 2 && suf < 3) return;
+      list.push({x:x, s:pre * 1.5 + suf - editDistance(w, v) * 0.8 - Math.abs(w.length - v.length) * 0.3});
+    });
+    list.sort(function(a, b){ return b.s - a.s; });
+    return (c._look = list.slice(0, 12).map(function(o){ return o.x; }));
+  }
+  function editDistance(a, b){
+    var prev = [], i, j;
+    for(j = 0; j <= b.length; j++) prev[j] = j;
+    for(i = 1; i <= a.length; i++){
+      var cur = [i];
+      for(j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
   }
 
   // 選了一個：對的變綠、錯的變紅，記進熟練度；答對自動下一題，答錯等按字卡右邊的 >
@@ -1688,7 +1743,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
+    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
@@ -1930,6 +1985,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.sound.title = state.sound ? "目前會發音，點一下改成靜音" : "目前靜音，點一下改成發音";
     el.againVal.textContent = state.again + "・" + Math.round(state.retention * 100) + "%";   // 複習頻率膠囊：兩個設定
     el.examples.setAttribute("aria-checked", state.examples ? "true" : "false");
+    el.hard.setAttribute("aria-checked", state.hard ? "true" : "false");
+    el.hardVal.textContent = state.hard ? "困難" : "一般";
     var ms = modeStat(), nW = ms.w, nR = ms.r;        // 只顯示目前這個模式的
     el.countWrong.textContent = nW;
     el.countRight.textContent = nR;
@@ -2443,6 +2500,8 @@ header{display:flex;flex-direction:column;gap:14px}
   el.card.addEventListener("click", closePrefs, true);      // capture：卡片裡的按鈕會擋掉往上傳的 click，所以在往下傳時就先收
   el.choices.addEventListener("click", closePrefs, true);
   el.examples.addEventListener("click", function(){ state.examples = !state.examples; prefsChanged(); save(); render(); });   // 跟著帳號同步（2026-12-08）
+  // 選項難度：下一題開始用新的挑法（目前這一題的選項不動）
+  el.hard.addEventListener("click", function(){ state.hard = !state.hard; prefsChanged(); save(); renderTop(); });
 
   /* 複習頻率的對話框：
      剛答錯的字：隔幾題再出一次（當下的補救，只在這次練習裡，見 requeue）。
@@ -3093,6 +3152,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var rmix = Array.isArray(rp.mix) ? MIX_MODES.filter(function(m){ return rp.mix.indexOf(m) !== -1; }) : [];
       if(rmix.length && rmix.join() !== mixList().join()){ state.mixModes = rmix; mixBag = []; sync.redraw = true; }
       if((rp.ex === 0 || rp.ex === 1) && !!rp.ex !== state.examples){ state.examples = !!rp.ex; sync.redraw = true; }
+      if((rp.hard === 0 || rp.hard === 1) && !!rp.hard !== state.hard){ state.hard = !!rp.hard; sync.redraw = true; }
       state.prefsT = rt; state.prefsDirty = false;
     }else if(state.prefsT > rt) state.prefsDirty = true;
     var rn = remote && remote.nick, rnt = rn && typeof rn === "object" ? num(rn.t) : 0;   // 名字：後改的贏
@@ -3120,7 +3180,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(state.fsrs[w]) body.fsrs[w] = state.fsrs[w];
       });
     }
-    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, t:state.prefsT};
+    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, hard:state.hard ? 1 : 0, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, t:state.selT};
     body.lr = state.learnReset;                            // 這台上次清除學習紀錄的時間：比帳號的舊，伺服器就不收這台送的答對次數和 FSRS（還沒清的舊紀錄）
