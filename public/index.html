@@ -545,7 +545,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak-item .wrow:active{opacity:.5}
 /* 單字的加強複習：一行一個字，編號、單字、音標、中文（太長截斷）、難度星星、✗／✓ */
 .all-list.wlist{grid-template-columns:minmax(0,1fr)}
-.wlist .aipa{font-family:var(--f-word);font-size:.85rem;color:var(--ink-soft);white-space:nowrap;flex:none}
+.wlist .aipa{font-family:var(--f-word);font-size:.85rem;color:var(--ink-soft);white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}   /* 窄手機上單字和音標都很長時（correspondence），中文先縮成 0，再來音標縮短加「…」，星星才不會超出清單右邊（2026-12-08） */
 .wlist .az{flex:1;min-width:0}
 .wlist .astars{display:inline-flex;gap:2px;align-self:center;flex:none;color:var(--ink-icon);font-size:calc(.8rem - 2px)}
 .wlist .astars svg{display:block}
