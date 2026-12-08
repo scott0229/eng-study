@@ -235,7 +235,14 @@ header{display:flex;flex-direction:column;gap:14px}
 .filters{display:flex;flex-direction:column;gap:10px;margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
 /* 考試和分數段放在最上面，練習方式那一排在它下面（使用者 2026-12-07 指定：先選成績，再選測驗方法）；分隔線改畫在練習方式那一排上面 */
 #filters{margin-top:0;padding-top:0;border-top:0}
-#parts{margin-top:-8px;padding-top:0;border-top:0}   /* 考題的三個部分緊接在練習方式下面，不畫分隔線（使用者 2026-12-07 指定）；間距 14px 跟設定那一排一樣 */
+#parts{margin-top:-8px;padding-top:0;border-top:0}
+/* 選了混合時，練習方式下面的一行提示；開始作答就收起來（使用者 2026-12-08 指定） */
+.mixhint{margin:-8px 0 0;font-size:.82rem;color:var(--ink-soft)}
+/* 混合鈕要能長按：手機上長按不要跳出選字、複製那些選單 */
+#mode-mix{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
+.chk{flex:none;width:20px;height:20px;border:1.5px solid var(--rule-strong);border-radius:5px;display:grid;place-items:center;color:transparent;transition:background .12s,border-color .12s}
+.setrow[aria-checked="true"] .chk{background:var(--ai);border-color:var(--ai);color:var(--card)}   /* 考題的三個部分緊接在練習方式下面，不畫分隔線（使用者 2026-12-07 指定）；間距 14px 跟設定那一排一樣 */
 #filters:not([hidden]) + header{margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
 .filters-head{display:flex;align-items:flex-start;gap:10px}   /* 不換行：放不下時是考試按鈕自己折成兩行，頭像鈕一直留在第一排最右邊 */
 /* 帳號：第一排最右邊的圓形頭像鈕 */
@@ -590,7 +597,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <button id="mode-card" aria-pressed="true" title="看英文，從四個中文意思選一個">英→中</button>
         <button id="mode-zh" aria-pressed="false" title="看中文，從四個英文單字選一個">中→英</button>
         <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個">聽音</button>
-        <button id="mode-mix" aria-pressed="false" title="英→中、中→英、聽音三種混著出題，每一題隨機一種">混合</button>
+        <button id="mode-mix" aria-pressed="false" title="英→中、中→英、聽音混著出題，每一題隨機一種（長按或按右鍵可以挑選類型）">混合</button>
       </div>
       <!-- 考題自己一顆膠囊，緊接在單字模式右邊（使用者 2026-12-08 指定）：它不是從單字表出題，跟左邊四個單字模式分開 -->
       <div class="seg" role="group" aria-label="歷屆考題">
@@ -635,6 +642,24 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="lvreset lvclose" id="acct-close" type="button">確定</button>
       </div>
     </dialog>
+    <!-- 混合的類型：長按（電腦上也可以按右鍵）混合鈕打開。勾選的類型混著出題，可以多選，至少一種；點了馬上生效，只記在這台裝置 -->
+    <dialog class="lvstats rfdlg" id="mixdlg" aria-label="混合的類型" tabindex="-1">
+      <button class="lvx" id="mix-x" type="button" title="關閉" aria-label="關閉">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="rfsec">
+        <div class="rfh">混合的類型</div>
+        <div class="rfd" id="mix-desc">勾選的類型會混著出題，至少選一種。</div>
+      </div>
+      <div class="setrows">
+        <button class="setrow" type="button" role="checkbox" aria-checked="true" data-mm="card"><span>英→中</span><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+        <button class="setrow" type="button" role="checkbox" aria-checked="true" data-mm="zh"><span>中→英</span><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+        <button class="setrow" type="button" role="checkbox" aria-checked="true" data-mm="listen"><span>聽音</span><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      </div>
+      <div class="lvbtns">
+        <button class="lvreset lvclose" id="mix-close" type="button">確定</button>
+      </div>
+    </dialog>
     <!-- 複習頻率的對話框：兩個設定，點了馬上生效。樣式跟正確率的對話框一樣 -->
     <dialog class="lvstats rfdlg" id="rfdlg" aria-label="複習頻率" tabindex="-1">
       <button class="lvx" id="rf-x" type="button" title="關閉" aria-label="關閉">
@@ -670,6 +695,9 @@ header{display:flex;flex-direction:column;gap:14px}
       </div>
     </dialog>
   </header>
+
+  <!-- 選了混合時的提示：開始作答（點卡片、選項）就收起來 -->
+  <p class="mixhint" id="mixhint" hidden>長按混合鈕可以挑選類型</p>
 
   <!-- 閱讀測驗：多益閱讀的三個部分。目前只有句子填空（Part 5）有題目 -->
   <section class="filters" id="parts" hidden>
@@ -868,6 +896,7 @@ header{display:flex;flex-direction:column;gap:14px}
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true,
+    mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑），只存本機
     again:10,                                     // 剛答錯的字隔幾題再出：5／10／20／30，只存本機
     retention:0.9,                                // 目標記憶保留率（FSRS）：0.85／0.9／0.95，預設 90%（使用者 2026-12-07 指定），只存本機
     weak:false,                                   // true＝加強複習：只練不熟過的字；false＝全部
@@ -921,6 +950,10 @@ header{display:flex;flex-direction:column;gap:14px}
         state.examSets[state.exam] = state.sets.slice();
         // 發音的開關隱藏了（2026-12-07），所以不讀存下來的值，一律是開的：不然之前按成靜音的裝置會沒辦法開回來
         if(typeof d.examples === "boolean") state.examples = d.examples;
+        if(Array.isArray(d.mixModes)){
+          var mm = d.mixModes.filter(function(m){ return m === "card" || m === "zh" || m === "listen"; });
+          if(mm.length) state.mixModes = mm;
+        }
         if(d.again === 5 || d.again === 10 || d.again === 20 || d.again === 30) state.again = d.again;
         // 存在 retention2。第一版存在 retention，但那是還沒選過就自動存下的預設值 95%；預設改成 90% 之後不沿用，大家都從 90% 開始
         if(RETENTIONS.indexOf(d.retention2) !== -1) state.retention = d.retention2;
@@ -1004,7 +1037,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
-        sound:state.sound, examples:state.examples, again:state.again, retention2:state.retention, weak:state.weak,
+        sound:state.sound, examples:state.examples, mixModes:state.mixModes, again:state.again, retention2:state.retention, weak:state.weak,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
@@ -1373,8 +1406,12 @@ header{display:flex;flex-direction:column;gap:14px}
      三種各出一次才重新洗一輪，不會連續好幾題都是同一種 */
   var MIX_MODES = ["card", "zh", "listen"], mixBag = [];
   function qMode(){ return state.mode === "mix" ? (state.qm || "card") : state.mode; }
+  function mixList(){                    // 長按混合鈕勾選的類型（至少一種）
+    var l = MIX_MODES.filter(function(m){ return state.mixModes.indexOf(m) !== -1; });
+    return l.length ? l : MIX_MODES.slice();
+  }
   function peekMix(){                    // 下一題會是哪一種（先看不拿）
-    if(!mixBag.length) mixBag = shuffle(MIX_MODES.slice());
+    if(!mixBag.length) mixBag = shuffle(mixList());
     return mixBag[mixBag.length - 1];
   }
   function drawMix(){ var m = peekMix(); mixBag.pop(); return m; }
@@ -1647,7 +1684,7 @@ header{display:flex;flex-direction:column;gap:14px}
     card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
-    mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mCloze:$("mode-cloze"),
+    mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     examples:$("examples"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
@@ -1880,6 +1917,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.allSection.hidden = state.mode === "cloze" && !CLOZE.length;   // 克漏字：這一區換成題目表（列出全部題目），沒有題目就收起來
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.mMix.setAttribute("aria-pressed", state.mode === "mix" ? "true" : "false");
+    el.mixHint.hidden = !(state.mode === "mix" && mixHintOn);
     el.sound.setAttribute("aria-pressed", state.sound ? "false" : "true");   // 只有靜音時亮起來
     el.soundLabel.textContent = state.sound ? "發音" : "靜音";      // 預設發音（喇叭有聲波）；點了變靜音（喇叭打叉）
     el.sound.title = state.sound ? "目前會發音，點一下改成靜音" : "目前靜音，點一下改成發音";
@@ -2393,6 +2431,7 @@ header{display:flex;flex-direction:column;gap:14px}
   //（原本 ⋮ 打開的設定那一排也一起收；那些設定 2026-12-07 搬進帳號對話框了）
   function closePrefs(){
     el.sets.classList.add("folded");
+    mixHintOn = false; el.mixHint.hidden = true;           // 混合的提示也收起來
   }
   el.card.addEventListener("click", closePrefs, true);      // capture：卡片裡的按鈕會擋掉往上傳的 click，所以在往下傳時就先收
   el.choices.addEventListener("click", closePrefs, true);
@@ -2528,7 +2567,9 @@ header{display:flex;flex-direction:column;gap:14px}
     });
   });
 
+  var mixHintOn = false;                 // 混合的提示：選了混合時打開，開始作答就收起來
   function setMode(m){
+    if(m === "mix") mixHintOn = true;
     if(state.mode === m) return;
     clearHistory();
     state.mode = m; save(); refill(); nextCard();
@@ -2537,7 +2578,74 @@ header{display:flex;flex-direction:column;gap:14px}
   el.mZh.addEventListener("click", function(){ setMode("zh"); });
   el.mCloze.addEventListener("click", function(){ setMode("cloze"); });
   el.mListen.addEventListener("click", function(){ setMode("listen"); });
-  el.mMix.addEventListener("click", function(){ setMode("mix"); });
+  /* 混合鈕：點一下＝選混合；長按（0.5 秒）或按右鍵＝打開「混合的類型」（還沒選混合的話一起選上）。
+     長按之後放開時瀏覽器還會送一次 click，那一次不要再處理 */
+  var mixPress = null, mixLong = false, mixPtr = "";
+  function openMixPicker(){
+    if(state.mode !== "mix") setMode("mix");
+    showMix(true);
+  }
+  el.mMix.addEventListener("click", function(){
+    if(mixLong){ mixLong = false; return; }
+    setMode("mix");
+  });
+  el.mMix.addEventListener("pointerdown", function(e){
+    if(e.button) return;                                   // 只管左鍵和手指
+    mixLong = false; mixPtr = e.pointerType;
+    clearTimeout(mixPress);
+    mixPress = setTimeout(function(){ mixLong = true; openMixPicker(); }, 500);
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function(t){
+    el.mMix.addEventListener(t, function(){ clearTimeout(mixPress); });
+  });
+  el.mMix.addEventListener("contextmenu", function(e){     // 右鍵；Android 長按也會送這個
+    e.preventDefault();
+    clearTimeout(mixPress);
+    if(!el.mixDlg.open){
+      if(mixPtr && mixPtr !== "mouse") mixLong = true;     // 手指長按：放開時還會送一次 click；滑鼠右鍵不會
+      openMixPicker();
+    }
+  });
+  function renderMix(){
+    Array.prototype.forEach.call(el.mixRows, function(b){
+      b.setAttribute("aria-checked", state.mixModes.indexOf(b.dataset.mm) !== -1 ? "true" : "false");
+    });
+  }
+  function showMix(open){
+    if(open){
+      renderMix();
+      if(!el.mixDlg.open){
+        if(el.mixDlg.showModal) el.mixDlg.showModal(); else el.mixDlg.setAttribute("open", "");
+        el.mixDlg.focus();                                 // 焦點放在對話框本身，不要預設亮著哪一列
+      }
+    }else if(el.mixDlg.open){
+      if(el.mixDlg.close) el.mixDlg.close(); else el.mixDlg.removeAttribute("open");
+    }
+  }
+  Array.prototype.forEach.call(el.mixRows, function(b){
+    b.addEventListener("click", function(){
+      var m = b.dataset.mm, on = state.mixModes.indexOf(m) !== -1;
+      if(on && mixList().length <= 1) return;               // 至少留一種
+      state.mixModes = MIX_MODES.filter(function(x){ return x === m ? !on : state.mixModes.indexOf(x) !== -1; });
+      mixBag = [];                                          // 下一題照新的勾選重新洗
+      save(); renderMix();
+      // 目前這一題還沒作答、它的類型剛被取消：換成勾選的類型（同一個字）
+      if(state.mode === "mix" && histPos === -1 && state.current && !state.current.cloze && !state.revealed && mixList().indexOf(state.qm) === -1){
+        state.qm = drawMix(); kbIdx = -1; render();
+        if(qMode() === "listen" && touched) speak(state.current.w, true);
+        else if(qMode() === "card" && touched && state.sound) speak(state.current.w);
+      }
+    });
+  });
+  el.mixDlg.addEventListener("close", function(){ mixLong = false; });   // 長按後那一次 click 沒送來（被對話框擋掉）也不要留著
+  el.mixX.addEventListener("click", function(){ showMix(false); });
+  el.mixClose.addEventListener("click", function(){ showMix(false); });
+  el.mixDlg.addEventListener("click", function(e){        // 點對話框外面的暗色區域：關掉
+    if(e.target === el.mixDlg){
+      var r = el.mixDlg.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showMix(false);
+    }
+  });
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
     b.addEventListener("click", function(){
@@ -2564,7 +2672,7 @@ header{display:flex;flex-direction:column;gap:14px}
     ctrlAlone = false;
     var tag = (e.target && e.target.tagName) || "";
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    if(el.rfDlg.open || el.acctDlg.open || el.lvStats.open || !state.current) return;
+    if(el.rfDlg.open || el.acctDlg.open || el.mixDlg.open || el.lvStats.open || !state.current) return;
     state.showZh = !state.showZh;
     render();
   });
@@ -2572,7 +2680,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    if(el.rfDlg.open || el.acctDlg.open) return;                             // 複習頻率的對話框開著：按鍵留給對話框（Esc 關掉、空白鍵按按鈕），不要動到後面的字卡
+    if(el.rfDlg.open || el.acctDlg.open || el.mixDlg.open) return;                             // 複習頻率的對話框開著：按鍵留給對話框（Esc 關掉、空白鍵按按鈕），不要動到後面的字卡
     // 1–4 選答案，↑↓ 移動選項＋Enter（或 →）作答，空白鍵＝聽發音（作答前後都是，不會換題），→ 下一題，Esc＝按愛心
     if(e.key === "Escape"){
       if(el.lvStats.open || !state.current) return;      // 正確率對話框開著時，Esc 是關對話框
