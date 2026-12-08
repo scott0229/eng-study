@@ -279,6 +279,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .uname{display:block;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .usep{flex:none;width:1px;height:1.05em;background:var(--rule-strong)}
 .umode{flex:none;white-space:nowrap}
+/* 收到的彩蛋數量（使用者 2026-12-08 指定）：接在模式後面，彩色的拉炮圖示＋數字。只是顯示，不能點 */
+.eggs{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:.9rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.eggs svg{flex:none}
 .umode[aria-checked="true"]{color:var(--ai);font-weight:500}
 .utext:focus{outline:none}
 .utext:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:4px}
@@ -590,6 +593,21 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="utext" id="acct" type="button" aria-label="登入和設定"><span class="uname" id="acct-label">登入</span></button>
       <span class="usep" aria-hidden="true"></span>
       <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
+      <span class="usep" aria-hidden="true"></span>
+      <!-- 彩蛋：連續答對放過幾次特效（一般的特效和字卡碎掉都算），這個帳號每台裝置加起來 -->
+      <span class="eggs" id="eggs" title="收到的彩蛋：連續答對放特效的次數，每台裝置加起來">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+          <path d="M2.6 21.4L8.4 8.6l7 7z" fill="#84A7DE"/>
+          <path d="M5 16.2l3.6 3.4M6.8 12.2l5.8 5.6" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="13.2" y="3" width="2.6" height="2.6" rx=".5" fill="#EB7259" transform="rotate(20 14.5 4.3)"/>
+          <rect x="18.6" y="7.4" width="2.6" height="2.6" rx=".5" fill="#94B884" transform="rotate(-18 19.9 8.7)"/>
+          <circle cx="19.6" cy="3.6" r="1.4" fill="#E8C56B"/>
+          <circle cx="10.8" cy="4.6" r="1.1" fill="#C59BE8"/>
+          <path d="M15.4 9.6c1.6-1 2-2.6 1.4-4.2" fill="none" stroke="#F29CB7" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M17.6 13.2c1.4-.2 2.8.2 3.8 1.2" fill="none" stroke="#5FC4C0" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span id="egg-n">0</span>
+      </span>
     </div>
     <div class="filters-head">
       <div class="presets">
@@ -961,6 +979,9 @@ header{display:flex;flex-direction:column;gap:14px}
        statsMine＝這台裝置自己答的（模式 -> {r,w,lv}），送上去的是這個；statsEpoch＝模式 -> 上次「重新統計」的時間；
        statsDirty＝改了還沒送的模式；deviceId＝這台裝置（這一份紀錄）的代號，亂數 */
     deviceId:null, statsMine:{}, statsEpoch:{}, statsDirty:{},
+    /* 彩蛋（收到幾次連對特效）：eggMine＝這台裝置自己收到的，同步時送這個；eggOther＝帳號裡其他裝置加起來的（伺服器給的）；
+       畫面上顯示兩個相加。eggDirty＝這台的數字改了還沒送 */
+    eggMine:0, eggOther:0, eggDirty:false,
     /* 統計面板標題的「N 個單字」（閱讀測驗是「不重複 N 題」）：模式 -> {單字或題號: 1}，從上次重新統計起答過的，
        所有裝置合起來（seen）；seenNew＝這台新答到、還沒送上去的。2026-12-07 才開始記，之前答的不算在裡面 */
     seen:{}, seenNew:{},
@@ -1073,6 +1094,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(Array.isArray(d.statsDirty)) d.statsDirty.forEach(function(m){ if(MODE_IDS.indexOf(m) !== -1) state.statsDirty[m] = 1; });
         if(typeof d.deviceId === "string" && /^[a-z0-9]{8,32}$/.test(d.deviceId)) state.deviceId = d.deviceId;
         state.statsAdopt = d.statsAdopt === true;
+        state.eggMine = Math.max(0, Math.floor(num(d.eggMine))); state.eggOther = Math.max(0, Math.floor(num(d.eggOther))); state.eggDirty = !!d.eggDirty;
         ["seen", "seenNew"].forEach(function(f){
           if(d[f] && typeof d[f] === "object") MODE_IDS.forEach(function(m){ if(d[f][m] && typeof d[f][m] === "object") state[f][m] = d[f][m]; });
         });
@@ -1093,6 +1115,7 @@ header{display:flex;flex-direction:column;gap:14px}
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
         nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty, selT:state.selT, selDirty:state.selDirty,
+        eggMine:state.eggMine, eggOther:state.eggOther, eggDirty:state.eggDirty,
         deviceId:state.deviceId, statsMine:state.statsMine, statsEpoch:state.statsEpoch, statsDirty:Object.keys(state.statsDirty),
         seen:state.seen, seenNew:state.seenNew, statsAdopt:state.statsAdopt,
         lww:state.lww, lwwDirty:Object.keys(state.lwwDirty)
@@ -1775,6 +1798,7 @@ header{display:flex;flex-direction:column;gap:14px}
         // 滿 2 倍、4 倍…：里程碑特效（字卡碎掉），等換下一張時放；其他照一般的特效
         if(streak % (state.fxEvery * 2) === 0 && el.card.animate) fxMilestone(streak);
         else fxPlay(streak);
+        state.eggMine++; state.eggDirty = true;   // 收到一顆彩蛋（下面的 save、scheduleSync 會存起來、送上去）
       }
     }
     else streak = 0;
@@ -2095,7 +2119,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
+    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), eggN:$("egg-n"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
@@ -2341,6 +2365,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.hardVal.textContent = state.hard ? "困難" : "簡單";
     el.hardQuick.setAttribute("aria-checked", state.hard ? "true" : "false");
     el.hardQuick.textContent = state.hard ? "困難模式" : "簡單模式";
+    el.eggN.textContent = fmt(state.eggMine + state.eggOther);
     Array.prototype.forEach.call(el.fxOpts.querySelectorAll("button"), function(b){
       b.setAttribute("aria-pressed", Number(b.dataset.v) === state.fxEvery ? "true" : "false");
     });
@@ -3470,6 +3495,12 @@ header{display:flex;flex-direction:column;gap:14px}
   // 把帳號裡的整份紀錄併進這台；這台比較新、或帳號裡沒有的，記到 dirty 等一下送上去。回傳這台有沒有變
   function mergeRemote(remote){
     var changed = false;
+    // 彩蛋：帳號裡每台裝置各有一個數字。別台的加起來顯示；自己那一格比這台記的多（這台的瀏覽器資料被清過）就以多的為準
+    var re = remote && remote.eggs && typeof remote.eggs === "object" ? remote.eggs : {}, eOther = 0, eMine = 0;
+    Object.keys(re).forEach(function(dev){ var n = Math.max(0, Math.floor(num(re[dev]))); if(dev === state.deviceId) eMine = n; else eOther += n; });
+    if(eMine > state.eggMine){ state.eggMine = eMine; sync.redraw = true; }
+    if(eOther !== state.eggOther){ state.eggOther = eOther; sync.redraw = true; }
+    if(state.eggMine > eMine) state.eggDirty = true;
     var rs = remote && remote.sel, rst = rs && typeof rs === "object" ? num(rs.t) : 0;   // 選的考試和分數段：後改的贏
     if(rst > state.selT && EXAMS[rs.exam]){
       var es = {};
@@ -3541,7 +3572,8 @@ header{display:flex;flex-direction:column;gap:14px}
     clearTimeout(sync.timer);
     var words = Object.keys(state.dirty), sentPrefs = state.prefsDirty, sentNick = state.nickDirty, sentLr = state.learnResetDirty, sentSel = state.selDirty, body = {};
     var statModes = Object.keys(state.statsDirty), lwwKeys = Object.keys(state.lwwDirty), sentStats = {}, sentLww = {};
-    if(!pull && !words.length && !sentPrefs && !sentNick && !sentLr && !sentSel && !statModes.length && !lwwKeys.length) return;       // 沒有東西要送
+    var sentEgg = state.eggDirty ? state.eggMine : -1;
+    if(!pull && !words.length && !sentPrefs && !sentNick && !sentLr && !sentSel && !statModes.length && !lwwKeys.length && sentEgg < 0) return;       // 沒有東西要送
     if(words.length){
       body.marks = {}; body.fsrs = {};
       words.forEach(function(w){
@@ -3553,6 +3585,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, hard:state.hard ? 1 : 0, fx:state.fxEvery, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, t:state.selT};
+    if(sentEgg >= 0){ body.dev = state.deviceId; body.eggs = sentEgg; }   // 這台收到的彩蛋數
     body.lr = state.learnReset;                            // 這台上次清除學習紀錄的時間：比帳號的舊，伺服器就不收這台送的答對次數和 FSRS（還沒清的舊紀錄）
     if(sentLr) body.lrNew = 1;                             // 這台剛清除：請伺服器把帳號裡的也清掉
     if(statModes.length){
@@ -3583,6 +3616,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(sentPrefs && state.prefsT === body.prefs.t) state.prefsDirty = false;
       if(sentNick && state.nick.t === body.nick.t) state.nickDirty = false;
       if(sentSel && state.selT === body.sel.t) state.selDirty = false;
+      if(sentEgg >= 0 && state.eggMine === sentEgg) state.eggDirty = false;
       if(sentLr && state.learnReset === body.lr) state.learnResetDirty = false;
       // 送出去之後沒有再改的，才算送完
       Object.keys(sentStats).forEach(function(mode){
@@ -3607,7 +3641,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(sync.redraw && el.lvStats.open) renderLvStats();
       if(sync.redraw && el.mixDlg.open) renderMix();
       sync.redraw = false;
-      if(Object.keys(state.dirty).length || state.prefsDirty || state.nickDirty || state.learnResetDirty || state.selDirty || Object.keys(state.statsDirty).length || Object.keys(state.lwwDirty).length) scheduleSync();   // 這台比較新的：再送上去
+      if(Object.keys(state.dirty).length || state.prefsDirty || state.nickDirty || state.learnResetDirty || state.selDirty || state.eggDirty || Object.keys(state.statsDirty).length || Object.keys(state.lwwDirty).length) scheduleSync();   // 這台比較新的：再送上去
     }).catch(function(){ /* 連不上：紀錄先留在這台，下次再送 */ }).then(function(){
       if(sync.sending){
         Object.keys(sync.sending).forEach(function(w){ state.dirty[w] = 1; });

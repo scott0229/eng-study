@@ -27,6 +27,7 @@
 //   marks：單字 -> {r: 答對次數}。
 //   fsrs ：單字 -> [S, D, 上次作答時間（秒）]，起始狀態多一格到期日（見 public/index.html 的 seedFsrs）。
 //   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, mix: 混合要混哪幾種, ex: 字卡顯示例句（1／0）, hard: 選項難度（1＝困難）, fx: 連對幾題放特效（0＝關）, t: 改的時間（毫秒）}
+//   eggs：彩蛋（連對特效放過幾次）。裝置代號 -> 那台裝置收到的總數；畫面上顯示全部加起來。只會變多，合併時每台取較大值
 //   stats：測驗結果（選項下面的 ✗／✓ 和細項）。模式 -> {e: 上次「重新統計」的時間, d: {裝置代號: {r, w, lv:{細項:{r,w}}}}, ws: [答過的單字或題號]}
 //          每台裝置只管自己答的次數，網頁顯示的是所有裝置加起來。ws 是所有裝置合起來答過哪些（不重複），統計面板標題的「N 個單字」。
 //   rv   ：加強複習清單。考試 -> 單字 -> {w: 答錯次數, t: 加入時間, f: 按了愛心, m: 最後改的時間}，刪掉的留 {x:1, m}
@@ -228,7 +229,7 @@ async function progress(request, env, url) {
 
   // 最常見的請求：開著的網頁每分鐘問一次「別台裝置有沒有改過」。只讀版本號，沒變就回一句話，不讀整份紀錄
   // （一個答過全部單字的帳號，整份紀錄約 500 KB，每次都讀進來、解析一遍要幾十毫秒）
-  const hasData = !!body.lrNew || ["marks", "fsrs", "prefs", "stats", "rv", "cz", "sk", "nick", "sel"].some((k) => body[k] && typeof body[k] === "object" && Object.keys(body[k]).length);
+  const hasData = !!body.lrNew || Number.isInteger(body.eggs) || ["marks", "fsrs", "prefs", "stats", "rv", "cz", "sk", "nick", "sel"].some((k) => body[k] && typeof body[k] === "object" && Object.keys(body[k]).length);
   if (body.pull && !hasData && Number(body.since) > 0) {
     const v = await env.DB.prepare("SELECT updated_at FROM progress WHERE id = ?1").bind(key).first();
     if (v && Number(v.updated_at) === Number(body.since)) return json({ ok: true, same: true, rev: Number(v.updated_at) });
@@ -275,7 +276,7 @@ function storedUser(row) {
   const out = emptyUser();
   if (!row || typeof row !== "object") return out;
   const obj = (x) => x && typeof x === "object" && !Array.isArray(x);
-  for (const k of ["marks", "fsrs", "stats", "cz", "sk"]) if (obj(row[k])) out[k] = row[k];
+  for (const k of ["marks", "fsrs", "stats", "cz", "sk", "eggs"]) if (obj(row[k])) out[k] = row[k];
   if (obj(row.prefs)) out.prefs = row.prefs;
   if (obj(row.nick)) out.nick = row.nick;
   if (obj(row.sel)) out.sel = row.sel;
@@ -285,7 +286,7 @@ function storedUser(row) {
 }
 
 function emptyUser() {
-  return { marks: {}, fsrs: {}, prefs: null, nick: null, sel: null, lr: 0, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {}, sk: {} };
+  return { marks: {}, fsrs: {}, prefs: null, nick: null, sel: null, lr: 0, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {}, sk: {}, eggs: {} };
 }
 
 // 時間（毫秒）：不是正整數就當 0，也不收離現在太遠的未來
@@ -388,6 +389,10 @@ function cleanUser(body) {
     if (p.hard === 0 || p.hard === 1) out.prefs.hard = p.hard;   // 選項難度（1＝困難）
     if ([0, 3, 5, 10, 20].includes(p.fx)) out.prefs.fx = p.fx;   // 連續答對幾題放一次特效（0＝關）
   }
+  // 彩蛋（連對特效放過幾次）：網頁送「這台裝置」的總數，裝置代號在 body.dev
+  if (typeof body.dev === "string" && DEV_ID.test(body.dev) && Number.isInteger(body.eggs) && body.eggs >= 0) {
+    out.eggs[body.dev] = Math.min(body.eggs, 10000000);
+  }
   out.lr = stamp(body.lr);                              // 送來的那台上次清除學習紀錄的時間
   out.lrNew = !!body.lrNew;
   const sl = body.sel;                                  // 選的考試和分數段
@@ -450,6 +455,11 @@ function pickFsrs(a, b) {
 // 把送上來的（incoming，清理過的）併進 merged（D1 裡讀出來的那一份，直接改它）。回傳有沒有變
 function mergeInto(merged, incoming) {
   let changed = false;
+  // 彩蛋：每台裝置一個數字，只會變多（取比較大的）
+  for (const [dev, n] of Object.entries(incoming.eggs || {})) {
+    const cur = merged.eggs[dev];
+    if (cur === undefined ? Object.keys(merged.eggs).length < MAX_DEVICES : n > cur) { merged.eggs[dev] = n; changed = true; }
+  }
   if (incoming.lrNew && incoming.lr > (merged.lr || 0)) {   // 那台剛清除學習紀錄：帳號裡的答對次數和 FSRS 全部清掉
     merged.marks = {}; merged.fsrs = {}; merged.lr = incoming.lr; changed = true;
   }
