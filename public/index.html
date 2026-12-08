@@ -157,7 +157,8 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (prefers-color-scheme:dark){.fxtxt{color:#E8C56B}}
 /* 里程碑特效：字卡碎成立體的彩色碎片。.shatter 疊在字卡正上方（放在 body 底下，用頁面座標），
    裡面每一片都是字卡的複製品，各自用 clip-path 只露出一塊三角形；最上面再一層 canvas 畫彩帶、火花、星星 */
-.shatter{position:absolute;z-index:5;pointer-events:none;perspective:650px;perspective-origin:50% 35%}
+.shatter{position:absolute;z-index:5;pointer-events:none;perspective:650px;perspective-origin:50% 35%;
+  overflow:hidden;border-radius:3px;isolation:isolate}   /* 碎片只在字卡的框裡：超出字卡邊緣就切掉，不蓋到下面的選項（使用者 2026-12-08 指定）。isolation：Safari 圓角裁切用 */
 .shatter .card{position:absolute;top:0;left:0;width:100%;max-width:none;height:100%;min-height:0;margin:0;box-shadow:none;pointer-events:none;will-change:transform}
 .shatter .tint{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0}
 .shatter canvas{position:absolute;top:0;left:0;width:100%;height:100%}
@@ -1986,6 +1987,7 @@ header{display:flex;flex-direction:column;gap:14px}
      三種動法隨機一種：fall（翻滾往下掉）、pop（朝畫面外炸開再掉落）、flutter（縮小、左右搖擺像彩帶飄落）。
      答對的當下只先跳「連對 N 題」（fxMilestone），記下等一下要放；nextCard 換內容之前呼叫 fxShatterStart 把字卡
      複製成三十片疊在字卡正上方，換完內容再讓碎片各自飛走（Web Animations），放完整個拿掉。
+     碎片、彩帶、火花都只畫在字卡的框裡（.shatter 有 overflow:hidden），掉到字卡邊緣就看不到了。
      複製品的 id 都拿掉，頁面上不會有重複的 id。瀏覽器沒有 element.animate 的話，照一般的特效放 */
   var fxShatterKind = null;
   function fxRnd(a, b){ return a + Math.random() * (b - a); }
@@ -2032,7 +2034,7 @@ header{display:flex;flex-direction:column;gap:14px}
         p.style.transformOrigin = gx + "% " + gy + "%";
         var tint = document.createElement("div"); tint.className = "tint"; tint.style.background = fxPick(); p.appendChild(tint);   // 翻滾時蓋上一層顏色
         box.appendChild(p);
-        var cx = gx / 100 - 0.5, cy = gy / 100 - 0.5, fall = Math.round(H * 1.25), dx = Math.round(fxRnd(-40, 40));
+        var cx = gx / 100 - 0.5, cy = gy / 100 - 0.5, fall = Math.round(H * 1.45), dx = Math.round(fxRnd(-40, 40));
         var ax = fxRnd(-1, 1).toFixed(2), ay = fxRnd(-1, 1).toFixed(2), az = fxRnd(-0.4, 0.4).toFixed(2), turn = Math.round(fxRnd(260, 620)) * (Math.random() < 0.5 ? -1 : 1);
         var rot = function(deg){ return " rotate3d(" + ax + "," + ay + "," + az + "," + Math.round(deg) + "deg)"; }, kf, dur, delay;
         if(kind === "fall"){
@@ -2040,14 +2042,14 @@ header{display:flex;flex-direction:column;gap:14px}
           kf = [{transform:"translate3d(0,0,0)" + rot(0), opacity:1},
                 {transform:"translate3d(" + Math.round(dx / 4) + "px,-8px," + Math.round(fxRnd(30, 90)) + "px)" + rot(turn * 0.08), opacity:1, offset:0.14, easing:"cubic-bezier(.5,0,.9,.6)"},
                 {transform:"translate3d(" + dx + "px," + Math.round(fall * 0.45) + "px," + Math.round(fxRnd(-40, 90)) + "px)" + rot(turn * 0.55), opacity:1, offset:0.6},
-                {transform:"translate3d(" + Math.round(dx * 1.4) + "px," + fall + "px,0)" + rot(turn), opacity:0}];
+                {transform:"translate3d(" + Math.round(dx * 1.4) + "px," + fall + "px,0)" + rot(turn), opacity:1}];
         }else if(kind === "pop"){
           delay = fxRnd(0, 50); dur = 1400;
           var ox = Math.round(cx * W * 0.7 + dx), oy = Math.round(cy * H * 0.8 - 25), z = Math.round(fxRnd(120, 260));
           kf = [{transform:"translate3d(0,0,0)" + rot(0), opacity:1, easing:"cubic-bezier(.1,.7,.3,1)"},
                 {transform:"translate3d(" + ox + "px," + oy + "px," + z + "px)" + rot(turn * 0.4), opacity:1, offset:0.3, easing:"cubic-bezier(.5,0,.9,.5)"},
                 {transform:"translate3d(" + Math.round(ox * 1.5) + "px," + Math.round(fall * 0.6) + "px," + Math.round(z * 0.6) + "px)" + rot(turn * 0.75), opacity:1, offset:0.7},
-                {transform:"translate3d(" + Math.round(ox * 1.8) + "px," + fall + "px,0)" + rot(turn), opacity:0}];
+                {transform:"translate3d(" + Math.round(ox * 1.8) + "px," + fall + "px,0)" + rot(turn), opacity:1}];
         }else{
           delay = fxRnd(0, 260); dur = fxRnd(1900, 2500);
           var sway = Math.round(fxRnd(30, 70)) * (Math.random() < 0.5 ? -1 : 1), bx = Math.round(cx * 60);
@@ -2055,7 +2057,7 @@ header{display:flex;flex-direction:column;gap:14px}
                 {transform:"translate3d(" + bx + "px," + Math.round(cy * 40 - 20) + "px," + Math.round(fxRnd(40, 140)) + "px) scale(.75)" + rot(turn * 0.2), opacity:1, offset:0.15},
                 {transform:"translate3d(" + (bx + sway) + "px," + Math.round(fall * 0.35) + "px,60px) scale(.6)" + rot(turn * 0.5), opacity:1, offset:0.45},
                 {transform:"translate3d(" + (bx - sway) + "px," + Math.round(fall * 0.7) + "px,40px) scale(.55)" + rot(turn * 0.8), opacity:1, offset:0.75},
-                {transform:"translate3d(" + bx + "px," + fall + "px,0) scale(.5)" + rot(turn * 1.1), opacity:0}];
+                {transform:"translate3d(" + bx + "px," + fall + "px,0) scale(.5)" + rot(turn * 1.1), opacity:1}];
         }
         jobs.push({p:p, tint:tint, kf:kf, dur:dur, delay:delay});
         if(delay + dur > last) last = delay + dur;
