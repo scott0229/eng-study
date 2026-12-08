@@ -314,7 +314,8 @@ header{display:flex;flex-direction:column;gap:14px}
    （考試那一排原本也縮過，頭像搬到最上面一排之後不用了） */
 @media (max-width:389px){.seg button{padding-inline:.7em}}   /* 練習方式那一排也是：「歷屆考題」四個字，混合鈕後面還可能多一個數字（「混合 2」） */
 .presets button[data-part]{font-size:calc(.9rem - 1px)}   /* 考題的三個部分比考試按鈕小 1px（使用者 2026-12-07 指定） */
-.presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"],#exam-review[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
+.presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
+#exam-review[aria-pressed="true"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu)}   /* 「複習」亮的時候用橘紅色（使用者 2026-12-08 指定；一度改成跟考試一樣的藍色，又改回來） */
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
 .presets button:disabled{opacity:.45;cursor:default}
 @media (hover:hover){.presets button:disabled:hover{border-color:var(--rule-strong);color:var(--ink-soft)}}
