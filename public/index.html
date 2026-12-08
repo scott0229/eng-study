@@ -607,9 +607,9 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
       <span class="usep" aria-hidden="true"></span>
       <!-- 分數：連續答對到放特效的那一刻，把這幾題的分數一次加上去；單字越難、連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
-      <button class="score" id="score" type="button" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 2,000 分依序多一個圖示：拉炮、煙火、星星、獎牌、獎盃。點一下可以把分數歸零（會先問）">
-        <!-- 分數旁邊的圖示（使用者 2026-12-08 指定）：每 2,000 分依序多一個，最多五個——拉炮（0–1,999）、煙火（2,000 起）、
-             星星（4,000 起）、獎牌（6,000 起）、獎盃（8,000 以上）。五個都在這裡，renderTop 照分數顯示前幾個 -->
+      <button class="score" id="score" type="button" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 2,000 分依序多一個圖示：拉炮、煙火、星星、獎牌、獎盃、皇冠，最多六個。點一下可以把分數歸零（會先問）">
+        <!-- 分數旁邊的圖示（使用者 2026-12-08 指定）：每 2,000 分依序多一個，最多六個——拉炮（0–1,999）、煙火（2,000 起）、
+             星星（4,000 起）、獎牌（6,000 起）、獎盃（8,000 起）、皇冠（10,000 以上）。六個都在這裡，renderTop 照分數顯示前幾個 -->
         <span class="score-icons" id="score-icons"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
           <path d="M2.6 21.4L8.4 8.6l7 7z" fill="#84A7DE"/>
           <path d="M5 16.2l3.6 3.4M6.8 12.2l5.8 5.6" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
@@ -639,6 +639,10 @@ header{display:flex;flex-direction:column;gap:14px}
           <path d="M9.6 5.4v2.4" stroke="#FFF3CF" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
           <circle cx="3.2" cy="14.6" r="1.1" fill="#F29CB7"/><rect x="19.4" y="12.6" width="2.2" height="2.2" rx=".5" fill="#5FC4C0" transform="rotate(20 20.5 13.7)"/>
           <circle cx="20.6" cy="20.6" r="1" fill="#C59BE8"/><circle cx="3.4" cy="20.8" r="1" fill="#94B884"/><circle cx="21.2" cy="2.6" r="1" fill="#EB7259"/>
+        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 6. 皇冠 -->
+          <path d="M3 18L4.5 8L9 12.5L12 5.5L15 12.5L19.5 8L21 18Z" fill="#E8C56B"/><rect x="3" y="18" width="18" height="2.6" rx=".6" fill="#C9A24E"/>
+          <circle cx="4.5" cy="8" r="1.3" fill="#E8C56B"/><circle cx="12" cy="5.5" r="1.3" fill="#E8C56B"/><circle cx="19.5" cy="8" r="1.3" fill="#E8C56B"/>
+          <circle cx="12" cy="15" r="1.4" fill="#EB7259"/><circle cx="7.6" cy="15.4" r="1.05" fill="#84A7DE"/><circle cx="16.4" cy="15.4" r="1.05" fill="#94B884"/>
         </svg></span>
         <span id="score-n">0</span>
       </button>
@@ -985,7 +989,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var KEY = "eng-flashcards-v1";
   var MODE_IDS = ["card", "zh", "listen", "mix", "cloze"];
   var FX_OPTS = [0, 3, 5, 10, 20];   // 連對特效：連續答對幾題放一次（0＝關）
-  var SCORE_PER_ICON = 2000, SCORE_ICONS_MAX = 5;   // 分數旁邊的圖示：每 2,000 分依序多一個（拉炮、煙火、星星、獎牌、獎盃），最多五個
+  var SCORE_PER_ICON = 2000, SCORE_ICONS_MAX = 6;   // 分數旁邊的圖示：每 2,000 分依序多一個（拉炮、煙火、星星、獎牌、獎盃、皇冠），最多六個
   var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"歷屆考題"};   // 閱讀測驗 → 考題（2026-12-07）→ 歷屆考題（2026-12-08，使用者指定）
 
   var state = {
@@ -2441,7 +2445,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.hardQuick.textContent = state.hard ? "困難模式" : "簡單模式";
     var pts = state.ptsMine + state.ptsOther;
     el.scoreN.textContent = fmt(pts);
-    // 分數旁邊的圖示：每 2,000 分依序多一個，最多五個（0–1,999 只有拉炮，8,000 以上五個全部）。五個都寫在 HTML 裡，這裡只決定顯示前幾個
+    // 分數旁邊的圖示：每 2,000 分依序多一個，最多六個（0–1,999 只有拉炮，10,000 以上六個全部）。六個都寫在 HTML 裡，這裡只決定顯示前幾個
     var want = Math.min(SCORE_ICONS_MAX, 1 + Math.floor(pts / SCORE_PER_ICON));
     Array.prototype.forEach.call(el.scoreIcons.children, function(svg, i){ svg.style.display = i < want ? "" : "none"; });
     Array.prototype.forEach.call(el.fxOpts.querySelectorAll("button"), function(b){
