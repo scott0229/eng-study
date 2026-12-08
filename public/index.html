@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="英文單字">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F3F0">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14182A">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 /* 版面跟 jplt-study 一樣：上面選單字表，中間一張字卡，下面是加強複習和單字表 */
 :root{
@@ -448,7 +448,10 @@ header{display:flex;flex-direction:column;gap:14px}
   display:flex;flex-direction:column;gap:2px;text-align:left;
 }
 .ex{font-family:var(--f-word);font-size:1.02rem;line-height:1.45;color:var(--ink);cursor:pointer;transition:color .4s ease-out}
-.ex b{font-weight:600;color:var(--ai)}
+/* 例句裡的這個單字：金色、加粗（使用者 2026-12-08 從六種標法裡選的）。原本是藍字（--ai），在深色底上比旁邊的白字暗，反而不顯眼。
+   深色模式用跟「連對 N 題」一樣的金色；淺色模式的白底上那個金色太淡，換成深一點的琥珀色 */
+.ex b{font-weight:700;color:#8A5A00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ex b{color:#E8C56B}}
 .ex.lit{color:var(--shu);transition:none}
 .exz{font-size:.85rem;color:color-mix(in srgb, var(--ink-soft) 35%, var(--ink))}   /* 例句的中文翻譯：比原本亮，接近英文例句的顏色 */
 .card:not(.is-cloze) .card-ex{display:block}   /* 字卡：例句和中文翻譯連在同一段，不換行 */
