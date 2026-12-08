@@ -258,7 +258,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .presets button[data-exam],.presets button[data-part]{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
 /* 窄手機（iPhone SE／mini 的 375px、Android 常見的 360px）：考試按鈕左右留白少一點，四顆考試加頭像鈕才排得進同一排
    （375px 原本只剩 4px 左右，字型稍微寬一點就會折行；360px 會折行） */
-@media (max-width:389px){.presets button[data-exam]{padding-inline:.75em}}
+@media (max-width:389px){.presets button[data-exam]{padding-inline:.75em}.seg button{padding-inline:.8em}}   /* 練習方式那一排也是：「歷屆考題」比「考題」寬兩個字 */
 .presets button[data-part]{font-size:calc(.9rem - 1px)}   /* 考題的三個部分比考試按鈕小 1px（使用者 2026-12-07 指定） */
 .presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
@@ -593,8 +593,8 @@ header{display:flex;flex-direction:column;gap:14px}
         <button id="mode-mix" aria-pressed="false" title="英→中、中→英、聽音三種混著出題，每一題隨機一種">混合</button>
       </div>
       <!-- 考題自己一顆膠囊，緊接在單字模式右邊（使用者 2026-12-08 指定）：它不是從單字表出題，跟左邊四個單字模式分開 -->
-      <div class="seg" role="group" aria-label="考題">
-        <button id="mode-cloze" aria-pressed="false" title="多益考題：句子填空、段落填空、閱讀理解">考題</button>
+      <div class="seg" role="group" aria-label="歷屆考題">
+        <button id="mode-cloze" aria-pressed="false" title="多益歷屆考題：句子填空、段落填空、閱讀理解">歷屆考題</button>
       </div>
     </div>
     <!-- 帳號對話框：這台裝置現在登入的是誰、登出／登入，還有例句、複習頻率兩個設定。樣式跟複習頻率的對話框一樣 -->
@@ -858,7 +858,7 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 狀態 ---------- */
   var KEY = "eng-flashcards-v1";
   var MODE_IDS = ["card", "zh", "listen", "mix", "cloze"];
-  var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"考題"};   // 閱讀測驗改叫「考題」（使用者 2026-12-07 指定）
+  var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"歷屆考題"};   // 閱讀測驗 → 考題（2026-12-07）→ 歷屆考題（2026-12-08，使用者指定）
 
   var state = {
     exam:"toeic",                                 // toeic | toefl | ielts | cefr；記在本機，重新整理後保留
@@ -1824,7 +1824,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.answer.innerHTML = "";
     if(state.reviewing){
       var n = document.createElement("div"); n.className = "note";
-      n.textContent = "考題都答對過了，現在是複習。";
+      n.textContent = "歷屆考題都答對過了，現在是複習。";
       el.answer.appendChild(n);
     }
   }
@@ -1860,7 +1860,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var on = b.dataset.exam === shown;
       b.setAttribute("aria-pressed", on ? "true" : "false");   // 加強複習跟著考試走，所以一直標出目前的考試
       if(b.dataset.t0 === undefined) b.dataset.t0 = b.title;
-      b.title = cloze && !on ? "考題只有多益的；點一下切到英→中練這個考試的單字" : b.dataset.t0;
+      b.title = cloze && !on ? "歷屆考題只有多益的；點一下切到英→中練這個考試的單字" : b.dataset.t0;
       // 目前的考試後面寫第二排選了幾個字（重複的只算一次，跟單字表的總數一樣）；其他考試不寫（使用者 2026-12-07 指定）
       var cnt = b.querySelector(".cnt");
       if(!cnt){ cnt = document.createElement("span"); cnt.className = "cnt"; b.appendChild(cnt); }
@@ -2262,7 +2262,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.mode === "cloze"){
       var qs = CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); });
       if(!qs.length) return;
-      if(!confirm("要把加強複習的 " + qs.length + " 題考題全部刪除嗎？")) return;
+      if(!confirm("要把加強複習的 " + qs.length + " 題歷屆考題全部刪除嗎？")) return;
       qs.forEach(function(q){ var cm = state.clozeMarks[q.id]; cm.c = cm.w || 0; delete cm.f; });
       save();
       if(state.weak){ state.queue = []; nextCard(); } else render();
