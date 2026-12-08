@@ -1792,7 +1792,7 @@ header{display:flex;flex-direction:column;gap:14px}
      每連續答對 state.fxEvery 題（帳號對話框裡設定，預設 10，可以關），在字卡裡隨機放一種：煙火、彩帶、星星閃光。
      畫在字卡最上面一層的 canvas（#fx），不擋點擊；答對後 1.2 秒換下一張時字卡還是同一個元素，特效不會被切掉。
      streak 只記在這次開著的頁面裡，重新整理就從 0 算 */
-  var streak = 0, fxParts = [], fxRaf = 0, fxTimers = [], fxW = 0, fxH = 0, fxCtx = null, fxCol = [], fxTrail = "#E9EAE5", FX_GOLD = "#E8C56B";
+  var streak = 0, fxParts = [], fxRaf = 0, fxTimers = [], fxW = 0, fxH = 0, fxCtx = null, fxCol = [], fxTrail = "#E9EAE5", FX_GOLD = "#E8C56B", fxGlow = false;
   function fxSize(cv){                   // cv：畫在哪一塊 canvas（不給就是字卡裡那一塊）
     cv = cv || el.fx;
     if(fxCtx && fxCtx.canvas !== cv) fxCtx.clearRect(0, 0, fxW, fxH);   // 換一塊畫：原本那塊先清乾淨
@@ -1806,18 +1806,18 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   function fxPick(){ return fxCol[Math.floor(Math.random() * fxCol.length)]; }
   // 一圈火花：n 顆，sp＝速度倍率，dec＝每一格消失多少，g＝往下掉的力道，tw＝消失的地方留下閃爍的餘燼
-  function fxRing(x, y, n, sp, c, c2, dec, g, tw){
+  function fxRing(x, y, n, sp, c, c2, dec, g, tw, thick){   // thick＝線條粗細的倍率
     for(var i = 0; i < n; i++){
       var a = Math.PI * 2 * i / n + Math.random() * 0.25, v = sp * (2.2 + Math.random() * 2.4);
-      fxParts.push({k:"f", x:x, y:y, px:x, py:y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:1, dec:dec * (0.8 + Math.random() * 0.6), g:g, tw:tw, c:Math.random() < 0.7 ? c : c2, r:1.5 + Math.random() * 1.2});
+      fxParts.push({k:"f", x:x, y:y, px:x, py:y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:1, dec:dec * (0.8 + Math.random() * 0.6), g:g, tw:tw, c:Math.random() < 0.7 ? c : c2, r:(thick || 1) * (1.5 + Math.random() * 1.2)});
     }
   }
   // 一朵煙火：粒子往四周散開、往下掉、慢慢消失。o.two＝內外兩圈
   function fxBurst(x, y, o){
     o = o || {};
     var c = o.c || fxPick(), c2 = o.c2 || fxPick(), n = o.n || 34, sp = o.sp || 1, dec = o.dec || 0.02, g = o.g || 0.055;
-    fxRing(x, y, n, sp, c, c2, dec, g, o.tw);
-    if(o.two) fxRing(x, y, Math.round(n * 0.6), sp * 0.55, c2, c, dec, g, o.tw);
+    fxRing(x, y, n, sp, c, c2, dec, g, o.tw, o.thick);
+    if(o.two) fxRing(x, y, Math.round(n * 0.6), sp * 0.55, c2, c, dec, g, o.tw, o.thick);
   }
   // 從字卡底部升空的一發：飛到 ty 的高度（或快停下來）就炸開
   function fxRocket(x, ty, o){ fxParts.push({k:"r", x:x, y:fxH + 6, py:fxH + 6, vy:-(7 + Math.random() * 2), ty:ty, o:o, life:1}); }
@@ -1836,21 +1836,58 @@ header{display:flex;flex-direction:column;gap:14px}
       fxParts.push({k:"s", x:fxW / 2 + Math.cos(a) * fxW * 0.32 * (0.55 + Math.random() * 0.5), y:fxH / 2 + Math.sin(a) * fxH * 0.3 * (0.55 + Math.random() * 0.5), t:-Math.random() * 26, s:5 + Math.random() * 7, c:Math.random() < 0.6 ? FX_GOLD : fxPick(), life:1});
     }
   }
+  // 機關槍的一發：在 (x, y) 留一個彈孔（有裂痕，剛打上去閃一下火光），噴幾顆碎屑。until＝幾點開始淡掉（所有彈孔一起淡）
+  function fxShot(x, y, until){
+    var cr = [], n = Math.floor(fxRnd(5, 8)), i;
+    for(i = 0; i < n; i++) cr.push([fxRnd(0, 6.3), fxRnd(7, 19)]);
+    fxParts.push({k:"h", x:x, y:y, r:fxRnd(4.2, 6), cr:cr, age:0, until:until, life:1});
+    for(i = 0; i < 9; i++){
+      var a = fxRnd(0, 6.3), v = fxRnd(1.5, 5.5);
+      fxParts.push({k:"d", x:x, y:y, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 1.2, life:1, c:Math.random() < 0.6 ? FX_GOLD : fxTrail});
+    }
+  }
+  // 機關槍掃射：pts＝彈孔的位置（照順序一發一發打），gap＝每一發隔幾毫秒。打完停 1.3 秒，彈孔一起淡掉。字卡不震動（使用者指定）
+  function fxGun(pts, gap){
+    var until = Date.now() + pts.length * gap + 1300;
+    pts.forEach(function(pt, i){ fxLater(function(){ fxShot(pt[0], pt[1], until); }, i * gap); });
+  }
   function fxStars(n){                   // 整張字卡閃金色星星
     for(var i = 0; i < n; i++) fxParts.push({k:"s", x:fxW * (0.08 + Math.random() * 0.84), y:fxH * (0.1 + Math.random() * 0.8), t:-Math.random() * 60, s:5 + Math.random() * 8, c:Math.random() < 0.75 ? FX_GOLD : fxPick(), life:1});
   }
   function fxFrame(){
     var ctx = fxCtx;
     if(!ctx){ fxRaf = 0; return; }       // 畫的那塊 canvas 已經拿掉了（里程碑特效收掉時）
+    ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, fxW, fxH);
+    if(fxGlow) ctx.globalCompositeOperation = "lighter";   // 加亮：火花重疊的地方會更亮（困難模式的升空大煙火）
     for(var i = fxParts.length - 1; i >= 0; i--){
       var p = fxParts[i];
       if(p.k === "f"){
         p.px = p.x; p.py = p.y; p.vx *= 0.975; p.vy = p.vy * 0.975 + p.g; p.x += p.vx; p.y += p.vy; p.life -= p.dec;
         ctx.globalAlpha = Math.max(0, p.life); ctx.strokeStyle = p.c; ctx.lineWidth = p.r; ctx.lineCap = "round";
         ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+        if(fxGlow){ ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 0.9, 0, 6.3); ctx.fill(); }   // 火花頭上的亮點
         // 餘燼：火花消失的地方留兩顆小點，一閃一閃慢慢往下飄
         if(p.life <= 0 && p.tw) for(var j = 0; j < 2; j++) fxParts.push({k:"e", x:p.x + (Math.random() - 0.5) * 6, y:p.y + (Math.random() - 0.5) * 6, vy:0.25 + Math.random() * 0.5, life:1, dec:0.018 + Math.random() * 0.02, c:p.c});
+      }else if(p.k === "h"){             // 彈孔：裂痕、外圈、黑洞；剛打上去的前幾格有一朵火光
+        p.age++; if(Date.now() > p.until) p.life -= 0.035;
+        var ha = Math.max(0, p.life), hj, hc;
+        ctx.globalAlpha = ha; ctx.strokeStyle = "#0A0D18"; ctx.lineWidth = 1.3; ctx.lineCap = "round";
+        for(hj = 0; hj < p.cr.length; hj++){
+          hc = p.cr[hj];
+          ctx.beginPath(); ctx.moveTo(p.x + Math.cos(hc[0]) * p.r * 0.8, p.y + Math.sin(hc[0]) * p.r * 0.8);
+          ctx.lineTo(p.x + Math.cos(hc[0]) * (p.r + hc[1]), p.y + Math.sin(hc[0]) * (p.r + hc[1])); ctx.stroke();
+        }
+        ctx.fillStyle = "#4A5478"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 1.6, 0, 6.3); ctx.fill();
+        ctx.fillStyle = "#05070D"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill();
+        if(p.age < 4){
+          ctx.globalAlpha = (4 - p.age) / 4; ctx.fillStyle = "#FFF3C4"; ctx.beginPath();
+          for(hj = 0; hj < 10; hj++){ var ang = 6.3 * hj / 10, rr = hj % 2 ? p.r * 1.2 : p.r * 4.2; ctx.lineTo(p.x + Math.cos(ang) * rr, p.y + Math.sin(ang) * rr); }
+          ctx.closePath(); ctx.fill();
+        }
+      }else if(p.k === "d"){             // 彈孔噴出來的碎屑
+        p.vy += 0.25; p.x += p.vx; p.y += p.vy; p.life -= 0.045;
+        ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.c; ctx.fillRect(p.x - 1, p.y - 1, 2.2, 2.2);
       }else if(p.k === "e"){
         p.y += p.vy; p.life -= p.dec;
         ctx.globalAlpha = Math.max(0, p.life) * (Math.random() < 0.5 ? 1 : 0.25); ctx.fillStyle = p.c;
@@ -1875,7 +1912,7 @@ header{display:flex;flex-direction:column;gap:14px}
       }
       if(p.life <= 0 || p.y > fxH + 30) fxParts.splice(i, 1);
     }
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
     if(fxParts.length || fxTimers.length) fxRaf = requestAnimationFrame(fxFrame);
     else{ fxRaf = 0; ctx.clearRect(0, 0, fxW, fxH); }
   }
@@ -1884,10 +1921,11 @@ header{display:flex;flex-direction:column;gap:14px}
     fxTimers.push(id);
   }
   /* 放一次特效。n＝連對幾題了，字卡上緣會跳出「連對 n 題」（兩種模式都有）。
-     簡單模式：煙火（三朵雙圈、有閃爍的餘燼）、彩帶、星星閃光三種隨機一種。
-     困難模式（使用者 2026-12-08 指定要更厲害）：隨機一種——
-       rockets：五發從字卡底部升空再炸開（內外兩圈），最後中間一朵金色的大煙火；
-       cannons：兩個底角各噴兩波彩帶，整張卡閃金色星星，中間一朵金色煙火。
+     簡單模式：煙火（三朵雙圈、有閃爍的餘燼）、彩帶、星星閃光、機關槍亂射留下彈孔，四種隨機一種。
+     困難模式（使用者 2026-12-08 指定要更厲害）：三種隨機一種——
+       rockets：九發分三波從字卡底部升空再炸開（內外兩圈、加亮），最後三朵金色的大煙火一起炸開；
+       cannons：兩個底角各噴兩波彩帶，整張卡閃金色星星，中間一朵金色煙火；
+       check：機關槍在字卡上掃出一個勾形的彈孔。
      kind 不給就照模式隨機挑。
      不看系統的「減少動態效果」：一開始有看，結果使用者的手機上完全不放（2026-12-08）；要不要放只看帳號對話框裡的設定（可以選「關」） */
   var fxTxtTimer = null;
@@ -1902,9 +1940,10 @@ header{display:flex;flex-direction:column;gap:14px}
       if(n) fxText(n);
       fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
       fxSize();
-      var pool = state.hard ? ["rockets", "cannons"] : ["fire", "confetti", "sparkle"];
+      var pool = state.hard ? ["rockets", "cannons", "check"] : ["fire", "confetti", "sparkle", "spray"];
       kind = kind || pool[Math.floor(Math.random() * pool.length)];
-      var two = {n:44, sp:1.2, two:true}, gold = {c:FX_GOLD, c2:fxTrail, dec:0.012, g:0.07};
+      var gold = {c:FX_GOLD, c2:fxTrail, dec:0.012, g:0.07};
+      fxGlow = kind === "rockets";
       if(kind === "fire"){               // 三朵，每朵內外兩圈，火花消失的地方留下閃爍的餘燼（使用者 2026-12-08 選的加強版）
         var em = {n:40, sp:1.2, two:true, tw:true};
         fxBurst(fxW * 0.3, fxH * 0.36, em);
@@ -1912,11 +1951,26 @@ header{display:flex;flex-direction:column;gap:14px}
         fxLater(function(){ fxBurst(fxW * 0.5, fxH * 0.52, em); }, 380);
       }else if(kind === "confetti") fxConfetti();
       else if(kind === "sparkle") fxSparkles();
-      else if(kind === "rockets"){
-        [[0.2, 0.3, 0], [0.8, 0.26, 160], [0.5, 0.2, 320], [0.33, 0.5, 520], [0.67, 0.46, 680]].forEach(function(r){
-          fxLater(function(){ fxRocket(fxW * r[0], fxH * r[1], two); }, r[2]);
+      else if(kind === "spray"){         // 機關槍亂射：二十發散在整張字卡（簡單模式）
+        var sp = [], si;
+        for(si = 0; si < 20; si++) sp.push([fxW * fxRnd(0.06, 0.94), fxH * fxRnd(0.1, 0.9)]);
+        fxGun(sp, 55);
+      }else if(kind === "check"){        // 機關槍掃出一個勾：先往右下五發，再往右上九發（困難模式）
+        var ck = [], ci;
+        for(ci = 0; ci < 5; ci++) ck.push([fxW * (0.3 + 0.12 * ci / 4) + fxRnd(-3, 3), fxH * (0.5 + 0.22 * ci / 4) + fxRnd(-3, 3)]);
+        for(ci = 1; ci <= 9; ci++) ck.push([fxW * (0.42 + 0.3 * ci / 9) + fxRnd(-3, 3), fxH * (0.72 - 0.46 * ci / 9) + fxRnd(-3, 3)]);
+        fxGun(ck, 70);
+      }
+      else if(kind === "rockets"){       // 九發分三波升空（每朵內外兩圈、線條粗一點），最後三朵金色的一起炸開（使用者 2026-12-08 選的加強版）
+        var big = {n:58, sp:1.45, two:true, thick:1.25};
+        [[[0.16, 0.32], [0.5, 0.2], [0.84, 0.3]], [[0.3, 0.52], [0.7, 0.5], [0.5, 0.38]], [[0.2, 0.24], [0.8, 0.22], [0.5, 0.56]]].forEach(function(wave, wi){
+          wave.forEach(function(r, i){ fxLater(function(){ fxRocket(fxW * r[0], fxH * r[1], big); }, wi * 300 + i * 80); });
         });
-        fxLater(function(){ fxRocket(fxW * 0.5, fxH * 0.36, {n:80, sp:1.75, two:true, c:gold.c, c2:gold.c2, dec:gold.dec, g:gold.g}); }, 950);
+        fxLater(function(){
+          [[0.25, 0.42], [0.5, 0.3], [0.75, 0.42]].forEach(function(r){
+            fxRocket(fxW * r[0], fxH * r[1], {n:90, sp:1.8, two:true, thick:1.4, c:FX_GOLD, c2:"#FFF3C4", dec:0.021, g:0.07});
+          });
+        }, 920);                        // 整段大約 2.5 秒（使用者 2026-12-08 指定；一開始是 3.5 秒）
       }else{
         fxCannon(true); fxCannon(false);
         fxLater(function(){ fxCannon(true); fxCannon(false); }, 260);
@@ -1940,7 +1994,7 @@ header{display:flex;flex-direction:column;gap:14px}
     fxShatterKind = ["fall", "pop", "flutter"][Math.floor(Math.random() * 3)];
   }
   function fxParty(cv){                  // 從字卡中間噴出彩帶、一圈火花，整張卡閃星星
-    fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
+    fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = []; fxGlow = false;
     fxSize(cv);
     var i, a, v, x = fxW / 2, y = fxH * 0.45;
     for(i = 0; i < 90; i++){
