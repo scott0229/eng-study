@@ -26,7 +26,7 @@
 // 每個帳號的紀錄：
 //   marks：單字 -> {r: 答對次數}。
 //   fsrs ：單字 -> [S, D, 上次作答時間（秒）]，起始狀態多一格到期日（見 public/index.html 的 seedFsrs）。
-//   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, mix: 混合要混哪幾種, ex: 字卡顯示例句（1／0）, hard: 選項難度（1＝困難）, t: 改的時間（毫秒）}
+//   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, mix: 混合要混哪幾種, ex: 字卡顯示例句（1／0）, hard: 選項難度（1＝困難）, fx: 連對幾題放特效（0＝關）, t: 改的時間（毫秒）}
 //   stats：測驗結果（選項下面的 ✗／✓ 和細項）。模式 -> {e: 上次「重新統計」的時間, d: {裝置代號: {r, w, lv:{細項:{r,w}}}}, ws: [答過的單字或題號]}
 //          每台裝置只管自己答的次數，網頁顯示的是所有裝置加起來。ws 是所有裝置合起來答過哪些（不重複），統計面板標題的「N 個單字」。
 //   rv   ：加強複習清單。考試 -> 單字 -> {w: 答錯次數, t: 加入時間, f: 按了愛心, m: 最後改的時間}，刪掉的留 {x:1, m}
@@ -386,6 +386,7 @@ function cleanUser(body) {
     if (mix.length) out.prefs.mix = mix;
     if (p.ex === 0 || p.ex === 1) out.prefs.ex = p.ex;
     if (p.hard === 0 || p.hard === 1) out.prefs.hard = p.hard;   // 選項難度（1＝困難）
+    if ([0, 3, 5, 10, 20].includes(p.fx)) out.prefs.fx = p.fx;   // 連續答對幾題放一次特效（0＝關）
   }
   out.lr = stamp(body.lr);                              // 送來的那台上次清除學習紀錄的時間
   out.lrNew = !!body.lrNew;
@@ -469,6 +470,7 @@ function mergeInto(merged, incoming) {
     if (!merged.prefs.mix && Array.isArray(old.mix)) merged.prefs.mix = old.mix;
     if (merged.prefs.ex === undefined && (old.ex === 0 || old.ex === 1)) merged.prefs.ex = old.ex;
     if (merged.prefs.hard === undefined && (old.hard === 0 || old.hard === 1)) merged.prefs.hard = old.hard;
+    if (merged.prefs.fx === undefined && [0, 3, 5, 10, 20].includes(old.fx)) merged.prefs.fx = old.fx;
     changed = true;
   }
   if (incoming.nick && (!merged.nick || incoming.nick.t > merged.nick.t)) { merged.nick = incoming.nick; changed = true; }

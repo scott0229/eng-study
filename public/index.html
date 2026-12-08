@@ -142,6 +142,15 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 /* 選項難度是「一般」時，右邊那一格不亮 */
 #hard[aria-checked="false"] .againval{background:none;color:var(--ink-soft);font-weight:400;border:1px solid var(--rule-strong);padding:calc(.2em - 1px) calc(.4em - 1px)}
+/* 連對特效的選項（關、3、5、10、20）：帳號對話框裡那一列右邊的一排小按鈕 */
+.setrow.static{cursor:default}
+.fxopts{display:inline-flex;gap:4px;flex:none}
+.fxopts button{appearance:none;min-width:30px;padding:.28em .35em;border:1px solid var(--rule-strong);border-radius:6px;background:none;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.fxopts button[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:600}
+.fxopts button:focus{outline:none}
+.fxopts button:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
+/* 連續答對的特效（煙火、彩帶、星星）：畫在字卡上面一層，不擋點擊 */
+.fxcanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}
 #acct-title{font-size:1rem}   /* 沒登入時最上面的「還沒登入」：跟登入後的名字一樣大 */
 /* 複習頻率的對話框（外框、X、「離開」沿用正確率對話框的樣式）：兩組選項，中間一條線隔開 */
 .lvstats.rfdlg{width:340px;padding-top:26px;padding-bottom:14px}   /* 沒有標題：上面多留一點；右上角的 X 留在原本的角落（使用者指定不要跟著往下）。
@@ -635,6 +644,13 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="setrow" id="hard" type="button" role="switch" aria-checked="false" title="困難：錯的選項會挑長得像的字，以及同詞性、同等級的字。點一下切換">
           <span>選項難度</span><span class="setval"><span class="againval" id="hard-val">簡單</span></span>
         </button>
+        <!-- 連對特效（使用者 2026-12-08 指定）：連續答對幾題，在字卡裡放一次特效（煙火、彩帶、星星隨機一種）；預設 10，可以關掉 -->
+        <div class="setrow static" title="連續答對這麼多題，字卡裡會放一次特效（煙火、彩帶、星星隨機一種）">
+          <span>連對幾題放特效</span>
+          <span class="fxopts" id="fx-opts" role="group" aria-label="連續答對幾題放一次特效">
+            <button type="button" data-v="0">關</button><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button>
+          </span>
+        </div>
         <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡 -->
         <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
           <span>複習頻率</span>
@@ -725,6 +741,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   <section class="stage">
     <div class="card" id="card" tabindex="0" role="button" aria-live="polite" aria-label="字卡，按一下顯示答案">
+      <canvas class="fxcanvas" id="fx" aria-hidden="true"></canvas>
       <div class="card-tag" id="cardtag" hidden></div>
       <button class="card-zh" id="card-zh" type="button" aria-pressed="false" title="顯示中文翻譯" aria-label="顯示中文翻譯" hidden>中</button>
       <button class="card-skip" id="card-skip" type="button" aria-pressed="false" hidden>
@@ -901,6 +918,7 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 狀態 ---------- */
   var KEY = "eng-flashcards-v1";
   var MODE_IDS = ["card", "zh", "listen", "mix", "cloze"];
+  var FX_OPTS = [0, 3, 5, 10, 20];   // 連對特效：連續答對幾題放一次（0＝關）
   var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"歷屆考題"};   // 閱讀測驗 → 考題（2026-12-07）→ 歷屆考題（2026-12-08，使用者指定）
 
   var state = {
@@ -912,6 +930,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:[], picked:null,
     sound:true, examples:true,
     mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
+    fxEvery:10,                                    // 連續答對幾題放一次特效（0＝關）；跟著帳號同步
     hard:false,                                    // 選項難度：false＝一般（隨機挑），true＝困難（長得像、同詞性、同等級）；跟著帳號同步
     again:10,                                     // 剛答錯的字隔幾題再出：5／10／20／30，只存本機
     retention:0.9,                                // 目標記憶保留率（FSRS）：0.85／0.9／0.95，預設 90%（使用者 2026-12-07 指定），只存本機
@@ -967,6 +986,7 @@ header{display:flex;flex-direction:column;gap:14px}
         // 發音的開關隱藏了（2026-12-07），所以不讀存下來的值，一律是開的：不然之前按成靜音的裝置會沒辦法開回來
         if(typeof d.examples === "boolean") state.examples = d.examples;
         if(typeof d.hard === "boolean") state.hard = d.hard;
+        if(FX_OPTS.indexOf(d.fxEvery) !== -1) state.fxEvery = d.fxEvery;
         if(Array.isArray(d.mixModes)){
           var mm = d.mixModes.filter(function(m){ return m === "card" || m === "zh" || m === "listen"; });
           if(mm.length) state.mixModes = mm;
@@ -1054,7 +1074,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
-        sound:state.sound, examples:state.examples, mixModes:state.mixModes, hard:state.hard, again:state.again, retention2:state.retention, weak:state.weak,
+        sound:state.sound, examples:state.examples, mixModes:state.mixModes, hard:state.hard, fxEvery:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
@@ -1729,6 +1749,9 @@ header{display:flex;flex-direction:column;gap:14px}
     if(ok) m.r = (m.r || 0) + 1;
     else   m.w = (m.w || 0) + 1;
     countAnswer(ok, LEVEL[k], k);               // 這個模式的測驗結果，連同這個字的 CEFR 等級
+    // 連續答對：每滿 fxEvery 題在字卡裡放一次特效；答錯（按愛心也算）重新算。只算單字卡，歷屆考題不放
+    if(ok){ streak++; if(state.fxEvery && streak % state.fxEvery === 0) fxPlay(); }
+    else streak = 0;
     if(!ok){                                    // 答錯：加進加強複習（四個考試共用），記下加入時間，清單照這個排
       var rv = rvGet(k), ne = {w:((rv && rv.w) || 0) + 1, t:rv ? rv.t || 0 : Date.now()};
       if(rv && rv.f) ne.f = 1;
@@ -1742,6 +1765,83 @@ header{display:flex;flex-direction:column;gap:14px}
     scheduleSync();
   }
 
+  /* ---------- 連續答對的特效 ----------
+     每連續答對 state.fxEvery 題（帳號對話框裡設定，預設 10，可以關），在字卡裡隨機放一種：煙火、彩帶、星星閃光。
+     畫在字卡最上面一層的 canvas（#fx），不擋點擊；答對後 1.2 秒換下一張時字卡還是同一個元素，特效不會被切掉。
+     系統設定「減少動態效果」時不放。streak 只記在這次開著的頁面裡，重新整理就從 0 算 */
+  var streak = 0, fxParts = [], fxRaf = 0, fxTimers = [], fxW = 0, fxH = 0, fxCtx = null, fxCol = [];
+  function fxSize(){
+    var cv = el.fx, r = el.card.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    fxW = r.width; fxH = r.height;
+    cv.width = Math.round(fxW * d); cv.height = Math.round(fxH * d);
+    fxCtx = cv.getContext("2d"); fxCtx.setTransform(d, 0, 0, d, 0, 0);
+    var cs = getComputedStyle(document.documentElement);   // 顏色跟著淺色／深色主題
+    fxCol = ["--ai", "--matcha", "--shu"].map(function(v){ return cs.getPropertyValue(v).trim() || "#84A7DE"; }).concat(["#E8C56B", "#C59BE8"]);
+  }
+  function fxPick(){ return fxCol[Math.floor(Math.random() * fxCol.length)]; }
+  function fxBurst(x, y){                // 一朵煙火：粒子往四周散開、往下掉、慢慢消失
+    var n = 34, c = fxPick(), c2 = fxPick();
+    for(var i = 0; i < n; i++){
+      var a = Math.PI * 2 * i / n + Math.random() * 0.25, v = 2.2 + Math.random() * 2.4;
+      fxParts.push({k:"f", x:x, y:y, px:x, py:y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:1, dec:0.014 + Math.random() * 0.012, c:Math.random() < 0.7 ? c : c2, r:1.5 + Math.random() * 1.1});
+    }
+  }
+  function fxConfetti(){                 // 彩帶：小紙片從字卡上緣飄下來
+    for(var i = 0; i < 70; i++) fxParts.push({k:"c", x:Math.random() * fxW, y:-10 - Math.random() * 60, vx:(Math.random() - 0.5) * 1.6, vy:2.2 + Math.random() * 2.6, rot:Math.random() * 6.3, vr:(Math.random() - 0.5) * 0.35, w:5 + Math.random() * 4, h:8 + Math.random() * 5, c:fxPick(), life:1});
+  }
+  function fxSparkles(){                 // 星星：單字周圍閃幾顆
+    for(var i = 0; i < 16; i++){
+      var a = Math.random() * 6.3;
+      fxParts.push({k:"s", x:fxW / 2 + Math.cos(a) * fxW * 0.32 * (0.55 + Math.random() * 0.5), y:fxH / 2 + Math.sin(a) * fxH * 0.3 * (0.55 + Math.random() * 0.5), t:-Math.random() * 26, s:5 + Math.random() * 7, c:Math.random() < 0.6 ? "#E8C56B" : fxPick(), life:1});
+    }
+  }
+  function fxFrame(){
+    var ctx = fxCtx;
+    ctx.clearRect(0, 0, fxW, fxH);
+    for(var i = fxParts.length - 1; i >= 0; i--){
+      var p = fxParts[i];
+      if(p.k === "f"){
+        p.px = p.x; p.py = p.y; p.vx *= 0.975; p.vy = p.vy * 0.975 + 0.055; p.x += p.vx; p.y += p.vy; p.life -= p.dec;
+        ctx.globalAlpha = Math.max(0, p.life); ctx.strokeStyle = p.c; ctx.lineWidth = p.r; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }else if(p.k === "c"){
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr; if(p.y > fxH * 0.75) p.life -= 0.05;
+        var f = Math.abs(Math.cos(p.rot));
+        ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.c;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillRect(-p.w / 2, -p.h / 2 * f, p.w, p.h * f); ctx.restore();
+      }else{
+        p.t++; if(p.t > 44) p.life = 0;
+        var k = p.t < 0 ? 0 : Math.sin(Math.PI * p.t / 44), z = p.s * k;
+        ctx.globalAlpha = k; ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y - z); ctx.quadraticCurveTo(p.x, p.y, p.x + z, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + z);
+        ctx.quadraticCurveTo(p.x, p.y, p.x - z, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - z); ctx.fill();
+      }
+      if(p.life <= 0 || p.y > fxH + 20) fxParts.splice(i, 1);
+    }
+    ctx.globalAlpha = 1;
+    if(fxParts.length || fxTimers.length) fxRaf = requestAnimationFrame(fxFrame);
+    else{ fxRaf = 0; ctx.clearRect(0, 0, fxW, fxH); }
+  }
+  function fxLater(fn, ms){
+    var id = setTimeout(function(){ fxTimers.splice(fxTimers.indexOf(id), 1); fn(); }, ms);
+    fxTimers.push(id);
+  }
+  function fxPlay(kind){                 // kind 不給就三種隨機一種
+    try{
+      if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
+      fxSize();
+      kind = kind || ["fire", "confetti", "sparkle"][Math.floor(Math.random() * 3)];
+      if(kind === "fire"){
+        fxBurst(fxW * 0.3, fxH * 0.34);
+        fxLater(function(){ fxBurst(fxW * 0.7, fxH * 0.28); }, 170);
+        fxLater(function(){ fxBurst(fxW * 0.5, fxH * 0.5); }, 340);
+      }else if(kind === "confetti") fxConfetti();
+      else fxSparkles();
+      if(!fxRaf) fxRaf = requestAnimationFrame(fxFrame);
+    }catch(e){}
+  }
+
   /* ---------- DOM ---------- */
   function $(id){ return document.getElementById(id); }
   var el = {
@@ -1750,7 +1850,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
+    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), fx:$("fx"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
@@ -1996,6 +2096,9 @@ header{display:flex;flex-direction:column;gap:14px}
     el.hardVal.textContent = state.hard ? "困難" : "簡單";
     el.hardQuick.setAttribute("aria-checked", state.hard ? "true" : "false");
     el.hardQuick.textContent = state.hard ? "困難模式" : "簡單模式";
+    Array.prototype.forEach.call(el.fxOpts.querySelectorAll("button"), function(b){
+      b.setAttribute("aria-pressed", Number(b.dataset.v) === state.fxEvery ? "true" : "false");
+    });
     var ms = modeStat(), nW = ms.w, nR = ms.r;        // 只顯示目前這個模式的
     el.countWrong.textContent = nW;
     el.countRight.textContent = nR;
@@ -2510,6 +2613,14 @@ header{display:flex;flex-direction:column;gap:14px}
   el.choices.addEventListener("click", closePrefs, true);
   el.examples.addEventListener("click", function(){ state.examples = !state.examples; prefsChanged(); save(); render(); });   // 跟著帳號同步（2026-12-08）
   // 選項難度：下一題開始用新的挑法（目前這一題的選項不動）
+  // 連對特效：選幾題放一次（0＝關）。改了之後連對的題數重新算
+  el.fxOpts.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button");
+    var v = b ? Number(b.dataset.v) : -1;
+    if(FX_OPTS.indexOf(v) === -1 || v === state.fxEvery) return;
+    state.fxEvery = v; streak = 0;
+    prefsChanged(); save(); renderTop();
+  });
   function toggleHard(){ state.hard = !state.hard; prefsChanged(); save(); renderTop(); }
   el.hard.addEventListener("click", toggleHard);
   el.hardQuick.addEventListener("click", toggleHard);      // 最上面那一排的「困難模式／簡單模式」
@@ -3166,6 +3277,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(rmix.length && rmix.join() !== mixList().join()){ state.mixModes = rmix; mixBag = []; sync.redraw = true; }
       if((rp.ex === 0 || rp.ex === 1) && !!rp.ex !== state.examples){ state.examples = !!rp.ex; sync.redraw = true; }
       if((rp.hard === 0 || rp.hard === 1) && !!rp.hard !== state.hard){ state.hard = !!rp.hard; sync.redraw = true; }
+      if(FX_OPTS.indexOf(rp.fx) !== -1 && rp.fx !== state.fxEvery){ state.fxEvery = rp.fx; sync.redraw = true; }
       state.prefsT = rt; state.prefsDirty = false;
     }else if(state.prefsT > rt) state.prefsDirty = true;
     var rn = remote && remote.nick, rnt = rn && typeof rn === "object" ? num(rn.t) : 0;   // 名字：後改的贏
@@ -3193,7 +3305,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(state.fsrs[w]) body.fsrs[w] = state.fsrs[w];
       });
     }
-    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, hard:state.hard ? 1 : 0, t:state.prefsT};
+    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, hard:state.hard ? 1 : 0, fx:state.fxEvery, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, t:state.selT};
     body.lr = state.learnReset;                            // 這台上次清除學習紀錄的時間：比帳號的舊，伺服器就不收這台送的答對次數和 FSRS（還沒清的舊紀錄）
