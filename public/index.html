@@ -238,8 +238,10 @@ header{display:flex;flex-direction:column;gap:14px}
 #parts{margin-top:-8px;padding-top:0;border-top:0}   /* 考題的三個部分緊接在練習方式下面，不畫分隔線（使用者 2026-12-07 指定）；間距 14px 跟設定那一排一樣 */
 /* 選了混合時，練習方式下面的一行提示；開始作答就收起來（使用者 2026-12-08 指定） */
 .mixhint{margin:-8px 0 0;font-size:.82rem;color:var(--ink-soft)}
-/* 混合鈕要能長按：手機上長按不要跳出選字、複製那些選單 */
-#mode-mix{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* 混合鈕要能長按：手機上長按不要跳出選字、複製那些選單。
+   iPhone 長按時會圈選手指附近「選得到」的文字：對話框一打開，後面的頁面都不能選，最近的就變成對話框的標題
+   （使用者 2026-12-08 遇到「混合」兩個字被圈起來、跳出拷貝選單）。所以按鈕那一排、提示那一行、整個對話框都不給選 */
+#mode-mix,.seg,.mixhint,#mixdlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
 .chk{flex:none;width:20px;height:20px;border:1.5px solid var(--rule-strong);border-radius:5px;display:grid;place-items:center;color:transparent;transition:background .12s,border-color .12s}
 .setrow[aria-checked="true"] .chk{background:var(--ai);border-color:var(--ai);color:var(--card)}
@@ -2591,7 +2593,15 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.mode !== "mix") setMode("mix");
     mixOpenAt = Date.now();
     showMix(true);
+    clearPickSelection();
   }
+  // 長按時手機如果還是圈選了文字：馬上取消（剛打開的 1.5 秒內圈到的都取消），拷貝選單就不會留著
+  function clearPickSelection(){
+    try{ var sel = window.getSelection && window.getSelection(); if(sel && sel.rangeCount && !sel.isCollapsed) sel.removeAllRanges(); }catch(e){}
+  }
+  document.addEventListener("selectionchange", function(){
+    if(el.mixDlg.open && Date.now() - mixOpenAt < 1500) clearPickSelection();
+  });
   el.mMix.addEventListener("click", function(){
     if(mixLong){ mixLong = false; return; }
     setMode("mix");
