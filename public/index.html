@@ -248,11 +248,21 @@ header{display:flex;flex-direction:column;gap:14px}
 .chk{flex:none;width:20px;height:20px;border:1.5px solid var(--rule-strong);border-radius:5px;display:grid;place-items:center;color:transparent;transition:background .12s,border-color .12s}
 .setrow[aria-checked="true"] .chk{background:var(--ai);border-color:var(--ai);color:var(--card)}
 #filters:not([hidden]) + header{margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
-.filters-head{display:flex;align-items:flex-start;gap:10px}   /* 不換行：放不下時是考試按鈕自己折成兩行，頭像鈕一直留在第一排最右邊 */
-/* 帳號：第一排最右邊的圓形頭像鈕 */
-.acctbtn{margin-left:auto;flex:none;justify-content:center;padding:0;width:31px;height:31px}   /* 跟考試按鈕一樣高 */
-/* 登入後亮起來（跟目前選的考試一樣的藍色）：鈕上只有圖示，不亮的話看不出有沒有登入（使用者 2026-12-07 指定） */
-.acctbtn.on{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
+.filters-head{display:flex;align-items:flex-start;gap:10px}
+/* 最上面一排（使用者 2026-12-08 指定，靠左）：頭像＋名字｜目前的選項難度。
+   頭像＋名字是一顆鈕（打開帳號對話框）；登入後頭像亮成藍色、名字用一般的字色，沒登入是灰的、名字的位置寫「登入」。
+   右邊的「困難模式／簡單模式」點了直接切換選項難度：困難是藍色，簡單是灰色 */
+.userbar{display:flex;align-items:center;gap:10px;min-width:0}
+.acctrow{appearance:none;display:inline-flex;align-items:center;gap:8px;min-width:0;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--ink-soft)}
+.acctrow.on{color:var(--ink)}
+.avatar{flex:none;display:inline-grid;place-items:center;width:31px;height:31px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);color:var(--ink-soft);transition:border-color .12s,color .12s,background .12s}
+.acctrow.on .avatar{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
+.uname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usep{flex:none;width:1px;height:1.05em;background:var(--rule-strong)}
+.umode{appearance:none;flex:none;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--ink-soft);white-space:nowrap}
+.umode[aria-checked="true"]{color:var(--ai);font-weight:500}
+.acctrow:focus,.umode:focus{outline:none}
+.acctrow:focus-visible,.umode:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:4px}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
 .presets button{
   appearance:none;
@@ -267,9 +277,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .presets button[aria-pressed="true"]{font-weight:700}
 /* 第一排：考試（大一點）；第二排：單字集，可以多選，跟 jplt-study 的「清音／行」一樣 */
 .presets button[data-exam],.presets button[data-part]{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
-/* 窄手機（iPhone SE／mini 的 375px、Android 常見的 360px）：考試按鈕左右留白少一點，四顆考試加頭像鈕才排得進同一排
-   （375px 原本只剩 4px 左右，字型稍微寬一點就會折行；360px 會折行） */
-@media (max-width:389px){.presets button[data-exam]{padding-inline:.75em}.seg button{padding-inline:.7em}}   /* 練習方式那一排也是：「歷屆考題」四個字，混合鈕後面還可能多一個數字（「混合 2」） */
+/* 窄手機（iPhone SE／mini 的 375px、Android 常見的 360px）：練習方式那一排的按鈕左右留白少一點，兩顆膠囊才排得進同一排。
+   （考試那一排原本也縮過，頭像搬到最上面一排之後不用了） */
+@media (max-width:389px){.seg button{padding-inline:.7em}}   /* 練習方式那一排也是：「歷屆考題」四個字，混合鈕後面還可能多一個數字（「混合 2」） */
 .presets button[data-part]{font-size:calc(.9rem - 1px)}   /* 考題的三個部分比考試按鈕小 1px（使用者 2026-12-07 指定） */
 .presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
@@ -555,6 +565,21 @@ header{display:flex;flex-direction:column;gap:14px}
 
 <div class="wrap">
   <section class="filters" id="filters">
+    <!-- 最上面一排：頭像＋名字（點了跳出帳號對話框：改名字、登入／登出、例句和複習頻率這些設定，所以沒登入也一直顯示）
+         ｜ 目前的選項難度（點了直接切換，跟對話框裡「選項難度」那一列是同一個設定）。見 renderAccount、renderTop -->
+    <div class="userbar">
+      <button class="acctrow" id="acct" type="button" aria-label="登入和設定">
+        <span class="avatar">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20.5c0-3.6 3.6-6 8-6s8 2.4 8 6"/>
+          </svg>
+        </span>
+        <span class="uname" id="acct-label">登入</span>
+      </button>
+      <span class="usep" aria-hidden="true"></span>
+      <button class="umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
+    </div>
     <div class="filters-head">
       <div class="presets">
         <button data-exam="toeic" aria-pressed="true" title="多益：照 ETS 官方的聽讀總分和 CEFR 對照分級（120＝A1，225＝A2，550＝B1，785＝B2，945＝C1；多益沒有 C2）">多益</button>
@@ -562,15 +587,6 @@ header{display:flex;flex-direction:column;gap:14px}
         <button data-exam="ielts" aria-pressed="false" title="雅思：依官方的分數和 CEFR 對照分級（4.0–5.0＝A1–B1，5.5–6.5＝B2，7.0–8.0＝C1，8.5 以上＝C2）">雅思</button>
         <button data-exam="cefr" aria-pressed="false" title="CEFR 分級：A1–B2 用 CEFR-J，C1–C2 用 Octanove">CEFR</button>
       </div>
-      <!-- 帳號和設定：第一排最右邊，只放頭像圖示（使用者 2026-12-07 指定）。按了跳出帳號對話框：
-           登入後是改名字、登出；沒登入是「登入」鈕；兩種都有例句、複習頻率兩個設定，所以這顆鈕一直顯示。
-           名字放在滑鼠停留的提示和 aria-label 裡（見 renderAccount） -->
-      <button class="soundbtn acctbtn" id="acct" type="button" aria-label="登入和設定">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M4 20.5c0-3.6 3.6-6 8-6s8 2.4 8 6"/>
-        </svg>
-      </button>
     </div>
     <div class="sets" id="sets">
       <button class="setchip" data-set="a1" data-group="cefr" aria-pressed="false" title="CEFR A1：1054 字（CEFR-J Wordlist 1.5）"><span class="band">A1級</span><span class="cnt">1,054</span></button>
@@ -624,9 +640,9 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
           <span>字卡顯示例句</span><span class="tgl" aria-hidden="true"></span>
         </button>
-        <!-- 選項難度（使用者 2026-12-08 指定）：點一下在「一般」「困難」之間切換。困難＝錯的選項挑長得像、同詞性、同等級的字（見 makeChoices） -->
+        <!-- 選項難度（使用者 2026-12-08 指定）：點一下在「簡單」「困難」之間切換（最上面那一排的「困難模式／簡單模式」也是同一個）。困難＝錯的選項挑長得像、同詞性、同等級的字（見 makeChoices） -->
         <button class="setrow" id="hard" type="button" role="switch" aria-checked="false" title="困難：錯的選項會挑長得像的字，以及同詞性、同等級的字。點一下切換">
-          <span>選項難度</span><span class="setval"><span class="againval" id="hard-val">一般</span></span>
+          <span>選項難度</span><span class="setval"><span class="againval" id="hard-val">簡單</span></span>
         </button>
         <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡 -->
         <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
@@ -1743,7 +1759,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
+    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
@@ -1986,7 +2002,9 @@ header{display:flex;flex-direction:column;gap:14px}
     el.againVal.textContent = state.again + "・" + Math.round(state.retention * 100) + "%";   // 複習頻率膠囊：兩個設定
     el.examples.setAttribute("aria-checked", state.examples ? "true" : "false");
     el.hard.setAttribute("aria-checked", state.hard ? "true" : "false");
-    el.hardVal.textContent = state.hard ? "困難" : "一般";
+    el.hardVal.textContent = state.hard ? "困難" : "簡單";
+    el.hardQuick.setAttribute("aria-checked", state.hard ? "true" : "false");
+    el.hardQuick.textContent = state.hard ? "困難模式" : "簡單模式";
     var ms = modeStat(), nW = ms.w, nR = ms.r;        // 只顯示目前這個模式的
     el.countWrong.textContent = nW;
     el.countRight.textContent = nR;
@@ -2501,7 +2519,9 @@ header{display:flex;flex-direction:column;gap:14px}
   el.choices.addEventListener("click", closePrefs, true);
   el.examples.addEventListener("click", function(){ state.examples = !state.examples; prefsChanged(); save(); render(); });   // 跟著帳號同步（2026-12-08）
   // 選項難度：下一題開始用新的挑法（目前這一題的選項不動）
-  el.hard.addEventListener("click", function(){ state.hard = !state.hard; prefsChanged(); save(); renderTop(); });
+  function toggleHard(){ state.hard = !state.hard; prefsChanged(); save(); renderTop(); }
+  el.hard.addEventListener("click", toggleHard);
+  el.hardQuick.addEventListener("click", toggleHard);      // 最上面那一排的「困難模式／簡單模式」
 
   /* 複習頻率的對話框：
      剛答錯的字：隔幾題再出一次（當下的補救，只在這次練習裡，見 requeue）。
@@ -2805,7 +2825,9 @@ header{display:flex;flex-direction:column;gap:14px}
     el.acct.hidden = false;                                 // 設定也在這個對話框裡，所以一直顯示（沒登入也能打開）
     el.acct.classList.toggle("on", !!u);                    // 登入後亮起來
     var name = u ? (nick ? (nick.length > 12 ? nick.slice(0, 12) + "…" : nick) : shortName(u)) : "";
-    el.acct.setAttribute("aria-label", u ? "帳號和設定：" + name : "登入和設定");   // 鈕上只有頭像，名字放在提示裡
+    el.acct.setAttribute("aria-label", u ? "帳號和設定：" + name : "登入和設定");
+    // 頭像右邊：登入後是名字；沒登入寫「登入」（確定網站沒有登入功能時寫「設定」）
+    el.acctLabel.textContent = u ? name : (account.ready && !account.enabled ? "設定" : "登入");
     el.acct.title = u ? name + "（" + u.email + "）：點一下看帳號、改名字、設定" : "登入和設定";
     // 沒登入：最上面寫「還沒登入」，「登出」換成「登入」；網站沒有登入功能時連「登入」都不放
     el.acctNick.hidden = !u; el.acctEmail.hidden = !u;
