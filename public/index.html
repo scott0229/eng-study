@@ -594,8 +594,8 @@ header{display:flex;flex-direction:column;gap:14px}
       <span class="usep" aria-hidden="true"></span>
       <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
       <span class="usep" aria-hidden="true"></span>
-      <!-- 分數：每答對一題加分，連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
-      <span class="score" id="score" title="分數：每答對一題加分。簡單模式 1 分、困難模式 2 分，連續答對每 5 題倍數加一（最高 5 倍），答錯倍數重算">
+      <!-- 分數：每答對一題加分，單字越難、連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
+      <span class="score" id="score" title="分數：每答對一題加分＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍；答錯重算）">
         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
           <path d="M2.6 21.4L8.4 8.6l7 7z" fill="#84A7DE"/>
           <path d="M5 16.2l3.6 3.4M6.8 12.2l5.8 5.6" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
@@ -1776,12 +1776,14 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     state.statsDirty[state.mode] = 1;
   }
-  /* 分數（使用者 2026-12-08 指定，取代原本的「彩蛋數量」）：每答對一題加分，這一題的分數＝基本分 × 連對倍數。
-     基本分：簡單模式 1 分，困難模式 2 分（看答題當下的模式）。
+  /* 分數（使用者 2026-12-08 指定，取代原本的「彩蛋數量」）：每答對一題加分，
+     這一題的分數＝單字的難度 × 模式 × 連對倍數。
+     單字的難度：字卡上的星數，1–5 分（A1＝1、A2＝2、B1＝3、B2＝4、C1／C2＝5；使用者指定計分要看單字本身的難易度）。
+     模式：簡單模式 ×1，困難模式 ×2（看答題當下的模式）。
      連對倍數：這是連續答對的第幾題，每 5 題升一級、最高 5 倍——第 1–5 題 ×1，6–10 ×2，11–15 ×3，16–20 ×4，第 21 題起 ×5。
-     答錯或按愛心不扣分，但連對中斷、倍數回到 ×1。一口氣連對 10／20／30 題：簡單 15／50／100 分，困難 30／100／200 分。
+     答錯或按愛心不扣分，但連對中斷、倍數回到 ×1。一題最少 1 分（一顆星、簡單、連對前 5 題），最多 50 分（五顆星、困難、連對 21 題起）。
      跟「連對幾題放特效」的設定無關。只有單字卡算分 */
-  function scoreFor(n, hard){ return (hard ? 2 : 1) * Math.min(5, 1 + Math.floor((n - 1) / 5)); }
+  function scoreFor(n, hard, stars){ return (stars || 1) * (hard ? 2 : 1) * Math.min(5, 1 + Math.floor((n - 1) / 5)); }
   function record(ok){
     if(state.current.cloze){                    // 克漏字：記在題號底下，只存本機
       var cm = state.clozeMarks[state.current.id] || {r:0,w:0};
@@ -1802,7 +1804,7 @@ header{display:flex;flex-direction:column;gap:14px}
     // 連續答對：答錯（按愛心也算）重新算，直接按 > 跳過不影響。只算單字卡，歷屆考題不算
     if(ok){
       state.streak++;
-      state.ptsMine += scoreFor(state.streak, state.hard); state.ptsDirty = true;   // 加分（下面的 save、scheduleSync 會存起來、送上去）
+      state.ptsMine += scoreFor(state.streak, state.hard, STARS[k]); state.ptsDirty = true;   // 加分（下面的 save、scheduleSync 會存起來、送上去）
       if(state.fxEvery && state.streak % state.fxEvery === 0){
         // 每滿 fxEvery 題在字卡裡放一次特效；滿 2 倍、4 倍…是里程碑特效（字卡碎掉），等換下一張時放
         if(state.streak % (state.fxEvery * 2) === 0 && el.card.animate) fxMilestone(state.streak);
