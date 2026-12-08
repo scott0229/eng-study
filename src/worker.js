@@ -282,7 +282,7 @@ function storedUser(row) {
   if (obj(row.prefs)) out.prefs = row.prefs;
   if (obj(row.nick)) out.nick = row.nick;
   if (obj(row.sel)) out.sel = row.sel;
-  out.lr = stamp(row.lr);
+  out.lr = resetTime(row.lr);
   out.ptsE = resetTime(row.ptsE);
   if (obj(row.rv)) for (const x of EXAM_IDS) if (obj(row.rv[x])) out.rv[x] = row.rv[x];
   return out;
@@ -298,9 +298,10 @@ function stamp(x) {
   return Number.isFinite(n) && n > 0 ? Math.min(n, Date.now() + 2 * DAY * 1000) : 0;
 }
 
-/* 「分數歸零」的時間。不像 stamp 那樣壓在「現在＋兩天」以內：那個上限每一秒都在變，時鐘快了好幾天的裝置送來的時間
-   每次都會被壓成不同的數字、每次都比帳號裡的新，等於每次同步都再歸零一次。這裡原樣收下（只擋掉不合理的數字），
-   網頁下次歸零時用「比上次大」的時間（見網頁的 ptsEpoch），所以就算收過一個太未來的時間，之後照樣能歸零 */
+/* 「重來」的時間：分數歸零（ptsE）、清除學習紀錄（lr）、重新統計（stats 的 e）。這三個是「比帳號裡的新就把帳號裡的清掉」，
+   不能像 stamp 那樣壓在「現在＋兩天」以內：那個上限每一秒都在變，時鐘快了好幾天的裝置送來的時間每次都會被壓成不同的數字、
+   每次都比帳號裡的新，等於那台每次同步都把整個帳號再清一次（2026-12-08 修正；原本 lr 和 e 用的是 stamp）。
+   這裡原樣收下（只擋掉不合理的數字）。網頁每次按都用「比上次大」的時間，所以就算收過一個太未來的時間，之後別台照樣能清 */
 function resetTime(x) {
   const n = Math.floor(Number(x));
   return Number.isFinite(n) && n > 0 && n < 1e15 ? n : 0;
@@ -407,7 +408,7 @@ function cleanUser(body) {
     out.pts[body.dev] = Math.min(body.pts, 1000000000);
     out.ptsE = resetTime(body.ptsE);                          // 那台上次「分數歸零」的時間（舊版網頁不會送，當成 0）
   }
-  out.lr = stamp(body.lr);                              // 送來的那台上次清除學習紀錄的時間
+  out.lr = resetTime(body.lr);                          // 送來的那台上次清除學習紀錄的時間
   out.lrNew = !!body.lrNew;
   const sl = body.sel;                                  // 選的考試和分數段
   if (sl && typeof sl === "object" && EXAM_IDS.includes(sl.exam) && stamp(sl.t)) {
@@ -425,7 +426,7 @@ function cleanUser(body) {
   for (const mode of MODES) {
     const st = stats[mode];
     if (!st || typeof st !== "object") continue;
-    const e = stamp(st.e);
+    const e = resetTime(st.e);                          // 那台上次「重新統計」的時間
     const okKey = mode === "cloze" ? QID : WORD_KEY;   // 閱讀測驗記題號，其他模式記單字
     const ws = Array.isArray(st.ws) ? [...new Set(st.ws.filter((k) => typeof k === "string" && okKey.test(k)))].slice(0, MAX_KEYS) : [];
     if (st.d && typeof st.d === "object") {

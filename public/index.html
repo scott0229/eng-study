@@ -992,6 +992,7 @@ header{display:flex;flex-direction:column;gap:14px}
        dirty＝改過、還沒送上去的單字；prefsT＝複習設定最後一次改的時間（毫秒），prefsDirty＝改了還沒送 */
     owner:null, account:null, dirty:{}, prefsT:0, prefsDirty:false,
     nick:{v:"", t:0}, nickDirty:false,
+    lrAdopt:false,                              // 沒登入時的紀錄剛併入帳號：下次拿到帳號的紀錄時，改用帳號的清除時間，這台的學習紀錄照樣併進去（跟 statsAdopt 一樣的道理）
     learnReset:0, learnResetDirty:false,        // 上次「清除學習紀錄」的時間（毫秒）：之前的答對次數和 FSRS 排程都不算了。跟著帳號同步，比較晚的贏           // 自己設定的名字（右上角帳號鈕、帳號對話框）；空字串＝用 Google 帳號的名字。跟著帳號同步，後改的贏
     /* 測驗結果的同步（見「存到 D1」那一段）：modeStats 是畫面上的數字＝這個帳號所有裝置加起來；
        statsMine＝這台裝置自己答的（模式 -> {r,w,lv}），送上去的是這個；statsEpoch＝模式 -> 上次「重新統計」的時間；
@@ -1061,7 +1062,7 @@ header{display:flex;flex-direction:column;gap:14px}
         state.prefsT = num(d.prefsT); state.prefsDirty = !!d.prefsDirty;
         if(d.nick && typeof d.nick === "object") state.nick = {v:String(d.nick.v || "").slice(0, 20), t:num(d.nick.t)};
         state.nickDirty = !!d.nickDirty;
-        state.learnReset = num(d.learnReset); state.learnResetDirty = !!d.learnResetDirty;
+        state.learnReset = num(d.learnReset); state.learnResetDirty = !!d.learnResetDirty; state.lrAdopt = d.lrAdopt === true;
         state.selT = num(d.selT); state.selDirty = !!d.selDirty;
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         var fixed = false;
@@ -1139,7 +1140,7 @@ header{display:flex;flex-direction:column;gap:14px}
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
-        nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty, selT:state.selT, selDirty:state.selDirty,
+        nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty, lrAdopt:state.lrAdopt, selT:state.selT, selDirty:state.selDirty,
         ptsMine:state.ptsMine, ptsOther:state.ptsOther, ptsDirty:state.ptsDirty, streak:state.streak, ptsPot:state.ptsPot, ptsEpoch:state.ptsEpoch, ptsAdopt:state.ptsAdopt,
         deviceId:state.deviceId, statsMine:state.statsMine, statsEpoch:state.statsEpoch, statsDirty:Object.keys(state.statsDirty),
         seen:state.seen, seenNew:state.seenNew, statsAdopt:state.statsAdopt,
@@ -3018,7 +3019,7 @@ header{display:flex;flex-direction:column;gap:14px}
   el.rfWipe.addEventListener("click", function(){
     if(!confirm("要清除所有單字的學習紀錄嗎？\n答對次數和 FSRS 複習排程都會歸零，所有字都從新字開始出題。" +
       (signedIn() ? "\n登入這個帳號的其他裝置也會一起清除。" : "") + "\n清除後無法復原。")) return;
-    wipeLearning(Date.now());
+    wipeLearning(Math.max(Date.now(), state.learnReset + 1));   // 一定比上次的晚：上次那個時間如果來自時鐘太快的裝置，這次照樣算數
     state.learnResetDirty = true;
     save(); scheduleSync();
     refill(); render();                                   // 畫面上這一題不動，後面的牌照新的狀態重排
@@ -3331,6 +3332,9 @@ header{display:flex;flex-direction:column;gap:14px}
       // 反過來，帳號裡以前按過的「重新統計」也不能把這台的數字清掉：這台的次數照樣加進去（見 mergeStats 的 statsAdopt）
       state.statsEpoch = {}; state.statsAdopt = true;
       state.ptsEpoch = 0; state.ptsAdopt = true;             // 分數的歸零時間也一樣：不帶進帳號，這台的分數照樣加進去
+      /* 清除學習紀錄的時間也一樣（2026-12-08 修正）：沒登入時在這台按過「清除學習紀錄」，那個時間不帶進帳號，
+         不然帳號裡（別台裝置）的學習紀錄會被整個清掉；反過來，帳號以前清過，也不能把這台要併進去的紀錄清掉（見 mergeRemote 的 lrAdopt） */
+      state.learnReset = 0; state.learnResetDirty = false; state.lrAdopt = true;
       MODE_IDS.forEach(function(m){ if(Object.keys(state.seen[m] || {}).length) state.seenNew[m] = JSON.parse(JSON.stringify(state.seen[m])); });
       save(); renderAccount();
       syncNow(true);
@@ -3593,6 +3597,8 @@ header{display:flex;flex-direction:column;gap:14px}
       sync.redraw = true;
     }else if(state.selT > rst) state.selDirty = true;
     var rlr = num(remote && remote.lr);                    // 別台清除過學習紀錄（比這台上次清的晚）：這台也清掉，再併帳號裡清除之後的紀錄
+    // 剛併入帳號：跟帳號用同一個清除時間，這台的紀錄留著（下面會發現帳號裡沒有這些字，標成要送，下一次同步就送上去）
+    if(state.lrAdopt){ state.learnReset = rlr; state.learnResetDirty = false; state.lrAdopt = false; }
     if(rlr > state.learnReset){ wipeLearning(rlr); state.learnResetDirty = false; changed = true; }
     else if(state.learnReset > rlr) state.learnResetDirty = true;
     if(mergeStats(remote)) sync.redraw = true;             // 畫面上的數字、清單變了：只要重畫，不用重新排牌
