@@ -750,7 +750,9 @@ header{display:flex;flex-direction:column;gap:14px}
     </div>
   </section>
 
-  <section class="stage">
+  <!-- translate="no"／notranslate：請瀏覽器的翻譯功能和翻譯、查字典類的擴充功能不要動字卡和選項。
+       使用者 2026-12-08 遇到擴充功能在選項的英文字下面畫虛線，中→英時等於提示答案。不是每個擴充功能都會理會這個標記 -->
+  <section class="stage notranslate" translate="no">
     <div class="card" id="card" tabindex="0" role="button" aria-live="polite" aria-label="字卡，按一下顯示答案">
       <canvas class="fxcanvas" id="fx" aria-hidden="true"></canvas>
       <div class="fxtxt" id="fx-txt" aria-hidden="true"></div>
