@@ -485,7 +485,7 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
 .choice:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .choice.kb{border-color:var(--ai);box-shadow:inset 0 0 0 1px var(--ai)}   /* 鍵盤 ↑↓ 選到的選項 */
-.choice .pos{color:var(--ink-soft)}   /* 選項裡的詞性（n.／v.／adj.）：亮一點才看得清楚 */
+.choice .pos{color:var(--ink-soft);font-size:calc(.85em + 1px);font-weight:600}   /* 選項裡的詞性（n.／v.／adj.）：亮一點才看得清楚；大 1px、粗體（使用者 2026-12-08 指定；這個字型載入的粗體是 600） */
 .choice[data-state="right"]{background:var(--matcha-wash);color:var(--matcha-strong)}   /* 框線維持原本的顏色 */
 .choice[data-state="wrong"]{background:var(--shu-wash);color:var(--shu-strong)}
 .choice[data-state="right"]::after,
