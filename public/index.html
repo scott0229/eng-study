@@ -553,7 +553,7 @@ header{display:flex;flex-direction:column;gap:14px}
    下面一個方框：第一行是中文意思，虛線，英文例句（單字金色粗體），例句的中文翻譯。一次只開一個（weakOpen） */
 .weak-item.open .aw{color:var(--gold)}
 .weak-item.open .az{visibility:hidden}
-.wex{margin:0 0 .6em 1.9em;padding:.55em .8em;border-radius:6px;background:var(--card);line-height:1.55}   /* 左邊跟單字對齊：renderWeak 量好再設 */
+.wex{margin:0 0 .6em;padding:.55em .8em;border-radius:6px;background:var(--card);line-height:1.55}   /* 左邊從編號「1.」開始，跟整列一樣寬（使用者 2026-12-08 指定；原本跟單字對齊） */
 .wex-zh{margin:0;font-size:.95rem;color:var(--ink)}
 .wex-zh .pos{color:var(--ink-soft);font-weight:600;font-size:calc(.85em + 1px)}
 .wex-sep{border-top:1px dashed var(--rule-strong);margin:.45em 0}
@@ -2558,11 +2558,6 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     el.weakList.innerHTML = "";
     el.weakList.appendChild(frag);
-    var open = el.weakList.querySelector(".weak-item.open");   // 方框的左邊跟單字對齊（編號 1. 和 88. 寬度不一樣）
-    if(open){
-      var dx = open.querySelector(".aw").getBoundingClientRect().left - open.getBoundingClientRect().left;
-      if(dx > 0) open.querySelector(".wex").style.marginLeft = dx + "px";   // 清單收起來時量不到，就用 CSS 的 1.9em
-    }
   }
   // 展開的那一列下面的方框：中文意思、虛線、英文例句、例句翻譯（沒有例句就只有意思）
   var weakOpen = null;                    // 加強複習展開的是哪個字（一次只開一個）
