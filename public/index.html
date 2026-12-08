@@ -235,14 +235,14 @@ header{display:flex;flex-direction:column;gap:14px}
 .filters{display:flex;flex-direction:column;gap:10px;margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
 /* 考試和分數段放在最上面，練習方式那一排在它下面（使用者 2026-12-07 指定：先選成績，再選測驗方法）；分隔線改畫在練習方式那一排上面 */
 #filters{margin-top:0;padding-top:0;border-top:0}
-#parts{margin-top:-8px;padding-top:0;border-top:0}
+#parts{margin-top:-8px;padding-top:0;border-top:0}   /* 考題的三個部分緊接在練習方式下面，不畫分隔線（使用者 2026-12-07 指定）；間距 14px 跟設定那一排一樣 */
 /* 選了混合時，練習方式下面的一行提示；開始作答就收起來（使用者 2026-12-08 指定） */
 .mixhint{margin:-8px 0 0;font-size:.82rem;color:var(--ink-soft)}
 /* 混合鈕要能長按：手機上長按不要跳出選字、複製那些選單 */
 #mode-mix{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
 .chk{flex:none;width:20px;height:20px;border:1.5px solid var(--rule-strong);border-radius:5px;display:grid;place-items:center;color:transparent;transition:background .12s,border-color .12s}
-.setrow[aria-checked="true"] .chk{background:var(--ai);border-color:var(--ai);color:var(--card)}   /* 考題的三個部分緊接在練習方式下面，不畫分隔線（使用者 2026-12-07 指定）；間距 14px 跟設定那一排一樣 */
+.setrow[aria-checked="true"] .chk{background:var(--ai);border-color:var(--ai);color:var(--card)}
 #filters:not([hidden]) + header{margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
 .filters-head{display:flex;align-items:flex-start;gap:10px}   /* 不換行：放不下時是考試按鈕自己折成兩行，頭像鈕一直留在第一排最右邊 */
 /* 帳號：第一排最右邊的圓形頭像鈕 */
@@ -265,7 +265,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .presets button[data-exam],.presets button[data-part]{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
 /* 窄手機（iPhone SE／mini 的 375px、Android 常見的 360px）：考試按鈕左右留白少一點，四顆考試加頭像鈕才排得進同一排
    （375px 原本只剩 4px 左右，字型稍微寬一點就會折行；360px 會折行） */
-@media (max-width:389px){.presets button[data-exam]{padding-inline:.75em}.seg button{padding-inline:.8em}}   /* 練習方式那一排也是：「歷屆考題」比「考題」寬兩個字 */
+@media (max-width:389px){.presets button[data-exam]{padding-inline:.75em}.seg button{padding-inline:.7em}}   /* 練習方式那一排也是：「歷屆考題」四個字，混合鈕後面還可能多一個數字（「混合 2」） */
 .presets button[data-part]{font-size:calc(.9rem - 1px)}   /* 考題的三個部分比考試按鈕小 1px（使用者 2026-12-07 指定） */
 .presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
@@ -1917,6 +1917,11 @@ header{display:flex;flex-direction:column;gap:14px}
     el.allSection.hidden = state.mode === "cloze" && !CLOZE.length;   // 克漏字：這一區換成題目表（列出全部題目），沒有題目就收起來
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.mMix.setAttribute("aria-pressed", state.mode === "mix" ? "true" : "false");
+    // 混合鈕：沒有三種全選時，後面寫選了幾種（「混合 2」；使用者 2026-12-08 指定），三種全選就只寫「混合」
+    var mixN = mixList().length, mixCnt = el.mMix.querySelector(".cnt");
+    if(!mixCnt){ mixCnt = document.createElement("span"); mixCnt.className = "cnt"; el.mMix.appendChild(mixCnt); }
+    mixCnt.textContent = mixN < MIX_MODES.length ? mixN : "";
+    mixCnt.hidden = !mixCnt.textContent;
     el.mixHint.hidden = !(state.mode === "mix" && mixHintOn);
     el.sound.setAttribute("aria-pressed", state.sound ? "false" : "true");   // 只有靜音時亮起來
     el.soundLabel.textContent = state.sound ? "發音" : "靜音";      // 預設發音（喇叭有聲波）；點了變靜音（喇叭打叉）
@@ -2435,7 +2440,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   el.card.addEventListener("click", closePrefs, true);      // capture：卡片裡的按鈕會擋掉往上傳的 click，所以在往下傳時就先收
   el.choices.addEventListener("click", closePrefs, true);
-  el.examples.addEventListener("click", function(){ state.examples = !state.examples; save(); render(); });
+  el.examples.addEventListener("click", function(){ state.examples = !state.examples; prefsChanged(); save(); render(); });   // 跟著帳號同步（2026-12-08）
 
   /* 複習頻率的對話框：
      剛答錯的字：隔幾題再出一次（當下的補救，只在這次練習裡，見 requeue）。
@@ -2513,7 +2518,8 @@ header{display:flex;flex-direction:column;gap:14px}
     rebuildQueue();                                       // 到期的字變了：後面的牌重新排（畫面上這一題不動）
     renderFreq();
   });
-  function prefsChanged(){ state.prefsT = Date.now(); state.prefsDirty = true; scheduleSync(); }   // 複習設定跟著帳號同步：後改的贏
+  // 設定（複習頻率的兩個、混合的類型、例句開關）跟著帳號同步：整組一起，後改的贏
+  function prefsChanged(){ state.prefsT = Date.now(); state.prefsDirty = true; scheduleSync(); }
   el.sound.addEventListener("click", function(){
     state.sound = !state.sound;
     save(); render();
@@ -2580,9 +2586,10 @@ header{display:flex;flex-direction:column;gap:14px}
   el.mListen.addEventListener("click", function(){ setMode("listen"); });
   /* 混合鈕：點一下＝選混合；長按（0.5 秒）或按右鍵＝打開「混合的類型」（還沒選混合的話一起選上）。
      長按之後放開時瀏覽器還會送一次 click，那一次不要再處理 */
-  var mixPress = null, mixLong = false, mixPtr = "";
+  var mixPress = null, mixLong = false, mixPtr = "", mixOpenAt = 0;
   function openMixPicker(){
     if(state.mode !== "mix") setMode("mix");
+    mixOpenAt = Date.now();
     showMix(true);
   }
   el.mMix.addEventListener("click", function(){
@@ -2628,7 +2635,8 @@ header{display:flex;flex-direction:column;gap:14px}
       if(on && mixList().length <= 1) return;               // 至少留一種
       state.mixModes = MIX_MODES.filter(function(x){ return x === m ? !on : state.mixModes.indexOf(x) !== -1; });
       mixBag = [];                                          // 下一題照新的勾選重新洗
-      save(); renderMix();
+      prefsChanged();                                       // 跟著帳號同步（使用者 2026-12-08 指定）
+      save(); renderMix(); renderTop();                     // renderTop：混合鈕上的「選了幾種」跟著變
       // 目前這一題還沒作答、它的類型剛被取消：換成勾選的類型（同一個字）
       if(state.mode === "mix" && histPos === -1 && state.current && !state.current.cloze && !state.revealed && mixList().indexOf(state.qm) === -1){
         state.qm = drawMix(); kbIdx = -1; render();
@@ -2641,6 +2649,8 @@ header{display:flex;flex-direction:column;gap:14px}
   el.mixX.addEventListener("click", function(){ showMix(false); });
   el.mixClose.addEventListener("click", function(){ showMix(false); });
   el.mixDlg.addEventListener("click", function(e){        // 點對話框外面的暗色區域：關掉
+    // 長按打開後手指放開的那一下，有的瀏覽器（iPhone）會把 click 算在暗色區域上：剛打開的 0.7 秒內不當成「點外面」
+    if(Date.now() - mixOpenAt < 700) return;
     if(e.target === el.mixDlg){
       var r = el.mixDlg.getBoundingClientRect();
       if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showMix(false);
@@ -3069,6 +3079,10 @@ header{display:flex;flex-direction:column;gap:14px}
     if(rt > state.prefsT && [5, 10, 20, 30].indexOf(rp.again) !== -1 && RETENTIONS.indexOf(rp.retention) !== -1){
       if(state.again !== rp.again || state.retention !== rp.retention) changed = true;
       state.again = rp.again; state.retention = rp.retention;
+      // 混合的類型、例句開關（舊版送上來的沒有這兩格，就不動這台的）
+      var rmix = Array.isArray(rp.mix) ? MIX_MODES.filter(function(m){ return rp.mix.indexOf(m) !== -1; }) : [];
+      if(rmix.length && rmix.join() !== mixList().join()){ state.mixModes = rmix; mixBag = []; sync.redraw = true; }
+      if((rp.ex === 0 || rp.ex === 1) && !!rp.ex !== state.examples){ state.examples = !!rp.ex; sync.redraw = true; }
       state.prefsT = rt; state.prefsDirty = false;
     }else if(state.prefsT > rt) state.prefsDirty = true;
     var rn = remote && remote.nick, rnt = rn && typeof rn === "object" ? num(rn.t) : 0;   // 名字：後改的贏
@@ -3096,7 +3110,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(state.fsrs[w]) body.fsrs[w] = state.fsrs[w];
       });
     }
-    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, t:state.prefsT};
+    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, t:state.selT};
     body.lr = state.learnReset;                            // 這台上次清除學習紀錄的時間：比帳號的舊，伺服器就不收這台送的答對次數和 FSRS（還沒清的舊紀錄）
@@ -3151,6 +3165,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(!state.current){ refill(); nextCard(); } else{ rebuildQueue(); render(); }   // 到期的字變了：後面的牌重新排
       }else if(sync.redraw) render();                      // 只有統計數字或加強複習清單變了
       if(sync.redraw && el.lvStats.open) renderLvStats();
+      if(sync.redraw && el.mixDlg.open) renderMix();
       sync.redraw = false;
       if(Object.keys(state.dirty).length || state.prefsDirty || state.nickDirty || state.learnResetDirty || state.selDirty || Object.keys(state.statsDirty).length || Object.keys(state.lwwDirty).length) scheduleSync();   // 這台比較新的：再送上去
     }).catch(function(){ /* 連不上：紀錄先留在這台，下次再送 */ }).then(function(){

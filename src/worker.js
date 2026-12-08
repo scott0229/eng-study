@@ -26,7 +26,7 @@
 // 每個帳號的紀錄：
 //   marks：單字 -> {r: 答對次數}。
 //   fsrs ：單字 -> [S, D, 上次作答時間（秒）]，起始狀態多一格到期日（見 public/index.html 的 seedFsrs）。
-//   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, t: 改的時間（毫秒）}
+//   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, mix: 混合要混哪幾種, ex: 字卡顯示例句（1／0）, t: 改的時間（毫秒）}
 //   stats：測驗結果（選項下面的 ✗／✓ 和細項）。模式 -> {e: 上次「重新統計」的時間, d: {裝置代號: {r, w, lv:{細項:{r,w}}}}, ws: [答過的單字或題號]}
 //          每台裝置只管自己答的次數，網頁顯示的是所有裝置加起來。ws 是所有裝置合起來答過哪些（不重複），統計面板標題的「N 個單字」。
 //   rv   ：加強複習清單。考試 -> 單字 -> {w: 答錯次數, t: 加入時間, f: 按了愛心, m: 最後改的時間}，刪掉的留 {x:1, m}
@@ -51,7 +51,7 @@ const MAX_BODY = 1024 * 1024;
 const MAX_KEYS = 12000;                                 // NGSL＋TSL＋BSL＋NAWL＋CEFR A1–C2 不重複約 9850 字，留餘裕
 const MAX_COUNT = 1_000_000;
 const AGAINS = [5, 10, 20, 30], RETENTIONS = [0.85, 0.9, 0.95];
-const MODES = ["card", "zh", "listen", "mix", "cloze"], EXAM_IDS = ["toeic", "toefl", "ielts", "cefr"];
+const MODES = ["card", "zh", "listen", "mix", "cloze"], MIX_TYPES = ["card", "zh", "listen"], EXAM_IDS = ["toeic", "toefl", "ielts", "cefr"];
 const DEV_ID = /^[a-z0-9]{8,32}$/;                       // 裝置代號：網頁自己產生的亂數
 const QID = /^[a-z][a-z0-9]{1,7}$/;                      // 閱讀測驗的題號：s001、q300
 const LV_KEY = /^[a-z0-9]{1,6}$/;                        // 細項：CEFR 等級 a1…c2，或閱讀測驗的 test 編號
@@ -381,6 +381,10 @@ function cleanUser(body) {
   if (p && typeof p === "object" && AGAINS.includes(p.again) && RETENTIONS.includes(p.retention)) {
     const t = Math.floor(Number(p.t));
     out.prefs = { again: p.again, retention: p.retention, t: Number.isFinite(t) && t > 0 ? Math.min(t, Date.now() + 2 * DAY * 1000) : 0 };
+    // 混合的類型（mix）、例句開關（ex）：2026-12-08 加的，舊版的網頁不會送
+    const mix = Array.isArray(p.mix) ? MIX_TYPES.filter((m) => p.mix.includes(m)) : [];
+    if (mix.length) out.prefs.mix = mix;
+    if (p.ex === 0 || p.ex === 1) out.prefs.ex = p.ex;
   }
   out.lr = stamp(body.lr);                              // 送來的那台上次清除學習紀錄的時間
   out.lrNew = !!body.lrNew;
@@ -457,7 +461,14 @@ function mergeInto(merged, incoming) {
     const keep = pickFsrs(merged.fsrs[k], x);
     if (keep !== merged.fsrs[k]) { merged.fsrs[k] = keep; changed = true; }
   }
-  if (incoming.prefs && (!merged.prefs || incoming.prefs.t > merged.prefs.t)) { merged.prefs = incoming.prefs; changed = true; }
+  if (incoming.prefs && (!merged.prefs || incoming.prefs.t > merged.prefs.t)) {
+    // 舊版網頁送來的沒有 mix／ex：留著帳號裡原本的，不要被蓋掉
+    const old = merged.prefs || {};
+    merged.prefs = { ...incoming.prefs };
+    if (!merged.prefs.mix && Array.isArray(old.mix)) merged.prefs.mix = old.mix;
+    if (merged.prefs.ex === undefined && (old.ex === 0 || old.ex === 1)) merged.prefs.ex = old.ex;
+    changed = true;
+  }
   if (incoming.nick && (!merged.nick || incoming.nick.t > merged.nick.t)) { merged.nick = incoming.nick; changed = true; }
   if (incoming.sel && (!merged.sel || incoming.sel.t > merged.sel.t)) { merged.sel = incoming.sel; changed = true; }
   for (const mode of MODES) {
