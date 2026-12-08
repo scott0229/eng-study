@@ -264,7 +264,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
 .presets button:disabled{opacity:.45;cursor:default}
 @media (hover:hover){.presets button:disabled:hover{border-color:var(--rule-strong);color:var(--ink-soft)}}
-/* 加強複習標題列最右邊（「刪除全部」右邊）的「加強複習」開關：每個考試各自一份 */
+/* 加強複習標題列最右邊（「刪除全部」右邊）的「加強複習」開關 */
 .weak-head .weakchip{margin-left:auto;align-self:center}
 .weak-clear:not([hidden]) + .weakchip{margin-left:0}   /* 有「刪除全部」時，由它靠右 */
 .setchip.weakchip[aria-pressed="true"]{background:var(--shu-wash);color:var(--shu)}
@@ -759,7 +759,7 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="weak-head">
       <h2 id="weak-title">加強複習</h2>
       <button class="weak-clear" id="weak-clear" type="button" hidden title="把這個清單的字全部刪除">刪除全部</button>
-      <button class="setchip weakchip" data-preset="weak" type="button" aria-pressed="false" title="只練這個考試的「加強複習」清單，再點一次回到單字集">加強複習</button>
+      <button class="setchip weakchip" data-preset="weak" type="button" aria-pressed="false" title="只練加強複習清單裡的字（目前選的單字集裡的），再點一次回到單字集">加強複習</button>
     </div>
     <p class="weak-hint" id="weak-hint" hidden>點擊發音，長按刪除</p>
     <ol class="all-list" id="weak-list"></ol>
@@ -892,7 +892,7 @@ header{display:flex;flex-direction:column;gap:14px}
     lww:{}, lwwDirty:{},
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
     skip:{},                                      // 單字表／字卡按了 X 的字：單字 -> 1，不出題（英→中、中→英、聽音、加強複習都不出）；登入時跟著帳號同步（lww 的 "sk"）
-    review:{toeic:{}, toefl:{}, ielts:{}, cefr:{}},        // 每個考試各自的加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}，只存本機
+    review:{toeic:{}, toefl:{}, ielts:{}, cefr:{}},        // 加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}。畫面上四份合起來看（見 reviewAll）
     /* 測驗結果：四個模式各自一份，各算各的，只存本機。模式（card／zh／listen／cloze）-> {r:答對, w:答錯, lv:{…}}，
        從那個模式上次「重新統計」算起。lv 是細項：單字模式是 CEFR 等級（a1…c2）-> {r,w}；閱讀測驗是 test 編號（"1"…）-> {r,w} */
     modeStats:{},
@@ -1735,7 +1735,9 @@ header{display:flex;flex-direction:column;gap:14px}
       var p = document.createElement("div"); p.className = "placeholder";
       p.textContent = !LISTS.ngsl.length ? "載入單字中…"
         : state.mode === "cloze" && !CLOZE.length ? "句子填空還沒有題目"
-        : state.weak ? "還沒有加強複習。練習時選錯的字會加進來"
+        : state.weak ? (Object.keys(reviewAll()).some(function(w){ return BY_WORD[w]; })
+            ? "目前選的單字集裡沒有加強複習的字。選別的分數段，或再點一次「加強複習」回到單字集"
+            : "還沒有加強複習。練習時選錯的字會加進來")
         : "點上面的單字集，選要練習的字";
       el.answer.appendChild(p);
       return;
@@ -2540,7 +2542,7 @@ header{display:flex;flex-direction:column;gap:14px}
   Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
     b.addEventListener("click", function(){
       clearHistory();
-      state.weak = !state.weak;    // 加強複習：只練這個考試加強複習裡的字，再點一次回到單字集
+      state.weak = !state.weak;    // 加強複習：只練加強複習裡、目前選的單字集裡的字，再點一次回到單字集
       save(); refill(); nextCard();
     });
   });
