@@ -508,6 +508,14 @@ header{display:flex;flex-direction:column;gap:14px}
 .weak,.allcards{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--rule)}
 .weak-head{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
 .weak-head h2{margin:0;font-size:.95rem;font-weight:700;color:var(--ink);letter-spacing:.02em}
+/* 加強複習、單字表的收合鈕：整個標題是一顆按鈕，左邊一個箭頭（展開朝下、收起來朝右）。收起來時只留標題列（標題和右邊的按鈕），
+   說明、清單、「還沒有不熟的字」都藏起來。收不收記在 state.fold，預設收起來（使用者 2026-12-08 指定） */
+.fold{appearance:none;display:inline-flex;align-items:center;gap:4px;margin:0;padding:2px 4px 2px 0;border:0;border-radius:4px;background:none;
+  font:inherit;color:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.fold svg{flex:none;color:var(--ink-soft);transition:transform .18s}
+.fold[aria-expanded="false"] svg{transform:rotate(-90deg)}
+.fold:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+.weak.folded > :not(.weak-head),.allcards.folded > :not(.weak-head){display:none}
 /* 加強複習：跟單字表一樣一列一個字（.all-list／.all-item），最右邊是不熟／記得次數；點一下從清單移除 */
 .weak-item .az{flex:1}
 /* ✗ 答錯次數、✓ 答對次數：加強複習和閱讀測驗的題目表都用 */
@@ -887,7 +895,8 @@ header{display:flex;flex-direction:column;gap:14px}
 
   <section class="weak" id="weak-section" aria-labelledby="weak-title">
     <div class="weak-head">
-      <h2 id="weak-title">加強複習</h2>
+      <!-- 收合鈕（使用者 2026-12-08 指定，預設收起來）：點標題任何地方都能收合／展開，左邊的箭頭收起來時轉成朝右 -->
+      <h2><button class="fold" id="weak-fold" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span id="weak-title">加強複習</span></button></h2>
       <button class="weak-clear" id="weak-clear" type="button" hidden title="把這個清單的字全部刪除">刪除全部</button>
       <button class="setchip weakchip" data-preset="weak" type="button" aria-pressed="false" title="只練加強複習清單裡的字（目前選的單字集裡的），再點一次回到單字集">加強複習</button>
     </div>
@@ -898,7 +907,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
   <section class="allcards" id="all-section" aria-labelledby="all-title">
     <div class="weak-head">
-      <h2 id="all-title">單字表</h2>
+      <h2><button class="fold" id="all-fold" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span id="all-title">單字表</span></button></h2>
       <button class="weak-clear" id="all-reset" type="button" hidden title="把題目表每一題的答對、答錯次數全部歸零">重新統計</button>
       <button class="weak-clear" id="all-unskip" type="button" hidden title="把所有打了 X 的字都取消，這些字又會出題">清除標記</button>
     </div>
@@ -1000,6 +1009,7 @@ header{display:flex;flex-direction:column;gap:14px}
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true,
+    fold:{weak:true, all:true},                    // 加強複習、單字表收起來了沒（true＝收起來）；預設都收起來，只記在這台裝置
     mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
     /* 連續答對幾題放一次特效（0＝關），預設 5；跟著帳號同步。
        2026-12-08 使用者指定「升級一版，把大家的這個數值改設為 5」：本機改存在 fxEvery2、同步改用 prefs.fx2，
@@ -1068,6 +1078,7 @@ header{display:flex;flex-direction:column;gap:14px}
         state.examSets[state.exam] = state.sets.slice();
         // 發音的開關隱藏了（2026-12-07），所以不讀存下來的值，一律是開的：不然之前按成靜音的裝置會沒辦法開回來
         if(typeof d.examples === "boolean") state.examples = d.examples;
+        if(d.fold && typeof d.fold === "object") ["weak", "all"].forEach(function(k){ if(typeof d.fold[k] === "boolean") state.fold[k] = d.fold[k]; });
         if(typeof d.hard === "boolean") state.hard = d.hard;
         if(FX_OPTS.indexOf(d.fxEvery2) !== -1) state.fxEvery = d.fxEvery2;   // 舊的 d.fxEvery 不讀（見上面 fxEvery 的說明）
         if(Array.isArray(d.mixModes)){
@@ -1160,7 +1171,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
-        sound:state.sound, examples:state.examples, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
+        sound:state.sound, examples:state.examples, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
@@ -2201,7 +2212,7 @@ header{display:flex;flex-direction:column;gap:14px}
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
-    allTitle:$("all-title"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"),
+    allTitle:$("all-title"), weakFold:$("weak-fold"), allFold:$("all-fold"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
   };
 
@@ -2673,8 +2684,18 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   function render(){
-    renderTop(); renderPresets(); renderCard(); renderChoices(); renderWeak(); renderAll();
+    renderTop(); renderPresets(); renderCard(); renderChoices(); renderWeak(); renderAll(); renderFold();
   }
+  // 加強複習、單字表收起來／展開（見 CSS 的 .fold）
+  function renderFold(){
+    [["weak", el.weakSection, el.weakFold], ["all", el.allSection, el.allFold]].forEach(function(x){
+      x[1].classList.toggle("folded", !!state.fold[x[0]]);
+      x[2].setAttribute("aria-expanded", state.fold[x[0]] ? "false" : "true");
+    });
+  }
+  [["weak", "weakFold"], ["all", "allFold"]].forEach(function(x){
+    el[x[1]].addEventListener("click", function(){ state.fold[x[0]] = !state.fold[x[0]]; renderFold(); save(); });
+  });
 
   /* ---------- 事件 ---------- */
   // 點卡片：還沒作答＝聽發音（中→英不唸，會洩漏答案）；作答後＝下一題
@@ -3329,7 +3350,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var blob = null;
     try{ blob = JSON.parse(localStorage.getItem(KEY + ":" + (owner || "guest")) || "null"); }catch(e){}
     if(!blob || typeof blob !== "object"){
-      blob = {mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets, sound:state.sound, examples:state.examples};
+      blob = {mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets, sound:state.sound, examples:state.examples, fold:state.fold};
     }
     blob.owner = owner || null;
     blob.account = user || null;
