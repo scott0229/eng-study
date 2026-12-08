@@ -279,9 +279,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .uname{display:block;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .usep{flex:none;width:1px;height:1.05em;background:var(--rule-strong)}
 .umode{flex:none;white-space:nowrap}
-/* 收到的彩蛋數量（使用者 2026-12-08 指定）：接在模式後面，彩色的拉炮圖示＋數字。只是顯示，不能點 */
-.eggs{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:.9rem;color:var(--ink);font-variant-numeric:tabular-nums}
-.eggs svg{flex:none}
+/* 分數（使用者 2026-12-08 指定；一開始是彩蛋數量）：接在模式後面，彩色的拉炮圖示＋數字。只是顯示，不能點 */
+.score{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:.9rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.score svg{flex:none}
 .umode[aria-checked="true"]{color:var(--ai);font-weight:500}
 .utext:focus{outline:none}
 .utext:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:4px}
@@ -594,8 +594,8 @@ header{display:flex;flex-direction:column;gap:14px}
       <span class="usep" aria-hidden="true"></span>
       <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
       <span class="usep" aria-hidden="true"></span>
-      <!-- 彩蛋：連續答對放過幾次特效（一般的特效和字卡碎掉都算），這個帳號每台裝置加起來 -->
-      <span class="eggs" id="eggs" title="收到的彩蛋：連續答對放特效的次數，每台裝置加起來">
+      <!-- 分數：每答對一題加分，連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
+      <span class="score" id="score" title="分數：每答對一題加分。簡單模式 1 分、困難模式 2 分，連續答對每 5 題倍數加一（最高 5 倍），答錯倍數重算">
         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
           <path d="M2.6 21.4L8.4 8.6l7 7z" fill="#84A7DE"/>
           <path d="M5 16.2l3.6 3.4M6.8 12.2l5.8 5.6" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
@@ -606,7 +606,7 @@ header{display:flex;flex-direction:column;gap:14px}
           <path d="M15.4 9.6c1.6-1 2-2.6 1.4-4.2" fill="none" stroke="#F29CB7" stroke-width="1.6" stroke-linecap="round"/>
           <path d="M17.6 13.2c1.4-.2 2.8.2 3.8 1.2" fill="none" stroke="#5FC4C0" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
-        <span id="egg-n">0</span>
+        <span id="score-n">0</span>
       </span>
     </div>
     <div class="filters-head">
@@ -979,9 +979,10 @@ header{display:flex;flex-direction:column;gap:14px}
        statsMine＝這台裝置自己答的（模式 -> {r,w,lv}），送上去的是這個；statsEpoch＝模式 -> 上次「重新統計」的時間；
        statsDirty＝改了還沒送的模式；deviceId＝這台裝置（這一份紀錄）的代號，亂數 */
     deviceId:null, statsMine:{}, statsEpoch:{}, statsDirty:{},
-    /* 彩蛋（收到幾次連對特效）：eggMine＝這台裝置自己收到的，同步時送這個；eggOther＝帳號裡其他裝置加起來的（伺服器給的）；
-       畫面上顯示兩個相加。eggDirty＝這台的數字改了還沒送 */
-    eggMine:0, eggOther:0, eggDirty:false,
+    /* 分數（見 scoreFor）：ptsMine＝這台裝置自己拿到的，同步時送這個；ptsOther＝帳號裡其他裝置加起來的（伺服器給的）；
+       畫面上顯示兩個相加。ptsDirty＝這台的數字改了還沒送。
+       streak＝現在連續答對幾題：存起來，重新整理、自動更新版本都不會斷（只記在這台裝置） */
+    ptsMine:0, ptsOther:0, ptsDirty:false, streak:0,
     /* 統計面板標題的「N 個單字」（閱讀測驗是「不重複 N 題」）：模式 -> {單字或題號: 1}，從上次重新統計起答過的，
        所有裝置合起來（seen）；seenNew＝這台新答到、還沒送上去的。2026-12-07 才開始記，之前答的不算在裡面 */
     seen:{}, seenNew:{},
@@ -1094,7 +1095,8 @@ header{display:flex;flex-direction:column;gap:14px}
         if(Array.isArray(d.statsDirty)) d.statsDirty.forEach(function(m){ if(MODE_IDS.indexOf(m) !== -1) state.statsDirty[m] = 1; });
         if(typeof d.deviceId === "string" && /^[a-z0-9]{8,32}$/.test(d.deviceId)) state.deviceId = d.deviceId;
         state.statsAdopt = d.statsAdopt === true;
-        state.eggMine = Math.max(0, Math.floor(num(d.eggMine))); state.eggOther = Math.max(0, Math.floor(num(d.eggOther))); state.eggDirty = !!d.eggDirty;
+        state.ptsMine = Math.max(0, Math.floor(num(d.ptsMine))); state.ptsOther = Math.max(0, Math.floor(num(d.ptsOther))); state.ptsDirty = !!d.ptsDirty;
+        state.streak = Math.max(0, Math.floor(num(d.streak)));
         ["seen", "seenNew"].forEach(function(f){
           if(d[f] && typeof d[f] === "object") MODE_IDS.forEach(function(m){ if(d[f][m] && typeof d[f][m] === "object") state[f][m] = d[f][m]; });
         });
@@ -1115,7 +1117,7 @@ header{display:flex;flex-direction:column;gap:14px}
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
         nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty, selT:state.selT, selDirty:state.selDirty,
-        eggMine:state.eggMine, eggOther:state.eggOther, eggDirty:state.eggDirty,
+        ptsMine:state.ptsMine, ptsOther:state.ptsOther, ptsDirty:state.ptsDirty, streak:state.streak,
         deviceId:state.deviceId, statsMine:state.statsMine, statsEpoch:state.statsEpoch, statsDirty:Object.keys(state.statsDirty),
         seen:state.seen, seenNew:state.seenNew, statsAdopt:state.statsAdopt,
         lww:state.lww, lwwDirty:Object.keys(state.lwwDirty)
@@ -1774,6 +1776,12 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     state.statsDirty[state.mode] = 1;
   }
+  /* 分數（使用者 2026-12-08 指定，取代原本的「彩蛋數量」）：每答對一題加分，這一題的分數＝基本分 × 連對倍數。
+     基本分：簡單模式 1 分，困難模式 2 分（看答題當下的模式）。
+     連對倍數：這是連續答對的第幾題，每 5 題升一級、最高 5 倍——第 1–5 題 ×1，6–10 ×2，11–15 ×3，16–20 ×4，第 21 題起 ×5。
+     答錯或按愛心不扣分，但連對中斷、倍數回到 ×1。一口氣連對 10／20／30 題：簡單 15／50／100 分，困難 30／100／200 分。
+     跟「連對幾題放特效」的設定無關。只有單字卡算分 */
+  function scoreFor(n, hard){ return (hard ? 2 : 1) * Math.min(5, 1 + Math.floor((n - 1) / 5)); }
   function record(ok){
     if(state.current.cloze){                    // 克漏字：記在題號底下，只存本機
       var cm = state.clozeMarks[state.current.id] || {r:0,w:0};
@@ -1791,17 +1799,17 @@ header{display:flex;flex-direction:column;gap:14px}
     if(ok) m.r = (m.r || 0) + 1;
     else   m.w = (m.w || 0) + 1;
     countAnswer(ok, LEVEL[k], k);               // 這個模式的測驗結果，連同這個字的 CEFR 等級
-    // 連續答對：每滿 fxEvery 題在字卡裡放一次特效；答錯（按愛心也算）重新算。只算單字卡，歷屆考題不放
+    // 連續答對：答錯（按愛心也算）重新算，直接按 > 跳過不影響。只算單字卡，歷屆考題不算
     if(ok){
-      streak++;
-      if(state.fxEvery && streak % state.fxEvery === 0){
-        // 滿 2 倍、4 倍…：里程碑特效（字卡碎掉），等換下一張時放；其他照一般的特效
-        if(streak % (state.fxEvery * 2) === 0 && el.card.animate) fxMilestone(streak);
-        else fxPlay(streak);
-        state.eggMine++; state.eggDirty = true;   // 收到一顆彩蛋（下面的 save、scheduleSync 會存起來、送上去）
+      state.streak++;
+      state.ptsMine += scoreFor(state.streak, state.hard); state.ptsDirty = true;   // 加分（下面的 save、scheduleSync 會存起來、送上去）
+      if(state.fxEvery && state.streak % state.fxEvery === 0){
+        // 每滿 fxEvery 題在字卡裡放一次特效；滿 2 倍、4 倍…是里程碑特效（字卡碎掉），等換下一張時放
+        if(state.streak % (state.fxEvery * 2) === 0 && el.card.animate) fxMilestone(state.streak);
+        else fxPlay(state.streak);
       }
     }
-    else streak = 0;
+    else state.streak = 0;
     if(!ok){                                    // 答錯：加進加強複習（四個考試共用），記下加入時間，清單照這個排
       var rv = rvGet(k), ne = {w:((rv && rv.w) || 0) + 1, t:rv ? rv.t || 0 : Date.now()};
       if(rv && rv.f) ne.f = 1;
@@ -1818,8 +1826,8 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 連續答對的特效 ----------
      每連續答對 state.fxEvery 題（帳號對話框裡設定，預設 10，可以關），在字卡裡隨機放一種：煙火、彩帶、星星閃光。
      畫在字卡最上面一層的 canvas（#fx），不擋點擊；答對後 1.2 秒換下一張時字卡還是同一個元素，特效不會被切掉。
-     streak 只記在這次開著的頁面裡，重新整理就從 0 算 */
-  var streak = 0, fxParts = [], fxRaf = 0, fxTimers = [], fxW = 0, fxH = 0, fxCtx = null, fxCol = [], fxTrail = "#E9EAE5", FX_GOLD = "#E8C56B", fxGlow = false;
+     連對幾題記在 state.streak，會存起來，重新整理不會斷 */
+  var fxParts = [], fxRaf = 0, fxTimers = [], fxW = 0, fxH = 0, fxCtx = null, fxCol = [], fxTrail = "#E9EAE5", FX_GOLD = "#E8C56B", fxGlow = false;
   function fxSize(cv){                   // cv：畫在哪一塊 canvas（不給就是字卡裡那一塊）
     cv = cv || el.fx;
     if(fxCtx && fxCtx.canvas !== cv) fxCtx.clearRect(0, 0, fxW, fxH);   // 換一塊畫：原本那塊先清乾淨
@@ -2119,7 +2127,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), eggN:$("egg-n"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
+    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), scoreN:$("score-n"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
@@ -2365,7 +2373,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.hardVal.textContent = state.hard ? "困難" : "簡單";
     el.hardQuick.setAttribute("aria-checked", state.hard ? "true" : "false");
     el.hardQuick.textContent = state.hard ? "困難模式" : "簡單模式";
-    el.eggN.textContent = fmt(state.eggMine + state.eggOther);
+    el.scoreN.textContent = fmt(state.ptsMine + state.ptsOther);
     Array.prototype.forEach.call(el.fxOpts.querySelectorAll("button"), function(b){
       b.setAttribute("aria-pressed", Number(b.dataset.v) === state.fxEvery ? "true" : "false");
     });
@@ -2883,12 +2891,12 @@ header{display:flex;flex-direction:column;gap:14px}
   el.choices.addEventListener("click", closePrefs, true);
   el.examples.addEventListener("click", function(){ state.examples = !state.examples; prefsChanged(); save(); render(); });   // 跟著帳號同步（2026-12-08）
   // 選項難度：下一題開始用新的挑法（目前這一題的選項不動）
-  // 連對特效：選幾題放一次（0＝關）。改了之後連對的題數重新算
+  // 連對特效：選幾題放一次（0＝關）
   el.fxOpts.addEventListener("click", function(e){
     var b = e.target.closest && e.target.closest("button");
     var v = b ? Number(b.dataset.v) : -1;
     if(FX_OPTS.indexOf(v) === -1 || v === state.fxEvery) return;
-    state.fxEvery = v; streak = 0;
+    state.fxEvery = v;
     prefsChanged(); save(); renderTop();
   });
   function toggleHard(){ state.hard = !state.hard; prefsChanged(); save(); renderTop(); }
@@ -3495,12 +3503,12 @@ header{display:flex;flex-direction:column;gap:14px}
   // 把帳號裡的整份紀錄併進這台；這台比較新、或帳號裡沒有的，記到 dirty 等一下送上去。回傳這台有沒有變
   function mergeRemote(remote){
     var changed = false;
-    // 彩蛋：帳號裡每台裝置各有一個數字。別台的加起來顯示；自己那一格比這台記的多（這台的瀏覽器資料被清過）就以多的為準
-    var re = remote && remote.eggs && typeof remote.eggs === "object" ? remote.eggs : {}, eOther = 0, eMine = 0;
+    // 分數：帳號裡每台裝置各有一個數字。別台的加起來顯示；自己那一格比這台記的多（這台的瀏覽器資料被清過）就以多的為準
+    var re = remote && remote.pts && typeof remote.pts === "object" ? remote.pts : {}, eOther = 0, eMine = 0;
     Object.keys(re).forEach(function(dev){ var n = Math.max(0, Math.floor(num(re[dev]))); if(dev === state.deviceId) eMine = n; else eOther += n; });
-    if(eMine > state.eggMine){ state.eggMine = eMine; sync.redraw = true; }
-    if(eOther !== state.eggOther){ state.eggOther = eOther; sync.redraw = true; }
-    if(state.eggMine > eMine) state.eggDirty = true;
+    if(eMine > state.ptsMine){ state.ptsMine = eMine; sync.redraw = true; }
+    if(eOther !== state.ptsOther){ state.ptsOther = eOther; sync.redraw = true; }
+    if(state.ptsMine > eMine) state.ptsDirty = true;
     var rs = remote && remote.sel, rst = rs && typeof rs === "object" ? num(rs.t) : 0;   // 選的考試和分數段：後改的贏
     if(rst > state.selT && EXAMS[rs.exam]){
       var es = {};
@@ -3572,8 +3580,8 @@ header{display:flex;flex-direction:column;gap:14px}
     clearTimeout(sync.timer);
     var words = Object.keys(state.dirty), sentPrefs = state.prefsDirty, sentNick = state.nickDirty, sentLr = state.learnResetDirty, sentSel = state.selDirty, body = {};
     var statModes = Object.keys(state.statsDirty), lwwKeys = Object.keys(state.lwwDirty), sentStats = {}, sentLww = {};
-    var sentEgg = state.eggDirty ? state.eggMine : -1;
-    if(!pull && !words.length && !sentPrefs && !sentNick && !sentLr && !sentSel && !statModes.length && !lwwKeys.length && sentEgg < 0) return;       // 沒有東西要送
+    var sentPts = state.ptsDirty ? state.ptsMine : -1;
+    if(!pull && !words.length && !sentPrefs && !sentNick && !sentLr && !sentSel && !statModes.length && !lwwKeys.length && sentPts < 0) return;       // 沒有東西要送
     if(words.length){
       body.marks = {}; body.fsrs = {};
       words.forEach(function(w){
@@ -3585,7 +3593,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, hard:state.hard ? 1 : 0, fx:state.fxEvery, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, t:state.selT};
-    if(sentEgg >= 0){ body.dev = state.deviceId; body.eggs = sentEgg; }   // 這台收到的彩蛋數
+    if(sentPts >= 0){ body.dev = state.deviceId; body.pts = sentPts; }   // 這台拿到的分數
     body.lr = state.learnReset;                            // 這台上次清除學習紀錄的時間：比帳號的舊，伺服器就不收這台送的答對次數和 FSRS（還沒清的舊紀錄）
     if(sentLr) body.lrNew = 1;                             // 這台剛清除：請伺服器把帳號裡的也清掉
     if(statModes.length){
@@ -3616,7 +3624,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(sentPrefs && state.prefsT === body.prefs.t) state.prefsDirty = false;
       if(sentNick && state.nick.t === body.nick.t) state.nickDirty = false;
       if(sentSel && state.selT === body.sel.t) state.selDirty = false;
-      if(sentEgg >= 0 && state.eggMine === sentEgg) state.eggDirty = false;
+      if(sentPts >= 0 && state.ptsMine === sentPts) state.ptsDirty = false;
       if(sentLr && state.learnReset === body.lr) state.learnResetDirty = false;
       // 送出去之後沒有再改的，才算送完
       Object.keys(sentStats).forEach(function(mode){
@@ -3641,7 +3649,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(sync.redraw && el.lvStats.open) renderLvStats();
       if(sync.redraw && el.mixDlg.open) renderMix();
       sync.redraw = false;
-      if(Object.keys(state.dirty).length || state.prefsDirty || state.nickDirty || state.learnResetDirty || state.selDirty || state.eggDirty || Object.keys(state.statsDirty).length || Object.keys(state.lwwDirty).length) scheduleSync();   // 這台比較新的：再送上去
+      if(Object.keys(state.dirty).length || state.prefsDirty || state.nickDirty || state.learnResetDirty || state.selDirty || state.ptsDirty || Object.keys(state.statsDirty).length || Object.keys(state.lwwDirty).length) scheduleSync();   // 這台比較新的：再送上去
     }).catch(function(){ /* 連不上：紀錄先留在這台，下次再送 */ }).then(function(){
       if(sync.sending){
         Object.keys(sync.sending).forEach(function(w){ state.dirty[w] = 1; });
