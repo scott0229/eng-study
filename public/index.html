@@ -2888,9 +2888,8 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     var k = li && li.dataset.word;
     if(!k || e.target.closest(".wex")) return;   // 點方框裡面不動
-    weakOpen = weakOpen === k ? null : k;        // 點一列：展開例句（一次只開一個），再點一次收起來
-    renderWeak();
-    if(weakOpen) speak(k, true);                 // 展開時照樣唸這個字
+    if(weakOpen !== k){ weakOpen = k; renderWeak(); }   // 點一列：展開例句（一次只開一個，前一個收起來）
+    speak(k, true);                              // 展開時唸這個字；已經展開的再點一次只發音，不收起來（使用者 2026-12-08 指定）
   });
 
   // 「刪除全部」（整個清單）：清掉目前字表在加強複習裡的字（先確認）。之後再答錯會重新加進來
