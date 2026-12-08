@@ -1104,10 +1104,38 @@ header{display:flex;flex-direction:column;gap:14px}
   // 在加強複習裡：答錯過還沒移除，或是按了愛心（f，只存本機）
   function inReview(m){ return !!m && (weakCount(m) > 0 || !!m.f); }
 
-  // 單字的加強複習：每個考試各自一份
+  /* 單字的加強複習：四個考試共用一份（使用者 2026-12-08 指定；之前是每個考試各自一份）。
+     四個考試其實是同一批字，在多益答錯的字切到托福也應該在。
+     資料還是存在 state.review 的四個考試底下，同步的格式不變、不用搬資料：
+       讀：四份合起來看（同一個字在好幾份裡，用比較晚加入的那一筆）；
+       寫：寫進目前這個考試那一份，同時從另外三份拿掉，所以一個字改過之後只留在一份裡；
+       刪：四份都刪。
+     清單和「加強複習」練習只列出目前選的單字集裡的字（見 weakWords），範圍外的留著不顯示。 */
   var EXAM_NAME = {toeic:"多益", toefl:"托福", ielts:"雅思", cefr:"CEFR"};
+  var REVIEW_EXAMS = ["toeic", "toefl", "ielts", "cefr"];
   function examReview(){ return state.review[state.exam] || (state.review[state.exam] = {}); }
-  function inExamReview(w){ return !!examReview()[w]; }
+  function reviewAll(){                  // 四份合起來：單字 -> 那一筆
+    var out = {};
+    REVIEW_EXAMS.forEach(function(x){
+      var m = state.review[x];
+      if(m) Object.keys(m).forEach(function(w){
+        var e = m[w];
+        if(e && typeof e === "object" && (!out[w] || (e.t || 0) > (out[w].t || 0))) out[w] = e;
+      });
+    });
+    return out;
+  }
+  function rvGet(w){
+    var best = null;
+    REVIEW_EXAMS.forEach(function(x){
+      var e = state.review[x] && state.review[x][w];
+      if(e && typeof e === "object" && (!best || (e.t || 0) > (best.t || 0))) best = e;
+    });
+    return best;
+  }
+  function rvDel(w){ REVIEW_EXAMS.forEach(function(x){ if(state.review[x]) delete state.review[x][w]; }); }
+  function rvSet(w, e){ rvDel(w); examReview()[w] = e; }
+  function inExamReview(w){ return !!rvGet(w); }
 
   /* ---------- 發音 ----------
      主要：播預先錄好的音檔（Google Cloud TTS en-US-Neural2-F，scripts/make_audio.py 產生），
@@ -1240,7 +1268,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(state.sets.indexOf(l) === -1) return;
         ENTRIES[l].forEach(function(c){ if(!seen[c.w]){ seen[c.w] = true; words.push(BY_WORD[c.w]); } });
       });
-      listCache = {key:key, words:words};
+      listCache = {key:key, words:words, has:seen};
     }
     return listCache.words;
   }
@@ -1253,8 +1281,11 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     return n;
   }
-  function weakWords(){                  // 這個考試加強複習裡的字（不看第二排選了哪些單字集）
-    return ENTRIES.all.filter(function(c){ return inExamReview(c.w); });
+  function weakWords(){                  // 加強複習裡、而且在目前選的單字集裡的字（範圍外的不列出來，也不拿來練）
+    var rv = reviewAll();
+    listWords();                         // 確定 listCache.has（目前選的單字集裡有哪些字）是最新的
+    var has = listCache.has || {};
+    return ENTRIES.all.filter(function(c){ return rv[c.w] && has[c.w]; });
   }
 
   function shuffle(a){
@@ -1597,9 +1628,10 @@ header{display:flex;flex-direction:column;gap:14px}
     if(ok) m.r = (m.r || 0) + 1;
     else   m.w = (m.w || 0) + 1;
     countAnswer(ok, LEVEL[k], k);               // 這個模式的測驗結果，連同這個字的 CEFR 等級
-    if(!ok){                                    // 答錯：加進這個考試的加強複習，記下加入時間（只存本機），清單照這個排
-      var rv = examReview()[k] || (examReview()[k] = {w:0, t:Date.now()});
-      rv.w = (rv.w || 0) + 1;
+    if(!ok){                                    // 答錯：加進加強複習（四個考試共用），記下加入時間，清單照這個排
+      var rv = rvGet(k), ne = {w:((rv && rv.w) || 0) + 1, t:rv ? rv.t || 0 : Date.now()};
+      if(rv && rv.f) ne.f = 1;
+      rvSet(k, ne);
     }
     state.marks[k] = m;
     fsrsAnswer(k, ok);                          // FSRS：更新這個字的記憶狀態，決定下次哪一天到期
@@ -1871,11 +1903,12 @@ header{display:flex;flex-direction:column;gap:14px}
   window.addEventListener("resize", fitCount);
 
   // 只列目前字表的字，最近加進來的排最上面。沒有加入時間的舊紀錄排在後面，照答錯多、答對少、字表順序排
+  var WEAK_EMPTY = "還沒有不熟的字。選錯的字會記在這裡。";
   function renderWeak(){
     if(state.mode === "cloze"){ el.weakList.classList.remove("wlist"); renderWeakCloze(); return; }
     el.weakList.classList.remove("qlist");
     el.weakList.classList.add("wlist");          // 單字的加強複習：一行一個字（有音標和難度星星）
-    var list = [], rvs = examReview();
+    var list = [], rvs = reviewAll();
     weakWords().forEach(function(c, i){
       var rv = rvs[c.w], m = state.marks[c.w] || {};
       list.push({c:c, w:rv.w || 0, r:m.r || 0, i:i, t:rv.t || 0});
@@ -1885,6 +1918,9 @@ header{display:flex;flex-direction:column;gap:14px}
     // 標題跟單字表一樣寫出字表和字數：加強複習（全部 4 字）
     el.weakTitle.textContent = "加強複習" + (list.length ? "（" + fmt(list.length) + " 字）" : "");   // 只寫字數，不寫考試名稱
     el.weakEmpty.hidden = list.length > 0;
+    // 加強複習裡有字、但都不在目前選的單字集裡：說一聲，不然看起來像不見了
+    var outside = Object.keys(rvs).filter(function(w){ return BY_WORD[w]; }).length - list.length;
+    el.weakEmpty.textContent = !list.length && outside > 0 ? "目前選的單字集裡沒有不熟的字（其他範圍還有 " + fmt(outside) + " 個）。" : WEAK_EMPTY;
     el.weakHint.hidden = !list.length; el.weakHint.textContent = "點擊發音，長按刪除";
     el.weakClear.hidden = !list.length;
     el.weakList.hidden = !list.length;
@@ -1922,6 +1958,7 @@ header{display:flex;flex-direction:column;gap:14px}
     list.sort(function(a,b){ return (b.t - a.t) || (b.w - a.w) || (a.r - b.r) || (a.i - b.i); });
     el.weakTitle.textContent = "加強複習" + (list.length ? "（" + list.length + " 題）" : "");
     el.weakEmpty.hidden = list.length > 0;
+    el.weakEmpty.textContent = WEAK_EMPTY;
     el.weakHint.hidden = !list.length; el.weakHint.textContent = "點擊練這題，長按刪除";   // 閱讀測驗點一列是跳到那一題，不是發音
     el.weakClear.hidden = el.weakList.hidden = !list.length;
     var frag = document.createDocumentFragment();
@@ -2122,10 +2159,9 @@ header{display:flex;flex-direction:column;gap:14px}
       if(inReview(m)){ m.c = m.w || 0; delete m.f; removed = true; }
       else{ m.f = 1; m.t = Date.now(); }
       state.clozeMarks[c.id] = m;
-    }else{                                      // 單字：記在這個考試的加強複習
-      var rvs = examReview();
-      if(rvs[c.w]){ delete rvs[c.w]; removed = true; }
-      else rvs[c.w] = {w:0, t:Date.now(), f:1};
+    }else{                                      // 單字：記在加強複習（四個考試共用）
+      if(rvGet(c.w)){ rvDel(c.w); removed = true; }
+      else rvSet(c.w, {w:0, t:Date.now(), f:1});
     }
     if(state.weak && removed) state.queue = state.queue.filter(function(x){ return x !== c; });
     // 還沒作答就按愛心（加進加強複習）：直接公佈答案，標出正確的選項，算一次答錯（跟選錯一樣：✗ 加 1、隔幾題再出）；按 > 換下一題
@@ -2174,11 +2210,11 @@ header{display:flex;flex-direction:column;gap:14px}
       if(!confirm("要把 " + q.no + " 這一題從加強複習刪除嗎？")) return;
       cm.c = cm.w || 0; delete cm.f;
       if(state.weak) state.queue = state.queue.filter(function(x){ return x.id !== qid; });
-    }else{                                      // 單字：只從這個考試的加強複習拿掉
+    }else{                                      // 單字：從加強複習拿掉（四個考試共用，所以每個考試都不會再看到）
       var k = li.dataset.word;
-      if(!k || !examReview()[k]) return;
+      if(!k || !rvGet(k)) return;
       if(!confirm("要把「" + k + "」從加強複習刪除嗎？")) return;
-      delete examReview()[k];
+      rvDel(k);
       if(state.weak) state.queue = state.queue.filter(function(c){ return c.w !== k; });
     }
     save(); render();
@@ -2232,8 +2268,8 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     var ws = weakWords();
     if(!ws.length) return;
-    if(!confirm("要把" + EXAM_NAME[state.exam] + "加強複習的 " + ws.length + " 個字全部刪除嗎？")) return;
-    state.review[state.exam] = {};
+    if(!confirm("要把加強複習列出的 " + ws.length + " 個字全部刪除嗎？")) return;
+    ws.forEach(function(c){ rvDel(c.w); });                // 只刪列出來的；不在目前選的單字集裡的留著
     save();
     if(state.weak){ state.queue = []; nextCard(); } else render();
   });
@@ -2742,7 +2778,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(aSeed) return b;                                    // 兩邊都是起始狀態：用帳號裡的
     return b[2] > a[2] ? b : a;                            // 兩邊都答過：上次作答比較晚的
   }
-  /* 加強複習清單（每個考試一份）和閱讀測驗每一題的紀錄：一格一格同步，比較晚改的贏，刪除也算一種修改。
+  /* 加強複習清單（存成每個考試一份，畫面上四份合起來看，見 reviewAll）和閱讀測驗每一題的紀錄：一格一格同步，比較晚改的贏，刪除也算一種修改。
      不在每個會改到它們的地方記時間，而是每次存檔時掃一遍（scanLww）：內容跟上次記的摘要不一樣，就當成「現在」改的；
      上次有、現在沒有，就是刪掉了。資料本身的格式（state.review、state.clozeMarks）不變。 */
   var LWW_NS = ["rv.toeic", "rv.toefl", "rv.ielts", "rv.cefr", "cz", "sk"];   // sk＝打了 X、不出題的字
