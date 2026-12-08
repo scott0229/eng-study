@@ -155,6 +155,12 @@ header{display:flex;flex-direction:column;gap:14px}
 .fxtxt{position:absolute;top:8px;left:50%;padding:.05em .5em;border-radius:6px;background:var(--card);white-space:nowrap;font-size:1.3rem;font-weight:700;color:#A87410;opacity:0;transform:translateX(-50%) scale(.5);transition:opacity .18s,transform .28s cubic-bezier(.2,1.6,.4,1);pointer-events:none}   /* 有底色：窄手機上會蓋到左上角的星星，蓋住比疊在一起清楚 */
 .fxtxt.on{opacity:1;transform:translateX(-50%) scale(1)}
 @media (prefers-color-scheme:dark){.fxtxt{color:#E8C56B}}
+/* 里程碑特效：字卡碎成立體的彩色碎片。.shatter 疊在字卡正上方（放在 body 底下，用頁面座標），
+   裡面每一片都是字卡的複製品，各自用 clip-path 只露出一塊三角形；最上面再一層 canvas 畫彩帶、火花、星星 */
+.shatter{position:absolute;z-index:5;pointer-events:none;perspective:650px;perspective-origin:50% 35%}
+.shatter .card{position:absolute;top:0;left:0;width:100%;max-width:none;height:100%;min-height:0;margin:0;box-shadow:none;pointer-events:none;will-change:transform}
+.shatter .tint{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0}
+.shatter canvas{position:absolute;top:0;left:0;width:100%;height:100%}
 #acct-title{font-size:1rem}   /* 沒登入時最上面的「還沒登入」：跟登入後的名字一樣大 */
 /* 複習頻率的對話框（外框、X、「離開」沿用正確率對話框的樣式）：兩組選項，中間一條線隔開 */
 .lvstats.rfdlg{width:340px;padding-top:26px;padding-bottom:14px}   /* 沒有標題：上面多留一點；右上角的 X 留在原本的角落（使用者指定不要跟著往下）。
@@ -1498,6 +1504,7 @@ header{display:flex;flex-direction:column;gap:14px}
     render();
   }
   function clearHistory(){
+    fxShatterKind = null;                // 換模式、換字表：等著放的里程碑特效不放了
     if(histPos !== -1 && liveSnap) applySnap(liveSnap);
     past = []; histPos = -1; liveSnap = null;
     state.revealed = false;
@@ -1553,6 +1560,9 @@ header{display:flex;flex-direction:column;gap:14px}
     if(histPos === -1 && state.current && !histSkip) pushPast();   // 答過的、跳過的都存
     histSkip = false;
     if(updateReady){ location.reload(); return; }   // 有新版本：趁換下一張時更新（紀錄已經存起來）
+    // 里程碑特效：換內容之前先把現在這張字卡複製成碎片，換完再讓它們飛走
+    var shatterRun = null;
+    if(fxShatterKind){ var shKind = fxShatterKind; fxShatterKind = null; if(state.current && !state.current.cloze) shatterRun = fxShatterStart(shKind); }
     var prev = state.current;
     if(!state.queue.length) refill();
     else if(!state.weak && state.mode !== "cloze" && queueDay !== dayIndex(Date.now())) rebuildQueue();   // 過了換日時間（網頁開著過夜）：重新看哪些字到期
@@ -1567,6 +1577,7 @@ header{display:flex;flex-direction:column;gap:14px}
       : state.current.cloze ? state.current.opts.map(function(t){ return {w:t}; })   // 克漏字：照 A–D 原本的順序
       : makeChoices(state.current);
     render();
+    if(shatterRun) shatterRun();
     // 聽音：新題目自動唸一次。還沒點過畫面時瀏覽器不准出聲，等點喇叭再唸
     if(state.current && qMode() === "listen" && touched) speak(state.current.w, true);
     // 英→中：切到新字就唸（看「發音」開關）。剛打開網站還沒點過畫面時瀏覽器不准出聲，所以第一張不唸
@@ -1755,7 +1766,14 @@ header{display:flex;flex-direction:column;gap:14px}
     else   m.w = (m.w || 0) + 1;
     countAnswer(ok, LEVEL[k], k);               // 這個模式的測驗結果，連同這個字的 CEFR 等級
     // 連續答對：每滿 fxEvery 題在字卡裡放一次特效；答錯（按愛心也算）重新算。只算單字卡，歷屆考題不放
-    if(ok){ streak++; if(state.fxEvery && streak % state.fxEvery === 0) fxPlay(streak); }
+    if(ok){
+      streak++;
+      if(state.fxEvery && streak % state.fxEvery === 0){
+        // 滿 2 倍、4 倍…：里程碑特效（字卡碎掉），等換下一張時放；其他照一般的特效
+        if(streak % (state.fxEvery * 2) === 0 && el.card.animate) fxMilestone(streak);
+        else fxPlay(streak);
+      }
+    }
     else streak = 0;
     if(!ok){                                    // 答錯：加進加強複習（四個考試共用），記下加入時間，清單照這個排
       var rv = rvGet(k), ne = {w:((rv && rv.w) || 0) + 1, t:rv ? rv.t || 0 : Date.now()};
@@ -1775,8 +1793,10 @@ header{display:flex;flex-direction:column;gap:14px}
      畫在字卡最上面一層的 canvas（#fx），不擋點擊；答對後 1.2 秒換下一張時字卡還是同一個元素，特效不會被切掉。
      streak 只記在這次開著的頁面裡，重新整理就從 0 算 */
   var streak = 0, fxParts = [], fxRaf = 0, fxTimers = [], fxW = 0, fxH = 0, fxCtx = null, fxCol = [], fxTrail = "#E9EAE5", FX_GOLD = "#E8C56B";
-  function fxSize(){
-    var cv = el.fx, r = el.card.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  function fxSize(cv){                   // cv：畫在哪一塊 canvas（不給就是字卡裡那一塊）
+    cv = cv || el.fx;
+    if(fxCtx && fxCtx.canvas !== cv) fxCtx.clearRect(0, 0, fxW, fxH);   // 換一塊畫：原本那塊先清乾淨
+    var r = el.card.getBoundingClientRect(), d = window.devicePixelRatio || 1;
     fxW = r.width; fxH = r.height;
     cv.width = Math.round(fxW * d); cv.height = Math.round(fxH * d);
     fxCtx = cv.getContext("2d"); fxCtx.setTransform(d, 0, 0, d, 0, 0);
@@ -1821,6 +1841,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   function fxFrame(){
     var ctx = fxCtx;
+    if(!ctx){ fxRaf = 0; return; }       // 畫的那塊 canvas 已經拿掉了（里程碑特效收掉時）
     ctx.clearRect(0, 0, fxW, fxH);
     for(var i = fxParts.length - 1; i >= 0; i--){
       var p = fxParts[i];
@@ -1870,14 +1891,15 @@ header{display:flex;flex-direction:column;gap:14px}
      kind 不給就照模式隨機挑。
      不看系統的「減少動態效果」：一開始有看，結果使用者的手機上完全不放（2026-12-08）；要不要放只看帳號對話框裡的設定（可以選「關」） */
   var fxTxtTimer = null;
+  function fxText(n){                    // 字卡上緣跳出「連對 n 題」
+    el.fxTxt.textContent = "連對 " + n + " 題";
+    el.fxTxt.classList.add("on");
+    clearTimeout(fxTxtTimer);
+    fxTxtTimer = setTimeout(function(){ el.fxTxt.classList.remove("on"); }, 1700);
+  }
   function fxPlay(n, kind){
     try{
-      if(n){
-        el.fxTxt.textContent = "連對 " + n + " 題";
-        el.fxTxt.classList.add("on");
-        clearTimeout(fxTxtTimer);
-        fxTxtTimer = setTimeout(function(){ el.fxTxt.classList.remove("on"); }, 1700);
-      }
+      if(n) fxText(n);
       fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
       fxSize();
       var pool = state.hard ? ["rockets", "cannons"] : ["fire", "confetti", "sparkle"];
@@ -1903,6 +1925,108 @@ header{display:flex;flex-direction:column;gap:14px}
       }
       if(!fxRaf) fxRaf = requestAnimationFrame(fxFrame);
     }catch(e){}
+  }
+
+  /* 里程碑特效（使用者 2026-12-08 指定）：連對題數滿「連對幾題放特效」的 2 倍、4 倍、6 倍…時，不放上面那些，
+     改在換下一張字卡的那一刻，讓剛答對的那張字卡碎成立體的彩色碎片掉下去，露出下一張；同時噴彩帶、火花、星星。
+     三種動法隨機一種：fall（翻滾往下掉）、pop（朝畫面外炸開再掉落）、flutter（縮小、左右搖擺像彩帶飄落）。
+     答對的當下只先跳「連對 N 題」（fxMilestone），記下等一下要放；nextCard 換內容之前呼叫 fxShatterStart 把字卡
+     複製成三十片疊在字卡正上方，換完內容再讓碎片各自飛走（Web Animations），放完整個拿掉。
+     複製品的 id 都拿掉，頁面上不會有重複的 id。瀏覽器沒有 element.animate 的話，照一般的特效放 */
+  var fxShatterKind = null;
+  function fxRnd(a, b){ return a + Math.random() * (b - a); }
+  function fxMilestone(n){
+    fxText(n);
+    fxShatterKind = ["fall", "pop", "flutter"][Math.floor(Math.random() * 3)];
+  }
+  function fxParty(cv){                  // 從字卡中間噴出彩帶、一圈火花，整張卡閃星星
+    fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
+    fxSize(cv);
+    var i, a, v, x = fxW / 2, y = fxH * 0.45;
+    for(i = 0; i < 90; i++){
+      a = fxRnd(0, 6.3); v = fxRnd(3, 9);
+      fxParts.push({k:"c", x:x, y:y, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 2.5, g:0.2, rot:fxRnd(0, 6.3), vr:fxRnd(-0.4, 0.4), w:fxRnd(5, 9), h:fxRnd(8, 13), c:fxPick(), life:1});
+    }
+    fxRing(x, y, 40, 1.4, fxPick(), fxPick(), 0.019, 0.055);
+    fxStars(26);
+    if(!fxRaf) fxRaf = requestAnimationFrame(fxFrame);
+  }
+  // 把現在這張字卡複製成碎片疊在它上面；回傳一個函式，字卡換成下一題之後呼叫它，碎片才開始動
+  function fxShatterStart(kind){
+    try{
+      var card = el.card, rect = card.getBoundingClientRect();
+      if(!card.animate || !rect.width || !rect.height) return null;
+      var W = rect.width, H = rect.height, R = 3, C = 5, pts = [], jobs = [], last = 0, r, c;
+      var box = document.createElement("div");
+      box.className = "shatter"; box.setAttribute("aria-hidden", "true");
+      box.style.left = (rect.left + (window.pageXOffset || 0)) + "px"; box.style.top = (rect.top + (window.pageYOffset || 0)) + "px";
+      box.style.width = W + "px"; box.style.height = H + "px";
+      var tpl = card.cloneNode(true);
+      ["id", "tabindex", "role", "aria-live", "aria-label"].forEach(function(a){ tpl.removeAttribute(a); });
+      Array.prototype.forEach.call(tpl.querySelectorAll(".fxcanvas,.fxtxt"), function(x){ x.parentNode.removeChild(x); });
+      Array.prototype.forEach.call(tpl.querySelectorAll("[id]"), function(x){ x.removeAttribute("id"); });
+      Array.prototype.forEach.call(tpl.querySelectorAll("button"), function(x){ x.setAttribute("tabindex", "-1"); });
+      // 切成 3×5 格、格子的角稍微錯開，每一格再對切成兩個三角形
+      for(r = 0; r <= R; r++){
+        pts[r] = [];
+        for(c = 0; c <= C; c++) pts[r][c] = [c / C * 100 + (c === 0 || c === C ? 0 : fxRnd(-6, 6)), r / R * 100 + (r === 0 || r === R ? 0 : fxRnd(-9, 9))];
+      }
+      var shard = function(a, b, d){
+        var p = tpl.cloneNode(true), gx = (a[0] + b[0] + d[0]) / 3, gy = (a[1] + b[1] + d[1]) / 3;
+        var poly = "polygon(" + a[0] + "% " + a[1] + "%," + b[0] + "% " + b[1] + "%," + d[0] + "% " + d[1] + "%)";
+        p.style.webkitClipPath = poly; p.style.clipPath = poly;
+        p.style.transformOrigin = gx + "% " + gy + "%";
+        var tint = document.createElement("div"); tint.className = "tint"; tint.style.background = fxPick(); p.appendChild(tint);   // 翻滾時蓋上一層顏色
+        box.appendChild(p);
+        var cx = gx / 100 - 0.5, cy = gy / 100 - 0.5, fall = Math.round(H * 1.25), dx = Math.round(fxRnd(-40, 40));
+        var ax = fxRnd(-1, 1).toFixed(2), ay = fxRnd(-1, 1).toFixed(2), az = fxRnd(-0.4, 0.4).toFixed(2), turn = Math.round(fxRnd(260, 620)) * (Math.random() < 0.5 ? -1 : 1);
+        var rot = function(deg){ return " rotate3d(" + ax + "," + ay + "," + az + "," + Math.round(deg) + "deg)"; }, kf, dur, delay;
+        if(kind === "fall"){
+          delay = (1 - gy / 100) * 240 + fxRnd(0, 140); dur = fxRnd(1050, 1350);
+          kf = [{transform:"translate3d(0,0,0)" + rot(0), opacity:1},
+                {transform:"translate3d(" + Math.round(dx / 4) + "px,-8px," + Math.round(fxRnd(30, 90)) + "px)" + rot(turn * 0.08), opacity:1, offset:0.14, easing:"cubic-bezier(.5,0,.9,.6)"},
+                {transform:"translate3d(" + dx + "px," + Math.round(fall * 0.45) + "px," + Math.round(fxRnd(-40, 90)) + "px)" + rot(turn * 0.55), opacity:1, offset:0.6},
+                {transform:"translate3d(" + Math.round(dx * 1.4) + "px," + fall + "px,0)" + rot(turn), opacity:0}];
+        }else if(kind === "pop"){
+          delay = fxRnd(0, 50); dur = 1400;
+          var ox = Math.round(cx * W * 0.7 + dx), oy = Math.round(cy * H * 0.8 - 25), z = Math.round(fxRnd(120, 260));
+          kf = [{transform:"translate3d(0,0,0)" + rot(0), opacity:1, easing:"cubic-bezier(.1,.7,.3,1)"},
+                {transform:"translate3d(" + ox + "px," + oy + "px," + z + "px)" + rot(turn * 0.4), opacity:1, offset:0.3, easing:"cubic-bezier(.5,0,.9,.5)"},
+                {transform:"translate3d(" + Math.round(ox * 1.5) + "px," + Math.round(fall * 0.6) + "px," + Math.round(z * 0.6) + "px)" + rot(turn * 0.75), opacity:1, offset:0.7},
+                {transform:"translate3d(" + Math.round(ox * 1.8) + "px," + fall + "px,0)" + rot(turn), opacity:0}];
+        }else{
+          delay = fxRnd(0, 260); dur = fxRnd(1900, 2500);
+          var sway = Math.round(fxRnd(30, 70)) * (Math.random() < 0.5 ? -1 : 1), bx = Math.round(cx * 60);
+          kf = [{transform:"translate3d(0,0,0) scale(1)" + rot(0), opacity:1},
+                {transform:"translate3d(" + bx + "px," + Math.round(cy * 40 - 20) + "px," + Math.round(fxRnd(40, 140)) + "px) scale(.75)" + rot(turn * 0.2), opacity:1, offset:0.15},
+                {transform:"translate3d(" + (bx + sway) + "px," + Math.round(fall * 0.35) + "px,60px) scale(.6)" + rot(turn * 0.5), opacity:1, offset:0.45},
+                {transform:"translate3d(" + (bx - sway) + "px," + Math.round(fall * 0.7) + "px,40px) scale(.55)" + rot(turn * 0.8), opacity:1, offset:0.75},
+                {transform:"translate3d(" + bx + "px," + fall + "px,0) scale(.5)" + rot(turn * 1.1), opacity:0}];
+        }
+        jobs.push({p:p, tint:tint, kf:kf, dur:dur, delay:delay});
+        if(delay + dur > last) last = delay + dur;
+      };
+      for(r = 0; r < R; r++) for(c = 0; c < C; c++){
+        var p00 = pts[r][c], p01 = pts[r][c + 1], p10 = pts[r + 1][c], p11 = pts[r + 1][c + 1];
+        if(Math.random() < 0.5){ shard(p00, p01, p11); shard(p00, p11, p10); }
+        else{ shard(p00, p01, p10); shard(p01, p11, p10); }
+      }
+      var cv = document.createElement("canvas"); box.appendChild(cv);   // 彩帶、火花畫在碎片上面
+      document.body.appendChild(box);
+      return function(){
+        try{
+          jobs.forEach(function(j){
+            j.p.animate(j.kf, {duration:j.dur, delay:j.delay, easing:"linear", fill:"forwards"});
+            j.tint.animate([{opacity:0}, {opacity:0, offset:0.1}, {opacity:0.92, offset:0.3}, {opacity:0.92}], {duration:j.dur, delay:j.delay, fill:"forwards"});
+          });
+          fxParty(cv);
+        }catch(e){}
+        setTimeout(function(){
+          if(fxCtx && fxCtx.canvas === cv){ fxParts = []; fxCtx = null; }   // 還在這塊 canvas 上畫的就停掉
+          if(box.parentNode) box.parentNode.removeChild(box);
+        }, Math.max(last + 80, 2700));
+      };
+    }catch(e){ return null; }
   }
 
   /* ---------- DOM ---------- */
