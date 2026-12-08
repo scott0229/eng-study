@@ -152,7 +152,12 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 連續答對的特效（煙火、彩帶、星星）：畫在字卡上面一層，不擋點擊 */
 .fxcanvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}   /* 不用 inset：舊一點的 iPhone 不認得 */
 /* 特效一起跳出來的「連對 N 題」：字卡上緣中間，彈一下再淡掉（使用者 2026-12-08 指定，簡單、困難模式都要有） */
-.fxtxt{position:absolute;top:8px;left:50%;padding:.05em .5em;border-radius:6px;background:var(--card);white-space:nowrap;font-size:1.3rem;font-weight:700;color:#A87410;opacity:0;transform:translateX(-50%) scale(.5);transition:opacity .18s,transform .28s cubic-bezier(.2,1.6,.4,1);pointer-events:none}   /* 有底色：窄手機上會蓋到左上角的星星，蓋住比疊在一起清楚 */
+.fxtxt{position:absolute;top:8px;left:50%;white-space:nowrap;font-size:1.3rem;font-weight:700;color:#A87410;opacity:0;transform:translateX(-50%) scale(.5);transition:opacity .18s,transform .28s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+.fxtxt .fxgain{margin-left:.6em;color:var(--ink)}   /* 「＋M 分」：題數金色、分數用一般文字的顏色，靠顏色分開（使用者 2026-12-08 從四種寫法裡選的） */
+/* 特效播放時（文字還在、或 canvas 還在畫）把左上角的愛心、星星和右上角的 × 藏起來（使用者 2026-12-08 指定）；
+   窄手機上文字本來會蓋到星星，所以以前文字有底色，現在不用了 */
+.card-tl{transition:opacity .18s}   /* .card-skip 的寫在它自己那條規則裡 */
+.card.fxon .card-tl,.card.fxon .card-skip{opacity:0;pointer-events:none}
 .fxtxt.on{opacity:1;transform:translateX(-50%) scale(1)}
 @media (prefers-color-scheme:dark){.fxtxt{color:#E8C56B}}
 /* 里程碑特效：字卡碎成立體的彩色碎片。.shatter 疊在字卡正上方（放在 body 底下，用頁面座標），
@@ -387,7 +392,7 @@ header{display:flex;flex-direction:column;gap:14px}
   appearance:none;position:absolute;top:4px;right:8px;z-index:1;   /* 跟左上角的愛心同高 */
   width:2.2rem;height:2.2rem;padding:0;border:0;border-radius:6px;background:none;
   display:grid;place-items:center;color:var(--ink-icon);cursor:pointer;
-  touch-action:manipulation;transition:color .12s;
+  touch-action:manipulation;transition:color .12s,opacity .18s;   /* opacity：特效播放時藏起來（.card.fxon） */
 }
 @media (hover:hover){.card-skip:hover{color:var(--ink)}}
 .card-skip[aria-pressed="true"]{color:var(--shu)}
@@ -1903,7 +1908,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   function fxFrame(){
     var ctx = fxCtx;
-    if(!ctx){ fxRaf = 0; return; }       // 畫的那塊 canvas 已經拿掉了（里程碑特效收掉時）
+    if(!ctx){ fxRaf = 0; fxCorner(); return; }       // 畫的那塊 canvas 已經拿掉了（里程碑特效收掉時）
     ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, fxW, fxH);
     if(fxGlow) ctx.globalCompositeOperation = "lighter";   // 加亮：火花重疊的地方會更亮（困難模式的升空大煙火）
@@ -1961,7 +1966,7 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
     if(fxParts.length || fxTimers.length) fxRaf = requestAnimationFrame(fxFrame);
-    else{ fxRaf = 0; ctx.clearRect(0, 0, fxW, fxH); }
+    else{ fxRaf = 0; ctx.clearRect(0, 0, fxW, fxH); fxCorner(); }
   }
   function fxLater(fn, ms){
     var id = setTimeout(function(){ fxTimers.splice(fxTimers.indexOf(id), 1); fn(); }, ms);
@@ -1976,11 +1981,22 @@ header{display:flex;flex-direction:column;gap:14px}
      kind 不給就照模式隨機挑。
      不看系統的「減少動態效果」：一開始有看，結果使用者的手機上完全不放（2026-12-08）；要不要放只看帳號對話框裡的設定（可以選「關」） */
   var fxTxtTimer = null;
+  var fxCornerTimer = null;
+  function fxCorner(force){              // 特效播完（文字收掉、canvas 也畫完）才把字卡角落的愛心、星星、× 放回來
+    if(force || (!el.fxTxt.classList.contains("on") && !fxRaf)){ clearTimeout(fxCornerTimer); el.card.classList.remove("fxon"); }
+  }
   function fxText(n, gain){              // 字卡上緣跳出「連對 n 題 ＋gain 分」（gain＝這次加進分數的）
-    el.fxTxt.textContent = "連對 " + n + " 題" + (gain ? " ＋" + fmt(gain) + " 分" : "");
+    el.fxTxt.textContent = "連對 " + n + " 題";
+    if(gain){
+      var g = document.createElement("span");
+      g.className = "fxgain"; g.textContent = "＋" + fmt(gain) + " 分";
+      el.fxTxt.appendChild(g);
+    }
     el.fxTxt.classList.add("on");
-    clearTimeout(fxTxtTimer);
-    fxTxtTimer = setTimeout(function(){ el.fxTxt.classList.remove("on"); }, 1700);
+    el.card.classList.add("fxon");       // 播放時角落的圖示藏起來
+    clearTimeout(fxTxtTimer); clearTimeout(fxCornerTimer);
+    fxTxtTimer = setTimeout(function(){ el.fxTxt.classList.remove("on"); fxCorner(); }, 1700);
+    fxCornerTimer = setTimeout(function(){ fxCorner(true); }, 6000);   // 保險：特效萬一沒正常結束，也不要讓愛心和 × 一直不見
   }
   function fxPlay(n, kind, gain){
     try{
