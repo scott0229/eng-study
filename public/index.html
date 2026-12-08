@@ -1785,19 +1785,19 @@ header{display:flex;flex-direction:column;gap:14px}
     fxTrail = cs.getPropertyValue("--ink-soft").trim() || "#A5ACBF";   // 升空的尾巴、金色煙火裡夾的第二種顏色
   }
   function fxPick(){ return fxCol[Math.floor(Math.random() * fxCol.length)]; }
-  // 一圈火花：n 顆，sp＝速度倍率，dec＝每一格消失多少，g＝往下掉的力道
-  function fxRing(x, y, n, sp, c, c2, dec, g){
+  // 一圈火花：n 顆，sp＝速度倍率，dec＝每一格消失多少，g＝往下掉的力道，tw＝消失的地方留下閃爍的餘燼
+  function fxRing(x, y, n, sp, c, c2, dec, g, tw){
     for(var i = 0; i < n; i++){
       var a = Math.PI * 2 * i / n + Math.random() * 0.25, v = sp * (2.2 + Math.random() * 2.4);
-      fxParts.push({k:"f", x:x, y:y, px:x, py:y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:1, dec:dec * (0.8 + Math.random() * 0.6), g:g, c:Math.random() < 0.7 ? c : c2, r:1.5 + Math.random() * 1.2});
+      fxParts.push({k:"f", x:x, y:y, px:x, py:y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, life:1, dec:dec * (0.8 + Math.random() * 0.6), g:g, tw:tw, c:Math.random() < 0.7 ? c : c2, r:1.5 + Math.random() * 1.2});
     }
   }
   // 一朵煙火：粒子往四周散開、往下掉、慢慢消失。o.two＝內外兩圈
   function fxBurst(x, y, o){
     o = o || {};
     var c = o.c || fxPick(), c2 = o.c2 || fxPick(), n = o.n || 34, sp = o.sp || 1, dec = o.dec || 0.02, g = o.g || 0.055;
-    fxRing(x, y, n, sp, c, c2, dec, g);
-    if(o.two) fxRing(x, y, Math.round(n * 0.6), sp * 0.55, c2, c, dec, g);
+    fxRing(x, y, n, sp, c, c2, dec, g, o.tw);
+    if(o.two) fxRing(x, y, Math.round(n * 0.6), sp * 0.55, c2, c, dec, g, o.tw);
   }
   // 從字卡底部升空的一發：飛到 ty 的高度（或快停下來）就炸開
   function fxRocket(x, ty, o){ fxParts.push({k:"r", x:x, y:fxH + 6, py:fxH + 6, vy:-(7 + Math.random() * 2), ty:ty, o:o, life:1}); }
@@ -1828,6 +1828,12 @@ header{display:flex;flex-direction:column;gap:14px}
         p.px = p.x; p.py = p.y; p.vx *= 0.975; p.vy = p.vy * 0.975 + p.g; p.x += p.vx; p.y += p.vy; p.life -= p.dec;
         ctx.globalAlpha = Math.max(0, p.life); ctx.strokeStyle = p.c; ctx.lineWidth = p.r; ctx.lineCap = "round";
         ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+        // 餘燼：火花消失的地方留兩顆小點，一閃一閃慢慢往下飄
+        if(p.life <= 0 && p.tw) for(var j = 0; j < 2; j++) fxParts.push({k:"e", x:p.x + (Math.random() - 0.5) * 6, y:p.y + (Math.random() - 0.5) * 6, vy:0.25 + Math.random() * 0.5, life:1, dec:0.018 + Math.random() * 0.02, c:p.c});
+      }else if(p.k === "e"){
+        p.y += p.vy; p.life -= p.dec;
+        ctx.globalAlpha = Math.max(0, p.life) * (Math.random() < 0.5 ? 1 : 0.25); ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.3, 0, 6.3); ctx.fill();
       }else if(p.k === "r"){
         p.py = p.y; p.y += p.vy; p.vy *= 0.985;
         ctx.globalAlpha = 0.9; ctx.strokeStyle = fxTrail; ctx.lineWidth = 2; ctx.lineCap = "round";
@@ -1857,7 +1863,7 @@ header{display:flex;flex-direction:column;gap:14px}
     fxTimers.push(id);
   }
   /* 放一次特效。n＝連對幾題了，字卡上緣會跳出「連對 n 題」（兩種模式都有）。
-     簡單模式：煙火、彩帶、星星閃光三種隨機一種。
+     簡單模式：煙火（三朵雙圈、有閃爍的餘燼）、彩帶、星星閃光三種隨機一種。
      困難模式（使用者 2026-12-08 指定要更厲害）：隨機一種——
        rockets：五發從字卡底部升空再炸開（內外兩圈），最後中間一朵金色的大煙火；
        cannons：兩個底角各噴兩波彩帶，整張卡閃金色星星，中間一朵金色煙火。
@@ -1877,10 +1883,11 @@ header{display:flex;flex-direction:column;gap:14px}
       var pool = state.hard ? ["rockets", "cannons"] : ["fire", "confetti", "sparkle"];
       kind = kind || pool[Math.floor(Math.random() * pool.length)];
       var two = {n:44, sp:1.2, two:true}, gold = {c:FX_GOLD, c2:fxTrail, dec:0.012, g:0.07};
-      if(kind === "fire"){
-        fxBurst(fxW * 0.3, fxH * 0.34);
-        fxLater(function(){ fxBurst(fxW * 0.7, fxH * 0.28); }, 170);
-        fxLater(function(){ fxBurst(fxW * 0.5, fxH * 0.5); }, 340);
+      if(kind === "fire"){               // 三朵，每朵內外兩圈，火花消失的地方留下閃爍的餘燼（使用者 2026-12-08 選的加強版）
+        var em = {n:40, sp:1.2, two:true, tw:true};
+        fxBurst(fxW * 0.3, fxH * 0.36, em);
+        fxLater(function(){ fxBurst(fxW * 0.7, fxH * 0.3, em); }, 190);
+        fxLater(function(){ fxBurst(fxW * 0.5, fxH * 0.52, em); }, 380);
       }else if(kind === "confetti") fxConfetti();
       else if(kind === "sparkle") fxSparkles();
       else if(kind === "rockets"){
