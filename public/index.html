@@ -287,6 +287,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 分數（使用者 2026-12-08 指定；一開始是彩蛋數量）：接在模式後面，彩色的拉炮圖示＋數字。只是顯示，不能點 */
 .score{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:.9rem;color:var(--ink);font-variant-numeric:tabular-nums}
 .score svg{flex:none}
+.score-icons{display:inline-flex;align-items:center;gap:1px;flex:none}   /* 一到五個拉炮排成一排 */
 .umode[aria-checked="true"]{color:var(--ai);font-weight:500}
 .utext:focus{outline:none}
 .utext:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:4px}
@@ -600,8 +601,10 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
       <span class="usep" aria-hidden="true"></span>
       <!-- 分數：連續答對到放特效的那一刻，把這幾題的分數一次加上去；單字越難、連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
-      <span class="score" id="score" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分">
-        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+      <span class="score" id="score" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 2,000 分多一個拉炮，最多五個">
+        <!-- 拉炮的數量跟著分數（使用者 2026-12-08 指定）：0–1,999 一個、2,000–3,999 兩個…每 2,000 分多一個，最多五個。
+             這裡只放一個，其餘的由 renderTop 照分數複製出來 -->
+        <span class="score-icons" id="score-icons"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
           <path d="M2.6 21.4L8.4 8.6l7 7z" fill="#84A7DE"/>
           <path d="M5 16.2l3.6 3.4M6.8 12.2l5.8 5.6" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
           <rect x="13.2" y="3" width="2.6" height="2.6" rx=".5" fill="#EB7259" transform="rotate(20 14.5 4.3)"/>
@@ -610,7 +613,7 @@ header{display:flex;flex-direction:column;gap:14px}
           <circle cx="10.8" cy="4.6" r="1.1" fill="#C59BE8"/>
           <path d="M15.4 9.6c1.6-1 2-2.6 1.4-4.2" fill="none" stroke="#F29CB7" stroke-width="1.6" stroke-linecap="round"/>
           <path d="M17.6 13.2c1.4-.2 2.8.2 3.8 1.2" fill="none" stroke="#5FC4C0" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
+        </svg></span>
         <span id="score-n">0</span>
       </span>
     </div>
@@ -956,6 +959,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var KEY = "eng-flashcards-v1";
   var MODE_IDS = ["card", "zh", "listen", "mix", "cloze"];
   var FX_OPTS = [0, 3, 5, 10, 20];   // 連對特效：連續答對幾題放一次（0＝關）
+  var SCORE_PER_ICON = 2000, SCORE_ICONS_MAX = 5;   // 分數旁邊的拉炮：每 2,000 分多一個，最多五個
   var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"歷屆考題"};   // 閱讀測驗 → 考題（2026-12-07）→ 歷屆考題（2026-12-08，使用者指定）
 
   var state = {
@@ -2158,7 +2162,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), scoreN:$("score-n"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
+    examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
@@ -2404,7 +2408,14 @@ header{display:flex;flex-direction:column;gap:14px}
     el.hardVal.textContent = state.hard ? "困難" : "簡單";
     el.hardQuick.setAttribute("aria-checked", state.hard ? "true" : "false");
     el.hardQuick.textContent = state.hard ? "困難模式" : "簡單模式";
-    el.scoreN.textContent = fmt(state.ptsMine + state.ptsOther);
+    var pts = state.ptsMine + state.ptsOther;
+    el.scoreN.textContent = fmt(pts);
+    // 拉炮的數量：每 2,000 分多一個，最多五個（0–1,999 一個、8,000 以上五個）
+    var icons = el.scoreIcons, one = icons.firstElementChild, want = Math.min(SCORE_ICONS_MAX, 1 + Math.floor(pts / SCORE_PER_ICON));
+    if(one && one.cloneNode){
+      while(icons.children.length < want) icons.appendChild(one.cloneNode(true));
+      while(icons.children.length > want) icons.removeChild(icons.lastElementChild);
+    }
     Array.prototype.forEach.call(el.fxOpts.querySelectorAll("button"), function(b){
       b.setAttribute("aria-pressed", Number(b.dataset.v) === state.fxEvery ? "true" : "false");
     });
