@@ -1340,10 +1340,11 @@ header{display:flex;flex-direction:column;gap:14px}
      三種各出一次才重新洗一輪，不會連續好幾題都是同一種 */
   var MIX_MODES = ["card", "zh", "listen"], mixBag = [];
   function qMode(){ return state.mode === "mix" ? (state.qm || "card") : state.mode; }
-  function drawMix(){
+  function peekMix(){                    // 下一題會是哪一種（先看不拿）
     if(!mixBag.length) mixBag = shuffle(MIX_MODES.slice());
-    return mixBag.pop();
+    return mixBag[mixBag.length - 1];
   }
+  function drawMix(){ var m = peekMix(); mixBag.pop(); return m; }
   function snap(){ return {current:state.current, choices:state.choices, picked:state.picked, revealed:state.revealed, qm:state.qm}; }
   function pushPast(){
     var sn = snap();
@@ -1508,7 +1509,20 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.current.cloze){}
     else if(qMode() === "zh") speak(state.current.w);
     else if(!ok) speak(state.current.w, true);
-    if(ok && !state.current.cloze) quizTimer = setTimeout(nextCard, 1200);   // 克漏字答對也停著，讓你看解析，按 > 再換題
+    // 克漏字答對也停著，讓你看解析，按 > 再換題
+    if(ok && !state.current.cloze) autoNext(state.mode === "mix" && qMode() === "zh" && peekMix() !== "zh");
+  }
+  /* 答對後自動換題：停 1.2 秒。
+     混合模式裡，中→英答對時會唸這個字；下一題如果一出來就要唸（英→中、聽音），兩個發音會擠在一起（使用者 2026-12-08 反映）。
+     這種情況（pause）等這個字唸完、再停 NEXT_GAP 秒才換題；其他情況照舊。自己按 > 換題的不受影響，一按就換。 */
+  var NEXT_GAP = 0.7;
+  function autoNext(pause){
+    quizTimer = setTimeout(function(){
+      // lastEnd＝這個字唸完的時間（音訊時鐘）。音訊沒在跑（還沒啟動、被系統暫停）時時鐘不會走，就不等
+      var wait = pause && actx && actx.state === "running" ? lastEnd + NEXT_GAP - actx.currentTime : 0;
+      if(wait > 0.05) quizTimer = setTimeout(nextCard, Math.min(wait, 3) * 1000);
+      else nextCard();
+    }, 1200);
   }
 
   /* 剛答錯的字隔 N 題（複習頻率的對話框選 5／10／20／30）再出一次；那次答對，再隔 2N 題出一次；再答對就交給 FSRS 照天數排。
