@@ -549,6 +549,17 @@ header{display:flex;flex-direction:column;gap:14px}
 .wlist .az{flex:1;min-width:0}
 .wlist .astars{display:inline-flex;gap:2px;align-self:center;flex:none;color:var(--ink-icon);font-size:calc(.8rem - 2px)}
 .wlist .astars svg{display:block}
+/* 點一列展開（使用者 2026-12-08 從兩種裡選的「一」）：那一列的中文意思藏起來（位置留著，星星不會跑），單字變金色；
+   下面一個方框：第一行是中文意思，虛線，英文例句（單字金色粗體），例句的中文翻譯。一次只開一個（weakOpen） */
+.weak-item.open .aw{color:var(--gold)}
+.weak-item.open .az{visibility:hidden}
+.wex{margin:0 0 .6em 1.9em;padding:.55em .8em;border-radius:6px;background:var(--card);line-height:1.55}   /* 左邊跟單字對齊：renderWeak 量好再設 */
+.wex-zh{margin:0;font-size:.95rem;color:var(--ink)}
+.wex-zh .pos{color:var(--ink-soft);font-weight:600;font-size:calc(.85em + 1px)}
+.wex-sep{border-top:1px dashed var(--rule-strong);margin:.45em 0}
+.wex-en{margin:0;font-family:var(--f-word);font-size:1rem;color:var(--ink)}
+.wex-en b{font-weight:700;color:var(--gold)}
+.wex-tr{margin:.15em 0 0;font-size:.85rem;color:var(--ink-soft)}
 .weak-empty{margin:0;font-size:calc(.8rem + 1px);color:var(--ink-faint)}
 /* 標題下面第二行的說明（清單有東西時才顯示）：點擊發音，長按刪除 */
 .weak-hint{margin:-8px 0 -4px;font-size:calc(.8rem + 1px);color:var(--ink-soft)}   /* 上下靠近標題和清單一點；用 ink-soft，ink-faint 太淡看不清楚 */
@@ -2522,14 +2533,14 @@ header{display:flex;flex-direction:column;gap:14px}
     // 加強複習裡有字、但都不在目前選的單字集裡：說一聲，不然看起來像不見了
     var outside = Object.keys(rvs).filter(function(w){ return BY_WORD[w]; }).length - list.length;
     el.weakEmpty.textContent = !list.length && outside > 0 ? "目前選的單字集裡沒有不熟的字（其他範圍還有 " + fmt(outside) + " 個）。" : WEAK_EMPTY;
-    el.weakHint.hidden = !list.length; el.weakHint.textContent = "點擊發音，長按刪除";
+    el.weakHint.hidden = !list.length; el.weakHint.textContent = "點擊看例句，長按刪除";
     el.weakClear.hidden = !list.length;
     el.weakList.hidden = !list.length;
     var frag = document.createDocumentFragment();
     list.forEach(function(it, i){
       var li = document.createElement("li");
       li.className = "all-item weak-item"; li.dataset.word = it.c.w;   // 單字用一般顏色，不標紅
-      li.title = "點一下發音，長按刪除";
+      li.title = "點一下看例句，長按刪除";
       var no = document.createElement("span"); no.className = "an"; no.textContent = (i + 1) + ".";
       var k = document.createElement("span"); k.className = "aw"; k.textContent = it.c.w;
       var ipa = document.createElement("span"); ipa.className = "aipa"; ipa.textContent = it.c.ipa || "";   // 音標
@@ -2542,10 +2553,28 @@ header{display:flex;flex-direction:column;gap:14px}
       var row = document.createElement("div"); row.className = "wrow";
       row.appendChild(no); row.appendChild(k); row.appendChild(ipa); row.appendChild(z); row.appendChild(st); row.appendChild(n); row.appendChild(y);
       li.appendChild(row);
+      if(it.c.w === weakOpen){ li.classList.add("open"); li.appendChild(weakExBox(it.c)); }
       frag.appendChild(li);
     });
     el.weakList.innerHTML = "";
     el.weakList.appendChild(frag);
+    var open = el.weakList.querySelector(".weak-item.open");   // 方框的左邊跟單字對齊（編號 1. 和 88. 寬度不一樣）
+    if(open){
+      var dx = open.querySelector(".aw").getBoundingClientRect().left - open.getBoundingClientRect().left;
+      if(dx > 0) open.querySelector(".wex").style.marginLeft = dx + "px";   // 清單收起來時量不到，就用 CSS 的 1.9em
+    }
+  }
+  // 展開的那一列下面的方框：中文意思、虛線、英文例句、例句翻譯（沒有例句就只有意思）
+  var weakOpen = null;                    // 加強複習展開的是哪個字（一次只開一個）
+  function weakExBox(c){
+    var box = document.createElement("div"); box.className = "wex";
+    var zh = document.createElement("p"); zh.className = "wex-zh"; fillZh(zh, c.zh); box.appendChild(zh);
+    if(c.ex){
+      var sep = document.createElement("div"); sep.className = "wex-sep"; box.appendChild(sep);
+      var en = document.createElement("p"); en.className = "wex-en"; fillExample(en, c.ex, c.w, false); box.appendChild(en);
+      if(c.exz){ var tr = document.createElement("p"); tr.className = "wex-tr"; tr.textContent = c.exz; box.appendChild(tr); }
+    }
+    return box;
   }
 
   // 克漏字的加強複習：一列一題，句子太長就截斷；點一下跳到那一題
@@ -2833,7 +2862,7 @@ header{display:flex;flex-direction:column;gap:14px}
   el.weakList.addEventListener("pointerdown", function(e){
     if(e.pointerType === "mouse" && e.button !== 0) return;
     var li = e.target.closest && e.target.closest(".weak-item");
-    if(!li) return;
+    if(!li || e.target.closest(".wex")) return;   // 展開的方框裡不算長按（可以選字）
     lpCancel();
     lp.li = li; lp.x = e.clientX; lp.y = e.clientY;
     lp.timer = setTimeout(function(){
@@ -2863,7 +2892,10 @@ header{display:flex;flex-direction:column;gap:14px}
       return;
     }
     var k = li && li.dataset.word;
-    if(k) speak(k, true);
+    if(!k || e.target.closest(".wex")) return;   // 點方框裡面不動
+    weakOpen = weakOpen === k ? null : k;        // 點一列：展開例句（一次只開一個），再點一次收起來
+    renderWeak();
+    if(weakOpen) speak(k, true);                 // 展開時照樣唸這個字
   });
 
   // 「刪除全部」（整個清單）：清掉目前字表在加強複習裡的字（先確認）。之後再答錯會重新加進來
