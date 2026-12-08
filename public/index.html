@@ -678,7 +678,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="setrow" id="hard" type="button" role="switch" aria-checked="false" title="困難：錯的選項會挑長得像的字，以及同詞性、同等級的字。點一下切換">
           <span>選項難度</span><span class="setval"><span class="againval" id="hard-val">簡單</span></span>
         </button>
-        <!-- 連對特效（使用者 2026-12-08 指定）：連續答對幾題，在字卡裡放一次特效（煙火、彩帶、星星隨機一種）；預設 10，可以關掉 -->
+        <!-- 連對特效（使用者 2026-12-08 指定）：連續答對幾題，在字卡裡放一次特效（煙火、彩帶、星星隨機一種）；預設 5，可以關掉 -->
         <div class="setrow static" title="連續答對這麼多題，字卡裡會放一次特效（煙火、彩帶、星星隨機一種）">
           <span>連對幾題放特效</span>
           <span class="fxopts" id="fx-opts" role="group" aria-label="連續答對幾題放一次特效">
@@ -967,7 +967,10 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:[], picked:null,
     sound:true, examples:true,
     mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
-    fxEvery:10,                                    // 連續答對幾題放一次特效（0＝關）；跟著帳號同步
+    /* 連續答對幾題放一次特效（0＝關），預設 5；跟著帳號同步。
+       2026-12-08 使用者指定「升級一版，把大家的這個數值改設為 5」：本機改存在 fxEvery2、同步改用 prefs.fx2，
+       舊的 fxEvery／prefs.fx（預設 10，或各人選過的值）一律不讀，所以每台裝置、每個帳號都從 5 開始，之後再改的才算數 */
+    fxEvery:5,
     hard:false,                                    // 選項難度：false＝一般（隨機挑），true＝困難（長得像、同詞性、同等級）；跟著帳號同步
     again:10,                                     // 剛答錯的字隔幾題再出：5／10／20／30，只存本機
     retention:0.9,                                // 目標記憶保留率（FSRS）：0.85／0.9／0.95，預設 90%（使用者 2026-12-07 指定），只存本機
@@ -1028,7 +1031,7 @@ header{display:flex;flex-direction:column;gap:14px}
         // 發音的開關隱藏了（2026-12-07），所以不讀存下來的值，一律是開的：不然之前按成靜音的裝置會沒辦法開回來
         if(typeof d.examples === "boolean") state.examples = d.examples;
         if(typeof d.hard === "boolean") state.hard = d.hard;
-        if(FX_OPTS.indexOf(d.fxEvery) !== -1) state.fxEvery = d.fxEvery;
+        if(FX_OPTS.indexOf(d.fxEvery2) !== -1) state.fxEvery = d.fxEvery2;   // 舊的 d.fxEvery 不讀（見上面 fxEvery 的說明）
         if(Array.isArray(d.mixModes)){
           var mm = d.mixModes.filter(function(m){ return m === "card" || m === "zh" || m === "listen"; });
           if(mm.length) state.mixModes = mm;
@@ -1118,7 +1121,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
-        sound:state.sound, examples:state.examples, mixModes:state.mixModes, hard:state.hard, fxEvery:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
+        sound:state.sound, examples:state.examples, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
@@ -1815,7 +1818,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(ok){
       state.streak++;
       state.ptsPot += scoreFor(state.streak, state.hard, STARS[k]);   // 這一題的分數先放著，放特效時才加進分數
-      var every = state.fxEvery || 10;                                // 特效關掉時照預設的 10 題結算
+      var every = state.fxEvery || 5;                                 // 特效關掉時照預設的 5 題結算
       if(state.streak % every === 0){
         var gain = state.ptsPot;
         state.ptsMine += gain; state.ptsPot = 0; state.ptsDirty = true;   // 加分（下面的 save、scheduleSync 會存起來、送上去）
@@ -1841,7 +1844,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   /* ---------- 連續答對的特效 ----------
-     每連續答對 state.fxEvery 題（帳號對話框裡設定，預設 10，可以關），在字卡裡隨機放一種：煙火、彩帶、星星閃光。
+     每連續答對 state.fxEvery 題（帳號對話框裡設定，預設 5，可以關），在字卡裡隨機放一種：煙火、彩帶、星星閃光。
      畫在字卡最上面一層的 canvas（#fx），不擋點擊；答對後 1.2 秒換下一張時字卡還是同一個元素，特效不會被切掉。
      連對幾題記在 state.streak，會存起來，重新整理不會斷 */
   var fxParts = [], fxRaf = 0, fxTimers = [], fxW = 0, fxH = 0, fxCtx = null, fxCol = [], fxTrail = "#E9EAE5", FX_GOLD = "#E8C56B", fxGlow = false;
@@ -3589,7 +3592,8 @@ header{display:flex;flex-direction:column;gap:14px}
       if(rmix.length && rmix.join() !== mixList().join()){ state.mixModes = rmix; mixBag = []; sync.redraw = true; }
       if((rp.ex === 0 || rp.ex === 1) && !!rp.ex !== state.examples){ state.examples = !!rp.ex; sync.redraw = true; }
       if((rp.hard === 0 || rp.hard === 1) && !!rp.hard !== state.hard){ state.hard = !!rp.hard; sync.redraw = true; }
-      if(FX_OPTS.indexOf(rp.fx) !== -1 && rp.fx !== state.fxEvery){ state.fxEvery = rp.fx; sync.redraw = true; }
+      // 只讀 fx2：帳號裡舊的 fx（升級前的值）不拿來用，沒有 fx2 就不動這台的
+      if(FX_OPTS.indexOf(rp.fx2) !== -1 && rp.fx2 !== state.fxEvery){ state.fxEvery = rp.fx2; sync.redraw = true; }
       state.prefsT = rt; state.prefsDirty = false;
     }else if(state.prefsT > rt) state.prefsDirty = true;
     var rn = remote && remote.nick, rnt = rn && typeof rn === "object" ? num(rn.t) : 0;   // 名字：後改的贏
@@ -3618,7 +3622,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(state.fsrs[w]) body.fsrs[w] = state.fsrs[w];
       });
     }
-    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, hard:state.hard ? 1 : 0, fx:state.fxEvery, t:state.prefsT};
+    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, hard:state.hard ? 1 : 0, fx2:state.fxEvery, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, t:state.selT};
     if(sentPts >= 0){ body.dev = state.deviceId; body.pts = sentPts; }   // 這台拿到的分數
