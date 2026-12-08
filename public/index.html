@@ -249,20 +249,19 @@ header{display:flex;flex-direction:column;gap:14px}
 .setrow[aria-checked="true"] .chk{background:var(--ai);border-color:var(--ai);color:var(--card)}
 #filters:not([hidden]) + header{margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
 .filters-head{display:flex;align-items:flex-start;gap:10px}
-/* 最上面一排（使用者 2026-12-08 指定，靠左）：頭像＋名字｜目前的選項難度。
-   頭像＋名字是一顆鈕（打開帳號對話框）；登入後頭像亮成藍色、名字用一般的字色，沒登入是灰的、名字的位置寫「登入」。
-   右邊的「困難模式／簡單模式」點了直接切換選項難度：困難是藍色，簡單是灰色 */
+/* 最上面一排（使用者 2026-12-08 指定，靠左）：純文字「名字｜困難模式／簡單模式」，中間一條細線，不畫頭像、不加框
+   （試過頭像＋文字、一顆膠囊分兩格，使用者最後選純文字）。字跟考試按鈕一樣大。
+   名字點了打開帳號對話框：登入後是名字、用一般的字色；沒登入寫「登入」、灰色。
+   右邊的模式點了直接切換選項難度：困難是藍色，簡單是灰色。上下留一點空，手機上比較好點 */
 .userbar{display:flex;align-items:center;gap:10px;min-width:0}
-.acctrow{appearance:none;display:inline-flex;align-items:center;gap:8px;min-width:0;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--ink-soft)}
-.acctrow.on{color:var(--ink)}
-.avatar{flex:none;display:inline-grid;place-items:center;width:31px;height:31px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);color:var(--ink-soft);transition:border-color .12s,color .12s,background .12s}
-.acctrow.on .avatar{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
-.uname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.utext{appearance:none;min-width:0;padding:.3em 0;border:0;background:none;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--ink-soft)}
+#acct.on{color:var(--ink)}
+.uname{display:block;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .usep{flex:none;width:1px;height:1.05em;background:var(--rule-strong)}
-.umode{appearance:none;flex:none;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--ink-soft);white-space:nowrap}
+.umode{flex:none;white-space:nowrap}
 .umode[aria-checked="true"]{color:var(--ai);font-weight:500}
-.acctrow:focus,.umode:focus{outline:none}
-.acctrow:focus-visible,.umode:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:4px}
+.utext:focus{outline:none}
+.utext:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:4px}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
 .presets button{
   appearance:none;
@@ -565,20 +564,12 @@ header{display:flex;flex-direction:column;gap:14px}
 
 <div class="wrap">
   <section class="filters" id="filters">
-    <!-- 最上面一排：頭像＋名字（點了跳出帳號對話框：改名字、登入／登出、例句和複習頻率這些設定，所以沒登入也一直顯示）
-         ｜ 目前的選項難度（點了直接切換，跟對話框裡「選項難度」那一列是同一個設定）。見 renderAccount、renderTop -->
+    <!-- 最上面一排：純文字「名字｜模式」。名字點了跳出帳號對話框（改名字、登入／登出、例句和複習頻率這些設定，所以沒登入也一直顯示，寫「登入」）；
+         右邊是目前的選項難度（點了直接切換，跟對話框裡「選項難度」那一列是同一個設定）。見 renderAccount、renderTop -->
     <div class="userbar">
-      <button class="acctrow" id="acct" type="button" aria-label="登入和設定">
-        <span class="avatar">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 20.5c0-3.6 3.6-6 8-6s8 2.4 8 6"/>
-          </svg>
-        </span>
-        <span class="uname" id="acct-label">登入</span>
-      </button>
+      <button class="utext" id="acct" type="button" aria-label="登入和設定"><span class="uname" id="acct-label">登入</span></button>
       <span class="usep" aria-hidden="true"></span>
-      <button class="umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
+      <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
     </div>
     <div class="filters-head">
       <div class="presets">
