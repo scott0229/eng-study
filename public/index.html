@@ -206,7 +206,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .rftable th:first-child,.rftable td:first-child{padding-left:0;white-space:nowrap}
 .rftable th:last-child,.rftable td:last-child{padding-right:0;text-align:right}
 .rftable tr.on td{color:var(--ai);font-weight:600}
-#reset-count{margin-top:6px;font-size:.88rem;padding:.55em 1.3em}   /* 測驗結果的膠囊比旁邊的設定鈕大一點 */
+#reset-count{margin-top:6px;font-size:calc(.88rem + 1px);padding:.65em 1.3em}   /* 測驗結果的膠囊比旁邊的設定鈕大一點；字大 1px、上下再高一點（使用者 2026-12-08 指定，原本 .88rem、上下 .55em） */
 .count-val{color:var(--ink);font-variant-numeric:tabular-nums}
 /* 測驗結果：✗ 答錯 / ✓ 答對 */
 .count-x{color:var(--shu);font-weight:700}
@@ -219,7 +219,7 @@ header{display:flex;flex-direction:column;gap:14px}
 #reset-count.two .count-rate{flex-basis:100%;margin-left:0;text-align:center}
 #reset-count.two #count-sep2{display:none}
 @media (max-width:420px){
-  #reset-count{font-size:.82rem;padding-left:.9em;padding-right:.9em}   /* 手機：小一點，一般的數字（幾百題）還放得進一行 */
+  #reset-count{font-size:calc(.82rem + 1px);padding-left:.9em;padding-right:.9em}   /* 手機：小一點，一般的數字（幾百題）還放得進一行 */
 }
 /* 各等級的正確率：點計數打開，點別的地方收起來 */
 .lvstats{   /* <dialog>：在畫面正中間跳出來，後面蓋一層暗色 */
