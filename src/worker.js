@@ -28,6 +28,7 @@
 //   fsrs ：單字 -> [S, D, 上次作答時間（秒）]，起始狀態多一格到期日（見 public/index.html 的 seedFsrs）。
 //   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, mix: 混合要混哪幾種, ex: 字卡顯示例句（1／0）, hard: 選項難度（1＝困難）, fx2: 連對幾題放特效（0＝關；fx 是 2026-12-08 升級前的舊欄位）, t: 改的時間（毫秒）}
 //   pts：分數（每答對一題加分，算法在網頁的 scoreFor）。裝置代號 -> 那台裝置拿到的總分；畫面上顯示全部加起來。只會變多，合併時每台取較大值
+//   ptsE：上次「分數歸零」的時間（點分數可以歸零）。比這個時間舊的分數不收，歸零時 pts 整個清掉
 //   （2026-12-08 一開始是 eggs＝連對特效放過幾次，同一天改成分數；舊的 eggs 不再讀寫）
 //   stats：測驗結果（選項下面的 ✗／✓ 和細項）。模式 -> {e: 上次「重新統計」的時間, d: {裝置代號: {r, w, lv:{細項:{r,w}}}}, ws: [答過的單字或題號]}
 //          每台裝置只管自己答的次數，網頁顯示的是所有裝置加起來。ws 是所有裝置合起來答過哪些（不重複），統計面板標題的「N 個單字」。
@@ -282,18 +283,27 @@ function storedUser(row) {
   if (obj(row.nick)) out.nick = row.nick;
   if (obj(row.sel)) out.sel = row.sel;
   out.lr = stamp(row.lr);
+  out.ptsE = resetTime(row.ptsE);
   if (obj(row.rv)) for (const x of EXAM_IDS) if (obj(row.rv[x])) out.rv[x] = row.rv[x];
   return out;
 }
 
 function emptyUser() {
-  return { marks: {}, fsrs: {}, prefs: null, nick: null, sel: null, lr: 0, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {}, sk: {}, pts: {} };
+  return { marks: {}, fsrs: {}, prefs: null, nick: null, sel: null, lr: 0, stats: {}, rv: { toeic: {}, toefl: {}, ielts: {}, cefr: {} }, cz: {}, sk: {}, pts: {}, ptsE: 0 };
 }
 
 // 時間（毫秒）：不是正整數就當 0，也不收離現在太遠的未來
 function stamp(x) {
   const n = Math.floor(Number(x));
   return Number.isFinite(n) && n > 0 ? Math.min(n, Date.now() + 2 * DAY * 1000) : 0;
+}
+
+/* 「分數歸零」的時間。不像 stamp 那樣壓在「現在＋兩天」以內：那個上限每一秒都在變，時鐘快了好幾天的裝置送來的時間
+   每次都會被壓成不同的數字、每次都比帳號裡的新，等於每次同步都再歸零一次。這裡原樣收下（只擋掉不合理的數字），
+   網頁下次歸零時用「比上次大」的時間（見網頁的 ptsEpoch），所以就算收過一個太未來的時間，之後照樣能歸零 */
+function resetTime(x) {
+  const n = Math.floor(Number(x));
+  return Number.isFinite(n) && n > 0 && n < 1e15 ? n : 0;
 }
 
 // 一台裝置在一個模式答的次數：{r, w, lv:{細項:{r,w}}}
@@ -395,6 +405,7 @@ function cleanUser(body) {
   // 分數：網頁送「這台裝置」的總分，裝置代號在 body.dev
   if (typeof body.dev === "string" && DEV_ID.test(body.dev) && Number.isInteger(body.pts) && body.pts >= 0) {
     out.pts[body.dev] = Math.min(body.pts, 1000000000);
+    out.ptsE = resetTime(body.ptsE);                          // 那台上次「分數歸零」的時間（舊版網頁不會送，當成 0）
   }
   out.lr = stamp(body.lr);                              // 送來的那台上次清除學習紀錄的時間
   out.lrNew = !!body.lrNew;
@@ -458,10 +469,19 @@ function pickFsrs(a, b) {
 // 把送上來的（incoming，清理過的）併進 merged（D1 裡讀出來的那一份，直接改它）。回傳有沒有變
 function mergeInto(merged, incoming) {
   let changed = false;
-  // 分數：每台裝置一個數字，只會變多（取比較大的）
-  for (const [dev, n] of Object.entries(incoming.pts || {})) {
-    const cur = merged.pts[dev];
-    if (cur === undefined ? Object.keys(merged.pts).length < MAX_DEVICES : n > cur) { merged.pts[dev] = n; changed = true; }
+  /* 分數：每台裝置一個數字，只會變多（取比較大的）。ptsE＝上次「分數歸零」的時間（使用者 2026-12-08：點分數可以歸零）：
+     送來的比帳號裡的新 → 那台剛按了歸零：帳號裡每台裝置的分數全部清掉，從那之後重新算；
+     一樣 → 照常取比較大的；比較舊（或舊版網頁沒送）→ 那是歸零之前的分數，不收，不然歸零過的分數會被加回來 */
+  const inPts = Object.entries(incoming.pts || {});
+  if (inPts.length) {
+    const inE = incoming.ptsE || 0;
+    if (inE > (merged.ptsE || 0)) { merged.pts = {}; merged.ptsE = inE; changed = true; }
+    if (inE === (merged.ptsE || 0)) {
+      for (const [dev, n] of inPts) {
+        const cur = merged.pts[dev];
+        if (cur === undefined ? Object.keys(merged.pts).length < MAX_DEVICES : n > cur) { merged.pts[dev] = n; changed = true; }
+      }
+    }
   }
   if (incoming.lrNew && incoming.lr > (merged.lr || 0)) {   // 那台剛清除學習紀錄：帳號裡的答對次數和 FSRS 全部清掉
     merged.marks = {}; merged.fsrs = {}; merged.lr = incoming.lr; changed = true;
