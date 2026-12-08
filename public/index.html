@@ -552,6 +552,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 點一列展開（使用者 2026-12-08 從兩種裡選的「一」）：那一列的中文意思藏起來（位置留著，星星不會跑），單字變金色；
    下面一個方框：第一行是中文意思，虛線，英文例句（單字金色粗體），例句的中文翻譯。一次只開一個（weakOpen） */
 .weak-item.open .aw{color:var(--gold)}
+.weak-item.open .aipa{font-size:calc(.85rem + 1px)}   /* 展開時音標大 1px（使用者 2026-12-08 指定） */
 .weak-item.open .az{visibility:hidden}
 .wex{margin:0 0 .6em;padding:.55em .8em;border-radius:6px;background:var(--card);line-height:1.55}   /* 左邊從編號「1.」開始，跟整列一樣寬（使用者 2026-12-08 指定；原本跟單字對齊） */
 .wex-zh{margin:0;font-size:.95rem;color:var(--ink)}
