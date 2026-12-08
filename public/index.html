@@ -307,7 +307,10 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.presets button:hover{border-color:var(--ink-faint);color:var(--ink)}}
 .presets button[aria-pressed="true"]{font-weight:700}
 /* 第一排：考試（大一點）；第二排：單字集，可以多選，跟 jplt-study 的「清音／行」一樣 */
-.presets button[data-exam],.presets button[data-part]{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
+.presets button[data-exam],.presets button[data-part],.presets button[data-preset]{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
+.presets button[data-preset][aria-pressed="true"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu)}   /* 第一排的「複習」：跟加強複習標題列那顆一樣用紅色 */
+/* 手機：第一排多了「複習」，五顆要排進一行，左右留白少一點（360px 寬時 .95em 要 362px、只有 328px；.65em 剛好 318px） */
+@media (max-width:419px){.presets button[data-exam],.presets button[data-preset]{padding-left:.65em;padding-right:.65em}}
 /* 窄手機（iPhone SE／mini 的 375px、Android 常見的 360px）：練習方式那一排的按鈕左右留白少一點，兩顆膠囊才排得進同一排。
    （考試那一排原本也縮過，頭像搬到最上面一排之後不用了） */
 @media (max-width:389px){.seg button{padding-inline:.7em}}   /* 練習方式那一排也是：「歷屆考題」四個字，混合鈕後面還可能多一個數字（「混合 2」） */
@@ -661,6 +664,9 @@ header{display:flex;flex-direction:column;gap:14px}
         <button data-exam="toefl" aria-pressed="false" title="托福：2026 年 1 月起的 1–6 分制，照 ETS 官方的分數和 CEFR 對照分級（1–1.5＝A1，2–2.5＝A2，3–3.5＝B1，4–4.5＝B2，5–5.5＝C1，6＝C2）">托福</button>
         <button data-exam="ielts" aria-pressed="false" title="雅思：依官方的分數和 CEFR 對照分級（4.0–5.0＝A1–B1，5.5–6.5＝B2，7.0–8.0＝C1，8.5 以上＝C2）">雅思</button>
         <button data-exam="cefr" aria-pressed="false" title="CEFR 分級：A1–B2 用 CEFR-J，C1–C2 用 Octanove">CEFR</button>
+        <!-- 複習（使用者 2026-12-08 加的）：跟加強複習標題列的「加強複習」是同一個開關（data-preset="weak"，點擊和亮不亮都共用那邊的程式）：
+             只練加強複習清單裡、目前選的分數段裡的字，再點一次回到一般練習。考試那一顆照樣亮著（範圍還是跟著考試走），這顆亮紅色 -->
+        <button data-preset="weak" aria-pressed="false" title="只練加強複習清單裡的字（目前選的分數段裡的），再點一次回到一般練習">複習</button>
       </div>
     </div>
     <div class="sets" id="sets">
