@@ -307,15 +307,14 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.presets button:hover{border-color:var(--ink-faint);color:var(--ink)}}
 .presets button[aria-pressed="true"]{font-weight:700}
 /* 第一排：考試（大一點）；第二排：單字集，可以多選，跟 jplt-study 的「清音／行」一樣 */
-.presets button[data-exam],.presets button[data-part],.presets button[data-preset]{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
-.presets button[data-preset][aria-pressed="true"]{border-color:var(--shu);background:var(--shu-wash);color:var(--shu)}   /* 第一排的「複習」：跟加強複習標題列那顆一樣用紅色 */
+.presets button[data-exam],.presets button[data-part],#exam-review{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
 /* 手機：第一排多了「複習」，五顆要排進一行，左右留白少一點（360px 寬時 .95em 要 362px、只有 328px；.65em 剛好 318px） */
-@media (max-width:419px){.presets button[data-exam],.presets button[data-preset]{padding-left:.65em;padding-right:.65em}}
+@media (max-width:419px){.presets button[data-exam],#exam-review{padding-left:.65em;padding-right:.65em}}
 /* 窄手機（iPhone SE／mini 的 375px、Android 常見的 360px）：練習方式那一排的按鈕左右留白少一點，兩顆膠囊才排得進同一排。
    （考試那一排原本也縮過，頭像搬到最上面一排之後不用了） */
 @media (max-width:389px){.seg button{padding-inline:.7em}}   /* 練習方式那一排也是：「歷屆考題」四個字，混合鈕後面還可能多一個數字（「混合 2」） */
 .presets button[data-part]{font-size:calc(.9rem - 1px)}   /* 考題的三個部分比考試按鈕小 1px（使用者 2026-12-07 指定） */
-.presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
+.presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"],#exam-review[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
 .presets button:disabled{opacity:.45;cursor:default}
 @media (hover:hover){.presets button:disabled:hover{border-color:var(--rule-strong);color:var(--ink-soft)}}
@@ -664,9 +663,9 @@ header{display:flex;flex-direction:column;gap:14px}
         <button data-exam="toefl" aria-pressed="false" title="托福：2026 年 1 月起的 1–6 分制，照 ETS 官方的分數和 CEFR 對照分級（1–1.5＝A1，2–2.5＝A2，3–3.5＝B1，4–4.5＝B2，5–5.5＝C1，6＝C2）">托福</button>
         <button data-exam="ielts" aria-pressed="false" title="雅思：依官方的分數和 CEFR 對照分級（4.0–5.0＝A1–B1，5.5–6.5＝B2，7.0–8.0＝C1，8.5 以上＝C2）">雅思</button>
         <button data-exam="cefr" aria-pressed="false" title="CEFR 分級：A1–B2 用 CEFR-J，C1–C2 用 Octanove">CEFR</button>
-        <!-- 複習（使用者 2026-12-08 加的）：跟加強複習標題列的「加強複習」是同一個開關（data-preset="weak"，點擊和亮不亮都共用那邊的程式）：
-             只練加強複習清單裡、目前選的分數段裡的字，再點一次回到一般練習。考試那一顆照樣亮著（範圍還是跟著考試走），這顆亮紅色 -->
-        <button data-preset="weak" aria-pressed="false" title="只練加強複習清單裡的字（目前選的分數段裡的），再點一次回到一般練習">複習</button>
+        <!-- 複習（使用者 2026-12-08 加的）：跟考試一樣是單選的一格（選了它考試都不亮、分數段那一排收起來），亮的顏色也跟考試一樣。
+             選了就只練加強複習清單裡的字，全部的，不分考試和分數段（state.weak）；點任何一個考試回到一般練習 -->
+        <button id="exam-review" aria-pressed="false" title="只練加強複習清單裡的字（全部，不分考試和分數段）；點考試回到一般練習">複習</button>
       </div>
     </div>
     <div class="sets" id="sets">
@@ -1457,11 +1456,13 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   function weakWords(){                  // 加強複習裡、而且在目前選的單字集裡的字（範圍外的不列出來，也不拿來練）
     var rv = reviewAll();
+    if(rvTab()) return ENTRIES.all.filter(function(c){ return rv[c.w]; });   // 第一排選了「複習」：全部的，不分考試和分數段
     listWords();                         // 確定 listCache.has（目前選的單字集裡有哪些字）是最新的
     var has = listCache.has || {};
     return ENTRIES.all.filter(function(c){ return rv[c.w] && has[c.w]; });
   }
 
+  function rvTab(){ return state.weak && state.mode !== "cloze"; }   // 第一排的「複習」選著（考題的 state.weak 是考題的加強複習，不算）
   function shuffle(a){
     for(var i=a.length-1;i>0;i--){
       var j = Math.floor(Math.random()*(i+1));
@@ -2218,7 +2219,7 @@ header{display:flex;flex-direction:column;gap:14px}
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
-    allTitle:$("all-title"), weakFold:$("weak-fold"), allFold:$("all-fold"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"),
+    allTitle:$("all-title"), weakFold:$("weak-fold"), allFold:$("all-fold"), examReview:$("exam-review"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
   };
 
@@ -2272,6 +2273,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function renderPresets(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
       b.setAttribute("aria-pressed", state.weak ? "true" : "false");
+      b.hidden = state.mode !== "cloze";   // 單字的加強複習改用第一排的「複習」；這顆只留給歷屆考題（只練答錯過的題目）
     });
     // 按鈕上不顯示數量：左邊的標題已經寫了「加強複習（N 題／N 字）」
   }
@@ -2301,7 +2303,7 @@ header{display:flex;flex-direction:column;gap:14px}
       p.textContent = !LISTS.ngsl.length ? "載入單字中…"
         : state.mode === "cloze" && !CLOZE.length ? "句子填空還沒有題目"
         : state.weak ? (Object.keys(reviewAll()).some(function(w){ return BY_WORD[w]; })
-            ? "目前選的單字集裡沒有加強複習的字。選別的分數段，或再點一次「加強複習」回到單字集"
+            ? "加強複習裡的字都設成不用考了（X）。點上面的考試回到一般練習"
             : "還沒有加強複習。練習時選錯的字會加進來")
         : "點上面的單字集，選要練習的字";
       el.answer.appendChild(p);
@@ -2421,8 +2423,9 @@ header{display:flex;flex-direction:column;gap:14px}
     // 只是顯示，在第二排選了分數段才真的換成多益（toeicForCloze）；點別的考試會切到英→中（見第一排的 click）
     var cloze = state.mode === "cloze", shown = cloze ? "toeic" : state.exam;
     var shownSets = state.exam === shown ? state.sets : savedSets(shown);
+    var rvOn = rvTab();                                  // 選了「複習」：考試都不亮，分數段那一排收起來
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
-      var on = b.dataset.exam === shown;
+      var on = !rvOn && b.dataset.exam === shown;
       b.setAttribute("aria-pressed", on ? "true" : "false");   // 加強複習跟著考試走，所以一直標出目前的考試
       if(b.dataset.t0 === undefined) b.dataset.t0 = b.title;
       b.title = cloze && !on ? "歷屆考題只有多益的；點一下切到英→中練這個考試的單字" : b.dataset.t0;
@@ -2435,6 +2438,12 @@ header{display:flex;flex-direction:column;gap:14px}
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
       b.setAttribute("aria-pressed", shownSets.indexOf(b.dataset.set) !== -1 ? "true" : "false");
     });
+    el.examReview.setAttribute("aria-pressed", rvOn ? "true" : "false");
+    var rvCnt = el.examReview.querySelector(".cnt");             // 選著時後面寫加強複習有幾個字（跟考試寫字數一樣）
+    if(!rvCnt){ rvCnt = document.createElement("span"); rvCnt.className = "cnt"; el.examReview.appendChild(rvCnt); }
+    rvCnt.textContent = rvOn && LISTS.ngsl.length ? fmt(weakWords().length) : "";
+    rvCnt.hidden = !rvCnt.textContent;
+    el.sets.hidden = rvOn;
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
@@ -3130,6 +3139,9 @@ header{display:flex;flex-direction:column;gap:14px}
         el.sets.classList.remove("folded");
         if(ex === state.exam){ setMode("card"); return; }
         clearHistory(); state.mode = "card";                 // 跟 setMode 一樣先收掉回溯再換模式；下面換考試時會重新出題
+      }else if(state.weak && ex === state.exam){             // 選著「複習」時點原本的考試：回到一般練習，分數段那一排打開
+        el.sets.classList.remove("folded");
+        setReview(false); return;
       }else if(ex === state.exam){ el.sets.classList.toggle("folded"); return; }   // 點目前的考試：分數段那一排收合／打開，不動選了哪些分數段
       el.sets.classList.remove("folded");                    // 換考試一定把分數段那一排打開
       state.exam = ex;
@@ -3238,12 +3250,25 @@ header{display:flex;flex-direction:column;gap:14px}
     }
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){   // 歷屆考題的「加強複習」：只練答錯過的題目，再點一次回到全部
     b.addEventListener("click", function(){
       clearHistory();
-      state.weak = !state.weak;    // 加強複習：只練加強複習裡、目前選的單字集裡的字，再點一次回到單字集
+      state.weak = !state.weak;
       save(); refill(); nextCard();
     });
+  });
+  // 第一排的「複習」：選了只練加強複習（全部的字）；已經選著再點一下不動。歷屆考題時點它＝切到英→中、選複習（跟點別的考試一樣）
+  function setReview(on){
+    clearHistory();
+    if(state.mode === "cloze") state.mode = "card";
+    state.weak = on;
+    state.selT = Date.now(); state.selDirty = true;          // 跟選考試一樣跟著帳號同步
+    save(); refill(); nextCard();
+    scheduleSync();
+  }
+  el.examReview.addEventListener("click", function(){
+    if(rvTab()) return;
+    setReview(true);
   });
 
   /* 用滑鼠（或手指）點過的字卡、按鈕不要留著焦點：不然接著按鍵盤（例如空白鍵）時，瀏覽器會把剛點過的那個用藍框框起來。
@@ -3640,6 +3665,7 @@ header{display:flex;flex-direction:column;gap:14px}
       });
       var nsets = es[rs.exam] || EXAMS[rs.exam].slice();
       if(rs.exam !== state.exam || nsets.join() !== state.sets.join()){ state.exam = rs.exam; state.sets = nsets; listCache.key = null; changed = true; }
+      if(state.mode !== "cloze" && !!rs.rv !== state.weak){ state.weak = !!rs.rv; state.queue = []; changed = true; }   // 別台選了／取消「複習」：下一張起換範圍
       state.examSets = es; state.examSets[state.exam] = state.sets.slice();
       state.selT = rst; state.selDirty = false;
       sync.redraw = true;
@@ -3717,7 +3743,7 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, hard:state.hard ? 1 : 0, fx2:state.fxEvery, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
-    if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, t:state.selT};
+    if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, rv:rvTab() ? 1 : 0, t:state.selT};   // rv：第一排選著「複習」
     if(sentPts >= 0){ body.dev = state.deviceId; body.pts = sentPts; body.ptsE = sentPtsE; }   // 這台拿到的分數，和這台上次歸零的時間
     body.lr = state.learnReset;                            // 這台上次清除學習紀錄的時間：比帳號的舊，伺服器就不收這台送的答對次數和 FSRS（還沒清的舊紀錄）
     if(sentLr) body.lrNew = 1;                             // 這台剛清除：請伺服器把帳號裡的也清掉
