@@ -607,9 +607,9 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
       <span class="usep" aria-hidden="true"></span>
       <!-- 分數：連續答對到放特效的那一刻，把這幾題的分數一次加上去；單字越難、連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
-      <button class="score" id="score" type="button" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 2,000 分多一個拉炮，最多五個。點一下可以把分數歸零（會先問）">
-        <!-- 拉炮的數量跟著分數（使用者 2026-12-08 指定）：0–1,999 一個、2,000–3,999 兩個…每 2,000 分多一個，最多五個。
-             這裡只放一個，其餘的由 renderTop 照分數複製出來 -->
+      <button class="score" id="score" type="button" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 2,000 分依序多一個圖示：拉炮、煙火、星星、獎牌、獎盃。點一下可以把分數歸零（會先問）">
+        <!-- 分數旁邊的圖示（使用者 2026-12-08 指定）：每 2,000 分依序多一個，最多五個——拉炮（0–1,999）、煙火（2,000 起）、
+             星星（4,000 起）、獎牌（6,000 起）、獎盃（8,000 以上）。五個都在這裡，renderTop 照分數顯示前幾個 -->
         <span class="score-icons" id="score-icons"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
           <path d="M2.6 21.4L8.4 8.6l7 7z" fill="#84A7DE"/>
           <path d="M5 16.2l3.6 3.4M6.8 12.2l5.8 5.6" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
@@ -619,6 +619,26 @@ header{display:flex;flex-direction:column;gap:14px}
           <circle cx="10.8" cy="4.6" r="1.1" fill="#C59BE8"/>
           <path d="M15.4 9.6c1.6-1 2-2.6 1.4-4.2" fill="none" stroke="#F29CB7" stroke-width="1.6" stroke-linecap="round"/>
           <path d="M17.6 13.2c1.4-.2 2.8.2 3.8 1.2" fill="none" stroke="#5FC4C0" stroke-width="1.6" stroke-linecap="round"/>
+        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 2. 煙火 -->
+          <g stroke-width="1.8" stroke-linecap="round"><path d="M15.2 12h4.6" stroke="#EB7259"/><path d="M14.26 14.26l2.4 2.4" stroke="#E8C56B"/><path d="M12 15.2v4.6" stroke="#5FC4C0"/><path d="M9.74 14.26l-2.4 2.4" stroke="#C59BE8"/><path d="M8.8 12H4.2" stroke="#94B884"/><path d="M9.74 9.74l-2.4-2.4" stroke="#F29CB7"/><path d="M12 8.8V4.2" stroke="#84A7DE"/><path d="M14.26 9.74l2.4-2.4" stroke="#E8C56B"/></g>
+          <circle cx="21.6" cy="12" r="1.1" fill="#EB7259"/><circle cx="17.9" cy="17.9" r="1" fill="#E8C56B"/><circle cx="12" cy="21.6" r="1.1" fill="#5FC4C0"/><circle cx="6.1" cy="17.9" r="1" fill="#C59BE8"/>
+          <circle cx="2.4" cy="12" r="1.1" fill="#94B884"/><circle cx="6.1" cy="6.1" r="1" fill="#F29CB7"/><circle cx="12" cy="2.4" r="1.1" fill="#84A7DE"/><circle cx="17.9" cy="6.1" r="1" fill="#E8C56B"/><circle cx="12" cy="12" r="1.6" fill="#E8C56B"/>
+        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 3. 星星 -->
+          <path d="M10 3Q11 11 19 12Q11 13 10 21Q9 13 1 12Q9 11 10 3Z" fill="#E8C56B"/>
+          <path d="M19 1.6Q19.4 4.6 22.4 5Q19.4 5.4 19 8.4Q18.6 5.4 15.6 5Q18.6 4.6 19 1.6Z" fill="#F29CB7"/>
+          <path d="M19.5 15.4Q19.8 17.5 21.9 17.8Q19.8 18.1 19.5 20.2Q19.2 18.1 17.1 17.8Q19.2 17.5 19.5 15.4Z" fill="#5FC4C0"/>
+          <circle cx="3.6" cy="4.2" r="1.1" fill="#C59BE8"/><circle cx="4" cy="20" r=".9" fill="#84A7DE"/>
+        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 4. 獎牌 -->
+          <path d="M17.5 1.5h-4.2l-3 8.1h4.2z" fill="#EB7259"/><path d="M6.5 1.5h4.2l3 8.1H9.5z" fill="#84A7DE"/>
+          <circle cx="12" cy="15.2" r="6.2" fill="#E8C56B"/><circle cx="12" cy="15.2" r="4.4" fill="none" stroke="#C9A24E" stroke-width="1.2"/>
+          <path d="M12 12.4L12.68 14.27L14.66 14.33L13.09 15.56L13.65 17.47L12 16.35L10.35 17.47L10.91 15.56L9.34 14.33L11.32 14.27Z" fill="#C9A24E"/>
+        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 5. 獎盃 -->
+          <path d="M7 3.5h10v4.6a5 5 0 0 1-10 0z" fill="#E8C56B"/>
+          <path d="M7 5.2H4.6v1.4a3.2 3.2 0 0 0 3 3.2M17 5.2h2.4v1.4a3.2 3.2 0 0 1-3 3.2" fill="none" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="10.9" y="12.8" width="2.2" height="3.6" fill="#C9A24E"/><rect x="7.6" y="16.2" width="8.8" height="2.8" rx=".7" fill="#C9A24E"/>
+          <path d="M9.6 5.4v2.4" stroke="#FFF3CF" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+          <circle cx="3.2" cy="14.6" r="1.1" fill="#F29CB7"/><rect x="19.4" y="12.6" width="2.2" height="2.2" rx=".5" fill="#5FC4C0" transform="rotate(20 20.5 13.7)"/>
+          <circle cx="20.6" cy="20.6" r="1" fill="#C59BE8"/><circle cx="3.4" cy="20.8" r="1" fill="#94B884"/><circle cx="21.2" cy="2.6" r="1" fill="#EB7259"/>
         </svg></span>
         <span id="score-n">0</span>
       </button>
@@ -965,7 +985,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var KEY = "eng-flashcards-v1";
   var MODE_IDS = ["card", "zh", "listen", "mix", "cloze"];
   var FX_OPTS = [0, 3, 5, 10, 20];   // 連對特效：連續答對幾題放一次（0＝關）
-  var SCORE_PER_ICON = 2000, SCORE_ICONS_MAX = 5;   // 分數旁邊的拉炮：每 2,000 分多一個，最多五個
+  var SCORE_PER_ICON = 2000, SCORE_ICONS_MAX = 5;   // 分數旁邊的圖示：每 2,000 分依序多一個（拉炮、煙火、星星、獎牌、獎盃），最多五個
   var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"歷屆考題"};   // 閱讀測驗 → 考題（2026-12-07）→ 歷屆考題（2026-12-08，使用者指定）
 
   var state = {
@@ -2421,12 +2441,9 @@ header{display:flex;flex-direction:column;gap:14px}
     el.hardQuick.textContent = state.hard ? "困難模式" : "簡單模式";
     var pts = state.ptsMine + state.ptsOther;
     el.scoreN.textContent = fmt(pts);
-    // 拉炮的數量：每 2,000 分多一個，最多五個（0–1,999 一個、8,000 以上五個）
-    var icons = el.scoreIcons, one = icons.firstElementChild, want = Math.min(SCORE_ICONS_MAX, 1 + Math.floor(pts / SCORE_PER_ICON));
-    if(one && one.cloneNode){
-      while(icons.children.length < want) icons.appendChild(one.cloneNode(true));
-      while(icons.children.length > want) icons.removeChild(icons.lastElementChild);
-    }
+    // 分數旁邊的圖示：每 2,000 分依序多一個，最多五個（0–1,999 只有拉炮，8,000 以上五個全部）。五個都寫在 HTML 裡，這裡只決定顯示前幾個
+    var want = Math.min(SCORE_ICONS_MAX, 1 + Math.floor(pts / SCORE_PER_ICON));
+    Array.prototype.forEach.call(el.scoreIcons.children, function(svg, i){ svg.style.display = i < want ? "" : "none"; });
     Array.prototype.forEach.call(el.fxOpts.querySelectorAll("button"), function(b){
       b.setAttribute("aria-pressed", Number(b.dataset.v) === state.fxEvery ? "true" : "false");
     });
