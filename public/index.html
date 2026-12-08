@@ -235,9 +235,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .filters{display:flex;flex-direction:column;gap:10px;margin-top:-6px;padding-top:14px;border-top:1px solid var(--rule)}
 /* 考試和分數段放在最上面，練習方式那一排在它下面（使用者 2026-12-07 指定：先選成績，再選測驗方法）；分隔線改畫在練習方式那一排上面 */
 #filters{margin-top:0;padding-top:0;border-top:0}
-#parts{margin-top:-8px;padding-top:0;border-top:0}   /* 考題的三個部分緊接在練習方式下面，不畫分隔線（使用者 2026-12-07 指定）；間距 14px 跟設定那一排一樣 */
+#parts{margin-top:-8px;margin-bottom:-8px;padding-top:0;border-top:0}   /* 考題的三個部分緊接在練習方式下面，不畫分隔線（使用者 2026-12-07 指定）；上下都是 14px（2026-12-08 統一，原本下面是 22px） */
 /* 選了混合時，練習方式下面的一行提示；開始作答就收起來（使用者 2026-12-08 指定） */
-.mixhint{margin:-8px 0 0;font-size:.82rem;color:var(--ink-soft)}
+.mixhint{margin:-8px 0;font-size:.82rem;color:var(--ink-soft)}   /* 上下都是 14px，跟考題那一排一樣 */
 /* 混合鈕要能長按：手機上長按不要跳出選字、複製那些選單。
    iPhone 長按時會圈選手指附近「選得到」的文字：對話框一打開，後面的頁面都不能選，最近的就變成對話框的標題
    （使用者 2026-12-08 遇到「混合」兩個字被圈起來、跳出拷貝選單）。所以按鈕那一排、提示那一行、整個對話框都不給選 */
