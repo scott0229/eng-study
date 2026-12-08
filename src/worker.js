@@ -51,7 +51,7 @@ const MAX_BODY = 1024 * 1024;
 const MAX_KEYS = 12000;                                 // NGSL＋TSL＋BSL＋NAWL＋CEFR A1–C2 不重複約 9850 字，留餘裕
 const MAX_COUNT = 1_000_000;
 const AGAINS = [5, 10, 20, 30], RETENTIONS = [0.85, 0.9, 0.95];
-const MODES = ["card", "zh", "listen", "cloze"], EXAM_IDS = ["toeic", "toefl", "ielts", "cefr"];
+const MODES = ["card", "zh", "listen", "mix", "cloze"], EXAM_IDS = ["toeic", "toefl", "ielts", "cefr"];
 const DEV_ID = /^[a-z0-9]{8,32}$/;                       // 裝置代號：網頁自己產生的亂數
 const QID = /^[a-z][a-z0-9]{1,7}$/;                      // 閱讀測驗的題號：s001、q300
 const LV_KEY = /^[a-z0-9]{1,6}$/;                        // 細項：CEFR 等級 a1…c2，或閱讀測驗的 test 編號
