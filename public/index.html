@@ -594,8 +594,8 @@ header{display:flex;flex-direction:column;gap:14px}
       <span class="usep" aria-hidden="true"></span>
       <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
       <span class="usep" aria-hidden="true"></span>
-      <!-- 分數：每答對一題加分，單字越難、連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
-      <span class="score" id="score" title="分數：每答對一題加分＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍；答錯重算）">
+      <!-- 分數：連續答對到放特效的那一刻，把這幾題的分數一次加上去；單字越難、連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
+      <span class="score" id="score" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分">
         <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
           <path d="M2.6 21.4L8.4 8.6l7 7z" fill="#84A7DE"/>
           <path d="M5 16.2l3.6 3.4M6.8 12.2l5.8 5.6" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
@@ -981,8 +981,9 @@ header{display:flex;flex-direction:column;gap:14px}
     deviceId:null, statsMine:{}, statsEpoch:{}, statsDirty:{},
     /* 分數（見 scoreFor）：ptsMine＝這台裝置自己拿到的，同步時送這個；ptsOther＝帳號裡其他裝置加起來的（伺服器給的）；
        畫面上顯示兩個相加。ptsDirty＝這台的數字改了還沒送。
-       streak＝現在連續答對幾題：存起來，重新整理、自動更新版本都不會斷（只記在這台裝置） */
-    ptsMine:0, ptsOther:0, ptsDirty:false, streak:0,
+       streak＝現在連續答對幾題；ptsPot＝這一段連對累積、還沒加進分數的分數（放特效時才加進 ptsMine，答錯就歸零）。
+       這兩個存起來，重新整理、自動更新版本都不會斷（只記在這台裝置） */
+    ptsMine:0, ptsOther:0, ptsDirty:false, streak:0, ptsPot:0,
     /* 統計面板標題的「N 個單字」（閱讀測驗是「不重複 N 題」）：模式 -> {單字或題號: 1}，從上次重新統計起答過的，
        所有裝置合起來（seen）；seenNew＝這台新答到、還沒送上去的。2026-12-07 才開始記，之前答的不算在裡面 */
     seen:{}, seenNew:{},
@@ -1096,7 +1097,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(typeof d.deviceId === "string" && /^[a-z0-9]{8,32}$/.test(d.deviceId)) state.deviceId = d.deviceId;
         state.statsAdopt = d.statsAdopt === true;
         state.ptsMine = Math.max(0, Math.floor(num(d.ptsMine))); state.ptsOther = Math.max(0, Math.floor(num(d.ptsOther))); state.ptsDirty = !!d.ptsDirty;
-        state.streak = Math.max(0, Math.floor(num(d.streak)));
+        state.streak = Math.max(0, Math.floor(num(d.streak))); state.ptsPot = Math.max(0, Math.floor(num(d.ptsPot)));
         ["seen", "seenNew"].forEach(function(f){
           if(d[f] && typeof d[f] === "object") MODE_IDS.forEach(function(m){ if(d[f][m] && typeof d[f][m] === "object") state[f][m] = d[f][m]; });
         });
@@ -1117,7 +1118,7 @@ header{display:flex;flex-direction:column;gap:14px}
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
         nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty, selT:state.selT, selDirty:state.selDirty,
-        ptsMine:state.ptsMine, ptsOther:state.ptsOther, ptsDirty:state.ptsDirty, streak:state.streak,
+        ptsMine:state.ptsMine, ptsOther:state.ptsOther, ptsDirty:state.ptsDirty, streak:state.streak, ptsPot:state.ptsPot,
         deviceId:state.deviceId, statsMine:state.statsMine, statsEpoch:state.statsEpoch, statsDirty:Object.keys(state.statsDirty),
         seen:state.seen, seenNew:state.seenNew, statsAdopt:state.statsAdopt,
         lww:state.lww, lwwDirty:Object.keys(state.lwwDirty)
@@ -1776,13 +1777,17 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     state.statsDirty[state.mode] = 1;
   }
-  /* 分數（使用者 2026-12-08 指定，取代原本的「彩蛋數量」）：每答對一題加分，
-     這一題的分數＝單字的難度 × 模式 × 連對倍數。
+  /* 分數（使用者 2026-12-08 指定，取代原本的「彩蛋數量」）：不是每答對一題就加，
+     是連續答對到放特效（彩蛋）的那一刻，把這一段連對的那幾題的分數一次加上去（使用者同一天指定）。
+     答對的每一題先算好分數放進 state.ptsPot；連對滿「連對幾題放特效」的倍數時整筆加進 ptsMine、ptsPot 歸零，
+     字卡上緣的「連對 N 題」後面寫這次加了幾分；還沒到就答錯或按愛心，ptsPot 直接歸零（那幾題不算分）。
+     特效設成「關」的時候照預設的 10 題結算，只是不放特效、不跳字。
+     一題的分數＝單字的難度 × 模式 × 連對倍數。
      單字的難度：字卡上的星數，1–5 分（A1＝1、A2＝2、B1＝3、B2＝4、C1／C2＝5；使用者指定計分要看單字本身的難易度）。
      模式：簡單模式 ×1，困難模式 ×2（看答題當下的模式）。
      連對倍數：這是連續答對的第幾題，每 5 題升一級、最高 5 倍——第 1–5 題 ×1，6–10 ×2，11–15 ×3，16–20 ×4，第 21 題起 ×5。
-     答錯或按愛心不扣分，但連對中斷、倍數回到 ×1。一題最少 1 分（一顆星、簡單、連對前 5 題），最多 50 分（五顆星、困難、連對 21 題起）。
-     跟「連對幾題放特效」的設定無關。只有單字卡算分 */
+     答錯或按愛心不扣已經拿到的分數，但連對中斷、倍數回到 ×1。一題最少 1 分（一顆星、簡單、連對前 5 題），最多 50 分（五顆星、困難、連對 21 題起）。
+     只有單字卡算分 */
   function scoreFor(n, hard, stars){ return (stars || 1) * (hard ? 2 : 1) * Math.min(5, 1 + Math.floor((n - 1) / 5)); }
   function record(ok){
     if(state.current.cloze){                    // 克漏字：記在題號底下，只存本機
@@ -1804,14 +1809,19 @@ header{display:flex;flex-direction:column;gap:14px}
     // 連續答對：答錯（按愛心也算）重新算，直接按 > 跳過不影響。只算單字卡，歷屆考題不算
     if(ok){
       state.streak++;
-      state.ptsMine += scoreFor(state.streak, state.hard, STARS[k]); state.ptsDirty = true;   // 加分（下面的 save、scheduleSync 會存起來、送上去）
-      if(state.fxEvery && state.streak % state.fxEvery === 0){
-        // 每滿 fxEvery 題在字卡裡放一次特效；滿 2 倍、4 倍…是里程碑特效（字卡碎掉），等換下一張時放
-        if(state.streak % (state.fxEvery * 2) === 0 && el.card.animate) fxMilestone(state.streak);
-        else fxPlay(state.streak);
+      state.ptsPot += scoreFor(state.streak, state.hard, STARS[k]);   // 這一題的分數先放著，放特效時才加進分數
+      var every = state.fxEvery || 10;                                // 特效關掉時照預設的 10 題結算
+      if(state.streak % every === 0){
+        var gain = state.ptsPot;
+        state.ptsMine += gain; state.ptsPot = 0; state.ptsDirty = true;   // 加分（下面的 save、scheduleSync 會存起來、送上去）
+        if(state.fxEvery){
+          // 每滿 fxEvery 題在字卡裡放一次特效；滿 2 倍、4 倍…是里程碑特效（字卡碎掉），等換下一張時放
+          if(state.streak % (every * 2) === 0 && el.card.animate) fxMilestone(state.streak, gain);
+          else fxPlay(state.streak, null, gain);
+        }
       }
     }
-    else state.streak = 0;
+    else { state.streak = 0; state.ptsPot = 0; }
     if(!ok){                                    // 答錯：加進加強複習（四個考試共用），記下加入時間，清單照這個排
       var rv = rvGet(k), ne = {w:((rv && rv.w) || 0) + 1, t:rv ? rv.t || 0 : Date.now()};
       if(rv && rv.f) ne.f = 1;
@@ -1966,15 +1976,15 @@ header{display:flex;flex-direction:column;gap:14px}
      kind 不給就照模式隨機挑。
      不看系統的「減少動態效果」：一開始有看，結果使用者的手機上完全不放（2026-12-08）；要不要放只看帳號對話框裡的設定（可以選「關」） */
   var fxTxtTimer = null;
-  function fxText(n){                    // 字卡上緣跳出「連對 n 題」
-    el.fxTxt.textContent = "連對 " + n + " 題";
+  function fxText(n, gain){              // 字卡上緣跳出「連對 n 題 ＋gain 分」（gain＝這次加進分數的）
+    el.fxTxt.textContent = "連對 " + n + " 題" + (gain ? " ＋" + fmt(gain) + " 分" : "");
     el.fxTxt.classList.add("on");
     clearTimeout(fxTxtTimer);
     fxTxtTimer = setTimeout(function(){ el.fxTxt.classList.remove("on"); }, 1700);
   }
-  function fxPlay(n, kind){
+  function fxPlay(n, kind, gain){
     try{
-      if(n) fxText(n);
+      if(n) fxText(n, gain);
       fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
       fxSize();
       var pool = state.hard ? ["rockets", "cannons", "check"] : ["fire", "confetti", "sparkle", "spray"];
@@ -2027,8 +2037,8 @@ header{display:flex;flex-direction:column;gap:14px}
      複製品的 id 都拿掉，頁面上不會有重複的 id。瀏覽器沒有 element.animate 的話，照一般的特效放 */
   var fxShatterKind = null;
   function fxRnd(a, b){ return a + Math.random() * (b - a); }
-  function fxMilestone(n){
-    fxText(n);
+  function fxMilestone(n, gain){
+    fxText(n, gain);
     fxShatterKind = ["fall", "pop", "flutter"][Math.floor(Math.random() * 3)];
   }
   function fxParty(cv){                  // 從字卡中間噴出彩帶、一圈火花，整張卡閃星星
