@@ -459,6 +459,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .all-item .wn,.all-item .wy{font-size:.7rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;flex:none}
 .all-item .wn{color:var(--shu)}
 .all-item .wy{color:var(--matcha)}
+/* 單字的加強複習先不顯示 ✗／✓ 次數（使用者 2026-12-08 指定「先隱藏」）：元素和排序都還在，拿掉這一行就回來。考題的加強複習和題目表照舊顯示 */
+.wlist .wn,.wlist .wy{display:none}
 .all-item .aq{flex:1;min-width:0;font-family:var(--f-word);font-size:.98rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 克漏字：題目句子（加強複習和題目表都用） */
 .all-list.qlist{grid-template-columns:minmax(0,1fr)}   /* 題目表、閱讀測驗的加強複習：一列一題，不分欄 */
 .all-list.qlist .an{min-width:2.6em}   /* 編號（1-1 … 10-30）寬度不一樣，留剛好放得下最寬的「10-30」的寬度讓題目對齊；test 編到三位數時要再加寬 */
