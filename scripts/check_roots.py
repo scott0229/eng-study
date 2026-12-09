@@ -9,7 +9,9 @@ root = os.path.join(os.path.dirname(__file__), "..", "data")
 bad = 0
 for path in sorted(glob.glob(os.path.join(root, "roots", "*.txt"))):
     name = os.path.basename(path)[:-4]
-    words = {l.strip() for l in open(os.path.join(root, name + ".txt"), encoding="utf-8") if l.strip()}
+    # cefr.txt 對應 cefr_a1…cefr_c2 六份清單合起來；其他檔名對應同名清單
+    lists = sorted(glob.glob(os.path.join(root, "cefr_*.txt"))) if name == "cefr" else [os.path.join(root, name + ".txt")]
+    words = {l.strip() for q in lists for l in open(q, encoding="utf-8") if l.strip()}
     seen, mean = set(), collections.defaultdict(lambda: collections.defaultdict(list))
     n = 0
     for ln, line in enumerate(open(path, encoding="utf-8"), 1):
