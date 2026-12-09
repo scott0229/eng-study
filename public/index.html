@@ -780,9 +780,9 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="setrow" id="sylsw" type="button" role="switch" aria-checked="false" title="答完後在字卡的單字上標出音節斷點，重音那一節是金色">
           <span>答完標示音節</span><span class="tgl" aria-hidden="true"></span>
         </button>
-        <!-- 選項難度（使用者 2026-12-08 指定）：點一下在「簡單」「困難」之間切換（最上面那一排的「困難模式／簡單模式」也是同一個）。困難＝錯的選項挑長得像、同詞性、同等級的字（見 makeChoices） -->
+        <!-- 增加選答案的難度（2026-12-09 使用者改成開關、預設開；原本叫「選項難度」，顯示「簡單／困難」）：開＝困難（最上面那一排的「困難模式／簡單模式」也是同一個）。困難＝錯的選項挑長得像、同詞性、同等級的字（見 makeChoices） -->
         <button class="setrow" id="hard" type="button" role="switch" aria-checked="false" title="困難：錯的選項會挑長得像的字，以及同詞性、同等級的字。點一下切換">
-          <span>選項難度</span><span class="setval"><span class="againval" id="hard-val">簡單</span></span>
+          <span>增加選答案的難度</span><span class="tgl" aria-hidden="true"></span>
         </button>
         <!-- 連對特效（使用者 2026-12-08 指定）：連續答對幾題，在字卡裡放一次特效（煙火、彩帶、星星隨機一種）；預設 5，可以關掉 -->
         <div class="setrow static" title="連續答對這麼多題，字卡裡會放一次特效（煙火、彩帶、星星隨機一種）">
@@ -1130,7 +1130,7 @@ header{display:flex;flex-direction:column;gap:14px}
     fxEvery:5,
     auto:0,                                        // 答題後幾秒自動換下一題：0＝關（預設）、2、2.5、3；跟著帳號同步
     syl:false,                                     // 答完後字卡的單字標音節斷點和重音：預設關；跟著帳號同步
-    hard:false,                                    // 選項難度：false＝一般（隨機挑），true＝困難（長得像、同詞性、同等級）；跟著帳號同步
+    hard:true,                                     // 選項難度：false＝一般（隨機挑），true＝困難（長得像、同詞性、同等級）；跟著帳號同步
     again:10,                                     // 剛答錯的字隔幾題再出：5／10／20／30，只存本機
     retention:0.9,                                // 目標記憶保留率（FSRS）：0.85／0.9／0.95，預設 90%（使用者 2026-12-07 指定），只存本機
     weak:false,                                   // true＝加強複習：只練不熟過的字；false＝全部
@@ -3230,7 +3230,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    examples:$("examples"), sylsw:$("sylsw"), autoOpts:$("auto-opts"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), score:$("score"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
+    examples:$("examples"), sylsw:$("sylsw"), autoOpts:$("auto-opts"), hard:$("hard"), hardQuick:$("hard-quick"), score:$("score"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), fxAll:$("fx-all"), fxDlg:$("fxdlg"), fxDlgX:$("fxdlg-x"), fxDlgList:$("fxdlg-list"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
@@ -3514,7 +3514,6 @@ header{display:flex;flex-direction:column;gap:14px}
     el.examples.setAttribute("aria-checked", state.examples ? "true" : "false");
     el.sylsw.setAttribute("aria-checked", state.syl ? "true" : "false");
     el.hard.setAttribute("aria-checked", state.hard ? "true" : "false");
-    el.hardVal.textContent = state.hard ? "困難" : "簡單";
     el.hardQuick.setAttribute("aria-checked", state.hard ? "true" : "false");
     el.hardQuick.textContent = state.hard ? "困難模式" : "簡單模式";
     var pts = state.ptsMine + state.ptsOther;
