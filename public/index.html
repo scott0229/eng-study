@@ -3203,6 +3203,8 @@ header{display:flex;flex-direction:column;gap:14px}
 
   // 例句裡把這個字（含字尾變化）標粗；太短的字（be、go）不標，免得標錯。
   // cloze＝中→英：把這個字挖空（找不到這個字就回傳 false，例句不顯示，免得洩漏答案）
+  var EX_IRREG = {get:"got|gotten|getting", become:"became|becoming", spend:"spent", fall:"fell|fallen", win:"won|winning", ring:"rang|rung",
+    shake:"shook|shaken", gentleman:"gentlemen", shelf:"shelves", knife:"knives", repay:"repaid", kneel:"knelt", outshine:"outshone", overlay:"overlaid"};
   function fillExample(node, ex, w, cloze){
     node.textContent = "";
     var i = -1, len = 0;
@@ -3210,6 +3212,18 @@ header{display:flex;flex-direction:column;gap:14px}
       var stem = w.toLowerCase().replace(/e$/, "");
       var re = new RegExp("\\b" + stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z]*", "i");
       var m = re.exec(ex);
+      /* 對不到時再試（使用者 2026-12-09 反映 wornout 的例句寫 worn-out，沒有標出來）：
+         1. 字尾 y 變 i（country → countries、deny → denied）；片語每個字各自變化（dole out → doled out）
+         2. 例句裡寫成有連字號或分開的（wornout → worn-out）
+         3. 不規則變化（get → got、knife → knives） */
+      if(!m){
+        var parts = w.toLowerCase().split(" ").map(function(t){
+          return t.replace(/e$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/y$/, "[yi]") + "[a-z]*";
+        });
+        m = new RegExp("\\b" + parts.join("\\s+"), "i").exec(ex);
+      }
+      if(!m && /^[a-z]+$/.test(stem)) m = new RegExp("\\b" + stem.split("").join("[- ]?") + "[a-z]*", "i").exec(ex);
+      if(!m && EX_IRREG[w]) m = new RegExp("\\b(?:" + EX_IRREG[w] + ")\\b", "i").exec(ex);
       if(m){ i = m.index; len = m[0].length; }
     }
     if(i < 0){ node.textContent = ex; return !cloze; }
