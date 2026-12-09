@@ -326,14 +326,14 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.presets button:hover{border-color:var(--ink-faint);color:var(--ink)}}
 .presets button[aria-pressed="true"]{font-weight:700}
 /* 第一排：考試（大一點）；第二排：單字集，可以多選，跟 jplt-study 的「清音／行」一樣 */
-.presets button[data-exam],.presets button[data-part],#exam-review{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
+.presets button[data-exam],.presets button[data-part],.presets button[data-preset],#exam-review{font-size:.9rem;padding:.28em .95em}   /* 第一排矮一點點（原本上下 .38em） */
 /* 手機：第一排多了「複習」，五顆要排進一行，左右留白少一點（360px 寬時 .95em 要 362px、只有 328px；.65em 剛好 318px） */
 @media (max-width:419px){.presets button[data-exam],#exam-review{padding-left:.65em;padding-right:.65em}}
 /* 窄手機（iPhone SE／mini 的 375px、Android 常見的 360px）：練習方式那一排的按鈕左右留白少一點，兩顆膠囊才排得進同一排。
    （考試那一排原本也縮過，頭像搬到最上面一排之後不用了） */
 @media (max-width:389px){.seg button{padding-inline:.7em}}   /* 練習方式那一排也是：「歷屆考題」四個字，混合鈕後面還可能多一個數字（「混合 2」） */
-.presets button[data-part]{font-size:calc(.9rem - 1px)}   /* 考題的三個部分比考試按鈕小 1px（使用者 2026-12-07 指定） */
-.presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
+.presets button[data-part],.presets button[data-preset]{font-size:calc(.9rem - 1px)}   /* 考題的三個部分比考試按鈕小 1px（使用者 2026-12-07 指定） */
+.presets button[data-exam][aria-pressed="true"],.presets button[data-part][aria-pressed="true"],.presets button[data-preset][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
 #exam-review[aria-pressed="true"]{border-color:var(--gold-line);background:var(--gold-wash);color:var(--gold)}   /* 「複習」亮的時候用金色（使用者 2026-12-08：藍色→橘紅色太亮眼→從六種顏色裡選了金色） */
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
 .presets button:disabled{opacity:.45;cursor:default}
@@ -906,6 +906,8 @@ header{display:flex;flex-direction:column;gap:14px}
       <button data-part="p5" aria-pressed="true" title="多益 Part 5 句子填空：一句挖一個空，從四個選項選一個">句子填空</button>
       <button data-part="p6" aria-pressed="false" disabled title="多益 Part 6 段落填空：還沒有題目">段落填空</button>
       <button data-part="p7" aria-pressed="false" disabled title="多益 Part 7 閱讀理解：還沒有題目">閱讀理解</button>
+      <!-- 考題的「複習」：只練答錯過、按了愛心的題目，再點一次回到全部。原本叫「加強複習」、放在下面加強複習標題列的最右邊，使用者 2026-12-09 看過預覽改到這裡、改名 -->
+      <button data-preset="weak" type="button" aria-pressed="false" title="只練加強複習清單裡的題目（答錯過或按了愛心的），再點一次回到全部題目">複習</button>
     </div>
   </section>
 
@@ -994,7 +996,6 @@ header{display:flex;flex-direction:column;gap:14px}
       <!-- 收合鈕（使用者 2026-12-08 指定，預設收起來）：點標題任何地方都能收合／展開，左邊的箭頭收起來時轉成朝右 -->
       <h2><button class="fold" id="weak-fold" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span id="weak-title">加強複習</span></button></h2>
       <button class="weak-clear" id="weak-clear" type="button" hidden title="把這個清單的字全部刪除">刪除全部</button>
-      <button class="setchip weakchip" data-preset="weak" type="button" aria-pressed="false" title="只練加強複習清單裡的字（目前選的單字集裡的），再點一次回到單字集">加強複習</button>
     </div>
     <p class="weak-hint" id="weak-hint" hidden>點擊發音，長按刪除</p>
     <ol class="all-list" id="weak-list"></ol>
