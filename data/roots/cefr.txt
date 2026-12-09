@@ -3622,3 +3622,4 @@ unexceptional|un:不|exceptional:特別的
 inexorably|inexorabl=inexorable:無法阻擋的|y:副詞
 inexorability|inexorab=inexorable:無法阻擋的|ility:名詞
 tranquilize|tranquil:寧靜的|ize:動詞
+intermission|inter:之間|miss:放、送|ion:名詞
