@@ -1086,7 +1086,7 @@ header{display:flex;flex-direction:column;gap:14px}
     mode:"card",                                  // card＝字卡 | listen＝聽音（先發音，四選一）
     choices:[], picked:null,
     sound:true, examples:true,
-    fold:{weak:true, all:true},                    // 加強複習、單字表收起來了沒（true＝收起來）；預設都收起來，只記在這台裝置
+    fold:{weak:true, all:true},                    // 加強複習、單字表收起來了沒（true＝收起來）；每次進來都收起來，不記上次的狀態
     mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
     /* 連續答對幾題放一次特效（0＝關），預設 5；跟著帳號同步。
        2026-12-08 使用者指定「升級一版，把大家的這個數值改設為 5」：本機改存在 fxEvery2、同步改用 prefs.fx2，
@@ -1155,7 +1155,7 @@ header{display:flex;flex-direction:column;gap:14px}
         state.examSets[state.exam] = state.sets.slice();
         // 發音的開關隱藏了（2026-12-07），所以不讀存下來的值，一律是開的：不然之前按成靜音的裝置會沒辦法開回來
         if(typeof d.examples === "boolean") state.examples = d.examples;
-        if(d.fold && typeof d.fold === "object") ["weak", "all"].forEach(function(k){ if(typeof d.fold[k] === "boolean") state.fold[k] = d.fold[k]; });
+        // 加強複習、單字表：每次進來都是收起來的，不記上次有沒有打開（使用者 2026-12-09 要的；之前會照上次的狀態）
         if(typeof d.hard === "boolean") state.hard = d.hard;
         if(FX_OPTS.indexOf(d.fxEvery2) !== -1) state.fxEvery = d.fxEvery2;   // 舊的 d.fxEvery 不讀（見上面 fxEvery 的說明）
         if(Array.isArray(d.mixModes)){
