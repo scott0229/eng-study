@@ -180,7 +180,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .outbtn{appearance:none;flex:none;border:1px solid var(--rule-strong);border-radius:6px;background:none;padding:.28em .7em;margin:2px 0 0;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft)}
 .outbtn.in{border-color:var(--ai);background:var(--ai-wash);padding:.38em .9em;margin:0;font-size:.9rem;font-weight:600;color:var(--ai)}
 /* 「所有特效」對話框：一列一個特效（只有名字；說明小字使用者 2026-12-09 說不用），右邊圓形的播放鈕；手機上太高就在對話框裡捲 */
-#fxdlg{max-height:calc(100vh - 32px);overflow-y:auto}
+#fxdlg{max-height:calc(100vh - 32px);overflow-y:auto;padding-bottom:6px}   /* 沒有「確定」鈕（使用者 2026-12-09 說不用）：按右上角的 ✕ 或點外面關掉 */
 .fxdlg-h{font-size:1rem;padding-right:2rem}
 .fxgo{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--rule-strong);border-radius:50%;color:var(--ai)}
 .outbtn:focus{outline:none}
@@ -804,9 +804,6 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="setrow fxrow" type="button" data-k="bird"><span>小鳥叼字</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="flush"><span>沖進馬桶</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="shatter"><span>字卡碎片</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
-      </div>
-      <div class="lvbtns">
-        <button class="lvreset lvclose" id="fxdlg-close" type="button">確定</button>
       </div>
     </dialog>
     <!-- 混合的類型：長按（電腦上也可以按右鍵）混合鈕打開。勾選的類型混著出題，可以多選，至少一種；點了馬上生效，只記在這台裝置 -->
@@ -2213,11 +2210,12 @@ header{display:flex;flex-direction:column;gap:14px}
      跟噴火一樣，放的時候答對後晚一點才換題、粒子照實際經過的時間動。fxPlane 有值時 fxFrame 每一格呼叫 fxPlaneStep */
   var fxPlane = null, PLANE_FLY = 1150;
   function fxPlaneStart(){ fxPlane = {t0:performance.now(), last:performance.now(), parts:[], letters:[], boom:false, el:null, w:state.current && state.current.w}; }
+  var fxShatterHold = false, fxShatterHoldTimer = null;   // 試放字卡碎片時，底下那張的字先藏著
   function fxGoneSync(w){                // 換了字（或沒有字）：把飛機、小鳥、馬桶藏起來的字（和音標）放回來，還在放就停掉
     if(fxPlane && fxPlane.w !== w) fxPlane = null;
     if(fxBird && fxBird.w !== w) fxBird = null;
     if(fxFlush && fxFlush.w !== w) fxFlush = null;
-    if(!fxPlane && !fxBird && !fxFlush) [el.word, el.zh, el.cq, el.ipa].forEach(function(n){ if(n.style.visibility) n.style.visibility = ""; });
+    if(!fxPlane && !fxBird && !fxFlush && !fxShatterHold) [el.word, el.zh, el.cq, el.ipa].forEach(function(n){ if(n.style.visibility) n.style.visibility = ""; });
   }
   function fxPlaneDraw(ctx, x, y, ang, t){   // 卡通小飛機，機頭朝右畫
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(1.9, 1.9);
@@ -2586,7 +2584,16 @@ header{display:flex;flex-direction:column;gap:14px}
       fxGlow = kind === "rockets";
       if(kind === "shatter"){
         var shK = ["fall", "pop", "flutter"][Math.floor(Math.random() * 3)];
-        if(demo){ var shRun = fxShatterStart(shK); if(shRun) shRun(); }   // 試放：不等換字卡，現在這張直接碎掉（底下還是同一張）
+        if(demo){                        // 試放：不等換字卡，現在這張直接碎掉。底下還是同一張，所以先把字（和音標）藏起來，
+          var shRun = fxShatterStart(shK);   // 看起來才是字跟著碎掉（使用者 2026-12-09）；碎片掉完再放回來
+          if(shRun){
+            var shEl = fxTarget();
+            if(shEl){ shEl.style.visibility = "hidden"; if(shEl === el.word && !el.ipa.hidden) el.ipa.style.visibility = "hidden"; }
+            fxShatterHold = true; clearTimeout(fxShatterHoldTimer);
+            fxShatterHoldTimer = setTimeout(function(){ fxShatterHold = false; fxGoneSync(state.current ? state.current.w : null); }, 2300);
+            shRun();
+          }
+        }
         else fxShatterKind = shK;
         return;
       }   // 等換下一張字卡的那一刻才放（nextCard），現在只跳文字
@@ -2741,7 +2748,7 @@ header{display:flex;flex-direction:column;gap:14px}
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), score:$("score"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
-    acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), fxAll:$("fx-all"), fxDlg:$("fxdlg"), fxDlgX:$("fxdlg-x"), fxDlgClose:$("fxdlg-close"), fxDlgList:$("fxdlg-list"), acctClose:$("acct-close"),
+    acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), fxAll:$("fx-all"), fxDlg:$("fxdlg"), fxDlgX:$("fxdlg-x"), fxDlgList:$("fxdlg-list"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
     allTitle:$("all-title"), weakFold:$("weak-fold"), allFold:$("all-fold"), examReview:$("exam-review"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
@@ -4003,7 +4010,6 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   el.fxAll.addEventListener("click", function(){ showFxDlg(true); });
   el.fxDlgX.addEventListener("click", function(){ showFxDlg(false); });
-  el.fxDlgClose.addEventListener("click", function(){ showFxDlg(false); });
   el.fxDlg.addEventListener("close", function(){ if(el.acctDlg.open) el.acctDlg.focus(); });
   el.fxDlg.addEventListener("click", function(e){         // 點對話框外面的暗色區域：關掉
     if(e.target === el.fxDlg){
