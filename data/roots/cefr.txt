@@ -1824,7 +1824,7 @@ existing|exist:存在|ing:形容詞
 expansion|expan=expand:擴張|sion:名詞
 expectation|expect:預期|ation:名詞
 expected|expect:預期|ed:形容詞
-expedition|expedit=expedite:加速|ion:名詞
+expedition|ex:向外|ped:腳|ition:名詞
 explosive|explo=explode:爆炸|sive:形容詞
 export|ex:向外|port:運送
 expressive|express:表達|ive:形容詞
