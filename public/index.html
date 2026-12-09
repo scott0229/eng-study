@@ -3388,7 +3388,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var cloze = state.mode === "cloze", shown = cloze ? "toeic" : state.exam;
     var shownSets = state.exam === shown ? state.sets : savedSets(shown);
     var rvOn = rvTab();                                  // 選了「複習」：考試都不亮，分數段那一排收起來
-    el.mCloze.parentNode.hidden = !cloze && state.exam !== "toeic";   // 歷屆考題是多益的題目，選多益才出現（使用者 2026-12-09 指定）
+    el.mCloze.parentNode.hidden = !cloze && (state.exam !== "toeic" || rvOn);   // 歷屆考題是多益的題目，選多益才出現；選著「複習」時也不出現（使用者 2026-12-09 指定）
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
       var on = !rvOn && b.dataset.exam === shown;
       b.setAttribute("aria-pressed", on ? "true" : "false");   // 加強複習跟著考試走，所以一直標出目前的考試
