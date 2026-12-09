@@ -2112,32 +2112,40 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   function fxBurnSync(w){                // 換了字（或沒有字）：拿掉燒焦的顏色，還在燒就停掉
     if(fxBurn && fxBurn.w !== w) fxBurn = null;
-    if(!fxBurn) [el.word, el.zh, el.cq].forEach(function(n){ if(n.style.backgroundImage) n.style.backgroundImage = n.style.webkitBackgroundClip = n.style.backgroundClip = n.style.color = n.style.filter = ""; });
+    if(!fxBurn) [el.word, el.zh, el.cq, el.ipa].forEach(function(n){ if(n.style.backgroundImage) n.style.backgroundImage = n.style.webkitBackgroundClip = n.style.backgroundClip = n.style.color = n.style.filter = ""; });
   }
   function fxBurnPaint(b){
-    var stops = [], hot = 0, i, h, c, g;
-    for(i = 0; i < BURN_N; i++){
-      h = Math.min(1, b.heat[i]); if(h > hot) hot = h;
-      c = fxMix(b.ink, fxMix(b.ch, b.ash, b.spot[i]), Math.min(1, b.char[i]));   // 焦黑裡夾一點灰燼
-      if(h > 0.02){
-        g = h < 0.55 ? fxMix([200, 40, 10], [255, 110, 20], h / 0.55) : fxMix([255, 110, 20], [255, 225, 120], (h - 0.55) / 0.45);
-        c = fxMix(c, g, Math.min(1, h * 1.4));
+    b.els.forEach(function(o){           // 單字和音標各塗一次：同一排溫度，照各自的左右位置對上去
+      var stops = [], hot = 0, i, h, c, g;
+      for(i = 0; i < BURN_N; i++){
+        h = Math.min(1, b.heat[i]); if(h > hot) hot = h;
+        c = fxMix(o.ink, fxMix(b.ch, b.ash, b.spot[i]), Math.min(1, b.char[i]));   // 焦黑裡夾一點灰燼
+        if(h > 0.02){
+          g = h < 0.55 ? fxMix([200, 40, 10], [255, 110, 20], h / 0.55) : fxMix([255, 110, 20], [255, 225, 120], (h - 0.55) / 0.45);
+          c = fxMix(c, g, Math.min(1, h * 1.4));
+        }
+        stops.push("rgb(" + c + ") " + ((b.wb.x + i / (BURN_N - 1) * b.wb.w - o.x) / o.w * 100).toFixed(1) + "%");
       }
-      stops.push("rgb(" + c + ") " + (i / (BURN_N - 1) * 100).toFixed(1) + "%");
-    }
-    var st = b.el.style;
-    st.backgroundImage = "linear-gradient(90deg," + stops.join(",") + ")";
-    st.webkitBackgroundClip = st.backgroundClip = "text";   // 只塗在字上
-    st.color = "transparent";
-    st.filter = hot > 0.05 ? "drop-shadow(0 0 " + (4 + hot * 10).toFixed(1) + "px rgba(255,100,10," + (hot * 0.85).toFixed(2) + "))" : "";
+      var st = o.el.style;
+      st.backgroundImage = "linear-gradient(90deg," + stops.join(",") + ")";
+      st.webkitBackgroundClip = st.backgroundClip = "text";   // 只塗在字上
+      st.color = "transparent";
+      st.filter = hot > 0.05 ? "drop-shadow(0 0 " + (4 + hot * 10).toFixed(1) + "px rgba(255,100,10," + (hot * 0.85).toFixed(2) + "))" : "";
+    });
   }
   function fxBurnStep(ctx){
     var b = fxBurn, now = performance.now(), i, j, p;
     if(!b.el){                           // 第一格才量（聽音作答後才顯示單字；中→英燒的是中文意思）
       b.el = fxTarget();
       if(!b.el){ fxBurn = null; return; }
-      var cr = el.card.getBoundingClientRect(), wr = b.el.getBoundingClientRect();
-      b.wb = {x:wr.left - cr.left, y:wr.top - cr.top, w:wr.width || 1, h:wr.height || 1};
+      var cr = el.card.getBoundingClientRect(), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      var list = [b.el]; if(b.el === el.word && !el.ipa.hidden && el.ipa.textContent) list.push(el.ipa);   // 音標也一起燒
+      b.els = list.map(function(n){
+        var wr = n.getBoundingClientRect(), col = (getComputedStyle(n).color.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+        x0 = Math.min(x0, wr.left); y0 = Math.min(y0, wr.top); x1 = Math.max(x1, wr.right); y1 = Math.max(y1, wr.bottom);
+        return {el:n, x:wr.left - cr.left, w:wr.width || 1, ink:n === b.el ? b.ink : col};
+      });
+      b.wb = {x:x0 - cr.left, y:y0 - cr.top, w:(x1 - x0) || 1, h:(y1 - y0) || 1};   // 單字加音標合起來的範圍
       b.t0 = b.last = now;
     }
     var t = now - b.t0, wb = b.wb;
