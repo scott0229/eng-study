@@ -3814,3 +3814,4 @@ familiar|famili=family:家庭|ar:形容詞
 currency|curren=current:流通的|cy:名詞
 factor|fact:做|or:物
 diarrhea|dia:穿過|rrhea:流
+scholasticism|schol=school:學校|astic:形容詞|ism:主義
