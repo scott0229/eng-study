@@ -3264,11 +3264,10 @@ header{display:flex;flex-direction:column;gap:14px}
     if(zhMode) fillZh(el.zh, state.revealed ? c.zh : quizZh(c.zh));
     el.ipa.hidden = asking || zhMode;
     el.ipa.textContent = c.ipa;
-    // 字根拆解（public/roots.json）：英→中、聽音答題後顯示在音標下面。英→中作答前先把位置留著（看不到），答完字才不會跳一下
+    // 字根拆解（public/roots.json）：英→中、聽音答題後顯示在音標下面。作答前不佔位置，答完才出現
     var rt = !zhMode && !asking && !c.cloze && ROOTS[c.w];
-    el.roots.hidden = !rt;
-    if(rt){
-      el.roots.style.visibility = state.revealed ? "" : "hidden";
+    el.roots.hidden = !rt || !state.revealed;   // 作答前不佔位置，字卡跟以前一樣置中
+    if(rt && state.revealed){
       if(el.roots.getAttribute("data-w") !== c.w){
         el.roots.setAttribute("data-w", c.w);
         el.roots.textContent = "";
