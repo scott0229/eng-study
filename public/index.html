@@ -583,6 +583,18 @@ header{display:flex;flex-direction:column;gap:14px}
 .wex-roots b{font-family:var(--f-word);font-weight:600;font-size:1.12em;color:var(--ink)}
 .wex-roots .cplus{color:var(--ink-faint);font-size:.85em}
 .wex-roots .cseg{white-space:nowrap}
+/* 深色模式：點開的那個字整塊（編號那一列＋下面的方框）用很淡的米黃底、深色字（使用者 2026-12-09 看過預覽後選的 A；原本方框是跟字卡一樣的深藍底、那一列沒有底色） */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .weak-item.open{background:#FEFCF4;border-radius:0;margin:0 -.8em}
+  :root:not([data-theme="light"]) .weak-item.open .wrow{padding:.45em .8em .1em}
+  :root:not([data-theme="light"]) .weak-item.open .wex{background:none;margin:0;padding-top:.3em}
+  :root:not([data-theme="light"]) .weak-item.open .aw,:root:not([data-theme="light"]) .wex-en b{color:#8A5A00}
+  :root:not([data-theme="light"]) .weak-item.open .an,:root:not([data-theme="light"]) .weak-item.open .aipa,:root:not([data-theme="light"]) .weak-item.open .astars{color:#6B6248}
+  :root:not([data-theme="light"]) .wex-zh,:root:not([data-theme="light"]) .wex-en,:root:not([data-theme="light"]) .wex-roots b{color:#26221A}
+  :root:not([data-theme="light"]) .wex-zh .pos,:root:not([data-theme="light"]) .wex-tr,:root:not([data-theme="light"]) .wex-roots{color:#6B6248}
+  :root:not([data-theme="light"]) .wex-roots .cplus{color:#9A9070}
+  :root:not([data-theme="light"]) .wex-sep{border-top-color:#E3DCC0}
+}
 .wex-sep{border-top:1px dashed var(--rule-strong);margin:.45em 0}
 .wex-en{margin:0;font-family:var(--f-word);font-size:1rem;color:var(--ink)}
 .wex-en b{font-weight:700;color:var(--gold)}
