@@ -1478,12 +1478,6 @@ header{display:flex;flex-direction:column;gap:14px}
     var path = "/audio/" + (ex ? "s/" : "w/") + audioName(word);
     var my = ++speakSeq;
     try{ if(synth) synth.cancel(); }catch(e){}
-    /* 多益片語還沒有錄音檔：直接用內建語音，不先去抓檔案。等抓檔失敗才退回內建語音的話已經不在點擊當下，
-       手機（iOS）會擋掉、完全沒聲音（使用者 2026-12-09 回報） */
-    if(entry && entry.list === "xphr"){
-      if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
-      speakWithVoice(text); return;
-    }
     if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
     // 來電、別的 App 搶走聲音：interrupted／closed 的直接換新的
     if(actx && (actx.state === "interrupted" || actx.state === "closed")) dropAudio();
