@@ -1894,6 +1894,18 @@ header{display:flex;flex-direction:column;gap:14px}
     record(ok);
     if(!state.current.cloze) requeue(state.current, ok);
     render();
+    /* 字卡碎掉的特效：答對當下就碎（使用者 2026-12-09 看過預覽選的；之前是等換下一張的那一刻才碎）。
+       要等上面 render 畫出作答後的字卡再複製成碎片；字（和音標）跟著藏起來，到換下一張才放回來（fxGoneSync） */
+    if(fxShatterKind && !state.current.cloze){
+      var shNowK = fxShatterKind; fxShatterKind = null;
+      var shNow = fxShatterStart(shNowK);
+      if(shNow){
+        var shT = fxTarget();
+        if(shT){ shT.style.visibility = "hidden"; if(shT === el.word && !el.ipa.hidden) el.ipa.style.visibility = "hidden"; }
+        clearTimeout(fxShatterHoldTimer); fxShatterHold = true; fxShatterW = state.current.w;
+        shNow();
+      }
+    }
     // 中→英：作答後唸單字（看「發音」開關），題目出來時唸會洩漏答案；英→中已經在換字時唸過；聽音：答錯再唸一次；克漏字不唸
     if(state.current.cloze){}
     else if(qMode() === "zh") speak(state.current.w);
@@ -2309,7 +2321,9 @@ header{display:flex;flex-direction:column;gap:14px}
   var fxPlane = null, PLANE_FLY = 1150;
   function fxPlaneStart(){ fxPlane = {t0:performance.now(), last:performance.now(), parts:[], letters:[], boom:false, el:null, w:state.current && state.current.w}; }
   var fxShatterHold = false, fxShatterHoldTimer = null;   // 試放字卡碎片時，底下那張的字先藏著
-  function fxGoneSync(w){                // 換了字（或沒有字）：把飛機、小鳥、馬桶藏起來的字（和音標）放回來，還在放就停掉
+  var fxShatterW;                        // 答對當下碎掉的那張字卡是哪個字：換了字才把藏起來的字放回來
+  function fxGoneSync(w){
+    if(fxShatterHold && fxShatterW !== undefined && fxShatterW !== w){ fxShatterHold = false; fxShatterW = undefined; }                // 換了字（或沒有字）：把飛機、小鳥、馬桶藏起來的字（和音標）放回來，還在放就停掉
     if(fxPlane && fxPlane.w !== w) fxPlane = null;
     if(fxBird && fxBird.w !== w) fxBird = null;
     if(fxFlush && fxFlush.w !== w) fxFlush = null;
@@ -3056,7 +3070,7 @@ header{display:flex;flex-direction:column;gap:14px}
           if(shRun){
             var shEl = fxTarget();
             if(shEl){ shEl.style.visibility = "hidden"; if(shEl === el.word && !el.ipa.hidden) el.ipa.style.visibility = "hidden"; }
-            fxShatterHold = true; clearTimeout(fxShatterHoldTimer);
+            fxShatterHold = true; fxShatterW = undefined; clearTimeout(fxShatterHoldTimer);
             fxShatterHoldTimer = setTimeout(function(){ fxShatterHold = false; fxGoneSync(state.current ? state.current.w : null); }, 2300);
             shRun();
           }
