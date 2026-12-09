@@ -3609,7 +3609,9 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.mode === "cloze"){ el.allList.classList.remove("chunked"); renderAllCloze(); return; }
     el.allList.classList.remove("qlist");
     el.allReset.hidden = true;                  // 「重新統計」只給閱讀測驗的題目表用
-    el.allUnskip.hidden = !Object.keys(state.skip).length;   // 有打 X 的字才顯示「清除標記」
+    var nSkip = Object.keys(state.skip).length;
+    el.allUnskip.hidden = !nSkip;   // 有打 X 的字才顯示「清除標記 N」（N＝打了 X 的字數，也就是按下去會清掉幾個；使用者 2026-12-09 要的）
+    el.allUnskip.textContent = "清除標記 " + nSkip;
     var ws = listWords();
     var sig = state.exam + "|" + setsKey() + "|" + ws.length;
     if(el.allList.dataset.sig === sig) return;
@@ -3665,7 +3667,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   // 單字表那一列和字卡右上角的 X 照目前的狀態重畫
   function refreshSkipBtns(w){
-    if(state.mode !== "cloze") el.allUnskip.hidden = !Object.keys(state.skip).length;
+    if(state.mode !== "cloze"){ var nSkip = Object.keys(state.skip).length; el.allUnskip.hidden = !nSkip; el.allUnskip.textContent = "清除標記 " + nSkip; }
     var row = el.allList.querySelector('.all-item[data-word="' + CSS.escape(w) + '"] .askip');
     if(row) setSkipBtn(row, w);
     if(state.current && !state.current.cloze && state.current.w === w) setSkipBtn(el.cardSkip, w);
