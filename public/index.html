@@ -803,6 +803,8 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="setrow fxrow" type="button" data-k="plane"><span>飛機撞字</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="bird"><span>小鳥叼字</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="flush"><span>沖進馬桶</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="shell"><span>大砲轟字</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="eleph"><span>大象踩扁字</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="shatter"><span>字卡碎片</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
       </div>
     </dialog>
@@ -1839,7 +1841,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var wait = pause && actx && actx.state === "running" ? lastEnd + NEXT_GAP - actx.currentTime : 0;
       if(wait > 0.05) quizTimer = setTimeout(nextCard, Math.min(wait, 3) * 1000);
       else nextCard();
-    }, fxBird ? 2700 : fxBurn || fxPlane ? 2300 : fxFlush ? 1900 : 1200);   // 噴火燒焦、飛機撞字、小鳥叼字的特效在放：多停一下，讓人看完
+    }, fxBird ? 2700 : fxEleph ? 2600 : fxBurn || fxPlane || fxShell ? 2300 : fxFlush ? 1900 : 1200);   // 噴火燒焦、飛機撞字、小鳥叼字的特效在放：多停一下，讓人看完
   }
 
   /* 剛答錯的字隔 N 題（複習頻率的對話框選 5／10／20／30）再出一次；那次答對，再隔 2N 題出一次；再答對就交給 FSRS 照天數排。
@@ -2027,6 +2029,8 @@ header{display:flex;flex-direction:column;gap:14px}
     if(fxPlane) fxPlaneStep(ctx);
     if(fxBird) fxBirdStep(ctx);
     if(fxFlush) fxFlushStep(ctx);
+    if(fxShell) fxShellStep(ctx);
+    if(fxEleph) fxElephStep(ctx);
     if(fxSpark) fxSparkStep(ctx);
     if(fxGlow) ctx.globalCompositeOperation = "lighter";   // 加亮：火花重疊的地方會更亮（困難模式的升空大煙火）
     for(var i = fxParts.length - 1; i >= 0; i--){
@@ -2082,7 +2086,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(p.life <= 0 || p.y > fxH + 30) fxParts.splice(i, 1);
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
-    if(fxParts.length || fxTimers.length || fxBurn || fxPlane || fxBird || fxFlush || fxSpark) fxRaf = requestAnimationFrame(fxFrame);
+    if(fxParts.length || fxTimers.length || fxBurn || fxPlane || fxBird || fxFlush || fxSpark || fxShell || fxEleph) fxRaf = requestAnimationFrame(fxFrame);
     else{ fxRaf = 0; ctx.clearRect(0, 0, fxW, fxH); fxCorner(); }
   }
   /* 噴火燒焦（困難模式，使用者 2026-12-09 加的）：一道火焰從字卡左下角外面噴進來，由左往右掃過單字，
@@ -2224,8 +2228,11 @@ header{display:flex;flex-direction:column;gap:14px}
     if(fxPlane && fxPlane.w !== w) fxPlane = null;
     if(fxBird && fxBird.w !== w) fxBird = null;
     if(fxFlush && fxFlush.w !== w) fxFlush = null;
+    if(fxShell && fxShell.w !== w) fxShell = null;
+    if(fxEleph && fxEleph.w !== w) fxEleph = null;
+    if(fxFlat && fxFlat.w !== w) fxFlatClear();   // 被大象踩扁的字還原
     if(fxSpark && fxSpark.w !== w) fxSpark.chars = [];   // 星星閃光：字母上的金光停掉，星星照樣放完
-    if(!fxPlane && !fxBird && !fxFlush && !fxShatterHold) [el.word, el.zh, el.cq, el.ipa].forEach(function(n){ if(n.style.visibility) n.style.visibility = ""; });
+    if(!fxPlane && !fxBird && !fxFlush && !fxShell && !fxEleph && !fxShatterHold) [el.word, el.zh, el.cq, el.ipa].forEach(function(n){ if(n.style.visibility) n.style.visibility = ""; });
   }
   /* 星星閃光・加強版（使用者 2026-12-09 說原本 16 顆小星星太弱，看過預覽後定的；中間不要大星星）：
      單字後面先亮一團淡淡的金光，一圈星星從中間往外飛；金光由左往右掃過單字，字母一個一個變金色亮一下（疊畫在 canvas 上，字本身不動）；
@@ -2341,6 +2348,252 @@ header{display:flex;flex-direction:column;gap:14px}
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill(); ctx.globalAlpha = 1;
     }
     if(t > 2100 && !b.stars.length && !b.dust.length && !b.shots.length) fxSpark = null;
+  }
+  /* 大砲轟字（使用者 2026-12-09 加的，看過預覽後定的）：一門大砲從字卡左下角推進來，引信燒完開砲（砲口噴火冒煙、砲身往後座），
+     砲彈直直打中單字爆炸，單字和音標的字母一起被轟飛。跟飛機撞字一樣：打中的那一刻把字藏起來、改在 canvas 上畫會飛的字，
+     字留著不見到換下一張（fxGoneSync）；答對後停 2.3 秒才換題。fxShell 有值時 fxFrame 每一格呼叫 fxShellStep */
+  var fxShell = null, SHELL_ROLL = 260, SHELL_FUSE = 380, SHELL_FLY = 230;   // 大砲推進來、引信燒、砲彈飛到字（毫秒）
+  function fxDark(){ var c = fxHex(getComputedStyle(document.documentElement).getPropertyValue("--card").trim()); return c[0] + c[1] + c[2] < 300; }
+  function fxShellStart(){ fxShell = {t0:performance.now(), last:performance.now(), parts:[], letters:[], fired:false, boom:false, el:null, hit:null, gun:null, smoke:fxDark() ? "190,192,200" : "150,150,150", w:state.current && state.current.w}; }
+  function fxChars(els, each){            // 量這幾個元素裡每個字元的位置（相對字卡），一個字元呼叫一次 each
+    var r = el.card.getBoundingClientRect(), rg = document.createRange();
+    els.forEach(function(node0, ni){
+      var walk = document.createTreeWalker(node0, NodeFilter.SHOW_TEXT, null, false), node, i;
+      while((node = walk.nextNode())){
+        var pcs = getComputedStyle(node.parentNode), txt = node.nodeValue;
+        for(i = 0; i < txt.length; i++){
+          if(/\s/.test(txt.charAt(i))) continue;
+          rg.setStart(node, i); rg.setEnd(node, i + 1);
+          var q = rg.getBoundingClientRect();
+          if(!q.width) continue;
+          each({ch:txt.charAt(i), x:q.left - r.left + q.width / 2, y:q.top - r.top + q.height / 2, top:q.top - r.top, bottom:q.bottom - r.top, w:q.width, h:q.height,
+            font:pcs.fontStyle + " " + pcs.fontWeight + " " + pcs.fontSize + " " + pcs.fontFamily, c:pcs.color}, ni);
+        }
+      }
+    });
+  }
+  function fxWithIpa(t){ var els = [t]; if(t === el.word && !el.ipa.hidden && el.ipa.textContent) els.push(el.ipa); return els; }   // 單字的話音標也一起
+  function fxShellBoom(b){               // 砲彈打中：把字（和音標）藏起來，全部炸飛
+    var i, a, v, els = fxWithIpa(b.el), hit = b.hit;
+    fxChars(els, function(c){
+      var dx = c.x - hit.x, dy = c.y - hit.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = 5 + 12 / (d / 40 + 1);
+      b.letters.push({ch:c.ch, x:c.x, y:c.y, vx:dx / d * f * fxRnd(0.7, 1.1) + fxRnd(2, 4.5), vy:dy / d * f * 0.5 - fxRnd(4, 8), rot:0, vr:fxRnd(-0.3, 0.3), font:c.font, c:c.c});   // 往外炸，整體再往右上衝
+    });
+    els.forEach(function(n){ n.style.visibility = "hidden"; });
+    b.boom = true;
+    b.parts.push({k:"flash", life:1, dec:0.1}); b.parts.push({k:"ring", r:8, life:1, dec:0.045}); b.parts.push({k:"ring", r:2, life:1.25, dec:0.045});
+    for(i = 0; i < 80; i++){ a = fxRnd(0, 6.3); v = fxRnd(1, 8); b.parts.push({k:"f", x:hit.x, y:hit.y, vx:Math.cos(a) * v + 1.2, vy:Math.sin(a) * v * 0.8 - 1, life:1, dec:fxRnd(0.028, 0.05), r0:fxRnd(5, 11)}); }
+    for(i = 0; i < 30; i++){ a = fxRnd(0, 6.3); v = fxRnd(3, 11); b.parts.push({k:"d", x:hit.x, y:hit.y, vx:Math.cos(a) * v + 2, vy:Math.sin(a) * v - 3, life:1, dec:fxRnd(0.012, 0.02), rot:fxRnd(0, 6), vr:fxRnd(-0.4, 0.4), w:fxRnd(3, 6), h:fxRnd(2, 4), c:["#2B2B2F", "#6B6B70", "#F0A63A", "#444"][i % 4]}); }
+    for(i = 0; i < 16; i++) b.parts.push({k:"s", x:hit.x + fxRnd(-30, 30), y:hit.y + fxRnd(-14, 14), vx:fxRnd(-0.5, 0.9), vy:fxRnd(-1.4, -0.4), life:1, dec:fxRnd(0.008, 0.013), r:fxRnd(12, 20)});
+  }
+  function fxShellGun(ctx, b, x, y, recoil, fuse, alpha){   // 大砲：(x, y)＝輪軸，recoil＝往後退多少，fuse＝引信燒到哪（0–1，<0 不畫火花）
+    var i, a, l;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x - recoil, y);
+    ctx.lineJoin = ctx.lineCap = "round";
+    ctx.strokeStyle = "#7A5230"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(-30, 14); ctx.stroke();
+    ctx.save(); ctx.translate(0, -14); ctx.rotate(b.gun.ang);
+    ctx.fillStyle = "#2B2D36";
+    ctx.beginPath(); ctx.moveTo(-18, -11); ctx.quadraticCurveTo(-26, 0, -18, 11); ctx.lineTo(44, 8); ctx.lineTo(44, -8); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(-22, 0, 5, 0, 6.3); ctx.fill();
+    ctx.fillStyle = "#4A4D5A"; ctx.fillRect(40, -10, 7, 20); ctx.fillRect(4, -10.5, 4, 21);
+    ctx.fillStyle = "rgba(255,255,255,.16)"; ctx.fillRect(-14, -8, 54, 3);
+    if(fuse >= 0){
+      var fl = 12 * (1 - fuse), sx = -12 - 6 * (1 - fuse), sy = -11 - fl;
+      ctx.strokeStyle = "#B89A6A"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-12, -11); ctx.quadraticCurveTo(-14, -11 - fl * 0.6, -18, -11 - fl); ctx.stroke();
+      for(i = 0; i < 5; i++){ a = fxRnd(0, 6.3); l = fxRnd(3, 8); ctx.strokeStyle = i % 2 ? "#FFD75E" : "#FF8A2B"; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + Math.cos(a) * l, sy + Math.sin(a) * l); ctx.stroke(); }
+      ctx.fillStyle = "#FFF3C4"; ctx.beginPath(); ctx.arc(sx, sy, 2.2, 0, 6.3); ctx.fill();
+    }
+    ctx.restore();
+    ctx.fillStyle = "#8A5A30"; ctx.beginPath(); ctx.arc(0, 0, 17, 0, 6.3); ctx.fill();
+    ctx.strokeStyle = "#5E3B1C"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 15.5, 0, 6.3); ctx.stroke();
+    ctx.lineWidth = 2;
+    for(i = 0; i < 6; i++){ a = i * Math.PI / 3 - recoil / 14; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 14, Math.sin(a) * 14); ctx.stroke(); }
+    ctx.fillStyle = "#3A2410"; ctx.beginPath(); ctx.arc(0, 0, 4, 0, 6.3); ctx.fill();
+    ctx.restore();
+  }
+  function fxShellStep(ctx){
+    var b = fxShell, now = performance.now(), i, p, L, g, a, v;
+    if(!b.el){                           // 第一格才量（聽音作答後才顯示單字；中→英轟的是中文意思）
+      b.el = fxTarget();
+      if(!b.el){ fxShell = null; return; }
+      var cr = el.card.getBoundingClientRect(), wr = b.el.getBoundingClientRect();
+      b.hit = {x:wr.left - cr.left + wr.width / 2, y:wr.top - cr.top + wr.height * 0.55};
+      b.gun = {x:44, y:fxH - 30};
+      b.gun.ang = Math.atan2(b.hit.y - (b.gun.y - 14), b.hit.x - b.gun.x);
+      b.t0 = b.last = now;
+    }
+    var t = now - b.t0, dt = Math.min(3, Math.max(0.25, (now - b.last) / 16.667)); b.last = now;
+    var T_FIRE = SHELL_ROLL + SHELL_FUSE, T_HIT = T_FIRE + SHELL_FLY, gun = b.gun, hit = b.hit;
+    var mx = gun.x + Math.cos(gun.ang) * 46, my = gun.y - 14 + Math.sin(gun.ang) * 46;
+    if(!b.fired && t >= T_FIRE){         // 開砲：砲口噴火、一大團白煙
+      b.fired = true;
+      b.parts.push({k:"mz", x:mx, y:my, life:1, dec:0.11});
+      for(i = 0; i < 16; i++){ a = gun.ang + fxRnd(-0.5, 0.5); v = fxRnd(0.6, 3.4); b.parts.push({k:"s", x:mx, y:my, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 0.2, life:1, dec:fxRnd(0.011, 0.018), r:fxRnd(7, 13)}); }
+    }
+    if(!b.boom && t >= T_HIT) fxShellBoom(b);
+    for(i = b.letters.length - 1; i >= 0; i--){
+      p = b.letters[i]; p.vy += 0.42 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      if(p.y > fxH + 60 || p.x < -60 || p.x > fxW + 60){ b.letters.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.font = p.font; ctx.fillStyle = p.c; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(p.ch, 0, 0); ctx.restore();
+    }
+    if(b.fired && !b.boom){              // 砲彈：從砲口直直飛向單字，後面拖一道煙
+      var q = (t - T_FIRE) / SHELL_FLY, bx = mx + (hit.x - mx) * q, by = my + (hit.y - my) * q;
+      b.parts.push({k:"s", x:bx, y:by, vx:fxRnd(-0.2, 0.2), vy:fxRnd(-0.4, 0), life:0.7, dec:0.03, r:fxRnd(4, 7)});
+      ctx.strokeStyle = "rgba(60,60,70,.35)"; ctx.lineWidth = 9; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx - Math.cos(gun.ang) * 26, by - Math.sin(gun.ang) * 26); ctx.stroke();
+      ctx.fillStyle = "#1E1F26"; ctx.beginPath(); ctx.arc(bx, by, 8, 0, 6.3); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.beginPath(); ctx.arc(bx - 2.5, by - 2.5, 2.4, 0, 6.3); ctx.fill();
+    }
+    var inq = Math.min(1, t / SHELL_ROLL), slide = (1 - inq) * (1 - inq) * 90;   // 大砲：推進來 → 開砲時往後座 → 最後淡掉
+    var rt = t - T_FIRE, recoil = rt < 0 ? 0 : rt < 90 ? 16 * rt / 90 : 16 * Math.max(0, 1 - (rt - 90) / 420);
+    var al = t < 1500 ? 1 : Math.max(0, 1 - (t - 1500) / 350);
+    if(al > 0) fxShellGun(ctx, b, gun.x - slide, gun.y, recoil, t > SHELL_ROLL && t < T_FIRE ? (t - SHELL_ROLL) / SHELL_FUSE : -1, al);
+    for(i = b.parts.length - 1; i >= 0; i--){
+      p = b.parts[i]; p.life -= p.dec * dt; if(p.life <= 0){ b.parts.splice(i, 1); continue; }
+      L = Math.min(1, p.life);
+      if(p.vx !== undefined){ p.x += p.vx * dt; p.y += p.vy * dt; }
+      if(p.k === "flash"){
+        g = ctx.createRadialGradient(hit.x, hit.y, 0, hit.x, hit.y, 150);
+        g.addColorStop(0, "rgba(255,250,225," + L.toFixed(3) + ")"); g.addColorStop(0.35, "rgba(255,190,70," + (0.6 * L).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,150,40,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, fxW, fxH);
+      }else if(p.k === "ring"){
+        p.r += 7.5 * dt; if(p.life > 1) continue;
+        ctx.strokeStyle = "rgba(255,205,110," + (0.75 * L).toFixed(3) + ")"; ctx.lineWidth = 5 * L + 1; ctx.beginPath(); ctx.arc(hit.x, hit.y, p.r, 0, 6.3); ctx.stroke();
+      }else if(p.k === "mz"){
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(gun.ang); ctx.globalCompositeOperation = "lighter";
+        g = ctx.createRadialGradient(10, 0, 0, 10, 0, 46);
+        g.addColorStop(0, "rgba(255,245,200," + L.toFixed(3) + ")"); g.addColorStop(0.4, "rgba(255,160,40," + (0.8 * L).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,90,20,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(18, 0, 46, 22 * L + 6, 0, 0, 6.3); ctx.fill(); ctx.restore();
+      }else if(p.k === "f"){
+        p.vx *= Math.pow(0.93, dt); p.vy *= Math.pow(0.93, dt);
+        var r = p.r0 * (0.5 + L);
+        ctx.globalCompositeOperation = "lighter";
+        g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+        g.addColorStop(0, "rgba(255," + Math.round(120 + 120 * L) + "," + Math.round(40 + 120 * L * L) + "," + (0.85 * L).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,80,10,0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.3); ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+      }else if(p.k === "d"){
+        p.vy += 0.35 * dt; p.rot += p.vr * dt;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.min(1, L * 3); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      }else{
+        p.vx *= Math.pow(0.97, dt); p.r += 0.4 * dt;
+        g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(0, "rgba(" + b.smoke + "," + (Math.sin(L * Math.PI) * 0.3).toFixed(3) + ")"); g.addColorStop(1, "rgba(" + b.smoke + ",0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill();
+      }
+    }
+    if(t > 1900 && !b.parts.length && !b.letters.length){ fxShell = null; if(b.demo) fxGoneSync(b.w); }
+  }
+  /* 大象踩扁字（使用者 2026-12-09 加的，看過預覽後定的：小一點、可愛版的小象，從右走到左）：
+     一隻小象從字卡右邊走進來、走到左邊出去，腳踩到哪個字母，那個字母（和音標）就扁掉，每踏一步腳邊噴灰塵。約 2 秒。
+     走的時候把字藏起來、改在 canvas 上一個字母一個字母畫（各自壓扁）；走完把真的字放回來，用 CSS transform 壓成一樣扁，
+     留到換下一張（fxFlat 記著，fxGoneSync 還原）。答對後停 2.6 秒才換題。fxEleph 有值時 fxFrame 每一格呼叫 fxElephStep */
+  var fxEleph = null, fxFlat = null, ELEPH_WALK = 2000, ELEPH_STRIDE = 95;
+  function fxElephStart(){ fxEleph = {t0:performance.now(), last:performance.now(), parts:[], chars:[], els:null, gy:0, step:-1, smoke:fxDark() ? "190,192,200" : "150,150,150", w:state.current && state.current.w}; }
+  function fxFlatClear(){ if(fxFlat){ fxFlat.forEach(function(o){ o.el.style.transform = o.el.style.transformOrigin = ""; }); fxFlat = null; } }
+  function fxElephDraw(ctx, x, y, sx, sy, walk){   // 小象（可愛版，側面，頭朝右畫）：(0,0)＝腳底正中間，walk＝腳擺到哪
+    var hi = "#BAC4D3", mid = "#9DA9BC", lo = "#8490A6", far = "#76829A", line = "rgba(58,68,92,.5)", g;
+    function grad(x0, y0, x1, y1){ var gg = ctx.createLinearGradient(x0, y0, x1, y1); gg.addColorStop(0, hi); gg.addColorStop(0.6, mid); gg.addColorStop(1, lo); return gg; }
+    function leg(lx, isFar, ph){
+      var sw = Math.sin(walk + ph) * 0.34, h = 46;
+      function side(){ ctx.lineTo(16, h - 8); ctx.quadraticCurveTo(17, h, 9, h); ctx.lineTo(-9, h); ctx.quadraticCurveTo(-17, h, -16, h - 8); ctx.lineTo(-16, 0); }
+      ctx.save(); ctx.translate(lx, -h); ctx.rotate(sw);
+      ctx.beginPath(); ctx.moveTo(-16, 0); ctx.quadraticCurveTo(0, -22, 16, 0); side(); ctx.closePath();
+      if(isFar) ctx.fillStyle = far; else { g = ctx.createLinearGradient(0, -20, 0, h); g.addColorStop(0, "#95A1B5"); g.addColorStop(1, lo); ctx.fillStyle = g; }
+      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(16, 0); side(); ctx.strokeStyle = line; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = isFar ? "#C9CFDA" : "#F4EFE4";
+      [-8, 0, 8].forEach(function(tx){ ctx.beginPath(); ctx.ellipse(tx + 2, h - 1.5, 3.4, 3.6, 0, Math.PI, 0); ctx.fill(); });
+      ctx.restore();
+    }
+    ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
+    ctx.lineCap = ctx.lineJoin = "round";
+    ctx.strokeStyle = lo; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-80, -92); ctx.quadraticCurveTo(-98, -92, -96, -70); ctx.stroke();   // 尾巴
+    ctx.fillStyle = "#5B6680"; ctx.beginPath(); ctx.ellipse(-96, -65, 4, 6.5, 0.15, 0, 6.3); ctx.fill();
+    leg(-34, true, Math.PI); leg(44, true, 0);
+    ctx.beginPath(); ctx.ellipse(-14, -80, 70, 50, 0, 0, 6.3); ctx.fillStyle = grad(0, -130, 0, -30); ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 1.4; ctx.stroke();   // 身體
+    ctx.fillStyle = "rgba(255,255,255,.16)"; ctx.beginPath(); ctx.ellipse(-26, -106, 40, 15, -0.1, 0, 6.3); ctx.fill();
+    leg(-56, false, 0); leg(22, false, Math.PI);
+    ctx.beginPath(); ctx.moveTo(96, -122);                                    // 鼻子
+    ctx.bezierCurveTo(124, -112, 120, -76, 118, -60); ctx.bezierCurveTo(117, -50, 124, -47, 131, -53); ctx.bezierCurveTo(138, -58, 143, -50, 137, -42);
+    ctx.bezierCurveTo(126, -30, 102, -34, 101, -58); ctx.bezierCurveTo(100, -72, 98, -80, 86, -86); ctx.closePath();
+    ctx.fillStyle = grad(90, -120, 130, -36); ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.strokeStyle = "rgba(58,68,92,.25)"; ctx.lineWidth = 1.2;
+    [[-78, 104, 119], [-68, 103, 118], [-58, 102, 117]].forEach(function(q){ ctx.beginPath(); ctx.moveTo(q[1] + 2, q[0] + 2); ctx.quadraticCurveTo((q[1] + q[2]) / 2, q[0] + 5, q[2] - 1, q[0]); ctx.stroke(); });
+    ctx.beginPath(); ctx.arc(64, -110, 46, 0, 6.3); ctx.fillStyle = grad(40, -156, 90, -64); ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 1.4; ctx.stroke();   // 頭
+    ctx.beginPath(); ctx.moveTo(98, -120); ctx.bezierCurveTo(118, -112, 116, -84, 110, -72); ctx.lineTo(92, -82); ctx.closePath(); ctx.fillStyle = mid; ctx.fill();
+    ctx.fillStyle = "#FDFAF1"; ctx.strokeStyle = "rgba(120,110,90,.5)"; ctx.lineWidth = 0.8;   // 小象牙
+    ctx.beginPath(); ctx.moveTo(90, -88); ctx.quadraticCurveTo(96, -72, 110, -74); ctx.quadraticCurveTo(100, -80, 98, -90); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "rgba(58,68,92,.6)"; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(70, -80); ctx.quadraticCurveTo(79, -73, 88, -80); ctx.stroke();   // 微笑
+    ctx.fillStyle = "rgba(244,143,177,.5)"; ctx.beginPath(); ctx.ellipse(72, -93, 9, 5.5, 0, 0, 6.3); ctx.fill();   // 腮紅
+    ctx.beginPath(); ctx.ellipse(30, -112, 30, 38, -0.15, 0, 6.3); ctx.fillStyle = grad(0, -150, 50, -76); ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 1.4; ctx.stroke();   // 耳朵
+    ctx.beginPath(); ctx.ellipse(28, -110, 19, 27, -0.15, 0, 6.3); ctx.fillStyle = "#F2C2CC"; ctx.fill();
+    ctx.fillStyle = "#232838"; ctx.beginPath(); ctx.ellipse(84, -116, 6.2, 7.2, 0, 0, 6.3); ctx.fill();   // 眼睛
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(86.2, -119, 2.5, 0, 6.3); ctx.fill(); ctx.beginPath(); ctx.arc(82, -112.6, 1.1, 0, 6.3); ctx.fill();
+    ctx.strokeStyle = "rgba(58,68,92,.6)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(76, -128); ctx.quadraticCurveTo(83, -133, 91, -129); ctx.stroke();
+    ctx.restore();
+  }
+  function fxElephStep(ctx){
+    var b = fxEleph, now = performance.now(), i, j, p, L, g, s, a;
+    if(!b.els){                          // 第一格才量：把字（和音標）藏起來，改在 canvas 上一個字母一個字母畫
+      var tg = fxTarget();
+      if(!tg){ fxEleph = null; return; }
+      fxFlatClear();
+      var cr = el.card.getBoundingClientRect(), list = fxWithIpa(tg);
+      b.els = list.map(function(n){ var r = n.getBoundingClientRect(); return {el:n, cx:r.left - cr.left + r.width / 2, bottom:r.bottom - cr.top, sy:n === el.ipa ? 0.2 : 0.11, drop:0}; });
+      b.gy = b.els[b.els.length - 1].bottom;   // 地面：最下面那一行的底
+      b.els.forEach(function(o, k){ if(k < b.els.length - 1) o.drop = b.gy - o.bottom - 7; });   // 單字被踩到貼在音標上面
+      fxChars(list, function(c, ni){ c.o = b.els[ni]; c.t = -1; b.chars.push(c); });
+      list.forEach(function(n){ n.style.visibility = "hidden"; });
+      b.t0 = b.last = now;
+    }
+    var t = now - b.t0, dt = Math.min(3, Math.max(0.25, (now - b.last) / 16.667)); b.last = now;
+    var q = Math.min(1, t / ELEPH_WALK), x = fxW + 120 - (fxW + 240) * q, ph = t / ELEPH_STRIDE, gy = b.gy;
+    for(i = 0; i < b.chars.length; i++){ // 字母：最前面那隻腳一到就在 60 毫秒內扁掉。壓法跟最後套在整個字上的 transform 一樣（對那一行的底、左右對中間）
+      var c = b.chars[i], o = c.o;
+      if(c.t < 0 && x - 50 <= c.x) c.t = t;
+      var e = c.t < 0 ? 0 : Math.min(1, (t - c.t) / 60), kx = 1 + 0.16 * e, ky = 1 - (1 - o.sy) * e;
+      ctx.save(); ctx.translate(o.cx + (c.x - o.cx) * kx, o.bottom + o.drop * e - (o.bottom - c.bottom) * ky); ctx.scale(kx, ky);
+      ctx.font = c.font; ctx.fillStyle = c.c; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(c.ch, 0, -c.h / 2);
+      ctx.restore();
+    }
+    var st = Math.floor(ph / Math.PI);   // 每踏一步噴一次灰塵（前腳、後腳各一處）
+    if(st !== b.step && t < ELEPH_WALK){
+      b.step = st;
+      [x - 34, x + 36].forEach(function(fx0){
+        if(fx0 < -10 || fx0 > fxW + 10) return;
+        for(j = 0; j < 7; j++){ s = j % 2 ? 1 : -1; b.parts.push({k:"s", x:fx0 + s * fxRnd(4, 18), y:gy - fxRnd(0, 6), vx:s * fxRnd(0.6, 2.6), vy:fxRnd(-1.2, -0.2), life:1, dec:fxRnd(0.018, 0.03), r:fxRnd(5, 10)}); }
+        for(j = 0; j < 4; j++){ a = fxRnd(-Math.PI, 0); b.parts.push({k:"d", x:fx0 + fxRnd(-14, 14), y:gy - 2, vx:Math.cos(a) * fxRnd(1, 4), vy:Math.sin(a) * fxRnd(2, 5), life:1, dec:fxRnd(0.025, 0.04), r:fxRnd(1, 2.2)}); }
+      });
+    }
+    if(t < ELEPH_WALK){
+      ctx.fillStyle = "rgba(0,0,0,.13)"; ctx.beginPath(); ctx.ellipse(x - 6, gy - 1, 76, 6, 0, 0, 6.3); ctx.fill();   // 影子
+      fxElephDraw(ctx, x, gy - Math.abs(Math.sin(ph)) * 3, -0.8, 0.8, ph);   // 水平翻過來：頭朝左
+    }
+    for(i = b.parts.length - 1; i >= 0; i--){
+      p = b.parts[i]; p.life -= p.dec * dt; if(p.life <= 0){ b.parts.splice(i, 1); continue; }
+      L = p.life;
+      if(p.k === "d"){
+        p.vy += 0.3 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        ctx.fillStyle = "rgba(" + b.smoke + "," + L.toFixed(3) + ")"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill();
+      }else{
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(0.94, dt); p.r += 0.4 * dt;
+        g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(0, "rgba(" + b.smoke + "," + (Math.sin(L * Math.PI) * 0.34).toFixed(3) + ")"); g.addColorStop(1, "rgba(" + b.smoke + ",0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill();
+      }
+    }
+    if(t >= ELEPH_WALK && !b.parts.length){   // 走完：真的字放回來。正式的壓成一樣扁、留到換字；試放的直接還原
+      fxEleph = null;
+      if(!b.demo){
+        fxFlat = b.els; fxFlat.w = b.w;
+        b.els.forEach(function(o){ o.el.style.transformOrigin = "50% 100%"; o.el.style.transform = "translateY(" + o.drop.toFixed(1) + "px) scale(1.16," + o.sy + ")"; });
+      }
+      fxGoneSync(b.w);
+    }
   }
   function fxPlaneDraw(ctx, x, y, ang, t){   // 卡通小飛機，機頭朝右畫
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(1.9, 1.9);
@@ -2705,8 +2958,8 @@ header{display:flex;flex-direction:column;gap:14px}
       if(n) fxText(n, gain);
       fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
       fxSize();
-      fxBurn = null; fxPlane = null; fxBird = null; fxFlush = null; fxSpark = null;
-      var pool = ["confetti", "sparkle", "spray", "rockets", "cannons", "check", "burn", "plane", "bird", "flush"];   // 不分模式，十一種共用（使用者 2026-12-09；之前簡單模式只放小的、困難模式只放大的）。fire（三朵煙火）使用者同一天說移除：不再挑到、清單也不列，程式留著
+      fxBurn = null; fxPlane = null; fxBird = null; fxFlush = null; fxSpark = null; fxShell = null; fxEleph = null;
+      var pool = ["confetti", "sparkle", "spray", "rockets", "cannons", "check", "burn", "plane", "bird", "flush", "shell", "eleph"];   // 不分模式，十一種共用（使用者 2026-12-09；之前簡單模式只放小的、困難模式只放大的）。fire（三朵煙火）使用者同一天說移除：不再挑到、清單也不列，程式留著
       if(el.card.animate) pool.push("shatter");   // 字卡碎成彩色碎片（瀏覽器沒有 element.animate 就不放它）
       kind = kind || pool[Math.floor(Math.random() * pool.length)];
       var gold = {c:FX_GOLD, c2:fxTrail, dec:0.012, g:0.07};
@@ -2747,6 +3000,8 @@ header{display:flex;flex-direction:column;gap:14px}
       else if(kind === "plane"){ fxPlaneStart(); fxPlane.demo = !!demo; }
       else if(kind === "bird"){ fxBirdStart(); fxBird.demo = !!demo; }
       else if(kind === "flush"){ fxFlushStart(); fxFlush.demo = !!demo; }
+      else if(kind === "shell"){ fxShellStart(); fxShell.demo = !!demo; }      // 大砲轟字
+      else if(kind === "eleph"){ fxElephStart(); fxEleph.demo = !!demo; }      // 大象踩扁字
       else if(kind === "rockets"){       // 九發分三波升空（每朵內外兩圈、線條粗一點），最後三朵金色的一起炸開（使用者 2026-12-08 選的加強版）
         var big = {n:58, sp:1.45, two:true, thick:1.25};
         [[[0.16, 0.32], [0.5, 0.2], [0.84, 0.3]], [[0.3, 0.52], [0.7, 0.5], [0.5, 0.38]], [[0.2, 0.24], [0.8, 0.22], [0.5, 0.56]]].forEach(function(wave, wi){
@@ -4163,7 +4418,7 @@ header{display:flex;flex-direction:column;gap:14px}
     document.addEventListener("pointerdown", stop, true);
     (function wait(){
       fxBackTimer = setTimeout(function(){
-        var busy = fxRaf || fxBurn || fxPlane || fxBird || fxFlush || fxSpark || document.querySelector(".shatter");
+        var busy = fxRaf || fxBurn || fxPlane || fxBird || fxFlush || fxSpark || fxShell || fxEleph || document.querySelector(".shatter");
         if(Date.now() - t0 < 900 || (busy && Date.now() - t0 < 8000)){ wait(); return; }
         fxBackStop();
         fxBackTimer = setTimeout(function(){ showAcct(true); showFxDlg(true, top); }, 350);
