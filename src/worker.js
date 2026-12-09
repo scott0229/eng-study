@@ -398,6 +398,7 @@ function cleanUser(body) {
     const mix = Array.isArray(p.mix) ? MIX_TYPES.filter((m) => p.mix.includes(m)) : [];
     if (mix.length) out.prefs.mix = mix;
     if (p.ex === 0 || p.ex === 1) out.prefs.ex = p.ex;
+    if (p.syl === 0 || p.syl === 1) out.prefs.syl = p.syl;   // 答完標示音節（1＝開；2026-12-09）
     if (p.hard === 0 || p.hard === 1) out.prefs.hard = p.hard;   // 選項難度（1＝困難）
     // 連續答對幾題放一次特效（0＝關）。2026-12-08 升級：新版網頁改用 fx2（大家都從 5 開始），fx 是升級前的舊值，只有還沒更新的網頁在用
     if ([0, 3, 5, 10, 20].includes(p.fx)) out.prefs.fx = p.fx;
@@ -503,6 +504,7 @@ function mergeInto(merged, incoming) {
     merged.prefs = { ...incoming.prefs };
     if (!merged.prefs.mix && Array.isArray(old.mix)) merged.prefs.mix = old.mix;
     if (merged.prefs.ex === undefined && (old.ex === 0 || old.ex === 1)) merged.prefs.ex = old.ex;
+    if (merged.prefs.syl === undefined && (old.syl === 0 || old.syl === 1)) merged.prefs.syl = old.syl;
     if (merged.prefs.hard === undefined && (old.hard === 0 || old.hard === 1)) merged.prefs.hard = old.hard;
     if (merged.prefs.fx === undefined && [0, 3, 5, 10, 20].includes(old.fx)) merged.prefs.fx = old.fx;
     if (merged.prefs.fx2 === undefined && [0, 3, 5, 10, 20].includes(old.fx2)) merged.prefs.fx2 = old.fx2;   // 還沒更新的網頁不會送 fx2：留著
