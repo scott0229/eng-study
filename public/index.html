@@ -529,6 +529,11 @@ header{display:flex;flex-direction:column;gap:14px}
 .choice[data-state="right"]::after{content:"\2713\FE0E"}
 .choice[data-state="wrong"]::after{content:"\2717\FE0E"}
 .choice[data-state]{cursor:default}
+.choice .cwrap{display:flex;flex-direction:column;gap:2px;padding:.12em 0}
+.choice .croots{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;font-size:.82rem;line-height:1.4;color:var(--ink-soft)}
+.choice .croots b{font-family:var(--f-word);font-weight:600;font-size:1.12em;color:var(--ink)}
+.choice .croots .cplus{color:var(--ink-faint);font-size:.85em}
+.choice .croots .cseg{white-space:nowrap}
 
 /* ---- 加強複習 ---- */
 .weak,.allcards{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid var(--rule)}
@@ -3264,20 +3269,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(zhMode) fillZh(el.zh, state.revealed ? c.zh : quizZh(c.zh));
     el.ipa.hidden = asking || zhMode;
     el.ipa.textContent = c.ipa;
-    // 字根拆解（public/roots.json）：英→中、聽音答題後顯示在音標下面。作答前不佔位置，答完才出現
-    var rt = !zhMode && !asking && !c.cloze && ROOTS[c.w];
-    el.roots.hidden = !rt || !state.revealed;   // 作答前不佔位置，字卡跟以前一樣置中
-    if(rt && state.revealed){
-      if(el.roots.getAttribute("data-w") !== c.w){
-        el.roots.setAttribute("data-w", c.w);
-        el.roots.textContent = "";
-        rt.forEach(function(p){
-          var seg = document.createElement("span"), a = document.createElement("span"), m = document.createElement("span");
-          seg.className = "rseg"; a.className = "rp"; m.className = "rm"; a.textContent = p[0]; m.textContent = p[1];
-          seg.appendChild(a); seg.appendChild(m); el.roots.appendChild(seg);
-        });
-      }
-    }
+    el.roots.hidden = true;   // 字根拆解（public/roots.json）改寫在正確答案那一格（renderChoices），字卡上這一行不用了
     fitWord();
     var exOk = fillExample(el.ex, c.ex, c.w, zhMode);
     el.cardex.hidden = !state.examples || qm === "listen" || !c.ex || !exOk;   // 聽音不放例句（例句裡有答案）
@@ -3352,6 +3344,19 @@ header{display:flex;flex-direction:column;gap:14px}
       var z = document.createElement("span");
       if(qMode() === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh));
       b.appendChild(z);
+      // 字根拆解寫在正確答案那一格（英→中、聽音；答完才有）
+      var rt = state.revealed && c.w === state.current.w && qMode() !== "zh" && !state.current.cloze && ROOTS[c.w];
+      if(rt){
+        var col = document.createElement("span"); col.className = "cwrap";
+        var r = document.createElement("span"); r.className = "croots";
+        rt.forEach(function(p, i){
+          if(i){ var plus = document.createElement("span"); plus.className = "cplus"; plus.textContent = "＋"; r.appendChild(plus); }
+          var sg = document.createElement("span"); sg.className = "cseg";
+          var a = document.createElement("b"); a.textContent = p[0];
+          sg.appendChild(a); sg.appendChild(document.createTextNode(" " + p[1])); r.appendChild(sg);
+        });
+        col.appendChild(z); col.appendChild(r); b.appendChild(col);
+      }
       b.addEventListener("click", function(){ pick(c); });
       el.choices.appendChild(b);
     });
