@@ -179,6 +179,12 @@ header{display:flex;flex-direction:column;gap:14px}
 .emrow #acct-email{min-width:0}
 .outbtn{appearance:none;flex:none;border:1px solid var(--rule-strong);border-radius:6px;background:none;padding:.28em .7em;margin:2px 0 0;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft)}
 .outbtn.in{border-color:var(--ai);background:var(--ai-wash);padding:.38em .9em;margin:0;font-size:.9rem;font-weight:600;color:var(--ai)}
+/* 「所有特效」對話框：一列一個特效（名字、下面一行小字說明），右邊圓形的播放鈕；手機上太高就在對話框裡捲 */
+#fxdlg{max-height:calc(100vh - 32px);overflow-y:auto}
+.fxdlg-h{font-size:1rem;padding-right:2rem}
+.fxrow{padding:8px 0}
+.fxrow small{display:block;font-size:.78rem;color:var(--ink-soft);margin-top:1px}
+.fxgo{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--rule-strong);border-radius:50%;color:var(--ai)}
 .outbtn:focus{outline:none}
 .outbtn:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 /* 複習頻率的對話框（外框、X、「離開」沿用正確率對話框的樣式）：兩組選項，中間一條線隔開 */
@@ -777,7 +783,31 @@ header{display:flex;flex-direction:column;gap:14px}
         </button>
       </div>
       <div class="lvbtns">
+        <button class="lvreset" id="fx-all" type="button">顯示所有特效</button>
         <button class="lvreset lvclose" id="acct-close" type="button">確定</button>
+      </div>
+    </dialog>
+    <!-- 所有特效（使用者 2026-12-09 指定）：帳號對話框「確定」左邊的「顯示所有特效」打開。十種連對特效一列一個（不分模式），
+         點一個就把對話框關掉、在現在這張字卡上試放一次（fxPlay 的 demo：不跳「連對 N 題」、不算分、不影響連對） -->
+    <dialog class="lvstats rfdlg" id="fxdlg" aria-label="所有特效" tabindex="-1">
+      <button class="lvx" id="fxdlg-x" type="button" title="關閉" aria-label="關閉">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="rfsec"><div class="rfh fxdlg-h">所有特效</div></div>
+      <div class="setrows" id="fxdlg-list">
+        <button class="setrow fxrow" type="button" data-k="fire"><span>煙火<small>三朵，留下閃爍的餘燼</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="confetti"><span>彩帶<small>從字卡上緣飄下來</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="sparkle"><span>星星閃光<small>單字周圍閃幾顆</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="spray"><span>機關槍亂射<small>二十個彈孔</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="rockets"><span>連發煙火<small>九發升空，最後三朵金色</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="cannons"><span>彩帶砲<small>兩個底角噴彩帶</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="check"><span>機關槍打勾<small>彈孔掃出一個勾</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="burn"><span>噴火燒焦<small>把字燒成焦黑</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="plane"><span>飛機撞字<small>撞上爆炸，字母炸飛</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="shatter"><span>字卡碎片<small>字卡碎成彩色碎片</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+      </div>
+      <div class="lvbtns">
+        <button class="lvreset lvclose" id="fxdlg-close" type="button">確定</button>
       </div>
     </dialog>
     <!-- 混合的類型：長按（電腦上也可以按右鍵）混合鈕打開。勾選的類型混著出題，可以多選，至少一種；點了馬上生效，只記在這台裝置 -->
@@ -2069,7 +2099,7 @@ header{display:flex;flex-direction:column;gap:14px}
     return [0, 2, 4].map(function(i){ return parseInt(c.substr(i, 2), 16) || 0; });
   }
   function fxMix(a, b, t){ return a.map(function(v, i){ return Math.round(v + (b[i] - v) * t); }); }
-  function fxTarget(){ return !el.word.hidden ? el.word : !el.zh.hidden ? el.zh : null; }   // 字卡中間現在顯示的那個字：單字，中→英時是中文意思
+  function fxTarget(){ return !el.word.hidden ? el.word : !el.zh.hidden ? el.zh : !el.cq.hidden ? el.cq : null; }   // 字卡中間現在顯示的那個字：單字，中→英時是中文意思（歷屆考題的題目只有試放時會用到）
   function fxBurnStart(){
     var cs = getComputedStyle(document.documentElement);
     var card = fxHex(cs.getPropertyValue("--card").trim()), dark = card[0] + card[1] + card[2] < 300;
@@ -2084,7 +2114,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   function fxBurnSync(w){                // 換了字（或沒有字）：拿掉燒焦的顏色，還在燒就停掉
     if(fxBurn && fxBurn.w !== w) fxBurn = null;
-    if(!fxBurn) [el.word, el.zh].forEach(function(n){ if(n.style.backgroundImage) n.style.backgroundImage = n.style.webkitBackgroundClip = n.style.backgroundClip = n.style.color = n.style.filter = ""; });
+    if(!fxBurn) [el.word, el.zh, el.cq].forEach(function(n){ if(n.style.backgroundImage) n.style.backgroundImage = n.style.webkitBackgroundClip = n.style.backgroundClip = n.style.color = n.style.filter = ""; });
   }
   function fxBurnPaint(b){
     var stops = [], hot = 0, i, h, c, g;
@@ -2173,7 +2203,7 @@ header{display:flex;flex-direction:column;gap:14px}
       ctx.globalCompositeOperation = "source-over";
     }
     fxBurnPaint(b);
-    if(t > 3200 && !b.parts.length) fxBurn = null;   // 燒完：焦掉的顏色留在字上，等換字時拿掉
+    if(t > 3200 && !b.parts.length){ fxBurn = null; if(b.demo) fxBurnSync(b.w); }   // 燒完：焦掉的顏色留在字上，等換字時拿掉（試放的馬上還原）
   }
   /* 飛機撞字（困難模式，使用者 2026-12-09 加的）：一架小飛機拖著白煙從字卡左邊飛進來，俯衝撞上單字爆炸，
      字母被炸飛、翻滾著掉下去。整段約 3 秒。
@@ -2184,7 +2214,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function fxPlaneStart(){ fxPlane = {t0:performance.now(), last:performance.now(), parts:[], letters:[], boom:false, el:null, w:state.current && state.current.w}; }
   function fxPlaneSync(w){               // 換了字（或沒有字）：把藏起來的字放回來，還在飛就停掉
     if(fxPlane && fxPlane.w !== w) fxPlane = null;
-    if(!fxPlane) [el.word, el.zh].forEach(function(n){ if(n.style.visibility) n.style.visibility = ""; });
+    if(!fxPlane) [el.word, el.zh, el.cq].forEach(function(n){ if(n.style.visibility) n.style.visibility = ""; });
   }
   function fxPlaneDraw(ctx, x, y, ang, t){   // 卡通小飛機，機頭朝右畫
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(1.9, 1.9);
@@ -2289,21 +2319,23 @@ header{display:flex;flex-direction:column;gap:14px}
         ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill();
       }
     }
-    if(b.boom && !b.parts.length && !b.letters.length) fxPlane = null;   // 放完：字留著不見，等換字時放回來
+    if(b.boom && !b.parts.length && !b.letters.length){ fxPlane = null; if(b.demo) fxPlaneSync(b.w); }   // 放完：字留著不見，等換字時放回來（試放的馬上放回來）
   }
   function fxLater(fn, ms){
     var id = setTimeout(function(){ fxTimers.splice(fxTimers.indexOf(id), 1); fn(); }, ms);
     fxTimers.push(id);
   }
   /* 放一次特效。n＝連對幾題了，字卡上緣會跳出「連對 n 題」（兩種模式都有）。
-     簡單模式：煙火（三朵雙圈、有閃爍的餘燼）、彩帶、星星閃光、機關槍亂射留下彈孔，四種隨機一種。
-     困難模式（使用者 2026-12-08 指定要更厲害）：五種隨機一種——
+     十種隨機一種，不分模式（使用者 2026-12-09 指定；之前簡單模式只放前四種小的，困難模式只放後面五種大的，字卡碎掉兩邊都有）：
+     fire 煙火（三朵雙圈、有閃爍的餘燼）、confetti 彩帶、sparkle 星星閃光、spray 機關槍亂射留下彈孔；
+     原本困難模式的（使用者 2026-12-08 指定要更厲害）——
        rockets：九發分三波從字卡底部升空再炸開（內外兩圈、加亮），最後三朵金色的大煙火一起炸開；
        cannons：兩個底角各噴兩波彩帶，整張卡閃金色星星，中間一朵金色煙火；
        check：機關槍在字卡上掃出一個勾形的彈孔；
        burn：噴火把單字燒焦（2026-12-09 加的，見 fxBurnStart）；
        plane：飛機撞上單字爆炸，字母被炸飛（2026-12-09 加的，見 fxPlaneStart）。
-     兩種模式另外都有 shatter：字卡碎成彩色碎片（見下面 fxShatterStart）。
+     shatter：字卡碎成彩色碎片（見下面 fxShatterStart）。
+     demo＝在「所有特效」對話框裡試放：n 給 0（不跳「連對 N 題」），字卡碎掉不等換字卡馬上放，噴火、飛機放完把字還原。
      kind 不給就照模式隨機挑。
      不看系統的「減少動態效果」：一開始有看，結果使用者的手機上完全不放（2026-12-08）；要不要放只看帳號對話框裡的設定（可以選「關」） */
   var fxTxtTimer = null;
@@ -2324,18 +2356,23 @@ header{display:flex;flex-direction:column;gap:14px}
     fxTxtTimer = setTimeout(function(){ el.fxTxt.classList.remove("on"); fxCorner(); }, 1700);
     fxCornerTimer = setTimeout(function(){ fxCorner(true); }, 6000);   // 保險：特效萬一沒正常結束，也不要讓愛心和 × 一直不見
   }
-  function fxPlay(n, kind, gain){
+  function fxPlay(n, kind, gain, demo){
     try{
       if(n) fxText(n, gain);
       fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
       fxSize();
       fxBurn = null; fxPlane = null;
-      var pool = state.hard ? ["rockets", "cannons", "check", "burn", "plane"] : ["fire", "confetti", "sparkle", "spray"];
-      if(el.card.animate) pool.push("shatter");   // 字卡碎成彩色碎片：兩種模式都會挑到（瀏覽器沒有 element.animate 就不放它）
+      var pool = ["fire", "confetti", "sparkle", "spray", "rockets", "cannons", "check", "burn", "plane"];   // 不分模式，十種共用（使用者 2026-12-09；之前簡單模式只放前四種、困難模式只放後五種）
+      if(el.card.animate) pool.push("shatter");   // 字卡碎成彩色碎片（瀏覽器沒有 element.animate 就不放它）
       kind = kind || pool[Math.floor(Math.random() * pool.length)];
       var gold = {c:FX_GOLD, c2:fxTrail, dec:0.012, g:0.07};
       fxGlow = kind === "rockets";
-      if(kind === "shatter"){ fxShatterKind = ["fall", "pop", "flutter"][Math.floor(Math.random() * 3)]; return; }   // 等換下一張字卡的那一刻才放（nextCard），現在只跳文字
+      if(kind === "shatter"){
+        var shK = ["fall", "pop", "flutter"][Math.floor(Math.random() * 3)];
+        if(demo){ var shRun = fxShatterStart(shK); if(shRun) shRun(); }   // 試放：不等換字卡，現在這張直接碎掉（底下還是同一張）
+        else fxShatterKind = shK;
+        return;
+      }   // 等換下一張字卡的那一刻才放（nextCard），現在只跳文字
       if(kind === "fire"){               // 三朵，每朵內外兩圈，火花消失的地方留下閃爍的餘燼（使用者 2026-12-08 選的加強版）
         var em = {n:40, sp:1.2, two:true, tw:true};
         fxBurst(fxW * 0.3, fxH * 0.36, em);
@@ -2353,8 +2390,8 @@ header{display:flex;flex-direction:column;gap:14px}
         for(ci = 1; ci <= 9; ci++) ck.push([fxW * (0.42 + 0.3 * ci / 9) + fxRnd(-3, 3), fxH * (0.72 - 0.46 * ci / 9) + fxRnd(-3, 3)]);
         fxGun(ck, 70);
       }
-      else if(kind === "burn") fxBurnStart();
-      else if(kind === "plane") fxPlaneStart();
+      else if(kind === "burn"){ fxBurnStart(); fxBurn.demo = !!demo; }      // demo（「所有特效」裡試放）：放完把字還原，不等換字
+      else if(kind === "plane"){ fxPlaneStart(); fxPlane.demo = !!demo; }
       else if(kind === "rockets"){       // 九發分三波升空（每朵內外兩圈、線條粗一點），最後三朵金色的一起炸開（使用者 2026-12-08 選的加強版）
         var big = {n:58, sp:1.45, two:true, thick:1.25};
         [[[0.16, 0.32], [0.5, 0.2], [0.84, 0.3]], [[0.3, 0.52], [0.7, 0.5], [0.5, 0.38]], [[0.2, 0.24], [0.8, 0.22], [0.5, 0.56]]].forEach(function(wave, wi){
@@ -2485,7 +2522,7 @@ header{display:flex;flex-direction:column;gap:14px}
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     examples:$("examples"), hard:$("hard"), hardVal:$("hard-val"), hardQuick:$("hard-quick"), score:$("score"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
-    acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), acctClose:$("acct-close"),
+    acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), fxAll:$("fx-all"), fxDlg:$("fxdlg"), fxDlgX:$("fxdlg-x"), fxDlgClose:$("fxdlg-close"), fxDlgList:$("fxdlg-list"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
     allTitle:$("all-title"), weakFold:$("weak-fold"), allFold:$("all-fold"), examReview:$("exam-review"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal")
@@ -3733,6 +3770,35 @@ header{display:flex;flex-direction:column;gap:14px}
       if(el.acctDlg.close) el.acctDlg.close(); else el.acctDlg.removeAttribute("open");
     }
   }
+  /* 所有特效：帳號對話框「確定」左邊的鈕打開；點一列＝兩個對話框都關掉，在現在這張字卡上試放那個特效 */
+  function showFxDlg(open){
+    if(open){
+      if(!el.fxDlg.open){
+        if(el.fxDlg.showModal) el.fxDlg.showModal(); else el.fxDlg.setAttribute("open", "");
+        el.fxDlg.scrollTop = 0; el.fxDlg.focus();
+      }
+    }else if(el.fxDlg.open){
+      if(el.fxDlg.close) el.fxDlg.close(); else el.fxDlg.removeAttribute("open");
+    }
+  }
+  el.fxAll.addEventListener("click", function(){ showFxDlg(true); });
+  el.fxDlgX.addEventListener("click", function(){ showFxDlg(false); });
+  el.fxDlgClose.addEventListener("click", function(){ showFxDlg(false); });
+  el.fxDlg.addEventListener("close", function(){ if(el.acctDlg.open) el.acctDlg.focus(); });
+  el.fxDlg.addEventListener("click", function(e){         // 點對話框外面的暗色區域：關掉
+    if(e.target === el.fxDlg){
+      var r = el.fxDlg.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showFxDlg(false);
+    }
+  });
+  el.fxDlgList.addEventListener("click", function(e){
+    var row = e.target.closest ? e.target.closest(".fxrow") : null;
+    if(!row) return;
+    var k = row.getAttribute("data-k");
+    showFxDlg(false); commitNick(); showAcct(false);
+    try{ el.card.scrollIntoView({block:"nearest"}); }catch(err){}
+    setTimeout(function(){ fxPlay(0, k, 0, true); }, 250);   // 等對話框收掉再放
+  });
   el.acct.addEventListener("click", function(){ showAcct(true); });   // 沒登入也打開（設定在裡面），登入鈕在對話框下面
   el.acctDlg.addEventListener("click", function(e){       // 點對話框外面的暗色區域：關掉
     if(e.target === el.acctDlg){
