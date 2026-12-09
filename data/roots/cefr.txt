@@ -3779,3 +3779,4 @@ gamely|game:有膽量的|ly:副詞
 fruition|fruit:果實|ion:名詞
 filial|fili:子女|al:形容詞
 verily|veri:真|ly:副詞
+guerrilla|guerr:戰爭|illa:小

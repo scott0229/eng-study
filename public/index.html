@@ -3344,8 +3344,8 @@ header{display:flex;flex-direction:column;gap:14px}
       var z = document.createElement("span");
       if(qMode() === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh));
       b.appendChild(z);
-      // 字根拆解寫在正確答案那一格（英→中、聽音；答完才有）
-      var rt = state.revealed && c.w === state.current.w && qMode() !== "zh" && !state.current.cloze && ROOTS[c.w];
+      // 字根拆解寫在正確答案那一格（英→中、中→英、聽音；答完才有）
+      var rt = state.revealed && c.w === state.current.w && !state.current.cloze && ROOTS[c.w];
       if(rt){
         var col = document.createElement("span"); col.className = "cwrap";
         var r = document.createElement("span"); r.className = "croots";
