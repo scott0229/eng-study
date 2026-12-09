@@ -584,6 +584,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .wex-roots .cplus{color:var(--ink-faint);font-size:.85em}
 .wex-roots .cseg{white-space:nowrap}
 .modebar .seg[hidden]{display:none}
+.syl-dot{color:var(--ink-faint);font-weight:400;margin:0 .04em}
+.syl-on{color:var(--gold)}
+.word[style*="background-clip"] span{color:inherit}   /* 燒掉的特效把字變透明：音節的顏色跟著 */
 .wex-sep{border-top:1px dashed var(--rule-strong);margin:.45em 0}
 .wex-en{margin:0;font-family:var(--f-word);font-size:1rem;color:var(--ink)}
 .wex-en b{font-weight:700;color:var(--gold)}
@@ -1073,6 +1076,18 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   var STAR_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.17 3.25 1.18-6.88-5-4.87 6.9-1L12 2l3.09 6.25 6.9 1-5 4.87 1.18 6.88z"/></svg>';
 
+  var SYL = {};                           // 音節斷點：{單字: "wrap·ping|0"}（| 後面是重音在第幾節，從 0 算），public/syl.json
+  var SYL_STRESS = true;
+  function sylFill(node, w){
+    var v = String(SYL[w]).split("|"), parts = v[0].split("\u00b7"), st = v.length > 1 ? +v[1] : -1;
+    node.textContent = "";
+    parts.forEach(function(t, i){
+      if(i){ var d = document.createElement("span"); d.className = "syl-dot"; d.textContent = "\u00b7"; node.appendChild(d); }
+      var sp = document.createElement("span"); sp.textContent = t;
+      if(SYL_STRESS && i === st && parts.length > 1) sp.className = "syl-on";
+      node.appendChild(sp);
+    });
+  }
   var ROOTS = {};                         // 字根拆解：{單字: [[片段, 意思], …]}，public/roots.json（scripts/build_roots.py 產生）
   /* 克漏字題目：public/cloze.json（原創題）。每題變成 {cloze:true, id, q, opts, a, w:正確選項, zh, why} */
   var CLOZE = [];
@@ -3276,7 +3291,7 @@ header{display:flex;flex-direction:column;gap:14px}
       return;
     }
     fxBurnSync(c.w); fxGoneSync(c.w);
-    el.word.textContent = c.w;
+    if(state.revealed && SYL[c.w]) sylFill(el.word, c.w); else el.word.textContent = c.w;   // 答完才標音節斷點（使用者 2026-12-09 要的）
     el.word.className = "word" + (c.w.length > 11 ? " long" : "");
     el.cardNext.hidden = el.cardPrev.hidden = false;
     el.cardPrev.disabled = !past.length || histPos === 0;
@@ -4990,6 +5005,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   render();
   renderAccount();                        // 先照上次記得的帳號顯示；單字載入後 checkAccount 再跟伺服器確認
+  fetch("/syl.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ SYL = d || {}; if(state.current && state.revealed) render(); }).catch(function(){});   // 音節斷點：載不到就不標
   fetch("/roots.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ ROOTS = d || {}; if(state.current) render(); }).catch(function(){});   // 字根拆解：載不到就不顯示
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
