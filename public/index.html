@@ -150,10 +150,11 @@ header{display:flex;flex-direction:column;gap:14px}
 #hard[aria-checked="false"] .againval{background:none;color:var(--ink-soft);font-weight:400;border:1px solid var(--rule-strong);padding:calc(.2em - 1px) calc(.4em - 1px)}
 /* 連對特效的選項（關、3、5、10、20）：帳號對話框裡那一列右邊的一排小按鈕 */
 .setrow.static{cursor:default}
-.fxopts{display:inline-flex;gap:4px;flex:none}
-#auto-opts{gap:7px}   /* 自動播下一題那一排：按鈕間隔大一點（使用者 2026-12-09 指定） */
-.fxopts button{appearance:none;min-width:30px;padding:.28em .35em;border:1px solid var(--rule-strong);border-radius:6px;background:none;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-.fxopts button[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:600}
+.fxopts{display:inline-flex;gap:0;flex:none}   /* 設定裡的選項鈕：連在一起成一條（使用者 2026-12-09 看過預覽選的；之前是一顆一顆分開） */
+.fxopts button{appearance:none;position:relative;min-width:34px;margin-left:-1px;padding:.28em .55em;border:1px solid var(--rule-strong);border-radius:0;background:none;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.fxopts button:first-child{margin-left:0;border-radius:6px 0 0 6px}
+.fxopts button:last-child{border-radius:0 6px 6px 0}
+.fxopts button[aria-pressed="true"]{z-index:1;border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:600}
 .fxopts button:focus{outline:none}
 .fxopts button:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 連續答對的特效（煙火、彩帶、星星）：畫在字卡上面一層，不擋點擊 */
