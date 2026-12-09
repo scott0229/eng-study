@@ -1901,9 +1901,19 @@ header{display:flex;flex-direction:column;gap:14px}
     // 預設答對、答錯都停著，按字卡右邊的 > 再換下一張（使用者 2026-12-09 要的：答完要看字根拆解）。
     // 設定裡「單字自動播下一題」選了秒數（同一天加的）：答完停那麼久自動換；特效在放的時候至少等特效放完（時間同 autoNext）
     if(state.auto && !state.current.cloze){   // 只管單字卡；歷屆考題答完要看解析，一律等按 >（設定的標題是「單字自動播下一題」）
-      var fxMs = fxBird ? 2700 : fxEleph ? 2600 : fxBurn || fxPlane || fxShell ? 2300 : fxFlush ? 1900 : 0;
+      /* 連對特效在放的時候，等它真的放完才換（字卡上的 fxon 拿掉＝文字收掉、canvas 也畫完，見 fxCorner），放完再停 0.4 秒。
+         一開始是照每種特效抓固定的秒數，煙火、彩帶那幾種沒算到，會放到一半、甚至才剛開始就被換掉（使用者 2026-12-09 反映）。
+         字卡碎掉那一種本來就是換下一張時才放，不用等。最多等 7 秒 */
+      var autoT0 = Date.now(), autoCard = state.current;
+      var autoGo = function(){
+        if(state.current !== autoCard || !state.revealed) return;
+        if(el.card.classList.contains("fxon") && !fxShatterKind && Date.now() - autoT0 < 7000){ quizTimer = setTimeout(autoGo, 150); return; }
+        if(autoGo.fx && !autoGo.pad){ autoGo.pad = true; quizTimer = setTimeout(autoGo, 400); return; }
+        nextCard();
+      };
+      autoGo.fx = el.card.classList.contains("fxon") && !fxShatterKind;
       clearTimeout(quizTimer);
-      quizTimer = setTimeout(nextCard, Math.max(state.auto * 1000, fxMs));
+      quizTimer = setTimeout(autoGo, state.auto * 1000);
     }
   }
   /* 答對後自動換題：停 1.2 秒（噴火燒焦、飛機撞字的特效在放時停 2.3 秒，小鳥叼字 2.7 秒，沖進馬桶 1.9 秒）。
