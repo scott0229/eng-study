@@ -579,6 +579,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .wex{margin:0 0 .6em;padding:.55em .8em;border-radius:6px;background:var(--card);line-height:1.55}   /* 左邊從編號「1.」開始，跟整列一樣寬（使用者 2026-12-08 指定；原本跟單字對齊） */
 .wex-zh{margin:0;font-size:.95rem;color:var(--ink)}
 .wex-zh .pos{color:var(--ink-soft);font-weight:600;font-size:calc(.85em + 1px)}
+.wex-roots{margin:.2em 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;font-size:calc(.82rem + 1px);line-height:1.4;color:var(--ink-soft)}
+.wex-roots b{font-family:var(--f-word);font-weight:600;font-size:1.12em;color:var(--ink)}
+.wex-roots .cplus{color:var(--ink-faint);font-size:.85em}
+.wex-roots .cseg{white-space:nowrap}
 .wex-sep{border-top:1px dashed var(--rule-strong);margin:.45em 0}
 .wex-en{margin:0;font-family:var(--f-word);font-size:1rem;color:var(--ink)}
 .wex-en b{font-weight:700;color:var(--gold)}
@@ -3501,6 +3505,18 @@ header{display:flex;flex-direction:column;gap:14px}
   function weakExBox(c){
     var box = document.createElement("div"); box.className = "wex";
     var zh = document.createElement("p"); zh.className = "wex-zh"; fillZh(zh, c.zh); box.appendChild(zh);
+    // 字根拆解（有的字才有）：意思下面一行，寫法跟答案格一樣
+    var rt = ROOTS[c.w];
+    if(rt){
+      var r = document.createElement("p"); r.className = "wex-roots";
+      rt.forEach(function(p, i){
+        if(i){ var plus = document.createElement("span"); plus.className = "cplus"; plus.textContent = "＋"; r.appendChild(plus); }
+        var sg = document.createElement("span"); sg.className = "cseg";
+        var a = document.createElement("b"); a.textContent = p[0];
+        sg.appendChild(a); sg.appendChild(document.createTextNode(" " + p[1])); r.appendChild(sg);
+      });
+      box.appendChild(r);
+    }
     if(c.ex){
       var sep = document.createElement("div"); sep.className = "wex-sep"; box.appendChild(sep);
       var en = document.createElement("p"); en.className = "wex-en"; fillExample(en, c.ex, c.w, false); box.appendChild(en);
