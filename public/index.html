@@ -731,10 +731,12 @@ header{display:flex;flex-direction:column;gap:14px}
       <button class="setchip" data-set="t40" data-group="toefl" aria-pressed="false" title="托福 4–4.5 分：CEFR B2，2417 字（舊制 0–120 約 72–94 分）"><span class="band">4–4.5分</span><span class="cnt">2,417</span></button>
       <button class="setchip" data-set="t50" data-group="toefl" aria-pressed="false" title="托福 5–5.5 分：CEFR C1，913 字（舊制 0–120 約 95–113 分）"><span class="band">5–5.5分</span><span class="cnt">913</span></button>
       <button class="setchip" data-set="t60" data-group="toefl" aria-pressed="false" title="托福 6 分：CEFR C2，875 字（舊制 0–120 約 114–120 分）"><span class="band">6分以上</span><span class="cnt">875</span></button>
+      <button class="setchip" data-set="tphr" data-group="toefl" aria-pressed="false" title="常考的片語和搭配：617 個（跟多益的片語是同一份）"><span class="band">片語</span><span class="cnt">617</span></button>
       <button class="setchip" data-set="i40" data-group="ielts" aria-pressed="false" title="雅思 4.0–5.0：CEFR A1–B1，4432 字"><span class="band">4.0–5.0分</span><span class="cnt">4,432</span></button>
       <button class="setchip" data-set="i55" data-group="ielts" aria-pressed="false" title="雅思 5.5–6.5：CEFR B2，2417 字"><span class="band">5.5–6.5分</span><span class="cnt">2,417</span></button>
       <button class="setchip" data-set="i70" data-group="ielts" aria-pressed="false" title="雅思 7.0–8.0：CEFR C1，913 字"><span class="band">7.0–8.0分</span><span class="cnt">913</span></button>
       <button class="setchip" data-set="i85" data-group="ielts" aria-pressed="false" title="雅思 8.5 以上：CEFR C2，875 字"><span class="band">8.5分以上</span><span class="cnt">875</span></button>
+      <button class="setchip" data-set="iphr" data-group="ielts" aria-pressed="false" title="常考的片語和搭配：617 個（跟多益的片語是同一份）"><span class="band">片語</span><span class="cnt">617</span></button>
     </div>
   </section>
 
@@ -1008,7 +1010,7 @@ header{display:flex;flex-direction:column;gap:14px}
   /* ---------- 資料：public/words.json（scripts/build_words.py 產生） ----------
      每個字是 [單字, 音標, 中文, 例句, 例句中文]，照頻率排名排序。 */
   // t10～t60 是托福、i40～i85 是雅思的分數段，不在 words.json 裡，載入後用 CEFR 等級組出來（BANDS）
-  var LIST_IDS = ["ngsl","tsl","bsl","nawl","a1","a2","b1","b2","c1","c2","x120","x550","x785","x945","xphr","t10","t30","t40","t50","t60","i40","i55","i70","i85"];
+  var LIST_IDS = ["ngsl","tsl","bsl","nawl","a1","a2","b1","b2","c1","c2","x120","x550","x785","x945","xphr","t10","t30","t40","t50","t60","tphr","i40","i55","i70","i85","iphr"];
   var LISTS = {};
   // 多益：ETS 官方的聽讀總分和 CEFR 對照：120＝A1、225＝A2（網站合成一段，標 545）、550＝B1、785＝B2、945＝C1；多益沒有 C2，所以不收 C2 的字
   //   https://www.es.ets.org/pdfs/toeic/toeic-mapping-cefr-reference.pdf
@@ -1018,9 +1020,10 @@ header{display:flex;flex-direction:column;gap:14px}
   //   https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr
   var BANDS = {x120:["a1","a2"], x550:["b1"], x785:["b2"], x945:["c1"],
                t10:["a1","a2"], t30:["b1"], t40:["b2"], t50:["c1"], t60:["c2"],
-               i40:["a1","a2","b1"], i55:["b2"], i70:["c1"], i85:["c2"]};
+               i40:["a1","a2","b1"], i55:["b2"], i70:["c1"], i85:["c2"],
+               tphr:["xphr"], iphr:["xphr"]};   // 托福、雅思第二排的「片語」：跟多益的是同一份（使用者 2026-12-09 指定）
   // 第一排的考試＝一組分數段（CEFR 等級組成的）；NGSL／TSL／BSL／NAWL 不再出現在畫面上，只用來顯示以前加強複習裡的字
-  var EXAMS = {toeic:["x120","x550","x785","x945","xphr"], toefl:["t10","t30","t40","t50","t60"], ielts:["i40","i55","i70","i85"], cefr:["a1","a2","b1","b2","c1","c2"]};
+  var EXAMS = {toeic:["x120","x550","x785","x945","xphr"], toefl:["t10","t30","t40","t50","t60","tphr"], ielts:["i40","i55","i70","i85","iphr"], cefr:["a1","a2","b1","b2","c1","c2"]};
   // 每個考試在第二排顯示哪一組單字集
   var EXAM_GROUP = {toeic:"toeic", toefl:"toefl", ielts:"ielts", cefr:"cefr"};
   var GROUP_SETS = {toeic:EXAMS.toeic, toefl:EXAMS.toefl, ielts:EXAMS.ielts, cefr:EXAMS.cefr};
@@ -1181,14 +1184,15 @@ header{display:flex;flex-direction:column;gap:14px}
         state.selT = num(d.selT); state.selDirty = !!d.selDirty;
         /* 多益片語是 2026-12-09 才加的：以前存的多益分數段裡沒有它，每台裝置幫忙勾上一次（使用者 2026-12-09 指定），
            之後使用者自己取消就不再動。當成這台剛改的選擇，會跟著帳號同步 */
-        if(!d.phrOn){
-          var te = state.examSets.toeic;
-          if(te && te.length && te.indexOf("xphr") === -1){
-            te.push("xphr");
-            if(state.exam === "toeic") state.sets = te.slice();
+        [["toeic","xphr",1], ["toefl","tphr",2], ["ielts","iphr",2]].forEach(function(x){   // 托福、雅思的片語晚一點才加：phrOn 2
+          if((d.phrOn || 0) >= x[2]) return;
+          var te = state.examSets[x[0]];
+          if(te && te.length && te.indexOf(x[1]) === -1){
+            te.push(x[1]);
+            if(state.exam === x[0]) state.sets = te.slice();
             state.selT = Date.now(); state.selDirty = true;
           }
-        }
+        });
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         var fixed = false;
         if(d.fsrs && typeof d.fsrs === "object"){
@@ -1261,7 +1265,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
-        phrOn:1,
+        phrOn:2,
         sound:state.sound, examples:state.examples, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
