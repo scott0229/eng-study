@@ -19,8 +19,8 @@ for f in sorted((ROOT / "data/gloss").glob("*.json")):
         gloss[e["w"]] = [e["w"], e["ipa"], e["zh"], e["ex"], e["exz"]]
 
 out, missing = {}, []
-for name in ("ngsl", "tsl", "bsl", "nawl", "a1", "a2", "b1", "b2", "c1", "c2"):
-    src = f"data/cefr_{name}.txt" if name[0] in "abc" and len(name) == 2 else f"data/{name}.txt"
+for name in ("ngsl", "tsl", "bsl", "nawl", "a1", "a2", "b1", "b2", "c1", "c2", "xphr"):
+    src = "data/toeic_phrases.txt" if name == "xphr" else f"data/cefr_{name}.txt" if name[0] in "abc" and len(name) == 2 else f"data/{name}.txt"
     words = [w for w in (ROOT / src).read_text(encoding="utf-8").splitlines() if w]
     out[name] = [gloss[w] for w in words if w in gloss]
     missing += [w for w in words if w not in gloss]
