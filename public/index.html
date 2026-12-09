@@ -1179,6 +1179,16 @@ header{display:flex;flex-direction:column;gap:14px}
         state.nickDirty = !!d.nickDirty;
         state.learnReset = num(d.learnReset); state.learnResetDirty = !!d.learnResetDirty; state.lrAdopt = d.lrAdopt === true;
         state.selT = num(d.selT); state.selDirty = !!d.selDirty;
+        /* 多益片語是 2026-12-09 才加的：以前存的多益分數段裡沒有它，每台裝置幫忙勾上一次（使用者 2026-12-09 指定），
+           之後使用者自己取消就不再動。當成這台剛改的選擇，會跟著帳號同步 */
+        if(!d.phrOn){
+          var te = state.examSets.toeic;
+          if(te && te.length && te.indexOf("xphr") === -1){
+            te.push("xphr");
+            if(state.exam === "toeic") state.sets = te.slice();
+            state.selT = Date.now(); state.selDirty = true;
+          }
+        }
         if(d.marks && typeof d.marks === "object") state.marks = d.marks;
         var fixed = false;
         if(d.fsrs && typeof d.fsrs === "object"){
@@ -1251,6 +1261,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
+        phrOn:1,
         sound:state.sound, examples:state.examples, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
