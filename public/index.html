@@ -2027,6 +2027,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(fxPlane) fxPlaneStep(ctx);
     if(fxBird) fxBirdStep(ctx);
     if(fxFlush) fxFlushStep(ctx);
+    if(fxSpark) fxSparkStep(ctx);
     if(fxGlow) ctx.globalCompositeOperation = "lighter";   // 加亮：火花重疊的地方會更亮（困難模式的升空大煙火）
     for(var i = fxParts.length - 1; i >= 0; i--){
       var p = fxParts[i];
@@ -2081,7 +2082,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(p.life <= 0 || p.y > fxH + 30) fxParts.splice(i, 1);
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
-    if(fxParts.length || fxTimers.length || fxBurn || fxPlane || fxBird || fxFlush) fxRaf = requestAnimationFrame(fxFrame);
+    if(fxParts.length || fxTimers.length || fxBurn || fxPlane || fxBird || fxFlush || fxSpark) fxRaf = requestAnimationFrame(fxFrame);
     else{ fxRaf = 0; ctx.clearRect(0, 0, fxW, fxH); fxCorner(); }
   }
   /* 噴火燒焦（困難模式，使用者 2026-12-09 加的）：一道火焰從字卡左下角外面噴進來，由左往右掃過單字，
@@ -2223,7 +2224,123 @@ header{display:flex;flex-direction:column;gap:14px}
     if(fxPlane && fxPlane.w !== w) fxPlane = null;
     if(fxBird && fxBird.w !== w) fxBird = null;
     if(fxFlush && fxFlush.w !== w) fxFlush = null;
+    if(fxSpark && fxSpark.w !== w) fxSpark.chars = [];   // 星星閃光：字母上的金光停掉，星星照樣放完
     if(!fxPlane && !fxBird && !fxFlush && !fxShatterHold) [el.word, el.zh, el.cq, el.ipa].forEach(function(n){ if(n.style.visibility) n.style.visibility = ""; });
+  }
+  /* 星星閃光・加強版（使用者 2026-12-09 說原本 16 顆小星星太弱，看過預覽後定的；中間不要大星星）：
+     單字後面先亮一團淡淡的金光，一圈星星從中間往外飛；金光由左往右掃過單字，字母一個一個變金色亮一下（疊畫在 canvas 上，字本身不動）；
+     整張字卡分三波閃大大小小的星星，三顆流星斜斜劃過、沿路掉星塵。整段約 2.1 秒，照實際經過的時間動。
+     fxSpark 有值時 fxFrame 每一格呼叫 fxSparkStep；換了字卡就只把字母上的金光停掉，星星照樣放完 */
+  var fxSpark = null, SPARK_COLS = ["#F2C94C", "#FFE08A", "#F29E4C", "#7FC8F8", "#F78FB3", "#B39DFF"], SPARK_GOLD = "#E8B93A";
+  function fxSparkStart(){
+    var card = fxHex(getComputedStyle(document.documentElement).getPropertyValue("--card").trim());
+    fxSpark = {t0:performance.now(), last:performance.now(), init:false, stars:[], dust:[], shots:[], chars:[], cx:fxW / 2, cy:fxH / 2, dark:card[0] + card[1] + card[2] < 300, w:state.current && state.current.w};
+  }
+  function fxHexA(h, a){ var c = fxHex(h); return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+  function fxSparkStar(ctx, b, x, y, s, rot, col, alpha, glow){   // 四角星：s＝一支的長度，glow＝外面那圈光暈
+    if(s <= 0.3 || alpha <= 0.01) return;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = alpha;
+    if(glow){
+      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 1.5);
+      g.addColorStop(0, fxHexA(col, b.dark ? 0.55 : 0.42)); g.addColorStop(1, fxHexA(col, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, s * 1.5, 0, 6.3); ctx.fill();
+    }
+    var n = s * 0.1;
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.moveTo(0, -s); ctx.quadraticCurveTo(n, -n, s, 0); ctx.quadraticCurveTo(n, n, 0, s);
+    ctx.quadraticCurveTo(-n, n, -s, 0); ctx.quadraticCurveTo(-n, -n, 0, -s); ctx.fill();
+    ctx.fillStyle = "#FFFBEA"; ctx.beginPath(); ctx.arc(0, 0, Math.max(0.8, s * 0.16), 0, 6.3); ctx.fill();   // 中間一點亮白
+    ctx.restore();
+  }
+  function fxSparkInit(b){               // 第一格才量（聽音作答後才顯示單字；中→英閃的是中文意思），並排好所有星星
+    var r = el.card.getBoundingClientRect(), tg = fxTarget(), i, a, v;
+    if(tg){
+      var wr = tg.getBoundingClientRect(), rg = document.createRange(), walk = document.createTreeWalker(tg, NodeFilter.SHOW_TEXT, null, false), node;
+      b.cx = wr.left - r.left + wr.width / 2; b.cy = wr.top - r.top + wr.height / 2;
+      while((node = walk.nextNode())){
+        var pcs = getComputedStyle(node.parentNode), txt = node.nodeValue;
+        for(i = 0; i < txt.length; i++){
+          if(/\s/.test(txt.charAt(i))) continue;
+          rg.setStart(node, i); rg.setEnd(node, i + 1);
+          var q = rg.getBoundingClientRect();
+          if(!q.width) continue;
+          b.chars.push({ch:txt.charAt(i), x:q.left - r.left + q.width / 2, y:q.top - r.top + q.height / 2, top:q.top - r.top, w:q.width,
+            font:pcs.fontStyle + " " + pcs.fontWeight + " " + pcs.fontSize + " " + pcs.fontFamily, flare:false});
+        }
+      }
+      var x0 = wr.left - r.left, ww = wr.width || 1;
+      b.chars.forEach(function(c){ c.at = 150 + Math.min(1, Math.max(0, (c.x - x0) / ww)) * 650; });   // 光照左右位置掃過去（中文意思有好幾行也一樣）
+    }
+    for(i = 0; i < 20; i++){             // 一圈星星從中間往外飛
+      a = i / 20 * 6.283 + fxRnd(-0.12, 0.12); v = fxRnd(3.2, 6.8);
+      b.stars.push({k:"fly", x:b.cx, y:b.cy, vx:Math.cos(a) * v * 1.25, vy:Math.sin(a) * v * 0.8, t:0, life:fxRnd(750, 1100), s:fxRnd(7, 13), c:i % 3 ? SPARK_GOLD : SPARK_COLS[i % 6], ph:fxRnd(0, 6.3), rot:fxRnd(0, 0.8)});
+    }
+    for(i = 0; i < 54; i++)              // 整張字卡分三波閃大大小小的星星
+      b.stars.push({k:"tw", x:fxRnd(14, fxW - 14), y:fxRnd(12, fxH - 12), t:-((i % 3) * 420 + fxRnd(0, 520)), life:fxRnd(480, 760), s:i % 6 === 0 ? fxRnd(17, 25) : fxRnd(6, 13), c:Math.random() < 0.62 ? SPARK_GOLD : SPARK_COLS[i % 6], rot:fxRnd(-0.3, 0.3)});
+    [[220, 0.12, -0.1], [620, 0.55, -0.16], [1050, 0.25, 0.05]].forEach(function(q){   // 三顆流星
+      b.shots.push({t:-q[0], x0:fxW * (q[1] + 0.5), y0:fxH * q[2] - 10, life:520, len:fxRnd(70, 100), dx:-fxW * 0.75, dy:fxH * 0.95});
+    });
+    b.init = true;
+  }
+  function fxSparkStep(ctx){
+    var b = fxSpark, now = performance.now(), i, j, p, L, k, g;
+    if(!b.init){ fxSparkInit(b); b.t0 = b.last = now; }
+    var t = now - b.t0, ms = Math.min(50, now - b.last), dt = ms / 16.667; b.last = now;
+    if(t < 560){                         // 開場：單字後面一團淡淡的金光
+      k = Math.sin(Math.PI * t / 560);
+      g = ctx.createRadialGradient(b.cx, b.cy, 0, b.cx, b.cy, 60 + 120 * (t / 560));
+      g.addColorStop(0, fxHexA("#FFD75E", ((b.dark ? 0.32 : 0.4) * k).toFixed(3))); g.addColorStop(0.5, fxHexA("#FFD75E", (0.16 * k).toFixed(3))); g.addColorStop(1, fxHexA("#FFD75E", 0));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, fxW, fxH);
+    }
+    for(i = 0; i < b.chars.length; i++){ // 光掃過單字：掃到的字母變金色、亮一下，頭上跳一顆星
+      var c = b.chars[i], u = (t - c.at) / 420;
+      if(u < 0 || u > 1) continue;
+      k = Math.sin(Math.PI * u);
+      if(!c.flare){
+        c.flare = true;
+        b.stars.push({k:"tw", x:c.x + fxRnd(-3, 3), y:c.top + fxRnd(0, 8), t:0, life:420, s:fxRnd(9, 14), c:"#FFD75E", rot:0});
+        for(j = 0; j < 3; j++) b.dust.push({x:c.x + fxRnd(-c.w / 2, c.w / 2), y:c.y + fxRnd(-10, 10), vx:fxRnd(-0.6, 0.6), vy:fxRnd(-1.4, 0.2), life:1, dec:fxRnd(0.018, 0.03), r:fxRnd(1, 2.1), c:SPARK_COLS[j]});
+      }
+      ctx.save(); ctx.globalAlpha = k; ctx.font = c.font; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.shadowColor = "rgba(255,200,60,.95)"; ctx.shadowBlur = 16 * k;
+      ctx.fillStyle = b.dark ? "#FFE08A" : "#D99A0B";
+      ctx.fillText(c.ch, c.x, c.y + 1);
+      ctx.restore();
+    }
+    for(i = b.shots.length - 1; i >= 0; i--){   // 流星：亮的頭＋淡掉的尾巴，沿路掉星塵
+      p = b.shots[i]; p.t += ms;
+      if(p.t < 0) continue;
+      L = p.t / p.life; if(L >= 1.25){ b.shots.splice(i, 1); continue; }
+      var q2 = Math.min(1, L), hx = p.x0 + p.dx * q2, hy = p.y0 + p.dy * q2, d = Math.sqrt(p.dx * p.dx + p.dy * p.dy), ux = p.dx / d, uy = p.dy / d;
+      var fade = L > 1 ? 1 - (L - 1) / 0.25 : 1, tl = p.len * Math.min(1, L * 3);
+      g = ctx.createLinearGradient(hx, hy, hx - ux * tl, hy - uy * tl);
+      g.addColorStop(0, fxHexA("#FFE9A6", (0.95 * fade).toFixed(3))); g.addColorStop(1, fxHexA("#FFD75E", 0));
+      ctx.strokeStyle = g; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx - ux * tl, hy - uy * tl); ctx.stroke();
+      fxSparkStar(ctx, b, hx, hy, 11, p.t / 160, "#FFE08A", fade, true);
+      if(L < 1 && Math.random() < 0.7 * dt) b.dust.push({x:hx + fxRnd(-3, 3), y:hy + fxRnd(-3, 3), vx:fxRnd(-0.4, 0.4), vy:fxRnd(0, 0.6), life:1, dec:fxRnd(0.02, 0.035), r:fxRnd(0.9, 1.9), c:SPARK_COLS[Math.floor(fxRnd(0, 3))]});
+    }
+    for(i = b.stars.length - 1; i >= 0; i--){   // 星星：飛出去的那一圈、原地閃的
+      p = b.stars[i]; p.t += ms;
+      if(p.t < 0) continue;
+      L = p.t / p.life; if(L >= 1){ b.stars.splice(i, 1); continue; }
+      if(p.k === "fly"){
+        p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.pow(0.955, dt); p.vy *= Math.pow(0.955, dt);
+        k = (L < 0.15 ? L / 0.15 : 1 - (L - 0.15) / 0.85) * (0.72 + 0.28 * Math.sin(p.t / 55 + p.ph));   // 邊飛邊閃
+        fxSparkStar(ctx, b, p.x, p.y, p.s * (0.55 + 0.45 * k), p.rot + p.t / 500, p.c, Math.min(1, k * 1.5), true);
+        if(Math.random() < 0.35 * dt && L < 0.7) b.dust.push({x:p.x, y:p.y, vx:fxRnd(-0.3, 0.3), vy:fxRnd(-0.2, 0.5), life:1, dec:fxRnd(0.025, 0.04), r:fxRnd(0.8, 1.7), c:p.c});
+      }else{
+        k = Math.sin(Math.PI * L);
+        fxSparkStar(ctx, b, p.x, p.y, p.s * k, p.rot + (1 - k) * 0.5, p.c, Math.min(1, k * 1.6), p.s > 8);
+      }
+    }
+    for(i = b.dust.length - 1; i >= 0; i--){    // 星塵：小亮點慢慢往下掉
+      p = b.dust[i]; p.life -= p.dec * dt; if(p.life <= 0){ b.dust.splice(i, 1); continue; }
+      p.vy += 0.035 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      ctx.globalAlpha = p.life * (0.6 + 0.4 * Math.random()); ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill(); ctx.globalAlpha = 1;
+    }
+    if(t > 2100 && !b.stars.length && !b.dust.length && !b.shots.length) fxSpark = null;
   }
   function fxPlaneDraw(ctx, x, y, ang, t){   // 卡通小飛機，機頭朝右畫
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(1.9, 1.9);
@@ -2588,7 +2705,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(n) fxText(n, gain);
       fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
       fxSize();
-      fxBurn = null; fxPlane = null; fxBird = null; fxFlush = null;
+      fxBurn = null; fxPlane = null; fxBird = null; fxFlush = null; fxSpark = null;
       var pool = ["confetti", "sparkle", "spray", "rockets", "cannons", "check", "burn", "plane", "bird", "flush"];   // 不分模式，十一種共用（使用者 2026-12-09；之前簡單模式只放小的、困難模式只放大的）。fire（三朵煙火）使用者同一天說移除：不再挑到、清單也不列，程式留著
       if(el.card.animate) pool.push("shatter");   // 字卡碎成彩色碎片（瀏覽器沒有 element.animate 就不放它）
       kind = kind || pool[Math.floor(Math.random() * pool.length)];
@@ -2615,7 +2732,7 @@ header{display:flex;flex-direction:column;gap:14px}
         fxLater(function(){ fxBurst(fxW * 0.7, fxH * 0.3, em); }, 190);
         fxLater(function(){ fxBurst(fxW * 0.5, fxH * 0.52, em); }, 380);
       }else if(kind === "confetti") fxConfetti();
-      else if(kind === "sparkle") fxSparkles();
+      else if(kind === "sparkle") fxSparkStart();
       else if(kind === "spray"){         // 機關槍亂射：二十發散在整張字卡（簡單模式）
         var sp = [], si;
         for(si = 0; si < 20; si++) sp.push([fxW * fxRnd(0.06, 0.94), fxH * fxRnd(0.1, 0.9)]);
@@ -4046,7 +4163,7 @@ header{display:flex;flex-direction:column;gap:14px}
     document.addEventListener("pointerdown", stop, true);
     (function wait(){
       fxBackTimer = setTimeout(function(){
-        var busy = fxRaf || fxBurn || fxPlane || fxBird || fxFlush || document.querySelector(".shatter");
+        var busy = fxRaf || fxBurn || fxPlane || fxBird || fxFlush || fxSpark || document.querySelector(".shatter");
         if(Date.now() - t0 < 900 || (busy && Date.now() - t0 < 8000)){ wait(); return; }
         fxBackStop();
         fxBackTimer = setTimeout(function(){ showAcct(true); showFxDlg(true, top); }, 350);
