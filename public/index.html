@@ -787,7 +787,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="lvreset lvclose" id="acct-close" type="button">確定</button>
       </div>
     </dialog>
-    <!-- 所有特效（使用者 2026-12-09 指定）：帳號對話框「確定」左邊的「顯示所有特效」打開。十種連對特效一列一個（不分模式），
+    <!-- 所有特效（使用者 2026-12-09 指定）：帳號對話框「確定」左邊的「顯示所有特效」打開。九種連對特效一列一個（不分模式；fire 煙火使用者說移除），
          點一個就把對話框關掉、在現在這張字卡上試放一次（fxPlay 的 demo：不跳「連對 N 題」、不算分、不影響連對） -->
     <dialog class="lvstats rfdlg" id="fxdlg" aria-label="所有特效" tabindex="-1">
       <button class="lvx" id="fxdlg-x" type="button" title="關閉" aria-label="關閉">
@@ -795,7 +795,6 @@ header{display:flex;flex-direction:column;gap:14px}
       </button>
       <div class="rfsec"><div class="rfh fxdlg-h">所有特效</div></div>
       <div class="setrows" id="fxdlg-list">
-        <button class="setrow fxrow" type="button" data-k="fire"><span>煙火<small>三朵，留下閃爍的餘燼</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="confetti"><span>彩帶<small>從字卡上緣飄下來</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="sparkle"><span>星星閃光<small>單字周圍閃幾顆</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="spray"><span>機關槍亂射<small>二十個彈孔</small></span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
@@ -2326,7 +2325,7 @@ header{display:flex;flex-direction:column;gap:14px}
     fxTimers.push(id);
   }
   /* 放一次特效。n＝連對幾題了，字卡上緣會跳出「連對 n 題」（兩種模式都有）。
-     十種隨機一種，不分模式（使用者 2026-12-09 指定；之前簡單模式只放前四種小的，困難模式只放後面五種大的，字卡碎掉兩邊都有）：
+     九種隨機一種（fire 煙火 2026-12-09 使用者說移除，不再挑到，程式留著），不分模式（使用者 2026-12-09 指定；之前簡單模式只放前四種小的，困難模式只放後面五種大的，字卡碎掉兩邊都有）：
      fire 煙火（三朵雙圈、有閃爍的餘燼）、confetti 彩帶、sparkle 星星閃光、spray 機關槍亂射留下彈孔；
      原本困難模式的（使用者 2026-12-08 指定要更厲害）——
        rockets：九發分三波從字卡底部升空再炸開（內外兩圈、加亮），最後三朵金色的大煙火一起炸開；
@@ -2362,7 +2361,7 @@ header{display:flex;flex-direction:column;gap:14px}
       fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
       fxSize();
       fxBurn = null; fxPlane = null;
-      var pool = ["fire", "confetti", "sparkle", "spray", "rockets", "cannons", "check", "burn", "plane"];   // 不分模式，十種共用（使用者 2026-12-09；之前簡單模式只放前四種、困難模式只放後五種）
+      var pool = ["confetti", "sparkle", "spray", "rockets", "cannons", "check", "burn", "plane"];   // 不分模式，九種共用（使用者 2026-12-09；之前簡單模式只放小的、困難模式只放大的）。fire（三朵煙火）使用者同一天說移除：不再挑到、清單也不列，程式留著
       if(el.card.animate) pool.push("shatter");   // 字卡碎成彩色碎片（瀏覽器沒有 element.animate 就不放它）
       kind = kind || pool[Math.floor(Math.random() * pool.length)];
       var gold = {c:FX_GOLD, c2:fxTrail, dec:0.012, g:0.07};
