@@ -785,7 +785,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="lvreset lvclose" id="acct-close" type="button">確定</button>
       </div>
     </dialog>
-    <!-- 所有特效（使用者 2026-12-09 指定）：帳號對話框「確定」左邊的「顯示所有特效」打開。十種連對特效一列一個（不分模式；fire 煙火使用者說移除），
+    <!-- 所有特效（使用者 2026-12-09 指定）：帳號對話框「確定」左邊的「顯示所有特效」打開。十一種連對特效一列一個（不分模式；fire 煙火使用者說移除），
          點一個就先把對話框收起來、在現在這張字卡上試放一次（fxPlay 的 demo：不跳「連對 N 題」、不算分、不影響連對），放完自動回到這個清單 -->
     <dialog class="lvstats rfdlg" id="fxdlg" aria-label="所有特效" tabindex="-1">
       <button class="lvx" id="fxdlg-x" type="button" title="關閉" aria-label="關閉">
@@ -802,6 +802,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="setrow fxrow" type="button" data-k="burn"><span>噴火燒焦</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="plane"><span>飛機撞字</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="bird"><span>小鳥叼字</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
+        <button class="setrow fxrow" type="button" data-k="flush"><span>沖進馬桶</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
         <button class="setrow fxrow" type="button" data-k="shatter"><span>字卡碎片</span><span class="fxgo"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></button>
       </div>
       <div class="lvbtns">
@@ -1831,7 +1832,7 @@ header{display:flex;flex-direction:column;gap:14px}
     // 克漏字答對也停著，讓你看解析，按 > 再換題
     if(ok && !state.current.cloze) autoNext(state.mode === "mix" && qMode() === "zh" && peekMix() !== "zh");
   }
-  /* 答對後自動換題：停 1.2 秒（噴火燒焦、飛機撞字的特效在放時停 2.3 秒，小鳥叼字 2.7 秒）。
+  /* 答對後自動換題：停 1.2 秒（噴火燒焦、飛機撞字的特效在放時停 2.3 秒，小鳥叼字 2.7 秒，沖進馬桶 1.9 秒）。
      混合模式裡，中→英答對時會唸這個字；下一題如果一出來就要唸（英→中、聽音），兩個發音會擠在一起（使用者 2026-12-08 反映）。
      這種情況（pause）等這個字唸完、再停 NEXT_GAP 秒才換題；其他情況照舊。自己按 > 換題的不受影響，一按就換。 */
   var NEXT_GAP = 0.7;
@@ -1841,7 +1842,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var wait = pause && actx && actx.state === "running" ? lastEnd + NEXT_GAP - actx.currentTime : 0;
       if(wait > 0.05) quizTimer = setTimeout(nextCard, Math.min(wait, 3) * 1000);
       else nextCard();
-    }, fxBird ? 2700 : fxBurn || fxPlane ? 2300 : 1200);   // 噴火燒焦、飛機撞字、小鳥叼字的特效在放：多停一下，讓人看完
+    }, fxBird ? 2700 : fxBurn || fxPlane ? 2300 : fxFlush ? 1900 : 1200);   // 噴火燒焦、飛機撞字、小鳥叼字的特效在放：多停一下，讓人看完
   }
 
   /* 剛答錯的字隔 N 題（複習頻率的對話框選 5／10／20／30）再出一次；那次答對，再隔 2N 題出一次；再答對就交給 FSRS 照天數排。
@@ -2028,6 +2029,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(fxBurn) fxBurnStep(ctx);
     if(fxPlane) fxPlaneStep(ctx);
     if(fxBird) fxBirdStep(ctx);
+    if(fxFlush) fxFlushStep(ctx);
     if(fxGlow) ctx.globalCompositeOperation = "lighter";   // 加亮：火花重疊的地方會更亮（困難模式的升空大煙火）
     for(var i = fxParts.length - 1; i >= 0; i--){
       var p = fxParts[i];
@@ -2082,7 +2084,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(p.life <= 0 || p.y > fxH + 30) fxParts.splice(i, 1);
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
-    if(fxParts.length || fxTimers.length || fxBurn || fxPlane || fxBird) fxRaf = requestAnimationFrame(fxFrame);
+    if(fxParts.length || fxTimers.length || fxBurn || fxPlane || fxBird || fxFlush) fxRaf = requestAnimationFrame(fxFrame);
     else{ fxRaf = 0; ctx.clearRect(0, 0, fxW, fxH); fxCorner(); }
   }
   /* 噴火燒焦（困難模式，使用者 2026-12-09 加的）：一道火焰從字卡左下角外面噴進來，由左往右掃過單字，
@@ -2211,10 +2213,11 @@ header{display:flex;flex-direction:column;gap:14px}
      跟噴火一樣，放的時候答對後晚一點才換題、粒子照實際經過的時間動。fxPlane 有值時 fxFrame 每一格呼叫 fxPlaneStep */
   var fxPlane = null, PLANE_FLY = 1150;
   function fxPlaneStart(){ fxPlane = {t0:performance.now(), last:performance.now(), parts:[], letters:[], boom:false, el:null, w:state.current && state.current.w}; }
-  function fxGoneSync(w){                // 換了字（或沒有字）：把飛機、小鳥藏起來的字（和音標）放回來，還在放就停掉
+  function fxGoneSync(w){                // 換了字（或沒有字）：把飛機、小鳥、馬桶藏起來的字（和音標）放回來，還在放就停掉
     if(fxPlane && fxPlane.w !== w) fxPlane = null;
     if(fxBird && fxBird.w !== w) fxBird = null;
-    if(!fxPlane && !fxBird) [el.word, el.zh, el.cq, el.ipa].forEach(function(n){ if(n.style.visibility) n.style.visibility = ""; });
+    if(fxFlush && fxFlush.w !== w) fxFlush = null;
+    if(!fxPlane && !fxBird && !fxFlush) [el.word, el.zh, el.cq, el.ipa].forEach(function(n){ if(n.style.visibility) n.style.visibility = ""; });
   }
   function fxPlaneDraw(ctx, x, y, ang, t){   // 卡通小飛機，機頭朝右畫
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(1.9, 1.9);
@@ -2424,12 +2427,121 @@ header{display:flex;flex-direction:column;gap:14px}
     ctx.globalAlpha = 1;
     if(t > BIRD_IN + BIRD_HOLD + BIRD_OUT && !b.feathers.length){ fxBird = null; if(b.demo) fxGoneSync(b.w); }   // 放完：字留著不見，等換字時放回來（試放的馬上放回來）
   }
+  /* 沖進馬桶（使用者 2026-12-09 加的）：一個馬桶直接出現在字卡下緣中間，把手一壓，單字和音標的字母馬上被吸過去——
+     一開始慢、越來越快，越靠近越被拉長，一口氣吸進排水孔；旁邊的水只短短捲一下，最後噴一片水花，馬桶淡掉。
+     整段固定約 1.4 秒，字長字短都一樣（使用者指定：漩渦不要久，字要像被吸進去）。
+     第一格就用 Range 量出每個字元的位置、把原本的字和音標藏起來，改在 canvas 上畫（所以字會在馬桶前面）；
+     字留著不見到換下一張（fxGoneSync）。放的時候答對後停 1.9 秒才換題。fxFlush 有值時 fxFrame 每一格呼叫 fxFlushStep */
+  var fxFlush = null, FLUSH_UP = 180, FLUSH_SUCK = 520, FLUSH_SPREAD = 300, FLUSH_DOWN = 200;   // 出現後多久開始沖、一個字吸進去要多久、第一個到最後一個字隔多久、最後淡掉（毫秒）
+  function fxFlushStart(){ fxFlush = {t0:performance.now(), last:performance.now(), el:null, chars:[], drops:[], water:[], big:false, w:state.current && state.current.w}; }
+  function fxRRect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  // 馬桶（正面）：(bx, by)＝馬桶口的位置。spin＝水轉到哪裡，level＝水還剩多少（1 滿、0 沖光），press＝把手壓下去多少
+  function fxToilet(ctx, bx, by, spin, level, press){
+    var line = "#A9A396", body = "#F4F1EA", i;
+    ctx.lineWidth = 1.5; ctx.strokeStyle = line; ctx.lineJoin = "round";
+    ctx.fillStyle = "#DDD8CB"; fxRRect(ctx, bx - 36, by - 64, 72, 50, 6); ctx.fill(); ctx.stroke();   // 水箱
+    ctx.fillStyle = body; fxRRect(ctx, bx - 40, by - 71, 80, 11, 4); ctx.fill(); ctx.stroke();        // 水箱蓋
+    ctx.save(); ctx.translate(bx - 24, by - 50); ctx.rotate(press * 0.7);                              // 把手
+    ctx.strokeStyle = "#8E9AA8"; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(13, 0); ctx.stroke();
+    ctx.fillStyle = "#8E9AA8"; ctx.beginPath(); ctx.arc(0, 0, 3, 0, 6.3); ctx.fill(); ctx.restore();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = line; ctx.fillStyle = body;                                 // 馬桶身
+    ctx.beginPath(); ctx.moveTo(bx - 48, by); ctx.bezierCurveTo(bx - 48, by + 30, bx - 30, by + 40, bx - 24, by + 48);
+    ctx.lineTo(bx + 24, by + 48); ctx.bezierCurveTo(bx + 30, by + 40, bx + 48, by + 30, bx + 48, by); ctx.closePath(); ctx.fill(); ctx.stroke();
+    fxRRect(ctx, bx - 28, by + 46, 56, 11, 4); ctx.fill(); ctx.stroke();                               // 底座
+    ctx.fillStyle = "#FBF9F4"; ctx.beginPath(); ctx.ellipse(bx, by, 50, 14, 0, 0, 6.3); ctx.fill(); ctx.stroke();   // 馬桶口的邊
+    ctx.fillStyle = "#C9C3B4"; ctx.beginPath(); ctx.ellipse(bx, by + 1, 39, 9.5, 0, 0, 6.3); ctx.fill();            // 裡面
+    if(level > 0.02){                    // 水：越沖越少，上面幾道白色的水紋跟著轉
+      var k = 0.25 + 0.75 * level;
+      ctx.fillStyle = "#6FB1E6"; ctx.beginPath(); ctx.ellipse(bx, by + 2, 37 * k, 8.5 * k, 0, 0, 6.3); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.8)"; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+      for(i = 0; i < 5; i++){ ctx.beginPath(); ctx.ellipse(bx, by + 2, (32 - 6 * i) * k, (7.2 - 1.4 * i) * k, 0, spin + i * 1.3, spin + i * 1.3 + 1.9); ctx.stroke(); }
+    }
+    ctx.fillStyle = "#3A4252"; ctx.beginPath(); ctx.ellipse(bx, by + 2, 5, 1.8, 0, 0, 6.3); ctx.fill();   // 排水孔
+  }
+  function fxFlushTake(b){               // 量每個字元的位置，把字（和音標）藏起來；離馬桶口近的（中間的字）先被吸走
+    var r = el.card.getBoundingClientRect(), rg = document.createRange(), i, top = null;
+    var els = [b.el]; if(b.el === el.word && !el.ipa.hidden) els.push(el.ipa);
+    els.forEach(function(node0, ni){
+      var walk = document.createTreeWalker(node0, NodeFilter.SHOW_TEXT, null, false), node;
+      while((node = walk.nextNode())){
+        var pcs = getComputedStyle(node.parentNode), txt = node.nodeValue;
+        for(i = 0; i < txt.length; i++){
+          if(/\s/.test(txt.charAt(i))) continue;
+          rg.setStart(node, i); rg.setEnd(node, i + 1);
+          var q = rg.getBoundingClientRect();
+          if(!q.width) continue;
+          b.chars.push({ch:txt.charAt(i), sx:q.left - r.left + q.width / 2, sy:q.top - r.top + q.height / 2, late:ni ? 30 : 0, turn:fxRnd(0.7, 1) * Math.PI,
+            font:pcs.fontStyle + " " + pcs.fontWeight + " " + pcs.fontSize + " " + pcs.fontFamily, c:pcs.color});
+        }
+      }
+      node0.style.visibility = "hidden";
+    });
+    var n = b.chars.length;
+    b.chars.map(function(c, j){ return [Math.abs(c.sx - b.bx) + c.late, j]; }).sort(function(x, y){ return x[0] - y[0]; })
+      .forEach(function(pr, k){ b.chars[pr[1]].delay = k * FLUSH_SPREAD / Math.max(1, n - 1); });
+  }
+  function fxFlushStep(ctx){
+    var b = fxFlush, now = performance.now(), i, p;
+    if(!b.el){                           // 第一格才量：這時字卡已經照作答結果畫好
+      b.el = fxTarget();
+      if(!b.el){ fxFlush = null; return; }
+      b.bx = fxW / 2; b.by0 = fxH - 46;  // 馬桶口：字卡下緣中間
+      b.t0 = b.last = now;
+      fxFlushTake(b);
+    }
+    var t = now - b.t0, dt = Math.min(3, Math.max(0.25, (now - b.last) / 16.667)); b.last = now;
+    var bx = b.bx, endSuck = FLUSH_UP + FLUSH_SPREAD + FLUSH_SUCK, endAll = endSuck + 150 + FLUSH_DOWN;
+    var on = t > FLUSH_UP && t < endSuck;                 // 沖水中：整個馬桶微微震動
+    var alpha = Math.min(1, t / 110) * (t > endSuck + 150 ? Math.max(0, 1 - (t - endSuck - 150) / FLUSH_DOWN) : 1);
+    var by = b.by0 + (on ? fxRnd(-1.2, 1.2) : 0);
+    var level = t < FLUSH_UP ? 1 : t < endSuck ? 1 - 0.85 * (t - FLUSH_UP) / (endSuck - FLUSH_UP) : Math.min(1, 0.15 + (t - endSuck) / 300);
+    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(on ? fxRnd(-1.2, 1.2) : 0, 0);
+    fxToilet(ctx, bx, by, t / (on ? 38 : 600), level, t > FLUSH_UP - 160 && t < FLUSH_UP + 260 ? Math.sin((t - FLUSH_UP + 160) / 420 * Math.PI) : 0);
+    ctx.restore();
+    if(on && t < endSuck - FLUSH_SUCK * 0.45){            // 一道一道的水從四周被吸進馬桶口，只捲一下
+      for(i = 0; i < 6 * dt; i++) b.water.push({r0:(Math.random() < 0.5 ? -1 : 1) * fxRnd(50, Math.min(fxW * 0.46, 190)), h0:fxRnd(30, Math.max(40, b.by0 - 30)), u:0, sp:fxRnd(0.04, 0.06), turn:fxRnd(1.1, 1.8) * Math.PI, w:fxRnd(1.4, 3), c:Math.random() < 0.3 ? "210,235,255" : "111,177,230"});
+      if(Math.random() < 0.7 * dt) b.drops.push({x:bx + fxRnd(-30, 30), y:by, vx:fxRnd(-2.2, 2.2), vy:fxRnd(-6, -3), life:1, r:fxRnd(1.5, 3)});
+    }
+    var wpos = function(p, u){ var e = u * u, k = 1 - e, a = e * p.turn; return [bx + p.r0 * k * Math.cos(a), by + 2 - p.h0 * Math.pow(k, 1.6) + Math.abs(p.r0) * k * Math.sin(a) * 0.22]; };
+    ctx.lineCap = "round";
+    for(i = b.water.length - 1; i >= 0; i--){
+      p = b.water[i];
+      var u0 = p.u; p.u += p.sp * dt;
+      if(p.u >= 1){ b.water.splice(i, 1); continue; }
+      var w0 = wpos(p, Math.max(0, u0 - 0.05)), w1 = wpos(p, u0), w2 = wpos(p, p.u);
+      ctx.strokeStyle = "rgba(" + p.c + "," + (Math.min(1, p.u * 5) * (1 - p.u * 0.5) * 0.75).toFixed(2) + ")"; ctx.lineWidth = p.w * (1 - p.u * 0.6);
+      ctx.beginPath(); ctx.moveTo(w0[0], w0[1]); ctx.quadraticCurveTo(w1[0], w1[1], w2[0], w2[1]); ctx.stroke();
+    }
+    if(t > endSuck && !b.big){           // 最後一口吸進去：噴一大片水花
+      b.big = true;
+      for(i = 0; i < 26; i++) b.drops.push({x:bx + fxRnd(-24, 24), y:by, vx:fxRnd(-3.4, 3.4), vy:fxRnd(-9, -4), life:1, r:fxRnd(1.5, 3.4)});
+    }
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for(i = 0; i < b.chars.length; i++){ // 字被吸過去：一開始慢、越來越快，越靠近越小、越被拉長
+      p = b.chars[i];
+      var u = Math.min(1, Math.max(0, (t - FLUSH_UP - p.delay) / FLUSH_SUCK));
+      if(u >= 1){ if(!p.gone){ p.gone = true; for(var j = 0; j < 4; j++) b.drops.push({x:bx + fxRnd(-10, 10), y:by, vx:fxRnd(-2, 2), vy:fxRnd(-6.5, -3), life:1, r:fxRnd(1.5, 2.8)}); } continue; }
+      var e = Math.pow(u, 2.6), k = 1 - e, r0 = p.sx - bx, a = e * p.turn, sc = 1 - 0.85 * e;
+      ctx.save(); ctx.translate(bx + r0 * k * Math.cos(a), by + 2 - (by + 2 - p.sy) * k + Math.abs(r0) * k * Math.sin(a) * 0.12);
+      ctx.rotate(e * p.turn * (r0 < 0 ? -0.5 : 0.5)); ctx.scale(sc * (1 - 0.35 * e), sc * (1 + 1.1 * e));
+      ctx.globalAlpha = u > 0.9 ? (1 - u) * 10 : 1; ctx.font = p.font; ctx.fillStyle = p.c; ctx.fillText(p.ch, 0, 0);
+      ctx.restore();
+    }
+    for(i = b.drops.length - 1; i >= 0; i--){   // 濺起來的水珠
+      p = b.drops[i];
+      p.vy += 0.3 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= 0.035 * dt;
+      if(p.life <= 0){ b.drops.splice(i, 1); continue; }
+      ctx.globalAlpha = p.life; ctx.fillStyle = "#6FB1E6"; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if(t > endAll && !b.drops.length && !b.water.length){ fxFlush = null; if(b.demo) fxGoneSync(b.w); }   // 放完：字留著不見，等換字時放回來（試放的馬上放回來）
+  }
   function fxLater(fn, ms){
     var id = setTimeout(function(){ fxTimers.splice(fxTimers.indexOf(id), 1); fn(); }, ms);
     fxTimers.push(id);
   }
   /* 放一次特效。n＝連對幾題了，字卡上緣會跳出「連對 n 題」（兩種模式都有）。
-     十種隨機一種（fire 煙火 2026-12-09 使用者說移除，不再挑到，程式留著），不分模式（使用者 2026-12-09 指定；之前簡單模式只放前四種小的，困難模式只放後面五種大的，字卡碎掉兩邊都有）：
+     十一種隨機一種（fire 煙火 2026-12-09 使用者說移除，不再挑到，程式留著），不分模式（使用者 2026-12-09 指定；之前簡單模式只放前四種小的，困難模式只放後面五種大的，字卡碎掉兩邊都有）：
      fire 煙火（三朵雙圈、有閃爍的餘燼）、confetti 彩帶、sparkle 星星閃光、spray 機關槍亂射留下彈孔；
      原本困難模式的（使用者 2026-12-08 指定要更厲害）——
        rockets：九發分三波從字卡底部升空再炸開（內外兩圈、加亮），最後三朵金色的大煙火一起炸開；
@@ -2437,7 +2549,8 @@ header{display:flex;flex-direction:column;gap:14px}
        check：機關槍在字卡上掃出一個勾形的彈孔；
        burn：噴火把單字燒焦（2026-12-09 加的，見 fxBurnStart）；
        plane：飛機撞上單字爆炸，字母被炸飛（2026-12-09 加的，見 fxPlaneStart）；
-       bird：小鳥飛進來把單字和音標叼走（2026-12-09 加的，見 fxBirdStart）。
+       bird：小鳥飛進來把單字和音標叼走（2026-12-09 加的，見 fxBirdStart）；
+       flush：馬桶把單字和音標吸進去沖掉（2026-12-09 加的，見 fxFlushStart）。
      shatter：字卡碎成彩色碎片（見下面 fxShatterStart）。
      demo＝在「所有特效」對話框裡試放：n 給 0（不跳「連對 N 題」），字卡碎掉不等換字卡馬上放，噴火、飛機放完把字還原。
      kind 不給就照模式隨機挑。
@@ -2465,8 +2578,8 @@ header{display:flex;flex-direction:column;gap:14px}
       if(n) fxText(n, gain);
       fxTimers.forEach(clearTimeout); fxTimers = []; fxParts = [];
       fxSize();
-      fxBurn = null; fxPlane = null; fxBird = null;
-      var pool = ["confetti", "sparkle", "spray", "rockets", "cannons", "check", "burn", "plane", "bird"];   // 不分模式，十種共用（使用者 2026-12-09；之前簡單模式只放小的、困難模式只放大的）。fire（三朵煙火）使用者同一天說移除：不再挑到、清單也不列，程式留著
+      fxBurn = null; fxPlane = null; fxBird = null; fxFlush = null;
+      var pool = ["confetti", "sparkle", "spray", "rockets", "cannons", "check", "burn", "plane", "bird", "flush"];   // 不分模式，十一種共用（使用者 2026-12-09；之前簡單模式只放小的、困難模式只放大的）。fire（三朵煙火）使用者同一天說移除：不再挑到、清單也不列，程式留著
       if(el.card.animate) pool.push("shatter");   // 字卡碎成彩色碎片（瀏覽器沒有 element.animate 就不放它）
       kind = kind || pool[Math.floor(Math.random() * pool.length)];
       var gold = {c:FX_GOLD, c2:fxTrail, dec:0.012, g:0.07};
@@ -2497,6 +2610,7 @@ header{display:flex;flex-direction:column;gap:14px}
       else if(kind === "burn"){ fxBurnStart(); fxBurn.demo = !!demo; }      // demo（「所有特效」裡試放）：放完把字還原，不等換字
       else if(kind === "plane"){ fxPlaneStart(); fxPlane.demo = !!demo; }
       else if(kind === "bird"){ fxBirdStart(); fxBird.demo = !!demo; }
+      else if(kind === "flush"){ fxFlushStart(); fxFlush.demo = !!demo; }
       else if(kind === "rockets"){       // 九發分三波升空（每朵內外兩圈、線條粗一點），最後三朵金色的一起炸開（使用者 2026-12-08 選的加強版）
         var big = {n:58, sp:1.45, two:true, thick:1.25};
         [[[0.16, 0.32], [0.5, 0.2], [0.84, 0.3]], [[0.3, 0.52], [0.7, 0.5], [0.5, 0.38]], [[0.2, 0.24], [0.8, 0.22], [0.5, 0.56]]].forEach(function(wave, wi){
@@ -3914,7 +4028,7 @@ header{display:flex;flex-direction:column;gap:14px}
     document.addEventListener("pointerdown", stop, true);
     (function wait(){
       fxBackTimer = setTimeout(function(){
-        var busy = fxRaf || fxBurn || fxPlane || fxBird || document.querySelector(".shatter");
+        var busy = fxRaf || fxBurn || fxPlane || fxBird || fxFlush || document.querySelector(".shatter");
         if(Date.now() - t0 < 900 || (busy && Date.now() - t0 < 8000)){ wait(); return; }
         fxBackStop();
         fxBackTimer = setTimeout(function(){ showAcct(true); showFxDlg(true, top); }, 350);
