@@ -1827,7 +1827,7 @@ header{display:flex;flex-direction:column;gap:14px}
     return prev[b.length];
   }
 
-  // 選了一個：對的變綠、錯的變紅，記進熟練度；答對自動下一題，答錯等按字卡右邊的 >
+  // 選了一個：對的變綠、錯的變紅，記進熟練度；答對答錯都等按字卡右邊的 > 才換下一張
   function pick(c){
     if(!state.current || state.revealed) return;
     closePrefs();                                  // 用鍵盤 1–4 作答也收起設定
@@ -1841,8 +1841,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.current.cloze){}
     else if(qMode() === "zh") speak(state.current.w);
     else if(!ok) speak(state.current.w, true);
-    // 克漏字答對也停著，讓你看解析，按 > 再換題
-    if(ok && !state.current.cloze) autoNext(state.mode === "mix" && qMode() === "zh" && peekMix() !== "zh");
+    // 答對、答錯都停著，按字卡右邊的 > 再換下一張（使用者 2026-12-09 要的：答完要看字根拆解。之前答對會自動換題，autoNext 留著沒在用）
   }
   /* 答對後自動換題：停 1.2 秒（噴火燒焦、飛機撞字的特效在放時停 2.3 秒，小鳥叼字 2.7 秒，沖進馬桶 1.9 秒）。
      混合模式裡，中→英答對時會唸這個字；下一題如果一出來就要唸（英→中、聽音），兩個發音會擠在一起（使用者 2026-12-08 反映）。
