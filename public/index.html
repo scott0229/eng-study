@@ -2240,21 +2240,25 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   function fxPlaneBoom(b){               // 撞上：量每個字元的位置、把字藏起來，放火球、碎片、煙
     var r = el.card.getBoundingClientRect(), i, a, v;
-    var walk = document.createTreeWalker(b.el, NodeFilter.SHOW_TEXT, null, false), node, rg = document.createRange();
-    while((node = walk.nextNode())){
-      var pcs = getComputedStyle(node.parentNode), txt = node.nodeValue;
-      for(i = 0; i < txt.length; i++){
-        if(/\s/.test(txt.charAt(i))) continue;
-        rg.setStart(node, i); rg.setEnd(node, i + 1);
-        var q = rg.getBoundingClientRect();
-        if(!q.width) continue;
-        var cx = q.left - r.left + q.width / 2, cy = q.top - r.top + q.height / 2;
-        var dx = cx - b.hit.x, dy = cy - b.hit.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = 2.5 + 9 / (d / 45 + 1);   // 照離爆炸點的方向炸飛，近的飛得比較快
-        b.letters.push({ch:txt.charAt(i), x:cx, y:cy, vx:dx / d * f * fxRnd(0.7, 1.1), vy:dy / d * f * 0.4 - fxRnd(3, 5.5), rot:0, vr:fxRnd(-0.16, 0.16),
-          font:pcs.fontStyle + " " + pcs.fontWeight + " " + pcs.fontSize + " " + pcs.fontFamily, c:pcs.color});
+    var rg = document.createRange();
+    var els = [b.el]; if(b.el === el.word && !el.ipa.hidden) els.push(el.ipa);   // 音標也一起炸飛
+    els.forEach(function(node0){
+      var walk = document.createTreeWalker(node0, NodeFilter.SHOW_TEXT, null, false), node;
+      while((node = walk.nextNode())){
+        var pcs = getComputedStyle(node.parentNode), txt = node.nodeValue;
+        for(i = 0; i < txt.length; i++){
+          if(/\s/.test(txt.charAt(i))) continue;
+          rg.setStart(node, i); rg.setEnd(node, i + 1);
+          var q = rg.getBoundingClientRect();
+          if(!q.width) continue;
+          var cx = q.left - r.left + q.width / 2, cy = q.top - r.top + q.height / 2;
+          var dx = cx - b.hit.x, dy = cy - b.hit.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = 2.5 + 9 / (d / 45 + 1);   // 照離爆炸點的方向炸飛，近的飛得比較快
+          b.letters.push({ch:txt.charAt(i), x:cx, y:cy, vx:dx / d * f * fxRnd(0.7, 1.1), vy:dy / d * f * 0.4 - fxRnd(3, 5.5), rot:0, vr:fxRnd(-0.16, 0.16),
+            font:pcs.fontStyle + " " + pcs.fontWeight + " " + pcs.fontSize + " " + pcs.fontFamily, c:pcs.color});
+        }
       }
-    }
-    b.el.style.visibility = "hidden";
+      node0.style.visibility = "hidden";
+    });
     b.boom = true;
     b.parts.push({k:"flash", life:1, dec:0.09}); b.parts.push({k:"ring", r:6, life:1, dec:0.04});
     for(i = 0; i < 70; i++){ a = fxRnd(0, 6.3); v = fxRnd(1, 6.5); b.parts.push({k:"f", x:b.hit.x, y:b.hit.y, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 1, life:1, dec:fxRnd(0.025, 0.045), r0:fxRnd(4, 9)}); }
