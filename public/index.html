@@ -2544,8 +2544,8 @@ header{display:flex;flex-direction:column;gap:14px}
       fxFlatClear();
       var cr = el.card.getBoundingClientRect(), list = fxWithIpa(tg);
       b.els = list.map(function(n){ var r = n.getBoundingClientRect(); return {el:n, cx:r.left - cr.left + r.width / 2, bottom:r.bottom - cr.top, sy:n === el.ipa ? 0.2 : 0.11, drop:0}; });
-      b.gy = b.els[b.els.length - 1].bottom;   // 地面：最下面那一行的底
-      b.els.forEach(function(o, k){ if(k < b.els.length - 1) o.drop = b.gy - o.bottom - 7; });   // 單字被踩到貼在音標上面
+      b.gy = Math.min(fxH - 8, Math.max(b.els[b.els.length - 1].bottom, 126));   // 地面：最下面那一行的底；但至少離字卡上緣 126px，小象（高約 110px，使用者說再小一點點所以是 0.7 倍）才不會被字卡上緣截掉（使用者 2026-12-09 回報）
+      b.els.forEach(function(o, k){ o.drop = b.gy - o.bottom - (k < b.els.length - 1 ? 7 : 0); });   // 字被踩到地面上，單字貼在音標上面
       fxChars(list, function(c, ni){ c.o = b.els[ni]; c.t = -1; b.chars.push(c); });
       list.forEach(function(n){ n.style.visibility = "hidden"; });
       b.t0 = b.last = now;
@@ -2554,7 +2554,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var q = Math.min(1, t / ELEPH_WALK), x = fxW + 120 - (fxW + 240) * q, ph = t / ELEPH_STRIDE, gy = b.gy;
     for(i = 0; i < b.chars.length; i++){ // 字母：最前面那隻腳一到就在 60 毫秒內扁掉。壓法跟最後套在整個字上的 transform 一樣（對那一行的底、左右對中間）
       var c = b.chars[i], o = c.o;
-      if(c.t < 0 && x - 50 <= c.x) c.t = t;
+      if(c.t < 0 && x - 44 <= c.x) c.t = t;
       var e = c.t < 0 ? 0 : Math.min(1, (t - c.t) / 60), kx = 1 + 0.16 * e, ky = 1 - (1 - o.sy) * e;
       ctx.save(); ctx.translate(o.cx + (c.x - o.cx) * kx, o.bottom + o.drop * e - (o.bottom - c.bottom) * ky); ctx.scale(kx, ky);
       ctx.font = c.font; ctx.fillStyle = c.c; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(c.ch, 0, -c.h / 2);
@@ -2563,15 +2563,15 @@ header{display:flex;flex-direction:column;gap:14px}
     var st = Math.floor(ph / Math.PI);   // 每踏一步噴一次灰塵（前腳、後腳各一處）
     if(st !== b.step && t < ELEPH_WALK){
       b.step = st;
-      [x - 34, x + 36].forEach(function(fx0){
+      [x - 30, x + 32].forEach(function(fx0){
         if(fx0 < -10 || fx0 > fxW + 10) return;
         for(j = 0; j < 7; j++){ s = j % 2 ? 1 : -1; b.parts.push({k:"s", x:fx0 + s * fxRnd(4, 18), y:gy - fxRnd(0, 6), vx:s * fxRnd(0.6, 2.6), vy:fxRnd(-1.2, -0.2), life:1, dec:fxRnd(0.018, 0.03), r:fxRnd(5, 10)}); }
         for(j = 0; j < 4; j++){ a = fxRnd(-Math.PI, 0); b.parts.push({k:"d", x:fx0 + fxRnd(-14, 14), y:gy - 2, vx:Math.cos(a) * fxRnd(1, 4), vy:Math.sin(a) * fxRnd(2, 5), life:1, dec:fxRnd(0.025, 0.04), r:fxRnd(1, 2.2)}); }
       });
     }
     if(t < ELEPH_WALK){
-      ctx.fillStyle = "rgba(0,0,0,.13)"; ctx.beginPath(); ctx.ellipse(x - 6, gy - 1, 76, 6, 0, 0, 6.3); ctx.fill();   // 影子
-      fxElephDraw(ctx, x, gy - Math.abs(Math.sin(ph)) * 3, -0.8, 0.8, ph);   // 水平翻過來：頭朝左
+      ctx.fillStyle = "rgba(0,0,0,.13)"; ctx.beginPath(); ctx.ellipse(x - 5, gy - 1, 66, 5.5, 0, 0, 6.3); ctx.fill();   // 影子
+      fxElephDraw(ctx, x, gy - Math.abs(Math.sin(ph)) * 3, -0.7, 0.7, ph);   // 水平翻過來：頭朝左
     }
     for(i = b.parts.length - 1; i >= 0; i--){
       p = b.parts[i]; p.life -= p.dec * dt; if(p.life <= 0){ b.parts.splice(i, 1); continue; }
