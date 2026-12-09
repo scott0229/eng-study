@@ -1046,7 +1046,7 @@ header{display:flex;flex-direction:column;gap:14px}
     [["a1",1],["a2",2],["b1",3],["b2",4],["c1",5],["c2",5]].forEach(function(p){
       LISTS[p[0]].forEach(function(a){ if(!STARS[a[0]]){ STARS[a[0]] = p[1]; LEVEL[a[0]] = p[0]; } });
     });
-    LISTS.xphr.forEach(function(a){ if(!LEVEL[a[0]]) LEVEL[a[0]] = "xphr"; });   // 多益片語：沒有 CEFR 等級，各等級正確率自己算一列
+    LISTS.xphr.forEach(function(a){ if(!LEVEL[a[0]]) LEVEL[a[0]] = "xphr"; if(a[5] && !STARS[a[0]]) STARS[a[0]] = a[5]; });   // 片語的星等是估的，放在第六格   // 多益片語：沒有 CEFR 等級，各等級正確率自己算一列
   }
   var STARS = {};                 // 單字 -> 1～5
   var LEVEL = {};                 // 單字 -> a1～c2（各等級正確率用）

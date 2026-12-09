@@ -23,6 +23,9 @@ for name in ("ngsl", "tsl", "bsl", "nawl", "a1", "a2", "b1", "b2", "c1", "c2", "
     src = "data/toeic_phrases.txt" if name == "xphr" else f"data/cefr_{name}.txt" if name[0] in "abc" and len(name) == 2 else f"data/{name}.txt"
     words = [w for w in (ROOT / src).read_text(encoding="utf-8").splitlines() if w]
     out[name] = [gloss[w] for w in words if w in gloss]
+    if name == "xphr":   # 片語的難度星等（1～5，AI 估的，沒有官方等級）：放在第六格
+        stars = dict(l.rsplit("|", 1) for l in (ROOT / "data/toeic_phrase_stars.txt").read_text(encoding="utf-8").splitlines() if l)
+        out[name] = [e + [int(stars[e[0]])] for e in out[name]]
     missing += [w for w in words if w not in gloss]
     print(name, len(out[name]), "/", len(words))
 

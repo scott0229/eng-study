@@ -1,0 +1,617 @@
+fill out|2
+fill in for|4
+set up|2
+call off|3
+look into|3
+turn down|3
+turn in|2
+hand in|2
+hand out|2
+pick up|1
+drop off|2
+put off|3
+carry out|3
+come up with|3
+deal with|2
+figure out|3
+find out|2
+go over|3
+go through|3
+hold on|2
+hang up|2
+keep up with|3
+lay off|4
+log in|2
+look forward to|2
+look over|3
+look up|2
+make up for|3
+pay off|3
+point out|3
+put together|3
+run out of|3
+sign up for|2
+sort out|3
+take over|3
+take off|2
+take on|3
+take part in|2
+take place|2
+take advantage of|3
+take care of|2
+take effect|4
+take into account|4
+take inventory|4
+take measures|4
+take notes|2
+take turns|2
+try on|2
+try out|3
+turn on|1
+turn off|1
+turn out|3
+use up|3
+work on|2
+work out|3
+wrap up|4
+write down|2
+back up|3
+break down|3
+bring up|3
+bring about|4
+call back|2
+call for|4
+catch up on|4
+check in|2
+check out|2
+clean up|2
+close down|3
+come across|3
+come up|3
+count on|3
+cut back on|4
+cut down on|3
+draw up|4
+dress up|2
+drop by|3
+end up|3
+get along with|3
+get back to|3
+get in touch with|3
+get rid of|3
+give up|2
+give away|3
+give out|3
+go ahead|2
+go on|2
+hold up|3
+keep track of|4
+keep in mind|3
+keep in touch|2
+leave out|3
+let down|3
+line up|3
+live up to|4
+make sure|2
+make up|3
+move on|3
+pass out|3
+pass on|3
+pay back|2
+phase out|5
+plug in|3
+print out|2
+pull over|4
+put away|2
+put in|3
+put on|1
+put up with|3
+rule out|4
+run into|3
+sell out|3
+set aside|4
+set off|3
+show up|3
+shut down|3
+sign in|2
+speak up|3
+stand out|3
+stand for|3
+stay up|2
+step down|4
+stop by|3
+throw away|2
+wait on|4
+in advance|3
+in charge of|3
+in accordance with|5
+in addition to|3
+in case of|3
+in compliance with|5
+in favor of|4
+in honor of|4
+in light of|5
+in order to|2
+in person|3
+in place of|3
+in response to|4
+in spite of|3
+in stock|3
+out of stock|3
+in terms of|4
+in the event of|4
+in the meantime|3
+in time|2
+on time|1
+in writing|3
+in bulk|4
+in detail|3
+in effect|4
+in demand|4
+in need of|3
+in progress|3
+in the long run|4
+on behalf of|4
+on account of|4
+on average|3
+on board|3
+on business|2
+on duty|3
+on hold|3
+on sale|2
+on schedule|3
+behind schedule|3
+ahead of schedule|3
+on short notice|4
+on the spot|4
+on the whole|4
+at all times|3
+at least|2
+at no cost|3
+at the latest|3
+at your convenience|4
+at your earliest convenience|4
+as a result|3
+as a result of|3
+as of|4
+as soon as possible|2
+as well as|2
+as long as|3
+as usual|2
+by means of|4
+by the end of|2
+by mistake|2
+due to|3
+prior to|4
+regardless of|4
+thanks to|2
+up to|2
+along with|3
+apart from|3
+rather than|3
+such as|2
+no later than|3
+no longer|2
+so far|2
+so that|2
+even though|3
+as if|3
+in fact|2
+in general|3
+in particular|3
+in other words|3
+on the other hand|3
+for instance|3
+for free|1
+for sale|2
+free of charge|3
+under construction|3
+under warranty|4
+under consideration|4
+under control|3
+out of order|3
+out of date|3
+up to date|3
+out of town|2
+within walking distance|3
+with regard to|4
+with respect to|5
+with the exception of|4
+subject to|5
+responsible for|3
+eligible for|4
+entitled to|4
+familiar with|3
+aware of|3
+capable of|3
+equipped with|4
+satisfied with|3
+interested in|1
+involved in|3
+committed to|4
+dedicated to|4
+based on|3
+related to|3
+similar to|2
+different from|1
+compared to|3
+close to|2
+likely to|3
+willing to|3
+able to|1
+supposed to|3
+scheduled to|3
+required to|3
+place an order|3
+meet a deadline|3
+make a reservation|3
+make an appointment|2
+make a decision|2
+make a payment|3
+make a profit|3
+make a presentation|3
+make a complaint|3
+make an effort|3
+make an exception|4
+make progress|3
+make room for|3
+make arrangements|3
+make a difference|3
+make changes|2
+do business with|3
+run a business|3
+conduct a survey|4
+attend a meeting|2
+hold a meeting|3
+reach an agreement|4
+sign a contract|3
+renew a contract|4
+submit a report|4
+file a complaint|4
+file a claim|4
+launch a product|4
+give a speech|2
+give a refund|3
+get a refund|3
+get a promotion|3
+get a raise|3
+go on a business trip|2
+take a day off|2
+take a break|2
+take a message|2
+leave a message|2
+take responsibility for|3
+take a look at|2
+pay attention to|2
+pay in cash|2
+pay a visit|3
+play a role in|3
+raise funds|4
+reduce costs|3
+keep a record of|3
+set a goal|3
+catch a flight|3
+book a flight|2
+apply for|3
+account for|4
+comply with|4
+consist of|3
+contribute to|4
+depend on|2
+rely on|3
+focus on|3
+specialize in|4
+participate in|3
+result in|3
+succeed in|3
+invest in|3
+enroll in|4
+register for|3
+subscribe to|4
+refer to|3
+respond to|3
+reply to|2
+report to|3
+belong to|2
+lead to|3
+adapt to|4
+adhere to|5
+object to|4
+agree with|1
+agree to|2
+cooperate with|3
+compete with|3
+communicate with|3
+coincide with|5
+interfere with|4
+benefit from|3
+suffer from|3
+recover from|3
+differ from|4
+refrain from|5
+approve of|4
+dispose of|4
+think of|1
+care for|3
+pay for|1
+wait for|1
+search for|2
+ask for|1
+prepare for|2
+compensate for|4
+qualify for|4
+concentrate on|3
+comment on|3
+insist on|3
+decide on|3
+collaborate with|4
+a series of|3
+a wide range of|3
+a wide selection of|3
+a large number of|2
+a large amount of|2
+a pile of|3
+a stack of|4
+a set of|2
+a while ago|2
+an average of|3
+advise sb. to|3
+alert sb. to sth.|4
+apologize for|3
+appeal to|4
+arise from|4
+as far as|3
+as a whole|4
+as soon as|2
+at length|5
+at random|4
+attend to|4
+around the corner|3
+be composed of|4
+be confined to|5
+be connected with|3
+be content with|4
+be convinced of|4
+be delighted with|3
+be disappointed in|3
+be enthusiastic about|3
+be faced with|3
+be finished with|2
+be in session|5
+be in the black|5
+be in the red|5
+be in trouble|2
+be limited to|3
+be located in|3
+be on the go|4
+be packed with|3
+be pleased with|2
+be prepared for|3
+be qualified for|4
+be reluctant to|4
+be serious about|3
+be short of|3
+be specific about|4
+be under discussion|4
+be unique to|4
+beyond description|5
+break up|3
+brief sb. on sth.|5
+by way of|4
+can't wait to|2
+check into|3
+come by|3
+cope with|4
+compliment sb. on sth.|4
+consult sb. about sth.|4
+convince sb. to|3
+cost an arm and a leg|4
+pros and cons|4
+depart for|4
+leave for|2
+dream of|2
+dry off|3
+even if|2
+enter into|4
+fall off|3
+fall short of|5
+familiarize oneself with|5
+feel free to|2
+fold up|3
+follow the procedures|4
+for the sake of|4
+for a change|3
+for good|4
+get an extension|4
+get off work|2
+get to the bottom of|4
+get under way|5
+go off|3
+go on a trip|1
+go out of business|3
+hammer out|5
+have a preference for|4
+have a reputation for|4
+have a tendency to|4
+have access to|4
+have no choice but to|3
+speak highly of|4
+impose a ban on|5
+lift the ban on|5
+in a row|3
+in brief|4
+in celebration of|4
+in order of|3
+in preparation for|4
+in sequence|5
+in sight|3
+in the interest of|5
+in total|3
+in violation of|5
+inquire about|4
+it remains to be seen|4
+keep on file|4
+launch a campaign|4
+lay out|4
+leave nothing to be desired|5
+look for|1
+look through|3
+make a detour|4
+make a statement|3
+make a toast|4
+meet expectations|4
+meet the demand|4
+meet the needs of|3
+most likely|3
+notify sb. of sth.|4
+on a daily basis|3
+on a full-time basis|3
+on a part-time basis|3
+on a tight budget|4
+perform one's duty|4
+pop into one's mind|4
+pose a threat to|5
+put on weight|2
+range from|3
+remind sb. of sth.|3
+replace A with B|3
+result from|4
+right away|2
+at once|2
+separate A from B|3
+show an interest in|3
+solution to|3
+stay tuned|4
+take a detour|4
+take medicine|1
+take precautions|4
+team up|3
+tear down|4
+tear up|3
+tell the difference between|3
+to be honest|2
+trade in|4
+trip over|3
+with a view to|5
+come back|1
+go back|1
+come out|2
+go out|1
+grow up|1
+get out|1
+come in|1
+sit down|1
+get up|1
+take out|2
+come on|1
+go down|2
+stand up|1
+come down|2
+go up|2
+look back|2
+wake up|1
+pull out|3
+turn around|2
+take up|3
+look down|2
+bring back|2
+look out|2
+bring in|3
+open up|2
+put out|3
+look around|2
+catch up|3
+go in|1
+get off|1
+keep up|3
+put down|2
+reach out|4
+cut off|3
+turn back|2
+pull up|3
+set out|3
+turn over|3
+slow down|2
+wind up|4
+turn up|3
+take back|2
+hold out|4
+bring out|3
+pull back|3
+hang on|2
+build up|3
+throw out|3
+hang out|2
+get down|2
+come over|2
+move in|2
+start out|3
+call out|3
+sit up|2
+put back|2
+send out|2
+get in|1
+blow up|3
+carry on|3
+keep on|2
+make out|4
+shut up|2
+step back|3
+lay down|3
+bring down|3
+come along|3
+play out|4
+break out|3
+go around|2
+walk out|3
+get through|3
+hold back|3
+move back|2
+sit back|3
+move up|3
+pick out|3
+take down|3
+get on|1
+give back|2
+hand over|3
+sum up|3
+move out|2
+come off|4
+take in|4
+set down|3
+follow up|4
+come through|4
+settle down|3
+come around|4
+give in|3
+go along|3
+break off|4
+come about|4
+set about|5
+get ahead|4
+put forward|4
+weigh in|5
+think over|3
+clock in|4
+clock out|4
+measure up|5
+fall behind|3
+scale up|5
+roll out|5
+abide by|5
+opt out|5
+zero in on|5
+tie in with|5
+book ahead|3
+stop over|4
+on the fence|5
+call the shots|5
+back to the drawing board|5
+cut to the chase|5
+ahead of the curve|5
+a level playing field|5
+corner the market|5
+move the needle|5
+the bottom line|4
+break even|4
+cash cow|5
