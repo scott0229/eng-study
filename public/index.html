@@ -473,7 +473,7 @@ header{display:flex;flex-direction:column;gap:14px}
 
 /* 例句：出題時就顯示英文（幫你從上下文猜意思），翻牌後才出現中文 */
 .card-ex{
-  margin-top:14px;padding-top:10px;border-top:1px dashed var(--rule);
+  margin:14px -26px 0;padding-top:10px;border-top:1px dashed var(--rule);   /* 左右往外 26px：虛線和例句的兩邊對齊 < > 箭號的尖端（卡片內距 40px，箭號尖端離卡片邊 14px；使用者 2026-12-09 要的） */
   display:flex;flex-direction:column;gap:2px;text-align:left;
 }
 .ex{font-family:var(--f-word);font-size:1.02rem;line-height:1.45;color:var(--ink);cursor:pointer;transition:color .4s ease-out}
