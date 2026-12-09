@@ -583,18 +583,21 @@ header{display:flex;flex-direction:column;gap:14px}
 .wex-roots b{font-family:var(--f-word);font-weight:600;font-size:1.12em;color:var(--ink)}
 .wex-roots .cplus{color:var(--ink-faint);font-size:.85em}
 .wex-roots .cseg{white-space:nowrap}
-/* 深色模式：點開的那個字整塊（編號那一列＋下面的方框）用很淡的米黃底、深色字（使用者 2026-12-09 看過預覽後選的 A；原本方框是跟字卡一樣的深藍底、那一列沒有底色） */
+/* 深色模式：點開的那個字整塊（編號那一列＋下面的方框）用淡藍灰底、深色字（使用者 2026-12-09 從五種顏色裡選的 5；原本方框是跟字卡一樣的深藍底、那一列沒有底色）。
+   底色左右往外擴 .4em（原本 .8em，使用者覺得太寬），裡面的字跟其他列對齊、不退縮；方角 */
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .weak-item.open{background:#FEFCF4;border-radius:0;margin:0 -.8em}
-  :root:not([data-theme="light"]) .weak-item.open .wrow{padding:.45em .8em .1em}
-  :root:not([data-theme="light"]) .weak-item.open .wex{background:none;margin:0;padding-top:.3em}
+  :root:not([data-theme="light"]) .weak-item.open{background:#D5DAE6;border-radius:0;margin:0 -.4em}
+  :root:not([data-theme="light"]) .weak-item.open .wrow{padding:.45em .4em .1em}
+  :root:not([data-theme="light"]) .weak-item.open .wex{background:none;margin:0;padding:.3em .4em .55em}
   :root:not([data-theme="light"]) .weak-item.open .aw,:root:not([data-theme="light"]) .wex-en b{color:#8A5A00}
-  :root:not([data-theme="light"]) .weak-item.open .an,:root:not([data-theme="light"]) .weak-item.open .aipa,:root:not([data-theme="light"]) .weak-item.open .astars{color:#6B6248}
-  :root:not([data-theme="light"]) .wex-zh,:root:not([data-theme="light"]) .wex-en,:root:not([data-theme="light"]) .wex-roots b{color:#26221A}
-  :root:not([data-theme="light"]) .wex-zh .pos,:root:not([data-theme="light"]) .wex-tr,:root:not([data-theme="light"]) .wex-roots{color:#6B6248}
-  :root:not([data-theme="light"]) .wex-roots .cplus{color:#9A9070}
-  :root:not([data-theme="light"]) .wex-sep{border-top-color:#E3DCC0}
+  :root:not([data-theme="light"]) .weak-item.open .an,:root:not([data-theme="light"]) .weak-item.open .aipa,:root:not([data-theme="light"]) .weak-item.open .astars{color:#596074}
+  :root:not([data-theme="light"]) .wex-zh,:root:not([data-theme="light"]) .wex-en,:root:not([data-theme="light"]) .wex-roots b{color:#1E2230}
+  :root:not([data-theme="light"]) .wex-zh .pos,:root:not([data-theme="light"]) .wex-tr,:root:not([data-theme="light"]) .wex-roots{color:#596074}
+  :root:not([data-theme="light"]) .wex-roots .cplus{color:#8C93A6}
+  :root:not([data-theme="light"]) .wex-sep{border-top-color:#B4BBCC}
 }
+/* 方框裡的中文意思和字根拆解往右縮到跟上面那一列的單字對齊（使用者 2026-12-09 要的）；縮多少由 renderWeak 量出來放在 --wex-in，例句不縮 */
+.wex-zh,.wex-roots{padding-left:var(--wex-in,0px)}
 .wex-sep{border-top:1px dashed var(--rule-strong);margin:.45em 0}
 .wex-en{margin:0;font-family:var(--f-word);font-size:1rem;color:var(--ink)}
 .wex-en b{font-weight:700;color:var(--gold)}
@@ -3511,6 +3514,13 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     el.weakList.innerHTML = "";
     el.weakList.appendChild(frag);
+    // 展開的方框：中文意思、字根拆解跟上面的單字對齊（編號寬度會變，所以用量的）
+    var ob = el.weakList.querySelector(".weak-item.open");
+    if(ob){
+      var aw = ob.querySelector(".aw"), zh = ob.querySelector(".wex-zh");
+      var d = aw && zh ? aw.getBoundingClientRect().left - zh.getBoundingClientRect().left : 0;
+      if(d > 0) ob.style.setProperty("--wex-in", d + "px");
+    }
   }
   // 展開的那一列下面的方框：中文意思、虛線、英文例句、例句翻譯（沒有例句就只有意思）
   var weakOpen = null;                    // 加強複習展開的是哪個字（一次只開一個）
