@@ -788,7 +788,7 @@ header{display:flex;flex-direction:column;gap:14px}
       </div>
     </dialog>
     <!-- 所有特效（使用者 2026-12-09 指定）：帳號對話框「確定」左邊的「顯示所有特效」打開。九種連對特效一列一個（不分模式；fire 煙火使用者說移除），
-         點一個就把對話框關掉、在現在這張字卡上試放一次（fxPlay 的 demo：不跳「連對 N 題」、不算分、不影響連對） -->
+         點一個就先把對話框收起來、在現在這張字卡上試放一次（fxPlay 的 demo：不跳「連對 N 題」、不算分、不影響連對），放完自動回到這個清單 -->
     <dialog class="lvstats rfdlg" id="fxdlg" aria-label="所有特效" tabindex="-1">
       <button class="lvx" id="fxdlg-x" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -3770,11 +3770,12 @@ header{display:flex;flex-direction:column;gap:14px}
     }
   }
   /* 所有特效：帳號對話框「確定」左邊的鈕打開；點一列＝兩個對話框都關掉，在現在這張字卡上試放那個特效 */
-  function showFxDlg(open){
+  var fxBackTimer = null, fxBackStop = function(){};
+  function showFxDlg(open, top){         // top：打開後捲到哪裡（試放完回來時回到原本的位置）
     if(open){
       if(!el.fxDlg.open){
         if(el.fxDlg.showModal) el.fxDlg.showModal(); else el.fxDlg.setAttribute("open", "");
-        el.fxDlg.scrollTop = 0; el.fxDlg.focus();
+        el.fxDlg.scrollTop = top || 0; el.fxDlg.focus();
       }
     }else if(el.fxDlg.open){
       if(el.fxDlg.close) el.fxDlg.close(); else el.fxDlg.removeAttribute("open");
@@ -3794,9 +3795,25 @@ header{display:flex;flex-direction:column;gap:14px}
     var row = e.target.closest ? e.target.closest(".fxrow") : null;
     if(!row) return;
     var k = row.getAttribute("data-k");
+    var top = el.fxDlg.scrollTop;
     showFxDlg(false); commitNick(); showAcct(false);
     try{ el.card.scrollIntoView({block:"nearest"}); }catch(err){}
+    clearTimeout(fxBackTimer); fxBackStop();
     setTimeout(function(){ fxPlay(0, k, 0, true); }, 250);   // 等對話框收掉再放
+    /* 放完自動回到「所有特效」（使用者 2026-12-09：還要接著看其他特效）。對話框會蓋住字卡，所以放的時候先收起來，
+       等特效畫完（canvas 停了、噴火和飛機結束、碎片拿掉）再把帳號對話框和這個清單照原樣打開、捲回原本的位置；最多等 8 秒。
+       中途在頁面上點了任何地方（想留在字卡這邊）就不回來 */
+    var t0 = Date.now(), stop = function(){ clearTimeout(fxBackTimer); fxBackStop(); };
+    fxBackStop = function(){ document.removeEventListener("pointerdown", stop, true); fxBackStop = function(){}; };
+    document.addEventListener("pointerdown", stop, true);
+    (function wait(){
+      fxBackTimer = setTimeout(function(){
+        var busy = fxRaf || fxBurn || fxPlane || document.querySelector(".shatter");
+        if(Date.now() - t0 < 900 || (busy && Date.now() - t0 < 8000)){ wait(); return; }
+        fxBackStop();
+        fxBackTimer = setTimeout(function(){ showAcct(true); showFxDlg(true, top); }, 350);
+      }, 150);
+    })();
   });
   el.acct.addEventListener("click", function(){ showAcct(true); });   // 沒登入也打開（設定在裡面），登入鈕在對話框下面
   el.acctDlg.addEventListener("click", function(e){       // 點對話框外面的暗色區域：關掉
