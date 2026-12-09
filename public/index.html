@@ -793,7 +793,7 @@ header{display:flex;flex-direction:column;gap:14px}
         </div>
         <!-- 答題後自動換下一題（使用者 2026-12-09 指定）：關＝按 > 才換（預設），或答完停 2／2.5／3 秒自動換（1、1.5 秒同一天拿掉） -->
         <div class="setrow static" title="答完之後要不要自動換下一題。關：按字卡右邊的 > 才換">
-          <span>自動播下一題</span>
+          <span>單字自動播下一題</span>
           <span class="fxopts" id="auto-opts" role="group" aria-label="答題後多久自動換下一題">
             <button type="button" data-v="0">關</button><button type="button" data-v="2">2秒</button><button type="button" data-v="2.5">2.5秒</button><button type="button" data-v="3">3秒</button>
           </span>
@@ -1899,8 +1899,8 @@ header{display:flex;flex-direction:column;gap:14px}
     else if(qMode() === "zh") speak(state.current.w);
     else if(!ok) speak(state.current.w, true);
     // 預設答對、答錯都停著，按字卡右邊的 > 再換下一張（使用者 2026-12-09 要的：答完要看字根拆解）。
-    // 設定裡「自動播下一題」選了秒數（同一天加的）：答完停那麼久自動換；特效在放的時候至少等特效放完（時間同 autoNext）
-    if(state.auto){
+    // 設定裡「單字自動播下一題」選了秒數（同一天加的）：答完停那麼久自動換；特效在放的時候至少等特效放完（時間同 autoNext）
+    if(state.auto && !state.current.cloze){   // 只管單字卡；歷屆考題答完要看解析，一律等按 >（設定的標題是「單字自動播下一題」）
       var fxMs = fxBird ? 2700 : fxEleph ? 2600 : fxBurn || fxPlane || fxShell ? 2300 : fxFlush ? 1900 : 0;
       clearTimeout(quizTimer);
       quizTimer = setTimeout(nextCard, Math.max(state.auto * 1000, fxMs));
