@@ -3816,3 +3816,4 @@ factor|fact:做|or:物
 diarrhea|dia:穿過|rrhea:流
 scholasticism|schol=school:學校|astic:形容詞|ism:主義
 molecule|mole:一團、質量|cule:小
+narrate|narr:講述|ate:動詞
