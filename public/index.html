@@ -3274,7 +3274,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.ipa.textContent = c.ipa;
     el.roots.hidden = true;   // 字根拆解（public/roots.json）改寫在正確答案那一格（renderChoices），字卡上這一行不用了
     fitWord();
-    var exOk = fillExample(el.ex, c.ex, c.w, zhMode);
+    var exOk = fillExample(el.ex, c.ex, c.w, zhMode && !state.revealed);   // 中→英：作答前挖空，答完把答案填回去（金色粗體；使用者 2026-12-09 要的）
     el.cardex.hidden = !state.examples || qm === "listen" || !c.ex || !exOk;   // 聽音不放例句（例句裡有答案）
     layoutExz();
 
