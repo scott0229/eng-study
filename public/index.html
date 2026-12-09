@@ -3756,6 +3756,7 @@ header{display:flex;flex-direction:column;gap:14px}
     e.stopPropagation();
     if(state.current && !state.current.cloze) toggleSkip(state.current.w);
   });
+  var heartFail = null;                  // 答對後按愛心、已經在 FSRS 記成答錯的那張卡
   el.cardHeart.addEventListener("click", function(e){
     e.stopPropagation();
     var c = state.current;
@@ -3778,6 +3779,14 @@ header{display:flex;flex-direction:column;gap:14px}
       state.revealed = true; state.picked = null;
       record(false);
       if(!c.cloze) requeue(c, false);
+    }else if(!removed && !c.cloze && state.picked === c.w && heartFail !== c){
+      /* 答對之後才按愛心（使用者 2026-12-09 指定）：FSRS 也當成答錯——剛才答對排的到期日作廢，照答錯重排（很快再出現），
+         這一輪也跟選錯一樣隔幾題再出。✓✗ 的數字不改（那一題確實是答對的）。同一張卡取消再按只算一次 */
+      heartFail = c;
+      fsrsAnswer(c.w, false);
+      state.dirty[c.w] = 1;
+      requeue(c, false);
+      scheduleSync();
     }
     save(); render();
     if(reveal && !c.cloze) speak(c.w, qMode() !== "zh");   // 跟選錯一樣唸出單字（中→英看「發音」開關）
