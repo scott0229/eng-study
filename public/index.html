@@ -173,7 +173,14 @@ header{display:flex;flex-direction:column;gap:14px}
 .shatter .card{position:absolute;top:0;left:0;width:100%;max-width:none;height:100%;min-height:0;margin:0;box-shadow:none;pointer-events:none;will-change:transform}
 .shatter .tint{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0}
 .shatter canvas{position:absolute;top:0;left:0;width:100%;height:100%}
-#acct-title{font-size:1rem}   /* 沒登入時最上面的「還沒登入」：跟登入後的名字一樣大 */
+#acct-title{font-size:1rem}   /* 網站沒有登入功能時最上面的「設定」：跟登入後的名字一樣大 */
+/* 帳號對話框裡 email 那一行：email 後面緊接著「登出」小按鈕；沒登入時這一行只有「我要登入」（.in：大一點、藍色） */
+.emrow{display:flex;align-items:center;justify-content:flex-start;gap:10px}
+.emrow #acct-email{min-width:0}
+.outbtn{appearance:none;flex:none;border:1px solid var(--rule-strong);border-radius:6px;background:none;padding:.28em .7em;margin:2px 0 0;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft)}
+.outbtn.in{border-color:var(--ai);background:var(--ai-wash);padding:.38em .9em;margin:0;font-size:.9rem;font-weight:600;color:var(--ai)}
+.outbtn:focus{outline:none}
+.outbtn:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 /* 複習頻率的對話框（外框、X、「離開」沿用正確率對話框的樣式）：兩組選項，中間一條線隔開 */
 .lvstats.rfdlg{width:340px;padding-top:26px;padding-bottom:14px}   /* 沒有標題：上面多留一點；右上角的 X 留在原本的角落（使用者指定不要跟著往下）。
                                                   要寫 .lvstats.rfdlg：只寫 .rfdlg 會被後面 .lvstats 的 padding 蓋掉 */
@@ -731,7 +738,9 @@ header{display:flex;flex-direction:column;gap:14px}
       <div class="rfsec">
         <input class="acct-nick" id="acct-nick" type="text" maxlength="20" autocomplete="off" spellcheck="false" aria-label="名字" title="點一下改名字，按 Enter 存起來">
         <div class="rfh" id="acct-title" hidden>還沒登入</div>
-        <div class="rfd" id="acct-email"></div>
+        <!-- 登出／登入鈕在這一行（使用者 2026-12-09 指定，原本在對話框最下面「確定」的左邊）：
+             登入後是緊接在 email 後面的一顆有框的小「登出」；沒登入時 email 不顯示，只有一顆大一點、藍色的「我要登入」（不寫「還沒登入」） -->
+        <div class="emrow"><div class="rfd" id="acct-email"></div><button class="outbtn" id="acct-out" type="button">登出</button></div>
         <div class="rfd" id="acct-note">單字的學習紀錄和複習設定會同步到這個帳號登入的每台裝置。</div>
       </div>
       <!-- 設定：原本在 ⋮ 打開的那一排，使用者 2026-12-07 指定搬進帳號對話框（沒登入也能打開這個對話框來改） -->
@@ -768,7 +777,6 @@ header{display:flex;flex-direction:column;gap:14px}
         </button>
       </div>
       <div class="lvbtns">
-        <button class="lvreset" id="acct-out" type="button">登出</button>
         <button class="lvreset lvclose" id="acct-close" type="button">確定</button>
       </div>
     </dialog>
@@ -3623,14 +3631,15 @@ header{display:flex;flex-direction:column;gap:14px}
     // 頭像右邊：登入後是名字；沒登入寫「登入」（確定網站沒有登入功能時寫「設定」）
     el.acctLabel.textContent = u ? name : (account.ready && !account.enabled ? "設定" : "登入");
     el.acct.title = u ? name + "（" + u.email + "）：點一下看帳號、改名字、設定" : "登入和設定";
-    // 沒登入：最上面寫「還沒登入」，「登出」換成「登入」；網站沒有登入功能時連「登入」都不放
+    // 沒登入：email 那一行只有一顆「我要登入」，不寫「還沒登入」（使用者 2026-12-09）；網站沒有登入功能時不放按鈕，最上面寫「設定」
     el.acctNick.hidden = !u; el.acctEmail.hidden = !u;
-    el.acctTitle.hidden = !!u;
-    el.acctTitle.textContent = account.enabled ? "還沒登入" : "設定";
+    el.acctTitle.hidden = !!u || account.enabled;
+    el.acctTitle.textContent = "設定";
     el.acctNote.hidden = !u && !account.enabled;
     el.acctNote.textContent = u ? "單字的學習紀錄和複習設定會同步到這個帳號登入的每台裝置。"
       : "用 Google 帳號登入後，單字的學習紀錄和複習設定會同步到你的每台裝置。";
-    el.acctOut.textContent = u ? "登出" : "登入";
+    el.acctOut.textContent = u ? "登出" : "我要登入";
+    el.acctOut.classList.toggle("in", !u);
     el.acctOut.hidden = !u && !account.enabled;
     el.acctNick.placeholder = u ? (u.name || shortName(u)) : "";
     if(document.activeElement !== el.acctNick) el.acctNick.value = u ? (nick || u.name || shortName(u)) : "";
