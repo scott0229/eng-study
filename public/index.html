@@ -151,9 +151,6 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 連對特效的選項（關、3、5、10、20）：帳號對話框裡那一列右邊的一排小按鈕 */
 .setrow.static{cursor:default}
 .fxopts{display:inline-flex;gap:4px;flex:none}
-#auto-opts{gap:3px}
-#auto-opts button{min-width:0;padding:.28em .28em;letter-spacing:-.02em}
-#auto-opts button[data-v="0"]{min-width:26px}
 .fxopts button{appearance:none;min-width:30px;padding:.28em .35em;border:1px solid var(--rule-strong);border-radius:6px;background:none;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .fxopts button[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:600}
 .fxopts button:focus{outline:none}
@@ -792,11 +789,11 @@ header{display:flex;flex-direction:column;gap:14px}
             <button type="button" data-v="0">關</button><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button>
           </span>
         </div>
-        <!-- 答題後自動換下一題（使用者 2026-12-09 指定）：關＝按 > 才換（預設），或答完停 1／1.5／2／2.5 秒自動換 -->
+        <!-- 答題後自動換下一題（使用者 2026-12-09 指定）：關＝按 > 才換（預設），或答完停 2／2.5 秒自動換（1、1.5 秒同一天拿掉） -->
         <div class="setrow static" title="答完之後要不要自動換下一題。關：按字卡右邊的 > 才換">
           <span>自動播下一題</span>
           <span class="fxopts" id="auto-opts" role="group" aria-label="答題後多久自動換下一題">
-            <button type="button" data-v="0">關</button><button type="button" data-v="1">1秒</button><button type="button" data-v="1.5">1.5秒</button><button type="button" data-v="2">2秒</button><button type="button" data-v="2.5">2.5秒</button>
+            <button type="button" data-v="0">關</button><button type="button" data-v="2">2秒</button><button type="button" data-v="2.5">2.5秒</button>
           </span>
         </div>
         <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡 -->
@@ -1107,7 +1104,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var CLOZE = [];
 
   /* ---------- 狀態 ---------- */
-  var AUTO_OPTS = [0, 1, 1.5, 2, 2.5];    // 答題後幾秒自動換下一題（0＝關）
+  var AUTO_OPTS = [0, 2, 2.5];    // 答題後幾秒自動換下一題（0＝關）
   var KEY = "eng-flashcards-v1";
   var MODE_IDS = ["card", "zh", "listen", "mix", "cloze"];
   var FX_OPTS = [0, 3, 5, 10, 20];   // 連對特效：連續答對幾題放一次（0＝關）
@@ -1128,7 +1125,7 @@ header{display:flex;flex-direction:column;gap:14px}
        2026-12-08 使用者指定「升級一版，把大家的這個數值改設為 5」：本機改存在 fxEvery2、同步改用 prefs.fx2，
        舊的 fxEvery／prefs.fx（預設 10，或各人選過的值）一律不讀，所以每台裝置、每個帳號都從 5 開始，之後再改的才算數 */
     fxEvery:5,
-    auto:0,                                        // 答題後幾秒自動換下一題：0＝關（預設）、1、1.5、2、2.5；跟著帳號同步
+    auto:0,                                        // 答題後幾秒自動換下一題：0＝關（預設）、2、2.5；跟著帳號同步
     syl:false,                                     // 答完後字卡的單字標音節斷點和重音：預設關；跟著帳號同步
     hard:false,                                    // 選項難度：false＝一般（隨機挑），true＝困難（長得像、同詞性、同等級）；跟著帳號同步
     again:10,                                     // 剛答錯的字隔幾題再出：5／10／20／30，只存本機
