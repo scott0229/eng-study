@@ -369,7 +369,7 @@ header{display:flex;flex-direction:column;gap:14px}
   cursor:pointer;
   user-select:none;
   box-shadow:0 1px 0 var(--rule);
-  touch-action:manipulation;
+  touch-action:pan-y;              /* 只讓瀏覽器處理上下捲動：左右滑留給換題（下面 swipe），也不會觸發瀏覽器的上一頁手勢 */
 }
 .card:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
 /* 字卡右邊的 >：換下一題（還沒作答時＝跳過，不計分） */
@@ -3770,6 +3770,27 @@ header{display:flex;flex-direction:column;gap:14px}
   el.card.addEventListener("keydown", function(e){
     if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); keyEnter(); }
   });
+  /* 手指在字卡上左右滑＝按 > <（使用者 2026-12-09 要的；只有字卡，選項和其他地方不算）：
+     往左滑＝下一張、往右滑＝上一張。要滑超過 50px、橫的明顯比直的多、0.7 秒內放開才算，免得上下捲動頁面時誤觸。
+     直接去按那兩顆鈕，所以鈕不能按（第一張沒有上一題）的時候滑了也沒事。滑完瀏覽器有時還會補一個 click，用 swipeAt 擋掉 */
+  var swipe = null, swipeAt = 0;
+  el.card.addEventListener("touchstart", function(e){
+    swipe = e.touches.length === 1 ? {x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now()} : null;
+  }, {passive:true});
+  el.card.addEventListener("touchcancel", function(){ swipe = null; }, {passive:true});
+  el.card.addEventListener("touchend", function(e){
+    var s = swipe, t = e.changedTouches && e.changedTouches[0];
+    swipe = null;
+    if(!s || !t) return;
+    var dx = t.clientX - s.x, dy = t.clientY - s.y;
+    if(Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - s.t > 700) return;
+    var btn = dx < 0 ? el.cardNext : el.cardPrev;
+    swipeAt = Date.now();
+    if(!btn.hidden && !btn.disabled) btn.click();
+  }, {passive:true});
+  el.card.addEventListener("click", function(e){
+    if(e.isTrusted && Date.now() - swipeAt < 400){ e.stopPropagation(); e.preventDefault(); }
+  }, true);
 
   // 點音標：重播單字；點例句：唸整句。都不會換下一題
   el.ipa.addEventListener("click", function(e){
