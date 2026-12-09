@@ -7,7 +7,6 @@ turn down|3
 turn in|2
 hand in|2
 hand out|2
-pick up|1
 drop off|2
 put off|3
 carry out|3
@@ -47,8 +46,6 @@ take notes|2
 take turns|2
 try on|2
 try out|3
-turn on|1
-turn off|1
 turn out|3
 use up|3
 work on|2
@@ -104,7 +101,6 @@ print out|2
 pull over|4
 put away|2
 put in|3
-put on|1
 put up with|3
 rule out|4
 run into|3
@@ -142,7 +138,6 @@ in terms of|4
 in the event of|4
 in the meantime|3
 in time|2
-on time|1
 in writing|3
 in bulk|4
 in detail|3
@@ -202,7 +197,6 @@ in particular|3
 in other words|3
 on the other hand|3
 for instance|3
-for free|1
 for sale|2
 free of charge|3
 under construction|3
@@ -226,19 +220,16 @@ aware of|3
 capable of|3
 equipped with|4
 satisfied with|3
-interested in|1
 involved in|3
 committed to|4
 dedicated to|4
 based on|3
 related to|3
 similar to|2
-different from|1
 compared to|3
 close to|2
 likely to|3
 willing to|3
-able to|1
 supposed to|3
 scheduled to|3
 required to|3
@@ -317,7 +308,6 @@ lead to|3
 adapt to|4
 adhere to|5
 object to|4
-agree with|1
 agree to|2
 cooperate with|3
 compete with|3
@@ -331,12 +321,8 @@ differ from|4
 refrain from|5
 approve of|4
 dispose of|4
-think of|1
 care for|3
-pay for|1
-wait for|1
 search for|2
-ask for|1
 prepare for|2
 compensate for|4
 qualify for|4
@@ -427,7 +413,6 @@ get off work|2
 get to the bottom of|4
 get under way|5
 go off|3
-go on a trip|1
 go out of business|3
 hammer out|5
 have a preference for|4
@@ -454,7 +439,6 @@ keep on file|4
 launch a campaign|4
 lay out|4
 leave nothing to be desired|5
-look for|1
 look through|3
 make a detour|4
 make a statement|3
@@ -483,7 +467,6 @@ show an interest in|3
 solution to|3
 stay tuned|4
 take a detour|4
-take medicine|1
 take precautions|4
 team up|3
 tear down|4
@@ -493,23 +476,12 @@ to be honest|2
 trade in|4
 trip over|3
 with a view to|5
-come back|1
-go back|1
 come out|2
-go out|1
-grow up|1
-get out|1
-come in|1
-sit down|1
-get up|1
 take out|2
-come on|1
 go down|2
-stand up|1
 come down|2
 go up|2
 look back|2
-wake up|1
 pull out|3
 turn around|2
 take up|3
@@ -521,8 +493,6 @@ open up|2
 put out|3
 look around|2
 catch up|3
-go in|1
-get off|1
 keep up|3
 put down|2
 reach out|4
@@ -550,7 +520,6 @@ call out|3
 sit up|2
 put back|2
 send out|2
-get in|1
 blow up|3
 carry on|3
 keep on|2
@@ -571,7 +540,6 @@ sit back|3
 move up|3
 pick out|3
 take down|3
-get on|1
 give back|2
 hand over|3
 sum up|3

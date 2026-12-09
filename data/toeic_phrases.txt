@@ -7,7 +7,6 @@ turn down
 turn in
 hand in
 hand out
-pick up
 drop off
 put off
 carry out
@@ -47,8 +46,6 @@ take notes
 take turns
 try on
 try out
-turn on
-turn off
 turn out
 use up
 work on
@@ -104,7 +101,6 @@ print out
 pull over
 put away
 put in
-put on
 put up with
 rule out
 run into
@@ -142,7 +138,6 @@ in terms of
 in the event of
 in the meantime
 in time
-on time
 in writing
 in bulk
 in detail
@@ -202,7 +197,6 @@ in particular
 in other words
 on the other hand
 for instance
-for free
 for sale
 free of charge
 under construction
@@ -226,19 +220,16 @@ aware of
 capable of
 equipped with
 satisfied with
-interested in
 involved in
 committed to
 dedicated to
 based on
 related to
 similar to
-different from
 compared to
 close to
 likely to
 willing to
-able to
 supposed to
 scheduled to
 required to
@@ -317,7 +308,6 @@ lead to
 adapt to
 adhere to
 object to
-agree with
 agree to
 cooperate with
 compete with
@@ -331,12 +321,8 @@ differ from
 refrain from
 approve of
 dispose of
-think of
 care for
-pay for
-wait for
 search for
-ask for
 prepare for
 compensate for
 qualify for
@@ -427,7 +413,6 @@ get off work
 get to the bottom of
 get under way
 go off
-go on a trip
 go out of business
 hammer out
 have a preference for
@@ -454,7 +439,6 @@ keep on file
 launch a campaign
 lay out
 leave nothing to be desired
-look for
 look through
 make a detour
 make a statement
@@ -483,7 +467,6 @@ show an interest in
 solution to
 stay tuned
 take a detour
-take medicine
 take precautions
 team up
 tear down
@@ -493,23 +476,12 @@ to be honest
 trade in
 trip over
 with a view to
-come back
-go back
 come out
-go out
-grow up
-get out
-come in
-sit down
-get up
 take out
-come on
 go down
-stand up
 come down
 go up
 look back
-wake up
 pull out
 turn around
 take up
@@ -521,8 +493,6 @@ open up
 put out
 look around
 catch up
-go in
-get off
 keep up
 put down
 reach out
@@ -550,7 +520,6 @@ call out
 sit up
 put back
 send out
-get in
 blow up
 carry on
 keep on
@@ -571,7 +540,6 @@ sit back
 move up
 pick out
 take down
-get on
 give back
 hand over
 sum up
