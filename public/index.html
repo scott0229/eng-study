@@ -2689,55 +2689,74 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     if(t > 1900 && !b.parts.length && !b.letters.length){ fxShell = null; if(b.demo) fxGoneSync(b.w); }
   }
-  /* 萬箭穿心（使用者 2026-12-10 加的：「要把單字射爛」）：一大群箭從字卡左右兩邊射進來，一支一支插在單字（和音標）的字母上，
-     每中一箭字母就抖一下、多一個洞、掉一點碎屑；中了幾箭之後那個字母整個碎掉，插在上面的箭跟著掉下去。約 2 秒，全部的字母都會被射爛。
+  /* 萬箭穿心（使用者 2026-12-10 加的：「要把單字射爛」；看過第一版後改成「箭少一點，要有釘住字的效果」）：
+     箭從字卡左上、右上斜斜射下來，一支釘住一個字母（最多 ARROW_MAX 支，音標不射）：中箭的字母被撞歪、裂開一個洞、掉一點碎屑，
+     箭插在上面、箭尾抖幾下就不動了。全部釘完停一下讓人看清楚，然後整個字（和音標）碎掉，箭跟著掉下去。約 2.4 秒。
      跟大砲轟字一樣：一開始就把字藏起來、改在 canvas 上一個字母一個字母畫，字留著不見到換下一張（fxGoneSync）；答對後停 2.3 秒才換題。
      fxArrow 有值時 fxFrame 每一格呼叫 fxArrowStep */
-  var fxArrow = null, ARROW_FLY = 170, ARROW_SPAN = 1050, ARROW_LEN = 44;   // 一支箭飛多久、所有的箭在多久內射完（毫秒）、箭長
-  function fxArrowStart(){ fxArrow = {t0:performance.now(), last:performance.now(), arrows:[], letters:[], parts:[], el:null, w:state.current && state.current.w}; }
-  function fxArrowDraw(ctx, x, y, ang, alpha){   // (x, y)＝箭頭尖端，ang＝飛的方向
-    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); ctx.rotate(ang);
+  var fxArrow = null, ARROW_FLY = 150, ARROW_GAP = 105, ARROW_HOLD = 520, ARROW_LEN = 62, ARROW_MAX = 12;   // 一支箭飛多久、隔多久射下一支、釘完停多久（毫秒）、箭長、最多幾支
+  function fxArrowStart(){ fxArrow = {t0:performance.now(), last:performance.now(), arrows:[], letters:[], parts:[], el:null, tEnd:0, broke:false, w:state.current && state.current.w}; }
+  function fxArrowDraw(ctx, x, y, ang, depth){   // (x, y)＝箭頭尖端，ang＝飛的方向，depth＝箭頭插進去多深（那一段不畫）
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
     ctx.lineCap = "round";
-    ctx.strokeStyle = "#8A5A30"; ctx.lineWidth = 2.2;
-    ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(-ARROW_LEN, 0); ctx.stroke();
-    ctx.fillStyle = "#9AA0AE";
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-9, -3.6); ctx.lineTo(-7, 0); ctx.lineTo(-9, 3.6); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,.22)"; ctx.lineWidth = 3.4;
+    ctx.beginPath(); ctx.moveTo(-depth - 1, 2.2); ctx.lineTo(-ARROW_LEN, 2.2); ctx.stroke();
+    ctx.strokeStyle = "#9A6A3A"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-depth - 1, 0); ctx.lineTo(-ARROW_LEN, 0); ctx.stroke();
+    if(depth < 12){
+      ctx.fillStyle = "#A9AFBD";
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-13, -5); ctx.lineTo(-10, 0); ctx.lineTo(-13, 5); ctx.closePath(); ctx.fill();
+    }
     ctx.fillStyle = "#D8574A";
-    ctx.beginPath(); ctx.moveTo(-ARROW_LEN + 9, 0); ctx.lineTo(-ARROW_LEN + 3, -4.5); ctx.lineTo(-ARROW_LEN - 4, -4.5); ctx.lineTo(-ARROW_LEN + 1, 0); ctx.lineTo(-ARROW_LEN - 4, 4.5); ctx.lineTo(-ARROW_LEN + 3, 4.5); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-ARROW_LEN + 13, 0); ctx.lineTo(-ARROW_LEN + 5, -6.5); ctx.lineTo(-ARROW_LEN - 6, -6.5); ctx.lineTo(-ARROW_LEN + 1, 0); ctx.lineTo(-ARROW_LEN - 6, 6.5); ctx.lineTo(-ARROW_LEN + 5, 6.5); ctx.closePath(); ctx.fill();
     ctx.restore();
   }
+  function fxArrowChips(b, L, n, ang, far){
+    for(var j = 0; j < n; j++) b.parts.push({x:L.x + fxRnd(-0.4, 0.4) * L.w * far, y:L.y + fxRnd(-0.4, 0.4) * L.h * far, vx:Math.cos(ang) * fxRnd(0.5, 4) + fxRnd(-1.8, 1.8), vy:fxRnd(-4, 0.5), rot:fxRnd(0, 6), vr:fxRnd(-0.5, 0.5), w:fxRnd(2, 5.5) * (far ? 1 : 0.7), h:fxRnd(1.5, 4.5) * (far ? 1 : 0.7), c:L.c, life:1, dec:fxRnd(0.012, 0.024)});
+  }
   function fxArrowStep(ctx){
-    var b = fxArrow, now = performance.now(), i, j, p, a, L, c;
-    if(!b.el){                           // 第一格才量：每個字母的位置；每個字母要中幾箭才碎（字少的多中幾箭）
+    var b = fxArrow, now = performance.now(), i, j, p, a, L;
+    if(!b.el){                           // 第一格才量：每個字母的位置，挑哪幾個字母中箭
       b.el = fxTarget();
       if(!b.el){ fxArrow = null; return; }
-      var els = fxWithIpa(b.el);
-      fxChars(els, function(ch){ b.letters.push({ch:ch.ch, x:ch.x, y:ch.y, w:ch.w, h:ch.h, font:ch.font, c:ch.c, hp:0, holes:[], shake:0, dead:false}); });
-      if(!b.letters.length){ fxArrow = null; return; }
-      var n = b.letters.length, hp = n <= 6 ? 5 : n <= 12 ? 4 : n <= 20 ? 3 : 2, order = [];
-      b.letters.forEach(function(l, k){ l.hp = hp; for(j = 0; j < hp; j++) order.push(k); });
-      order = shuffle(order);
-      order.forEach(function(k, q){
+      var els = fxWithIpa(b.el), main = [];
+      fxChars(els, function(ch, ni){ b.letters.push({ch:ch.ch, x:ch.x, y:ch.y, w:ch.w, h:ch.h, font:ch.font, c:ch.c, main:ni === 0, hole:null, dx:0, dy:0, rot:0, tr:0, kx:0, ky:0, dead:false}); });
+      b.letters.forEach(function(l, k){ if(l.main) main.push(k); });
+      if(!main.length){ fxArrow = null; return; }
+      var n = Math.min(ARROW_MAX, main.length), pick = [];
+      for(i = 0; i < n; i++) pick.push(main[Math.min(main.length - 1, Math.floor((i + 0.5) * main.length / n))]);   // 字比箭多：平均挑，整個字從頭到尾都有箭
+      pick = shuffle(pick);
+      pick.forEach(function(k, q){
         var l = b.letters[k], left = Math.random() < 0.5;
-        var tx = l.x + fxRnd(-0.3, 0.3) * l.w, ty = l.y + fxRnd(-0.3, 0.3) * l.h;
-        var sx = left ? -20 : fxW + 20, sy = ty + fxRnd(-0.55, 0.25) * fxH;
-        b.arrows.push({li:k, t:q / order.length * ARROW_SPAN + fxRnd(0, 30), sx:sx, sy:sy, tx:tx, ty:ty, ang:Math.atan2(ty - sy, tx - sx), st:0, x:0, y:0, vx:0, vy:0, vr:0, rot:0, q:0, life:1});
+        var ang = (left ? 1 : -1) * fxRnd(0.5, 0.85) + (left ? 0 : Math.PI);          // 從左上或右上斜斜往下
+        var tx = l.x + fxRnd(-0.12, 0.12) * l.w, ty = l.y + fxRnd(-0.1, 0.15) * l.h, d = 300;
+        b.arrows.push({li:k, t:120 + q * ARROW_GAP, sx:tx - Math.cos(ang) * d, sy:ty - Math.sin(ang) * d, tx:tx, ty:ty, ang:ang, st:0, x:0, y:0, vx:0, vy:0, vr:0, rot:0, q:0, hit:0});
       });
+      b.tEnd = 120 + (n - 1) * ARROW_GAP + ARROW_FLY + ARROW_HOLD;
       b.card = getComputedStyle(document.documentElement).getPropertyValue("--card").trim() || "#fff";
       els.forEach(function(nd){ nd.style.visibility = "hidden"; });
       b.t0 = b.last = now;
     }
     var t = now - b.t0, dt = Math.min(3, Math.max(0.25, (now - b.last) / 16.667)); b.last = now;
-    // 字母：還沒碎的畫出來，中箭的地方挖洞
+    if(!b.broke && t >= b.tEnd){         // 釘完也看夠了：整個字碎掉，箭跟著掉
+      b.broke = true;
+      b.letters.forEach(function(l){ if(!l.dead){ l.dead = true; fxArrowChips(b, l, Math.round(Math.min(22, 8 + l.w * l.h / 70)), fxRnd(0, 6.3), 1); } });
+      b.arrows.forEach(function(c){ if(c.st === 2){ c.st = 3; c.rot = c.ang; c.vx = Math.cos(c.ang) * fxRnd(0.3, 1.5); c.vy = fxRnd(-2.5, -0.5); c.vr = (Math.cos(c.ang) > 0 ? 1 : -1) * fxRnd(0.02, 0.07); } });
+    }
+    // 字母：中箭的被撞歪（往箭的方向推一下再彈回一半），洞是字卡的底色
     for(i = 0; i < b.letters.length; i++){
       L = b.letters[i]; if(L.dead) continue;
-      if(L.shake > 0.1) L.shake *= Math.pow(0.8, dt); else L.shake = 0;
-      var ox = L.shake ? fxRnd(-L.shake, L.shake) : 0, oy = L.shake ? fxRnd(-L.shake, L.shake) * 0.6 : 0;
-      ctx.font = L.font; ctx.fillStyle = L.c; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(L.ch, L.x + ox, L.y + oy);
-      ctx.fillStyle = b.card;
-      for(j = 0; j < L.holes.length; j++){ ctx.beginPath(); ctx.arc(L.holes[j][0] + ox, L.holes[j][1] + oy, L.holes[j][2], 0, 6.3); ctx.fill(); }
+      L.dx += (L.kx - L.dx) * Math.min(1, 0.35 * dt); L.dy += (L.ky - L.dy) * Math.min(1, 0.35 * dt); L.rot += (L.tr - L.rot) * Math.min(1, 0.35 * dt);
+      ctx.save(); ctx.translate(L.x + L.dx, L.y + L.dy); ctx.rotate(L.rot);
+      ctx.font = L.font; ctx.fillStyle = L.c; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(L.ch, 0, 0);
+      if(L.hole){
+        ctx.fillStyle = b.card; ctx.strokeStyle = b.card; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.arc(L.hole[0], L.hole[1], 3.4, 0, 6.3); ctx.fill();
+        for(j = 0; j < L.hole[2].length; j++){ ctx.beginPath(); ctx.moveTo(L.hole[0], L.hole[1]); ctx.lineTo(L.hole[0] + Math.cos(L.hole[2][j][0]) * L.hole[2][j][1], L.hole[1] + Math.sin(L.hole[2][j][0]) * L.hole[2][j][1]); ctx.stroke(); }   // 裂痕
+      }
+      ctx.restore();
     }
-    // 箭：st 0＝還沒射、1＝在飛、2＝插在字母上、3＝往下掉
+    // 箭：st 0＝還沒射、1＝在飛、2＝釘在字母上、3＝往下掉
     for(i = b.arrows.length - 1; i >= 0; i--){
       a = b.arrows[i];
       if(a.st === 0){ if(t < a.t) continue; a.st = 1; }
@@ -2745,32 +2764,29 @@ header{display:flex;flex-direction:column;gap:14px}
         var f = (t - a.t) / ARROW_FLY;
         if(f < 1){
           var hx = a.sx + (a.tx - a.sx) * f, hy = a.sy + (a.ty - a.sy) * f;
-          ctx.strokeStyle = "rgba(160,165,180,.28)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(hx - Math.cos(a.ang) * ARROW_LEN, hy - Math.sin(a.ang) * ARROW_LEN); ctx.lineTo(hx - Math.cos(a.ang) * (ARROW_LEN + 40), hy - Math.sin(a.ang) * (ARROW_LEN + 40)); ctx.stroke();
-          fxArrowDraw(ctx, hx, hy, a.ang, 1);
+          ctx.strokeStyle = "rgba(160,165,180,.3)"; ctx.lineWidth = 2; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(hx - Math.cos(a.ang) * ARROW_LEN, hy - Math.sin(a.ang) * ARROW_LEN); ctx.lineTo(hx - Math.cos(a.ang) * (ARROW_LEN + 55), hy - Math.sin(a.ang) * (ARROW_LEN + 55)); ctx.stroke();
+          fxArrowDraw(ctx, hx, hy, a.ang, 0);
           continue;
         }
-        // 射中了
-        L = b.letters[a.li];
-        a.x = a.tx + Math.cos(a.ang) * 5; a.y = a.ty + Math.sin(a.ang) * 5; a.q = 0.22; a.hit = t;
-        if(L.dead){ a.st = 3; a.vx = Math.cos(a.ang) * 7; a.vy = Math.sin(a.ang) * 7; a.vr = fxRnd(-0.12, 0.12); a.rot = a.ang; }   // 字母已經碎了：直接飛過去
-        else{
-          a.st = 2; L.hp--; L.shake = 4.5; L.holes.push([a.tx, a.ty, fxRnd(2.2, 3.6)]);
-          for(j = 0; j < 5; j++) b.parts.push({x:a.tx, y:a.ty, vx:Math.cos(a.ang) * fxRnd(1, 5) + fxRnd(-1.5, 1.5), vy:Math.sin(a.ang) * fxRnd(1, 4) - fxRnd(0.5, 3), rot:fxRnd(0, 6), vr:fxRnd(-0.5, 0.5), w:fxRnd(1.5, 3.5), h:fxRnd(1.5, 3), c:L.c, life:1, dec:fxRnd(0.02, 0.035)});
-          if(L.hp <= 0){               // 這個字母被射爛：碎成一堆小塊，插在上面的箭一起掉下去
-            L.dead = true;
-            var nn = Math.round(Math.min(26, 10 + L.w * L.h / 60));
-            for(j = 0; j < nn; j++) b.parts.push({x:L.x + fxRnd(-0.45, 0.45) * L.w, y:L.y + fxRnd(-0.4, 0.4) * L.h, vx:Math.cos(a.ang) * fxRnd(0.5, 4.5) + fxRnd(-2, 2), vy:fxRnd(-4.5, 0.5), rot:fxRnd(0, 6), vr:fxRnd(-0.5, 0.5), w:fxRnd(2, 5.5), h:fxRnd(1.5, 4.5), c:L.c, life:1, dec:fxRnd(0.012, 0.022)});
-            for(j = 0; j < b.arrows.length; j++){ c = b.arrows[j]; if(c.li === a.li && c.st === 2){ c.st = 3; c.vx = Math.cos(c.ang) * fxRnd(0.5, 2.5); c.vy = fxRnd(-3, -0.5); c.vr = fxRnd(-0.1, 0.1) + (Math.cos(c.ang) > 0 ? 0.03 : -0.03); c.rot = c.ang; } }
-          }
-        }
+        L = b.letters[a.li];               // 釘住了
+        a.st = 2; a.hit = t; a.q = 0.2;
+        L.kx = Math.cos(a.ang) * 3; L.ky = Math.sin(a.ang) * 4; L.tr = (Math.cos(a.ang) > 0 ? 1 : -1) * fxRnd(0.08, 0.2);
+        L.dx = Math.cos(a.ang) * 9; L.dy = Math.sin(a.ang) * 10; L.rot = L.tr * 2.2;
+        var cr = [], nc = 3 + Math.floor(Math.random() * 3);
+        for(j = 0; j < nc; j++) cr.push([fxRnd(0, 6.3), fxRnd(5, 11)]);
+        L.hole = [a.tx - L.x, a.ty - L.y, cr];
+        fxArrowChips(b, {x:a.tx, y:a.ty, w:0, h:0, c:L.c}, 6, a.ang, 0);
       }
-      if(a.st === 2){                    // 插著：箭尾抖幾下
-        var wob = Math.sin((t - a.hit) / 22) * a.q; a.q *= Math.pow(0.9, dt);
-        fxArrowDraw(ctx, a.x, a.y, a.ang + wob, 1);
+      if(a.st === 2){                    // 釘著：跟著字母一起歪，箭尾抖幾下
+        L = b.letters[a.li];
+        var wob = Math.sin((t - a.hit) / 20) * a.q; a.q *= Math.pow(0.88, dt);
+        a.x = a.tx + L.dx + Math.cos(a.ang) * 6; a.y = a.ty + L.dy + Math.sin(a.ang) * 6;
+        fxArrowDraw(ctx, a.x, a.y, a.ang + wob, 12);
       }else if(a.st === 3){
         a.vy += 0.5 * dt; a.x += a.vx * dt; a.y += a.vy * dt; a.rot += a.vr * dt;
-        if(a.y > fxH + 60 || a.x < -80 || a.x > fxW + 80){ b.arrows.splice(i, 1); continue; }
-        fxArrowDraw(ctx, a.x, a.y, a.rot, 1);
+        if(a.y > fxH + 80 || a.x < -90 || a.x > fxW + 90){ b.arrows.splice(i, 1); continue; }
+        fxArrowDraw(ctx, a.x, a.y, a.rot, 0);
       }
     }
     for(i = b.parts.length - 1; i >= 0; i--){
@@ -2779,8 +2795,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(p.life <= 0 || p.y > fxH + 10){ b.parts.splice(i, 1); continue; }
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.min(1, p.life * 3); ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
     }
-    if(t > ARROW_SPAN + ARROW_FLY + 200 && !b.parts.length && !b.arrows.length){ fxArrow = null; if(b.demo) fxGoneSync(b.w); }
-    else if(t > 3500){ fxArrow = null; if(b.demo) fxGoneSync(b.w); }   // 保險：不管怎樣 3.5 秒一定結束
+    if((b.broke && !b.parts.length && !b.arrows.length) || t > 4500){ fxArrow = null; if(b.demo) fxGoneSync(b.w); }   // 保險：不管怎樣 4.5 秒一定結束
   }
   /* 大象踩扁字（使用者 2026-12-09 加的，看過預覽後定的：小一點、可愛版的小象，從右走到左）：
      一隻小象從字卡右邊走進來、走到左邊出去，腳踩到哪個字母，那個字母（和音標）就扁掉，每踏一步腳邊噴灰塵。約 2 秒。
