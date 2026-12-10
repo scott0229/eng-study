@@ -519,22 +519,20 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 滑過變色只給有滑鼠的裝置：手機點完後 hover 會黏在最後點的位置 */
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
 .choice:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
-/* 鍵盤作答（↑↓ 選好、按 → 或 Enter）：選的那個選項右邊用力蓋下一個印章（使用者 2026-12-10 看過預覽選的；一開始試過鐵鎚）。
-   印章從很大、很淡縮下來蓋住，答對是綠色的「對」，答錯是紅色的「錯」。蓋完留著，到選項重畫（換題）才不見。
+/* 鍵盤作答（↑↓ 選好、按 → 或 Enter）：選的那個選項右邊出現一個印章（直接出現，沒有動畫；使用者同一天看過預覽把蓋下去的動作拿掉）（使用者 2026-12-10 看過預覽選的；一開始試過鐵鎚）。
+   答對是綠色的「對」，答錯是紅色的「錯」。蓋完留著，到選項重畫（換題）才不見。
    印泥的質感用 SVG 濾鏡 #inkpad（寫在 body 最前面）：邊緣抖一點、墨色有深有淺、帶細細的飛白，旁邊濺幾點墨 */
 .choice.hit{z-index:3}   /* 印章會超出選項一點：蓋在上下兩格的上面。選項本身不動，只有印章在動（使用者 2026-12-10 指定） */
 .choices.stamped .choice::after{display:none}   /* 蓋了章的這一題，選項右邊都不再寫 ✓／✗（使用者 2026-12-10 指定）；正確答案看綠底 */
 .stamp{position:absolute;right:.75em;top:50%;width:48px;height:48px;margin-top:-24px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
   border:3px solid currentColor;border-radius:50%;outline:1.5px solid currentColor;outline-offset:-7.5px;
   font-family:var(--f-ui);font-size:21px;font-weight:700;letter-spacing:0;line-height:1;color:var(--matcha-strong);pointer-events:none;
-  transform:rotate(-14deg);opacity:.92;animation:stamp-in .5s cubic-bezier(.2,.9,.3,1) both;
+  transform:rotate(-14deg);opacity:.92;
   filter:url(#inkpad)}
-.stamp::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:2px;border-radius:50%;color:inherit;opacity:.8;animation:stamp-dots .5s linear both;
+.stamp::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:2px;border-radius:50%;color:inherit;opacity:.7;
   box-shadow:-31px -9px 0 0,-28px 14px 0 -.3px,27px -20px 0 0,33px 6px 0 -.2px,6px 30px 0 0,-12px -31px 0 -.3px,20px 27px 0 -.4px,-34px 3px 0 -.5px}
-@keyframes stamp-dots{0%,37%{opacity:0;transform:scale(.4)}48%{opacity:.85;transform:scale(1)}100%{opacity:.7;transform:scale(1)}}
 
 .stamp.bad{color:var(--shu)}
-@keyframes stamp-in{0%{opacity:0;transform:rotate(-26deg) scale(3.4)}38%{opacity:.95;transform:rotate(-14deg) scale(.86)}56%{transform:rotate(-14deg) scale(1.07)}100%{opacity:.92;transform:rotate(-14deg) scale(1)}}
 .choice.kb{border-color:var(--ai);box-shadow:inset 0 0 0 1px var(--ai)}   /* 鍵盤 ↑↓ 選到的選項 */
 .choice .pos{color:var(--ink-soft);font-size:calc(.85em + 1px);font-weight:600}   /* 選項裡的詞性（n.／v.／adj.）：亮一點才看得清楚；大 1px、粗體（使用者 2026-12-08 指定；這個字型載入的粗體是 600） */
 .choice[data-state="right"]{background:var(--matcha-wash);color:var(--matcha-strong)}   /* 框線維持原本的顏色 */
