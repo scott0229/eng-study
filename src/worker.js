@@ -400,6 +400,7 @@ function cleanUser(body) {
     if (mix.length) out.prefs.mix = mix;
     if (p.ex === 0 || p.ex === 1) out.prefs.ex = p.ex;
     if (p.syl === 0 || p.syl === 1) out.prefs.syl = p.syl;   // 答完標示音節（1＝開；2026-12-09）
+    if (p.rt === 0 || p.rt === 1) out.prefs.rt = p.rt;       // 作答時間算進 FSRS（1＝開；2026-12-10）
     if ([0, 2, 2.5, 3].includes(p.an)) out.prefs.an = p.an;   // 自動播下一題的秒數（0＝關）
     if (p.hard === 0 || p.hard === 1) out.prefs.hard = p.hard;   // 選項難度（1＝困難）
     // 連續答對幾題放一次特效（0＝關）。2026-12-08 升級：新版網頁改用 fx2（大家都從 5 開始），fx 是升級前的舊值，只有還沒更新的網頁在用
@@ -458,9 +459,9 @@ function cleanUser(body) {
     const x = WORD_KEY.test(k) ? cleanSkip(sk[k]) : null;
     if (x) out.sk[k] = x;
   }
-  const sl = body.sl && typeof body.sl === "object" ? body.sl : {};   // 標了「不確定」的字，格式跟 sk 一樣
-  for (const k of Object.keys(sl).slice(0, MAX_KEYS)) {
-    const x = WORD_KEY.test(k) ? cleanSkip(sl[k]) : null;
+  const slow = body.sl && typeof body.sl === "object" ? body.sl : {};   // 標了「不確定」的字，格式跟 sk 一樣
+  for (const k of Object.keys(slow).slice(0, MAX_KEYS)) {
+    const x = WORD_KEY.test(k) ? cleanSkip(slow[k]) : null;
     if (x) out.sl[k] = x;
   }
   return out;
@@ -512,6 +513,7 @@ function mergeInto(merged, incoming) {
     if (!merged.prefs.mix && Array.isArray(old.mix)) merged.prefs.mix = old.mix;
     if (merged.prefs.ex === undefined && (old.ex === 0 || old.ex === 1)) merged.prefs.ex = old.ex;
     if (merged.prefs.syl === undefined && (old.syl === 0 || old.syl === 1)) merged.prefs.syl = old.syl;
+    if (merged.prefs.rt === undefined && (old.rt === 0 || old.rt === 1)) merged.prefs.rt = old.rt;
     if (merged.prefs.an === undefined && [0, 2, 2.5, 3].includes(old.an)) merged.prefs.an = old.an;
     if (merged.prefs.hard === undefined && (old.hard === 0 || old.hard === 1)) merged.prefs.hard = old.hard;
     if (merged.prefs.fx === undefined && [0, 3, 5, 10, 20].includes(old.fx)) merged.prefs.fx = old.fx;

@@ -207,6 +207,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .rfsec + .rfsec{border-top:1px solid var(--rule);padding-top:14px}
 .rfh{color:var(--ink);font-weight:600}
 .rfd{font-size:.86rem;margin-top:4px}   /* 說明跟上面的標題（剛答錯的字、FSRS 目標記憶保留率）多隔一點 */
+.rfsw{padding:0;border:0}   /* 複習頻率對話框裡的開關那一列：標題在左、開關在右，沒有上下的間距和線 */
+.rfd.rfswd{margin-top:0}
 .rfopts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
 .rfopt{
   appearance:none;cursor:pointer;min-width:3.4em;
@@ -918,6 +920,13 @@ header{display:flex;flex-direction:column;gap:14px}
           <tbody id="rf-tbody"></tbody>
         </table>
       </div>
+      <!-- 作答時間算進 FSRS（使用者 2026-12-10 指定做成開關，預設開）：開＝答對但想很久的字評成 Hard，下次比較快再出 -->
+      <div class="rfsec">
+        <button class="setrow rfsw" id="rf-rt" type="button" role="switch" aria-checked="true" title="答對但想很久的字，下次比較快再出現">
+          <span class="rfh">答題時間加入 FSRS</span><span class="tgl" aria-hidden="true"></span>
+        </button>
+        <div class="rfd rfswd">答對但想很久的字，下次比較快再出現</div>
+      </div>
       <div class="lvbtns">
         <button class="lvreset" id="rf-wipe" type="button" title="答對次數和 FSRS 複習排程全部歸零，所有字從新字開始">清除學習紀錄</button>
         <button class="lvreset lvclose" id="rf-close" type="button">離開</button>
@@ -1167,6 +1176,7 @@ header{display:flex;flex-direction:column;gap:14px}
        舊的 fxEvery／prefs.fx（預設 10，或各人選過的值）一律不讀，所以每台裝置、每個帳號都從 5 開始，之後再改的才算數 */
     fxEvery:5,
     auto:0,                                        // 答題後幾秒自動換下一題：0＝關（預設）、2、2.5、3；跟著帳號同步
+    rtFsrs:true,                                  // 作答時間算進 FSRS（複習頻率對話框的開關）：答對但想很久評成 Hard；關掉就一律 Good
     syl:false,                                     // 答完後字卡的單字標音節斷點和重音：預設關；跟著帳號同步
     hard:true,                                     // 選項難度：false＝一般（隨機挑），true＝困難（長得像、同詞性、同等級）；跟著帳號同步
     again:10,                                     // 剛答錯的字隔幾題再出：5／10／20／30，只存本機
@@ -1233,6 +1243,7 @@ header{display:flex;flex-direction:column;gap:14px}
         // 發音的開關隱藏了（2026-12-07），所以不讀存下來的值，一律是開的：不然之前按成靜音的裝置會沒辦法開回來
         if(typeof d.examples === "boolean") state.examples = d.examples;
         if(typeof d.syl === "boolean") state.syl = d.syl;
+        if(typeof d.rtFsrs === "boolean") state.rtFsrs = d.rtFsrs;
         if(AUTO_OPTS.indexOf(d.auto) !== -1) state.auto = d.auto;
         // 加強複習、單字表：每次進來都是收起來的，不記上次有沒有打開（使用者 2026-12-09 要的；之前會照上次的狀態）
         if(typeof d.hard === "boolean") state.hard = d.hard;
@@ -1346,7 +1357,7 @@ header{display:flex;flex-direction:column;gap:14px}
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
         phrOn:2,
-        sound:state.sound, examples:state.examples, syl:state.syl, auto:state.auto, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
+        sound:state.sound, examples:state.examples, syl:state.syl, rtFsrs:state.rtFsrs, auto:state.auto, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
         rt:state.rt, slow:state.slow,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
@@ -2134,7 +2145,7 @@ header{display:flex;flex-direction:column;gap:14px}
       rvSet(k, ne);
     }
     state.marks[k] = m;
-    fsrsAnswer(k, ok, slow);                    // FSRS：更新這個字的記憶狀態，決定下次哪一天到期（答對但慢評成 Hard）
+    fsrsAnswer(k, ok, slow && state.rtFsrs);                    // FSRS：更新這個字的記憶狀態，決定下次哪一天到期（答對但慢評成 Hard）
     state.dirty[k] = 1;                         // 這個字改過了：登入的話等一下送上去
     state.last = k;
     save();
@@ -3319,7 +3330,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardSlow:$("card-slow"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    examples:$("examples"), sylsw:$("sylsw"), autoOpts:$("auto-opts"), hard:$("hard"), hardQuick:$("hard-quick"), score:$("score"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
+    examples:$("examples"), sylsw:$("sylsw"), rfRt:$("rf-rt"), autoOpts:$("auto-opts"), hard:$("hard"), hardQuick:$("hard-quick"), score:$("score"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), fxAll:$("fx-all"), fxDlg:$("fxdlg"), fxDlgX:$("fxdlg-x"), fxDlgList:$("fxdlg-list"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
@@ -4317,6 +4328,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.againVal.textContent = state.again + "・" + Math.round(state.retention * 100) + "%";
     Array.prototype.forEach.call(el.rfAgain.children, function(b){ b.setAttribute("aria-pressed", Number(b.dataset.v) === state.again ? "true" : "false"); });
     Array.prototype.forEach.call(el.rfRet.children, function(b){ b.setAttribute("aria-pressed", Number(b.dataset.v) === state.retention ? "true" : "false"); });
+    el.rfRt.setAttribute("aria-checked", state.rtFsrs ? "true" : "false");
     el.rfAgainDesc.textContent = "隔 " + state.again + " 題再出一次，那次答對再隔 " + state.again * 2 + " 題出一次";
     // 對照表：每個保留率一列。隔幾天：一個新字每次都準時答對，照那個保留率實際算四次
     el.rfTbody.textContent = "";
@@ -4368,6 +4380,7 @@ header{display:flex;flex-direction:column;gap:14px}
     showFreq(false);
   });
   el.rfX.addEventListener("click", function(){ showFreq(false); });
+  el.rfRt.addEventListener("click", function(){ state.rtFsrs = !state.rtFsrs; prefsChanged(); save(); renderFreq(); });
   el.rfAgain.addEventListener("click", function(e){
     var b = e.target.closest && e.target.closest(".rfopt");
     if(!b) return;
@@ -5050,6 +5063,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(rmix.length && rmix.join() !== mixList().join()){ state.mixModes = rmix; mixBag = []; sync.redraw = true; }
       if((rp.ex === 0 || rp.ex === 1) && !!rp.ex !== state.examples){ state.examples = !!rp.ex; sync.redraw = true; }
       if((rp.syl === 0 || rp.syl === 1) && !!rp.syl !== state.syl){ state.syl = !!rp.syl; sync.redraw = true; }
+      if((rp.rt === 0 || rp.rt === 1) && !!rp.rt !== state.rtFsrs){ state.rtFsrs = !!rp.rt; changed = true; }
       if(AUTO_OPTS.indexOf(rp.an) !== -1 && rp.an !== state.auto){ state.auto = rp.an; sync.redraw = true; }
       if((rp.hard === 0 || rp.hard === 1) && !!rp.hard !== state.hard){ state.hard = !!rp.hard; sync.redraw = true; }
       // 只讀 fx2：帳號裡舊的 fx（升級前的值）不拿來用，沒有 fx2 就不動這台的
@@ -5082,7 +5096,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(state.fsrs[w]) body.fsrs[w] = state.fsrs[w];
       });
     }
-    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, syl:state.syl ? 1 : 0, an:state.auto, hard:state.hard ? 1 : 0, fx2:state.fxEvery, t:state.prefsT};
+    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, syl:state.syl ? 1 : 0, rt:state.rtFsrs ? 1 : 0, an:state.auto, hard:state.hard ? 1 : 0, fx2:state.fxEvery, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, rv:rvTab() ? 1 : 0, t:state.selT};   // rv：第一排選著「複習」
     if(sentPts >= 0){ body.dev = state.deviceId; body.pts = sentPts; body.ptsE = sentPtsE; }   // 這台拿到的分數，和這台上次歸零的時間
