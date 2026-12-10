@@ -1242,6 +1242,12 @@ header{display:flex;flex-direction:column;gap:14px}
         if(d.again === 5 || d.again === 10 || d.again === 20 || d.again === 30) state.again = d.again;
         // 存在 retention2。第一版存在 retention，但那是還沒選過就自動存下的預設值 95%；預設改成 90% 之後不沿用，大家都從 90% 開始
         if(RETENTIONS.indexOf(d.retention2) !== -1) state.retention = d.retention2;
+        if(d.rt && typeof d.rt === "object"){                // 各模式最近的作答時間（毫秒）
+          state.rt = {};
+          Object.keys(d.rt).slice(0, 8).forEach(function(m){
+            if(Array.isArray(d.rt[m])) state.rt[m] = d.rt[m].filter(function(x){ return x > 0 && x <= RT_MAX; }).slice(-RT_KEEP);
+          });
+        }
         if(typeof d.weak === "boolean") state.weak = d.weak;
         if(typeof d.owner === "string" && d.owner) state.owner = d.owner;
         if(state.owner && d.account && typeof d.account === "object" && d.account.id === state.owner){
@@ -1338,6 +1344,7 @@ header{display:flex;flex-direction:column;gap:14px}
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
         phrOn:2,
         sound:state.sound, examples:state.examples, syl:state.syl, auto:state.auto, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
+        rt:state.rt,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
@@ -1376,7 +1383,7 @@ header{display:flex;flex-direction:column;gap:14px}
     return fsrsClamp(Math.round(s * (Math.pow(retention, 1 / FSRS_DECAY) - 1) / FSRS_FACTOR), 1, FSRS_S_MAX);
   }
   function fsrsInitD(g){ return FSRS_W[4] - Math.exp((g - 1) * FSRS_W[5]) + 1; }
-  // 作答一次之後的 [S, D]。st＝作答前的 [S, D]（第一次作答給 null），t＝距離上次作答幾天（同一天是 0），g＝1 答錯／3 答對
+  // 作答一次之後的 [S, D]。st＝作答前的 [S, D]（第一次作答給 null），t＝距離上次作答幾天（同一天是 0），g＝1 答錯／2 答對但慢（Hard）／3 答對
   function fsrsNext(st, t, g){
     var w = FSRS_W;
     if(!st) return [fsrsClamp(w[g - 1], FSRS_S_MIN, FSRS_S_MAX), fsrsClamp(fsrsInitD(g), 1, 10)];
@@ -1391,7 +1398,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var fail = w[11] * Math.pow(d, -w[12]) * (Math.pow(s + 1, w[13]) - 1) * Math.exp((1 - r) * w[14]);
       ns = Math.min(fsrsClamp(fail, FSRS_S_MIN, FSRS_S_MAX), s / Math.exp(w[17] * w[18]));
     }else{                                                             // 隔天以後答對：越難的字、S 越大的字加得越少；快忘了才答對加得越多
-      ns = s * (1 + Math.exp(w[8]) * (11 - d) * Math.pow(s, -w[9]) * (Math.exp((1 - r) * w[10]) - 1));
+      ns = s * (1 + Math.exp(w[8]) * (11 - d) * Math.pow(s, -w[9]) * (Math.exp((1 - r) * w[10]) - 1) * (g === 2 ? w[15] : 1));   // g＝2（Hard，答對但慢）：加得比較少
     }
     return [fsrsClamp(ns, FSRS_S_MIN, FSRS_S_MAX), nd];
   }
@@ -1407,10 +1414,10 @@ header{display:flex;flex-direction:column;gap:14px}
   // 這個字哪一天到期：上次作答那天＋照目標記憶保留率算出來的間隔；起始狀態直接用第四格記的那一天
   function fsrsDueDay(st){ return st.length > 3 ? st[3] : dayIndex(st[2] * 1000) + fsrsInterval(st[0], state.retention); }
   // 作答之後更新這個字的 FSRS 狀態（record 呼叫）
-  function fsrsAnswer(w, ok){
+  function fsrsAnswer(w, ok, slow){
     var now = Date.now(), st = state.fsrs[w];
     var t = st ? Math.max(0, dayIndex(now) - dayIndex(st[2] * 1000)) : 0;
-    var n = fsrsNext(st, t, ok ? 3 : 1);
+    var n = fsrsNext(st, t, ok ? (slow ? 2 : 3) : 1);
     state.fsrs[w] = [Math.round(n[0] * 10000) / 10000, Math.round(n[1] * 1000) / 1000, Math.round(now / 1000)];
   }
   /* 起始狀態：還沒有 FSRS 以前答過的字、在別台裝置答對後同步過來的字，沒有作答時間可以算，先給一個起點：
@@ -1825,6 +1832,7 @@ header{display:flex;flex-direction:column;gap:14px}
     avoidRepeat(prev);
     state.current = state.queue.shift() || null;
     exDraw(state.current);                         // 三句例句隨機挑一句
+    rtStart();                                     // 開始計這一題的作答時間
     state.qm = state.mode === "mix" && state.current ? drawMix() : null;   // 混合：這一題用哪一種
     state.revealed = false;
     state.picked = null;
@@ -2011,6 +2019,34 @@ header{display:flex;flex-direction:column;gap:14px}
     state.queue = q;
   }
 
+  /* ---------- 作答時間（使用者 2026-12-10 指定） ----------
+     從題目出現到選答案花了多久，代表對這個字熟不熟。答對但明顯比自己平常慢的，算「答對但慢」：
+       FSRS 評成 Hard（2）而不是 Good（3），下次比較快再出；多益詞彙估算裡只算半題答對。
+     「慢」跟自己比：超過這個模式最近 30 次答對時間的中位數的 2 倍，而且至少 3 秒；樣本不到 10 次先不判。各模式分開算（聽音本來就比較久）。
+     離開去做別的事的不算（時間丟掉，照一般答對算）：超過 20 秒、中途切到別的分頁／視窗、螢幕關掉。
+     秒答不評成 Easy：四選一秒答可能只是猜中，Easy 第一次就隔 8 天，風險太高。時間只存本機（state.rt）。 */
+  var RT_MAX = 20000, RT_KEEP = 30, RT_MIN_N = 10, RT_FLOOR = 3000;
+  var rtT0 = 0, rtCard = null, rtAway = false;
+  function rtStart(){ rtT0 = Date.now(); rtCard = state.current; rtAway = !!document.hidden; }
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) rtAway = true; });
+  window.addEventListener("blur", function(){ rtAway = true; });
+  // 這一題答對了：是不是「答對但慢」。順便把這次的時間記進樣本
+  function rtSlow(){
+    if(!rtT0 || rtCard !== state.current) return false;       // 不是從頭計時的題目（往回看的、重新整理後還在的那一題）
+    var ms = Date.now() - rtT0;
+    rtT0 = 0;
+    if(rtAway || ms > RT_MAX || ms < 0) return false;          // 離開過：不算
+    var m = qMode(), all = state.rt || (state.rt = {}), a = all[m] || (all[m] = []), slow = false;
+    if(a.length >= RT_MIN_N){
+      var sorted = a.slice().sort(function(x, y){ return x - y; });
+      var med = sorted[Math.floor(sorted.length / 2)];
+      slow = ms >= RT_FLOOR && ms > med * 2;
+    }
+    a.push(ms);
+    if(a.length > RT_KEEP) a.shift();
+    return slow;
+  }
+
   /* ---------- 計分 ---------- */
   // 目前這個模式自己的測驗結果（沒有就建一份空的）
   function statOf(map, mode){
@@ -2020,14 +2056,16 @@ header{display:flex;flex-direction:column;gap:14px}
     return s;
   }
   function modeStat(){ return statOf(state.modeStats, state.mode); }
-  function bumpStat(s, ok, key){
+  function bumpStat(s, ok, key, slow){
     if(ok) s.r++; else s.w++;
     if(key){ var x = s.lv[key] || (s.lv[key] = {r:0, w:0}); if(ok) x.r++; else x.w++; }
+    // 答對但慢：另外記在「等級＋s」這一格（b1s…）的 r，多益詞彙估算用；總數和各列的正確率不看這一格
+    if(key && ok && slow){ var y = s.lv[key + "s"] || (s.lv[key + "s"] = {r:0, w:0}); y.r++; }
   }
   // 記一次作答到目前這個模式：key 是細項（單字的 CEFR 等級，或閱讀測驗的 test 編號），沒有就只記總數；item＝這題的單字或題號
-  function countAnswer(ok, key, item){
-    bumpStat(modeStat(), ok, key);                          // 畫面上的數字（這個帳號所有裝置加起來）
-    bumpStat(statOf(state.statsMine, state.mode), ok, key); // 這台裝置自己答的：同步時送這個
+  function countAnswer(ok, key, item, slow){
+    bumpStat(modeStat(), ok, key, slow);                          // 畫面上的數字（這個帳號所有裝置加起來）
+    bumpStat(statOf(state.statsMine, state.mode), ok, key, slow); // 這台裝置自己答的：同步時送這個
     var seen = state.seen[state.mode] || (state.seen[state.mode] = {});
     if(item && !seen[item]){                                // 第一次答到這個字（題）：不重複的數目加一
       seen[item] = 1;
@@ -2063,7 +2101,8 @@ header{display:flex;flex-direction:column;gap:14px}
     var m = state.marks[k] || {r:0,w:0};
     if(ok) m.r = (m.r || 0) + 1;
     else   m.w = (m.w || 0) + 1;
-    countAnswer(ok, LEVEL[k], k);               // 這個模式的測驗結果，連同這個字的 CEFR 等級
+    var slow = ok && rtSlow();                  // 答對但比自己平常慢很多（離開去做別的事的不算）
+    countAnswer(ok, LEVEL[k], k, slow);         // 這個模式的測驗結果，連同這個字的 CEFR 等級
     // 連續答對：答錯（按愛心也算）重新算，直接按 > 跳過不影響。只算單字卡，歷屆考題不算
     if(ok){
       state.streak++;
@@ -2085,7 +2124,7 @@ header{display:flex;flex-direction:column;gap:14px}
       rvSet(k, ne);
     }
     state.marks[k] = m;
-    fsrsAnswer(k, ok);                          // FSRS：更新這個字的記憶狀態，決定下次哪一天到期
+    fsrsAnswer(k, ok, slow);                    // FSRS：更新這個字的記憶狀態，決定下次哪一天到期（答對但慢評成 Hard）
     state.dirty[k] = 1;                         // 這個字改過了：登入的話等一下送上去
     state.last = k;
     save();
@@ -4152,7 +4191,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.lvTotal.textContent = MODE_NAME[state.mode] + "：" + (ms.r + ms.w) + " 題・" + (state.mode === "cloze" ? "不重複 " + uniq + " 題" : uniq + " 個單字");   // 「英→中：7 題・7 個單字」，用「・」隔開，不寫「總共」（使用者 2026-12-07 指定）
   }
   /* 多益詞彙估算（使用者 2026-12-10 指定加在正確率對話框）：只在多益、單字模式顯示。
-     每一段先把四選一猜對的 25% 扣掉，得到「真的認得」的比例，乘上那一段的分數寬度後加總；
+     每一段答對但慢的只算半題（見「作答時間」），再把四選一猜對的 25% 扣掉，得到「真的認得」的比例，乘上那一段的分數寬度後加總；
      答不到 10 題的段，拿比它低一段的八成來估（沒有更低的就拿高一段的）。
      選擇題認字會高估，所以往下修：顯示「加總 − 75 ～ 加總 − 25」這 50 分，取到 5 分。只看單字，不含聽力、文法、閱讀速度。 */
   var EST_BANDS = [["x120", 545], ["x550", 235], ["x785", 160], ["x945", 50]], EST_MIN = 50;
@@ -4161,9 +4200,10 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.mode === "cloze" || EXAM_GROUP[state.exam] !== "toeic"){ box.hidden = true; return; }
     var total = 0, known = EST_BANDS.map(function(b){
       var r = 0, w = 0;
-      (BANDS[b[0]] || []).forEach(function(l){ var x = lv[l]; if(x){ r += x.r || 0; w += x.w || 0; } });
+      var sl = 0;
+      (BANDS[b[0]] || []).forEach(function(l){ var x = lv[l], y = lv[l + "s"]; if(x){ r += x.r || 0; w += x.w || 0; } if(y) sl += y.r || 0; });
       total += r + w;
-      return r + w >= 10 ? Math.max(0, (r / (r + w) - 0.25) / 0.75) : null;
+      return r + w >= 10 ? Math.max(0, ((r - Math.min(sl, r) / 2) / (r + w) - 0.25) / 0.75) : null;   // 答對但慢的只算半題
     });
     box.hidden = false;
     box.textContent = "";
