@@ -1,0 +1,211 @@
+semantic|The two words have a semantic difference.|這兩個字在語意上有差別。|She studies semantic change in English.|她研究英文的語意變化。
+ion|An ion carries an electric charge.|離子帶有電荷。|Salt breaks into ions in water.|鹽在水中分解成離子。
+linguistic|Children develop linguistic skills quickly.|孩子的語言能力發展得很快。|The country has great linguistic variety.|這個國家的語言非常多樣。
+velocity|The ball left the bat at high velocity.|球以高速離開球棒。|Wind velocity rose during the storm.|暴風雨期間風速增加了。
+finite|The earth has finite resources.|地球的資源有限。|We have a finite amount of time.|我們的時間有限。
+receptor|The drug binds to a receptor in the brain.|這種藥會和大腦裡的一種受體結合。|Skin has receptors for heat and cold.|皮膚有感受冷熱的感受器。
+theorem|The teacher proved the theorem on the board.|老師在黑板上證明了這條定理。|Students must learn this theorem by heart.|學生必須把這條定理背起來。
+developmental|The child has a developmental delay.|這個孩子有發展遲緩。|Play is vital at every developmental stage.|遊戲在每個發育階段都很重要。
+molecular|She studies molecular biology.|她研究分子生物學。|The drug works at the molecular level.|這種藥在分子層次上起作用。
+membrane|A thin membrane covers the cell.|一層薄膜包覆著細胞。|Water passes through the membrane.|水會穿過這層膜。
+neuron|A neuron sends signals to other cells.|神經元把訊號傳給其他細胞。|The brain has billions of neurons.|大腦有數十億個神經元。
+lexical|The test checks lexical knowledge.|這項測驗檢測詞彙知識。|The two dialects have lexical differences.|這兩種方言有詞彙上的差異。
+marker|He wrote on the board with a marker.|他用麥克筆在白板上寫字。|The gene is a marker for the disease.|這個基因是這種疾病的標誌物。
+diagnosis|The doctor made a quick diagnosis.|醫生很快做出了診斷。|Early diagnosis improves the chance of a cure.|及早診斷能提高治癒的機會。
+mortality|Infant mortality has fallen.|嬰兒死亡率下降了。|The illness made him think about his mortality.|這場病讓他想到人終有一死。
+antibody|The body makes antibodies to fight infection.|身體會製造抗體來對抗感染。|The test looks for an antibody in the blood.|這項檢驗在血液裡找一種抗體。
+temporal|The study looks at temporal changes in rainfall.|這項研究探討降雨量隨時間的變化。|The film plays with temporal order.|這部電影玩弄時間的順序。
+mutation|The disease is caused by a gene mutation.|這種病是基因突變造成的。|A mutation changed the color of the flower.|一次突變改變了花的顏色。
+phonological|Children build phonological awareness early.|孩子很早就建立音韻覺識。|The two languages have phonological differences.|這兩種語言有音韻上的差異。
+onset|The onset of winter came early.|冬天來得很早。|Take the medicine at the onset of pain.|疼痛一開始就要吃藥。
+pathway|A stone pathway leads to the door.|一條石頭小徑通往門口。|The drug blocks a chemical pathway.|這種藥會阻斷一條化學途徑。
+subset|Only a subset of users saw the error.|只有一部分的使用者看到了這個錯誤。|The even numbers are a subset of the integers.|偶數是整數的子集。
+syntactic|The sentence has a syntactic error.|這個句子有句法錯誤。|English and Japanese have different syntactic rules.|英文和日文有不同的句法規則。
+prevalence|The prevalence of the disease is rising.|這種病的盛行率正在上升。|The study measured the prevalence of smoking.|這項研究測量了吸菸的普遍程度。
+chromosome|Humans have forty-six chromosomes.|人類有四十六條染色體。|The gene sits on the X chromosome.|這個基因位在 X 染色體上。
+locus|The gene is found at a locus on chromosome four.|這個基因位在第四號染色體的一個位點上。|The kitchen is the locus of family life.|廚房是家庭生活的中心。
+sin|Lying is a sin in many religions.|在許多宗教裡，說謊是一種罪。|He prayed after he sinned.|他犯了罪之後禱告。
+adolescent|The clinic treats adolescents.|這間診所治療青少年。|Adolescent boys grow quickly.|青春期的男孩長得很快。
+utterance|The child's first utterance was "mama".|這個孩子說出的第一句話是「媽媽」。|Each utterance was recorded and studied.|每一句話語都被錄下來研究。
+encode|The system encodes each message.|這套系統替每則訊息編碼。|Genes encode proteins.|基因為蛋白質編碼。
+incidence|The incidence of the flu is high this year.|今年流感的發生率很高。|The area has a low incidence of crime.|這個地區的犯罪發生率很低。
+trajectory|The ball followed a curved trajectory.|球沿著彎曲的軌跡前進。|Her career is on an upward trajectory.|她的職涯正往上走。
+manuscript|The writer sent the manuscript to her editor.|作家把手稿寄給了編輯。|The museum holds an ancient manuscript.|博物館收藏了一份古老的手稿。
+grammatical|The essay has a few grammatical errors.|這篇文章有幾個文法錯誤。|Is this sentence grammatical?|這個句子合乎文法嗎？
+amplitude|The wave has a large amplitude.|這個波的振幅很大。|We measured the amplitude of the signal.|我們測量了訊號的振幅。
+adaptation|The film is an adaptation of a novel.|這部電影改編自一本小說。|Thick fur is an adaptation to the cold.|厚厚的毛皮是對寒冷的適應。
+cortex|The cortex controls thought and language.|皮質掌管思考和語言。|The injury damaged part of the cortex.|這次受傷損害了部分大腦皮質。
+neural|The drug affects neural activity.|這種藥會影響神經活動。|The app uses a neural network.|這個應用程式使用神經網路。
+enzyme|An enzyme breaks down the sugar.|一種酵素把糖分解。|The enzyme works best at body heat.|這種酶在體溫下效果最好。
+sperm|The sperm swims toward the egg.|精子朝卵子游去。|The clinic tested his sperm count.|診所檢驗了他的精子數量。
+variant|A new variant of the virus appeared.|出現了一種新的病毒變種。|"Colour" is a British variant of "color".|「Colour」是「color」的英式拼法。
+evolutionary|The change gave the animal an evolutionary advantage.|這個改變讓這種動物有了演化上的優勢。|It is a slow, evolutionary process.|那是一個緩慢的演進過程。
+nonlinear|The relation between the two is nonlinear.|兩者之間的關係是非線性的。|The film tells its story in a nonlinear way.|這部電影用非線性的方式說故事。
+morphology|He studies the morphology of insects.|他研究昆蟲的形態。|Morphology deals with the forms of words.|詞法研究的是字的形式。
+syntax|The syntax of the sentence is wrong.|這個句子的句法不對。|The program has a syntax error.|這個程式有語法錯誤。
+gradient|The road has a steep gradient.|這條路的坡度很陡。|There is a heat gradient across the metal.|這塊金屬上有溫度梯度。
+paradigm|The discovery changed the paradigm.|這項發現改變了典範。|This is a paradigm of good design.|這是好設計的範例。
+infinite|The universe may be infinite.|宇宙可能是無限的。|She has infinite patience.|她有無窮的耐心。
+notation|Music uses its own notation.|音樂有自己的記號法。|The notation in this book is confusing.|這本書的符號很容易讓人混淆。
+rotation|The rotation of the earth takes a day.|地球自轉一圈要一天。|Farmers use crop rotation.|農民採用輪作。
+archaeology|She studied archaeology in Rome.|她在羅馬學考古學。|Archaeology tells us how people once lived.|考古學告訴我們從前的人怎麼生活。
+inhibit|Cold can inhibit plant growth.|寒冷會抑制植物生長。|Fear inhibits learning.|恐懼會阻礙學習。
+morphological|The two species show morphological differences.|這兩個物種有形態上的差異。|The word went through a morphological change.|這個字經歷了詞法上的變化。
+lateral|The fish has a lateral line on each side.|這種魚兩側各有一條側線。|She made a lateral move to another team.|她平調到了另一個團隊。
+calculus|She is taking calculus this term.|她這學期修微積分。|Calculus is used in physics.|物理學會用到微積分。
+longitudinal|It is a longitudinal study of child health.|這是一項兒童健康的長期追蹤研究。|The bridge has longitudinal cracks.|這座橋有縱向的裂縫。
+fetal|The scan checks fetal growth.|這項掃描檢查胎兒的成長。|The doctor listened to the fetal heartbeat.|醫生聽了胎兒的心跳。
+dialect|They speak a local dialect.|他們說一種當地的方言。|The dialect is hard for outsiders to follow.|這種方言外地人很難聽懂。
+colony|The island was once a British colony.|這座島曾是英國殖民地。|A colony of ants lives under the tree.|樹下住著一群螞蟻。
+algebra|We learn algebra in seventh grade.|我們七年級學代數。|He is good at algebra.|他的代數很好。
+diffusion|The diffusion of gas is faster in heat.|氣體在高溫下擴散得比較快。|The internet sped up the diffusion of ideas.|網路加快了思想的傳播。
+amino|Proteins are made of amino acids.|蛋白質是由胺基酸組成的。|The body cannot make every amino acid.|人體無法製造每一種胺基酸。
+indigenous|The plant is indigenous to Taiwan.|這種植物是台灣原生的。|The museum shows the art of indigenous peoples.|這座博物館展出原住民族的藝術。
+calcium|Milk is rich in calcium.|牛奶富含鈣質。|Bones need calcium to stay strong.|骨頭需要鈣才能保持強壯。
+critique|She wrote a critique of the film.|她寫了一篇這部電影的評論。|The class critiqued each other's essays.|全班互相評論彼此的文章。
+cue|The actor missed his cue.|那位演員錯過了他的提示。|Babies take cues from their parents.|嬰兒會從父母身上找線索。
+fertility|The fertility of the soil is high.|這片土壤很肥沃。|The clinic treats fertility problems.|這間診所治療生育問題。
+inhibition|The drug causes inhibition of cell growth.|這種藥會抑制細胞生長。|She lost her inhibitions and began to dance.|她拋開拘束，開始跳舞。
+transcription|I read a transcription of the speech.|我讀了這場演講的逐字稿。|Transcription copies the gene into RNA.|轉錄把基因複製成 RNA。
+adaptive|Humans are highly adaptive.|人類的適應力很強。|The car has adaptive headlights.|這輛車有適應式頭燈。
+equivalence|There is no exact equivalence between the two words.|這兩個字之間沒有完全的對等。|The test checks the equivalence of the two drugs.|這項試驗檢測兩種藥是否等效。
+pragmatic|She took a pragmatic approach.|她採取了務實的做法。|We need a pragmatic solution.|我們需要一個務實的解決辦法。
+commentary|He gave a live commentary on the match.|他為這場比賽做了現場講評。|The book includes a commentary on each poem.|這本書附有每首詩的註解。
+unstable|The ladder is unstable.|這把梯子不穩。|The region is politically unstable.|這個地區政治不穩定。
+radius|The circle has a radius of five centimeters.|這個圓的半徑是五公分。|He broke the radius in his left arm.|他左手臂的橈骨斷了。
+problematic|The plan is problematic.|這個計畫有問題。|Parking is problematic in the city center.|在市中心停車很棘手。
+linguistics|She has a degree in linguistics.|她有語言學的學位。|Linguistics is the study of language.|語言學是研究語言的學問。
+hormone|The hormone controls growth.|這種荷爾蒙控制生長。|Stress raises the level of the hormone.|壓力會讓這種激素的濃度升高。
+substrate|The enzyme acts on its substrate.|酵素作用在它的受質上。|The plants grow on a rocky substrate.|這些植物長在岩石基質上。
+randomize|We randomize the order of the questions.|我們把題目的順序隨機排列。|The study randomized patients into two groups.|這項研究把病人隨機分成兩組。
+sensory|The skin is a sensory organ.|皮膚是感覺器官。|The garden is a sensory delight.|這座花園讓感官非常享受。
+peripheral|She has good peripheral vision.|她的周邊視力很好。|A printer is a peripheral.|印表機是一種周邊設備。
+reproduction|The book explains plant reproduction.|這本書說明植物的繁殖。|The painting is a reproduction.|這幅畫是複製品。
+valve|Turn the valve to stop the water.|轉動閥門把水關掉。|The heart valve was replaced.|心臟瓣膜換掉了。
+thermal|We wear thermal underwear in winter.|我們冬天穿保暖內衣。|The plant uses thermal energy.|這座電廠使用熱能。
+flux|The industry is in a state of flux.|這個產業正處於不斷變動的狀態。|We measured the flux of heat through the wall.|我們測量了穿過牆壁的熱通量。
+nitrogen|Air is mostly nitrogen.|空氣大部分是氮氣。|Plants need nitrogen to grow.|植物需要氮才能生長。
+binary|Computers use binary code.|電腦使用二進位碼。|It is not a simple binary choice.|這不是單純的二選一。
+contour|The map shows the contours of the hills.|這張地圖顯示了山丘的等高線。|The seat follows the contour of your back.|這張椅子貼合你背部的輪廓。
+acceleration|The car has fast acceleration.|這輛車加速很快。|We saw an acceleration in sales.|我們看到銷售加速成長。
+wavelength|Red light has a long wavelength.|紅光的波長很長。|The two of us are on the same wavelength.|我們兩個很有默契。
+realm|The idea belongs to the realm of science.|這個想法屬於科學的領域。|The king ruled a large realm.|國王統治一個很大的王國。
+replication|DNA replication happens before cells divide.|DNA 複製發生在細胞分裂之前。|The replication of the study failed.|這項研究的重複實驗失敗了。
+interestingly|Interestingly, the two never met.|有趣的是，這兩個人從沒見過面。|Interestingly, sales rose in the rain.|有趣的是，下雨時銷售反而上升。
+displacement|The war caused the displacement of thousands.|戰爭造成數千人流離失所。|We measured the displacement of the spring.|我們測量了彈簧的位移。
+bacterial|He has a bacterial infection.|他有細菌感染。|Bacterial growth is slow in the cold.|細菌在低溫下生長緩慢。
+exponential|The site saw exponential growth.|這個網站出現了指數型的成長。|The curve shows an exponential rise.|這條曲線呈現急劇的上升。
+progression|The drug slows the progression of the disease.|這種藥能減緩病情的惡化。|There is a clear career progression at the firm.|這家公司有清楚的升遷路徑。
+cylinder|The can is a cylinder.|這個罐子是圓柱體。|The engine has four cylinders.|這個引擎有四個汽缸。
+sodium|Salt contains sodium.|鹽含有鈉。|Too much sodium raises blood pressure.|太多的鈉會讓血壓升高。
+predominantly|The town is predominantly rural.|這個城鎮以農村為主。|The class is predominantly female.|這個班上以女生居多。
+oscillation|The oscillation of the bridge worried engineers.|這座橋的擺動讓工程師很擔心。|We counted each oscillation of the spring.|我們數了彈簧每一次的振盪。
+crystal|Salt forms small crystals.|鹽會形成小小的晶體。|She wore a crystal necklace.|她戴著一條水晶項鍊。
+nest|The bird built a nest in the tree.|那隻鳥在樹上築了巢。|Swallows nest under the roof.|燕子在屋簷下築巢。
+resistant|The watch is water resistant.|這支手錶防水。|Some bacteria are resistant to drugs.|有些細菌有抗藥性。
+dimensional|The artist made a three-dimensional model.|藝術家做了一個立體模型。|The game has two-dimensional graphics.|這個遊戲的畫面是平面的。
+surgical|The surgical team worked for six hours.|手術團隊忙了六個小時。|She wore a surgical mask.|她戴著外科口罩。
+quantum|He studies quantum physics.|他研究量子物理。|The new chip is a quantum leap forward.|這款新晶片是飛躍性的進步。
+sediment|Sediment settled at the bottom of the lake.|沉積物沉到了湖底。|The river carries sediment to the sea.|這條河把沉積物帶到海裡。
+primer|The book is a primer on economics.|這本書是經濟學的入門書。|Paint a coat of primer first.|先上一層底漆。
+terminology|Medical terminology is hard to learn.|醫學術語很難學。|Avoid legal terminology in the letter.|信裡避免使用法律用語。
+reconstruct|Police tried to reconstruct the crime.|警方試圖重現犯罪經過。|They reconstructed the temple from old stones.|他們用舊石頭重建了神廟。
+metabolism|Exercise speeds up your metabolism.|運動能加快你的新陳代謝。|He has a slow metabolism.|他的新陳代謝很慢。
+motif|The bird is a common motif in her art.|鳥是她作品裡常見的主題。|The wallpaper has a flower motif.|壁紙有花朵圖案。
+dissertation|She is writing her dissertation.|她正在寫學位論文。|His dissertation is on urban poverty.|他的博士論文談的是都市貧窮。
+susceptible|Children are susceptible to colds.|小孩容易感冒。|The plant is susceptible to frost.|這種植物很怕霜害。
+coronary|He has coronary heart disease.|他有冠狀動脈心臟病。|Her father had a coronary last year.|她父親去年冠心病發作。
+polar|Polar bears live in the Arctic.|北極熊住在北極。|The two men hold polar views.|這兩個人的看法截然相反。
+inferior|The copy is inferior to the original.|這個複製品不如原版。|He never treated his staff as inferiors.|他從不把員工當下級看待。
+initiation|The initiation of the project was delayed.|這個專案的啟動延後了。|The club has a strange initiation.|這個社團有奇怪的入會儀式。
+proton|A proton has a positive charge.|質子帶正電。|The atom has one proton.|這個原子有一個質子。
+phosphate|Farmers add phosphate to the soil.|農民在土壤裡加磷酸鹽。|The lake has too much phosphate.|這座湖的磷酸鹽太多了。
+gravity|Gravity pulls objects toward the earth.|重力把物體拉向地球。|She did not grasp the gravity of the problem.|她沒有體會到問題的嚴重性。
+elimination|The elimination of waste saves money.|消除浪費能省錢。|The team faces elimination from the cup.|這支隊伍面臨在盃賽中被淘汰。
+optical|The shop sells optical instruments.|這家店賣光學儀器。|The picture is an optical illusion.|這張圖是視覺上的錯覺。
+rationality|Economists assume the rationality of buyers.|經濟學家假設買家是理性的。|Fear can defeat rationality.|恐懼可能戰勝理性。
+antibiotic|The doctor gave me an antibiotic.|醫生開了抗生素給我。|Antibiotics do not kill viruses.|抗生素殺不死病毒。
+sexuality|The course covers human sexuality.|這門課涵蓋人類的性特質。|He was open about his sexuality.|他對自己的性傾向很坦然。
+pest|The farmer sprayed the crops against pests.|農夫為作物噴藥防治害蟲。|My little brother can be a pest.|我弟弟有時候很煩人。
+fracture|He has a fracture in his leg.|他的腿骨折了。|The fall fractured her wrist.|那一跤讓她的手腕骨折。
+transplant|She needs a kidney transplant.|她需要腎臟移植。|We transplanted the roses to the back garden.|我們把玫瑰移栽到後花園。
+epidemic|The flu epidemic closed schools.|流感疫情讓學校停課。|There is an epidemic of car theft.|汽車竊盜案四處蔓延。
+inversion|The sentence uses inversion of subject and verb.|這個句子用了主詞和動詞的倒裝。|A temperature inversion trapped the smog.|逆溫現象把霧霾困住了。
+epidemiology|She works in epidemiology.|她從事流行病學的工作。|Epidemiology tracks how diseases spread.|流行病學追蹤疾病如何傳播。
+trans|The clinic supports trans patients.|這間診所支持跨性別病人。|Trans fats are bad for the heart.|反式脂肪對心臟不好。
+irrigation|The farm relies on irrigation.|這座農場靠灌溉。|Irrigation canals cross the valley.|灌溉渠道穿過山谷。
+rehabilitation|He needs months of rehabilitation after surgery.|他手術後需要好幾個月的復健。|The prison offers rehabilitation programs.|這所監獄提供更生計畫。
+illusion|The mirror gives an illusion of space.|鏡子讓空間產生變大的錯覺。|He has no illusions about the job.|他對這份工作不抱任何幻想。
+kidney|He gave a kidney to his brother.|他捐了一顆腎給哥哥。|The kidneys clean the blood.|腎臟負責淨化血液。
+predator|The lion is a top predator.|獅子是頂級掠食者。|Small fish hide from predators.|小魚躲避捕食者。
+migrate|The birds migrate south in winter.|這些鳥冬天往南遷徙。|Many workers migrated to the cities.|許多工人移居到城市。
+infinity|The numbers go on to infinity.|數字會一直延續到無窮大。|The road seemed to stretch to infinity.|這條路彷彿延伸到無限遠。
+fundamentally|The two plans are fundamentally different.|這兩個計畫根本上不同。|The idea is fundamentally sound.|這個想法基本上是合理的。
+hepatitis|He was treated for hepatitis.|他接受了肝炎治療。|There is a vaccine for hepatitis B.|B 型肝炎有疫苗。
+prey|The eagle dropped its prey.|老鷹把獵物丟下。|Owls prey on mice.|貓頭鷹捕食老鼠。
+cyclic|The seasons follow a cyclic pattern.|四季依循週期性的規律。|The engine is under cyclic stress.|引擎承受著循環的應力。
+friction|Oil reduces friction in the engine.|機油能降低引擎裡的摩擦。|There is friction between the two managers.|這兩位經理之間有衝突。
+parenthesis|Put the year in parenthesis.|把年份放在括號裡。|Remove the second parenthesis.|把第二個括號拿掉。
+potassium|Bananas contain potassium.|香蕉含有鉀。|Low potassium can cause weakness.|鉀太低可能會使人虛弱。
+reactive|The metal is highly reactive.|這種金屬的反應性很高。|We need to be less reactive and plan ahead.|我們不要老是被動因應，要事先規劃。
+capillary|Blood flows through each tiny capillary.|血液流經每一條細小的微血管。|Water rises in the tube by capillary action.|水靠毛細作用在管子裡上升。
+alien|The custom was alien to her.|這個習俗對她來說很陌生。|The film is about an alien from Mars.|這部電影講的是一個來自火星的外星人。
+invert|Invert the cake onto a plate.|把蛋糕倒扣在盤子上。|The lens inverts the image.|鏡片把影像顛倒過來。
+clay|The pot is made of clay.|這個鍋子是陶土做的。|The soil here is heavy clay.|這裡的土是厚重的黏土。
+transcribe|She transcribed the interview.|她把訪談謄寫成文字。|The cell transcribes the gene into RNA.|細胞把基因轉錄成 RNA。
+secrete|The glands secrete sweat.|這些腺體分泌汗水。|The stomach secretes acid.|胃會分泌酸。
+plantation|He worked on a tea plantation.|他在茶園工作。|The plantation grows sugar cane.|這座大農場種甘蔗。
+onwards|The shop is open from nine onwards.|這家店九點以後營業。|We walked onwards up the hill.|我們繼續往山上走。
+helix|DNA has the shape of a double helix.|DNA 是雙螺旋的形狀。|The stair forms a helix.|這座樓梯形成螺旋。
+soluble|Sugar is soluble in water.|糖可溶於水。|The problem is not easily soluble.|這個問題不容易解決。
+emit|The factory emits smoke.|工廠排放煙霧。|The machine emits a low hum.|機器發出低沉的嗡嗡聲。
+confound|The result confounded the experts.|這個結果讓專家很困惑。|Age may confound the findings.|年齡可能讓研究結果失真。
+fungus|A fungus grew on the bread.|麵包上長了黴菌。|The tree was killed by a fungus.|這棵樹被一種真菌害死了。
+reservoir|The reservoir is almost empty.|水庫幾乎見底了。|Bats are a reservoir for the virus.|蝙蝠是這種病毒的宿主。
+bodily|He suffered bodily harm.|他受到了身體上的傷害。|They carried him bodily out of the room.|他們把他整個人抬出了房間。
+affirm|The court affirmed the ruling.|法院確認了這項裁決。|She affirmed her support for the plan.|她肯定了自己對這項計畫的支持。
+urine|The doctor tested his urine.|醫生檢驗了他的尿液。|The lab took a urine sample.|實驗室採了尿液檢體。
+yeast|Yeast makes the bread rise.|酵母讓麵包膨脹。|Beer is made with yeast.|啤酒是用酵母釀的。
+abdominal|He felt abdominal pain.|他感到腹痛。|She does abdominal exercises daily.|她每天做腹部運動。
+precipitation|The area gets little precipitation.|這個地區降水很少。|Precipitation will fall as snow tonight.|今晚的降水會是雪。
+gut|Good bacteria live in the gut.|好菌住在腸道裡。|My gut tells me he is lying.|我的直覺告訴我他在說謊。
+chloride|Table salt is sodium chloride.|食鹽就是氯化鈉。|The water has a high chloride level.|這些水的氯化物含量很高。
+precipitate|The news precipitated a crisis.|這個消息引發了一場危機。|A white precipitate formed in the tube.|試管裡形成了白色沉澱物。
+industrialization|Industrialization changed the country.|工業化改變了這個國家。|Rapid industrialization caused pollution.|快速的工業化造成了汙染。
+conduction|Heat moves through metal by conduction.|熱以傳導的方式穿過金屬。|The doctor tested nerve conduction.|醫生檢查了神經傳導。
+facet|We looked at every facet of the problem.|我們檢視了問題的每一個面向。|Each facet of the diamond shines.|鑽石的每個刻面都在發光。
+splice|He spliced the two ropes together.|他把兩條繩子接在一起。|The editor spliced the clips into one film.|剪輯師把片段剪接成一部影片。
+biodiversity|The forest is rich in biodiversity.|這座森林的生物多樣性很豐富。|Pollution threatens biodiversity.|汙染威脅生物多樣性。
+fin|The shark's fin cut through the water.|鯊魚的鰭劃過水面。|The fish hurt its fin.|那條魚的鰭受傷了。
+pesticide|The farm uses little pesticide.|這座農場很少用農藥。|Wash the fruit to remove pesticides.|把水果洗一洗以去除農藥。
+biologist|The biologist studied frogs.|那位生物學家研究青蛙。|She is a marine biologist.|她是海洋生物學家。
+marrow|He needs a bone marrow transplant.|他需要骨髓移植。|The cold chilled me to the marrow.|寒氣冷到我的骨子裡。
+denominator|The denominator of the fraction is four.|這個分數的分母是四。|Money is the common denominator in these disputes.|錢是這些糾紛的共通點。
+solute|Salt is the solute in sea water.|鹽是海水裡的溶質。|The solute dissolves faster in hot water.|溶質在熱水裡溶解得比較快。
+censor|The state censors the news.|政府審查新聞。|The censor cut two scenes from the film.|審查員把電影剪掉了兩場戲。
+uplift|The mountains were formed by uplift.|這些山是地殼隆起形成的。|The music uplifts the audience.|這段音樂提振了觀眾的精神。
+congruent|The two triangles are congruent.|這兩個三角形全等。|His actions are congruent with his words.|他的行為和他說的話一致。
+photographic|She has a photographic memory.|她有過目不忘的記憶力。|The museum has a photographic record of the war.|博物館有這場戰爭的照片紀錄。
+watershed|The election was a watershed in the country's history.|這場選舉是該國歷史上的分水嶺。|The river drains a large watershed.|這條河流經一大片流域。
+oxidize|Iron oxidizes in damp air.|鐵在潮濕的空氣中會氧化。|Cut apples oxidize and turn brown.|切開的蘋果會氧化變成褐色。
+mercury|Mercury is a liquid metal.|汞是液態金屬。|Mercury is the closest planet to the sun.|水星是離太陽最近的行星。
+novice|The class is for novices.|這門課是給新手上的。|I am a novice at skiing.|我是滑雪的初學者。
+mole|A mole dug up the lawn.|一隻鼹鼠把草坪挖得亂七八糟。|She has a mole on her cheek.|她的臉頰上有一顆痣。
+deflection|The deflection of the beam was small.|這根樑的撓度很小。|A magnet causes deflection of the needle.|磁鐵會讓指針偏轉。
+syllabus|The syllabus lists every topic.|課程大綱列出了每個主題。|Is this book on the syllabus?|這本書有列在教學大綱上嗎？
+factorial|The factorial of four is twenty-four.|四的階乘是二十四。|The program computes a factorial.|這個程式會計算階乘。
+lever|Pull the lever to start the machine.|拉動槓桿啟動機器。|Tax is a lever for changing behavior.|稅是改變行為的一種手段。
+descriptor|Each file has a short descriptor.|每個檔案都有一個簡短的描述詞。|"Tall" is a descriptor of height.|「Tall」是描述身高的詞。
+herbicide|The farmer sprayed herbicide on the weeds.|農夫在雜草上噴除草劑。|This herbicide is banned in Europe.|這種除草劑在歐洲被禁用。
+scripture|He read a passage of scripture.|他讀了一段經文。|The scriptures were written long ago.|這些聖典是很久以前寫成的。
+postgraduate|She is a postgraduate at Oxford.|她是牛津的研究生。|He took a postgraduate course in law.|他修了研究所的法律課程。
+artwork|The artwork on the cover is beautiful.|封面的插圖很美。|The gallery sold three artworks.|這間畫廊賣出了三件藝術作品。
+halfway|We stopped halfway up the hill.|我們爬到半山腰時停了下來。|The film is dull until the halfway point.|這部電影到中間之前都很沉悶。
+volition|She left of her own volition.|她是出於自己的意志離開的。|He lacked the volition to change.|他缺乏改變的意志力。
+aerosol|The paint comes in an aerosol can.|這種漆是噴霧罐裝的。|The virus can spread in an aerosol.|這種病毒可以透過氣溶膠傳播。
+unintelligible|His handwriting is unintelligible.|他的字跡難以辨認。|She gave an unintelligible reply.|她的回答讓人聽不懂。
+circa|The house was built circa 1850.|這棟房子大約建於一八五〇年。|He was born circa 1900.|他大約生於一九〇〇年。
+connector|The cable has a broken connector.|這條線的接頭壞了。|"And" is a simple connector.|「And」是一個簡單的連接詞。
+hawk|A hawk circled above the field.|一隻鷹在田野上空盤旋。|He is a hawk on defense.|他在國防議題上是鷹派。
+demonstrator|Demonstrators marched to the city hall.|示威者遊行到市政府。|The demonstrator showed us how the tool works.|示範者向我們展示這個工具怎麼用。
+descendent|She is a descendent of the first settlers.|她是第一批移民的後代。|His descendents still live in the village.|他的子孫還住在村子裡。
