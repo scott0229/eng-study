@@ -1,0 +1,198 @@
+referral|My doctor gave me a referral to a specialist.|我的醫生把我轉介給專科醫師。|We get most new clients by referral.|我們大多數的新客戶是靠推薦來的。
+spam|My inbox is full of spam.|我的收件匣裡滿是垃圾郵件。|The filter blocks most spam.|這個過濾器擋掉大部分的垃圾郵件。
+advertiser|The magazine lost a major advertiser.|這本雜誌失去了一個主要的廣告主。|Advertisers pay more for prime time.|廣告主在黃金時段要付更多錢。
+attorney|She hired an attorney to review the contract.|她請了一位律師來審閱合約。|His attorney spoke to the press.|他的律師對媒體發言。
+authorization|You need authorization to enter the lab.|進入實驗室需要授權。|The payment was made without authorization.|這筆款項未經批准就支付了。
+concierge|The concierge booked a taxi for us.|禮賓人員替我們訂了計程車。|Ask the concierge for a city map.|向門房要一張市區地圖。
+consistently|She consistently arrives on time.|她一向準時到。|The team has played consistently well.|這支隊伍一直表現得很好。
+documentation|Please bring all the required documentation.|請攜帶所有必要的文件。|The software comes with full documentation.|這套軟體附有完整的說明文件。
+hotline|Call the hotline for help.|請撥打專線求助。|The company set up a customer hotline.|公司設立了客服專線。
+intonation|Her intonation rose at the end of the question.|她的語調在問句結尾上揚。|Practice the intonation of each sentence.|練習每個句子的語調。
+locker|I left my bag in the locker.|我把包包放在置物櫃裡。|Each student has a locker.|每個學生都有一個置物櫃。
+patent|The company holds a patent on the device.|這家公司擁有這個裝置的專利。|She patented her invention last year.|她去年替自己的發明取得了專利。
+payable|The fee is payable in advance.|這筆費用須預先支付。|Make the check payable to the school.|支票抬頭請寫學校。
+tow|The police towed my car away.|警察把我的車拖吊走了。|A truck towed the boat to the lake.|一輛卡車把船拖到湖邊。
+violation|He was fined for a parking violation.|他因違規停車被罰款。|This is a violation of the rules.|這違反了規定。
+webpage|The webpage takes a long time to load.|這個網頁要載入很久。|She designed a webpage for the club.|她替社團設計了一個網頁。
+allocate|We allocate funds to each department.|我們把經費分配給各部門。|Two hours were allocated for the test.|考試撥出了兩個小時。
+appendix|See the appendix at the end of the report.|請看報告最後的附錄。|He had his appendix removed.|他割掉了闌尾。
+customize|You can customize the home screen.|你可以自訂主畫面。|We customize each tour for our clients.|我們為客戶量身訂做每一趟行程。
+diagnose|The doctor diagnosed the illness quickly.|醫生很快就診斷出這種病。|A technician diagnosed the fault in the engine.|技師查出了引擎的毛病。
+discontinue|The company will discontinue this model.|公司將停產這個型號。|They discontinued the bus service last year.|他們去年停開了這條公車路線。
+entrée|I ordered fish as my entrée.|我點了魚當主菜。|Each entrée comes with a salad.|每道主菜都附沙拉。
+freight|The goods are sent by air freight.|這些貨物用空運寄送。|The price does not include freight.|價格不含運費。
+introductory|She took an introductory course in law.|她修了一門法律入門課。|The store has a special introductory offer.|這家店有新品上市的特別優惠。
+ma'am|"Can I help you, ma'am?"|「女士，需要幫忙嗎？」|"Yes, ma'am, right away."|「好的，夫人，馬上來。」
+mileage|The car has low mileage.|這輛車的里程數很低。|This model gets good mileage.|這個車款很省油。
+periodical|The library keeps periodicals on the second floor.|圖書館把期刊放在二樓。|She writes for a medical periodical.|她替一份醫學期刊撰稿。
+shorten|Can you shorten these pants?|你可以把這條褲子改短嗎？|The days shorten in autumn.|秋天白天變短。
+spouse|You may bring your spouse to the dinner.|你可以帶配偶來參加晚宴。|Each spouse signed the form.|夫妻雙方都在表格上簽了名。
+vend|The machines vend snacks and drinks.|這些機器販賣零食和飲料。|He has a license to vend food on the street.|他有在街上賣食物的執照。
+authentic|The restaurant serves authentic Thai food.|這家餐廳供應道地的泰國菜。|Is the signature authentic?|這個簽名是真的嗎？
+compartment|Put your bag in the overhead compartment.|把你的包包放進頭頂的置物櫃。|The box has a secret compartment.|這個盒子有一個暗格。
+cosmetic|She works for a cosmetic company.|她在一家化妝品公司工作。|The changes are only cosmetic.|這些改變只是表面上的。
+dissatisfy|Poor service will dissatisfy customers.|差勁的服務會讓顧客不滿。|The result did not dissatisfy the coach.|這個結果並沒有讓教練不滿。
+forum|He asked a question on an online forum.|他在一個網路論壇上問了問題。|The city held a public forum on housing.|市政府舉辦了一場住宅問題的公開討論會。
+founder|She is the founder of the company.|她是這家公司的創辦人。|The founder retired last year.|創辦人去年退休了。
+fundraise|They fundraise for the local hospital.|他們為當地的醫院募款。|We need to fundraise before the trip.|我們在出發前需要募款。
+healthcare|Good healthcare should be open to all.|良好的醫療保健應該人人都能享有。|She works in healthcare.|她在醫療保健業工作。
+humidity|The humidity is high in summer.|夏天濕度很高。|Humidity makes the heat feel worse.|濕度讓人覺得更熱。
+paraphrase|Try to paraphrase the question.|試著把問題換句話說。|She paraphrased the passage in simple words.|她用簡單的字把那段文字改述了一遍。
+placement|The school helps with job placement.|學校協助就業媒合。|The placement of the sign is important.|招牌擺放的位置很重要。
+renter|The renter pays for water and power.|水電費由租客負擔。|Most renters here are students.|這裡的承租人大多是學生。
+repairperson|A repairperson came to fix the heater.|一位維修人員來修暖氣。|Call a repairperson if it breaks again.|如果又壞了就叫維修人員來。
+restroom|The restroom is down the hall.|洗手間在走廊的盡頭。|Is there a restroom on this floor?|這層樓有洗手間嗎？
+stapler|Can I borrow your stapler?|我可以借你的訂書機嗎？|The stapler is out of staples.|訂書機沒有訂書針了。
+streamline|We need to streamline the ordering process.|我們需要簡化訂購流程。|The new system streamlines our work.|新系統讓我們的工作更精簡。
+toner|The printer is low on toner.|印表機的碳粉快用完了。|She uses toner after washing her face.|她洗完臉後會用化妝水。
+walkway|A covered walkway links the two buildings.|一條有遮棚的走道連接這兩棟建築。|Keep the walkway clear.|請保持走道暢通。
+administer|She administers the school's budget.|她管理學校的預算。|The nurse administered the drug.|護士替病人施了藥。
+congestion|Traffic congestion is bad at rush hour.|尖峰時段交通擁塞很嚴重。|The medicine relieves nasal congestion.|這種藥能緩解鼻塞。
+hesitant|She was hesitant to accept the offer.|她猶豫著要不要接受這個提議。|He gave a hesitant smile.|他露出遲疑的微笑。
+indicator|Prices are a good indicator of demand.|價格是需求的良好指標。|The indicator on the dashboard is flashing.|儀表板上的指示燈在閃。
+individually|Each cake is wrapped individually.|每個蛋糕都是單獨包裝的。|The teacher spoke to each student individually.|老師和每個學生個別談話。
+morale|Morale in the office is low.|辦公室裡士氣低落。|The win boosted team morale.|這場勝利提振了團隊士氣。
+reflexive|"Myself" is a reflexive pronoun.|「Myself」是反身代名詞。|Blinking is a reflexive action.|眨眼是反射性的動作。
+telecommunication|He works for a telecommunication company.|他在一家電信公司工作。|Telecommunications have changed how we work.|電信改變了我們的工作方式。
+amenity|The hotel has every modern amenity.|這家飯店有各種現代化的便利設施。|A pool is a popular amenity.|游泳池是很受歡迎的設施。
+chairperson|The chairperson opened the meeting.|主席宣布會議開始。|She was elected chairperson of the committee.|她當選為委員會主席。
+charitable|He gives to charitable causes.|他捐款給慈善事業。|Be charitable about his mistake.|對他的錯誤寬厚一點。
+checkup|I go for a checkup every year.|我每年做一次健康檢查。|The dentist gave me a quick checkup.|牙醫替我快速檢查了一下。
+crane|A crane lifted the steel beam.|起重機吊起了鋼樑。|A white crane stood in the field.|一隻白鶴站在田裡。
+dealership|He bought the car at a local dealership.|他在當地的經銷商買了那輛車。|She manages a truck dealership.|她經營一家卡車代理店。
+dispose|Please dispose of your trash properly.|請妥善處理你的垃圾。|How do you dispose of old batteries?|你怎麼丟棄舊電池？
+freelance|She does freelance design work.|她接設計的案子。|He freelances for several magazines.|他替好幾家雜誌接案。
+habitual|He is a habitual liar.|他是個說謊成性的人。|She took her habitual seat by the window.|她坐在窗邊那個慣常坐的位子。
+invaluable|Your help has been invaluable.|你的幫助非常寶貴。|The trip gave me invaluable experience.|這趟旅行給了我無價的經驗。
+paperback|I bought the paperback at the airport.|我在機場買了平裝本。|The paperback edition is cheaper.|平裝版比較便宜。
+rebate|You can claim a tax rebate.|你可以申請退稅。|Buyers get a fifty-dollar rebate.|買家可以拿到五十美元的退款。
+recur|The problem may recur if we ignore it.|如果我們置之不理，這個問題可能會再發生。|The same theme recurs throughout the book.|同樣的主題在整本書裡反覆出現。
+timer|Set the timer for ten minutes.|把計時器設定十分鐘。|The lights are on a timer.|這些燈是定時開關的。
+vacate|Guests must vacate their rooms by noon.|客人必須在中午前退房。|He vacated his seat for an old lady.|他把座位讓給一位老太太。
+wisely|Spend your money wisely.|明智地花你的錢。|She wisely decided to wait.|她明智地決定等一等。
+anew|They moved abroad to start anew.|他們搬到國外重新開始。|The search began anew the next day.|第二天又重新開始搜尋。
+architectural|The city is famous for its architectural beauty.|這座城市以建築之美聞名。|He works for an architectural firm.|他在一家建築事務所工作。
+blueprint|The builder studied the blueprint.|建商研究了設計圖。|The report is a blueprint for reform.|這份報告是改革的藍圖。
+cord|The cord is too short to reach the outlet.|電線太短，接不到插座。|He tied the box with a cord.|他用繩子把箱子綁起來。
+counselor|She talked to a school counselor.|她和學校的輔導老師談過了。|A career counselor helped him choose a job.|一位職涯顧問幫他選了工作。
+dependence|The country wants to cut its dependence on oil.|這個國家想降低對石油的依賴。|His dependence on his parents worried them.|他對父母的依賴讓他們擔心。
+flextime|Our office offers flextime.|我們辦公室有彈性工時。|Flextime lets her pick up her kids.|彈性工時讓她可以去接小孩。
+freighter|The freighter carries grain across the ocean.|這艘貨船載著穀物橫越大洋。|A freighter was waiting in the harbor.|一艘貨船在港口等著。
+generator|The hospital has a backup generator.|醫院有備用發電機。|We ran the lights from a small generator.|我們用一台小發電機點燈。
+hallway|Leave your shoes in the hallway.|把鞋子放在玄關。|Her office is at the end of the hallway.|她的辦公室在走廊的盡頭。
+homeowner|Every homeowner pays this tax.|每位屋主都要繳這項稅。|She became a homeowner at thirty.|她三十歲時成了有房一族。
+insert|Insert your card into the machine.|把卡片插入機器。|The magazine came with an advertising insert.|這本雜誌附了一份廣告插頁。
+overcharge|The taxi driver tried to overcharge us.|計程車司機想多收我們的錢。|We got a refund for the overcharge.|多收的款項我們拿到了退款。
+petition|We signed a petition against the new road.|我們簽了一份反對新道路的請願書。|Residents petitioned the city for a park.|居民向市政府請願要蓋公園。
+professionally|She handled the complaint professionally.|她很專業地處理了這起客訴。|He plays the piano professionally.|他以彈鋼琴為職業。
+redecorate|We plan to redecorate the living room.|我們打算重新裝潢客廳。|She redecorated her office in blue.|她把辦公室重新布置成藍色。
+refundable|The deposit is fully refundable.|訂金可以全額退還。|Are these tickets refundable?|這些票可以退嗎？
+reimbursement|Submit your receipts for reimbursement.|請交出收據以便報銷。|She is waiting for reimbursement of her travel costs.|她在等差旅費的補償。
+reliability|The car is known for its reliability.|這款車以可靠著稱。|We tested the reliability of the system.|我們測試了這套系統的可靠性。
+sewer|Rainwater flows into the sewer.|雨水流進下水道。|Workers repaired the broken sewer.|工人修好了破掉的汙水管。
+termination|The termination of the contract surprised us.|合約的終止讓我們很意外。|He received a notice of termination.|他收到了解雇通知。
+unused|Return any unused tickets.|請退回沒有用到的票。|The room has been unused for years.|這個房間已經閒置多年。
+waive|The bank agreed to waive the fee.|銀行同意免除這筆費用。|He waived his right to a lawyer.|他放棄了請律師的權利。
+yen|The yen fell against the dollar.|日圓兌美元貶值了。|She has a yen to travel.|她很渴望去旅行。
+activate|Call this number to activate your card.|撥打這個號碼來啟用你的卡片。|Smoke will activate the alarm.|煙霧會啟動警報器。
+affirmative|She gave an affirmative answer.|她給了肯定的答覆。|He nodded in an affirmative way.|他肯定地點了點頭。
+condominium|They bought a condominium near the beach.|他們在海灘附近買了一戶公寓。|The condominium has a shared pool.|這棟公寓大廈有共用的游泳池。
+consecutive|It rained for five consecutive days.|連續下了五天的雨。|She won three consecutive games.|她連贏了三場比賽。
+cordless|He uses a cordless drill.|他用的是無線電鑽。|We bought a cordless vacuum.|我們買了一台無線吸塵器。
+deluxe|We stayed in a deluxe room.|我們住的是豪華客房。|The deluxe model has leather seats.|高級款有皮革座椅。
+discrepancy|There is a discrepancy between the two reports.|這兩份報告之間有出入。|She noticed a discrepancy in the bill.|她注意到帳單上有不一致的地方。
+dispatch|An ambulance was dispatched at once.|救護車立刻被派了出去。|Goods are ready for dispatch.|貨物已經可以發送了。
+economically|The area is economically weak.|這個地區的經濟很弱。|She runs the house economically.|她很節約地持家。
+handbook|Read the staff handbook first.|先讀一下員工手冊。|The handbook explains the rules.|這本手冊說明了規則。
+hiker|Two hikers got lost on the mountain.|兩名登山客在山上迷路了。|The trail is popular with hikers.|這條步道很受健行者歡迎。
+misidentify|Witnesses often misidentify strangers.|目擊者常常認錯陌生人。|The software can misidentify faces in poor light.|這套軟體在光線不足時可能會認錯臉。
+pastry|She bought a pastry for breakfast.|她買了一個糕點當早餐。|The bakery is famous for its pastries.|這家麵包店以糕點聞名。
+poorly|The team played poorly.|這支隊伍表現不佳。|The room was poorly lit.|房間的照明很差。
+purser|The purser welcomed passengers on board.|事務長歡迎乘客登船。|Hand your passport to the purser.|把你的護照交給客務主管。
+underway|The project is already underway.|這個專案已經在進行中。|Talks are underway between the two firms.|兩家公司正在進行談判。
+adapter|I need an adapter for this plug.|這個插頭我需要一個轉接器。|Pack a travel adapter for the trip.|出門旅行要帶一個旅行用轉接頭。
+advisable|It is advisable to book early.|建議提早訂位。|Driving in this storm is not advisable.|在這場暴風雨中開車並不明智。
+archive|The photos are kept in the city archive.|這些照片保存在市立檔案庫裡。|Please archive these old emails.|請把這些舊郵件歸檔。
+attire|Business attire is required.|必須穿著正式的上班服裝。|The guests wore formal attire.|賓客們穿著正式服裝。
+auditor|The auditor checked the accounts.|審計員查核了帳目。|An outside auditor visits each year.|每年都有外部稽核員來訪。
+contraction|"Don't" is a contraction of "do not".|「Don't」是「do not」的縮寫。|The contraction of the economy worried investors.|經濟的緊縮讓投資人擔心。
+cookbook|She wrote a cookbook for beginners.|她寫了一本給新手的食譜。|I found the recipe in an old cookbook.|我在一本舊食譜裡找到這道菜的做法。
+extinguisher|There is a fire extinguisher by the door.|門邊有一個滅火器。|Learn how to use the extinguisher.|要學會怎麼用滅火器。
+familiarity|His familiarity with the city helped us.|他對這座城市的熟悉幫了我們。|The job requires familiarity with computers.|這份工作需要熟悉電腦。
+housekeep|She was hired to housekeep for the family.|她受雇替那家人料理家務。|He had to cook and housekeep for himself.|他得自己煮飯和打理家務。
+hurricane|The hurricane hit the coast at night.|颶風在夜裡襲擊了海岸。|Many homes were damaged by the hurricane.|許多房屋被颶風損壞。
+layoff|The factory announced more layoffs.|工廠宣布了更多裁員。|He found a new job soon after the layoff.|他被資遣後不久就找到新工作。
+lightweight|She wore a lightweight jacket.|她穿了一件輕便的外套。|The tent is strong but lightweight.|這頂帳篷堅固又輕巧。
+overpay|Be careful not to overpay for a used car.|小心不要為二手車付太多錢。|Some firms overpay their top managers.|有些公司付給高階主管的薪水過高。
+pamphlet|The nurse gave me a pamphlet about diet.|護士給了我一本關於飲食的小冊子。|We handed out pamphlets at the station.|我們在車站發宣傳手冊。
+relocation|The company paid for my relocation.|公司支付了我的搬遷費用。|The relocation of the office took a month.|辦公室的遷移花了一個月。
+salespeople|The salespeople meet every Monday.|業務人員每個星期一開會。|Our salespeople are very helpful.|我們的銷售人員非常樂於幫忙。
+stereo|He turned up the stereo.|他把音響開大聲。|The car has a good stereo.|這輛車的音響很好。
+storeroom|The chairs are kept in the storeroom.|椅子放在儲藏室裡。|He locked the storeroom door.|他把倉庫的門鎖上。
+unpaid|The bill is still unpaid.|這張帳單還沒付。|She took a month of unpaid leave.|她請了一個月的無薪假。
+wrinkle|He has wrinkles around his eyes.|他的眼睛周圍有皺紋。|This shirt wrinkles easily.|這件襯衫很容易皺。
+appetizer|We shared an appetizer before dinner.|晚餐前我們分著吃了一份開胃菜。|The soup was served as an appetizer.|湯是當開胃菜上的。
+arc|The ball flew in a high arc.|球劃出一道高高的弧線。|The rainbow formed an arc across the sky.|彩虹在天空形成一道弧形。
+ballroom|The party was held in the hotel ballroom.|派對在飯店的宴會廳舉行。|They danced in a grand ballroom.|他們在華麗的舞廳裡跳舞。
+broom|Sweep the floor with a broom.|用掃帚掃地。|The broom is behind the door.|掃帚在門後面。
+cheeseburger|I ordered a cheeseburger and fries.|我點了一個起司漢堡和薯條。|He ate two cheeseburgers for lunch.|他午餐吃了兩個起司漢堡。
+continental|The hotel serves a continental breakfast.|這家飯店供應歐陸式早餐。|The country has a continental climate.|這個國家是大陸性氣候。
+departmental|We have a departmental meeting on Friday.|我們星期五開部門會議。|The departmental budget was cut.|部門預算被刪減了。
+diagnostic|The hospital ran diagnostic tests.|醫院做了診斷檢查。|Run a diagnostic on the computer.|替電腦跑一次診斷程式。
+disgust|She looked at the mess with disgust.|她厭惡地看著那一團亂。|The smell disgusted him.|那個味道讓他作嘔。
+donut|I had a donut with my coffee.|我喝咖啡時配了一個甜甜圈。|She brought a box of donuts to the office.|她帶了一盒甜甜圈到辦公室。
+doorman|The doorman opened the door for us.|門僮替我們開了門。|The hotel doorman called a taxi.|飯店的門衛叫了一輛計程車。
+enrollment|Enrollment begins in August.|八月開始註冊。|The school has an enrollment of two thousand.|這所學校的在學人數是兩千人。
+foster|The club fosters a love of reading.|這個社團培養大家對閱讀的喜愛。|They fostered two children for a year.|他們寄養了兩個孩子一年。
+hacker|A hacker broke into the system.|一名駭客侵入了系統。|The hacker stole thousands of passwords.|駭客偷走了數千組密碼。
+hardworking|She is a hardworking student.|她是個勤奮的學生。|We need hardworking staff.|我們需要努力工作的員工。
+irrelevant|His age is irrelevant to the job.|他的年齡和這份工作無關。|Skip the irrelevant details.|跳過不相干的細節。
+letterhead|The letter was printed on company letterhead.|這封信印在有公司抬頭的信紙上。|We ordered new letterhead with our logo.|我們訂了印有標誌的新信紙。
+obligate|The contract obligates us to pay monthly.|合約規定我們有義務每月付款。|Tenants are obligated to keep the flat clean.|房客有義務保持公寓整潔。
+occurrence|Theft is a common occurrence here.|偷竊在這裡是常有的事。|The occurrence of such storms is rare.|這種暴風雨很少發生。
+operational|The new plant is fully operational.|新工廠已經全面運作。|We cut our operational costs.|我們降低了營運成本。
+outage|The storm caused a power outage.|暴風雨造成停電。|The outage lasted three hours.|服務中斷持續了三個小時。
+overcrowd|Too many tourists overcrowd the beach.|太多觀光客讓海灘過度擁擠。|Do not overcrowd the pan with food.|鍋子裡不要放太多食物。
+paralegal|She works as a paralegal at a law firm.|她在一家法律事務所當律師助理。|The paralegal prepared the documents.|律師助理準備了文件。
+partially|The road is partially closed.|這條路部分封閉。|He is partially to blame.|他要負部分責任。
+plow|The farmer plows the field in spring.|農夫在春天犁田。|A plow cleared the snow from the road.|一台除雪機清掉了路上的雪。
+redesign|They redesigned the website.|他們重新設計了網站。|The redesign made the app easier to use.|重新設計讓這個應用程式更好用。
+smartphone|She reads the news on her smartphone.|她用智慧型手機看新聞。|My smartphone needs charging.|我的智慧型手機需要充電。
+stimulus|The tax cut was a stimulus for the economy.|減稅對經濟是一項刺激。|Light is a stimulus for plant growth.|光是植物生長的刺激因素。
+stockbroker|He works as a stockbroker.|他是股票經紀人。|Her stockbroker advised her to sell.|她的股票經紀人建議她賣出。
+toiletry|The hotel provides basic toiletries.|飯店提供基本的盥洗用品。|Pack your toiletries in a small bag.|把盥洗用品裝進小袋子。
+trademark|The logo is a registered trademark.|這個標誌是註冊商標。|The name is protected by trademark.|這個名稱受商標保護。
+validate|Please validate your parking ticket.|請驗證你的停車票。|The results validate our theory.|這些結果證實了我們的理論。
+vanilla|I would like vanilla ice cream.|我想要香草冰淇淋。|Add a little vanilla to the cake.|在蛋糕裡加一點香草。
+abide|You must abide by the rules.|你必須遵守規定。|I cannot abide such rudeness.|我無法忍受這樣的無禮。
+allergy|She has an allergy to nuts.|她對堅果過敏。|My allergy gets worse in spring.|我的過敏在春天會更嚴重。
+automotive|He works in the automotive industry.|他在汽車業工作。|The store sells automotive parts.|這家店賣汽車零件。
+bacteria|Wash your hands to remove bacteria.|洗手以去除細菌。|Some bacteria are good for us.|有些細菌對我們有益。
+by-law|The club changed one of its by-laws.|這個社團修改了一條內部規章。|A local by-law bans dogs in the park.|有一條地方法規禁止狗進入公園。
+complication|She recovered without any complication.|她沒有任何併發症就康復了。|A new complication delayed the project.|一個新的麻煩讓專案延後了。
+considerate|He is always considerate of others.|他總是很體貼別人。|It was considerate of you to call.|你打電話來真是體貼。
+drastically|Prices have risen drastically.|價格大幅上漲了。|We must drastically cut our spending.|我們必須大幅削減開支。
+erase|Please erase the board.|請把黑板擦掉。|He erased the file by mistake.|他不小心把檔案清除了。
+factual|The report contains a factual error.|這份報告有一個事實上的錯誤。|Give a short, factual answer.|請給一個簡短、符合事實的回答。
+footwear|Wear suitable footwear for hiking.|健行要穿合適的鞋子。|The store sells sports footwear.|這家店賣運動鞋類。
+gymnasium|The game was held in the school gymnasium.|比賽在學校體育館舉行。|He exercises at the gymnasium after work.|他下班後在健身房運動。
+hereby|I hereby declare the meeting open.|我特此宣布會議開始。|You are hereby notified of the change.|特此通知您這項變更。
+homemade|She brought homemade cookies.|她帶了自己做的餅乾。|Nothing beats homemade soup.|沒有什麼比得上家常的湯。
+incoming|He answers all incoming calls.|他接聽所有來電。|The incoming mayor promised change.|新上任的市長承諾要改變。
+intently|She listened intently to the speaker.|她專注地聽講者說話。|He stared intently at the screen.|他全神貫注地盯著螢幕。
+mower|The mower is in the garage.|割草機在車庫裡。|He pushed the mower across the lawn.|他推著割草機走過草坪。
+restatement|The final paragraph is a restatement of the main idea.|最後一段是把主旨重述一遍。|The firm issued a restatement of its earnings.|這家公司重新陳述了它的盈餘。
+sedan|They drive a four-door sedan.|他們開一輛四門轎車。|The sedan is cheaper than the SUV.|轎車比休旅車便宜。
+sunscreen|Put on sunscreen before you go out.|出門前擦防曬乳。|I forgot to pack the sunscreen.|我忘了帶防曬乳。
+wellness|The company runs a wellness program.|公司推行一項身心健康計畫。|Sleep is important for your wellness.|睡眠對你的健康很重要。
+workbook|Do page ten in your workbook.|做習作本的第十頁。|The workbook comes with the course.|這本練習簿隨課程附贈。
+cleanliness|The hotel is known for its cleanliness.|這家飯店以乾淨聞名。|Cleanliness is important in a kitchen.|廚房裡清潔很重要。
+contestant|Each contestant sang one song.|每位參賽者唱了一首歌。|The first contestant was very nervous.|第一位參賽者非常緊張。
+ethics|The firm has a strict code of ethics.|這家公司有嚴格的倫理守則。|He teaches medical ethics.|他教醫學倫理。
+healthful|Fruit is part of a healthful diet.|水果是健康飲食的一部分。|Walking is a healthful habit.|走路是有益健康的習慣。
+inefficient|The old heater is inefficient.|那台舊暖氣效能很低。|It is an inefficient use of time.|這樣用時間很沒效率。
+timeline|We set a timeline for the project.|我們替這個專案訂了時程表。|The timeline shows key events in his life.|這條時間軸標出了他一生中的重要事件。
+acclaim|The film won wide acclaim.|這部電影廣受讚譽。|Critics acclaimed her first novel.|評論家稱讚了她的第一本小說。
+chronic|He suffers from chronic back pain.|他有慢性背痛。|There is a chronic shortage of nurses.|護理師長期短缺。
+deteriorate|His health began to deteriorate.|他的健康開始惡化。|The weather deteriorated in the afternoon.|下午天氣變差了。
+videoconference|We held a videoconference with the Tokyo office.|我們和東京辦公室開了視訊會議。|The two teams videoconference every week.|這兩個團隊每個星期開視訊會議。
