@@ -3903,6 +3903,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var heartFail = null;                  // 答對後按愛心、已經在 FSRS 記成答錯的那張卡
   el.cardHeart.addEventListener("click", function(e){
     e.stopPropagation();
+    if(e.detail > 0) el.cardHeart.blur();               // 用滑鼠／手指點的：點完焦點就離開，之後用鍵盤作答才不會冒出焦點框
     var c = state.current;
     if(!c) return;
     var removed = false;
