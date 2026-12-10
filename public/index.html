@@ -800,7 +800,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <!-- 登出／登入鈕在這一行（使用者 2026-12-09 指定，原本在對話框最下面「確定」的左邊）：
              登入後是緊接在 email 後面的一顆有框的小「登出」；沒登入時 email 不顯示，只有一顆大一點、藍色的「我要登入」（不寫「還沒登入」） -->
         <div class="emrow"><div class="rfd" id="acct-email"></div><button class="outbtn" id="acct-out" type="button">登出</button></div>
-        <div class="rfd" id="acct-note">單字的學習紀錄和複習設定會同步到這個帳號登入的每台裝置。</div>
+        <div class="rfd" id="acct-note">學習紀錄會同步到這個帳號登入的每台裝置。</div>
       </div>
       <!-- 設定：原本在 ⋮ 打開的那一排，使用者 2026-12-07 指定搬進帳號對話框（沒登入也能打開這個對話框來改） -->
       <div class="setrows">
@@ -4656,7 +4656,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.acctTitle.hidden = !!u || account.enabled;
     el.acctTitle.textContent = "設定";
     el.acctNote.hidden = !u && !account.enabled;
-    el.acctNote.textContent = u ? "單字的學習紀錄和複習設定會同步到這個帳號登入的每台裝置。"
+    el.acctNote.textContent = u ? "學習紀錄會同步到這個帳號登入的每台裝置。"
       : "用 Google 帳號登入後，單字的學習紀錄和複習設定會同步到你的每台裝置。";
     el.acctOut.textContent = u ? "登出" : "我要登入";
     el.acctOut.classList.toggle("in", !u);
