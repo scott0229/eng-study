@@ -1,0 +1,190 @@
+non|This is a non-smoking area.|這裡是禁菸區。|We booked a non-stop flight to Tokyo.|我們訂了直飛東京的班機。
+maturity|The bond reaches maturity in ten years.|這張債券十年後到期。|He showed great maturity for his age.|以他的年紀來說，他表現得很成熟。
+variance|There is some variance between the two results.|這兩個結果之間有一些差異。|The budget variance was small this month.|這個月的預算差額很小。
+depreciation|The car loses value through depreciation.|汽車會因折舊而失去價值。|The depreciation of the currency hurt importers.|貨幣貶值傷害了進口商。
+entity|The two firms merged into a single entity.|這兩家公司合併成一個實體。|Each branch is a separate legal entity.|每間分公司都是獨立的法人。
+monetary|The central bank sets monetary policy.|中央銀行制定貨幣政策。|The ring has little monetary value.|這枚戒指沒什麼金錢上的價值。
+aggregate|The aggregate cost was higher than expected.|總成本比預期高。|Sales reached an aggregate of two million.|銷售額總計達到兩百萬。
+valuation|The valuation of the house was too low.|這棟房子的估價太低了。|Investors questioned the company's valuation.|投資人質疑這家公司的估值。
+default|The borrower is in default on the loan.|借款人的這筆貸款已經違約。|The firm may default on its debts.|這家公司可能無法償還債務。
+subsidiary|The firm opened a subsidiary in Japan.|這家公司在日本開了一間子公司。|Cost is a subsidiary issue here.|成本在這裡是次要的問題。
+mid|She is in her mid-thirties.|她三十五歲上下。|The shop opens in mid-June.|這家店六月中開張。
+allocation|The allocation of seats was fair.|座位的分配很公平。|Each school gets a yearly allocation of funds.|每所學校每年都有一筆撥款。
+volatility|Investors worry about market volatility.|投資人擔心市場的波動。|The volatility of oil prices is a problem.|油價的波動是個問題。
+deviation|Any deviation from the plan must be reported.|任何偏離計畫的情況都必須回報。|The standard deviation is quite small.|標準差相當小。
+receivable|The firm has a large amount receivable from clients.|這家公司有一大筆應向客戶收取的款項。|Accounts receivable rose last quarter.|上一季應收帳款增加了。
+pre|He lives in a pre-war building.|他住在一棟戰前的建築裡。|Guests enjoyed a pre-dinner drink.|客人們享用了餐前飲料。
+creditor|The firm owes money to several creditors.|這家公司欠好幾個債權人錢。|The creditor agreed to wait another month.|債主同意再等一個月。
+derivative|The bank lost money on derivatives.|這家銀行在衍生性金融商品上虧了錢。|The word is a derivative of a Latin verb.|這個字是從一個拉丁文動詞衍生來的。
+sub|Temperatures were sub-zero all week.|整個星期氣溫都在零度以下。|The report has four sub-sections.|這份報告有四個小節。
+surplus|The country has a trade surplus.|這個國家有貿易順差。|Farmers sold their surplus grain.|農民把過剩的穀物賣掉。
+annuity|She receives an annuity every month.|她每個月領一筆年金。|He bought an annuity for his retirement.|他為退休買了年金保險。
+disclosure|The law requires full disclosure of fees.|法律要求完整揭露費用。|His disclosure shocked the board.|他的披露讓董事會很震驚。
+leverage|High leverage makes the firm risky.|高槓桿讓這家公司風險很大。|We can leverage our brand to enter new markets.|我們可以善用品牌進入新市場。
+beta|The app is still in beta.|這個應用程式還在測試版階段。|A stock with a high beta moves more than the market.|貝他係數高的股票波動比大盤大。
+lender|The lender asked for proof of income.|放款機構要求提供收入證明。|She paid the lender back in full.|她把錢全數還給了貸款人。
+liquidity|The bank faces a liquidity problem.|這家銀行面臨流動資金的問題。|Cash gives a company liquidity.|現金讓公司有變現能力。
+regulator|The regulator fined the bank.|監管機關對這家銀行開罰。|Regulators approved the merger.|監理單位核准了合併案。
+par|The bond was sold at par.|這張債券以面額賣出。|His work is on a par with hers.|他的工作表現和她在同等水準。
+regression|We ran a regression on the sales data.|我們對銷售資料做了迴歸分析。|The child showed a regression in behavior.|這個孩子的行為出現了倒退。
+monopoly|The firm has a monopoly on rail travel.|這家公司壟斷了鐵路運輸。|The law aims to break up the monopoly.|這條法律的目的是打破獨占。
+stockmarket|He lost money on the stockmarket.|他在股市賠了錢。|The stockmarket rose for a third day.|股市連續第三天上漲。
+ex|She met her ex-husband at the party.|她在派對上遇到了前夫。|The ex-mayor wrote a book.|前任市長寫了一本書。
+breach|This is a breach of contract.|這是違約行為。|The firm breached safety rules.|這家公司違反了安全規定。
+issuer|The issuer of the card charges a yearly fee.|這張卡的發卡機構收取年費。|The bond issuer pays interest twice a year.|債券的發行人一年付息兩次。
+borrower|The borrower must repay within five years.|借款人必須在五年內還清。|Low rates are good news for borrowers.|低利率對借款人是好消息。
+insurer|The insurer paid for the repairs.|保險公司支付了修理費。|Contact your insurer after an accident.|發生事故後請聯絡你的保險公司。
+coefficient|The coefficient in this equation is two.|這個方程式的係數是二。|We measured the coefficient of friction.|我們測量了摩擦係數。
+optimal|We are looking for the optimal solution.|我們在找最佳的解決方案。|The plant grows best under optimal light.|這種植物在最理想的光照下長得最好。
+nominal|She is only the nominal head of the firm.|她只是公司名義上的負責人。|We charge a nominal fee of one dollar.|我們只收一美元的象徵性費用。
+infrastructure|The country needs better infrastructure.|這個國家需要更好的基礎建設。|The storm damaged local infrastructure.|暴風雨損壞了當地的基礎設施。
+disclose|The company refused to disclose the price.|公司拒絕透露價格。|You must disclose any conflict of interest.|你必須揭露任何利益衝突。
+offset|Higher sales offset the rise in costs.|較高的銷售額抵銷了成本的上漲。|The gain was an offset against earlier losses.|這筆收益抵銷了先前的虧損。
+stakeholder|We consulted every stakeholder.|我們徵詢了每一位利害關係人。|Staff are key stakeholders in the company.|員工是公司重要的利害關係人。
+taxpayer|The project cost taxpayers a fortune.|這個計畫花了納稅人一大筆錢。|Every taxpayer must file a return.|每位納稅人都必須報稅。
+debtor|The debtor could not pay on time.|債務人無法準時還款。|The court ordered the debtor to sell his car.|法院命令債務人賣掉他的車。
+liable|The owner is liable for any damage.|屋主要對任何損害負責。|The bridge is liable to flood in heavy rain.|這座橋在大雨時容易淹水。
+defer|We decided to defer the decision.|我們決定延後做決定。|I defer to your greater experience.|我聽從你更豐富的經驗。
+payoff|The payoff for all that work was huge.|那些辛苦換來的回報非常大。|Investors expect a quick payoff.|投資人期待很快就有收益。
+governance|Good governance builds trust.|良好的治理能建立信任。|The firm improved its corporate governance.|這家公司改善了公司治理。
+marketer|She is a skilled online marketer.|她是很厲害的網路行銷人員。|Marketers study what customers want.|行銷業者研究顧客要什麼。
+benchmark|The test is a benchmark for other schools.|這項測驗是其他學校的基準。|We benchmark our prices against rivals.|我們拿對手的價格當基準來比較。
+statute|The statute bans such sales.|這條法令禁止這類銷售。|The rule is set out in the company statutes.|這條規則寫在公司章程裡。
+restructure|The firm plans to restructure its debt.|這家公司打算重整債務。|They restructured the sales team.|他們改組了業務團隊。
+arbitrage|Traders made money through arbitrage.|交易員靠套利賺了錢。|Price gaps create a chance for arbitrage.|價差創造了套利的機會。
+defendant|The defendant denied the charge.|被告否認了這項指控。|The jury found the defendant guilty.|陪審團判定被告有罪。
+statistical|We did a statistical analysis of the data.|我們對這些資料做了統計分析。|The difference has no statistical meaning.|這個差異在統計上沒有意義。
+matrix|The data is stored in a matrix.|資料存在一個矩陣裡。|The firm uses a matrix structure.|這家公司採用矩陣式架構。
+emission|The law limits carbon emissions.|這條法律限制碳排放。|The car has low emission levels.|這輛車的排放量很低。
+warrant|The police had a warrant to search the house.|警方有搜索這棟房子的授權令。|The problem does not warrant such concern.|這個問題不值得這麼擔心。
+telecom|He works for a telecom firm.|他在一家電信公司工作。|The telecom sector grew quickly.|電信業成長很快。
+diversify|The farm plans to diversify into fruit.|這座農場打算多元發展，改種水果。|Investors should diversify their holdings.|投資人應該分散持股。
+referendum|The country held a referendum on the issue.|這個國家就這個議題舉行了公民投票。|Voters rejected the plan in a referendum.|選民在公投中否決了這項計畫。
+sophisticate|New tools sophisticate the way we test products.|新工具讓我們測試產品的方式更精密。|He likes to play the urban sophisticate.|他喜歡裝成老於世故的都市人。
+multi|We parked in a multi-story car park.|我們把車停在立體停車場。|It is a multi-purpose tool.|這是一個多用途的工具。
+taxation|The government raised taxation on fuel.|政府提高了燃料的課稅。|Taxation pays for schools and roads.|稅收用來支付學校和道路的開支。
+multinational|She works for a multinational company.|她在一家跨國公司工作。|The multinational has offices in forty countries.|這家跨國公司在四十個國家設有辦公室。
+plaintiff|The plaintiff asked for damages.|原告要求賠償。|The court ruled in favor of the plaintiff.|法院判原告勝訴。
+tariff|The government put a tariff on steel.|政府對鋼鐵課徵關稅。|A lower tariff would help exporters.|較低的關稅對出口商有幫助。
+consolidate|The two banks will consolidate next year.|這兩家銀行明年將合併。|She consolidated her lead in the race.|她鞏固了自己在比賽中的領先。
+taxable|All income above this level is taxable.|超過這個水準的所得都要課稅。|Gifts are not always taxable.|贈與不一定要繳稅。
+inflow|The inflow of tourists helped local shops.|遊客的湧入幫助了當地商店。|There was a large inflow of foreign money.|有大量外資流入。
+pledge|He made a pledge to cut taxes.|他承諾要減稅。|She pledged a thousand dollars to the fund.|她承諾捐一千美元給這個基金。
+collateral|He used his house as collateral.|他拿房子當擔保品。|The bank asked for collateral for the loan.|銀行要求為這筆貸款提供抵押品。
+convertible|He drives a red convertible.|他開一輛紅色敞篷車。|The firm issued convertible bonds.|這家公司發行了可轉換債券。
+ledger|She wrote each sale in the ledger.|她把每筆銷售都記在帳簿裡。|The ledger shows a small profit.|分類帳顯示有小額獲利。
+ministry|The ministry of health issued a warning.|衛生部發出了警告。|He works at the finance ministry.|他在財政部工作。
+undermine|The scandal undermined public trust.|這樁醜聞削弱了大眾的信任。|Do not undermine her authority.|不要破壞她的權威。
+sole|She is the sole owner of the shop.|她是這家店唯一的老闆。|His sole aim is to win.|他唯一的目標就是贏。
+outsource|We outsource our customer service.|我們把客服外包出去。|The firm outsourced its printing to a local shop.|這家公司把印刷委外給當地的一家店。
+notably|Prices rose, notably for fuel.|價格上漲了，尤其是燃料。|The town is notably quiet in winter.|這個小鎮冬天明顯很安靜。
+diversification|Diversification lowers your risk.|分散投資能降低你的風險。|The firm chose diversification into new markets.|這家公司選擇多元化發展新市場。
+orient|It took time to orient myself in the new city.|我花了一些時間才適應這座新城市。|The course is oriented toward beginners.|這門課是以初學者為導向的。
+insider|An insider leaked the news.|一名內部人士洩漏了消息。|Insiders say the deal is close.|知情者說這筆交易快談成了。
+constitutional|Free speech is a constitutional right.|言論自由是憲法保障的權利。|The court ruled that the law was constitutional.|法院判定這條法律合憲。
+privatization|The privatization of the railway was unpopular.|鐵路民營化不受歡迎。|Privatization raised money for the state.|私有化為國家籌到了錢。
+accordance|We acted in accordance with the rules.|我們依照規定行事。|The work was done in accordance with the plan.|這項工作是按照計畫完成的。
+parliamentary|A parliamentary election will be held in May.|國會選舉將在五月舉行。|The country has a parliamentary system.|這個國家採行議會制。
+activist|An activist spoke at the rally.|一位行動主義者在集會上發言。|She is an activist for animal rights.|她是動物權利的積極分子。
+node|Each node in the network is a computer.|網路裡的每個節點都是一台電腦。|The city is a key node for air travel.|這座城市是航空運輸的重要節點。
+vulnerable|Small firms are vulnerable to price changes.|小公司容易受價格變動影響。|The old are most vulnerable in a heat wave.|熱浪來襲時，老年人最容易受到傷害。
+lessee|The lessee pays for all repairs.|所有修理費用由承租人負擔。|The lessee signed a five-year lease.|承租人簽了一份五年的租約。
+communist|The country was under communist rule.|這個國家曾在共產主義統治之下。|He was a communist in his youth.|他年輕時是共產主義者。
+sensitivity|The test has high sensitivity.|這項檢測的靈敏度很高。|Handle the matter with sensitivity.|處理這件事要細心體貼。
+intangible|Trust is an intangible asset.|信任是一種無形資產。|The brand is the firm's main intangible.|品牌是這家公司主要的無形資產。
+successor|The board named her successor.|董事會指定了她的繼任者。|He is the likely successor to the chairman.|他很可能是主席的接班人。
+exempt|Children are exempt from the charge.|兒童免收這項費用。|The law exempts small firms from the tax.|這條法律免除小公司的這項稅。
+globalization|Globalization has changed world trade.|全球化改變了世界貿易。|Some workers fear globalization.|有些勞工害怕全球化。
+interim|He is the interim manager.|他是臨時經理。|In the interim, please use the side door.|在過渡期間請走側門。
+payout|The insurance payout came quickly.|保險給付很快就下來了。|The company raised its dividend payout.|公司提高了股利發放。
+electoral|The country needs electoral reform.|這個國家需要選舉制度改革。|The party suffered an electoral defeat.|這個政黨在選舉中落敗。
+algorithm|The algorithm sorts the list in seconds.|這個演算法幾秒內就把清單排好。|The site uses an algorithm to suggest films.|這個網站用演算法推薦電影。
+quantitative|We need quantitative data.|我們需要量化的資料。|The study uses quantitative methods.|這項研究採用量化方法。
+counterpart|The minister met his French counterpart.|部長會見了法國的對等官員。|Our sales team is larger than its counterpart in Japan.|我們的業務團隊比日本的對應團隊大。
+collective|It was a collective decision.|那是集體的決定。|The farm is run as a collective.|這座農場以集體的方式經營。
+repayment|Repayment is due on the first of the month.|還款日是每月一號。|He fell behind with his loan repayments.|他的貸款還款落後了。
+marketplace|The firm faces a crowded marketplace.|這家公司面對擁擠的市場。|She sells crafts on an online marketplace.|她在一個網路交易平台上賣手工藝品。
+comparable|The two houses are comparable in size.|這兩棟房子大小相當。|Prices here are comparable to those in Tokyo.|這裡的物價和東京差不多。
+proxy|You can vote by proxy.|你可以委託他人投票。|Income is often used as a proxy for wealth.|收入常被用來當作財富的替代指標。
+municipal|The municipal library is free.|市立圖書館是免費的。|Municipal workers repaired the road.|市政工人修好了道路。
+tonne|The truck carries ten tonnes of sand.|這輛卡車載了十公噸的沙。|Steel costs more per tonne this year.|今年每公噸鋼材的價格更高。
+periodic|The machine needs periodic checks.|這台機器需要定期檢查。|There were periodic showers all day.|整天都有間歇性的陣雨。
+accelerate|The car accelerated down the road.|那輛車在路上加速前進。|We need to accelerate the project.|我們需要加快這個專案。
+mandate|The party won a clear mandate.|這個政黨獲得了明確的授權。|The law mandates safety checks.|法律強制規定要做安全檢查。
+donor|The hospital needs blood donors.|醫院需要捐血者。|A private donor paid for the new wing.|一位私人捐款人出錢蓋了新側樓。
+gamble|Opening the shop was a gamble.|開這家店是一場冒險。|He gambled all his savings.|他把所有積蓄都拿去賭了。
+norm|Working from home is now the norm.|在家工作現在是常態。|Social norms change over time.|社會規範會隨時間改變。
+amend|The law was amended last year.|這條法律去年修訂過。|Please amend the report before Friday.|請在星期五前修正報告。
+scrap|The city scrapped the plan.|市政府取消了這項計畫。|He wrote the number on a scrap of paper.|他把號碼寫在一張碎紙上。
+pipeline|Oil flows through the pipeline.|石油經由管線輸送。|We have three new products in the pipeline.|我們有三項新產品正在開發中。
+quota|Each country has a fishing quota.|每個國家都有捕魚配額。|She met her sales quota for the month.|她達成了這個月的業績定額。
+trustee|He is a trustee of the museum.|他是博物館的董事。|The trustee manages the money for the children.|受託人替孩子們管理這筆錢。
+domain|This is outside my domain.|這不在我的領域之內。|We bought a new domain for the site.|我們替網站買了一個新網域。
+capitalism|He wrote a book on modern capitalism.|他寫了一本談現代資本主義的書。|Capitalism rewards risk.|資本主義獎勵冒險。
+solely|He is solely responsible.|他要負全部的責任。|The fund relies solely on donations.|這個基金完全靠捐款。
+capitalization|The firm has a market capitalization of a billion.|這家公司的市值有十億。|The capitalization of costs changed the profit figure.|成本資本化改變了獲利數字。
+lessor|The lessor owns the equipment.|出租人擁有這些設備。|The lessor may end the lease early.|出租人可以提前終止租約。
+affiliate|The bank has an affiliate in Hong Kong.|這家銀行在香港有一間關係企業。|The school is affiliated with a university.|這所學校隸屬於一所大學。
+statutory|Workers have a statutory right to rest.|勞工有法定的休息權利。|The firm met its statutory duties.|這家公司履行了法定義務。
+exporter|The country is a major exporter of rice.|這個國家是稻米的主要出口國。|The exporter shipped the goods on Monday.|出口商星期一把貨運出去了。
+prosecutor|The prosecutor questioned the witness.|檢察官詢問了證人。|The prosecutor asked for a long sentence.|檢察官求處長期徒刑。
+slump|There was a slump in car sales.|汽車銷售量暴跌。|Profits slumped last year.|去年獲利驟降。
+lag|Wages lag behind prices.|薪資落後於物價。|There is a time lag between order and delivery.|下單和交貨之間有時間差。
+volatile|The stock market is volatile this week.|這星期股市波動劇烈。|He has a volatile temper.|他的脾氣陰晴不定。
+enforcement|The enforcement of the law is weak.|這條法律的執行力很弱。|Law enforcement officers arrived quickly.|執法人員很快就到了。
+initiate|The firm initiated talks with its rival.|這家公司主動和對手展開談判。|She initiated a new training program.|她啟動了一項新的訓練計畫。
+coup|The army took power in a coup.|軍方發動政變奪權。|Winning the contract was a real coup.|拿下這份合約真是漂亮的一擊。
+bundle|He carried a bundle of sticks.|他抱著一捆樹枝。|The software is bundled with the laptop.|這套軟體隨筆電搭售。
+issuance|The issuance of new shares was delayed.|新股的發行延後了。|Visa issuance takes two weeks.|簽證的發放需要兩個星期。
+capitalist|The capitalist built three factories.|那位資本家蓋了三座工廠。|It is a capitalist economy.|那是資本主義的經濟體。
+capitalize|They capitalized on the mistake of their rivals.|他們利用了對手的錯誤。|The firm was capitalized with a million dollars.|這家公司獲得了一百萬美元的資金。
+differential|The pay differential between the two jobs is large.|這兩份工作的薪資差額很大。|There is a price differential across regions.|各地區之間有價差。
+amortization|The amortization of the loan takes twenty years.|這筆貸款要分二十年攤還。|Amortization spreads the cost over time.|攤銷把成本分散到各個期間。
+inter|The inter-city train is fast.|城際列車很快。|An inter-school match was held on Friday.|星期五舉行了一場校際比賽。
+simulation|Pilots train in a flight simulation.|飛行員在飛行模擬中訓練。|The simulation shows how the fire spread.|這個模擬顯示了火勢如何蔓延。
+standardize|We need to standardize the forms.|我們需要把表格標準化。|The firm standardized its training.|這家公司統一了訓練方式。
+consolidation|The consolidation of the two offices saved money.|兩間辦公室的整併省了錢。|The industry is going through consolidation.|這個產業正在經歷整併。
+deploy|The army deployed troops to the border.|軍方把部隊部署到邊境。|We will deploy the new software next week.|我們下星期會部署新軟體。
+macroeconomic|The report studies macroeconomic trends.|這份報告研究總體經濟的趨勢。|Macroeconomic policy affects everyone.|總體經濟政策影響每個人。
+contingent|The offer is contingent on a bank loan.|這項出價要視銀行貸款而定。|A large contingent came from Japan.|有一個大型代表團來自日本。
+repurchase|The firm announced a share repurchase.|這家公司宣布回購股票。|They agreed to repurchase the land.|他們同意買回那塊地。
+inequality|Income inequality is growing.|所得不均正在擴大。|The group fights inequality in schools.|這個團體對抗學校裡的不平等。
+horizontal|Draw a horizontal line.|畫一條水平線。|The firm has a horizontal structure.|這家公司採用橫向的組織架構。
+installment|He pays for the car in monthly installments.|他按月分期付款買這輛車。|The first installment is due today.|第一期款項今天到期。
+empirical|There is no empirical evidence for the claim.|這個說法沒有實證的證據。|The study is based on empirical data.|這項研究以實證資料為基礎。
+array|The shop sells an array of cheeses.|這家店賣各式各樣的起司。|The data is stored in an array.|資料存在一個陣列裡。
+treasury|The treasury announced new tax rules.|財政部宣布了新的稅務規定。|The club has little money in its treasury.|這個社團的金庫裡沒什麼錢。
+militant|Militant groups attacked the town.|激進團體攻擊了這個城鎮。|A militant was arrested at the border.|一名激進分子在邊境被捕。
+hierarchy|The company has a strict hierarchy.|這家公司有嚴格的層級制度。|She rose quickly through the hierarchy.|她在組織階層中升得很快。
+curb|The new law will curb spending.|新法律將抑制支出。|The city placed a curb on night traffic.|市政府對夜間交通設了限制。
+brokerage|He works at a brokerage in New York.|他在紐約的一家券商工作。|The brokerage charges a small fee.|這家券商收取小額佣金。
+tolerance|The city is known for its tolerance.|這座城市以包容聞名。|I have a low tolerance for noise.|我對噪音的忍受度很低。
+devise|She devised a new way to save water.|她想出了一個省水的新方法。|We must devise a better plan.|我們必須策劃一個更好的方案。
+incremental|Change was slow and incremental.|改變緩慢而漸進。|We made incremental improvements to the design.|我們對設計做了漸進式的改良。
+underwrite|The bank agreed to underwrite the loan.|銀行同意為這筆貸款提供保證。|Insurers underwrite the risk of fire.|保險公司承保火災風險。
+differentiate|Can you differentiate between the two sounds?|你能區分這兩個聲音嗎？|Good service differentiates us from rivals.|好的服務讓我們和對手有所區別。
+multiplier|The multiplier in this sum is five.|這個算式裡的乘數是五。|Tourism has a multiplier effect on jobs.|觀光業對就業有乘數效果。
+slowdown|There was a slowdown in sales.|銷售出現趨緩。|Experts fear an economic slowdown.|專家擔心景氣趨緩。
+threshold|She stood on the threshold of the room.|她站在房間的門檻上。|Income below this threshold is not taxed.|低於這個門檻的收入不課稅。
+wholesale|He buys fruit at wholesale prices.|他用批發價買水果。|The shop sells both wholesale and retail.|這家店批發和零售都做。
+behavioral|The child has behavioral problems.|這個孩子有行為上的問題。|She studies behavioral economics.|她研究行為經濟學。
+tangible|We need tangible results.|我們需要具體的成果。|Land is a tangible asset.|土地是有形資產。
+explicit|She gave explicit instructions.|她給了明確的指示。|He was explicit about what he wanted.|他把自己要什麼說得很清楚。
+bail|He was released on bail.|他交保獲釋。|The state bailed out the bank.|政府對這家銀行進行了紓困。
+outflow|The outflow of cash worried the bank.|現金外流讓銀行很擔心。|There was an outflow of workers from the region.|這個地區有勞工外流。
+albeit|He agreed, albeit slowly.|他同意了，雖然有點慢。|It was a good, albeit short, holiday.|那是一個很棒的假期，儘管很短。
+contingency|We have a contingency plan.|我們有應變計畫。|Save some money for contingencies.|存一些錢以備突發事件。
+judicial|The judicial system needs reform.|司法制度需要改革。|She asked for a judicial review.|她要求進行司法審查。
+mainstream|His ideas are now part of the mainstream.|他的想法現在已經是主流的一部分。|The band never got mainstream success.|這個樂團始終沒有獲得主流的成功。
+integrity|He is a man of integrity.|他是個正直的人。|We checked the integrity of the data.|我們檢查了資料的完整性。
+litigation|The firm wants to avoid litigation.|這家公司想避免訴訟。|Litigation can take years.|打官司可能要好幾年。
+handful|Only a handful of people came.|只有少數幾個人來。|She took a handful of nuts.|她抓了一把堅果。
+bidder|The house went to the highest bidder.|這棟房子由出價最高的人得標。|Three bidders competed for the contract.|三家投標者競爭這份合約。
+respective|They went back to their respective homes.|他們回到各自的家。|The two leaders met their respective teams.|兩位領導人分別會見了各自的團隊。
+deliverable|The report is the main deliverable.|這份報告是主要的應交付成果。|List each deliverable and its due date.|列出每項應交付成果和到期日。
+odds|The odds are against us.|形勢對我們不利。|What are the odds of rain tomorrow?|明天下雨的機率有多大？
+redemption|The bond is due for redemption next year.|這張債券明年到期贖回。|The film is a story of redemption.|這部電影是一個關於救贖的故事。
+grid|The streets form a grid.|街道形成一個方格狀的網。|The farm is not on the power grid.|這座農場沒有接上電網。
+depreciate|New cars depreciate quickly.|新車折舊得很快。|The currency depreciated against the dollar.|這個貨幣兌美元貶值了。
+interface|The app has a simple interface.|這個應用程式的介面很簡單。|The software interfaces with our database.|這套軟體和我們的資料庫連接。
+digit|The code has six digits.|這組密碼有六位數。|Sales grew by a single digit.|銷售額成長了個位數。
