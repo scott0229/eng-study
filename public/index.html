@@ -840,6 +840,10 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="setrow" id="hard" type="button" role="switch" aria-checked="false" title="困難：錯的選項會挑長得像的字，以及同詞性、同等級的字。點一下切換">
           <span>增加選答案的難度</span><span class="tgl" aria-hidden="true"></span>
         </button>
+        <!-- 主畫面圖示的數字顯示預估成績（2026-12-10）：只有加入主畫面、支援 setAppBadge 的裝置才出現這一列；預設關 -->
+        <button class="setrow" id="badge" type="button" role="switch" aria-checked="false" hidden title="把預估的多益成績顯示在主畫面圖示右上角的數字。需要允許通知">
+          <span>圖示顯示預估成績<small id="badge-note" hidden style="display:block;font-size:.8em;color:var(--ink-soft)">要先允許通知才會顯示（設定 → 通知 → 這個 App）</small></span><span class="tgl" aria-hidden="true"></span>
+        </button>
         <!-- 連對特效（使用者 2026-12-08 指定）：連續答對幾題，在字卡裡放一次特效（煙火、彩帶、星星隨機一種）；預設 5，可以關掉 -->
         <div class="setrow static" title="連續答對這麼多題，字卡裡會放一次特效（煙火、彩帶、星星隨機一種）">
           <span>連對幾題放特效</span>
@@ -1378,6 +1382,7 @@ header{display:flex;flex-direction:column;gap:14px}
     }catch(e){ /* 無痕視窗或封鎖 storage：照常運作 */ }
   }
   function save(){
+    if(badgeOn) badgeUpdate();              // 主畫面圖示上的預估成績跟著更新
     if(scanLww()) scheduleSync();                 // 加強複習、閱讀測驗的紀錄有沒有改：有就記下時間，等一下送上去（刪除、按愛心這些不會自己觸發同步）
     try{
       localStorage.setItem(KEY, JSON.stringify({
@@ -3484,7 +3489,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardSlow:$("card-slow"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
-    examples:$("examples"), sylsw:$("sylsw"), rfRt:$("rf-rt"), autoOpts:$("auto-opts"), hard:$("hard"), hardQuick:$("hard-quick"), score:$("score"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
+    examples:$("examples"), sylsw:$("sylsw"), rfRt:$("rf-rt"), autoOpts:$("auto-opts"), hard:$("hard"), badge:$("badge"), badgeNote:$("badge-note"), hardQuick:$("hard-quick"), score:$("score"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), fxAll:$("fx-all"), fxDlg:$("fxdlg"), fxDlgX:$("fxdlg-x"), fxDlgList:$("fxdlg-list"), acctClose:$("acct-close"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
@@ -4385,9 +4390,9 @@ header{display:flex;flex-direction:column;gap:14px}
      答不到 10 題的段，拿比它低一段的八成來估（沒有更低的就拿高一段的）。
      選擇題認字會高估，所以往下修：顯示「加總 − 75 ～ 加總 − 25」這 50 分，取到 5 分。只看單字，不含聽力、文法、閱讀速度。 */
   var EST_BANDS = [["x120", 545], ["x550", 235], ["x785", 160], ["x945", 50]], EST_MIN = 50;
-  function renderLvEst(lv){
-    var box = el.lvEst;
-    if(state.mode === "cloze" || EXAM_GROUP[state.exam] !== "toeic"){ box.hidden = true; return; }
+  // 回傳 {lo, hi}；題數不夠回傳 {need:還差幾題}；不是多益、不是單字模式回傳 null
+  function lvEstimate(lv){
+    if(state.mode === "cloze" || EXAM_GROUP[state.exam] !== "toeic") return null;
     var total = 0, known = EST_BANDS.map(function(b){
       var r = 0, w = 0;
       var sl = 0;
@@ -4395,22 +4400,54 @@ header{display:flex;flex-direction:column;gap:14px}
       total += r + w;
       return r + w >= 10 ? Math.max(0, ((r - Math.min(sl, r) / 2) / (r + w) - 0.25) / 0.75) : null;   // 答對但慢的只算半題
     });
-    box.hidden = false;
-    box.textContent = "";
-    if(total < EST_MIN || known.every(function(k){ return k === null; })){
-      box.textContent = "再答 " + Math.max(1, EST_MIN - total) + " 題，就會估算你的多益詞彙程度。";
-      return;
-    }
+    if(total < EST_MIN || known.every(function(k){ return k === null; })) return {need:Math.max(1, EST_MIN - total)};
     var i, sum = 0;
     for(i = 0; i < known.length; i++) if(known[i] === null && i > 0 && known[i - 1] !== null) known[i] = known[i - 1] * 0.8;
     for(i = known.length - 2; i >= 0; i--) if(known[i] === null) known[i] = known[i + 1];
     for(i = 0; i < known.length; i++) sum += known[i] * EST_BANDS[i][1];
     var hi = Math.max(60, Math.min(990, Math.round((sum - 25) / 5) * 5)), lo = Math.max(10, hi - 50);   // 範圍 50 分（使用者 2026-12-10 指定縮小），多益分數是 5 的倍數
+    return {lo:lo, hi:hi};
+  }
+  function renderLvEst(lv){
+    var box = el.lvEst, e = lvEstimate(lv);
+    if(!e){ box.hidden = true; return; }
+    box.hidden = false;
+    box.textContent = "";
+    if(e.need){ box.textContent = "再答 " + e.need + " 題，就會估算你的多益詞彙程度。"; return; }
     box.appendChild(document.createTextNode("你的詞彙量落在多益成績 "));
-    var b = document.createElement("b"); b.textContent = lo + " 到 " + hi;
+    var b = document.createElement("b"); b.textContent = e.lo + " 到 " + e.hi;
     box.appendChild(b);
     box.appendChild(document.createTextNode(" 的水準。"));
   }
+  /* 主畫面圖示右上角的數字顯示預估成績（使用者 2026-12-10 問的；iPhone 把網站加入主畫面後才有 navigator.setAppBadge，
+     而且要允許通知才會顯示，見 webkit.org/blog/14112）。數字＝估算範圍的平均（使用者指定）。開關只記在這台裝置（eng-badge），
+     不跟帳號同步：每台裝置要各自允許通知。只在打開網站、作答時更新；沒估算（題數不夠、不是多益）就清掉。 */
+  var BADGE_KEY = "eng-badge", badgeOn = false;
+  try{ badgeOn = localStorage.getItem(BADGE_KEY) === "1"; }catch(e){}
+  function badgeUpdate(){
+    if(!navigator.setAppBadge) return;
+    try{
+      var e = badgeOn ? lvEstimate(modeStat().lv) : null;
+      var p = e && e.hi ? navigator.setAppBadge(Math.round((e.lo + e.hi) / 2)) : (navigator.clearAppBadge ? navigator.clearAppBadge() : navigator.setAppBadge(0));
+      if(p && p.catch) p.catch(function(){});
+    }catch(err){}
+  }
+  function badgeRender(){
+    if(!el.badge) return;
+    el.badge.hidden = !navigator.setAppBadge;              // 沒加入主畫面、瀏覽器不支援：整列不出現
+    el.badge.setAttribute("aria-checked", badgeOn ? "true" : "false");
+  }
+  function badgeToggle(){
+    function set(on){ badgeOn = on; try{ localStorage.setItem(BADGE_KEY, on ? "1" : "0"); }catch(e){} badgeRender(); badgeUpdate(); }
+    if(badgeOn){ set(false); return; }
+    if(!("Notification" in window)){ set(true); return; }
+    if(Notification.permission === "granted"){ set(true); return; }
+    try{                                                   // 一定要在點擊當下問；舊的 Safari 是 callback 版
+      var q = Notification.requestPermission(function(res){ if(res === "granted") set(true); else badgeDenied(); });
+      if(q && q.then) q.then(function(res){ if(res === "granted") set(true); else badgeDenied(); }, function(){});
+    }catch(err){}
+  }
+  function badgeDenied(){ if(el.badgeNote){ el.badgeNote.hidden = false; } }
   function showLvStats(open){
     if(open){
       renderLvStats();
@@ -4486,6 +4523,8 @@ header{display:flex;flex-direction:column;gap:14px}
   });
   function toggleHard(){ state.hard = !state.hard; prefsChanged(); save(); renderTop(); }
   el.hard.addEventListener("click", toggleHard);
+  el.badge.addEventListener("click", badgeToggle);
+  badgeRender();
   el.hardQuick.addEventListener("click", toggleHard);      // 最上面那一排的「困難模式／簡單模式」
 
   /* 複習頻率的對話框：
@@ -5423,6 +5462,7 @@ header{display:flex;flex-direction:column;gap:14px}
     // 第一排的考試按鈕都不顯示字數（CEFR 原本有，拿掉了）
     refill();
     loadHist();                           // 重新整理前看過的題目，按 < 還看得到
+    badgeUpdate();
     nextCard();
     checkAccount();                       // 問伺服器現在登入的是誰；登入了就同步
   }).catch(function(){
