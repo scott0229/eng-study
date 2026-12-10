@@ -1,0 +1,193 @@
+homely|The inn has a warm, homely feel.|這家旅店有溫暖又舒適自在的感覺。|She served a homely meal of soup and bread.|她端上樸素的湯和麵包。
+bureaucratic|The process is slow and bureaucratic.|這個流程又慢又官僚。|We faced a bureaucratic delay of months.|我們遇到了長達數月、繁文縟節的延誤。
+bureaucratically|The office is bureaucratically run.|這個辦公室是官僚式地運作。|The claim was bureaucratically rejected.|那項申請被繁文縟節地駁回了。
+adjustable|The chair has an adjustable seat.|這張椅子有可調整的座墊。|The straps are fully adjustable.|這些帶子完全是可調節的。
+fatigue|Drivers must rest to avoid fatigue.|駕駛必須休息以避免疲勞。|The long climb fatigued the hikers.|漫長的攀登使健行者疲倦。
+muscular|He has strong, muscular arms.|他有強壯、肌肉發達的手臂。|She felt a muscular pain in her leg.|她感到腿部肌肉的疼痛。
+versatile|She is a versatile actor.|她是位多才多藝的演員。|Eggs are a versatile food.|雞蛋是多用途的食物。
+versatility|The tool is prized for its versatility.|這個工具因多功能性而受到重視。|The role showed her versatility.|這個角色展現了她的多才多藝。
+stimuli|Babies respond to visual stimuli.|嬰兒會對視覺的刺激物產生反應。|The brain reacts to outside stimuli.|大腦會對外界的刺激物做出反應。
+uninspiring|The view from the room was uninspiring.|從房間看出去的景色平淡無奇。|He gave an uninspiring speech.|他發表了一場缺乏啟發的演說。
+mutually|The deal is mutually beneficial.|這筆交易對彼此都有利。|The two ideas are mutually exclusive.|這兩個想法是相互地排斥的。
+somber|The mood at the funeral was somber.|葬禮上的氣氛很嚴肅。|He wore a somber gray suit.|他穿了一套陰沉的灰色西裝。
+somberly|She nodded somberly.|她嚴肅地點點頭。|The bells rang somberly across the town.|鐘聲陰沉地響遍全鎮。
+clutter|Clear the clutter off your desk.|把你桌上的雜亂清掉。|Boxes cluttered the hallway.|箱子亂堆在走廊上。
+dislodge|The wind dislodged a few roof tiles.|風使幾片屋瓦移位了。|He coughed to dislodge the fish bone.|他咳嗽想把魚刺趕走。
+carpenter|The carpenter built a new shelf.|木匠做了一個新架子。|We hired a carpenter to fix the door.|我們請了一位木匠來修門。
+carpentry|He learned carpentry from his father.|他向父親學了木工。|The carpentry in the old house is fine.|這棟老屋的木工手藝很精美。
+transit|The goods were damaged in transit.|貨物在運輸途中受損。|The city has good public transit.|這座城市有良好的大眾運輸。
+plummet|House prices plummeted last year.|房價去年暴跌。|The temperature will plummet tonight.|今晚氣溫會驟降。
+circulate|Blood circulates through the body.|血液在全身循環。|A memo was circulated to all staff.|一份備忘錄傳閱給了所有員工。
+circulation|The paper has a daily circulation of 50,000.|這份報紙每日發行量是五萬份。|Exercise improves blood circulation.|運動能改善血液循環。
+demography|She studies the demography of rural areas.|她研究鄉村地區的人口統計學。|Demography explains the falling school rolls.|人口統計學解釋了學生人數的下降。
+demographic|The show targets a young demographic.|這個節目鎖定年輕的客群。|Demographic change affects the job market.|人口統計的變化影響就業市場。
+demographically|The two towns are demographically similar.|這兩個城鎮在人口統計上很相似。|The area is demographically young.|這個地區在人口統計上很年輕。
+phenomenal|The film was a phenomenal success.|這部電影獲得了驚人的成功。|She has a phenomenal memory.|她有非凡的記憶力。
+phenomenally|The app became phenomenally popular.|這個應用程式變得驚人地受歡迎。|He is phenomenally strong.|他非凡地強壯。
+prophet|The prophet warned of a great flood.|先知警告將有大洪水。|He was a prophet of the digital age.|他是數位時代的預言者。
+prophetic|Her warning proved prophetic.|她的警告後來證明是預言的。|He wrote a prophetic book about the war.|他寫了一本預示戰爭的書。
+paywall|The article is behind a paywall.|這篇文章在付費牆後面。|The paper put up a paywall last year.|這家報紙去年設了付費牆。
+firewall|The firewall blocked the attack.|防火牆擋下了攻擊。|Install a firewall on your computer.|在你的電腦上安裝防火牆。
+invoice|Please send the invoice by email.|請用電子郵件寄發票。|We will invoice you at the end of the month.|我們會在月底開發票給您。
+demolition|The demolition of the old school began today.|舊校舍的拆除今天開始。|The building is set for demolition.|這棟建築預定拆毀。
+demo|I downloaded a demo of the game.|我下載了那款遊戲的試用版。|The band sent a demo to the label.|樂團寄了一份試聽帶給唱片公司。
+gig|The band played a gig in a small bar.|樂團在一家小酒吧做現場演出。|He has a weekend gig as a driver.|他週末有一份當司機的臨時工作。
+socialization|School plays a role in socialization.|學校在社會化中扮演一個角色。|Puppies need early socialization.|小狗需要及早社交。
+antiquity|The temple dates from antiquity.|這座神廟可追溯到古代。|The museum bought a rare antiquity.|博物館買了一件稀有的古物。
+antiquated|The office uses antiquated computers.|這間辦公室用的是陳舊的電腦。|The law is antiquated and unfair.|這項法律過時又不公平。
+restoration|The restoration of the church took years.|教堂的修復花了好幾年。|They called for the restoration of order.|他們呼籲恢復秩序。
+restorative|A nap can be very restorative.|小睡可以非常恢復體力。|The sea air has a restorative effect.|海邊的空氣有有益健康的效果。
+rotate|The earth rotates once a day.|地球每天旋轉一圈。|The staff rotate between day and night shifts.|員工輪流上日班和夜班。
+coupled|Low pay, coupled with long hours, drove him out.|低薪加上工時長，逼得他離開。|The two cars were coupled together.|那兩節車廂連結在一起。
+itinerary|Our itinerary includes three cities.|我們的行程表包含三個城市。|She planned the itinerary for the trip.|她規劃了這趟旅程。
+charter|The club has a written charter.|這個社團有一份書面章程。|We chartered a boat for the day.|我們包租了一艘船一天。
+terrain|The terrain is rough and rocky.|這裡的地形崎嶇多岩。|The bike is built for hilly terrain.|這輛腳踏車是為丘陵地帶打造的。
+resilient|Children are often very resilient.|孩子常常很有韌性。|The economy proved resilient.|經濟證明能迅速復原。
+resilience|She showed great resilience after the loss.|失去之後她展現了很強的韌性。|The town is known for its resilience.|這個城鎮以復原力聞名。
+enterprising|An enterprising student started the club.|一位有進取心的學生創立了這個社團。|She is an enterprising young chef.|她是位有事業心的年輕主廚。
+integral|Music is an integral part of the film.|音樂是這部電影不可或缺的一部分。|The kitchen has an integral oven.|這間廚房有完整內建的烤箱。
+canoe|We crossed the lake in a canoe.|我們划獨木舟渡過湖。|They canoed down the river.|他們划獨木舟順流而下。
+magnetic|The fridge door has a magnetic strip.|冰箱門有一條磁性的條帶。|He has a magnetic personality.|他有很有吸引力的個性。
+magnetism|The earth's magnetism guides the compass.|地球的磁性引導指南針。|Her personal magnetism drew crowds.|她個人的吸引力吸引了群眾。
+magnetically|The lid closes magnetically.|蓋子是靠磁力地關上的。|He was magnetically drawn to the stage.|他像被磁力吸住一樣被舞台吸引。
+credible|She is a credible witness.|她是位可信的證人。|We need a credible plan.|我們需要一個可靠的計畫。
+credibly|He could not credibly deny it.|他無法令人信服地否認這件事。|The story is credibly told.|這個故事說得很可信。
+credibility|The scandal damaged his credibility.|這樁醜聞損害了他的信譽。|The report lacks credibility.|這份報告缺乏可信度。
+credential|A degree is a useful credential.|學位是有用的資歷。|Enter your login credential here.|在這裡輸入你的登入憑證。
+acutely|I am acutely aware of the risk.|我敏銳地意識到這個風險。|The pain was acutely felt in his knee.|他的膝蓋劇烈地感到疼痛。
+prohibitive|The cost of land here is prohibitive.|這裡的土地價格高得讓人負擔不起。|Prohibitive rules stopped the sale.|禁止的規定阻止了這筆買賣。
+prohibitively|Flights are prohibitively expensive in summer.|夏天的機票貴得離譜。|The fee is prohibitively high for students.|這筆費用對學生來說高得離譜。
+fissure|A fissure opened in the rock.|岩石上裂開了一道裂縫。|Steam rose from a fissure in the ground.|蒸氣從地面的裂隙冒出來。
+pendulous|The tree has pendulous branches.|這棵樹有下垂的枝條。|The dog has pendulous ears.|那隻狗有懸垂的耳朵。
+suspension|He got a two-week suspension from school.|他被學校停學兩週。|The car has a soft suspension.|這輛車的懸吊很軟。
+anthropology|She has a degree in anthropology.|她有人類學的學位。|Anthropology studies human cultures.|人類學研究人類的文化。
+anthropologist|The anthropologist lived with the tribe.|那位人類學家和部落一起生活。|An anthropologist studied the village.|一位人類學家研究了那個村莊。
+squander|He squandered his savings on cars.|他把積蓄揮霍在車子上。|Don't squander this chance.|不要浪費這個機會。
+munch|She munched an apple on the bus.|她在公車上津津有味地吃蘋果。|The kids munched popcorn during the film.|孩子們看電影時大聲咀嚼爆米花。
+adjoin|The kitchen adjoins the dining room.|廚房與餐廳相連。|Their land adjoins the river.|他們的土地毗鄰那條河。
+adjoining|We booked two adjoining rooms.|我們訂了兩間相鄰的房間。|The noise came from the adjoining flat.|噪音來自毗連的公寓。
+wizened|A wizened old man sat by the fire.|一個乾癟的老人坐在火邊。|The apple was small and wizened.|那顆蘋果又小又皺縮。
+graft|He had a skin graft on his arm.|他的手臂做了皮膚移植。|Doctors grafted skin onto the burn.|醫生把皮膚移植到燒傷處。
+orchard|They own an apple orchard.|他們有一座蘋果果園。|We walked through the orchard in spring.|我們春天時走過果園。
+seedling|Water each seedling every day.|每天為每株幼苗澆水。|The seedling grew into a tall tree.|那株樹苗長成了一棵大樹。
+tract|He bought a large tract of land.|他買了一大片土地。|The drug affects the digestive tract.|這種藥會影響消化道。
+folktale|Grandma told us an old folktale.|奶奶說了一個古老的民間故事給我們聽。|The film is based on a Chinese folktale.|這部電影是根據一個中國民間故事改編的。
+sprout|The seeds began to sprout.|種子開始發芽。|A green sprout pushed through the soil.|一株綠色嫩芽從土裡鑽出來。
+hypocrisy|I hate hypocrisy in politics.|我討厭政治上的虛偽。|She accused him of hypocrisy.|她指責他偽善。
+hypocrite|Don't be such a hypocrite.|別當這樣的偽君子。|He called the mayor a hypocrite.|他說市長是個虛偽的人。
+hypocritical|It is hypocritical to blame others.|責怪別人是虛偽的。|She gave a hypocritical smile.|她露出偽善的微笑。
+hypocritically|He hypocritically praised his rival.|他虛偽地稱讚對手。|She hypocritically claimed to care.|她偽善地聲稱自己在乎。
+midwife|The midwife delivered the baby.|助產士接生了寶寶。|She trained as a midwife.|她受訓成為助產士。
+commercially|The film did well commercially.|這部電影在商業上表現很好。|The drug is not yet commercially available.|這種藥尚未在市場上販售。
+uniformity|There is no uniformity in the rules.|這些規定沒有一致性。|The houses were built with dull uniformity.|這些房子蓋得統一而單調。
+numb|My fingers were numb with cold.|我的手指凍到麻木了。|She felt numb after the news.|聽到消息後她整個人失去知覺般麻木。
+tastebud|Each tastebud senses a different flavor.|每個味蕾感受不同的味道。|A single tastebud is too small to see.|單一個味蕾小到看不見。
+amateur|He is a keen amateur photographer.|他是位熱衷的業餘攝影愛好者。|The race is open to amateur runners.|這場比賽開放給業餘的跑者。
+retrace|We retraced our steps to the car.|我們循原路返回車子。|Police retraced his last journey.|警方追溯了他最後的行程。
+insubordinate|The soldier was insubordinate.|那名士兵不服從命令。|She was fired for insubordinate behavior.|她因為反抗上級的行為被開除。
+insubordination|He was punished for insubordination.|他因為違抗命令受到處罰。|The captain would not accept insubordination.|船長不接受不服從。
+insubordinately|He insubordinately refused the order.|他不服從地拒絕了命令。|She spoke insubordinately to her boss.|她反抗地對老闆說話。
+subordinate|He treats each subordinate with respect.|他尊重每一位下屬。|Cost is subordinate to safety.|成本是次要的，從屬於安全。
+primitively|The tribe lived primitively in the forest.|那個部落在森林裡原始地生活。|The hut was primitively built.|那間小屋蓋得很簡陋。
+embark|We embarked at noon.|我們在中午上船。|She embarked on a new career.|她著手進行新的事業。
+expedite|We will expedite your order.|我們會加快辦理您的訂單。|The new rule expedites the process.|新規定加速了流程。
+contextual|The dictionary gives contextual examples.|這本字典提供上下文的例句。|Contextual clues help you guess the word.|與背景相關的線索能幫你猜出字義。
+contextually|The word is contextually clear.|這個字就上下文而言很清楚。|Meaning is contextually determined.|意義是就上下文而言決定的。
+whilst|He read whilst waiting for the bus.|他等公車時在看書。|I like tea, whilst she prefers coffee.|我喜歡茶，然而她比較喜歡咖啡。
+maneuver|Parking here is a tricky maneuver.|在這裡停車是個棘手的操作。|She maneuvered the car into the garage.|她把車操縱開進車庫。
+riveting|It was a riveting film.|那是一部引人入勝的電影。|He told a riveting story.|他說了一個吸引人的故事。
+plunge|Shares plunged after the news.|消息傳出後股價暴跌。|There was a plunge in oil prices.|油價出現驟降。
+debut|She made her debut at eighteen.|她十八歲時初次登場。|The show debuted last night.|這個節目昨晚首次亮相。
+turmoil|The country is in turmoil.|這個國家陷入動盪。|Her mind was in turmoil.|她的心裡一片混亂。
+scathing|The critic wrote a scathing review.|影評人寫了一篇尖刻的評論。|She gave him a scathing look.|她嚴厲地瞪了他一眼。
+unscathing|Her review was mild and unscathing.|她的評論溫和而不尖刻。|He gave an unscathing reply.|他給了一個不嚴厲的回覆。
+convoluted|The plot is too convoluted.|這個情節太錯綜複雜了。|He gave a convoluted answer.|他給了一個曲折的答案。
+undaunted|She was undaunted by the failure.|她沒有因為失敗而氣餒。|Undaunted, he tried again.|他無畏地再試了一次。
+gutsy|It was a gutsy decision.|那是個有膽量的決定。|She gave a gutsy performance.|她做了一場勇敢的演出。
+deprivation|Sleep deprivation affects your mood.|睡眠的剝奪會影響情緒。|They grew up in deprivation.|他們在匱乏中長大。
+farce|The trial was a farce.|那場審判是一場鬧劇。|The play is a French farce.|這齣戲是一部法國鬧劇。
+portray|The film portrays him as a hero.|這部電影把他刻畫成英雄。|The book portrays life in the 1920s.|這本書描繪了 1920 年代的生活。
+portrayal|Her portrayal of the queen won praise.|她對女王的刻畫贏得了讚賞。|The film's portrayal of war is honest.|這部電影對戰爭的描繪很真實。
+elusive|The answer remains elusive.|答案仍然難以捉摸。|The elusive bird is rarely seen.|這種難以捕捉的鳥很少被看到。
+elude|The thief eluded the police for weeks.|那個小偷逃避了警方好幾個星期。|Her name eludes me.|她的名字我一時想不起來。
+incisor|The child lost a front incisor.|那孩子掉了一顆前門牙。|An incisor is used for cutting food.|門牙是用來切斷食物的。
+incision|The surgeon made a small incision.|外科醫生切了一個小切口。|The incision healed in a week.|切口一個星期就癒合了。
+chisel|He shaped the stone with a chisel.|他用鑿子把石頭塑形。|She chiseled her name into the wood.|她把名字鑿刻在木頭上。
+chiselled|He has a strong, chiselled jaw.|他有結實、輪廓分明的下巴。|The chiselled letters were still clear.|那些雕刻的字母依然清晰。
+gnaw|The dog gnawed on a bone.|那隻狗啃咬著一根骨頭。|Doubt gnawed at him all night.|疑慮折磨了他一整晚。
+elongate|The shadows elongate at sunset.|日落時影子會拉長。|The exercise elongates the muscles.|這個運動能延長肌肉。
+telltale|There was a telltale smell of smoke.|有一股洩露內情的煙味。|The telltale signs of age appeared.|顯示跡象的老化徵兆出現了。
+cavity|The dentist filled a cavity.|牙醫補了一顆蛀牙。|The bird nests in a cavity in the tree.|那隻鳥在樹上的空洞裡築巢。
+rustle|Leaves rustled in the wind.|樹葉在風中發出沙沙聲。|I heard a rustle in the bushes.|我聽到灌木叢裡有沙沙聲。
+glean|We gleaned some facts from the report.|我們從報告中蒐集到一些事實。|Women gleaned grain after the harvest.|收割後婦女們在田裡拾穗。
+niche|The firm found a niche in the market.|這家公司在市場上找到了利基市場。|It is a niche product for collectors.|這是給收藏家的小眾產品。
+somersault|The girl did a somersault on the mat.|那個女孩在墊子上翻了個筋斗。|He somersaulted into the pool.|他翻筋斗跳進游泳池。
+exhilarate|The ride exhilarated the children.|那趟遊樂設施使孩子們興奮。|Fast skiing exhilarates her.|快速滑雪使她振奮。
+exhilarating|It was an exhilarating ride.|那是一趟令人振奮的旅程。|The view from the top is exhilarating.|山頂的景色很刺激。
+exhilaration|She felt a rush of exhilaration.|她感到一陣興奮。|The exhilaration of the win lasted days.|獲勝的愉快持續了好幾天。
+physicality|The dance has great physicality.|這支舞很有肢體性。|The sport demands sheer physicality.|這項運動需要純粹的身體特性。
+hack|He hacked a path through the bushes.|他在灌木叢中砍出一條路。|Someone hacked into the bank's system.|有人駭入了銀行的系統。
+lust|He has a lust for power.|他對權力有強烈慾望。|She lusted after fame.|她渴望成名。
+unsettling|There was an unsettling silence.|有一陣令人不安的沉默。|The film has an unsettling ending.|這部電影有個令人不安的結局。
+unsettle|The news unsettled the markets.|這則消息擾亂了市場。|Loud noises unsettle the horses.|巨大的聲響使馬匹不安。
+suburban|They live in a quiet suburban street.|他們住在一條安靜的郊區的街道。|Suburban trains run every ten minutes.|郊區的火車每十分鐘一班。
+suburbia|He grew up in the heart of suburbia.|他在郊區的中心長大。|The film mocks life in suburbia.|這部電影嘲諷郊區居民的生活。
+dramatist|The dramatist wrote thirty plays.|這位劇作家寫了三十部戲。|She is a well-known Irish dramatist.|她是知名的愛爾蘭劇作家。
+characterization|The novel is praised for its characterization.|這部小說因角色塑造而受到讚揚。|I disagree with his characterization of the event.|我不同意他對這個事件的特徵描述。
+quirky|She has a quirky sense of style.|她有古怪有趣的時尚品味。|It is a quirky little café.|那是一家奇特的小咖啡店。
+sprawl|He sprawled on the sofa.|他攤開四肢躺在沙發上。|Urban sprawl has eaten up the farmland.|都市蔓延吞沒了農地。
+ingenuity|The design shows great ingenuity.|這個設計展現了很強的獨創力。|It took ingenuity to fix the pump.|修好那個幫浦需要巧思。
+panorama|The hill offers a panorama of the city.|山丘上可以看到城市的全景。|The book gives a panorama of the century.|這本書呈現了那個世紀的全貌。
+panoramic|The room has a panoramic view of the bay.|這個房間有海灣的全景視野。|She took a panoramic photo of the lake.|她拍了一張湖的全景的照片。
+benign|The tumor was benign.|那顆腫瘤是良性的。|He has a benign smile.|他有和善的笑容。
+benignly|The old man smiled benignly.|老人和藹地微笑。|The sun shone benignly on the fields.|陽光溫和地照在田野上。
+explosively|The market grew explosively.|市場爆炸性地成長。|He reacted explosively to the news.|他對這個消息猛烈地做出反應。
+bequeath|He bequeathed his house to his niece.|他把房子遺贈給姪女。|The past bequeathed us many problems.|過去留給後世的我們不少難題。
+legacy|She left a legacy of kindness.|她留下了仁慈的傳統。|The bank still runs a legacy system.|那家銀行仍在使用舊有系統。
+synthetic|The jacket is made of synthetic fiber.|這件外套是用合成的纖維做的。|Synthetic rubber is cheaper.|人造的橡膠比較便宜。
+synthetically|The vitamin is made synthetically.|這種維他命是人工合成地製造的。|The scent was produced synthetically.|那種香味是人工合成地製造出來的。
+lackluster|The team gave a lackluster performance.|這支隊伍的表現缺乏光彩。|Sales were lackluster this quarter.|本季的銷售很平淡。
+elastic|The waist has an elastic band.|腰部有一條有彈性的帶子。|Demand for the product is elastic.|這項產品的需求富彈性。
+appall|The cruelty appalled the public.|那種殘忍使大眾驚駭。|Such waste appalls me.|這樣的浪費使我震驚。
+appalling|The roads are in an appalling state.|道路的狀況糟透了。|It was an appalling crime.|那是一樁令人震驚的罪行。
+appallingly|The team played appallingly.|這支隊伍打得極糟。|The service was appallingly slow.|服務令人震驚地慢。
+pounce|The cat pounced on the mouse.|貓猛撲向老鼠。|Critics pounced on his mistake.|批評者對他的錯誤突然襲擊。
+abound|Fish abound in the lake.|這座湖裡有大量的魚。|The book abounds in clever jokes.|這本書富於巧妙的笑話。
+sap|Sap dripped from the cut branch.|樹液從切斷的樹枝滴下來。|The heat sapped our strength.|炎熱耗盡了我們的力氣。
+monotonous|The work is dull and monotonous.|這份工作又無聊又單調。|He spoke in a monotonous voice.|他用枯燥乏味的聲音說話。
+monotonously|The rain fell monotonously.|雨單調地下著。|He read the list monotonously.|他枯燥地唸著清單。
+monotony|A trip would break the monotony.|一趟旅行可以打破單調。|She hated the monotony of the job.|她討厭這份工作的乏味。
+turn to|She turned to her sister for help.|她向姊姊求助。|Please turn to page ten.|請翻到第十頁。
+ingenious|She found an ingenious solution.|她找到了一個巧妙的解決辦法。|He is an ingenious inventor.|他是位有獨創力的發明家。
+plaque|Brushing removes plaque from teeth.|刷牙可以去除牙齒上的牙菌斑。|A plaque on the wall marks the spot.|牆上的紀念匾標示了那個地點。
+neutralize|The spray neutralizes bad smells.|這種噴霧可以中和臭味。|The army neutralized the threat.|軍隊使那個威脅無效。
+neutralization|The neutralization of acid takes time.|酸的中和需要時間。|The plan aims at the neutralization of the risk.|這項計畫旨在抵消風險。
+salivate|The dog salivated at the smell of meat.|那隻狗聞到肉味就流口水。|Investors salivate over such deals.|投資人對這種交易垂涎。
+cessation|They called for a cessation of fighting.|他們呼籲停止戰鬥。|Smoking cessation improves health.|停止吸菸可以改善健康。
+remorse|He showed no remorse for the crime.|他對罪行毫無悔恨。|She was filled with remorse.|她充滿了懊悔。
+remorseless|The killer was cold and remorseless.|那個兇手冷酷又毫無悔意。|The remorseless heat dried the land.|無情的炎熱把大地曬乾了。
+remorsefully|He remorsefully admitted his mistake.|他懊悔地承認了錯誤。|She looked remorsefully at the broken vase.|她懊悔地看著破掉的花瓶。
+remorselessly|The rain fell remorselessly.|雨無情地下著。|He was remorselessly teased at school.|他在學校被毫不留情地取笑。
+inexcusable|His rudeness was inexcusable.|他的無禮是不可原諒的。|It is inexcusable to be so late.|遲到這麼久是不可原諒的。
+inexcusably|He was inexcusably rude to her.|他對她不可原諒地無禮。|The trains were inexcusably slow that day.|那天的火車慢得不可原諒。
+unassisted|She can now walk unassisted.|她現在可以無人協助地走路了。|He made the climb unassisted.|他獨力完成了攀登。
+heighten|The music heightened the tension.|音樂加強了緊張感。|The news heightened our fears.|這則消息提高了我們的恐懼。
+fixture|The light fixture needs replacing.|那個燈具固定裝置需要更換。|The price includes every fixture in the kitchen.|價格包含廚房裡的每一項固定設備。
+bulk|We buy rice in bulk.|我們大量購買米。|The bulk of the work is done.|大宗的工作已經完成了。
+bulky|The box is light but bulky.|這個箱子很輕但體積龐大。|He wore a bulky winter coat.|他穿了一件笨重的冬季大衣。
+bulk up|He lifts weights to bulk up.|他舉重來增加肌肉量。|The player bulked up over the summer.|那位球員在夏天增大了體格。
+digitalize|The library plans to digitalize old books.|圖書館計畫把舊書數位化。|We digitalized all our records.|我們把所有紀錄都數位化了。
+digitalization|Digitalization has changed banking.|數位化改變了銀行業。|The firm invested in digitalization.|這家公司投資了數位化。
+mark-up|The shop adds a mark-up of twenty percent.|這家店加了百分之二十的加價。|The mark-up on wine is high.|葡萄酒的利潤加成很高。
+complementary|The two colors are complementary.|這兩種顏色是互補的。|They have complementary skills.|他們有互補的技能。
+complimentary|Guests get a complimentary drink.|賓客可以得到一杯免費贈送的飲料。|She was complimentary about my work.|她對我的工作說了讚美的話。
+staple|Rice is a staple in Asia.|米是亞洲的主食。|Staple the pages together.|用釘書機把這幾頁釘在一起。
+wares|The trader spread his wares on a cloth.|商人把他的商品攤在一塊布上。|She sells her wares at the market.|她在市場上賣她的貨物。
+testament|The bridge is a testament to his skill.|這座橋是他技藝的證明。|He left the house to her in his testament.|他在遺囑裡把房子留給她。
+succulent|The chicken was tender and succulent.|雞肉又嫩又多汁。|She grows a succulent on her desk.|她在書桌上種了一盆多肉植物。
+succulently|The pork was succulently cooked.|豬肉煮得多汁又鮮美。|The peach dripped succulently.|那顆桃子多汁地滴著汁。
+tranquil|The lake was tranquil at dawn.|黎明時湖面很寧靜。|They live a tranquil life in the hills.|他們在山裡過著平靜的生活。
+tranquility|I love the tranquility of the forest.|我喜歡森林的寧靜。|A phone call broke the tranquility.|一通電話打破了平靜。
+spartan|He lives in a spartan room.|他住在一個簡樸的房間。|The camp offers spartan comfort.|這個營地只提供克己的簡單舒適。
+peninsula|The town sits on a narrow peninsula.|這個城鎮坐落在一座狹長的半島上。|We drove around the whole peninsula.|我們開車繞了整座半島。
+billiards|They played billiards after dinner.|他們晚餐後打撞球。|There is a billiards table in the hall.|大廳裡有一張檯球桌。
