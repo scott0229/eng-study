@@ -1243,6 +1243,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(d.again === 5 || d.again === 10 || d.again === 20 || d.again === 30) state.again = d.again;
         // 存在 retention2。第一版存在 retention，但那是還沒選過就自動存下的預設值 95%；預設改成 90% 之後不沿用，大家都從 90% 開始
         if(RETENTIONS.indexOf(d.retention2) !== -1) state.retention = d.retention2;
+        if(d.slow && typeof d.slow === "object") state.slow = d.slow;   // 標了「不確定」的字
         if(d.rt && typeof d.rt === "object"){                // 各模式最近的作答時間（毫秒）
           state.rt = {};
           Object.keys(d.rt).slice(0, 8).forEach(function(m){
@@ -1345,7 +1346,7 @@ header{display:flex;flex-direction:column;gap:14px}
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
         phrOn:2,
         sound:state.sound, examples:state.examples, syl:state.syl, auto:state.auto, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
-        rt:state.rt,
+        rt:state.rt, slow:state.slow,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
@@ -1996,7 +1997,7 @@ header{display:flex;flex-direction:column;gap:14px}
      後面又有別的字答錯排進來時，會被往後擠一兩題，所以「隔 2N 題」是大約。 */
   // 清除學習紀錄（這台）：答對次數、FSRS 排程、還沒送出的修改、等著再出的字都清掉，記下清除的時間
   function wipeLearning(t){
-    state.marks = {}; state.fsrs = {}; state.dirty = {};
+    state.marks = {}; state.fsrs = {}; state.dirty = {}; state.slow = {};
     state.learnReset = t;
     relearn = {};
   }
@@ -2027,12 +2028,13 @@ header{display:flex;flex-direction:column;gap:14px}
      離開去做別的事的不算（時間丟掉，照一般答對算）：超過 20 秒、中途切到別的分頁／視窗、螢幕關掉。
      秒答不評成 Easy：四選一秒答可能只是猜中，Easy 第一次就隔 8 天，風險太高。時間只存本機（state.rt）。 */
   var RT_MAX = 20000, RT_KEEP = 30, RT_MIN_N = 10, RT_FLOOR = 3000;
-  var rtT0 = 0, rtCard = null, rtAway = false, slowWord = null;   // slowWord：剛剛答對但不確定的那個字
+  var rtT0 = 0, rtCard = null, rtAway = false, rtJudged = false;   // rtJudged：剛剛那一題的時間有沒有拿來判斷快慢
   function rtStart(){ rtT0 = Date.now(); rtCard = state.current; rtAway = !!document.hidden; }
   document.addEventListener("visibilitychange", function(){ if(document.hidden) rtAway = true; });
   window.addEventListener("blur", function(){ rtAway = true; });
   // 這一題答對了：是不是「答對但慢」。順便把這次的時間記進樣本
   function rtSlow(){
+    rtJudged = false;
     if(!rtT0 || rtCard !== state.current) return false;       // 不是從頭計時的題目（往回看的、重新整理後還在的那一題）
     var ms = Date.now() - rtT0;
     rtT0 = 0;
@@ -2042,6 +2044,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var sorted = a.slice().sort(function(x, y){ return x - y; });
       var med = sorted[Math.floor(sorted.length / 2)];
       slow = ms >= RT_FLOOR && ms > med * 2;
+      rtJudged = true;
     }
     a.push(ms);
     if(a.length > RT_KEEP) a.shift();
@@ -2103,7 +2106,11 @@ header{display:flex;flex-direction:column;gap:14px}
     if(ok) m.r = (m.r || 0) + 1;
     else   m.w = (m.w || 0) + 1;
     var slow = ok && rtSlow();
-    slowWord = slow ? k : null;                  // 答對但比自己平常慢很多（離開去做別的事的不算）
+    // 「不確定」標記跟著這個字（存本機 state.slow）：答對但慢就標上，之後有一次快速答對才拿掉；離開過、沒計到時間的那次不動它（使用者 2026-12-10 指定）
+    if(ok && rtJudged){
+      if(!state.slow) state.slow = {};
+      if(slow) state.slow[k] = 1; else delete state.slow[k];
+    }
     countAnswer(ok, LEVEL[k], k, slow);         // 這個模式的測驗結果，連同這個字的 CEFR 等級
     // 連續答對：答錯（按愛心也算）重新算，直接按 > 跳過不影響。只算單字卡，歷屆考題不算
     if(ok){
@@ -3412,7 +3419,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardSkip.hidden = true;
     el.cardLevel.hidden = true;
     el.cardNo.hidden = true;
-    el.cardSlow.hidden = !(c && !c.cloze && state.revealed && slowWord === c.w);   // 這一題答對但不確定：愛心左邊標「不確定」（使用者 2026-12-10 指定）
+    el.cardSlow.hidden = !(c && !c.cloze && state.slow && state.slow[c.w]);   // 上次答對但想很久的字：愛心左邊標「不確定」，快速答對一次才消失（使用者 2026-12-10 指定）
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
     if(c && c.cloze){ renderCloze(c); return; }
     if(!c){
