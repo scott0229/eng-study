@@ -182,7 +182,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .outbtn{appearance:none;flex:none;border:1px solid var(--rule-strong);border-radius:6px;background:none;padding:.28em .7em;margin:2px 0 0;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft)}
 .outbtn.in{border-color:var(--ai);background:var(--ai-wash);padding:.38em .9em;margin:0;font-size:.9rem;font-weight:600;color:var(--ai)}
 /* 「所有特效」對話框：一列一個特效（只有名字；說明小字使用者 2026-12-09 說不用），右邊圓形的播放鈕；手機上太高就在對話框裡捲 */
-#fxdlg{max-height:calc(100vh - 32px);overflow-y:auto;padding-bottom:6px}   /* 沒有「確定」鈕（使用者 2026-12-09 說不用）：按右上角的 ✕ 或點外面關掉 */
+#fxdlg{overflow:hidden;padding-bottom:6px}
+#fxdlg-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}   /* 清單太長時只捲清單，標題和 ✕ 留在原位 */   /* 沒有「確定」鈕（使用者 2026-12-09 說不用）：按右上角的 ✕ 或點外面關掉 */
 .fxdlg-h{font-size:1rem;padding-right:2rem}
 .fxgo{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--rule-strong);border-radius:50%;color:var(--ai)}
 .outbtn:focus{outline:none}
@@ -245,6 +246,7 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 /* 各等級的正確率：點計數打開，點別的地方收起來 */
 .lvstats{   /* <dialog>：在畫面正中間跳出來，後面蓋一層暗色 */
+  max-height:66.67vh;max-height:66.67dvh;overflow-y:auto;   /* 高度最多螢幕的三分之二（dvh 會扣掉手機的網址列），太長就在框裡捲（使用者 2026-12-10） */
   min-width:300px;max-width:calc(100vw - 32px);   /* 寬一點，左右兩欄不會擠在一起 */
   border:1px solid var(--rule-strong);border-radius:10px;background:var(--card);
   padding:6px 20px 14px;font-size:.92rem;color:var(--ink-soft);   /* 最上面一行「總共 N 題」跟右上角的 X 同一排 */
