@@ -1988,9 +1988,9 @@ header{display:flex;flex-direction:column;gap:14px}
   var FACE_RATE = 1 / 3, faceCard = null, faceKind = 1;   // 答錯時 1/3 的機率在選的那格右邊放擔心的臉（使用者 2026-12-10 指定）。faceCard＝答錯會出臉的那一題
   /* 答錯的圖從袋子裡抽（使用者 2026-12-10：顯示過的就降低出現的機率；跟特效的 eng-fxbag 同一個做法）：
      四張洗牌後一張一張拿，拿完再重洗，所以每四次答錯四張各出一次。袋子存在這台裝置（eng-facebag），重新整理不會重來。
-     蓋印章的那一題不拿（圖沒顯示出來，不算出過）。重洗後的第一張不跟上一張一樣。 */
-  function faceDraw(ok){   // ok：答對的袋子，三格裡一格是歡呼的圖（4），另外兩格（0）寫 ✓，所以每三次答對剛好出一次圖
-    var all = ok ? [4, 0, 0] : [1, 2, 3, 5], key = ok ? "eng-yaybag" : "eng-facebag", bag = [], last = -1, i, j, t;
+     重洗後的第一張不跟上一張一樣（只管答錯的袋子）。 */
+  function faceDraw(ok){   // ok：答對的袋子三格：歡呼的圖（4）、「對」印章（"s"）、寫 ✓（0），每三次答對各出一次；答錯的袋子五格：四張圖加「錯」印章，每五次答錯各出一次。STAMP_RATE 不再用
+    var all = ok ? [4, "s", 0] : [1, 2, 3, 5, "s"], key = ok ? "eng-yaybag" : "eng-facebag", bag = [], last = -1, i, j, t;
     try{ var o = JSON.parse(localStorage.getItem(key) || "null"); if(o && Array.isArray(o.b)){ bag = o.b.filter(function(x){ return all.indexOf(x) !== -1; }).slice(0, all.length); last = o.l; } }catch(e){}
     if(!bag.length){
       bag = all.slice();
@@ -2008,7 +2008,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var ok = c.w === state.current.w;
     state.picked = c.w;
     state.revealed = true;
-    stampCard = Math.random() < STAMP_RATE ? state.current : null; faceCard = ok ? (!stampCard && faceDraw(true) === 4 ? state.current : null) : state.current; faceKind = ok ? 4 : stampCard ? 1 : faceDraw();   // 答錯：四張圖輪流（faceDraw；5＝第四張）；答對：1/3 放歡呼的圖（faceKind 4）
+    var dk = faceDraw(ok); stampCard = dk === "s" ? state.current : null; faceCard = dk && dk !== "s" ? state.current : null; if(faceCard) faceKind = dk; else if(!ok){ faceCard = state.current; faceKind = 1; }   /* 印章也在袋子裡（使用者 2026-12-10：蓋章的對、錯也算圖示，一樣輪流）；答錯蓋章時 faceCard 照舊設著，stampNow 優先所以不會顯示 */   // 答錯：四張圖輪流（faceDraw；5＝第四張）；答對：1/3 放歡呼的圖（faceKind 4）
       // 這一題要不要蓋印章
     record(ok);
     if(!state.current.cloze) requeue(state.current, ok);
