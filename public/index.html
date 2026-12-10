@@ -3431,7 +3431,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardSkip.hidden = true;
     el.cardLevel.hidden = true;
     el.cardNo.hidden = true;
-    el.cardSlow.hidden = !(c && !c.cloze && state.slow && state.slow[c.w]);   // 上次答對但想很久的字：愛心左邊標「不確定」，快速答對一次才消失（使用者 2026-12-10 指定）
+    el.cardSlow.hidden = true;   // 「不確定」不顯示了（使用者 2026-12-10：看了會緊張）。state.slow 照樣記、照樣同步，要再顯示把這行改回 !(c && !c.cloze && state.slow && state.slow[c.w])
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
     if(c && c.cloze){ renderCloze(c); return; }
     if(!c){
