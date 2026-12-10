@@ -566,6 +566,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .choices.face2 .choice[data-state="wrong"]::after{background-image:url("wrong-face2.png")}
 /* 第三張 wrong-face3.png（使用者 2026-12-10 自己畫的彩虹便便）：也是 1/3。三張各 1/3 之後，答錯就不再寫 ✗ 了（蓋印章那題除外）。 */
 .choices.face3 .choice[data-state="wrong"]::after{background-image:url("wrong-face3.png")}
+/* 第四張 wrong-face4.png（使用者 2026-12-10 給的，頭上三個紅色問號的黑熊）：答錯的圖變四張，各 1/4（faceKind 5；4 是答對的歡呼圖）。
+   圖裡問號佔了上半部，所以放 32px，臉才不會太小。 */
+.choices.face5 .choice[data-state="wrong"]::after{width:32px;height:32px;right:.6em;background-image:url("wrong-face4.png")}
 /* 答對的圖 right-face.png（使用者 2026-12-10 自己畫的：舉手歡呼、旁邊有彩色紙片）：答對時 1/3 的機率放在選對那格右邊，不寫 ✓。
    圖裡有手和紙片，臉只佔一部分，先放 34px，使用者要小一點，改 30px。 */
 .choices.yay .choice[data-state="right"]::after{content:"";width:30px;height:30px;right:.65em;background:url("right-face.png") center/contain no-repeat}
@@ -1803,7 +1806,7 @@ header{display:flex;flex-direction:column;gap:14px}
         var ch = cur.cloze ? cur.opts.map(function(t){ return {w:t}; })
           : (it.ch || []).map(function(w){ return BY_WORD[w]; });
         if(!ch.length || ch.some(function(x){ return !x; })) return null;
-        return {current:cur, choices:ch, picked:it.p || null, revealed:true, qm:MIX_MODES.indexOf(it.m) !== -1 ? it.m : null, deco:it.d === "s" || it.d === 1 || it.d === 2 || it.d === 3 || it.d === 4 ? it.d : 0};
+        return {current:cur, choices:ch, picked:it.p || null, revealed:true, qm:MIX_MODES.indexOf(it.m) !== -1 ? it.m : null, deco:it.d === "s" || it.d === 1 || it.d === 2 || it.d === 3 || it.d === 4 || it.d === 5 ? it.d : 0};
       }).filter(Boolean).slice(-HIST_MAX);
     }catch(e){ past = []; }
   }
@@ -1990,7 +1993,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var ok = c.w === state.current.w;
     state.picked = c.w;
     state.revealed = true;
-    stampCard = Math.random() < STAMP_RATE ? state.current : null; var fr = Math.random(); faceCard = ok ? (fr < FACE_RATE ? state.current : null) : state.current; faceKind = ok ? 4 : fr < FACE_RATE ? 1 : fr < FACE_RATE * 2 ? 2 : 3;   // 答錯：三張圖各 1/3；答對：1/3 放歡呼的圖（faceKind 4）
+    stampCard = Math.random() < STAMP_RATE ? state.current : null; var fr = Math.random(); faceCard = ok ? (fr < FACE_RATE ? state.current : null) : state.current; faceKind = ok ? 4 : [1, 2, 3, 5][Math.min(3, Math.floor(Math.random() * 4))];   // 答錯：四張圖各 1/4（5＝第四張）；答對：1/3 放歡呼的圖（faceKind 4）
       // 這一題要不要蓋印章
     record(ok);
     if(!state.current.cloze) requeue(state.current, ok);
@@ -3716,7 +3719,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var stampNow = !!(state.revealed && state.picked && stampCard === state.current);
     // 答錯而且抽中：放臉。蓋印章的那一題不放（印章和臉是同性質的東西，不同時出現；使用者 2026-12-10 指定印章優先）
     var faceNow = !stampNow && !!(state.revealed && state.picked && state.current && faceCard === state.current && (state.picked === state.current.w) === (faceKind === 4));
-    el.choices.classList.toggle("face", faceNow && faceKind !== 4); el.choices.classList.toggle("yay", faceNow && faceKind === 4); el.choices.classList.toggle("face2", faceNow && faceKind === 2); el.choices.classList.toggle("face3", faceNow && faceKind === 3);   // 五題裡大約一題蓋章，其他照舊寫 ✓／✗
+    el.choices.classList.toggle("face", faceNow && faceKind !== 4); el.choices.classList.toggle("yay", faceNow && faceKind === 4); el.choices.classList.toggle("face2", faceNow && faceKind === 2); el.choices.classList.toggle("face3", faceNow && faceKind === 3); el.choices.classList.toggle("face5", faceNow && faceKind === 5);   // 五題裡大約一題蓋章，其他照舊寫 ✓／✗
     el.choices.classList.toggle("stamped", stampNow);
     if(el.choices.hidden) return;
     state.choices.forEach(function(c){
