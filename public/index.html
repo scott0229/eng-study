@@ -3510,6 +3510,14 @@ header{display:flex;flex-direction:column;gap:14px}
         });
         m = new RegExp("\\b" + parts.join("\\s+"), "i").exec(ex);
       }
+      // 片語裡的 sb.／sth.／one's／oneself 是佔位的：例句裡會換成真的字（advise sb. to → advise him to），當成一到三個任意的字來對（2026-12-10 補三句例句時加的）
+      if(!m && /(^| )(sb\.?|sth\.?|one's|oneself)( |$)/i.test(w)){
+        var ph = w.toLowerCase().replace(/( (sb\.?|sth\.?))+$/, "").split(" ").map(function(t){   // 最後面的佔位字不標（alert sb. to sth. 只標到 to）
+          if(/^(sb\.?|sth\.?|one's|oneself)$/.test(t)) return "[\\w'’-]+(?:\\s+[\\w'’-]+){0,2}?";
+          return t.replace(/e$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/y$/, "[yi]") + "[a-z]*";
+        });
+        m = new RegExp("\\b" + ph.join("\\s+"), "i").exec(ex);
+      }
       if(!m && /^[a-z]+$/.test(stem)) m = new RegExp("\\b" + stem.split("").join("[- ]?") + "[a-z]*", "i").exec(ex);
       if(!m && EX_IRREG[w]) m = new RegExp("\\b(?:" + EX_IRREG[w] + ")\\b", "i").exec(ex);
       if(m){ i = m.index; len = m[0].length; }

@@ -1,0 +1,195 @@
+in particular|I like fruit, apples in particular.|我喜歡水果，尤其是蘋果。|One song in particular moved me.|有一首歌特別感動我。
+in other words|He is a vet; in other words, an animal doctor.|他是獸醫，換句話說，就是動物醫生。|In other words, we have no money left.|換句話說，我們沒錢了。
+on the other hand|The flat is small; on the other hand, it is cheap.|這間公寓很小，另一方面，它很便宜。|On the other hand, he may be right.|另一方面，他也可能是對的。
+for instance|Some birds, for instance penguins, cannot fly.|有些鳥，例如企鵝，不會飛。|You could, for instance, walk to work.|例如，你可以走路上班。
+for sale|Is this old piano for sale?|這台舊鋼琴出售中嗎？|These paintings are not for sale.|這些畫不出售。
+free of charge|Delivery is free of charge.|送貨免費。|Children can enter free of charge.|兒童可以免費入場。
+under construction|The new bridge is under construction.|新橋正在施工中。|The road is under construction until May.|這條路施工中，要到五月。
+under warranty|My phone is still under warranty.|我的手機還在保固期內。|The repair is free if it is under warranty.|如果在保固期內，修理是免費的。
+under consideration|Your request is under consideration.|你的請求正在考慮中。|Two plans are under consideration.|有兩個方案在考慮中。
+under control|The situation is fully under control.|情況完全在控制之下。|Keep your dog under control.|請讓你的狗在控制之下。
+out of order|The elevator is out of order.|電梯故障了。|This machine has been out of order for days.|這台機器故障好幾天了。
+out of date|This map is out of date.|這張地圖過時了。|The milk is out of date.|這牛奶過期了。
+up to date|Keep your software up to date.|讓你的軟體保持最新的。|The list is up to date.|這份清單是最新的。
+out of town|My boss is out of town this week.|我老闆這星期出遠門。|We went out of town for the weekend.|我們週末出城了。
+within walking distance|The beach is within walking distance.|海灘在步行可到的距離內。|We live within walking distance of the school.|我們住在離學校步行可到的距離內。
+with regard to|I am writing with regard to your order.|我寫信是關於您的訂單。|With regard to cost, we have no data.|關於成本，我們沒有資料。
+with respect to|With respect to price, both are the same.|就價格而言，兩者一樣。|I have a question with respect to the rules.|關於規則，我有個問題。
+with the exception of|Everyone came with the exception of Tom.|除了湯姆之外，大家都來了。|All shops are closed with the exception of one.|除了一家之外，所有商店都關了。
+subject to|Prices are subject to change.|價格視情況而定，可能變動。|Flights are subject to delay in winter.|冬天的班機容易受延誤影響。
+responsible for|Who is responsible for this mess?|誰要對這一團亂負責？|She is responsible for hiring staff.|她對招聘員工負責。
+eligible for|You may be eligible for a discount.|你可能有資格獲得折扣。|Students are eligible for free tickets.|學生有資格獲得免費門票。
+entitled to|You are entitled to a refund.|你有權享有退款。|Every worker is entitled to a break.|每位員工都有權享有休息時間。
+familiar with|Are you familiar with this software?|你熟悉這個軟體嗎？|I am not familiar with the area.|我不熟悉這個地區。
+aware of|I was not aware of the problem.|我不知道有這個問題。|Be aware of the risks.|要意識到這些風險。
+capable of|She is capable of running the team.|她有能力帶領團隊。|The car is capable of high speeds.|這輛車有能力開到高速。
+equipped with|Each room is equipped with a fridge.|每個房間都配備有冰箱。|The bus is equipped with seat belts.|這輛公車配備有安全帶。
+satisfied with|Are you satisfied with the result?|你對結果滿意嗎？|He was not satisfied with the service.|他對服務不滿意。
+involved in|She is involved in a new project.|她參與一個新專案。|Two cars were involved in the crash.|有兩輛車涉入那場車禍。
+committed to|We are committed to quality.|我們致力於品質。|She is committed to her students.|她致力於她的學生。
+dedicated to|He is dedicated to his work.|他致力於工作。|This room is dedicated to storage.|這個房間專門用於儲物。
+based on|The film is based on a true story.|這部電影以真實故事為基礎。|We decide based on the facts.|我們根據事實做決定。
+related to|The problem is related to stress.|這個問題與壓力有關。|Are the two cases related to each other?|這兩個案子彼此有關嗎？
+similar to|Your bag is similar to mine.|你的包包與我的相似。|The taste is similar to lemon.|味道與檸檬相似。
+compared to|Compared to last year, sales are up.|與去年相比，銷售額上升了。|This room is huge compared to mine.|與我的房間相比，這間很大。
+close to|The hotel is close to the station.|飯店靠近車站。|We are close to a deal.|我們接近達成協議了。
+likely to|It is likely to rain tonight.|今晚很可能會下雨。|He is likely to be late.|他很可能會遲到。
+willing to|I am willing to help.|我願意幫忙。|Are you willing to move abroad?|你願意搬到國外嗎？
+supposed to|You are supposed to wear a helmet.|你應該戴安全帽。|The train was supposed to leave at six.|火車理應六點開。
+scheduled to|The plane is scheduled to land at noon.|飛機預定要在中午降落。|She is scheduled to speak tomorrow.|她預定要在明天演講。
+required to|You are required to show your ID.|你必須出示身分證。|Staff are required to wear a badge.|員工被要求配戴識別證。
+place an order|I want to place an order for ten boxes.|我想下訂單訂十箱。|You can place an order online.|你可以在網路上下訂單。
+meet a deadline|She stayed late to meet a deadline.|她留到很晚以趕上截止期限。|It is hard to meet a deadline like this.|這樣的截止期限很難趕上。
+make a reservation|I want to make a reservation for two.|我想預訂兩位。|Did you make a reservation at the hotel?|你在飯店訂位了嗎？
+make an appointment|Please make an appointment with the dentist.|請跟牙醫預約。|I need to make an appointment for Monday.|我需要預約星期一的時間。
+make a decision|We must make a decision today.|我們今天必須做決定。|It is hard to make a decision so fast.|這麼快做決定很難。
+make a payment|You can make a payment by card.|你可以用卡片付款。|I forgot to make a payment last month.|我上個月忘了付款。
+make a profit|The shop began to make a profit.|這家店開始獲利。|It is hard to make a profit in winter.|冬天很難獲利。
+make a presentation|I have to make a presentation on Friday.|我星期五要做簡報。|She will make a presentation to the board.|她將向董事會做簡報。
+make a complaint|He wants to make a complaint about the noise.|他想對噪音提出申訴。|You can make a complaint online.|你可以在網路上提出申訴。
+make an effort|Please make an effort to be on time.|請努力準時。|She did not make an effort to help.|她沒有努力幫忙。
+make an exception|We cannot make an exception for you.|我們不能為你破例。|I will make an exception this time.|這次我會破例。
+make progress|The students make progress every week.|學生每週都有進展。|We did not make progress today.|我們今天沒有進展。
+make room for|Please make room for the new desk.|請為新書桌騰出空間。|Move over and make room for me.|挪過去一點，為我騰出空間。
+make arrangements|I will make arrangements for the trip.|我會為這趟旅行做安排。|Please make arrangements to arrive early.|請做安排提早抵達。
+make a difference|Small gifts can make a difference.|小禮物也能有影響。|Does the color make a difference?|顏色有差別嗎？
+make changes|We need to make changes to the plan.|我們需要對計畫做更動。|You can make changes until Friday.|你可以在星期五之前做更動。
+do business with|We do business with firms in Japan.|我們與日本的公司做生意。|I will not do business with him again.|我不會再與他做生意。
+run a business|It is hard to run a business alone.|獨自經營事業很難。|They run a business from home.|他們在家經營事業。
+conduct a survey|We will conduct a survey of our customers.|我們將對顧客進行調查。|Students conduct a survey each term.|學生每學期進行調查。
+attend a meeting|I have to attend a meeting at three.|我三點要出席會議。|She flew to Paris to attend a meeting.|她飛到巴黎出席會議。
+hold a meeting|We hold a meeting every Monday.|我們每星期一舉行會議。|They will hold a meeting to discuss it.|他們將舉行會議討論這件事。
+reach an agreement|The two sides failed to reach an agreement.|雙方未能達成協議。|We hope to reach an agreement soon.|我們希望很快達成協議。
+sign a contract|He will sign a contract with the club.|他將和俱樂部簽約。|Read it before you sign a contract.|簽約之前先讀過。
+renew a contract|They decided to renew a contract with us.|他們決定和我們續約。|It is time to renew a contract for the office.|該是為辦公室續約的時候了。
+submit a report|You must submit a report each month.|你每個月都必須提交報告。|I will submit a report to my boss.|我會向老闆提交報告。
+file a complaint|She plans to file a complaint with the city.|她打算向市政府正式提出申訴。|You may file a complaint in writing.|你可以用書面正式提出申訴。
+file a claim|You can file a claim for the damage.|你可以為損害申請理賠。|He will file a claim with his insurer.|他將向保險公司提出索賠。
+launch a product|They plan to launch a product in May.|他們計畫在五月推出產品。|It takes months to launch a product.|推出產品需要好幾個月。
+give a speech|She will give a speech at the wedding.|她將在婚禮上發表演說。|I am nervous when I give a speech.|我發表演說時會緊張。
+give a refund|The shop will give a refund within a week.|這家店會在一週內退款。|They refused to give a refund.|他們拒絕退款。
+get a refund|Can I get a refund for this ticket?|這張票我可以獲得退款嗎？|You will get a refund in five days.|你會在五天內獲得退款。
+get a promotion|She hopes to get a promotion this year.|她希望今年獲得升遷。|It took him five years to get a promotion.|他花了五年才獲得升遷。
+get a raise|I hope to get a raise next month.|我希望下個月獲得加薪。|Did you get a raise this year?|你今年獲得加薪了嗎？
+go on a business trip|I will go on a business trip to Osaka.|我要去大阪出差。|She has to go on a business trip next week.|她下星期必須出差。
+take a day off|I will take a day off tomorrow.|我明天要請一天假。|You should take a day off and rest.|你應該請一天假休息。
+take a break|Let's take a break for ten minutes.|我們休息一下十分鐘吧。|You look tired; take a break.|你看起來很累，休息一下。
+take a message|Can I take a message for her?|我可以幫忙留言給她嗎？|He is out; I will take a message.|他不在，我來幫忙留言。
+leave a message|You can leave a message with my assistant.|你可以留言給我的助理。|Did she leave a message for me?|她有留言給我嗎？
+take responsibility for|He must take responsibility for the error.|他必須為這個錯誤負責。|I take responsibility for my team.|我為我的團隊負責。
+take a look at|Take a look at this photo.|看一下這張照片。|Can you take a look at my car?|你可以看一下我的車嗎？
+pay attention to|Pay attention to the road signs.|注意路標。|He did not pay attention to the teacher.|他沒有注意老師說的話。
+pay in cash|Can I pay in cash?|我可以付現嗎？|We always pay in cash at the market.|我們在市場總是付現。
+pay a visit|We will pay a visit to our aunt.|我們會去拜訪阿姨。|The mayor plans to pay a visit to the school.|市長計畫拜訪那所學校。
+play a role in|Parents play a role in their child's learning.|父母在孩子的學習中扮演角色。|Luck did play a role in our win.|運氣確實在我們的勝利中扮演角色。
+raise funds|They raise funds for the hospital.|他們為醫院募款。|We held a concert to raise funds.|我們辦了一場音樂會來募款。
+reduce costs|We must reduce costs this year.|我們今年必須降低成本。|New machines help reduce costs.|新機器有助於降低成本。
+keep a record of|Keep a record of what you spend.|保留你花費的紀錄。|We keep a record of every sale.|我們保留每筆銷售的紀錄。
+set a goal|Set a goal and work toward it.|設定目標，然後朝它努力。|We set a goal of ten new clients.|我們設定目標要有十位新客戶。
+catch a flight|I have to catch a flight at six.|我六點要趕搭班機。|She left early to catch a flight.|她提早離開去趕搭班機。
+book a flight|I need to book a flight to Tokyo.|我需要訂機票去東京。|Did you book a flight for the trip?|你為這趟旅行訂機票了嗎？
+apply for|I want to apply for the job.|我想應徵那份工作。|She will apply for a visa tomorrow.|她明天要申請簽證。
+account for|Women account for half of our staff.|女性占我們員工的一半。|Can you account for the missing money?|你能說明那筆不見的錢嗎？
+comply with|All shops must comply with the law.|所有商店都必須遵守法律。|We comply with safety rules.|我們遵守安全規定。
+consist of|The meal will consist of three courses.|這頓飯由三道菜組成。|The team will consist of six people.|這個團隊由六個人組成。
+contribute to|Smoking can contribute to heart disease.|吸菸可能促成心臟病。|Everyone should contribute to the project.|每個人都應該為這個專案貢獻。
+depend on|It will depend on the weather.|這取決於天氣。|Children depend on their parents.|孩子依賴父母。
+rely on|You can rely on me.|你可以依賴我。|We rely on the bus to get to work.|我們仰賴公車上班。
+focus on|Let's focus on the main issue.|我們專注於主要議題吧。|She needs to focus on her studies.|她需要專注於學業。
+specialize in|They specialize in seafood.|他們專門從事海鮮料理。|I want to specialize in tax law.|我想專攻稅法。
+participate in|All staff participate in the training.|所有員工都參加訓練。|Will you participate in the survey?|你會參加這項調查嗎？
+result in|The fog may result in delays.|起霧可能導致延誤。|Mistakes result in extra costs.|錯誤導致額外的成本。
+succeed in|She will succeed in her career.|她會在事業上成功。|Did you succeed in fixing it?|你成功修好了嗎？
+invest in|We should invest in new machines.|我們應該投資新機器。|He wants to invest in land.|他想投資土地。
+enroll in|I will enroll in a cooking class.|我要報名參加烹飪課。|You can enroll in the course online.|你可以在線上報名參加這門課。
+register for|Did you register for the event?|你登記參加這場活動了嗎？|I need to register for the exam.|我需要報名考試。
+subscribe to|I subscribe to two magazines.|我訂閱兩本雜誌。|You can subscribe to our channel.|你可以訂閱我們的頻道。
+refer to|Please refer to page ten.|請參考第十頁。|Don't refer to him by that name.|不要用那個名字提到他。
+respond to|Please respond to this email today.|請今天回應這封電子郵件。|She did not respond to my question.|她沒有答覆我的問題。
+reply to|I forgot to reply to her message.|我忘了回覆她的訊息。|Please reply to this letter soon.|請盡快回覆這封信。
+report to|I report to the sales manager.|我隸屬於業務經理。|Please report to the front desk.|請向櫃台報告。
+belong to|These keys belong to me.|這些鑰匙屬於我。|Does this bag belong to you?|這個包包屬於你嗎？
+lead to|Stress can lead to illness.|壓力可能導致生病。|This road will lead to the lake.|這條路通往湖邊。
+adapt to|It takes time to adapt to a new job.|適應新工作需要時間。|Kids adapt to change quickly.|孩子很快就能適應改變。
+adhere to|We adhere to strict rules.|我們遵守嚴格的規定。|Please adhere to the schedule.|請堅持照時間表進行。
+object to|I object to the new rule.|我反對這條新規定。|Many people object to the plan.|很多人反對這項計畫。
+agree to|She will agree to our terms.|她會同意我們的條件。|He did not agree to the plan.|他沒有同意這個計畫。
+cooperate with|We cooperate with local schools.|我們與當地學校合作。|He refused to cooperate with the police.|他拒絕與警方合作。
+compete with|Small shops cannot compete with big stores.|小店無法與大型商店競爭。|We compete with two other firms.|我們與另外兩家公司競爭。
+communicate with|I communicate with my team by email.|我用電子郵件與團隊溝通。|It is hard to communicate with him.|很難與他溝通。
+coincide with|My trip will coincide with the festival.|我的旅行會與慶典同時發生。|The two events coincide with each other.|這兩個活動與彼此同時發生。
+interfere with|Noise can interfere with sleep.|噪音會干擾睡眠。|Don't interfere with my work.|不要妨礙我的工作。
+benefit from|Many people benefit from the new law.|很多人從新法律獲益。|You will benefit from more sleep.|多睡一點會讓你從中獲益。
+suffer from|Many people suffer from back pain.|很多人罹患背痛。|The town may suffer from flooding.|這個城鎮可能遭受水災。
+recover from|It took weeks to recover from the flu.|花了好幾個星期才從流感恢復。|The market will recover from the fall.|市場會從下跌中恢復。
+differ from|Our views differ from theirs.|我們的看法與他們的不同。|How does this model differ from the old one?|這個機型與舊的有什麼不同？
+refrain from|Please refrain from smoking here.|請避免在這裡吸菸。|I try to refrain from eating late.|我盡量克制不要太晚吃東西。
+approve of|My parents approve of my choice.|我父母贊成我的選擇。|She does not approve of smoking.|她不認可吸菸。
+dispose of|Please dispose of your trash properly.|請妥善處理掉你的垃圾。|How do you dispose of old batteries?|你怎麼丟棄舊電池？
+care for|Nurses care for the sick.|護理師照顧病人。|I don't care for spicy food.|我不喜歡辣的食物。
+search for|Police search for the missing boy.|警方尋找那個失蹤的男孩。|I will search for a cheaper flight.|我會搜尋更便宜的班機。
+prepare for|We must prepare for the storm.|我們必須為暴風雨做準備。|She stayed home to prepare for the test.|她待在家為考試做準備。
+compensate for|Nothing can compensate for the loss.|沒有什麼能補償這個損失。|Extra pay will compensate for the long hours.|額外的薪水會彌補長工時。
+qualify for|You may qualify for a loan.|你可能符合貸款的資格。|Only ten teams qualify for the final.|只有十支隊伍符合決賽的資格。
+concentrate on|I cannot concentrate on my work.|我無法專心於工作。|Let's concentrate on one thing at a time.|我們一次專心於一件事吧。
+comment on|He refused to comment on the news.|他拒絕對這則新聞發表意見。|Please comment on my essay.|請對我的文章發表意見。
+insist on|I insist on paying for dinner.|我堅持晚餐由我付。|They insist on high quality.|他們堅持高品質。
+decide on|We need to decide on a date.|我們需要選定一個日期。|Did you decide on a color?|你決定顏色了嗎？
+collaborate with|We collaborate with artists abroad.|我們與國外的藝術家合作。|She will collaborate with a famous chef.|她將與一位名廚合作。
+a series of|He asked a series of questions.|他問了一連串的問題。|The museum held a series of talks.|博物館辦了一系列的講座。
+a wide range of|The shop sells a wide range of goods.|這家店販售各式各樣的商品。|We discussed a wide range of topics.|我們討論了範圍廣泛的主題。
+a wide selection of|The store has a wide selection of shoes.|這家店有種類繁多可供選擇的鞋子。|They offer a wide selection of wines.|他們提供種類繁多可供選擇的葡萄酒。
+a large number of|A large number of people came.|來了許多人。|We got a large number of emails.|我們收到許多電子郵件。
+a large amount of|He spent a large amount of money.|他花了大量的錢。|The job takes a large amount of time.|這份工作需要大量的時間。
+a pile of|There is a pile of books on the floor.|地板上有一堆書。|I have a pile of work to do.|我有一堆工作要做。
+a stack of|She carried a stack of plates.|她端著一疊盤子。|A stack of papers sat on his desk.|他桌上有一疊文件。
+a set of|He bought a set of tools.|他買了一組工具。|We need a set of new rules.|我們需要一套新規則。
+a while ago|I saw her a while ago.|我不久前看到她。|He moved to Tainan a while ago.|他一陣子之前搬到台南了。
+an average of|We sell an average of fifty cups a day.|我們一天平均有五十杯的銷量。|She sleeps an average of six hours.|她平均有六個小時的睡眠。
+advise sb. to|Doctors advise him to rest for a week.|醫生建議他休息一個星期。|I would advise you to book early.|我會建議你提早預訂。
+alert sb. to sth.|The app will alert you to any changes.|這個應用程式會提醒你注意任何變動。|A sign will alert drivers to the danger.|有個標誌會提醒駕駛注意危險。
+apologize for|I apologize for the delay.|我為延誤道歉。|He did not apologize for being late.|他沒有為遲到道歉。
+appeal to|The idea does not appeal to me.|這個想法對我沒有吸引力。|Police appeal to the public for help.|警方呼籲大眾協助。
+arise from|Problems arise from poor planning.|問題起因於規劃不良。|The fire may arise from a gas leak.|火災可能起因於瓦斯外洩。
+as far as|As far as I know, he is single.|就我所知，他單身。|We walked as far as the river.|我們一路走到河邊那麼遠。
+as a whole|The class as a whole did well.|整體來說，這個班表現不錯。|The plan is good for the town as a whole.|整體來說，這個計畫對城鎮有益。
+as soon as|Call me as soon as you arrive.|你一到就打電話給我。|As soon as it stops raining, we will go.|雨一停我們就走。
+at length|She spoke at length about her trip.|她詳細地談了她的旅行。|We discussed the plan at length.|我們長時間地討論了那個計畫。
+at random|The winner is chosen at random.|優勝者是隨機地選出的。|He opened the book at random.|他任意地翻開那本書。
+attend to|I have some work to attend to.|我有些工作要處理。|A nurse will attend to you soon.|很快會有護理師來照料你。
+around the corner|The bank is just around the corner.|銀行就在轉角。|Summer is around the corner.|夏天即將來臨。
+be composed of|The team will be composed of ten people.|這個團隊將由十個人組成。|Water is said to be composed of two elements.|據說水是由兩種元素組成。
+be confined to|The damage will be confined to one room.|損害將被限制在一個房間內。|The talk should be confined to this topic.|談話應該僅限於這個主題。
+be connected with|The two cases may be connected with each other.|這兩個案子可能與彼此有關。|His illness could be connected with stress.|他的病可能與壓力有關。
+be content with|You should be content with what you have.|你應該對擁有的感到滿足。|He will never be content with second place.|他永遠不會對第二名感到滿足。
+be convinced of|You must be convinced of your own idea.|你必須確信自己的想法。|She will be convinced of it in time.|她遲早會相信這件事。
+be delighted with|You will be delighted with the result.|你會對結果感到高興。|She seems to be delighted with her gift.|她似乎對禮物感到高興。
+be disappointed in|I will be disappointed in you if you quit.|如果你放棄，我會對你感到失望。|Fans may be disappointed in the film.|影迷可能會對這部電影感到失望。
+be enthusiastic about|Try to be enthusiastic about your work.|試著對你的工作很熱衷。|Kids tend to be enthusiastic about games.|小孩往往對遊戲很熱衷。
+be faced with|You may be faced with a hard choice.|你可能會面臨艱難的選擇。|We will be faced with higher costs.|我們將面臨更高的成本。
+be finished with|I will be finished with this book soon.|我很快就會看完這本書。|Tell me when you will be finished with the pen.|你用完筆的時候告訴我。
+be in session|The court will be in session at nine.|法院將在九點開庭。|School will be in session until June.|學校會一直上課到六月。
+be in the black|The shop should be in the black this year.|這家店今年應該會有盈餘。|We hope to be in the black by June.|我們希望六月前能賺錢。
+be in the red|The firm may be in the red again.|公司可能又會虧損。|My account will be in the red soon.|我的帳戶很快就會負債。
+be in trouble|You will be in trouble if you lie.|如果你說謊，就會有麻煩。|The team seems to be in trouble.|這支隊伍似乎有麻煩。
+be limited to|Each talk will be limited to ten minutes.|每場演講將僅限於十分鐘。|Entry will be limited to members.|入場將僅限於會員。
+be located in|The office will be located in the city center.|辦公室將位於市中心。|The shop used to be located in this street.|這家店以前位於這條街。
+be on the go|She seems to be on the go all day.|她似乎整天忙個不停。|I will be on the go until Friday.|我會忙個不停直到星期五。
+be packed with|The train will be packed with tourists.|火車會擠滿遊客。|The hall may be packed with fans.|大廳可能會塞滿歌迷。
+be pleased with|You will be pleased with the new room.|你會對新房間感到滿意。|My boss seems to be pleased with my work.|我老闆似乎對我的工作感到滿意。
+be prepared for|You should be prepared for the worst.|你應該為最壞的情況做好準備。|We must be prepared for a long wait.|我們必須為漫長的等待做好準備。
+be qualified for|You must be qualified for the job.|你必須符合這份工作的資格。|She may be qualified for the post.|她可能有資格擔任這個職位。
+be reluctant to|He may be reluctant to ask for help.|他可能不願意求助。|Don't be reluctant to say no.|不要不願意說不。
+be serious about|You must be serious about your studies.|你必須認真看待學業。|He seems to be serious about the plan.|他似乎認真看待這個計畫。
+be short of|We may be short of staff next week.|我們下星期可能會缺乏人手。|I will be short of money this month.|我這個月錢會短缺。
+be specific about|Please be specific about what you need.|請明確說明你需要什麼。|You should be specific about the date.|你應該明確說明日期。
+be under discussion|The plan will be under discussion tomorrow.|這個計畫明天會進入討論。|The price may still be under discussion.|價格可能還在討論中。
+be unique to|This bird may be unique to the island.|這種鳥可能是這座島所獨有的。|The custom seems to be unique to this town.|這個習俗似乎是這個鎮所獨有的。
+beyond description|The view was beautiful beyond description.|那景色美得難以形容。|Her joy was beyond description.|她的喜悅難以形容。
+break up|The band will break up next year.|樂團明年將解散。|The meeting will break up at five.|會議將在五點結束。
+brief sb. on sth.|I will brief you on the plan tomorrow.|我明天會向你簡報這個計畫。|Please brief the team on the new rules.|請向團隊簡報新規定。
+by way of|We flew to Rome by way of Paris.|我們經由巴黎飛往羅馬。|He sent flowers by way of thanks.|他藉由送花來表達謝意。
+can't wait to|I can't wait to see you.|我等不及要見你。|The kids can't wait to open the gifts.|孩子們等不及要打開禮物。
+check into|We will check into the hotel at three.|我們三點會入住飯店。|They plan to check into a small inn.|他們打算入住一家小旅店。
+come by|Come by my office after lunch.|午餐後順道過來我的辦公室。|Good jobs are hard to come by.|好工作很難得到。
+cope with|She can cope with stress well.|她很能應付壓力。|We must cope with the heat.|我們必須應付炎熱。
