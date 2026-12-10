@@ -4154,7 +4154,7 @@ header{display:flex;flex-direction:column;gap:14px}
   /* 多益詞彙估算（使用者 2026-12-10 指定加在正確率對話框）：只在多益、單字模式顯示。
      每一段先把四選一猜對的 25% 扣掉，得到「真的認得」的比例，乘上那一段的分數寬度後加總；
      答不到 10 題的段，拿比它低一段的八成來估（沒有更低的就拿高一段的）。
-     選擇題認字會高估，所以顯示「加總 − 100 ～ 加總」這一段，取到 50 分。只看單字，不含聽力、文法、閱讀速度。 */
+     選擇題認字會高估，所以往下修：顯示「加總 − 75 ～ 加總 − 25」這 50 分，取到 5 分。只看單字，不含聽力、文法、閱讀速度。 */
   var EST_BANDS = [["x120", 545], ["x550", 235], ["x785", 160], ["x945", 50]], EST_MIN = 50;
   function renderLvEst(lv){
     var box = el.lvEst;
@@ -4175,7 +4175,7 @@ header{display:flex;flex-direction:column;gap:14px}
     for(i = 0; i < known.length; i++) if(known[i] === null && i > 0 && known[i - 1] !== null) known[i] = known[i - 1] * 0.8;
     for(i = known.length - 2; i >= 0; i--) if(known[i] === null) known[i] = known[i + 1];
     for(i = 0; i < known.length; i++) sum += known[i] * EST_BANDS[i][1];
-    var hi = Math.max(100, Math.min(990, Math.round(sum / 50) * 50)), lo = Math.max(10, hi - 100);
+    var hi = Math.max(60, Math.min(990, Math.round((sum - 25) / 5) * 5)), lo = Math.max(10, hi - 50);   // 範圍 50 分（使用者 2026-12-10 指定縮小），多益分數是 5 的倍數
     box.appendChild(document.createTextNode("你的詞彙大概落在 "));
     var b = document.createElement("b"); b.textContent = lo + " 到 " + hi + " 分";
     box.appendChild(b);
