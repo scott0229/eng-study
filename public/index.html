@@ -1128,6 +1128,14 @@ header{display:flex;flex-direction:column;gap:14px}
       node.appendChild(sp);
     });
   }
+  /* 第二、第三句例句：{單字: [[英文, 中文], [英文, 中文]]}，public/ex2.json（scripts/build_ex2.py 產生；使用者 2026-12-10 指定一個字三句、隨機出一句）。
+     還沒補的字只有 words.json 裡原本那一句。每次換到這張字卡時挑一句（c.xi：0＝原本那句，1、2＝這裡的），同一張卡作答前後、往回翻都是同一句 */
+  var EX2 = {};
+  function exOf(c){
+    var a = EX2[c.w], i = c.xi || 0;
+    return i && a && a[i - 1] ? {ex:a[i - 1][0], exz:a[i - 1][1]} : {ex:c.ex, exz:c.exz};
+  }
+  function exDraw(c){ var a = c && !c.cloze && EX2[c.w]; if(c && !c.cloze) c.xi = a ? Math.floor(Math.random() * (a.length + 1)) : 0; }
   var ROOTS = {};                         // 字根拆解：{單字: [[片段, 意思], …]}，public/roots.json（scripts/build_roots.py 產生）
   /* 克漏字題目：public/cloze.json（原創題）。每題變成 {cloze:true, id, q, opts, a, w:正確選項, zh, why} */
   var CLOZE = [];
@@ -1813,6 +1821,7 @@ header{display:flex;flex-direction:column;gap:14px}
     else if(!state.weak && state.mode !== "cloze" && queueDay !== dayIndex(Date.now())) rebuildQueue();   // 過了換日時間（網頁開著過夜）：重新看哪些字到期
     avoidRepeat(prev);
     state.current = state.queue.shift() || null;
+    exDraw(state.current);                         // 三句例句隨機挑一句
     state.qm = state.mode === "mix" && state.current ? drawMix() : null;   // 混合：這一題用哪一種
     state.revealed = false;
     state.picked = null;
@@ -3400,8 +3409,9 @@ header{display:flex;flex-direction:column;gap:14px}
     // 作答後卡片不變，只在選項上打勾：字卡一開始就顯示單字、音標、英文例句；
     // 聽音作答後把喇叭換成單字和音標。中文看選項就有，不另外顯示
     el.cardtag.hidden = true;
-    el.exz.hidden = !state.showZh || !c.exz;        // 點英文例句才在下面顯示中文翻譯（再點一次收起來）
-    fillExz(c.exz || "");
+    var cx = exOf(c);                               // 這張字卡這次挑到的例句
+    el.exz.hidden = !state.showZh || !cx.exz;       // 點英文例句才在下面顯示中文翻譯（再點一次收起來）
+    fillExz(cx.exz || "");
     el.ex.hidden = false;
     el.zh.hidden = !zhMode;
     el.zh.classList.toggle("big", zhMode);
@@ -3410,8 +3420,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.ipa.textContent = c.ipa;
     el.roots.hidden = true;   // 字根拆解（public/roots.json）改寫在正確答案那一格（renderChoices），字卡上這一行不用了
     fitWord();
-    var exOk = fillExample(el.ex, c.ex, c.w, zhMode && !state.revealed);   // 中→英：作答前挖空，答完把答案填回去（金色粗體；使用者 2026-12-09 要的）
-    el.cardex.hidden = !state.examples || qm === "listen" || !c.ex || !exOk;   // 聽音不放例句（例句裡有答案）
+    var exOk = fillExample(el.ex, cx.ex, c.w, zhMode && !state.revealed);   // 中→英：作答前挖空，答完把答案填回去（金色粗體；使用者 2026-12-09 要的）
+    el.cardex.hidden = !state.examples || qm === "listen" || !cx.ex || !exOk;   // 聽音不放例句（例句裡有答案）
     layoutExz();
 
     el.answer.innerHTML = "";
@@ -3666,10 +3676,12 @@ header{display:flex;flex-direction:column;gap:14px}
       });
       box.appendChild(r);
     }
-    if(c.ex){
+    if(c.ex){                                      // 單字表展開：三句例句都列出來
       var sep = document.createElement("div"); sep.className = "wex-sep"; box.appendChild(sep);
-      var en = document.createElement("p"); en.className = "wex-en"; fillExample(en, c.ex, c.w, false); box.appendChild(en);
-      if(c.exz){ var tr = document.createElement("p"); tr.className = "wex-tr"; tr.textContent = c.exz; box.appendChild(tr); }
+      [[c.ex, c.exz]].concat(EX2[c.w] || []).forEach(function(x){
+        var en = document.createElement("p"); en.className = "wex-en"; fillExample(en, x[0], c.w, false); box.appendChild(en);
+        if(x[1]){ var tr = document.createElement("p"); tr.className = "wex-tr"; tr.textContent = x[1]; box.appendChild(tr); }
+      });
     }
     return box;
   }
@@ -5123,6 +5135,7 @@ header{display:flex;flex-direction:column;gap:14px}
   render();
   renderAccount();                        // 先照上次記得的帳號顯示；單字載入後 checkAccount 再跟伺服器確認
   fetch("/syl.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ SYL = d || {}; if(state.current && state.revealed) render(); }).catch(function(){});   // 音節斷點：載不到就不標
+  fetch("/ex2.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ EX2 = d || {}; }).catch(function(){});   // 第二、第三句例句：載不到就只用原本那句
   fetch("/roots.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ ROOTS = d || {}; if(state.current) render(); }).catch(function(){});   // 字根拆解：載不到就不顯示
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
