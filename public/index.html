@@ -183,7 +183,13 @@ header{display:flex;flex-direction:column;gap:14px}
 .outbtn.in{border-color:var(--ai);background:var(--ai-wash);padding:.38em .9em;margin:0;font-size:.9rem;font-weight:600;color:var(--ai)}
 /* 「所有特效」對話框：一列一個特效（只有名字；說明小字使用者 2026-12-09 說不用），右邊圓形的播放鈕；手機上太高就在對話框裡捲 */
 #fxdlg{overflow:hidden;padding-bottom:6px}
-#fxdlg-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}   /* 清單太長時只捲清單，標題和 ✕ 留在原位 */   /* 沒有「確定」鈕（使用者 2026-12-09 說不用）：按右上角的 ✕ 或點外面關掉 */
+#fxdlg-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-14px;padding-right:14px}   /* 捲軸放到右邊的留白裡，不要貼著播放鈕 */
+/* 對話框裡的捲軸：4px 細細一條、跟框線同色、沒有上下箭頭（使用者 2026-12-10：預設的灰色粗捲軸「太不協調」） */
+.lvstats::-webkit-scrollbar,#fxdlg-list::-webkit-scrollbar{width:4px}
+.lvstats::-webkit-scrollbar-track,#fxdlg-list::-webkit-scrollbar-track{background:transparent}
+.lvstats::-webkit-scrollbar-thumb,#fxdlg-list::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.lvstats::-webkit-scrollbar-button,#fxdlg-list::-webkit-scrollbar-button{display:none}
+@supports (-moz-appearance:none){.lvstats,#fxdlg-list{scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}}   /* 清單太長時只捲清單，標題和 ✕ 留在原位 */   /* 沒有「確定」鈕（使用者 2026-12-09 說不用）：按右上角的 ✕ 或點外面關掉 */
 .fxdlg-h{font-size:1rem;padding-right:2rem}
 .fxgo{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--rule-strong);border-radius:50%;color:var(--ai)}
 .outbtn:focus{outline:none}
