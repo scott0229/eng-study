@@ -3511,9 +3511,10 @@ header{display:flex;flex-direction:column;gap:14px}
         m = new RegExp("\\b" + parts.join("\\s+"), "i").exec(ex);
       }
       // 片語裡的 sb.／sth.／one's／oneself 是佔位的：例句裡會換成真的字（advise sb. to → advise him to），當成一到三個任意的字來對（2026-12-10 補三句例句時加的）
-      if(!m && /(^| )(sb\.?|sth\.?|one's|oneself)( |$)/i.test(w)){
-        var ph = w.toLowerCase().replace(/( (sb\.?|sth\.?))+$/, "").split(" ").map(function(t){   // 最後面的佔位字不標（alert sb. to sth. 只標到 to）
-          if(/^(sb\.?|sth\.?|one's|oneself)$/.test(t)) return "[\\w'’-]+(?:\\s+[\\w'’-]+){0,2}?";
+      var abPh = / A .* B$/.test(w);                                   // replace A with B、separate A from B：A、B 也是佔位的
+      if(!m && (abPh || /(^| )(sb\.?|sth\.?|one's|oneself)( |$)/i.test(w))){
+        var ph = w.toLowerCase().replace(abPh ? / b$/ : /( (sb\.?|sth\.?))+$/, "").split(" ").map(function(t){   // 最後面的佔位字不標（alert sb. to sth. 只標到 to）
+          if(abPh ? t === "a" : /^(sb\.?|sth\.?|one's|oneself)$/.test(t)) return "[\\w'’-]+(?:\\s+[\\w'’-]+){0,2}?";
           return t.replace(/e$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/y$/, "[yi]") + "[a-z]*";
         });
         m = new RegExp("\\b" + ph.join("\\s+"), "i").exec(ex);
