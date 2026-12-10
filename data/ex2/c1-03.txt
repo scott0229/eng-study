@@ -62,13 +62,13 @@ thereby|He lost his keys, thereby missing the bus.|他弄丟了鑰匙，因此�
 flick|She flicked a crumb off her sleeve.|她把袖子上的碎屑輕彈掉。|With a flick of the switch, the light came on.|輕彈一下開關，燈就亮了。
 flicker|The candle flickered in the wind.|燭光在風中搖曳。|I saw a flicker of light in the window.|我看到窗戶裡有一道閃光。
 unenviable|He has the unenviable task of telling her.|他有個不令人羨慕的任務，就是要告訴她。|She was left in an unenviable position.|她被留在一個難堪的處境。
-unenviably|He is unenviably placed between two bosses.|他不討好地夾在兩個老闆之間。|The team is unenviably short of players.|這支隊伍令人同情地缺少球員。
+unenviably|He is unenviably placed between two bosses.|他夾在兩個老闆之間，處境很不討好。|The team is unenviably short of players.|這支隊伍缺少球員，處境令人同情。
 allege|They allege that he stole the money.|他們指稱他偷了那筆錢。|The report alleges fraud at the bank.|這份報告宣稱那家銀行有詐欺行為。
 bribe|He offered the guard a bribe.|他向警衛行賄。|They tried to bribe the judge.|他們企圖賄賂法官。
 bribery|He was found guilty of bribery.|他被判賄賂罪成立。|Bribery is common in that country.|賄賂在那個國家很常見。
 inclusion|Her inclusion in the team surprised us.|她被納入隊伍讓我們很驚訝。|The school is proud of its inclusion policy.|這所學校以它的包容政策為榮。
 inclusive|The price is inclusive of tax.|這個價格是包含稅的。|We want an inclusive workplace.|我們想要一個包容的職場。
-inclusively|Read pages ten to twenty inclusively.|請閱讀第十頁到第二十頁，包含在內地都要讀。|She leads the team inclusively.|她包容地帶領團隊。
+inclusively|Read pages ten to twenty inclusively.|請閱讀第十頁到第二十頁，頭尾兩頁都包含在內。|She leads the team inclusively.|她包容地帶領團隊。
 unconvincing|His excuse was unconvincing.|他的藉口缺乏說服力。|The actor gave an unconvincing performance.|那位演員的表演缺乏說服力。
 unconvincingly|He smiled unconvincingly.|他缺乏說服力地笑了笑。|"I am fine," she said unconvincingly.|「我沒事。」她缺乏說服力地說。
 recharge|I need to recharge my phone.|我需要幫手機充電。|A weekend away helped her recharge.|出門度個週末幫助她恢復精力。
@@ -113,12 +113,12 @@ premises|Smoking is banned on the premises.|這個營業場所內禁止吸菸。
 eclectic|She has eclectic taste in music.|她對音樂的品味兼容並蓄。|The room is furnished in an eclectic style.|這個房間以折衷的風格布置。
 eclectically|The house is eclectically decorated.|這棟房子裝飾得兼容並蓄。|He reads eclectically, from poems to physics.|他兼容並蓄地閱讀，從詩到物理都看。
 revere|The students revere their old teacher.|學生們尊敬他們的老老師。|He is revered as a national hero.|他被崇敬為民族英雄。
-recognizable|The tune is instantly recognizable.|這個曲調一聽就認得出。|His face was barely recognizable.|他的臉幾乎無法可辨認。
+recognizable|The tune is instantly recognizable.|這個曲調一聽就認得出。|His face was barely recognizable.|他的臉幾乎認不出來。
 recognizably|The town is recognizably the same.|這個城鎮明顯可辨地還是老樣子。|Her voice is recognizably her mother's.|她的聲音明顯可辨地像她母親。
 batter|Dip the fish in batter and fry it.|把魚沾上麵糊後油炸。|Waves battered the small boat.|海浪連續猛擊那艘小船。
 unreliably|The bus runs unreliably in winter.|公車冬天不可靠地行駛。|The clock keeps time unreliably.|這個時鐘不可靠地走著。
 waterfront|We had dinner on the waterfront.|我們在濱水區吃了晚餐。|Old warehouses line the waterfront.|碼頭區排列著舊倉庫。
-amply|The room is amply lit.|這個房間光線充分地明亮。|She was amply rewarded for her work.|她的工作得到了寬裕地回報。
+amply|The room is amply lit.|這個房間光線很充足。|She was amply rewarded for her work.|她的工作得到了充分的回報。
 amplification|The hall needs no amplification of sound.|這個大廳不需要聲音的放大。|The point needs some amplification.|這一點需要一些擴大說明。
 battered|He carried a battered old suitcase.|他提著一個破舊的舊行李箱。|The battered town slowly rebuilt.|那座飽受摧殘的城鎮慢慢重建。
 comply|All staff must comply with the rules.|所有員工都必須遵守規定。|He refused to comply with the order.|他拒絕服從命令。
@@ -132,10 +132,10 @@ exuberantly|The crowd cheered exuberantly.|群眾興高采烈地歡呼。|She gr
 linear|The story has a simple linear plot.|這個故事有簡單的線性情節。|Draw a linear graph of the data.|把這些資料畫成直線的圖表。
 linearly|Costs rise linearly with size.|成本隨著規模線性地上升。|The poles are arranged linearly.|那些柱子成直線地排列。
 flourish|The town began to flourish after the war.|戰後這個城鎮開始繁榮。|Roses flourish in this soil.|玫瑰在這種土壤裡長得很興盛。
-anchored|The ship anchored in the bay.|那艘船在海灣拋錨。|The shelf is firmly anchored to the wall.|架子牢牢固定的在牆上。
+anchored|The ship anchored in the bay.|那艘船在海灣拋錨。|The shelf is firmly anchored to the wall.|架子牢牢固定在牆上。
 domination|The team's domination lasted ten years.|這支隊伍的統治持續了十年。|They fought against foreign domination.|他們對抗外國的支配。
 dominant|The firm has a dominant position in the market.|這家公司在市場上占有主導的地位。|Blue is the dominant color in the room.|藍色是這個房間佔優勢的顏色。
-dominantly|The area is dominantly rural.|這個地區主要地是鄉村。|The team played dominantly all season.|這支隊伍整季都打得佔優勢地強。
+dominantly|The area is dominantly rural.|這個地區主要地是鄉村。|The team played dominantly all season.|這支隊伍整季都打得很佔優勢。
 interject|"That is wrong," she interjected.|「那是錯的。」她插話說。|May I interject a comment here?|我可以在這裡突然插入一句話嗎？
 interjection|"Wow" is an interjection.|「wow」是一個感嘆詞。|His interjection annoyed the speaker.|他的插話惹惱了演講者。
 gush|Water gushed from the broken pipe.|水從破裂的水管湧出。|A gush of oil came out of the ground.|一股油的湧流從地下冒出。
@@ -158,7 +158,7 @@ relapse|He suffered a relapse after a month.|一個月後他的病復發了。|S
 impede|Fallen trees impeded our progress.|倒下的樹妨礙了我們前進。|Bad weather impeded the search.|惡劣的天氣阻礙了搜索。
 impediment|He has a speech impediment.|他有言語障礙。|Cost is the main impediment to the plan.|費用是這項計畫的主要妨礙。
 taut|Pull the rope taut.|把繩子拉到繃緊。|Her face was taut with worry.|她的臉因為擔憂而緊張。
-tautly|The wire was tautly stretched.|那條鐵絲被繃緊地拉著。|The film is tautly directed.|這部電影導得緊張地扣人心弦。
+tautly|The wire was tautly stretched.|那條鐵絲被繃緊地拉著。|The film is tautly directed.|這部電影導得緊湊又扣人心弦。
 jersey|He wore the team's red jersey.|他穿著球隊的紅色球衣。|She pulled on a warm jersey.|她套上一件保暖的針織運動衫。
 startling|The report reached a startling conclusion.|這份報告得出了驚人的結論。|She has startling blue eyes.|她有一雙令人吃驚的藍眼睛。
 startlingly|The room was startlingly bright.|房間驚人地明亮。|The two cases are startlingly alike.|這兩個案例令人吃驚地相似。
