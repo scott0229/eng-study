@@ -1912,12 +1912,14 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   // 選了一個：對的變綠、錯的變紅，記進熟練度；答對答錯都等按字卡右邊的 > 才換下一張
+  var STAMP_RATE = 0.2, stampCard = null;   // 作答後 1/5 的機率蓋印章（使用者 2026-12-10 指定；之前每一題都蓋），其他照舊寫 ✓／✗。stampCard＝要蓋章的那一題
   function pick(c){
     if(!state.current || state.revealed) return;
     closePrefs();                                  // 用鍵盤 1–4 作答也收起設定
     var ok = c.w === state.current.w;
     state.picked = c.w;
     state.revealed = true;
+    stampCard = Math.random() < STAMP_RATE ? state.current : null;   // 這一題要不要蓋印章
     record(ok);
     if(!state.current.cloze) requeue(state.current, ok);
     render();
@@ -3469,7 +3471,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.choices.hidden = !state.current;
     el.choices.innerHTML = "";
     // 作答過（選了一個）：選的那一格右邊蓋印章，這一題不寫 ✓／✗。按愛心看答案的（沒有選）照舊寫 ✓
-    el.choices.classList.toggle("stamped", !!(state.revealed && state.picked));
+    var stampNow = !!(state.revealed && state.picked && stampCard === state.current);   // 五題裡大約一題蓋章，其他照舊寫 ✓／✗
+    el.choices.classList.toggle("stamped", stampNow);
     if(el.choices.hidden) return;
     state.choices.forEach(function(c){
       var b = document.createElement("button");
@@ -3479,7 +3482,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(c.w === state.current.w) b.dataset.state = "right";
         else if(c.w === state.picked) b.dataset.state = "wrong";
         else b.dataset.state = "done";
-        if(c.w === state.picked){          // 印章：答對是綠色「對」，答錯是紅色「錯」；直接出現，沒有動畫
+        if(stampNow && c.w === state.picked){          // 印章：答對是綠色「對」，答錯是紅色「錯」；直接出現，沒有動畫
           var st = document.createElement("span"), stOk = c.w === state.current.w;
           st.className = "stamp" + (stOk ? "" : " bad"); st.setAttribute("aria-hidden", "true");
           st.textContent = stOk ? "對" : "錯";
