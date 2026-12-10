@@ -1,0 +1,48 @@
+accord|The two countries signed a peace accord.|兩國簽署了和平協議。|He left of his own accord.|他是自願離開的。
+excite|The news excited the whole class.|這個消息讓全班都很興奮。|Do not excite the dog before bedtime.|睡前不要讓狗太興奮。
+ought|You ought to see a doctor.|你應該去看醫生。|We ought to leave before dark.|我們應該在天黑前離開。
+asset|She is a great asset to the team.|她是團隊裡很有價值的人。|The company sold some of its assets.|公司賣掉了部分資產。
+poll|A recent poll shows support for the plan.|最近的民調顯示這項計畫受到支持。|We polled students about school lunches.|我們調查了學生對學校午餐的意見。
+variable|Price is one variable to consider.|價格是要考慮的一個變數。|The weather here is very variable.|這裡的天氣很多變。
+protein|Eggs are rich in protein.|蛋富含蛋白質。|Your body needs protein to build muscle.|你的身體需要蛋白質來長肌肉。
+respectively|Tom and Amy are ten and twelve respectively.|湯姆和艾咪分別是十歲和十二歲。|The cups cost two and three dollars respectively.|這兩個杯子分別是兩塊和三塊美元。
+representation|Each state has equal representation.|每一州都有同等的代表權。|The map is a simple representation of the city.|這張地圖是這座城市的簡單呈現。
+framework|The report sets out a framework for reform.|這份報告提出了改革的架構。|We need a legal framework for online trade.|我們需要一套網路交易的法律體系。
+equivalent|One mile is equivalent to 1.6 kilometers.|一英里相當於一點六公里。|There is no English equivalent for this word.|這個字在英文裡沒有對等的說法。
+underlie|Simple ideas underlie the whole theory.|簡單的概念構成了整個理論的基礎。|Fear underlies much of his anger.|他的憤怒背後大多潛藏著恐懼。
+incorporate|We will incorporate your ideas into the plan.|我們會把你的想法納入計畫。|The design incorporates a small garden.|這個設計包含一座小花園。
+boundary|The river marks the boundary of the farm.|這條河是農場的邊界。|Parents should set clear boundaries.|父母應該訂出清楚的界線。
+ratio|The ratio of boys to girls is two to one.|男生和女生的比例是二比一。|Mix the paint and water in equal ratio.|把顏料和水以相同的比例混合。
+mode|Switch the phone to silent mode.|把手機切換成靜音模式。|The bus is the cheapest mode of transport.|公車是最便宜的交通方式。
+intervention|The intervention of the police stopped the fight.|警方的介入阻止了這場打鬥。|Early intervention can save lives.|及早介入可以救命。
+subsequent|Subsequent events proved her right.|後來的事件證明她是對的。|The book was improved in subsequent editions.|這本書在後來的版本中有所改進。
+statistic|One statistic surprised everyone.|有一項統計數據讓大家都很驚訝。|The statistics show a fall in crime.|統計資料顯示犯罪減少了。
+parallel|The road runs parallel to the river.|這條路和河平行。|There are parallels between the two cases.|這兩個案例之間有相似之處。
+shareholder|Every shareholder may vote at the meeting.|每位股東都可以在會議上投票。|The shareholders approved the merger.|股東們通過了合併案。
+exposure|Too much exposure to the sun is harmful.|曬太多太陽有害。|The band got a lot of media exposure.|這個樂團得到很多媒體曝光。
+advocate|She advocates a shorter working week.|她主張縮短每週工時。|He is an advocate of free speech.|他是言論自由的擁護者。
+random|The winners were chosen at random.|得獎者是隨機選出的。|He asked a few random questions.|他隨意問了幾個問題。
+depress|Rainy days depress me.|下雨天讓我心情低落。|Depress the button to start the machine.|按下按鈕啟動機器。
+expenditure|Public expenditure on health has risen.|醫療方面的公共支出增加了。|We must reduce our monthly expenditure.|我們必須減少每個月的支出。
+chamber|The bill passed the upper chamber.|這項法案在上議院通過了。|She joined the local chamber of commerce.|她加入了當地的商會。
+abortion|The law on abortion varies by country.|關於墮胎的法律各國不同。|Abortion is a sensitive political issue.|墮胎是一個敏感的政治議題。
+distinct|The two languages are quite distinct.|這兩種語言相當不同。|There was a distinct smell of gas.|有一股明顯的瓦斯味。
+indication|There is no indication of a problem.|沒有任何出問題的跡象。|He gave no indication of his plans.|他完全沒有透露自己的計畫。
+amendment|They voted on an amendment to the bill.|他們對法案的一項修正案進行表決。|The contract needs a small amendment.|這份合約需要小小修正一下。
+civilian|Many civilians were hurt in the attack.|許多平民在攻擊中受傷。|He returned to civilian life after the war.|戰後他回到了平民生活。
+sanction|The UN imposed sanctions on the country.|聯合國對該國實施制裁。|The board refused to sanction the plan.|董事會拒絕批准這項計畫。
+liability|The firm denied liability for the accident.|這家公司否認對這起意外負有責任。|The old car has become a liability.|這輛舊車已經成了負擔。
+implementation|The implementation of the plan took two years.|這項計畫的實施花了兩年。|We discussed the implementation of the new rules.|我們討論了新規定的執行。
+bias|The article shows a clear bias.|這篇文章有明顯的偏見。|Judges must act without bias.|法官行事必須不帶偏見。
+cluster|A cluster of stars shone above us.|一群星星在我們頭頂閃耀。|Students clustered around the notice board.|學生聚集在公布欄周圍。
+situate|They plan to situate the factory near the port.|他們打算把工廠設在港口附近。|The hotel is situated by a lake.|這家飯店位於湖邊。
+pregnancy|She felt well throughout her pregnancy.|她整個懷孕期間身體都很好。|Smoking during pregnancy can harm the baby.|懷孕期間吸菸可能傷害寶寶。
+experimental|The drug is still at an experimental stage.|這種藥還在實驗階段。|He plays experimental music.|他演奏實驗性的音樂。
+institutional|The bank needs institutional reform.|這家銀行需要制度上的改革。|Institutional investors bought most of the shares.|機構投資人買下了大部分的股份。
+subsequently|He was arrested and subsequently released.|他被逮捕，隨後又獲釋。|The plan was subsequently dropped.|這項計畫後來被放棄了。
+ownership|The ownership of the land is unclear.|這塊地的所有權不明確。|Home ownership is rising in the city.|這座城市的自有住宅比例正在上升。
+theoretical|The course is too theoretical for me.|這門課對我來說太偏理論了。|It is a theoretical risk, not a real one.|那是理論上的風險，不是實際的。
+density|The city has a high population density.|這座城市的人口密度很高。|Gold has a greater density than iron.|黃金的密度比鐵大。
+module|The course has six modules.|這門課有六個單元。|Each module can be replaced separately.|每個模組都可以單獨更換。
+faithfully|He faithfully followed the recipe.|他忠實地照著食譜做。|She served the company faithfully for years.|她忠誠地為公司服務了多年。
+insure|You should insure your car against theft.|你應該替車子保竊盜險。|The painting is insured for a million dollars.|這幅畫投保了一百萬美元。

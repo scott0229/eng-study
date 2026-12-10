@@ -1,0 +1,180 @@
+mister|"Excuse me, mister, you dropped this."|「先生，不好意思，你掉了這個。」|The boy asked the mister next door for help.|男孩請隔壁的先生幫忙。
+e-book|I read the e-book on my phone.|我用手機看那本電子書。|The e-book costs less than the paper copy.|電子書比紙本便宜。
+memo|She sent a memo to all staff.|她發了一份備忘錄給全體員工。|Did you read the memo about parking?|你看了那份關於停車的內部通知嗎？
+sincerely|I sincerely hope you can join us.|我誠摯地希望你能加入我們。|He sincerely thanked the staff.|他誠摯地感謝了員工。
+résumé|Please send your résumé by email.|請用電子郵件寄出你的履歷表。|She updated her résumé last night.|她昨晚更新了履歷表。
+technician|A technician fixed the printer.|一位技術人員修好了印表機。|She works as a lab technician.|她是實驗室的技師。
+shipment|The shipment arrived two days late.|這批貨晚了兩天到。|We are waiting for a shipment of parts.|我們在等一批零件送來。
+notify|Please notify us of any changes.|如有任何變更請通知我們。|We will notify the winners by email.|我們會用電子郵件通知得獎者。
+preview|We saw a preview of the new film.|我們看了新電影的預告。|You can preview the page before printing.|列印前你可以先預覽頁面。
+attendant|The flight attendant brought me water.|空服員拿水給我。|A parking attendant showed us where to go.|停車場服務員告訴我們該往哪裡走。
+subscription|My subscription ends in June.|我的訂閱六月到期。|She has a subscription to a news magazine.|她訂了一本新聞雜誌。
+inventory|We check the inventory every month.|我們每個月清點庫存。|The store has a large inventory of shoes.|這家店有大量的鞋子存貨。
+cellphone|Please turn off your cellphone.|請把手機關掉。|I left my cellphone in the taxi.|我把手機忘在計程車上了。
+compact|The camera is light and compact.|這台相機又輕又小巧。|She rented a compact for the weekend.|她週末租了一輛小型車。
+coupon|I have a coupon for a free coffee.|我有一張免費咖啡的優惠券。|This coupon expires next week.|這張優惠券下星期到期。
+reschedule|Can we reschedule the meeting for Friday?|我們可以把會議改到星期五嗎？|The flight was rescheduled due to snow.|航班因為下雪而改期。
+renovation|The hotel is closed for renovation.|飯店因整修而暫停營業。|The renovation took six months.|翻新花了六個月。
+dine|We dined at a small Italian place.|我們在一家義大利小館用餐。|Guests may dine on the terrace.|客人可以在露台上用餐。
+coworker|A coworker gave me a ride home.|一位同事載我回家。|She gets along well with her coworkers.|她和同事相處得很好。
+upcoming|Tickets for the upcoming concert are on sale.|即將舉行的演唱會門票正在販售。|We discussed the upcoming election.|我們討論了即將到來的選舉。
+attendee|Each attendee received a name badge.|每位出席者都拿到一個名牌。|Over two hundred attendees came to the conference.|超過兩百名與會者參加了會議。
+tenant|The tenant pays rent every month.|房客每個月付房租。|A new tenant moved in upstairs.|樓上搬來了一位新房客。
+mini|She bought a mini fridge for her room.|她替房間買了一台迷你冰箱。|We played mini golf on Sunday.|我們星期天去打迷你高爾夫。
+inconvenience|We apologize for any inconvenience.|造成任何不便，我們深感抱歉。|I hope the delay did not inconvenience you.|希望這次延誤沒有造成你的不便。
+banquet|The banquet was held in the hotel.|宴會在飯店舉行。|Two hundred guests attended the wedding banquet.|兩百位賓客出席了喜宴。
+closet|Hang your coat in the closet.|把你的外套掛在衣櫥裡。|The cleaning tools are in the hall closet.|清潔用具在走廊的儲藏櫃裡。
+unreal|The whole day felt unreal.|這一整天感覺很不真實。|The colors in the photo look unreal.|照片裡的顏色看起來很虛幻。
+distractor|A good distractor looks correct at first.|好的干擾選項乍看之下像是對的。|A phone is a big distractor in class.|手機在課堂上是很大的干擾。
+renovate|They plan to renovate the kitchen.|他們打算整修廚房。|The old station was renovated last year.|那座舊車站去年翻新了。
+warehouse|The goods are stored in a warehouse.|貨物存放在倉庫裡。|He drives a truck for a warehouse.|他替一間倉庫開卡車。
+copier|The copier is out of paper.|影印機沒紙了。|Someone left a page in the copier.|有人把一頁紙忘在影印機裡。
+provider|We changed our internet provider.|我們換了網路供應商。|She is the main provider for her family.|她是家裡主要的經濟支柱。
+beverage|Hot beverages are served all day.|熱飲全天供應。|No outside food or beverages are allowed.|禁止攜帶外食或飲料。
+recipient|Type the name of the recipient here.|在這裡輸入收件人的名字。|She was the recipient of a major award.|她是一個重要獎項的得主。
+submission|The deadline for submission is Monday.|提交的期限是星期一。|We received over fifty submissions.|我們收到了五十多份投稿。
+respondent|Most respondents liked the new design.|大多數受訪者喜歡新設計。|Each respondent answered ten questions.|每位受訪者回答了十個問題。
+briefcase|He carried a black briefcase.|他提著一個黑色公事包。|She put the papers in her briefcase.|她把文件放進公事包。
+commuter|The train was full of commuters.|火車上擠滿了通勤者。|A commuter left a bag on the bus.|一位通勤者把袋子忘在公車上。
+newsletter|The club sends a monthly newsletter.|這個社團每個月寄一份通訊。|Sign up for our newsletter.|歡迎訂閱我們的電子報。
+advisor|She is a financial advisor.|她是財務顧問。|Talk to your academic advisor first.|先和你的指導老師談談。
+cartridge|We keep a spare cartridge in the drawer.|我們在抽屜裡放了一個備用的墨水匣。|Replace the cartridge when the light blinks.|燈閃爍時請更換墨水匣。
+announcer|The announcer read the evening news.|播報員播報了晚間新聞。|The announcer called our flight number.|廣播員唸出了我們的航班號碼。
+cart|Put the milk in the cart.|把牛奶放進購物車。|He pushed a cart full of boxes.|他推著一台裝滿箱子的手推車。
+developer|The developer plans to build fifty homes.|開發商打算蓋五十戶住宅。|She is a software developer.|她是軟體開發人員。
+headquarter|The firm is headquartered in Tokyo.|這家公司的總部設在東京。|They plan to headquarter the new brand in Paris.|他們打算把新品牌的總部設在巴黎。
+shuttle|A free shuttle runs to the airport.|有免費接駁車到機場。|Buses shuttle guests between the two hotels.|巴士在兩家飯店之間接送客人。
+stationery|The office ordered new stationery.|辦公室訂了新的文具。|She wrote the letter on hotel stationery.|她用飯店的信紙寫了那封信。
+subscribe|I subscribe to two magazines.|我訂了兩本雜誌。|You can subscribe to the channel for free.|你可以免費訂閱這個頻道。
+refreshment|Refreshments will be served after the talk.|演講後會供應茶點。|Light refreshments are available in the lobby.|大廳備有簡單的點心飲料。
+accommodate|The hall can accommodate five hundred people.|這個大廳可以容納五百人。|We will try to accommodate your request.|我們會盡量配合你的要求。
+coordinate|She coordinates the work of three teams.|她統籌三個團隊的工作。|Give me the coordinates of the camp.|給我營地的座標。
+installation|The installation of the software takes ten minutes.|這套軟體的安裝需要十分鐘。|Installation is included in the price.|價格包含安裝。
+productivity|The new system raised productivity.|新系統提高了生產力。|Good sleep improves your productivity.|睡得好能提升你的效率。
+relocate|The company will relocate to Taichung.|公司將遷到台中。|She was relocated to the London office.|她被調派到倫敦辦公室。
+transaction|Each transaction appears on your statement.|每筆交易都會出現在你的對帳單上。|The transaction was completed online.|這筆交易是在網路上完成的。
+verify|Please verify your email address.|請驗證你的電子郵件地址。|We could not verify his story.|我們無法證實他的說法。
+automobile|The automobile changed city life.|汽車改變了都市生活。|He works in the automobile industry.|他在汽車業工作。
+courier|A courier delivered the contract.|一位快遞員送來了合約。|We sent the samples by courier.|我們用快遞寄出了樣品。
+incomplete|The form is incomplete.|這張表格沒有填完。|He handed in an incomplete report.|他交了一份不完整的報告。
+machinery|The factory bought new machinery.|工廠買了新的機器設備。|Farm machinery is expensive to repair.|農業機械修理起來很貴。
+designate|The area was designated a national park.|這個地區被指定為國家公園。|Please designate someone to take notes.|請指派一個人做紀錄。
+grocery|She stopped at the grocery on her way home.|她回家路上去了一趟雜貨店。|He carried the grocery bags inside.|他把買來的食品雜貨提進屋裡。
+memorandum|The manager signed the memorandum.|經理在備忘錄上簽了名。|A memorandum was sent to every department.|每個部門都收到了一份備忘錄。
+photocopier|The photocopier is on the second floor.|影印機在二樓。|The photocopier jammed again.|影印機又卡紙了。
+suite|They booked a suite with a sea view.|他們訂了一間海景套房。|Our office is in suite 204.|我們的辦公室在二〇四室。
+cater|We cater for weddings and parties.|我們承辦婚禮和派對的餐飲。|The hotel caters to business travelers.|這家飯店迎合商務旅客的需求。
+lounge|We waited in the airport lounge.|我們在機場貴賓室等候。|He lounged on the sofa all afternoon.|他整個下午都閒坐在沙發上。
+defect|The car has a defect in the brakes.|這輛車的煞車有瑕疵。|We check every item for defects.|我們檢查每件商品有沒有缺陷。
+omit|Please do not omit any details.|請不要遺漏任何細節。|He omitted his age from the form.|他在表格上沒有填年齡。
+buffet|The hotel offers a breakfast buffet.|飯店提供自助式早餐。|We had lunch at a seafood buffet.|我們在一家海鮮自助餐廳吃午餐。
+defective|Return any defective goods within a week.|有瑕疵的商品請在一週內退回。|The fire was caused by a defective wire.|火災是一條有缺陷的電線引起的。
+occupancy|Hotel occupancy is high in summer.|飯店的入住率在夏天很高。|The room is for single occupancy only.|這間房只限一人入住。
+proficiency|The job requires proficiency in English.|這份工作要求精通英文。|She took a language proficiency test.|她參加了語言能力測驗。
+renewal|Your passport is due for renewal.|你的護照該換新了。|The renewal of the contract is in March.|合約的續約在三月。
+illogical|It is illogical to pay twice.|付兩次錢是不合理的。|His argument was completely illogical.|他的論點完全不合邏輯。
+intern|She worked as an intern last summer.|她去年夏天當實習生。|He will intern at a law firm.|他將在一家法律事務所實習。
+congratulation|Congratulations on your new job!|恭喜你找到新工作！|She sent a letter of congratulation.|她寄了一封祝賀信。
+expertise|We need her technical expertise.|我們需要她的技術專長。|He has expertise in tax law.|他有稅法方面的專業知識。
+taker|There were no takers for the last cake.|最後一塊蛋糕沒有人要。|Each test taker needs a pencil.|每位應試者都需要一支鉛筆。
+voucher|I got a voucher for a free meal.|我拿到一張免費餐點的兌換券。|The voucher is valid for one year.|這張兌換券有效期限一年。
+paycheck|He spent his whole paycheck on rent.|他把整份薪水都花在房租上。|My first paycheck came on Friday.|我的第一份薪水星期五入帳。
+sightsee|We plan to sightsee in Rome tomorrow.|我們打算明天在羅馬觀光。|They had only one day to sightsee.|他們只有一天可以遊覽。
+cashier|Pay the cashier at the front.|請到前面向收銀員付款。|She works as a cashier at a supermarket.|她在超市當收銀員。
+cumulative|The cumulative effect of stress is serious.|壓力累積起來的影響很嚴重。|Cumulative sales reached one million.|累計銷售量達到一百萬。
+directory|Look up the number in the directory.|在通訊錄裡查那個號碼。|The files are saved in a new directory.|檔案存在一個新的目錄裡。
+internship|She found an internship at a bank.|她在一家銀行找到了實習工作。|The internship lasts three months.|這個實習為期三個月。
+overdue|This library book is overdue.|這本圖書館的書逾期了。|The rent is two weeks overdue.|房租已經逾期兩個星期。
+subscriber|The magazine has ten thousand subscribers.|這本雜誌有一萬名訂戶。|Each subscriber gets a free gift.|每位訂閱者都能得到一份贈品。
+conditioner|The air conditioner is too loud.|冷氣機太吵了。|She uses conditioner after shampoo.|她洗完頭後會用潤髮乳。
+frustrate|Slow internet frustrates everyone.|網路慢讓每個人都很沮喪。|The rain frustrated our plans.|這場雨打亂了我們的計畫。
+orientation|New staff attend an orientation on Monday.|新進員工星期一參加新進人員訓練。|I lost my sense of orientation in the fog.|我在霧中失去了方向感。
+auto|He runs an auto repair shop.|他經營一家汽車修理廠。|Auto sales fell last month.|上個月汽車銷量下滑。
+efficiently|The team works quickly and efficiently.|這個團隊工作又快又有效率。|Use your time more efficiently.|更有效率地運用你的時間。
+flyer|She handed out flyers on the street.|她在街上發傳單。|I saw a flyer for a piano concert.|我看到一張鋼琴音樂會的傳單。
+franchise|He owns a coffee shop franchise.|他擁有一家咖啡加盟店。|The brand franchises its stores across Asia.|這個品牌在亞洲各地授權加盟。
+pant|The dog panted in the heat.|那隻狗在炎熱中喘氣。|He was panting after the climb.|他爬上去之後氣喘吁吁。
+reimburse|The company will reimburse your travel costs.|公司會核銷你的差旅費。|We reimburse staff within two weeks.|我們會在兩週內把款項補還給員工。
+showroom|The new model is in the showroom.|新車款在展示間裡。|We visited a furniture showroom.|我們參觀了一間家具展示中心。
+administrator|Ask the system administrator for a password.|請向系統管理者索取密碼。|She is a hospital administrator.|她是醫院的行政人員。
+broker|A broker helped us find the apartment.|一位仲介幫我們找到這間公寓。|The UN brokered a deal between them.|聯合國在他們之間居中促成了一項協議。
+cancellation|Bad weather led to the cancellation of the game.|天氣惡劣導致比賽取消。|There is a fee for late cancellation.|太晚取消要收費。
+confidential|This report is strictly confidential.|這份報告絕對機密。|Keep all customer data confidential.|所有客戶資料都要保密。
+finalize|We need to finalize the budget today.|我們今天必須敲定預算。|They finalized the plans last week.|他們上星期把計畫定案了。
+luncheon|The club holds a luncheon every month.|這個社團每個月舉辦一次午餐會。|She gave a speech at the luncheon.|她在午宴上發表了演說。
+overview|The first chapter gives an overview.|第一章做了概述。|Let me give you a quick overview of the project.|讓我快速向你介紹一下這個專案的概況。
+projector|The projector is not working.|投影機壞了。|Connect your laptop to the projector.|把你的筆電接上投影機。
+accomplishment|Finishing the race was a real accomplishment.|跑完全程是一項真正的成就。|She is proud of her accomplishments.|她為自己的成就感到驕傲。
+sender|Return the letter to the sender.|把信退回給寄件人。|The sender forgot to add an address.|寄件人忘了寫地址。
+vacuum|I vacuum the carpet every week.|我每個星期用吸塵器吸地毯。|The vacuum is in the closet.|吸塵器在儲藏櫃裡。
+wireless|The hotel has free wireless internet.|飯店有免費的無線網路。|I bought a wireless mouse.|我買了一個無線滑鼠。
+yearly|We hold a yearly sales meeting.|我們每年舉行一次業務會議。|The fee is paid yearly.|這筆費用每年繳一次。
+cargo|The ship carries cargo to Japan.|這艘船把貨物運到日本。|Workers loaded the cargo onto the plane.|工人把貨物裝上飛機。
+dividend|The company paid a dividend this year.|公司今年發了股息。|Shareholders will receive a higher dividend.|股東將拿到更高的紅利。
+exemption|Students can apply for a tax exemption.|學生可以申請免稅。|He was granted an exemption from the test.|他獲准免考。
+mandatory|Wearing a helmet is mandatory.|戴安全帽是強制規定。|The training is mandatory for new staff.|新進員工必須參加這項訓練。
+promotional|We sent out promotional emails.|我們寄出了促銷郵件。|The store gave away promotional gifts.|這家店送出了宣傳贈品。
+quarterly|We publish a quarterly report.|我們發行季報。|Interest is paid quarterly.|利息每季支付一次。
+seeker|The fair attracted many job seekers.|這場博覽會吸引了許多求職者。|He is a seeker of truth.|他是追尋真理的人。
+unattended|Do not leave your bags unattended.|不要讓你的行李無人看管。|An unattended candle caused the fire.|一根無人看管的蠟燭引起了火災。
+boardroom|The directors met in the boardroom.|董事們在董事會會議室開會。|The deal was approved in the boardroom.|這筆交易在董事會會議室裡獲得通過。
+caterer|We hired a caterer for the wedding.|我們替婚禮請了外燴業者。|The caterer arrived an hour early.|外燴業者早到了一個小時。
+outdated|This software is outdated.|這套軟體過時了。|The map is too outdated to use.|這張地圖太舊了，不能用。
+vendor|A street vendor sold us hot dogs.|一個街頭小販賣熱狗給我們。|We chose a new software vendor.|我們選了一家新的軟體供應商。
+anytime|You can call me anytime.|你隨時可以打電話給我。|Drop by anytime after six.|六點以後隨時都可以過來。
+coordinator|Ask the event coordinator for a schedule.|請向活動專員索取時程表。|She works as a project coordinator.|她是專案協調人。
+inexperience|His inexperience led to a few mistakes.|他缺乏經驗，所以犯了幾個錯。|The team lost because of inexperience.|這支隊伍因為缺乏經驗而輸了。
+meantime|The meeting starts at noon; in the meantime, have some coffee.|會議中午開始，這段時間先喝點咖啡吧。|In the meantime, I will call the bank.|同時，我會打電話給銀行。
+reviewer|The reviewer praised the acting.|評論者稱讚了演技。|Each paper is read by two reviewers.|每篇論文都由兩位審閱者審閱。
+terminate|The company terminated his contract.|公司終止了他的合約。|This train terminates at the next station.|本列車的終點是下一站。
+adjacent|The bank is adjacent to the post office.|銀行就在郵局隔壁。|We booked two adjacent rooms.|我們訂了兩間相鄰的房間。
+escort|A guard escorted us to the gate.|一名警衛護送我們到門口。|The president arrived with a police escort.|總統在警察護衛下抵達。
+purchaser|The purchaser signed the contract.|買方在合約上簽了名。|We found a purchaser for the house.|我們替房子找到了買主。
+realtor|The realtor showed us three houses.|不動產經紀人帶我們看了三間房子。|Call a realtor before you sell.|賣房子之前先打電話給不動產經紀人。
+reopen|The museum will reopen in May.|博物館將在五月重新開放。|Police decided to reopen the case.|警方決定重啟這個案子。
+spokesperson|A spokesperson denied the report.|一位發言人否認了這則報導。|She is the spokesperson for the airline.|她是這家航空公司的發言人。
+airfare|The airfare to Tokyo has gone up.|到東京的機票漲價了。|The price includes airfare and hotel.|價格包含機票和飯店。
+businessperson|She is a successful businessperson.|她是一位成功的商人。|Every businessperson needs a good accountant.|每個企業人士都需要一位好會計師。
+newsstand|I bought a paper at the newsstand.|我在報攤買了一份報紙。|The magazine is sold at every newsstand.|這本雜誌每個報攤都有賣。
+overhead|A plane flew overhead.|一架飛機從頭頂飛過。|High rent adds to our overhead.|高租金增加了我們的管理費用。
+portfolio|She showed her design portfolio at the interview.|她在面試時展示了設計作品集。|His portfolio includes stocks and bonds.|他的投資組合包含股票和債券。
+remodel|We plan to remodel the bathroom.|我們打算改建浴室。|The store was remodeled last year.|這家店去年翻修過。
+auditorium|The speech was held in the auditorium.|演講在禮堂舉行。|The auditorium seats eight hundred people.|這座大會堂可以坐八百人。
+deduct|The bank will deduct the fee from your account.|銀行會從你的帳戶扣除這筆費用。|Tax is deducted from your pay.|稅金會從你的薪水裡扣除。
+disruption|The strike caused serious disruption to trains.|罷工嚴重擾亂了火車班次。|We are sorry for the disruption to your service.|很抱歉您的服務中斷了。
+login|Enter your login and password.|輸入你的登入帳號和密碼。|The login page will not load.|登入頁面載不出來。
+managerial|She has ten years of managerial experience.|她有十年的管理經驗。|He moved into a managerial role.|他轉任管理職。
+planner|I write every meeting in my planner.|我把每場會議都寫在行事曆上。|She is a city planner.|她是都市規劃者。
+proofread|Please proofread the report before sending it.|寄出前請校對這份報告。|I always proofread my emails.|我寫電子郵件一定會校對。
+recruiter|A recruiter called me about a job.|一位招聘人員打電話跟我談一份工作。|The recruiter asked for my résumé.|獵才顧問向我要了履歷表。
+stockholder|Each stockholder gets one vote per share.|每位股東每股有一票。|The stockholders met in April.|股東們在四月開會。
+expiration|Check the expiration date on the milk.|看一下牛奶的到期日。|The offer ends on the expiration of the contract.|這項優惠在合約期滿時結束。
+takeover|The takeover was announced on Monday.|這項收購案在星期一宣布。|Staff feared a takeover by a rival firm.|員工擔心被對手公司接管。
+workforce|Half of the workforce is under thirty.|有一半的員工不到三十歲。|The factory cut its workforce by ten percent.|工廠裁減了百分之十的人力。
+appraisal|My yearly appraisal is next week.|我的年度考績評估在下星期。|The bank asked for an appraisal of the house.|銀行要求替房子做估價。
+gasoline|The car runs on gasoline.|這輛車用的是汽油。|Gasoline prices rose again.|汽油價格又漲了。
+inappropriate|His joke was inappropriate.|他的笑話很不恰當。|Jeans are inappropriate for the interview.|面試穿牛仔褲不適當。
+layout|I like the layout of the apartment.|我喜歡這間公寓的格局。|The designer changed the page layout.|設計師改了版面設計。
+payroll|The firm has two hundred people on its payroll.|這家公司的薪資名冊上有兩百人。|She works in the payroll department.|她在薪資部門工作。
+pharmaceutical|He works for a pharmaceutical company.|他在一家製藥公司工作。|The country exports pharmaceuticals.|這個國家出口藥品。
+premium|The insurance premium rises every year.|保險費每年都上漲。|They sell premium coffee beans.|他們賣優質的咖啡豆。
+tech|She works in the tech industry.|她在科技業工作。|A tech came to fix the network.|一位技術人員來修網路。
+unspecified|He left for unspecified reasons.|他因不明原因離開了。|The meeting was moved to an unspecified date.|會議改到一個未指定的日期。
+diner|We had breakfast at a roadside diner.|我們在路邊的簡餐店吃早餐。|The restaurant was full of happy diners.|餐廳裡坐滿了開心的用餐客人。
+locally|The vegetables are grown locally.|這些蔬菜是在當地種的。|She is well known locally.|她在當地很有名。
+nominate|They nominated her for the award.|他們提名她角逐這個獎。|The board will nominate a new director.|董事會將任命一位新董事。
+opt|Many students opt to study abroad.|很多學生選擇出國念書。|We opted for the cheaper plan.|我們選了比較便宜的方案。
+postage|How much is the postage to Canada?|寄到加拿大的郵資是多少？|The price includes postage.|價格含郵資。
+recreational|The park has many recreational facilities.|這座公園有很多休閒設施。|Recreational fishing is allowed on the lake.|湖上允許休閒釣魚。
+rehearse|The band rehearses every Tuesday.|樂團每個星期二排練。|She rehearsed her speech in the car.|她在車上預演了演講。
+removal|The removal of the tree took all day.|移除那棵樹花了一整天。|We hired a removal company to move house.|我們請了搬家公司來搬家。
+turnover|The shop has a yearly turnover of a million.|這家店的年營業額是一百萬。|Staff turnover is high in restaurants.|餐廳的人員流動率很高。
+applicable|The rule is not applicable to children.|這條規定不適用於兒童。|Tick the box if applicable.|如果適用，請在方格內打勾。
+auction|The painting was sold at auction.|這幅畫在拍賣會上賣出。|They auctioned the old furniture.|他們把舊家具拍賣掉了。
+culinary|She went to a culinary school in France.|她去法國上了一所廚藝學校。|The city is known for its culinary culture.|這座城市以飲食文化聞名。
+downturn|Many shops closed during the downturn.|景氣衰退期間很多店都關了。|There was a downturn in sales last year.|去年銷售額下滑。
+generic|The generic drug is much cheaper.|這種學名藥便宜很多。|"Soda" is a generic word for soft drinks.|「Soda」是汽水的通稱。
+maximize|We want to maximize our profits.|我們想讓利潤最大化。|Sit near the window to maximize the light.|坐在窗邊以充分利用光線。
+ongoing|The talks are still ongoing.|談判仍在持續進行中。|There is an ongoing debate about the law.|關於這條法律的爭論持續不斷。
+periodically|Check the oil periodically.|定期檢查機油。|The system is updated periodically.|這套系統會定期更新。
+recruitment|The recruitment of nurses is difficult.|護理師的招募很困難。|She works in recruitment.|她從事招聘工作。
