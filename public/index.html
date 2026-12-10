@@ -557,6 +557,9 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 .choice[data-state="right"]::after{content:"\2713\FE0E"}
 .choice[data-state="wrong"]::after{content:"\2717\FE0E"}
+/* 答錯時三次裡大約一次（FACE_RATE），選的那格右邊不寫 ✗，改放一張擔心的黃臉 wrong-face.png（使用者 2026-12-10 自己畫的圖，指定直接用、機率 1/3）。
+   出臉的那一題不蓋「錯」印章 */
+.choices.face .choice[data-state="wrong"]::after{content:"";width:28px;height:28px;right:.75em;background:url("wrong-face.png") center/contain no-repeat}
 .choice[data-state]{cursor:default}
 .choice .cwrap{display:flex;flex-direction:column;gap:2px;padding:.12em 0}
 .choice .croots{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;font-size:calc(.82rem + 1px);line-height:1.4;color:var(--ink-soft)}
@@ -1955,6 +1958,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   // 選了一個：對的變綠、錯的變紅，記進熟練度；答對答錯都等按字卡右邊的 > 才換下一張
+  var FACE_RATE = 1 / 3, faceCard = null;   // 答錯時 1/3 的機率在選的那格右邊放擔心的臉（使用者 2026-12-10 指定）。faceCard＝答錯會出臉的那一題
   var STAMP_RATE = 0.2, stampCard = null;   // 作答後 1/5 的機率蓋印章（使用者 2026-12-10 指定；之前每一題都蓋），其他照舊寫 ✓／✗。stampCard＝要蓋章的那一題
   function pick(c){
     if(!state.current || state.revealed) return;
@@ -1962,7 +1966,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var ok = c.w === state.current.w;
     state.picked = c.w;
     state.revealed = true;
-    stampCard = Math.random() < STAMP_RATE ? state.current : null;   // 這一題要不要蓋印章
+    stampCard = Math.random() < STAMP_RATE ? state.current : null; faceCard = Math.random() < FACE_RATE ? state.current : null;   // 這一題要不要蓋印章
     record(ok);
     if(!state.current.cloze) requeue(state.current, ok);
     render();
@@ -3665,7 +3669,9 @@ header{display:flex;flex-direction:column;gap:14px}
     el.choices.hidden = !state.current;
     el.choices.innerHTML = "";
     // 作答過（選了一個）：選的那一格右邊蓋印章，這一題不寫 ✓／✗。按愛心看答案的（沒有選）照舊寫 ✓
-    var stampNow = !!(state.revealed && state.picked && stampCard === state.current);   // 五題裡大約一題蓋章，其他照舊寫 ✓／✗
+    var faceNow = !!(state.revealed && state.picked && state.current && state.picked !== state.current.w && faceCard === state.current);   // 答錯而且抽中：放臉
+    el.choices.classList.toggle("face", faceNow);
+    var stampNow = !!(state.revealed && state.picked && stampCard === state.current) && !faceNow;   // 五題裡大約一題蓋章，其他照舊寫 ✓／✗
     el.choices.classList.toggle("stamped", stampNow);
     if(el.choices.hidden) return;
     state.choices.forEach(function(c){
