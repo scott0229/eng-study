@@ -4176,7 +4176,7 @@ header{display:flex;flex-direction:column;gap:14px}
     for(i = known.length - 2; i >= 0; i--) if(known[i] === null) known[i] = known[i + 1];
     for(i = 0; i < known.length; i++) sum += known[i] * EST_BANDS[i][1];
     var hi = Math.max(60, Math.min(990, Math.round((sum - 25) / 5) * 5)), lo = Math.max(10, hi - 50);   // 範圍 50 分（使用者 2026-12-10 指定縮小），多益分數是 5 的倍數
-    box.appendChild(document.createTextNode("你的詞彙量大概落在多益成績 "));
+    box.appendChild(document.createTextNode("你的詞彙量落在多益成績 "));
     var b = document.createElement("b"); b.textContent = lo + " 到 " + hi;
     box.appendChild(b);
     box.appendChild(document.createTextNode(" 的水準。"));

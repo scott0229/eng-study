@@ -1,0 +1,180 @@
+comma|Put a comma after each item in the list.|清單中每個項目後面加一個逗號。|You forgot a comma in this sentence.|你這個句子漏了一個逗號。
+command|The dog obeys every command.|那隻狗服從每一個指令。|The officers command their soldiers to stop.|軍官命令他們的士兵停下來。
+comment|Do you have any comment on the plan?|你對這個計畫有什麼意見嗎？|He refused to comment on the news.|他拒絕對這則消息發表評論。
+commercial|The film was a commercial success.|這部電影在商業上很成功。|I saw a funny commercial on TV.|我在電視上看到一支好笑的廣告。
+commit|Most people never commit a crime.|大多數人從不犯罪。|You must commit yourself to daily practice.|你必須讓自己投入每天的練習。
+common sense|Use your common sense when crossing the road.|過馬路時要運用常識判斷。|It is just common sense to lock your door.|鎖門只是基本常識。
+commonly|This flower is commonly found in gardens.|這種花在花園裡很常見。|The illness is commonly called the flu.|這種病通常被稱為流感。
+companion|A dog is a good companion for an old person.|狗是老人家的好夥伴。|She was my travel companion in Europe.|她是我在歐洲的旅伴。
+comparison|By comparison, this room is much bigger.|相比之下，這個房間大多了。|There is no comparison between the two players.|這兩名球員根本無法相比。
+compete|Ten teams will compete for the cup.|十支隊伍將爭奪獎盃。|Small shops find it hard to compete with big stores.|小商店很難與大賣場競爭。
+competitive|He is a very competitive player.|他是個好勝心很強的球員。|The shop offers competitive prices.|這家店提供有競爭力的價格。
+competitor|Each competitor gets a number.|每位參賽者都會拿到一個號碼。|Our main competitor opened a store nearby.|我們主要的競爭對手在附近開了一家店。
+complement|The sauce is a perfect complement to the fish.|這個醬汁和魚是絕配。|Her skills complement mine very well.|她的技能和我的非常互補。
+completely|I completely forgot about the meeting.|我完全忘了開會的事。|The town was completely destroyed by the fire.|這個城鎮被大火完全燒毀。
+complex|The rules of the game are quite complex.|這個遊戲的規則相當複雜。|They live in a new apartment complex.|他們住在一個新的公寓社區。
+complicate|Don't complicate things with more rules.|不要用更多規定把事情複雜化。|Bad weather will complicate the search.|惡劣的天氣會讓搜尋工作更加困難。
+complicated|The instructions are too complicated.|這些說明太複雜了。|It is a complicated story.|這是個複雜的故事。
+compliment|She paid me a nice compliment on my dress.|她誇獎我的洋裝很好看。|I must compliment you on your cooking.|我一定要稱讚你的廚藝。
+compose|Ten members compose the committee.|這個委員會由十名成員組成。|He began to compose music at age six.|他六歲開始作曲。
+composition|We had to write a composition about our holiday.|我們必須寫一篇關於假期的作文。|Scientists study the composition of the soil.|科學家研究土壤的組成。
+compound|Water is a compound of hydrogen and oxygen.|水是氫和氧的化合物。|Worry will only compound the problem.|擔心只會讓問題更嚴重。
+compromise|After a long talk, they reached a compromise.|長談之後，他們達成了妥協。|Neither side was willing to compromise.|雙方都不願意妥協。
+concentration|The game requires great concentration.|這個遊戲需要高度專注。|Loud music broke my concentration.|吵鬧的音樂打斷了我的專注。
+concept|The concept of time is hard for small children.|時間的概念對幼兒來說很難理解。|It is a simple concept, but it works.|這是個簡單的構想，但很有效。
+concerned|I am concerned about her health.|我很擔心她的健康。|Everyone concerned was told about the change.|所有相關的人都被告知了這項變動。
+conclude|The meeting will conclude at noon.|會議將在中午結束。|What do you conclude from these facts?|你從這些事實得出什麼結論？
+conclusion|We came to the conclusion that he was right.|我們得出的結論是他是對的。|The conclusion of the film was a surprise.|這部電影的結尾令人意外。
+conduct|We will conduct a survey next week.|我們下週將進行一項調查。|The school praised his good conduct.|學校表揚他的良好品行。
+confidence|She speaks English with confidence.|她很有自信地說英語。|I told him the secret in confidence.|我私下把這個祕密告訴了他。
+confirm|Please confirm your booking by email.|請用電子郵件確認您的預訂。|The tests confirm that he is healthy.|檢查證實他很健康。
+confirmation|We are waiting for confirmation of the date.|我們正在等待日期的確認。|You will receive a confirmation by email.|你會收到一封確認電子郵件。
+conflict|The two brothers are often in conflict.|這兩兄弟經常起衝突。|The two meetings conflict with each other.|這兩場會議時間互相衝突。
+confusing|The road signs here are very confusing.|這裡的路標很令人困惑。|I find the new system confusing.|我覺得新系統很難懂。
+confusion|There was some confusion about the time.|關於時間有些混淆。|He looked at me in confusion.|他困惑地看著我。
+congratulate|I want to congratulate you on your new job.|我想恭喜你找到新工作。|We all went to congratulate the winner.|我們都去向優勝者道賀。
+connect|Connect the printer to the computer.|把印表機連接到電腦。|This bridge will connect the two towns.|這座橋將連接兩個城鎮。
+connection|I missed my connection in Hong Kong.|我在香港沒趕上轉機。|There is a connection between diet and health.|飲食和健康之間有關聯。
+conquer|She worked hard to conquer her fear of water.|她努力克服對水的恐懼。|The king wanted to conquer the whole land.|國王想征服整片土地。
+conscious|He was still conscious after the accident.|意外發生後他仍然有意識。|She is very conscious of her health.|她非常注重自己的健康。
+consequently|He missed the bus and consequently was late.|他沒搭上公車，結果遲到了。|It rained all week; consequently, the game was canceled.|下了一整週的雨，因此比賽取消了。
+conservation|The group works for wildlife conservation.|這個團體致力於野生動物保育。|Energy conservation helps reduce costs.|節約能源有助於降低成本。
+conservative|My parents are quite conservative.|我的父母相當保守。|He wore a conservative gray suit.|他穿著一套樸素保守的灰色西裝。
+considerable|The storm caused considerable damage.|暴風雨造成了相當大的損害。|She spent a considerable amount of time on it.|她在這上面花了相當多的時間。
+consideration|After careful consideration, I said no.|經過仔細考慮，我拒絕了。|He shows little consideration for others.|他很少體諒別人。
+consonant|B is a consonant, and A is a vowel.|B 是子音，A 是母音。|The word ends with a consonant.|這個字以子音結尾。
+constantly|He is constantly checking his phone.|他不停地看手機。|Fashion is constantly changing.|時尚不斷在變化。
+constitute|Women constitute half of the class.|女性佔了全班的一半。|Twelve months constitute a year.|十二個月構成一年。
+constitution|The right to vote is written in the constitution.|投票權明載於憲法中。|He has a strong constitution and rarely gets sick.|他體質強健，很少生病。
+construct|They plan to construct a new bridge.|他們計畫興建一座新橋。|The children like to construct towers with blocks.|孩子們喜歡用積木蓋高塔。
+construction|The new road is under construction.|新道路正在施工中。|He works in the construction business.|他從事營建業。
+consume|This car does not consume much fuel.|這輛車不太耗油。|People consume more sugar than they should.|人們攝取的糖比應該吃的還多。
+consumer|Every consumer wants low prices.|每位消費者都想要低價。|The law protects the rights of the consumer.|法律保護消費者的權益。
+consumption|We should cut our consumption of meat.|我們應該減少肉類的攝取量。|Fuel consumption is lower in small cars.|小型車的油耗較低。
+contain|The box may contain old photos.|這個盒子裡可能裝著舊照片。|She could not contain her excitement.|她抑制不住內心的興奮。
+content|He was content with his simple life.|他對自己簡單的生活感到滿足。|The content of the letter was a secret.|信的內容是個祕密。
+continual|I am tired of his continual complaints.|我受夠了他沒完沒了的抱怨。|The continual noise kept us awake.|持續不斷的噪音讓我們睡不著。
+continually|She is continually losing her keys.|她老是弄丟鑰匙。|Prices are continually rising.|物價不斷上漲。
+continuous|We had three days of continuous rain.|我們經歷了連續三天的降雨。|The machine makes a continuous sound.|這台機器發出持續的聲音。
+continuously|It snowed continuously for two days.|雪連續下了兩天。|The shop has been open continuously since 1950.|這家店自一九五〇年起持續營業至今。
+contrary|Contrary to what I expected, the test was easy.|和我預期的相反，考試很簡單。|On the contrary, I enjoyed the film very much.|恰恰相反，我非常喜歡這部電影。
+contribute|Everyone should contribute to the discussion.|每個人都應該為討論盡一份力。|Many people contribute money to the hospital.|許多人捐錢給這家醫院。
+contribution|She made a great contribution to science.|她對科學做出了很大的貢獻。|Every contribution, large or small, will help.|每一筆捐款，不論多寡，都有幫助。
+controversial|It is a very controversial topic.|這是一個很有爭議的話題。|The new law is highly controversial.|這項新法律爭議很大。
+convey|Words cannot convey how grateful I am.|言語無法表達我有多感激。|Trucks convey goods across the country.|卡車把貨物運送到全國各地。
+convince|I tried to convince him to stay.|我試著說服他留下來。|You will never convince me that he is right.|你永遠無法讓我相信他是對的。
+copyright|The author owns the copyright of the book.|作者擁有這本書的版權。|These photos are protected by copyright.|這些照片受著作權保護。
+correction|The teacher made a correction in red ink.|老師用紅筆做了更正。|There is one correction to the timetable.|時刻表有一處修正。
+cotton|This shirt is made of pure cotton.|這件襯衫是純棉的。|Farmers grow cotton in this area.|這個地區的農民種植棉花。
+cough|I have a bad cough and a sore throat.|我咳得很厲害，喉嚨也痛。|Cover your mouth when you cough.|咳嗽時要遮住嘴巴。
+council|The city council voted for the new park.|市議會投票贊成興建新公園。|She was elected to the student council.|她被選入學生會。
+counseling|She went to counseling after the accident.|意外發生後她去接受諮商。|He works in career counseling at a college.|他在一所大學從事職涯諮商。
+counter|Please pay at the counter.|請到櫃檯付款。|He tried to counter her argument.|他試圖反駁她的論點。
+countless|I have told you countless times.|我已經告訴過你無數次了。|There are countless stars in the sky.|天空中有無數的星星。
+county|He grew up in a small county town.|他在一個小縣城長大。|This is the largest county in the state.|這是該州最大的郡。
+courage|It takes courage to tell the truth.|說實話需要勇氣。|She showed great courage during her illness.|她在生病期間展現了極大的勇氣。
+courageous|It was a courageous decision.|那是個勇敢的決定。|The courageous firefighter saved three children.|那位勇敢的消防員救了三個孩子。
+courgette|Slice the courgette and fry it in oil.|把櫛瓜切片，用油煎。|I added a courgette to the soup.|我在湯裡加了一條櫛瓜。
+craft|She learned the craft of making pots.|她學會了製陶的手藝。|They craft each chair by hand.|他們每一張椅子都是手工精心製作。
+crash|He was hurt in a car crash.|他在一場車禍中受傷。|My computer may crash if I open too many files.|如果我開太多檔案，電腦可能會當機。
+creator|He is the creator of a popular cartoon.|他是一部受歡迎卡通的創作者。|The creator of the game became rich.|這款遊戲的創造者變得很富有。
+criminal|The criminal was sent to prison.|那名罪犯被送進監獄。|Stealing is a criminal act.|偷竊是犯罪行為。
+crisis|The country is facing an economic crisis.|這個國家正面臨經濟危機。|She stays calm in a crisis.|她在危機中保持冷靜。
+critic|The film critic gave the movie five stars.|那位影評人給這部電影五顆星。|He is a strong critic of the government.|他是政府的強烈批評者。
+critical|This is a critical moment in the game.|這是比賽的關鍵時刻。|She is always critical of my cooking.|她老是批評我做的菜。
+crop|Rice is the main crop in this area.|稻米是這個地區的主要作物。|You can crop the photo to make it smaller.|你可以裁剪照片讓它小一點。
+crossing|Stop at the crossing and look both ways.|在路口停下來，看看兩邊。|The crossing by boat took two hours.|搭船橫渡花了兩個小時。
+crossroads|Turn left at the next crossroads.|在下一個十字路口左轉。|He is at a crossroads in his career.|他正處於職業生涯的轉捩點。
+crow|A black crow sat on the fence.|一隻黑烏鴉停在柵欄上。|The roosters crow at sunrise.|公雞在日出時啼叫。
+cruel|It is cruel to keep a dog in a small cage.|把狗關在小籠子裡很殘忍。|He made a cruel joke about her weight.|他拿她的體重開了一個殘酷的玩笑。
+crush|Crush the garlic and add it to the pan.|把大蒜壓碎，加到鍋子裡。|There was a crush of people at the gate.|大門口擠滿了人。
+cucumber|She put cucumber in the salad.|她在沙拉裡放了小黃瓜。|Slice the cucumber thinly.|把小黃瓜切成薄片。
+cultivate|Farmers cultivate rice in these fields.|農民在這些田裡種稻。|Try to cultivate a habit of reading.|試著培養閱讀的習慣。
+cultural|The city has many cultural events.|這座城市有許多文化活動。|There are cultural differences between the two countries.|這兩個國家之間有文化差異。
+cure|There is no cure for the common cold.|一般感冒沒有特效療法。|This medicine will cure your cough.|這種藥會治好你的咳嗽。
+curiosity|The child is full of curiosity.|這個孩子充滿好奇心。|I opened the box out of curiosity.|我出於好奇打開了盒子。
+curious|Cats are curious animals.|貓是好奇的動物。|I am curious about how it works.|我很好奇它是怎麼運作的。
+curiously|The children looked curiously at the stranger.|孩子們好奇地看著那個陌生人。|Curiously, nobody noticed the mistake.|奇怪的是，沒有人注意到那個錯誤。
+curly|She has long curly hair.|她有一頭長捲髮。|The puppy has a curly tail.|那隻小狗有條捲捲的尾巴。
+currency|The euro is the currency of many countries.|歐元是許多國家的貨幣。|You can change foreign currency at the airport.|你可以在機場兌換外幣。
+current|What is your current address?|你目前的地址是什麼？|The current in the river is very strong.|這條河的水流很強。
+currently|She is currently living in Tokyo.|她目前住在東京。|The museum is currently closed for repairs.|博物館目前因整修而關閉。
+curriculum|Music is part of the school curriculum.|音樂是學校課程的一部分。|The new curriculum includes computer science.|新課綱包含電腦科學。
+curtain|Please close the curtain.|請把窗簾拉上。|The curtain rose and the play began.|布幕升起，戲開演了。
+curve|There is a sharp curve in the road ahead.|前方道路有個急彎。|The river begins to curve to the left here.|河流從這裡開始向左彎。
+cushion|She sat on a soft cushion.|她坐在一個柔軟的墊子上。|Savings can cushion you against hard times.|存款可以幫你緩衝艱困時期的衝擊。
+customs|We had to go through customs at the airport.|我們在機場必須通過海關。|I enjoy learning about local customs.|我喜歡了解當地的習俗。
+CV|Please send your CV by email.|請用電子郵件寄出你的履歷。|She updated her CV before applying.|她在應徵前更新了履歷表。
+cycle|The cycle of the seasons never ends.|四季的循環永不停止。|I cycle to work every day.|我每天騎腳踏車上班。
+daisy|She picked a daisy from the grass.|她從草地上摘了一朵雛菊。|A daisy has white petals and a yellow center.|雛菊有白色花瓣和黃色花心。
+damage|The flood caused serious damage.|洪水造成了嚴重的損害。|Too much sun can damage your skin.|曬太多太陽會傷害你的皮膚。
+damaged|The box arrived badly damaged.|箱子送到時已嚴重受損。|They repaired the damaged roof.|他們修好了損壞的屋頂。
+damp|My clothes are still damp.|我的衣服還濕濕的。|The room smells of damp.|這個房間有一股濕氣的味道。
+dangerously|He was driving dangerously fast.|他開車快得很危險。|She leaned dangerously over the edge.|她危險地把身子探出邊緣。
+dare|I didn't dare to ask him.|我不敢問他。|I dare you to jump into the lake.|我賭你不敢跳進湖裡。
+darkness|The room was in complete darkness.|房間裡一片漆黑。|We reached home before darkness fell.|我們在天黑前到了家。
+dating|They have been dating for two years.|他們已經交往兩年了。|She met him through a dating app.|她是透過交友軟體認識他的。
+daze|He walked around in a daze after the news.|聽到消息後他恍恍惚惚地走來走去。|The bright lights seemed to daze the deer.|強光似乎讓那頭鹿愣住了。
+dazzle|The bright lights dazzle my eyes.|強光讓我眼花。|Her dancing will dazzle the audience.|她的舞蹈會讓觀眾驚豔。
+deadline|The deadline for the essay is Friday.|這篇文章的截止日期是星期五。|We worked all night to meet the deadline.|我們整夜工作以趕上截止期限。
+deadly|This snake has a deadly bite.|這種蛇咬人會致命。|The disease can be deadly for old people.|這種疾病對老年人可能致命。
+deaf|My grandfather is deaf in one ear.|我爺爺有一隻耳朵聽不見。|She teaches deaf children.|她教聽障兒童。
+dealer|He bought the car from a local dealer.|他向當地的經銷商買了那輛車。|She is a dealer in old books.|她是做舊書買賣的商人。
+debris|The road was covered with debris after the storm.|暴風雨過後路上滿是殘骸。|Workers cleared the debris from the street.|工人清除了街上的碎片。
+debt|He is working hard to pay off his debt.|他正努力工作還清債務。|I try to stay out of debt.|我盡量不欠債。
+decision|It was a difficult decision to make.|這是個很難做的決定。|The judge will give her decision tomorrow.|法官明天將宣布判決。
+declaration|The two countries signed a declaration of peace.|兩國簽署了和平宣言。|Fill in the customs declaration form.|請填寫海關申報單。
+declare|They will declare the winner at eight.|他們八點將宣布優勝者。|Do you have anything to declare?|你有什麼東西要申報嗎？
+decline|The number of students began to decline.|學生人數開始下降。|I had to decline the invitation.|我不得不婉拒邀請。
+decrease|Prices may decrease next month.|下個月價格可能會下降。|There was a decrease in the number of visitors.|遊客人數有所減少。
+dedicate|I dedicate this song to my mother.|我把這首歌獻給我的母親。|They dedicate their lives to helping the poor.|他們奉獻一生幫助窮人。
+deed|Helping the old woman was a good deed.|幫助那位老婦人是件善行。|He keeps the deed to the house in a safe.|他把房屋的權狀放在保險箱裡。
+defeat|Our team suffered a heavy defeat.|我們隊遭到慘敗。|They hope to defeat the champions.|他們希望擊敗冠軍隊。
+defend|He learned karate to defend himself.|他學空手道來保護自己。|A lawyer will defend her in court.|一位律師將在法庭上為她辯護。
+defender|The defender kicked the ball away.|那名後衛把球踢開了。|She is a strong defender of human rights.|她是人權的堅定捍衛者。
+defense|The team has a strong defense.|這支隊伍的防守很強。|He spoke in defense of his friend.|他為朋友辯護。
+deficiency|A vitamin deficiency can make you tired.|缺乏維他命會讓你疲倦。|The report pointed out a deficiency in the plan.|報告指出了這項計畫的一個缺陷。
+define|How do you define success?|你如何定義成功？|The rules clearly define what we can do.|規定明確界定了我們可以做什麼。
+definite|We need a definite answer by Monday.|我們星期一前需要一個明確的答覆。|There has been a definite improvement.|已經有了明顯的進步。
+definite article|The is the definite article in English.|the 是英文的定冠詞。|Use the definite article before this noun.|在這個名詞前使用定冠詞。
+definitely|I will definitely come to your party.|我一定會去你的派對。|That was definitely the best meal of the trip.|那絕對是這趟旅程中最棒的一餐。
+definition|Look up the definition in a dictionary.|在字典裡查它的定義。|The picture on this TV has great definition.|這台電視的畫面清晰度很高。
+delete|I had to delete some photos from my phone.|我不得不刪掉手機裡的一些照片。|Please delete my name from the list.|請把我的名字從名單上刪除。
+delicate|Be careful with that delicate glass.|小心那個易碎的玻璃杯。|This is a delicate matter.|這是個微妙的問題。
+delight|The children laughed with delight.|孩子們高興地笑了。|The show will delight young and old.|這場表演老少都會喜歡。
+delighted|I am delighted to meet you.|很高興認識你。|She was delighted with her present.|她對收到的禮物非常開心。
+delightful|We spent a delightful evening together.|我們一起度過了愉快的夜晚。|What a delightful little garden!|多麼可愛的小花園啊！
+deliver|They deliver pizza to your door.|他們把披薩外送到府。|She will deliver a speech tomorrow.|她明天將發表演說。
+delivery|Delivery is free for large orders.|大量訂購免運費。|We expect delivery within three days.|我們預計三天內到貨。
+demand|There is a great demand for nurses.|護理人員的需求很大。|I demand to see the manager.|我要求見經理。
+democracy|The country became a democracy in 1990.|這個國家在一九九〇年成為民主國家。|Free speech is important in a democracy.|言論自由在民主制度中很重要。
+democratic|They held a democratic election.|他們舉行了民主選舉。|The club is run in a democratic way.|這個社團以民主的方式運作。
+demonstrate|Let me demonstrate how the machine works.|讓我示範這台機器怎麼運作。|The results demonstrate that the plan works.|結果證明這個計畫行得通。
+demonstration|The chef gave a cooking demonstration.|主廚做了一場烹飪示範。|Thousands joined the demonstration in the square.|數千人參加了廣場上的示威。
+deny|He did not deny that he was late.|他沒有否認自己遲到。|You cannot deny a child the right to learn.|你不能剝奪孩子學習的權利。
+depart|The train will depart from platform two.|火車將從第二月台出發。|We depart for Paris early tomorrow.|我們明天一早出發前往巴黎。
+department|She works in the sales department.|她在業務部門工作。|He teaches in the history department.|他在歷史系任教。
+departure|Our departure was delayed by an hour.|我們的出發時間延後了一小時。|Check the departure board for your gate.|請查看出境看板找你的登機門。
+dependent|The country is dependent on tourism.|這個國家仰賴觀光業。|He has a wife and two dependent children.|他有妻子和兩個要扶養的孩子。
+deposit|We paid a deposit on the apartment.|我們付了公寓的押金。|I need to deposit this check at the bank.|我需要把這張支票存入銀行。
+depressed|She felt depressed after losing her job.|失業後她感到很沮喪。|He has been depressed for months.|他已經憂鬱了好幾個月。
+depressing|The news was very depressing.|這則消息令人非常沮喪。|Rainy days can be depressing.|下雨天可能讓人心情低落。
+depression|He suffered from depression after the divorce.|離婚後他罹患了憂鬱症。|Many people lost their jobs in the depression.|許多人在經濟蕭條時期失業。
+deprive|No one should deprive a child of love.|沒有人應該剝奪孩子得到的愛。|Late nights deprive you of sleep.|熬夜會讓你睡眠不足。
+depth|What is the depth of the pool?|這個泳池有多深？|We studied the topic in depth.|我們深入研究了這個主題。
+derive|Many English words derive from Latin.|許多英文單字源自拉丁文。|I derive great joy from my garden.|我從我的花園裡得到很大的樂趣。
+deserve|You deserve a rest after all that work.|做了那麼多工作，你應該休息一下。|They deserve to win the prize.|他們理應得獎。
+designer|She is a fashion designer in Paris.|她是巴黎的時裝設計師。|The designer showed us three ideas.|設計師給我們看了三個構想。
+desire|He has a strong desire to succeed.|他有強烈的成功渴望。|We all desire peace.|我們都渴望和平。
+despair|She cried in despair.|她絕望地哭了。|Don't despair; things will get better.|別絕望，事情會好轉的。
+desperate|He was desperate for a drink of water.|他非常渴望喝口水。|They made a desperate attempt to escape.|他們孤注一擲試圖逃跑。
+despite|We went out despite the rain.|儘管下雨，我們還是出門了。|Despite his age, he still runs every day.|儘管年紀大了，他仍然每天跑步。
+destination|We reached our destination before dark.|我們在天黑前抵達目的地。|The island is a popular holiday destination.|這座島是熱門的度假勝地。
+destruction|The fire caused great destruction.|大火造成了嚴重的破壞。|We must stop the destruction of the forest.|我們必須阻止森林遭到破壞。
+destructive|It was the most destructive storm in years.|那是多年來破壞力最強的暴風雨。|Puppies can be very destructive.|小狗有時候很會搞破壞。
+detective|The detective found a clue in the garden.|偵探在花園裡找到了一條線索。|I like reading detective stories.|我喜歡看偵探小說。
+determination|She has the determination to succeed.|她有成功的決心。|He finished the race through sheer determination.|他全憑決心跑完了比賽。
+determine|We need to determine the cause of the fire.|我們需要查明起火原因。|Your grades will determine which class you join.|你的成績將決定你加入哪一班。
+devastate|A big storm could devastate the village.|一場大風暴可能會摧毀這個村莊。|The news will devastate her parents.|這個消息會讓她的父母悲痛欲絕。
+devastating|The flood had a devastating effect on the town.|洪水對這個城鎮造成了毀滅性的影響。|It was devastating news for the family.|這對那家人來說是晴天霹靂的消息。
+development|The city is growing fast with new development.|這座城市隨著新的開發快速成長。|Is there any new development in the case?|這個案子有什麼新進展嗎？
