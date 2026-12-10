@@ -1,0 +1,180 @@
+exterior|The exterior of the house needs paint.|房子的外部需要油漆。|An exterior light came on at dusk.|黃昏時一盞外部的燈亮了。
+cloak|The wizard wore a long black cloak.|巫師穿著一件黑色長斗篷。|Fog cloaked the whole valley.|霧遮蓋了整座山谷。
+timid|The timid child hid behind her mother.|那個膽小的孩子躲在媽媽身後。|He gave a timid knock on the door.|他羞怯地敲了敲門。
+reluctantly|He reluctantly agreed to come along.|他勉強地同意一起來。|She reluctantly handed over the keys.|她不情願地交出了鑰匙。
+concur|Most experts concur with this view.|大多數專家同意這個看法。|The two judges concurred on the verdict.|兩位法官對判決意見一致。
+avid|She is an avid reader of history.|她是熱衷的歷史讀者。|He is avid for news from home.|他渴望得到家鄉的消息。
+marvel|We marveled at the size of the cave.|我們對洞穴的巨大驚嘆不已。|The bridge is a marvel of engineering.|這座橋是工程上的奇蹟。
+enviable|She has an enviable record of success.|她有令人羨慕的成功紀錄。|He is in the enviable position of having two offers.|他處於令人羨慕的位置，手上有兩個機會。
+organizational|She has strong organizational skills.|她有很強的組織能力。|The firm made some organizational changes.|公司做了一些機構上的調整。
+psychiatrist|He sees a psychiatrist every month.|他每個月看一次精神科醫師。|The psychiatrist listened without a word.|精神科醫師一語不發地聽著。
+psychiatric|She works in a psychiatric hospital.|她在一家精神科的醫院工作。|He needs psychiatric care.|他需要精神科的照護。
+clinical|The drug is in clinical trials.|這種藥正在進行臨床的試驗。|She has ten years of clinical experience.|她有十年的臨床經驗。
+corps|He joined the medical corps.|他加入了醫療部隊。|The press corps waited outside.|記者團體在外面等候。
+forensic|Forensic experts examined the scene.|鑑識專家檢查了現場。|The forensic report took a week.|法醫的報告花了一個星期。
+juvenile|Juvenile crime has fallen this year.|今年青少年的犯罪率下降了。|The judge sent the juvenile home.|法官讓那名少年回家。
+jurisdiction|The case is outside our jurisdiction.|這個案子不在我們的管轄權之內。|The court has jurisdiction over the island.|法院對這座島有管轄權。
+accustomed|I am accustomed to getting up early.|我習慣早起。|She took her accustomed seat by the window.|她坐在窗邊習慣的座位上。
+trauma|He suffered a head trauma in the crash.|他在車禍中頭部受到外傷。|She never spoke of her childhood trauma.|她從不談她童年的創傷。
+traumatic|The divorce was traumatic for the kids.|離婚對孩子們來說是創傷的經歷。|He survived a traumatic accident.|他從一場令人痛苦的意外中活了下來。
+constraint|We work under a tight budget constraint.|我們在緊縮的預算限制下工作。|Time is the main constraint on the project.|時間是這個專案主要的約束。
+revealing|The interview was very revealing.|那場訪談揭露了很多真相。|She wore a revealing dress.|她穿了一件暴露的洋裝。
+eccentric|My uncle is a bit eccentric.|我叔叔有點古怪。|The old eccentric kept forty cats.|那個老怪人養了四十隻貓。
+sanctity|They believe in the sanctity of life.|他們相信生命的神聖。|The law protects the sanctity of the home.|法律保護住家的尊嚴。
+conform|The building must conform to safety rules.|這棟建築必須符合安全規定。|He refused to conform to their ways.|他拒絕遵從他們的做法。
+norms|Social norms change over time.|社會規範會隨時間改變。|His behavior broke all the norms.|他的行為打破了所有常態。
+quirk|Everyone has a quirk or two.|每個人都有一兩個怪癖。|By a quirk of fate, they met again.|因為命運的奇特之處，他們又相遇了。
+oddity|The two-headed coin is an oddity.|那枚雙頭硬幣是件怪事。|He was seen as an oddity in the village.|他在村裡被當成怪人。
+compel|The law compels drivers to wear seat belts.|法律強制駕駛繫安全帶。|Hunger compelled him to steal.|飢餓迫使他偷竊。
+compulsion|He felt a compulsion to check the lock.|他有一股難以抗拒的衝動要檢查門鎖。|She signed the paper under compulsion.|她是在強迫下簽了那份文件。
+assertion|His assertion was not backed by facts.|他的主張沒有事實支持。|I doubt her assertion that it is safe.|我懷疑她說這很安全的斷言。
+individuality|Her clothes express her individuality.|她的衣著表現了她的個性。|The school values each child's individuality.|這所學校重視每個孩子的個體特質。
+psyche|War leaves scars on the human psyche.|戰爭在人的心靈留下傷痕。|The loss hurt the nation's psyche.|這場敗仗傷了全國的精神。
+conformity|The school demands conformity in dress.|學校要求服裝一致。|He acted in conformity with the rules.|他遵從規定行事。
+unconventional|She has an unconventional way of teaching.|她有一套非傳統的教學方式。|They live an unconventional life on a boat.|他們在船上過著不拘一格的生活。
+congregate|Students congregate in the hall at noon.|學生中午聚集在大廳。|Birds congregate near the lake in winter.|鳥類冬天在湖邊集合。
+resent|She resents being treated like a child.|她怨恨被當成小孩對待。|He resented his brother's success.|他憎恨哥哥的成功。
+self-conscious|He felt self-conscious in his new suit.|他穿著新西裝覺得很難為情。|She is self-conscious about her accent.|她過度在意自己的口音。
+wary|Be wary of strangers online.|對網路上的陌生人要提防。|The cat gave me a wary look.|那隻貓謹慎地看了我一眼。
+stoke|He stoked the fire with more wood.|他往火裡添加了更多木柴。|The rumor stoked fears of a crash.|這個謠言激起了對崩盤的恐懼。
+dynamically|The page updates dynamically.|這個頁面會動態地更新。|She spoke dynamically to the crowd.|她有活力地對群眾演講。
+hostess|The hostess greeted us at the door.|女主人在門口迎接我們。|A hostess led us to our table.|一位女服務員帶我們到座位。
+perpetuate|Such films perpetuate old myths.|這類電影使舊迷思持續下去。|The statue will perpetuate his memory.|這座雕像將使他的事蹟永存。
+naturalness|I like the naturalness of her acting.|我喜歡她演技的自然。|He spoke with ease and naturalness.|他說話輕鬆又不做作。
+exhibitionist|He is a bit of an exhibitionist on stage.|他在舞台上有點愛出風頭。|The exhibitionist loved every camera.|那個愛出風頭的人喜歡每一台攝影機。
+isolate|Doctors isolated the sick patient.|醫生隔離了那位生病的病人。|Scientists isolated the virus in a lab.|科學家在實驗室分離出了病毒。
+isolated|They live in an isolated village.|他們住在一個偏遠的村莊。|She felt isolated in the new city.|她在新城市感到孤立。
+refreshingly|The film is refreshingly honest.|這部電影坦率得令人耳目一新。|The air was refreshingly cool.|空氣清爽地涼。
+effortless|She made the dance look effortless.|她讓那支舞看起來毫不費力。|He won with an effortless swing.|他輕鬆的一揮就贏了。
+vegetation|The hill is covered in thick vegetation.|山丘上覆蓋著茂密的植被。|Little vegetation grows in the desert.|沙漠裡很少有植物生長。
+respite|The rain gave us a respite from the heat.|這場雨讓我們暫時從炎熱中得到緩解。|She worked all day without respite.|她工作了一整天，沒有暫時的休息。
+suffice|A short note will suffice.|一張簡短的字條就足夠了。|Two cups of rice should suffice for four.|兩杯米應該能滿足四個人的需要。
+purity|The lab tested the purity of the water.|實驗室檢測了水的純度。|The snow had a perfect purity.|那片雪有著完美的純淨。
+gruelling|It was a gruelling ten-hour climb.|那是一趟極累人的十小時攀登。|The team faced a gruelling schedule.|隊伍面對嚴苛的賽程。
+comprise|The team comprises ten members.|這個團隊包含十名成員。|Women comprise half of the staff.|女性構成員工的一半。
+plaster|The plaster on the wall is cracked.|牆上的灰泥裂開了。|His arm was in plaster for a month.|他的手臂上了一個月的石膏。
+darkroom|He developed the film in a darkroom.|他在暗房裡沖洗底片。|The school has a small darkroom.|學校有一間小暗房。
+induct|She was inducted into the hall of fame.|她被正式引進名人堂。|The club will induct five new members.|這個社團將正式引進五名新成員。
+induction|New staff attend a two-day induction.|新員工要參加兩天的就職培訓。|The stove heats by induction.|這個爐子是靠感應加熱的。
+fossil|They found a fossil of a fish.|他們發現了一塊魚的化石。|We still burn too much fossil fuel.|我們仍然燃燒太多化石燃料。
+geological|The map shows geological features.|這張地圖顯示了地質的特徵。|It took a geological age to form.|它花了一個地質學的年代才形成。
+geologically|The island is geologically young.|這座島在地質上很年輕。|The area is geologically active.|這個地區在地質上很活躍。
+specimen|The nurse took a blood specimen.|護士採了血液樣本。|The museum has a rare butterfly specimen.|博物館有一件稀有的蝴蝶標本。
+enormously|The city has grown enormously.|這座城市極大地成長了。|I enjoyed the book enormously.|我非常喜歡這本書。
+gem|A red gem shone on her ring.|她的戒指上有一顆紅寶石在閃耀。|This café is a hidden gem.|這家咖啡店是隱藏的珍品。
+explanatory|See the explanatory notes at the back.|請看後面的說明註解。|The guide gave an explanatory talk.|導覽員做了一段解釋性的講解。
+vertical|Draw a vertical line on the page.|在頁面上畫一條垂直的線。|The cliff was almost vertical.|那座懸崖幾乎是垂直的。
+knowledgeable|She is knowledgeable about wine.|她對葡萄酒知識豐富。|We had a knowledgeable guide.|我們有一位見多識廣的導遊。
+ordinarily|Ordinarily, I walk to work.|通常我走路上班。|The room is ordinarily locked.|這個房間一般而言是鎖著的。
+formulate|The team formulated a new plan.|團隊制定了一項新計畫。|He took time to formulate his answer.|他花時間規劃他的回答。
+resin|Resin dripped from the pine tree.|松脂從松樹上滴下來。|The table is coated with clear resin.|這張桌子塗了一層透明樹脂。
+sacrifice|She made a sacrifice for her children.|她為孩子做出了犧牲。|He sacrificed his weekend to help us.|他犧牲了週末來幫我們。
+cleanly|The knife cut cleanly through the rope.|刀子乾淨俐落地割斷了繩子。|The branch broke cleanly in two.|樹枝乾淨俐落地斷成兩截。
+endorsement|The plan won the mayor's endorsement.|這項計畫獲得市長的支持。|She earns millions from one endorsement.|她靠一項代言賺進數百萬。
+stretching|Do some stretching before you run.|跑步前做一些伸展運動。|Stretching eases tight muscles.|拉伸可以舒緩緊繃的肌肉。
+continuity|There is no continuity between the two scenes.|這兩場戲之間沒有連續性。|We need continuity of care for patients.|我們需要對病人持續的照護。
+shambles|The kitchen was a shambles after the party.|派對後廚房亂七八糟。|The meeting ended in a shambles.|會議在一片混亂中結束。
+claustrophobic|The tiny room felt claustrophobic.|那個小房間令人窒息。|I get claustrophobic in elevators.|我在電梯裡會有幽閉恐懼的感覺。
+claustrophobia|She suffers from claustrophobia.|她有幽閉恐懼症。|His claustrophobia kept him out of caves.|他的幽閉恐懼症讓他不敢進洞穴。
+headstrong|She was a headstrong child.|她曾是個任性的孩子。|He is too headstrong to take advice.|他太固執了，聽不進建議。
+tact|She handled the matter with tact.|她圓滑地處理了這件事。|He has no tact at all.|他一點也不懂得體。
+tactful|It was a tactful way to say no.|那是一種得體的拒絕方式。|Try to be tactful with her.|對她盡量圓滑一點。
+tactfully|He tactfully changed the subject.|他圓滑地轉移了話題。|She tactfully ignored his mistake.|她得體地不提他的錯誤。
+blister|I have a blister on my heel.|我的腳跟起了一個水泡。|The paint blistered in the sun.|油漆在太陽下起泡了。
+sponsorship|The team lost its main sponsorship.|這支隊伍失去了主要的贊助。|She won sponsorship from a sports brand.|她獲得一個運動品牌的贊助。
+ego|Losing the game hurt his ego.|輸掉比賽傷了他的自尊心。|He has a huge ego.|他的自我非常膨脹。
+saloon|The cowboy walked into the saloon.|牛仔走進了酒館。|He drives a four-door saloon.|他開一輛四門轎車。
+beforehand|Please call me beforehand.|請事先打電話給我。|We knew the result beforehand.|我們預先就知道結果了。
+slob|He is a slob who never cleans.|他是個從不打掃的邋遢的人。|Don't be such a slob at the table.|在餐桌上別這麼邋遢。
+coverage|The plan offers full health coverage.|這個方案提供完整的健康保險範圍。|The game got live TV coverage.|這場比賽有電視現場的新聞報導。
+unplug|Unplug the iron when you finish.|用完後把熨斗的插頭拔掉。|I unplug from work on weekends.|我週末會跟工作斷開電源。
+gadget|He loves every new kitchen gadget.|他喜歡每一樣新的廚房小器具。|This gadget opens jars easily.|這個小玩意能輕鬆打開罐子。
+rediscover|She rediscovered her love of painting.|她重新發現了自己對繪畫的熱愛。|Tourists are rediscovering the old town.|遊客正在重新發現這座古城。
+subtly|The colors change subtly at sunset.|日落時顏色微妙地變化。|He subtly hinted that he wanted to leave.|他隱約地暗示他想離開。
+brainwash|The group tried to brainwash its members.|那個團體試圖對成員洗腦。|Ads brainwash us into buying more.|廣告洗腦我們去買更多東西。
+brainwashing|He was a victim of brainwashing.|他是洗腦的受害者。|The film is about political brainwashing.|這部電影是關於政治洗腦。
+implicate|The letter implicated him in the crime.|那封信牽連他涉入這樁罪行。|Sugar is implicated in many illnesses.|糖被暗示涉及許多疾病。
+malfunction|A computer malfunction delayed the flight.|電腦故障延誤了班機。|The alarm malfunctioned during the night.|警報器在夜裡發生故障。
+wayside|We stopped at a wayside inn.|我們在一家路旁的旅店停下來。|Flowers grew along the wayside.|路邊長著花。
+expire|My passport will expire next month.|我的護照下個月到期。|The offer expires on Friday.|這項優惠星期五屆滿。
+con|The email was just a con.|那封電子郵件只是一場騙局。|One con of the plan is the cost.|這個計畫的一個缺點是費用。
+damply|The fog hung damply over the fields.|霧潮濕地籠罩在田野上。|His shirt clung damply to his back.|他的襯衫潮濕地貼在背上。
+ghostly|A ghostly figure stood at the window.|一個幽靈般的身影站在窗邊。|The moon cast a ghostly light.|月亮灑下幽靈般的光。
+carrier|The carrier lost my luggage.|那家航空公司把我的行李弄丟了。|I switched to a cheaper phone carrier.|我換到一家比較便宜的電信業者。
+washtub|She scrubbed the shirts in a washtub.|她在洗衣盆裡刷洗襯衫。|The dog drank from the washtub.|那隻狗從洗衣桶裡喝水。
+apt|That was an apt remark.|那是一句恰當的評語。|She is an apt student of music.|她是個聰穎的音樂學生。
+apt to|He is apt to forget names.|他很容易忘記名字。|Old pipes are apt to leak.|舊水管有漏水的傾向。
+portable|She carries a portable charger.|她隨身帶一個可攜式的充電器。|The stove is light and portable.|這個爐子又輕又輕便。
+ornamental|The garden has an ornamental pond.|花園裡有一個觀賞的池塘。|The buttons are purely ornamental.|這些鈕扣純粹是裝飾用的。
+placid|The lake was placid at dawn.|黎明時湖面很平靜。|She has a placid nature.|她的個性溫和。
+placidly|The cows chewed placidly in the field.|牛在田野裡平靜地嚼著草。|He smiled placidly and said nothing.|他溫和地笑了笑，什麼也沒說。
+unmanageable|The crowd became unmanageable.|群眾變得難以控制。|Her workload is unmanageable.|她的工作量難以管理。
+appliance|The shop sells every kitchen appliance.|這家店賣各種廚房家電。|Unplug the appliance before cleaning it.|清潔電器用品前先拔掉插頭。
+relinquish|He refused to relinquish control.|他拒絕放棄控制權。|She relinquished her seat on the board.|她交出了董事會的席位。
+tedious|Filling in the forms was tedious.|填這些表格冗長乏味。|It was a long and tedious journey.|那是一趟漫長又單調的旅程。
+tedium|Music helps relieve the tedium.|音樂有助於緩解單調。|She hated the tedium of office work.|她討厭辦公室工作的乏味。
+exert|He exerts great influence on the board.|他對董事會施加很大的影響力。|You must exert more pressure on the brake.|你必須對煞車施加更多力量。
+extortion|He was arrested for extortion.|他因為勒索被逮捕。|The gang made money through extortion.|那個幫派靠敲詐賺錢。
+alleviate|The pills alleviate the pain.|這些藥可以減輕疼痛。|New roads may alleviate the traffic.|新的道路可能緩和交通。
+elaborate|They made elaborate plans for the wedding.|他們為婚禮做了詳盡的計畫。|Could you elaborate on that point?|你可以詳述那一點嗎？
+elaboration|The idea needs further elaboration.|這個想法需要進一步的詳細說明。|He answered without elaboration.|他沒有詳細說明就回答了。
+detest|I detest the smell of cigarette smoke.|我厭惡香菸的煙味。|They detest each other.|他們彼此痛恨。
+detestable|Lying to a friend is detestable.|對朋友說謊是可憎的。|He is a detestable bully.|他是個討厭的惡霸。
+suds|Her hands were covered in suds.|她的雙手沾滿了肥皂泡沫。|Rinse the suds off the plates.|把盤子上的肥皂泡沫沖掉。
+agreeable|We spent an agreeable evening together.|我們一起度過了愉快的夜晚。|She was agreeable to the plan.|她願意同意這個計畫。
+prowl|A fox prowled around the farm.|一隻狐狸在農場周圍潛行。|The cat is on the prowl tonight.|那隻貓今晚出來潛行。
+speculate|I cannot speculate about his reasons.|我無法推測他的理由。|He speculated in land and lost.|他投機買地而賠了錢。
+speculation|There is speculation that she will resign.|有人臆測她將辭職。|Land speculation pushed prices up.|土地投機推高了價格。
+speculative|The report is highly speculative.|這份報告非常屬於推測的性質。|He made a speculative investment.|他做了一筆投機的投資。
+peacock|The peacock spread its tail.|孔雀展開了尾巴。|A peacock walked across the lawn.|一隻孔雀走過草坪。
+disdain|She looked at him with disdain.|她輕蔑地看著他。|He disdains people who talk too much.|他鄙視話太多的人。
+reenact|They reenact the battle every year.|他們每年重演那場戰役。|Police asked him to reenact the scene.|警方要他再現當時的情景。
+torment|The noise was a torment to her.|那噪音對她是一種折磨。|Flies tormented the horses all day.|蒼蠅整天折磨著那些馬。
+extravagance|A new car is an extravagance we cannot afford.|新車是我們負擔不起的奢侈。|He is known for his extravagance.|他以揮霍聞名。
+exploitation|The report exposed the exploitation of workers.|這份報告揭露了對工人的剝削。|The exploitation of oil changed the region.|石油的開發利用改變了這個地區。
+mechanism|The lock has a simple mechanism.|這個鎖的機械裝置很簡單。|There is a mechanism for handling complaints.|有一套處理申訴的機制。
+hence|He was ill, hence his absence.|他生病了，因此缺席。|The roads were icy, hence the delay.|道路結冰，因此造成延誤。
+offspring|A cow usually has one offspring.|母牛通常只有一個後代。|Parents protect their offspring.|父母保護自己的後代。
+oblige|The law obliges us to pay tax.|法律迫使我們繳稅。|I am happy to oblige.|我很樂意幫忙。
+collaborate|The two teams collaborate on research.|這兩個團隊在研究上合作。|She collaborated with a French artist.|她和一位法國藝術家協作。
+collaborator|He is a long-time collaborator of mine.|他是我長期的合作者。|Her collaborator wrote the music.|她的合作者寫了音樂。
+collaboration|The book is a collaboration of two authors.|這本書是兩位作者的合作成果。|We work in close collaboration with schools.|我們和學校密切協作。
+collaborative|It was a collaborative effort.|那是一次合作的努力。|The class did a collaborative project.|這個班做了一個協力的專案。
+showy|She wore a showy hat.|她戴了一頂華麗的帽子。|He dislikes showy cars.|他不喜歡炫耀的車。
+wrangle|They wrangled over the bill.|他們為了帳單爭吵。|A legal wrangle delayed the sale.|一場法律爭論延誤了出售。
+premise|The argument rests on a false premise.|這個論點建立在錯誤的前提上。|The whole plan has a simple premise.|整個計畫有個簡單的前提。
+advantageous|The deal is advantageous to both sides.|這筆交易對雙方都有利。|It is advantageous to book early.|提早預訂是有利的。
+parasite|The parasite lives inside the fish.|這種寄生蟲生活在魚的體內。|He lives off others like a parasite.|他像寄生者一樣靠別人過活。
+fanciful|The child told a fanciful story.|那孩子說了一個幻想的故事。|It is a fanciful idea with no basis.|那是個沒有根據、異想天開的想法。
+poise|She answered with great poise.|她非常沉著地回答。|The dancer moved with poise.|舞者優雅地舞動。
+customary|It is customary to tip the waiter.|給服務生小費是慣例的做法。|He sat in his customary chair.|他坐在他習慣的椅子上。
+insightful|She made an insightful comment.|她提出了有洞察力的評論。|It is an insightful book on power.|這是一本對權力有洞察力的書。
+notable|The town is notable for its cheese.|這個城鎮以起司而值得注意。|There was a notable rise in sales.|銷售額有顯著的上升。
+vicious|A vicious dog guarded the gate.|一隻兇惡的狗守著大門。|It was a vicious rumor.|那是個惡毒的謠言。
+viciously|The dog barked viciously at us.|那隻狗兇狠地對我們吠叫。|He was viciously attacked in the press.|他在媒體上受到惡毒地攻擊。
+withdrawn|The boy became quiet and withdrawn.|那個男孩變得安靜又孤僻。|She is a shy, withdrawn girl.|她是個害羞內向的女孩。
+torturous|It was a torturous wait for news.|等待消息是折磨人的。|The climb was slow and torturous.|那次攀登緩慢又痛苦。
+depict|The painting depicts a storm at sea.|這幅畫描繪了海上的暴風雨。|The film depicts life in a small town.|這部電影呈現了小鎮的生活。
+depiction|The book's depiction of war is honest.|這本書對戰爭的描寫很真實。|I disliked the film's depiction of women.|我不喜歡這部電影對女性的描繪。
+upheaval|The war caused great upheaval.|戰爭造成了巨大的動盪。|Moving house is a big upheaval.|搬家是很大的劇變。
+shortlist|Her novel is on the shortlist.|她的小說在入圍名單上。|He was shortlisted for the job.|他被列入那份工作的候選名單。
+uneventful|The flight was long but uneventful.|那趟飛行很長但平淡無事。|He led a quiet, uneventful life.|他過著安靜、平淡無事的生活。
+pertinent|She asked a pertinent question.|她問了一個中肯的問題。|Please send all pertinent documents.|請寄來所有相關的文件。
+pertain to|These rules pertain to all staff.|這些規定適用於所有員工。|The files pertain to the old case.|這些檔案與那件舊案有關。
+daydream|She daydreams about living by the sea.|她做著住在海邊的白日夢。|He was lost in a daydream.|他沉浸在白日夢裡。
+protagonist|The protagonist of the novel is a nurse.|這部小說的主角是一位護理師。|The film has a female protagonist.|這部電影的主要人物是女性。
+simplicity|I love the simplicity of the design.|我喜歡這個設計的簡單。|For simplicity, we use one color.|為了簡易起見，我們只用一種顏色。
+blockbuster|The film was a summer blockbuster.|那部電影是暑期賣座大片。|Her new novel is a blockbuster.|她的新小說是轟動一時的作品。
+resonate|Her words resonate with young people.|她的話引起年輕人的共鳴。|The bell resonated through the valley.|鐘聲在山谷中共鳴。
+sequel|The sequel is better than the first film.|續集比第一部電影好看。|There was a strange sequel to the story.|這個故事有個奇怪的後續。
+irony|There was irony in his voice.|他的聲音裡帶著諷刺。|The irony is that he hates flying.|反諷的是他討厭搭飛機。
+acidic|Lemons are very acidic.|檸檬是非常酸性的。|Acidic soil suits these plants.|酸性的土壤適合這些植物。
+align|Align the text to the left.|把文字向左對齊。|The party aligned itself with the unions.|該黨和工會結盟。
+alignment|The wheels are out of alignment.|輪子沒有對齊。|Check the alignment of the text.|檢查文字的校準。
+manipulation|The vote was won by manipulation.|那次投票是靠操弄贏來的。|Price manipulation is against the law.|操縱價格是違法的。
+suitor|She turned down every suitor.|她拒絕了每一位追求者。|A rich suitor asked for her hand.|一位富有的求婚者向她求婚。
+deceit|The whole plan was built on deceit.|整個計畫建立在欺騙之上。|She was tired of his lies and deceit.|她厭倦了他的謊言和欺詐。
+alienate|His rude jokes alienate his friends.|他無禮的玩笑使朋友疏遠他。|The policy alienated many voters.|這項政策使許多選民反感。
+persuasively|She argued her case persuasively.|她有說服力地陳述了自己的理由。|He writes clearly and persuasively.|他寫得清楚又有說服力。
+confinement|He spent a year in confinement.|他被監禁了一年。|The dog hates confinement in a cage.|那隻狗討厭被關在籠子裡的限制。
+minutiae|He got lost in the minutiae of the report.|他迷失在報告的瑣碎細節裡。|She knows the minutiae of tax law.|她熟知稅法的瑣碎細節。
