@@ -1,0 +1,195 @@
+inevitably|Prices will inevitably rise.|價格必然會上漲。|The talk inevitably turned to money.|話題無可避免地轉到了錢上面。
+info|Check the website for more info.|想知道更多資訊請看網站。|She sent me the info by email.|她用電子郵件把資訊寄給我。
+distress|The firm is in financial distress.|這家公司陷入財務困境。|The news distressed her parents.|這個消息讓她的父母很苦惱。
+withhold|Employers withhold tax from wages.|雇主從薪資中扣繳稅款。|He chose to withhold his name.|他選擇不透露姓名。
+sterling|The price is quoted in sterling.|價格以英鎊報價。|She did a sterling job.|她做得非常出色。
+thrive|Small shops thrive in this area.|小店在這一帶生意興旺。|The plants thrive in warm weather.|這些植物在溫暖的天氣裡長得很好。
+autonomy|Each branch has a lot of autonomy.|每間分公司都有很大的自主權。|The region wants more autonomy.|這個地區想要更多自治權。
+incorporation|The incorporation of the firm took a week.|這家公司的設立花了一個星期。|We welcome the incorporation of your ideas into the plan.|我們樂見你的想法納入計畫。
+bondholder|Each bondholder receives interest twice a year.|每位債券持有人一年領兩次利息。|The bondholders voted on the offer.|債券持有人對這項提議進行了表決。
+unveil|The firm will unveil its new phone tomorrow.|這家公司明天將發表新手機。|The mayor unveiled a statue in the park.|市長在公園為一座雕像揭幕。
+computation|The computation took only a second.|這項運算只花了一秒。|Check your computation of the tax.|檢查一下你稅額的計算。
+diplomatic|The two countries have diplomatic ties.|這兩個國家有外交關係。|She gave a diplomatic answer.|她給了一個圓滑的回答。
+optimization|The team worked on the optimization of the website.|團隊致力於網站的最佳化。|Route optimization saves fuel.|路線最佳化能節省燃料。
+spectrum|The party draws voters from across the political spectrum.|這個政黨吸引了各種政治立場的選民。|Red is at one end of the spectrum.|紅色在光譜的一端。
+tuple|The function returns a tuple of two numbers.|這個函式回傳由兩個數字組成的元組。|Each tuple holds a name and an age.|每個元組存有一個名字和一個年齡。
+magnitude|We did not realize the magnitude of the problem.|我們沒有意識到問題的嚴重程度。|The quake had a magnitude of six.|這場地震的規模是六。
+validity|Experts doubt the validity of the survey.|專家懷疑這項調查的有效性。|Check the validity of your passport.|檢查一下你護照的有效期。
+intervene|The teacher had to intervene in the fight.|老師不得不介入這場打架。|The state refused to intervene in the strike.|政府拒絕介入這場罷工。
+halt|Work was halted by the storm.|工程因暴風雨而暫停。|The bus came to a sudden halt.|公車突然停了下來。
+whereby|They signed a deal whereby both sides share the costs.|他們簽了一份協議，雙方依此分攤成本。|We need a system whereby staff can report problems.|我們需要一套讓員工可以回報問題的制度。
+median|The median age of the staff is thirty.|員工年齡的中位數是三十歲。|The median price of a house rose again.|房價的中位數又上漲了。
+commissioner|The police commissioner spoke to reporters.|警察署長對記者發言。|She was named trade commissioner.|她被任命為貿易專員。
+protocol|The two sides signed a trade protocol.|雙方簽署了一份貿易議定書。|Follow the safety protocol at all times.|隨時遵守安全規程。
+constrain|A small budget constrains our choices.|預算很少，限制了我們的選擇。|The rules constrain what banks can do.|這些規定約束了銀行能做的事。
+liquidation|The company went into liquidation.|這家公司進入了清算程序。|The liquidation of assets raised little cash.|資產變現沒有籌到多少現金。
+impairment|The firm reported an impairment of its assets.|這家公司認列了資產減損。|He has a hearing impairment.|他有聽力障礙。
+migrant|Many migrants work on the farms.|許多移工在農場工作。|Migrant birds arrive in spring.|候鳥在春天到來。
+macroeconomics|She teaches macroeconomics at the university.|她在大學教總體經濟學。|Macroeconomics looks at the economy as a whole.|總體經濟學把經濟當成一個整體來看。
+accrual|The accrual of interest starts today.|利息從今天開始累計。|The firm uses accrual accounting.|這家公司採用權責發生制會計。
+explicitly|The contract explicitly forbids it.|合約明確禁止這麼做。|She explicitly asked for a refund.|她明白地要求退款。
+payback|The payback on the machine took two years.|這台機器花了兩年才回本。|He wanted payback for the insult.|他想為那次侮辱討回公道。
+semi|A semi was parked outside the factory.|一輛半拖車停在工廠外面。|The semi carried fruit across the country.|那輛半拖車載著水果橫越全國。
+feasible|The plan is not feasible.|這個計畫不可行。|Is it feasible to finish by May?|五月前完成可行嗎？
+tier|The stadium has three tiers of seats.|這座體育場有三層座位。|The top tier of members pays more.|最高等級的會員要付更多錢。
+transparency|Voters want more transparency.|選民想要更高的透明度。|The firm is praised for its transparency.|這家公司因公開透明而受到稱讚。
+levy|The city introduced a levy on plastic bags.|市政府開徵了塑膠袋稅。|The state levies a tax on fuel.|政府對燃料徵稅。
+reliance|Our reliance on oil is too great.|我們對石油的依賴太深了。|The firm reduced its reliance on one client.|這家公司降低了對單一客戶的依賴。
+covenant|The loan includes a strict covenant.|這筆貸款包含一項嚴格的契約條款。|The firm broke a covenant with its lender.|這家公司違反了和放款機構的約定。
+materially|The new rule will not materially affect us.|新規定不會對我們造成實質影響。|His life has not changed materially.|他的生活沒有重大改變。
+procurement|She works in procurement.|她在採購部門工作。|The procurement of parts took a month.|零件的採購花了一個月。
+clash|There was a clash between police and fans.|警察和球迷發生了衝突。|The two meetings clash on Friday.|這兩場會議在星期五撞期了。
+deter|High fines deter speeding.|高額罰款能嚇阻超速。|The rain did not deter the crowd.|下雨並沒有讓群眾卻步。
+prosecution|He faces prosecution for fraud.|他因詐欺面臨起訴。|The prosecution called three witnesses.|檢方傳喚了三名證人。
+operative|The new law becomes operative in May.|新法律五月生效。|A factory operative earns less than a manager.|工廠工人賺得比經理少。
+privatize|The government plans to privatize the airline.|政府打算把這家航空公司民營化。|Water was privatized in the 1980s.|自來水在一九八〇年代民營化了。
+doctrine|The party follows a strict doctrine.|這個政黨奉行嚴格的教條。|The court applied a legal doctrine.|法院適用了一項法律原則。
+distort|The mirror distorts your face.|這面鏡子會讓你的臉變形。|The report distorts the facts.|這份報告扭曲了事實。
+triple|Sales tripled in two years.|銷售額在兩年內增為三倍。|He ordered a triple coffee.|他點了三倍濃縮的咖啡。
+textile|The town was famous for its textiles.|這個小鎮曾以紡織品聞名。|She works in the textile industry.|她在紡織業工作。
+unity|The party called for unity.|這個政黨呼籲團結。|The team showed great unity.|這支隊伍展現了高度的團結。
+alpha|The fund failed to deliver alpha last year.|這檔基金去年沒有創造出超額報酬。|Alpha is the first letter of the Greek alphabet.|Alpha 是希臘字母的第一個。
+refine|The plant refines oil.|這座工廠煉油。|We need to refine the plan.|我們需要把計畫改得更完善。
+implicit|There was an implicit threat in his words.|他的話裡隱含著威脅。|Her silence gave implicit consent.|她的沉默等於默許。
+deflation|Deflation can hurt borrowers.|通貨緊縮可能會傷害借款人。|The country faced years of deflation.|這個國家面臨多年的通貨緊縮。
+antitrust|The merger broke antitrust laws.|這項合併違反了反托拉斯法。|An antitrust case was filed against the firm.|有人對這家公司提起了反壟斷訴訟。
+riot|A riot broke out after the match.|比賽後爆發了暴動。|Prisoners rioted over the food.|囚犯因為伙食而暴動。
+reinvest|The firm reinvests its profits.|這家公司把獲利拿去再投資。|She chose to reinvest the dividends.|她選擇把股息再投資。
+veto|The president has the power of veto.|總統有否決權。|The mayor vetoed the plan.|市長否決了這項計畫。
+ceasefire|Both sides agreed to a ceasefire.|雙方同意停火。|The ceasefire lasted only two days.|停火只維持了兩天。
+handset|The new handset has a better camera.|這款新手機的相機更好。|She picked up the handset and dialed.|她拿起話筒撥號。
+vest|The law vests this power in the court.|法律把這項權力授予法院。|He wore a wool vest.|他穿了一件羊毛背心。
+combat|The city is trying to combat crime.|這座城市正努力打擊犯罪。|He was killed in combat.|他在戰鬥中陣亡。
+parity|Women demanded pay parity with men.|女性要求和男性同工同酬。|The two currencies reached parity.|這兩種貨幣達到了平價。
+centralize|The firm plans to centralize its buying.|這家公司打算把採購集中化。|Power was centralized in the capital.|權力集中在首都。
+sovereign|It is a sovereign state.|那是一個主權國家。|The sovereign opened the new parliament.|君主為新國會揭幕。
+variability|There is great variability in the results.|結果的變異性很大。|The variability of the weather makes planning hard.|天氣的多變讓規劃很困難。
+militia|A local militia guarded the bridge.|當地的民兵守衛那座橋。|He joined the militia at eighteen.|他十八歲加入民兵。
+enact|The government enacted a new law.|政府制定了一條新法律。|The bill was enacted in 2020.|這項法案在二〇二〇年頒布。
+controller|The financial controller signed the report.|財務長在報告上簽了名。|Use the controller to move the camera.|用控制器來移動攝影機。
+pact|The two countries signed a trade pact.|兩國簽署了貿易協定。|They made a pact to keep the secret.|他們約定要保守這個祕密。
+discretion|The judge has discretion in such cases.|法官在這類案件中有裁量權。|Please handle this with discretion.|請謹慎處理這件事。
+dictate|Costs dictate our choices.|成本支配了我們的選擇。|She dictated a letter to her secretary.|她向祕書口述了一封信。
+purely|It was purely an accident.|那純粹是一場意外。|The choice is purely personal.|這個選擇完全是個人的事。
+substitution|The coach made a substitution at half-time.|教練在中場做了換人調度。|The substitution of butter with oil changes the taste.|用油代替奶油會改變味道。
+minimal|The damage was minimal.|損害極小。|The job needs minimal training.|這份工作只需要極少的訓練。
+vector|A vector has both size and direction.|向量有大小也有方向。|Mosquitoes are a vector for the disease.|蚊子是這種疾病的傳播媒介。
+endowment|The college has a large endowment.|這所學院有一大筆捐贈基金。|Oil is the country's natural endowment.|石油是這個國家的天然稟賦。
+logistics|She manages the logistics of the event.|她負責這場活動的後勤。|The firm specializes in logistics.|這家公司專門做物流。
+scarce|Water is scarce in the desert.|沙漠裡水很稀少。|Jobs were scarce after the war.|戰後工作很難找。
+restraint|The police showed great restraint.|警方表現得非常克制。|There are restraints on foreign trade.|對外貿易有一些限制。
+crunch|The firm faces a cash crunch.|這家公司面臨現金吃緊。|The computer crunches the numbers in seconds.|電腦幾秒內就把數字算完了。
+receiver|The receiver of the goods must sign.|貨物的收受人必須簽名。|A receiver was appointed to run the failed firm.|法院指派了一位破產管理人來接管這家倒閉的公司。
+lump|He paid in one lump sum.|他一次付清了一整筆錢。|Do not lump all the costs together.|不要把所有成本都混在一起算。
+momentum|The campaign is gaining momentum.|這場活動的氣勢越來越強。|The ball lost momentum and stopped.|球失去動能，停了下來。
+aversion|He has an aversion to risk.|他很不喜歡冒險。|She has an aversion to spiders.|她很厭惡蜘蛛。
+yuan|The price is listed in yuan.|價格以人民幣標示。|The yuan rose against the dollar.|人民幣兌美元升值了。
+namely|Two students, namely Amy and Ben, won prizes.|有兩個學生得獎，也就是艾咪和班。|We have one problem, namely money.|我們有一個問題，那就是錢。
+gauge|It is hard to gauge his mood.|很難判斷他的心情。|The fuel gauge shows empty.|油表顯示沒油了。
+skeptical|I am skeptical about the plan.|我對這個計畫抱持懷疑。|Investors remain skeptical.|投資人仍然心存懷疑。
+negligence|The accident was caused by negligence.|這起意外是疏忽造成的。|The doctor was accused of negligence.|這位醫生被控有過失。
+determinant|Price is a key determinant of demand.|價格是需求的關鍵決定因素。|Diet is one determinant of health.|飲食是健康的決定因素之一。
+redeem|You can redeem the coupon online.|你可以在網路上兌換這張優惠券。|He redeemed the loan in five years.|他五年內還清了這筆貸款。
+tribunal|The case went before a tribunal.|這個案子送交仲裁庭審理。|The tribunal ruled in her favor.|法庭做出了對她有利的裁決。
+uranium|The mine produces uranium.|這座礦場出產鈾。|Uranium is used as fuel in nuclear plants.|鈾在核電廠被用作燃料。
+deductible|These costs are tax deductible.|這些費用可以抵稅。|My insurance has a high deductible.|我的保險自付額很高。
+conceptual|The plan is still at a conceptual stage.|這個計畫還在概念階段。|He drew a conceptual model.|他畫了一個概念模型。
+null|The field is null if no value is entered.|如果沒有輸入值，這個欄位就是空值。|The vote was declared null.|這次投票被宣告無效。
+forge|The two firms forged a partnership.|這兩家公司建立了合作關係。|Someone forged his signature.|有人偽造了他的簽名。
+rig|He works on an oil rig.|他在鑽油平台上工作。|They tried to rig the election.|他們試圖操縱選舉。
+accountable|Managers are accountable for results.|經理要為結果負責。|The police must be accountable to the public.|警方必須對大眾負責。
+predetermine|Genes do not predetermine everything.|基因並不會預先決定一切。|The winner was predetermined.|贏家是事先內定好的。
+analytical|She has an analytical mind.|她有善於分析的頭腦。|The job needs strong analytical skills.|這份工作需要很強的分析能力。
+congressional|A congressional committee will study the bill.|國會的一個委員會將研究這項法案。|He won a congressional seat.|他贏得了一個國會席次。
+lure|Low prices lure shoppers.|低價吸引購物者。|Few can resist the lure of easy money.|很少人能抗拒輕鬆賺錢的誘惑。
+populist|He ran a populist campaign.|他打了一場民粹式的選戰。|The populist won by a wide margin.|那位民粹主義者以大幅差距獲勝。
+contemplate|She is contemplating a career change.|她正在考慮轉換跑道。|He sat and contemplated the view.|他坐著靜靜欣賞風景。
+raid|Police carried out a raid on the house.|警方對這棟房子進行了突擊搜查。|Soldiers raided the village at night.|士兵在夜裡突襲了村子。
+diplomacy|The crisis was solved by diplomacy.|這場危機靠外交解決了。|Handling staff needs diplomacy.|管理員工需要交際手腕。
+liquidate|The firm had to liquidate its assets.|這家公司不得不把資產變現。|He liquidated his debts within a year.|他在一年內清償了債務。
+debenture|The firm issued a debenture to raise cash.|這家公司發行了公司債來籌錢。|Debenture holders are paid before shareholders.|債券持有人比股東優先受償。
+outperform|The fund outperformed the market.|這檔基金的表現優於大盤。|Girls often outperform boys in reading.|女生在閱讀方面常常表現得比男生好。
+optimize|We need to optimize the website for phones.|我們需要針對手機把網站最佳化。|The app optimizes your route.|這個應用程式會把你的路線最佳化。
+reactor|The reactor was shut down for repairs.|反應爐為了維修而停機。|The plant has two nuclear reactors.|這座電廠有兩座核反應爐。
+entail|The job entails a lot of travel.|這份工作需要常常出差。|What does the plan entail?|這個計畫牽涉到什麼？
+attributable|The delay is attributable to bad weather.|這次延誤可歸因於天氣惡劣。|Most of the profit is attributable to one product.|大部分的獲利來自單一產品。
+carmaker|The carmaker recalled a million cars.|這家汽車製造商召回了一百萬輛車。|A German carmaker built a plant here.|一家德國汽車製造商在這裡蓋了工廠。
+discretionary|The bonus is discretionary.|這筆獎金由公司自行決定是否發放。|People cut discretionary spending in hard times.|人們在不景氣時會減少非必要的支出。
+directive|The office issued a new directive.|辦公室發布了一項新指令。|We follow the EU directive on waste.|我們遵守歐盟關於廢棄物的指令。
+viable|The plan is not viable without funding.|沒有資金，這個計畫就不可行。|Is the shop still a viable business?|這家店還撐得下去嗎？
+subprime|The crisis began with subprime loans.|這場危機始於次級貸款。|Subprime borrowers pay higher rates.|次級借款人要付較高的利率。
+consortium|A consortium of banks funded the project.|一個銀行聯盟出資支持這項計畫。|The consortium won the contract.|這個財團贏得了合約。
+historically|Historically, the town was a port.|歷史上這個城鎮是一座港口。|Rates are at historically low levels.|利率處於歷史低點。
+amortize|The firm amortizes the cost over ten years.|這家公司把成本分十年攤銷。|The loan is amortized in monthly payments.|這筆貸款以按月付款的方式分期償還。
+loser|He is a bad loser.|他輸不起。|The biggest losers were small investors.|虧最多的是小額投資人。
+subjective|Taste in music is subjective.|對音樂的喜好是主觀的。|That is a subjective opinion.|那是主觀的意見。
+mainland|The ferry sails to the mainland.|渡輪開往大陸。|The island is ten miles from the mainland.|這座島離大陸十英里。
+counterparty|The bank checks each counterparty before a trade.|銀行在交易前會查核每個交易對手。|The counterparty failed to pay.|交易對手沒有付款。
+consistency|The team lacks consistency.|這支隊伍缺乏穩定性。|Check the report for consistency.|檢查一下這份報告前後是否一致。
+unprecedented|The storm caused unprecedented damage.|這場暴風雨造成了史無前例的損害。|Sales reached an unprecedented level.|銷售額達到了前所未有的水準。
+harsh|The winter was long and harsh.|那個冬天漫長又嚴酷。|The critics were harsh.|評論家很嚴苛。
+contend|She contends that the law is unfair.|她主張這條法律不公平。|Three teams are contending for the title.|三支隊伍在爭奪冠軍。
+covariance|We calculated the covariance of the two stocks.|我們計算了這兩檔股票的共變異數。|A positive covariance means they move together.|共變異數為正表示它們一起變動。
+jointly|The two firms jointly own the plant.|這兩家公司共同擁有這座工廠。|The prize was awarded jointly to two writers.|這個獎由兩位作家共同獲得。
+prospectus|Read the prospectus before you invest.|投資前請先閱讀公開說明書。|The school sent me its prospectus.|學校寄了簡章給我。
+socialist|The socialist party won the election.|社會主義政黨贏得了選舉。|He has been a socialist all his life.|他一輩子都是社會主義者。
+cyclical|The steel industry is cyclical.|鋼鐵業有景氣循環。|There is a cyclical pattern in sales.|銷售額有週期性的模式。
+cartel|The oil cartel cut production.|這個石油卡特爾減產了。|The firms were fined for forming a cartel.|這些公司因組成聯合壟斷組織而被罰款。
+rationale|What is the rationale for the change?|這項改變的理由是什麼？|She explained the rationale behind the plan.|她解釋了這個計畫背後的道理。
+processor|The laptop has a fast processor.|這台筆電的處理器很快。|A food processor chops the nuts.|食物調理機把堅果切碎。
+delegation|A delegation from China visited the plant.|一個來自中國的代表團參觀了工廠。|Good managers practice delegation.|好的經理懂得授權。
+arguably|He is arguably the best player in the world.|他可說是全世界最好的球員。|This is arguably her finest book.|這可以說是她最好的一本書。
+ordinate|Read the value on the ordinate.|讀出縱坐標上的數值。|The ordinate shows the price.|縱坐標顯示的是價格。
+casualty|There were no casualties in the fire.|這場火災沒有造成傷亡。|Small shops were the first casualty of the crisis.|小店是這場危機的第一個受害者。
+distinctive|The bird has a distinctive call.|這種鳥的叫聲很獨特。|She has a distinctive style.|她有獨特的風格。
+inflationary|The pay rise may have an inflationary effect.|加薪可能帶來通貨膨脹的效果。|Inflationary pressure is building.|通膨壓力正在累積。
+tort|Negligence is a common tort.|過失是常見的侵權行為。|She studied tort law.|她讀了侵權行為法。
+constituency|He represents a rural constituency.|他代表一個鄉村選區。|Young voters are a key constituency.|年輕選民是關鍵的支持群體。
+liberalization|Trade liberalization opened new markets.|貿易自由化打開了新市場。|The liberalization of the economy began in 1991.|經濟的自由化始於一九九一年。
+buyout|The managers planned a buyout of the firm.|經理們計畫收購這家公司。|She accepted a buyout and left.|她接受了買斷方案，然後離開。
+competitiveness|High costs hurt our competitiveness.|高成本損害了我們的競爭力。|The plan aims to raise competitiveness.|這項計畫的目標是提高競爭力。
+justification|There is no justification for the delay.|這次延誤沒有正當理由。|He gave no justification for his decision.|他沒有為自己的決定提出任何辯解。
+outright|She won the game outright.|她徹底贏了這場比賽。|It was an outright lie.|那是徹頭徹尾的謊言。
+stance|The party took a tough stance on crime.|這個政黨對犯罪採取強硬立場。|He changed his stance on the issue.|他改變了對這個議題的態度。
+fringe|They live on the fringe of the city.|他們住在城市的邊緣。|The job comes with fringe benefits.|這份工作附有額外福利。
+enlargement|We ordered an enlargement of the photo.|我們訂了這張照片的放大版。|The enlargement of the airport will take years.|機場的擴建要花好幾年。
+hub|The city is a transport hub.|這座城市是交通樞紐。|The kitchen is the hub of the house.|廚房是這個家的中心。
+lesser|He agreed to a lesser role.|他同意擔任較次要的角色。|She was charged with a lesser crime.|她被控犯了較輕的罪。
+protester|Protesters gathered outside the court.|抗議者聚集在法院外面。|A protester held up a sign.|一名抗議者舉起了標語。
+haul|The thieves got away with a big haul.|小偷帶著大批贓物逃走了。|Trucks haul coal to the port.|卡車把煤拖運到港口。
+maximization|The firm focuses on profit maximization.|這家公司專注於利潤最大化。|The maximization of output needs better machines.|產量的最大化需要更好的機器。
+bureaucrat|A bureaucrat rejected our form.|一名官員退回了我們的表格。|He is a career bureaucrat.|他是職業官僚。
+competency|The test measures language competency.|這項測驗衡量語言能力。|Leadership is a core competency for managers.|領導力是經理的核心職能。
+dissolution|The dissolution of the firm took a year.|這家公司的解散花了一年。|They announced the dissolution of the union.|他們宣布工會解散。
+coordination|The project needs better coordination.|這個專案需要更好的協調。|Dancing takes good coordination.|跳舞需要良好的協調性。
+drift|The boat drifted out to sea.|小船漂向大海。|There is a drift toward online shopping.|有轉向網路購物的趨勢。
+interference|We want no interference from the state.|我們不希望政府干預。|There is interference on the radio.|收音機有干擾。
+indifference|He showed indifference to their pain.|他對他們的痛苦表現得漠不關心。|Her indifference hurt him.|她的冷漠傷了他。
+convergence|There is a convergence of prices across Europe.|歐洲各地的價格有趨同的現象。|The town sits at the convergence of two rivers.|這個城鎮位在兩條河的匯合處。
+reorganization|The reorganization cost fifty jobs.|這次改組裁掉了五十個職位。|The firm announced a major reorganization.|這家公司宣布了大規模重組。
+mitigate|Trees mitigate the effects of heat.|樹木能減輕高溫的影響。|We took steps to mitigate the risk.|我們採取了措施來降低風險。
+static|Prices have stayed static this year.|今年價格一直持平。|There was static on the phone line.|電話線上有雜訊。
+deregulation|Deregulation led to lower fares.|解除管制讓票價降低了。|The deregulation of banks began in the 1980s.|銀行的鬆綁始於一九八〇年代。
+macro|Look at the macro picture first.|先看宏觀的全貌。|She wrote a macro to sort the data.|她寫了一個巨集來排序資料。
+insurgent|Insurgent forces took the town.|叛亂部隊佔領了這個城鎮。|An insurgent was captured near the border.|一名叛亂者在邊境附近被俘。
+relevance|I do not see the relevance of the question.|我看不出這個問題有什麼關聯。|The book has lost its relevance.|這本書已經失去了時代意義。
+setup|The setup of the software is simple.|這套軟體的設定很簡單。|I like the setup of your office.|我喜歡你辦公室的配置。
+tranche|The loan will be paid in three tranches.|這筆貸款將分三期撥付。|The first tranche of shares sold quickly.|第一批股份很快就賣完了。
+policymaker|Policymakers met to discuss inflation.|政策制定者開會討論通貨膨脹。|Each policymaker has one vote.|每位政策制定者有一票。
+baseline|We need a baseline for comparison.|我們需要一個比較的基準。|The ball landed on the baseline.|球落在底線上。
+template|Use this template for your report.|用這個範本寫你的報告。|The letter follows a standard template.|這封信採用標準的模板。
+instability|Political instability scared investors.|政治不穩定嚇跑了投資人。|The region suffers from economic instability.|這個地區飽受經濟不穩定之苦。
+peso|The meal cost fifty pesos.|這頓飯花了五十披索。|The peso fell against the dollar.|披索兌美元貶值了。
+denominate|Most oil contracts are denominated in dollars.|大多數的石油合約以美元計價。|Banks denominate these loans in yen.|銀行以日圓計價這些貸款。
+shortfall|There is a shortfall in the budget.|預算有缺口。|We must cover the shortfall in sales.|我們必須補上銷售的不足額。
+stochastic|The model includes a stochastic term.|這個模型包含一個隨機項。|Stock prices follow a stochastic process.|股價遵循隨機過程。
+kidnap|The gang planned to kidnap a banker.|這個幫派計畫綁架一位銀行家。|Police stopped an attempt to kidnap the child.|警方阻止了一起綁架這個孩子的企圖。
+dual|The room has a dual purpose.|這個房間有雙重用途。|She holds dual citizenship.|她擁有雙重國籍。
+internally|The job was advertised internally.|這個職缺只在內部公告。|The matter was handled internally.|這件事在內部處理了。
+erode|The sea erodes the cliffs.|海水侵蝕懸崖。|Inflation eroded our savings.|通貨膨脹讓我們的積蓄縮水。
+refinance|They decided to refinance their home loan.|他們決定把房貸重新貸款。|The firm refinanced its debt at a lower rate.|這家公司以較低的利率為債務再融資。
+tribal|Tribal leaders met the minister.|部落領袖會見了部長。|The area has a history of tribal conflict.|這個地區有族群衝突的歷史。
+empower|The program empowers women to start businesses.|這項計畫讓女性有能力創業。|The law empowers the police to search cars.|法律授權警察搜查車輛。
+oversight|The board has oversight of the budget.|董事會負責監督預算。|The error was a simple oversight.|這個錯誤只是單純的疏忽。
+dominance|The firm lost its dominance in the market.|這家公司失去了在市場上的支配地位。|The team showed its dominance early in the game.|這支隊伍在比賽初期就展現了優勢。
+segmentation|Market segmentation helps us target buyers.|市場區隔幫助我們鎖定買家。|The segmentation of the data took an hour.|資料的分割花了一個小時。
