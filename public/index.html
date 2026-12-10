@@ -519,7 +519,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 滑過變色只給有滑鼠的裝置：手機點完後 hover 會黏在最後點的位置 */
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
 .choice:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
-/* 鍵盤作答（↑↓ 選好、按 → 或 Enter）：選的那個選項右邊出現一個印章（直接出現，沒有動畫；使用者同一天看過預覽把蓋下去的動作拿掉）（使用者 2026-12-10 看過預覽選的；一開始試過鐵鎚）。
+/* 作答後（滑鼠、手指、鍵盤都一樣；一開始只有鍵盤作答才有，會被重畫洗掉，使用者 2026-12-10 反映沒看到）：選的那個選項右邊出現一個印章（直接出現，沒有動畫；使用者同一天看過預覽把蓋下去的動作拿掉）（使用者 2026-12-10 看過預覽選的；一開始試過鐵鎚）。
    答對是綠色的「對」，答錯是紅色的「錯」。蓋完留著，到選項重畫（換題）才不見。
    印泥的質感用 SVG 濾鏡 #inkpad（寫在 body 最前面）：邊緣抖一點、墨色有深有淺、帶細細的飛白，旁邊濺幾點墨 */
 .choice.hit{z-index:3}   /* 印章會超出選項一點：蓋在上下兩格的上面。選項本身不動，只有印章在動（使用者 2026-12-10 指定） */
@@ -3467,7 +3467,9 @@ header{display:flex;flex-direction:column;gap:14px}
 
   function renderChoices(){
     el.choices.hidden = !state.current;
-    el.choices.innerHTML = ""; el.choices.classList.remove("stamped");   // 重畫選項：印章跟著不見，✓／✗ 放回來
+    el.choices.innerHTML = "";
+    // 作答過（選了一個）：選的那一格右邊蓋印章，這一題不寫 ✓／✗。按愛心看答案的（沒有選）照舊寫 ✓
+    el.choices.classList.toggle("stamped", !!(state.revealed && state.picked));
     if(el.choices.hidden) return;
     state.choices.forEach(function(c){
       var b = document.createElement("button");
@@ -3477,6 +3479,12 @@ header{display:flex;flex-direction:column;gap:14px}
         if(c.w === state.current.w) b.dataset.state = "right";
         else if(c.w === state.picked) b.dataset.state = "wrong";
         else b.dataset.state = "done";
+        if(c.w === state.picked){          // 印章：答對是綠色「對」，答錯是紅色「錯」；直接出現，沒有動畫
+          var st = document.createElement("span"), stOk = c.w === state.current.w;
+          st.className = "stamp" + (stOk ? "" : " bad"); st.setAttribute("aria-hidden", "true");
+          st.textContent = stOk ? "對" : "錯";
+          b.classList.add("hit"); b.appendChild(st);
+        }
       }
       var z = document.createElement("span");
       if(qMode() === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh));
@@ -3858,22 +3866,8 @@ header{display:flex;flex-direction:column;gap:14px}
     Array.prototype.forEach.call(el.choices.children, function(b, i){ b.classList.toggle("kb", i === kbIdx); });
     return true;
   }
-  function stampHit(i, ok){              // 鍵盤作答：在第 i 個選項右邊蓋章（作答後選項重畫過，所以照位置找）
-    var b = el.choices.children[i];
-    if(!b) return;
-    var st = document.createElement("span");
-    st.className = "stamp" + (ok ? "" : " bad"); st.setAttribute("aria-hidden", "true");
-    st.textContent = ok ? "對" : "錯";
-    b.appendChild(st);
-    b.classList.add("hit"); el.choices.classList.add("stamped");
-  }
-  function kbPick(){                     // 用鍵盤選好的選項作答
-    var i = kbIdx, c = state.choices[i], ok = c.w === state.current.w;
-    pick(c);
-    stampHit(i, ok);
-  }
   function keyEnter(){
-    if(state.current && !state.revealed && kbIdx >= 0 && state.choices[kbIdx]) kbPick();
+    if(state.current && !state.revealed && kbIdx >= 0 && state.choices[kbIdx]) pick(state.choices[kbIdx]);
     else keyNext();
   }
   el.card.addEventListener("click", tapCard);
@@ -4506,7 +4500,7 @@ header{display:flex;flex-direction:column;gap:14px}
     else if(e.key === "Enter" && (tag === "BODY" || (e.target.closest && e.target.closest("#choices")))){ e.preventDefault(); keyEnter(); }
     else if(e.key === "ArrowRight" && state.current){   // →：用 ↑↓ 選到選項時＝作答（跟 Enter 一樣），不然＝下一題
       e.preventDefault();
-      if(!state.revealed && kbIdx >= 0 && state.choices[kbIdx]) kbPick();
+      if(!state.revealed && kbIdx >= 0 && state.choices[kbIdx]) pick(state.choices[kbIdx]);
       else goNext();
     }
     else if(e.key === "ArrowLeft"){ e.preventDefault(); goBack(); }
