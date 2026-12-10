@@ -103,6 +103,8 @@ def main():
             sys.exit(f"words.json 裡沒有：{', '.join(missing)}")
         entries = {w: entries[w] for w in args.only}
 
+    ex2_path = ROOT / "public/ex2.json"
+    ex2 = {} if args.words_only or not ex2_path.exists() else json.loads(ex2_path.read_text(encoding="utf-8"))
     jobs = []
     for w, e in entries.items():
         jobs.append((OUT / "w" / audio_name(w), w, args.word_rate))
@@ -111,8 +113,13 @@ def main():
         if skip_ex and member.get(w, set()) <= skip_ex:
             continue                             # 只在 C1／C2 的字：不錄例句
         jobs.append((OUT / "s" / audio_name(w), e[3], args.ex_rate))
+        # 第二、第三句例句（public/ex2.json，scripts/build_ex2.py 產生）：放在 audio/s2/、audio/s3/，檔名規則一樣
+        for i, x in enumerate(ex2.get(w, [])[:2]):
+            jobs.append((OUT / f"s{i + 2}" / audio_name(w), x[0], args.ex_rate))
     (OUT / "w").mkdir(parents=True, exist_ok=True)
     (OUT / "s").mkdir(parents=True, exist_ok=True)
+    (OUT / "s2").mkdir(parents=True, exist_ok=True)
+    (OUT / "s3").mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
     todo = [j for j in jobs if args.force or not j[0].exists()]
     print(f"{len(jobs)} 段，要產生 {len(todo)}（聲音 {args.voice}）", flush=True)
