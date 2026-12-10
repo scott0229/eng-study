@@ -3302,7 +3302,17 @@ header{display:flex;flex-direction:column;gap:14px}
       fxBurn = null; fxPlane = null; fxBird = null; fxFlush = null; fxSpark = null; fxShell = null; fxEleph = null; fxArrow = null;
       var pool = ["confetti", "sparkle", "spray", "rockets", "cannons", "check", "burn", "plane", "bird", "flush", "shell", "eleph", "arrow"];   // 不分模式，十一種共用（使用者 2026-12-09；之前簡單模式只放小的、困難模式只放大的）。fire（三朵煙火）使用者同一天說移除：不再挑到、清單也不列，程式留著
       if(el.card.animate) pool.push("shatter");   // 字卡碎成彩色碎片（瀏覽器沒有 element.animate 就不放它）
-      kind = kind || pool[Math.floor(Math.random() * pool.length)];
+      /* 自己放的（不是試放）改成輪流：每一種都出過一次才重新洗一輪，剩下哪些記在這台裝置。
+         原本每次純隨機，十四種裡某一種可能很久都抽不到（使用者 2026-12-10 反映沒看過萬箭穿心）。 */
+      if(!kind){
+        var bag = [];
+        try{ bag = JSON.parse(localStorage.getItem("eng-fxbag") || "[]"); }catch(e){}
+        if(!Array.isArray(bag)) bag = [];
+        bag = bag.filter(function(k){ return pool.indexOf(k) !== -1; });
+        if(!bag.length) bag = pool.slice();
+        kind = bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
+        try{ localStorage.setItem("eng-fxbag", JSON.stringify(bag)); }catch(e){}
+      }
       var gold = {c:FX_GOLD, c2:fxTrail, dec:0.012, g:0.07};
       fxGlow = kind === "rockets";
       if(kind === "shatter"){
