@@ -1201,6 +1201,7 @@ header{display:flex;flex-direction:column;gap:14px}
        摘要是空字串＝刪掉了）；lwwDirty＝改了還沒送的（"rv.toeic|word" -> 1）。見 scanLww */
     lww:{}, lwwDirty:{},
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
+    slow:{},                                      // 標了「不確定」的字：單字 -> 1（答對但想很久）；登入時跟著帳號同步（lww 的 "sl"）
     skip:{},                                      // 單字表／字卡按了 X 的字：單字 -> 1，不出題（英→中、中→英、聽音、加強複習都不出）；登入時跟著帳號同步（lww 的 "sk"）
     review:{toeic:{}, toefl:{}, ielts:{}, cefr:{}},        // 加強複習：考試 -> 單字 -> {w:答錯次數, t:加入時間, f:按了愛心}。畫面上四份合起來看（見 reviewAll）
     /* 測驗結果：四個模式各自一份，各算各的，只存本機。模式（card／zh／listen／cloze）-> {r:答對, w:答錯, lv:{…}}，
@@ -1243,7 +1244,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(d.again === 5 || d.again === 10 || d.again === 20 || d.again === 30) state.again = d.again;
         // 存在 retention2。第一版存在 retention，但那是還沒選過就自動存下的預設值 95%；預設改成 90% 之後不沿用，大家都從 90% 開始
         if(RETENTIONS.indexOf(d.retention2) !== -1) state.retention = d.retention2;
-        if(d.slow && typeof d.slow === "object") state.slow = d.slow;   // 標了「不確定」的字
+        if(d.slow && typeof d.slow === "object" && !Array.isArray(d.slow)) state.slow = d.slow;   // 標了「不確定」的字
         if(d.rt && typeof d.rt === "object"){                // 各模式最近的作答時間（毫秒）
           state.rt = {};
           Object.keys(d.rt).slice(0, 8).forEach(function(m){
@@ -4850,16 +4851,17 @@ header{display:flex;flex-direction:column;gap:14px}
   /* 加強複習清單（存成每個考試一份，畫面上四份合起來看，見 reviewAll）和閱讀測驗每一題的紀錄：一格一格同步，比較晚改的贏，刪除也算一種修改。
      不在每個會改到它們的地方記時間，而是每次存檔時掃一遍（scanLww）：內容跟上次記的摘要不一樣，就當成「現在」改的；
      上次有、現在沒有，就是刪掉了。資料本身的格式（state.review、state.clozeMarks）不變。 */
-  var LWW_NS = ["rv.toeic", "rv.toefl", "rv.ielts", "rv.cefr", "cz", "sk"];   // sk＝打了 X、不出題的字
+  var LWW_NS = ["rv.toeic", "rv.toefl", "rv.ielts", "rv.cefr", "cz", "sk", "sl"];   // sk＝打了 X、不出題的字
   function lwwMap(ns){
     if(ns === "cz") return state.clozeMarks;
     if(ns === "sk") return state.skip;
+    if(ns === "sl") return state.slow || (state.slow = {});
     var x = ns.slice(3);
     return state.review[x] || (state.review[x] = {});
   }
   function lwwMeta(ns){ return state.lww[ns] || (state.lww[ns] = {}); }
   function lwwSig(ns, e){
-    if(ns === "sk") return "1";                            // 不出題的字只有「有／沒有」
+    if(ns === "sk" || ns === "sl") return "1";                            // 不出題的字只有「有／沒有」
     return ns === "cz" ? [e.r || 0, e.w || 0, e.c || 0, e.f ? 1 : 0, e.t || 0].join("|") : [e.w || 0, e.t || 0, e.f ? 1 : 0].join("|");
   }
   function scanLww(){
@@ -4868,7 +4870,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var map = lwwMap(ns), meta = lwwMeta(ns);
       Object.keys(map).forEach(function(k){
         var e = map[k];
-        if(!e || (ns !== "sk" && typeof e !== "object")) return;   // sk 的值是 1，不是物件
+        if(!e || (ns !== "sk" && ns !== "sl" && typeof e !== "object")) return;   // sk 的值是 1，不是物件
         var sig = lwwSig(ns, e), m = meta[k];
         if(!m || m[1] !== sig){ meta[k] = [now, sig]; state.lwwDirty[ns + "|" + k] = 1; found = true; }
       });
@@ -4883,14 +4885,14 @@ header{display:flex;flex-direction:column;gap:14px}
     var meta = lwwMeta(ns)[k], e = lwwMap(ns)[k];
     if(!meta) return null;
     if(meta[1] === "" || !e) return {x:1, m:meta[0]};
-    if(ns === "sk") return {m:meta[0]};
+    if(ns === "sk" || ns === "sl") return {m:meta[0]};
     var out = ns === "cz" ? {r:num(e.r), w:num(e.w), m:meta[0]} : {w:num(e.w), t:num(e.t), m:meta[0]};
     if(ns === "cz"){ if(num(e.c)) out.c = num(e.c); if(num(e.t)) out.t = num(e.t); }
     if(e.f) out.f = 1;
     return out;
   }
   function lwwUnwire(ns, r){
-    if(ns === "sk") return 1;
+    if(ns === "sk" || ns === "sl") return 1;
     var out = ns === "cz" ? {r:num(r.r), w:num(r.w)} : {w:num(r.w), t:num(r.t)};
     if(ns === "cz"){ if(num(r.c)) out.c = num(r.c); if(num(r.t)) out.t = num(r.t); }
     if(r.f) out.f = 1;
@@ -4957,7 +4959,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var shown = false;
     scanLww();
     LWW_NS.forEach(function(ns){
-      var src = ns === "cz" ? (remote && remote.cz) : ns === "sk" ? (remote && remote.sk) : (remote && remote.rv && remote.rv[ns.slice(3)]);
+      var src = ns === "cz" ? (remote && remote.cz) : ns === "sk" ? (remote && remote.sk) : ns === "sl" ? (remote && remote.sl) : (remote && remote.rv && remote.rv[ns.slice(3)]);
       var rmap = src && typeof src === "object" ? src : {}, map = lwwMap(ns), meta = lwwMeta(ns);
       Object.keys(rmap).forEach(function(k){
         var r = rmap[k];
@@ -5095,6 +5097,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(!x){ delete state.lwwDirty[id]; return; }
       if(ns === "cz") (body.cz || (body.cz = {}))[k] = x;
       else if(ns === "sk") (body.sk || (body.sk = {}))[k] = x;
+      else if(ns === "sl") (body.sl || (body.sl = {}))[k] = x;
       else{ body.rv = body.rv || {}; (body.rv[ns.slice(3)] || (body.rv[ns.slice(3)] = {}))[k] = x; }
       sentLww[id] = x.m;
     });
