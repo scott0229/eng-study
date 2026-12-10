@@ -267,7 +267,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvrow .lvrate .good{color:var(--matcha)}  /* 90%（含）以上綠色 */
 .lvest{margin-top:6px;padding-top:10px;border-top:1px solid var(--rule);max-width:21em;line-height:1.6;color:var(--ink)}   /* 多益詞彙估算：跟上面各列隔一條線 */
 .lvest b{font-weight:600;color:var(--matcha);font-variant-numeric:tabular-nums;white-space:nowrap}
-.lvest small{display:block;margin-top:2px;font-size:.82rem;color:var(--ink-soft)}
 .lvbtns{display:flex;justify-content:center;gap:12px;margin-top:8px}
 .lvreset{
   appearance:none;cursor:pointer;min-width:6.5em;
@@ -4177,12 +4176,10 @@ header{display:flex;flex-direction:column;gap:14px}
     for(i = known.length - 2; i >= 0; i--) if(known[i] === null) known[i] = known[i + 1];
     for(i = 0; i < known.length; i++) sum += known[i] * EST_BANDS[i][1];
     var hi = Math.max(100, Math.min(990, Math.round(sum / 50) * 50)), lo = Math.max(10, hi - 100);
-    box.appendChild(document.createTextNode("估算：你的詞彙大概落在 "));
+    box.appendChild(document.createTextNode("你的詞彙大概落在 "));
     var b = document.createElement("b"); b.textContent = lo + " 到 " + hi + " 分";
     box.appendChild(b);
     box.appendChild(document.createTextNode("程度的人會有的水準。"));
-    var sm = document.createElement("small"); sm.textContent = "只看單字，不含聽力、文法和閱讀速度。";
-    box.appendChild(sm);
   }
   function showLvStats(open){
     if(open){
