@@ -558,7 +558,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .choice[data-state="right"]::after{content:"\2713\FE0E"}
 .choice[data-state="wrong"]::after{content:"\2717\FE0E"}
 /* 答錯時三次裡大約一次（FACE_RATE），選的那格右邊不寫 ✗，改放一張擔心的黃臉 wrong-face.png（使用者 2026-12-10 自己畫的圖，指定直接用、機率 1/3）。
-   出臉的那一題不蓋「錯」印章 */
+   蓋「錯」印章的那一題不出臉 */
 .choices.face .choice[data-state="wrong"]::after{content:"";width:28px;height:28px;right:.75em;background:url("wrong-face.png") center/contain no-repeat}
 .choice[data-state]{cursor:default}
 .choice .cwrap{display:flex;flex-direction:column;gap:2px;padding:.12em 0}
@@ -3669,9 +3669,10 @@ header{display:flex;flex-direction:column;gap:14px}
     el.choices.hidden = !state.current;
     el.choices.innerHTML = "";
     // 作答過（選了一個）：選的那一格右邊蓋印章，這一題不寫 ✓／✗。按愛心看答案的（沒有選）照舊寫 ✓
-    var faceNow = !!(state.revealed && state.picked && state.current && state.picked !== state.current.w && faceCard === state.current);   // 答錯而且抽中：放臉
-    el.choices.classList.toggle("face", faceNow);
-    var stampNow = !!(state.revealed && state.picked && stampCard === state.current) && !faceNow;   // 五題裡大約一題蓋章，其他照舊寫 ✓／✗
+    var stampNow = !!(state.revealed && state.picked && stampCard === state.current);
+    // 答錯而且抽中：放臉。蓋印章的那一題不放（印章和臉是同性質的東西，不同時出現；使用者 2026-12-10 指定印章優先）
+    var faceNow = !stampNow && !!(state.revealed && state.picked && state.current && state.picked !== state.current.w && faceCard === state.current);
+    el.choices.classList.toggle("face", faceNow);   // 五題裡大約一題蓋章，其他照舊寫 ✓／✗
     el.choices.classList.toggle("stamped", stampNow);
     if(el.choices.hidden) return;
     state.choices.forEach(function(c){
