@@ -630,6 +630,11 @@ header{display:flex;flex-direction:column;gap:14px}
 .wex-en{margin:0;font-family:var(--f-word);font-size:1rem;color:var(--ink)}
 .wex-en b{font-weight:700;color:var(--gold)}
 .wex-tr{margin:.15em 0 0;font-size:.85rem;color:var(--ink-soft)}
+/* 三句例句前面標 1. 2. 3.，中文跟著英文縮排對齊（使用者 2026-12-10 指定）；只有一句的不標 */
+.wex-en[data-n]{position:relative;padding-left:1.5rem}
+.wex-en[data-n]::before{content:attr(data-n) ".";position:absolute;left:0;font-size:.9em;color:var(--ink-soft)}
+.wex-en[data-n] + .wex-tr{padding-left:1.5rem}
+.wex-tr + .wex-en[data-n]{margin-top:.3em}
 .weak-empty{margin:0;font-size:calc(.8rem + 1px);color:var(--ink-faint)}
 /* 標題下面第二行的說明（清單有東西時才顯示）：點擊發音，長按刪除 */
 .weak-hint{margin:-8px 0 -4px;font-size:calc(.8rem + 1px);color:var(--ink-soft)}   /* 上下靠近標題和清單一點；用 ink-soft，ink-faint 太淡看不清楚 */
@@ -3891,8 +3896,10 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     if(c.ex){                                      // 單字表展開：三句例句都列出來
       var sep = document.createElement("div"); sep.className = "wex-sep"; box.appendChild(sep);
-      [[c.ex, c.exz]].concat(EX2[c.w] || []).forEach(function(x){
+      var exs = [[c.ex, c.exz]].concat(EX2[c.w] || []);
+      exs.forEach(function(x, i){
         var en = document.createElement("p"); en.className = "wex-en"; fillExample(en, x[0], c.w, false); box.appendChild(en);
+        if(exs.length > 1) en.dataset.n = i + 1;
         if(x[1]){ var tr = document.createElement("p"); tr.className = "wex-tr"; tr.textContent = x[1]; box.appendChild(tr); }
       });
     }
