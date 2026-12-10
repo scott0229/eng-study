@@ -1763,7 +1763,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function applySnap(sn){
     state.current = sn.current; state.choices = sn.choices; state.picked = sn.picked; state.revealed = sn.revealed;
     state.qm = sn.qm || null;
-    state.showZh = false;
+    state.showZh = histPos !== -1 && !sn.current.cloze;   // 往回看答過的單字：例句的中文翻譯直接打開（使用者 2026-12-10 指定）；回到目前這一題照舊收起來
     kbIdx = -1;
     render();
   }
