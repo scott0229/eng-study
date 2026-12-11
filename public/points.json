@@ -26,5 +26,33 @@
   "I know a girl whose father is a pilot.": {
     "t": "關係代名詞：whose",
     "tip": "空格後面直接接名詞 father，表示「她的爸爸」，要用所有格 whose。"
+  },
+  "He was tired; however, he kept working.": {
+    "t": "轉折副詞：however",
+    "tip": "分號後面、逗號前面的空格，要用 however、therefore 這類副詞。連接詞 but 不能放在這裡。"
+  },
+  "He neither smokes nor drinks.": {
+    "t": "相關連接詞：neither … nor",
+    "tip": "看到後面有 nor，前面就配 neither。either 配 or、both 配 and，要成對記。"
+  },
+  "He is capable of doing much better.": {
+    "t": "形容詞＋介系詞：capable of",
+    "tip": "空格後面是 of，選會跟 of 一起用的形容詞（be capable of 有能力做）。"
+  },
+  "They built the house themselves.": {
+    "t": "反身代名詞",
+    "tip": "主詞是 They，句子已經完整，空格強調「自己」做的，要用反身代名詞 themselves。"
+  },
+  "He fell asleep during the movie.": {
+    "t": "介系詞和連接詞：during 和 while",
+    "tip": "空格後面是名詞 the movie，用介系詞 during。後面接完整句子才用連接詞 while。"
+  },
+  "I have never seen such a big dog.": {
+    "t": "such 和 so",
+    "tip": "空格後面是 a + 形容詞 + 名詞，用 such。後面只有形容詞（so big）才用 so。"
+  },
+  "You can go, provided you finish your homework.": {
+    "t": "條件連接詞：provided",
+    "tip": "空格後面是完整句子，意思是「只要」，選 provided（that），跟 if 的用法差不多。"
   }
 }
