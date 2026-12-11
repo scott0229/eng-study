@@ -54,5 +54,37 @@
   "You can go, provided you finish your homework.": {
     "t": "條件連接詞：provided",
     "tip": "空格後面是完整句子，意思是「只要」，選 provided（that），跟 if 的用法差不多。"
+  },
+  "The fans were excited when the band came on stage.": {
+    "t": "情緒形容詞：-ed 和 -ing",
+    "tip": "主詞是人、表示人「感到」興奮，用 -ed（excited）。事情本身讓人興奮才用 -ing（exciting）。"
+  },
+  "This bag is cheaper than that one.": {
+    "t": "比較級：than",
+    "tip": "前面有比較級 cheaper（-er），後面一定接 than。"
+  },
+  "This is the most beautiful beach I have ever seen.": {
+    "t": "最高級：the most",
+    "tip": "前面有 the，後面接 I have ever seen（我看過的裡面），是最高級，選 most。"
+  },
+  "I refuse to believe it.": {
+    "t": "動詞後面接 to V",
+    "tip": "空格後面是 to believe。refuse、decide、afford、manage 後面接 to V，跟 avoid、enjoy 接 V-ing 剛好相反。"
+  },
+  "Few people know the answer.": {
+    "t": "數量詞：few 和 little",
+    "tip": "people 是可數的複數名詞，用 few。不可數名詞（water、time）才用 little。"
+  },
+  "I am used to getting up early.": {
+    "t": "be used to V-ing",
+    "tip": "前面有 am，後面接 getting（V-ing），是 be used to（習慣於）。used to 後面接原形動詞，意思是「以前常常」。"
+  },
+  "The house is hidden among the trees.": {
+    "t": "介系詞：among 和 between",
+    "tip": "the trees 是很多棵（三個以上），用 among。只有兩個（A and B）才用 between。"
+  },
+  "I recommend that you see a doctor.": {
+    "t": "建議類動詞＋that＋原形",
+    "tip": "recommend、suggest 後面的 that 子句用原形動詞，所以是 you see，不是 you sees 或 you saw。"
   }
 }
