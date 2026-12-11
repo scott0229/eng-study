@@ -311,7 +311,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
 .tgrid button{appearance:none;font:inherit;font-size:.68rem;white-space:nowrap;padding:.5em 0;border:1px solid var(--rule-strong);border-radius:8px;background:none;color:var(--ink-soft);cursor:pointer}
 .tgrid button[aria-checked="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:500}
-#mode-cloze.rand::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
+/* 擬真試題｜設定圖示：點圖示直接開出題設定（使用者 2026-12-11 指定） */
+#mode-cloze{display:inline-flex;align-items:center;padding-right:0}
+#mode-cloze .mset{display:inline-flex;align-items:center;align-self:stretch;margin-left:.6em;padding:0 .7em 0 .6em;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 35%,transparent);cursor:pointer}
+#mode-cloze.rand .mcl::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
 #mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
 .chk{flex:none;width:20px;height:20px;border:1.5px solid var(--rule-strong);border-radius:5px;display:grid;place-items:center;color:transparent;transition:background .12s,border-color .12s}
@@ -356,7 +359,7 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (max-width:419px){.presets button[data-exam],#exam-review{padding-left:.65em;padding-right:.65em}}
 /* 窄手機（iPhone SE／mini 的 375px、Android 常見的 360px）：練習方式那一排的按鈕左右留白少一點，兩顆膠囊才排得進同一排。
    （考試那一排原本也縮過，頭像搬到最上面一排之後不用了） */
-@media (max-width:389px){.seg button{padding-inline:.7em}}   /* 練習方式那一排也是：「歷屆考題」四個字，混合鈕後面還可能多一個數字（「混合 2」） */
+@media (max-width:389px){.seg button{padding-inline:.7em}}   /* 練習方式那一排也是：「擬真試題」四個字，混合鈕後面還可能多一個數字（「混合 2」） */
 .presets button[data-part],.presets button[data-preset]{font-size:calc(.9rem - 1px)}   /* 考題的三個部分比考試按鈕小 1px（使用者 2026-12-07 指定） */
 /* 手機：三個部分前面加了 P5-／P6-／P7-（使用者 2026-12-11 指定），四顆要排進一行，字小 1px、左右留白和間距少一點（360px 寬時要 322px、有 328px） */
 @media (max-width:419px){#parts .presets{gap:4px}#parts .presets button{font-size:calc(.9rem - 2px);padding-left:.45em;padding-right:.45em}}
@@ -914,8 +917,8 @@ header{display:flex;flex-direction:column;gap:14px}
         <button id="mode-mix" aria-pressed="false" title="英→中、中→英、聽音混著出題，每一題隨機一種（長按或按右鍵可以挑選類型）">混合</button>
       </div>
       <!-- 考題自己一顆膠囊，緊接在單字模式右邊（使用者 2026-12-08 指定）：它不是從單字表出題，跟左邊四個單字模式分開 -->
-      <div class="seg" role="group" aria-label="歷屆考題">
-        <button id="mode-cloze" aria-pressed="false" title="多益歷屆考題：句子填空、段落填空、閱讀理解（長按或按右鍵可以選出題順序和測驗範圍）">歷屆考題</button>
+      <div class="seg" role="group" aria-label="擬真試題">
+        <button id="mode-cloze" aria-pressed="false" title="多益擬真試題：句子填空、段落填空、閱讀理解（點右邊的設定圖示可以選隨機出題和測驗範圍）"><span class="mcl">擬真試題</span><span class="mset" role="button" aria-label="出題設定" title="出題設定"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></button>
       </div>
     </div>
     <!-- 帳號對話框：這台裝置現在登入的是誰、登出／登入，還有例句、複習頻率兩個設定。樣式跟複習頻率的對話框一樣 -->
@@ -1026,7 +1029,7 @@ header{display:flex;flex-direction:column;gap:14px}
         <button class="lvreset lvclose" id="mix-close" type="button">確定</button>
       </div>
     </dialog>
-    <!-- 歷屆考題的出題順序：長按（電腦上也可以按右鍵）歷屆考題鈕打開。二選一，點了馬上生效（使用者 2026-12-11 指定） -->
+    <!-- 擬真試題的出題順序：長按（電腦上也可以按右鍵）擬真試題鈕打開。二選一，點了馬上生效（使用者 2026-12-11 指定） -->
     <dialog class="lvstats rfdlg" id="orddlg" aria-label="出題設定" tabindex="-1">
       <button class="lvx" id="ord-x" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1323,7 +1326,7 @@ header{display:flex;flex-direction:column;gap:14px}
   var MODE_IDS = ["card", "zh", "listen", "mix", "cloze"];
   var FX_OPTS = [0, 3, 5, 10, 20];   // 連對特效：連續答對幾題放一次（0＝關）
   var SCORE_PER_ICON = 2000, SCORE_ICONS_MAX = 6;   // 分數旁邊的圖示：每 2,000 分依序多一個（拉炮、煙火、星星、獎牌、獎盃、皇冠），最多六個
-  var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"歷屆考題"};   // 閱讀測驗 → 考題（2026-12-07）→ 歷屆考題（2026-12-08，使用者指定）
+  var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"擬真試題"};   // 閱讀測驗 → 考題（2026-12-07）→ 擬真試題（2026-12-08，使用者指定）
 
   var state = {
     exam:"toeic",                                 // toeic | toefl | ielts | cefr；記在本機，重新整理後保留
@@ -1334,8 +1337,8 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:[], picked:null,
     sound:true, examples:true,
     fold:{weak:true, all:true},                    // 加強複習、單字表收起來了沒（true＝收起來）；每次進來都收起來，不記上次的狀態
-    clozeTests:null,                               // 歷屆考題要練哪幾回測驗：null＝全部，不然是 ["1","3"] 這樣的清單（長按歷屆考題鈕勾選；只記在這台裝置）
-    clozeOrder:"rand",                             // 歷屆考題的出題順序："rand" 隨機、"seq" 照題號（長按歷屆考題鈕選；只記在這台裝置）
+    clozeTests:null,                               // 擬真試題要練哪幾回測驗：null＝全部，不然是 ["1","3"] 這樣的清單（長按擬真試題鈕勾選；只記在這台裝置）
+    clozeOrder:"rand",                             // 擬真試題的出題順序："rand" 隨機、"seq" 照題號（長按擬真試題鈕選；只記在這台裝置）
     mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
     /* 連續答對幾題放一次特效（0＝關），預設 5；跟著帳號同步。
        2026-12-08 使用者指定「升級一版，把大家的這個數值改設為 5」：本機改存在 fxEvery2、同步改用 prefs.fx2，
@@ -1376,7 +1379,7 @@ header{display:flex;flex-direction:column;gap:14px}
     /* 加強複習清單和閱讀測驗紀錄的同步：lww＝每一格最後改的時間和當時的內容摘要（"rv.toeic"／"cz" -> 鍵 -> [時間, 摘要]，
        摘要是空字串＝刪掉了）；lwwDirty＝改了還沒送的（"rv.toeic|word" -> 1）。見 scanLww */
     lww:{}, lwwDirty:{},
-    part:"p5",                                    // 歷屆考題選的部分：p5 句子填空、p6 段落填空，只存本機
+    part:"p5",                                    // 擬真試題選的部分：p5 句子填空、p6 段落填空，只存本機
     clozeMarks:{},                                // 克漏字題號 -> {r:n,w:n}，只存本機
     slow:{},                                      // 標了「不確定」的字：單字 -> 1（答對但想很久）；登入時跟著帳號同步（lww 的 "sl"）
     skip:{},                                      // 單字表／字卡按了 X 的字：單字 -> 1，不出題（英→中、中→英、聽音、加強複習都不出）；登入時跟著帳號同步（lww 的 "sk"）
@@ -2210,7 +2213,7 @@ header{display:flex;flex-direction:column;gap:14px}
     else if(!ok) speak(state.current.w, true);
     // 預設答對、答錯都停著，按字卡右邊的 > 再換下一張（使用者 2026-12-09 要的：答完要看字根拆解）。
     // 設定裡「單字自動播下一題」選了秒數（同一天加的）：答完停那麼久自動換；特效在放的時候至少等特效放完（時間同 autoNext）
-    if(state.auto && ok && !state.current.cloze){   // 答錯不自動換，停著讓人看正確答案，按 > 才換（使用者 2026-12-10 指定）。只管單字卡；歷屆考題答完要看解析，一律等按 >（設定的標題是「單字自動播下一題」）
+    if(state.auto && ok && !state.current.cloze){   // 答錯不自動換，停著讓人看正確答案，按 > 才換（使用者 2026-12-10 指定）。只管單字卡；擬真試題答完要看解析，一律等按 >（設定的標題是「單字自動播下一題」）
       /* 連對特效在放的時候，等它真的放完才換（字卡上的 fxon 拿掉＝文字收掉、canvas 也畫完，見 fxCorner），放完再停 0.4 秒。
          一開始是照每種特效抓固定的秒數，煙火、彩帶那幾種沒算到，會放到一半、甚至才剛開始就被換掉（使用者 2026-12-09 反映）。
          字卡碎掉那一種本來就是換下一張時才放，不用等。最多等 7 秒 */
@@ -2361,7 +2364,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(slow) state.slow[k] = 1; else delete state.slow[k];
     }
     countAnswer(ok, LEVEL[k], k, slow);         // 這個模式的測驗結果，連同這個字的 CEFR 等級
-    // 連續答對：答錯（按愛心也算）重新算，直接按 > 跳過不影響。只算單字卡，歷屆考題不算
+    // 連續答對：答錯（按愛心也算）重新算，直接按 > 跳過不影響。只算單字卡，擬真試題不算
     if(ok){
       state.streak++;
       state.ptsPot += scoreFor(state.streak, state.hard, STARS[k]);   // 這一題的分數先放著，放特效時才加進分數
@@ -2538,7 +2541,7 @@ header{display:flex;flex-direction:column;gap:14px}
     return [0, 2, 4].map(function(i){ return parseInt(c.substr(i, 2), 16) || 0; });
   }
   function fxMix(a, b, t){ return a.map(function(v, i){ return Math.round(v + (b[i] - v) * t); }); }
-  function fxTarget(){ return !el.word.hidden ? el.word : !el.zh.hidden ? el.zh : !el.cq.hidden ? el.cq : null; }   // 字卡中間現在顯示的那個字：單字，中→英時是中文意思（歷屆考題的題目只有試放時會用到）
+  function fxTarget(){ return !el.word.hidden ? el.word : !el.zh.hidden ? el.zh : !el.cq.hidden ? el.cq : null; }   // 字卡中間現在顯示的那個字：單字，中→英時是中文意思（擬真試題的題目只有試放時會用到）
   function fxBurnStart(){
     var cs = getComputedStyle(document.documentElement);
     var card = fxHex(cs.getPropertyValue("--card").trim()), dark = card[0] + card[1] + card[2] < 300;
@@ -3790,7 +3793,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function renderPresets(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
       b.setAttribute("aria-pressed", state.weak ? "true" : "false");
-      b.hidden = state.mode !== "cloze";   // 單字的加強複習改用第一排的「複習」；這顆只留給歷屆考題（只練答錯過的題目）
+      b.hidden = state.mode !== "cloze";   // 單字的加強複習改用第一排的「複習」；這顆只留給擬真試題（只練答錯過的題目）
       partCnt(b, state.weak ? bigCount(CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); })) : -1);
     });
     /* 這一排同時只亮一顆（使用者 2026-12-09 指定）：選了「複習」，「句子填空」就不亮；亮著的那顆後面寫題數（跟第一排的考試寫字數一樣） */
@@ -3886,7 +3889,7 @@ header{display:flex;flex-direction:column;gap:14px}
     }
   }
 
-  // 單字例句的考點說明（public/points.json），用選項下面跟歷屆考題解析同一格 #explain
+  // 單字例句的考點說明（public/points.json），用選項下面跟擬真試題解析同一格 #explain
   function renderPoint(p){
     el.explain.classList.toggle("wpt", !!p);
     if(!p) return;
@@ -4094,7 +4097,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.answer.innerHTML = "";
     if(state.reviewing){
       var n = document.createElement("div"); n.className = "note";
-      n.textContent = "歷屆考題都答對過了，現在是複習。";
+      n.textContent = "擬真試題都答對過了，現在是複習。";
       el.answer.appendChild(n);
     }
   }
@@ -4152,12 +4155,12 @@ header{display:flex;flex-direction:column;gap:14px}
     var cloze = state.mode === "cloze", shown = cloze ? "toeic" : state.exam;
     var shownSets = state.exam === shown ? state.sets : savedSets(shown);
     var rvOn = rvTab();                                  // 選了「複習」：考試都不亮，分數段那一排收起來
-    el.mCloze.parentNode.hidden = !cloze && (state.exam !== "toeic" || rvOn);   // 歷屆考題是多益的題目，選多益才出現；選著「複習」時也不出現（使用者 2026-12-09 指定）
+    el.mCloze.parentNode.hidden = !cloze && (state.exam !== "toeic" || rvOn);   // 擬真試題是多益的題目，選多益才出現；選著「複習」時也不出現（使用者 2026-12-09 指定）
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-exam]"), function(b){
       var on = !rvOn && b.dataset.exam === shown;
       b.setAttribute("aria-pressed", on ? "true" : "false");   // 加強複習跟著考試走，所以一直標出目前的考試
       if(b.dataset.t0 === undefined) b.dataset.t0 = b.title;
-      b.title = cloze && !on ? "歷屆考題只有多益的；點一下切到英→中練這個考試的單字" : b.dataset.t0;
+      b.title = cloze && !on ? "擬真試題只有多益的；點一下切到英→中練這個考試的單字" : b.dataset.t0;
       // 目前的考試後面寫第二排選了幾個字（重複的只算一次，跟單字表的總數一樣）；其他考試不寫（使用者 2026-12-07 指定）
       var cnt = b.querySelector(".cnt");
       if(!cnt){ cnt = document.createElement("span"); cnt.className = "cnt"; b.appendChild(cnt); }
@@ -4177,7 +4180,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
     el.mCloze.classList.toggle("rand", state.clozeOrder !== "seq");   // 隨機出題：文字右邊一個紅點（原本黃點，使用者說不夠清楚改紅色）（使用者 2026-12-11 指定）
-    el.parts.hidden = state.mode !== "cloze" || partsFolded;   // 換成閱讀測驗的三個部分；選著歷屆考題時再點一次「歷屆考題」收起來
+    el.parts.hidden = state.mode !== "cloze" || partsFolded;   // 換成閱讀測驗的三個部分；選著擬真試題時再點一次「擬真試題」收起來
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
       b.hidden = b.dataset.group !== EXAM_GROUP[shown];
     });
@@ -4703,7 +4706,7 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.mode === "cloze"){
       var qs = CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); });
       if(!qs.length) return;
-      if(!confirm("要把加強複習的 " + qs.length + " 題歷屆考題全部刪除嗎？")) return;
+      if(!confirm("要把加強複習的 " + qs.length + " 題擬真試題全部刪除嗎？")) return;
       qs.forEach(function(q){ var cm = state.clozeMarks[q.id]; cm.c = cm.w || 0; delete cm.f; });
       save();
       if(state.weak){ state.queue = []; nextCard(); } else render();
@@ -5083,7 +5086,7 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   el.mCard.addEventListener("click", function(){ setMode("card"); });
   el.mZh.addEventListener("click", function(){ setMode("zh"); });
-  /* 歷屆考題：已經選著時再點一下，把下面 P5／P6／P7／複習那一排收起來或打開（使用者 2026-12-11 指定，跟點目前的考試收合分數段一樣）；
+  /* 擬真試題：已經選著時再點一下，把下面 P5／P6／P7／複習那一排收起來或打開（使用者 2026-12-11 指定，跟點目前的考試收合分數段一樣）；
      從別的模式切過來時一律打開 */
   var partsFolded = false;
   el.mCloze.addEventListener("click", function(){
@@ -5129,7 +5132,7 @@ header{display:flex;flex-direction:column;gap:14px}
       openMixPicker();
     }
   });
-  /* 歷屆考題鈕：點一下照舊（選歷屆考題／收合那一排）；長按（0.5 秒）或按右鍵＝打開「出題順序」。做法跟混合鈕一樣 */
+  /* 擬真試題鈕：點一下照舊（選擬真試題／收合那一排）；長按（0.5 秒）或按右鍵＝打開「出題順序」。做法跟混合鈕一樣 */
   var ordDlg = $("orddlg"), ordSw = $("ord-rand"), ordPress = null, ordLong = false, ordPtr = "", ordOpenAt = 0;
   function renderOrd(){
     ordSw.setAttribute("aria-checked", state.clozeOrder !== "seq" ? "true" : "false");
@@ -5172,7 +5175,10 @@ header{display:flex;flex-direction:column;gap:14px}
     clearPickSelection();
   }
   document.addEventListener("selectionchange", function(){ if(ordDlg.open && Date.now() - ordOpenAt < 1500) clearPickSelection(); });
-  el.mCloze.addEventListener("click", function(e){ if(ordLong){ ordLong = false; e.stopImmediatePropagation(); } }, true);
+  el.mCloze.addEventListener("click", function(e){
+    if(ordLong){ ordLong = false; e.stopImmediatePropagation(); return; }
+    if(e.target.closest && e.target.closest(".mset")){ e.stopImmediatePropagation(); openOrdPicker(); }   // 點設定圖示＝開出題設定
+  }, true);
   el.mCloze.addEventListener("pointerdown", function(e){
     if(e.button) return;
     ordLong = false; ordPtr = e.pointerType;
@@ -5245,7 +5251,7 @@ header{display:flex;flex-direction:column;gap:14px}
     }
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){   // 歷屆考題的「加強複習」：只練答錯過的題目，再點一次回到全部
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){   // 擬真試題的「加強複習」：只練答錯過的題目，再點一次回到全部
     b.addEventListener("click", function(){
       if(state.weak) return;             // 已經選著：再點一下不動（要回到全部題目點「句子填空」；2026-12-09 以前是再點一次取消）
       clearHistory();
@@ -5261,7 +5267,7 @@ header{display:flex;flex-direction:column;gap:14px}
       save(); refill(); nextCard();
     });
   });
-  // 第一排的「複習」：選了只練加強複習（全部的字）；已經選著再點一下不動。歷屆考題時點它＝切到英→中、選複習（跟點別的考試一樣）
+  // 第一排的「複習」：選了只練加強複習（全部的字）；已經選著再點一下不動。擬真試題時點它＝切到英→中、選複習（跟點別的考試一樣）
   function setReview(on){
     clearHistory();
     if(state.mode === "cloze") state.mode = "card";
