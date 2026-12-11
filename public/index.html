@@ -481,14 +481,13 @@ header{display:flex;flex-direction:column;gap:14px}
 .explain .ez{color:var(--ink);margin-bottom:4px}
 .explain .ep{display:inline-block;margin-bottom:6px;padding:.1em .55em;border-radius:4px;background:var(--ai-wash)}   /* 第一行「考點：……」，一般字色、不加粗，淡底色 */
 /* 單字例句的考點說明（public/points.json，2026-12-11 使用者要的）：中→英答完才出現在選項下面。
-   一個框：標題「考點」＋解題技巧＋同類句型（句子拆解、為什麼選這個，使用者看過預覽說不要） */
+   一個框：標題「考點」＋解題技巧（句子拆解、為什麼選這個、同類句型，使用者看過預覽說不要） */
 .explain.wpt{margin-top:14px;padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card)}
 .wpt .wph{display:flex;align-items:center;gap:.5em;margin-bottom:8px;font-weight:600}
 .wpt .wph .wtag{font-size:.78rem;font-weight:600;padding:.1em .55em;border-radius:4px;background:var(--ai-wash);color:var(--ai)}
 .wpt .wtip{padding:7px 10px;border-radius:6px;background:var(--gold-wash);color:var(--ink)}
 .wpt .wtip em{font-style:normal;font-weight:600;color:var(--gold);margin-right:.35em}
 .wpt .en{font-family:var(--f-word);font-size:1.05em}
-.wpt .wmore{margin-top:8px;font-size:.82rem;color:var(--ink-soft)}
 .pos{
   font-family:var(--f-word);font-style:italic;font-weight:400;font-size:.85em;
   color:var(--shu);margin-right:.5em;   /* 詞性和後面的中文隔開一點 */
@@ -1197,7 +1196,7 @@ header{display:flex;flex-direction:column;gap:14px}
     c.xi = a ? Math.floor(Math.random() * (a.length + 1)) : 0;
     c.xiLate = !ex2Ready;
   }
-  /* 單字例句的考點說明：{英文例句: {t:標題, tip:解題技巧, more:[同類句型]}}，public/points.json（2026-12-11 使用者要的，先寫 largely 一句）。
+  /* 單字例句的考點說明：{英文例句: {t:標題, tip:解題技巧}}，public/points.json（2026-12-11 使用者要的，先寫 largely 一句）。
      用例句當 key，所以同一個字三句例句裡只有寫了的那句才會出現 */
   var POINTS = {};
   var ROOTS = {};                         // 字根拆解：{單字: [[片段, 意思], …]}，public/roots.json（scripts/build_roots.py 產生）
@@ -3721,15 +3720,6 @@ header{display:flex;flex-direction:column;gap:14px}
       var tp = document.createElement("div"); tp.className = "wtip";
       var em = document.createElement("em"); em.textContent = "解題技巧"; tp.appendChild(em);
       enText(tp, p.tip); el.explain.appendChild(tp);
-    }
-    if(p.more && p.more.length){
-      var mo = document.createElement("div"); mo.className = "wmore";
-      mo.appendChild(document.createTextNode("同類句型："));
-      p.more.forEach(function(t, i){
-        if(i) mo.appendChild(document.createTextNode("・"));
-        var e = document.createElement("span"); e.className = "en"; e.textContent = t; mo.appendChild(e);
-      });
-      el.explain.appendChild(mo);
     }
   }
 

@@ -1,10 +1,6 @@
 {
   "Her success was largely due to hard work.": {
     "t": "詞性判斷：要選副詞",
-    "tip": "把空格拿掉，Her success was due to hard work. 還是完整的句子，代表空格只是修飾語，選副詞。",
-    "more": [
-      "is highly effective",
-      "has significantly increased"
-    ]
+    "tip": "把空格拿掉，Her success was due to hard work. 還是完整的句子，代表空格只是修飾語，選副詞。"
   }
 }
