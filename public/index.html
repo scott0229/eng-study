@@ -3862,7 +3862,7 @@ header{display:flex;flex-direction:column;gap:14px}
             l.slice(1).split("|").forEach(function(cell){ var td = document.createElement("td"); td.textContent = cell.trim(); tr.appendChild(td); });
             t.appendChild(tr);
           });
-          if(lines[0].split("|").length > 3) t.className = "wide";
+          if(lines[0].split("|").length > 4) t.className = "wide";   // 四欄以上才改成一列一段；三欄的比較表要留著表頭才看得出哪一欄是誰
           box.appendChild(t); return;
         }
         var p = document.createElement("p");

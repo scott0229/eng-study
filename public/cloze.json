@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案是 Claude 解的，還沒跟書上解答對過。表格第一格可以是空的（|| 開頭）。",
   "items": [
     {
       "id": "s001",
@@ -5692,6 +5692,1199 @@
       "a": 2,
       "point": "三篇整合——原本保固＋延長的時間",
       "why": "題目問：延長後的保固是幾年？產品資訊說原本保固 4 年；回覆說加入白金保護方案可以再延長一年（for an additional year）。4＋1＝5 年，選 C。B 4 年是原本的保固。"
+    },
+    {
+      "id": "p2131",
+      "no": "2-31",
+      "part": "p6",
+      "ps": "p2-131",
+      "n": 131,
+      "q": "------- the business was first founded, it employed just two people.",
+      "opts": [
+        "Following",
+        "During",
+        "When",
+        "Until"
+      ],
+      "a": 2,
+      "point": "連接詞 vs. 介系詞——空格後面是完整句子",
+      "why": "空格後面 the business was first founded 是有主詞和動詞的完整句子，要用連接詞。意思是「公司剛成立『的時候』只有兩個人」，選 When。Following、During 是介系詞，後面只能接名詞；Until 可以當連接詞，但意思是「直到……為止」，不合。"
+    },
+    {
+      "id": "p2132",
+      "no": "2-32",
+      "part": "p6",
+      "ps": "p2-131",
+      "n": 132,
+      "q": "...now has over 10 branches, employing ------- 250 people.",
+      "opts": [
+        "highly",
+        "completely",
+        "slightly",
+        "approximately"
+      ],
+      "a": 3,
+      "point": "副詞字義——數字前面的「大約」",
+      "why": "空格後面是數字 250，能修飾數字的副詞是 approximately（大約）。highly（非常）、completely（完全地）、slightly（稍微）都不能直接放在數字前面。"
+    },
+    {
+      "id": "p2133",
+      "no": "2-33",
+      "part": "p6",
+      "ps": "p2-131",
+      "n": 133,
+      "q": "To mark its anniversary, Jet Tours ------- a 15-percent discount on all vacations.",
+      "opts": [
+        "offered",
+        "will offer",
+        "has been offering",
+        "will be offered"
+      ],
+      "a": 1,
+      "point": "動詞時態和語態——週年是下週六",
+      "why": "第一句說下週六才要慶祝週年，所以為了紀念週年的折扣是未來的事，用未來式。空格後面有受詞 a 15-percent discount，要用主動，選 will offer。will be offered 是被動，後面不能再接受詞；offered（過去）、has been offering（一直在提供）時間都不對。"
+    },
+    {
+      "id": "p2134",
+      "no": "2-34",
+      "part": "p6",
+      "ps": "p2-131",
+      "n": 134,
+      "q": "CEO Mark Peters commented, \"-------. It is our way of thanking them for their loyal business.\"",
+      "opts": [
+        "We want to celebrate our anniversary with our customers.",
+        "Tickets will not be available until Wednesday.",
+        "Customers need to arrive two hours in advance of the tour.",
+        "We will start a home delivery service the year after next."
+      ],
+      "a": 0,
+      "point": "句子插入——後面的 them 要找得到人",
+      "why": "空格後面說「這是我們感謝『他們』長期支持的方式」，前面要先出現 them 指的人。A（我們想和顧客一起慶祝週年）有 our customers，them 就是顧客，也跟週年打折的內容連得上，選 A。B 票週三才有、C 要提早兩小時到、D 後年開始宅配，都跟感謝顧客接不上。"
+    },
+    {
+      "id": "p2135",
+      "no": "2-35",
+      "part": "p6",
+      "ps": "p2-135",
+      "n": 135,
+      "q": "I have had an opportunity to get to know Rachel as her supervisor at Keys Electronics, ------- during this time, she has consistently impressed me...",
+      "opts": [
+        "and",
+        "but",
+        "even",
+        "for"
+      ],
+      "a": 0,
+      "point": "對等連接詞——前後兩句是順接",
+      "why": "空格前後是兩個完整句子，要用連接詞連起來。前面說「我當她的主管，有機會認識她」，後面說「這段期間她一直讓我印象深刻」，意思是順著接下去，選 and。but 表示轉折，但前後沒有相反的意思；even 是副詞，不能連接兩個句子；for 當連接詞是「因為」，意思不合。"
+    },
+    {
+      "id": "p2136",
+      "no": "2-36",
+      "part": "p6",
+      "ps": "p2-135",
+      "n": 136,
+      "q": "...she has consistently impressed me with her ------- to achieving her objectives.",
+      "opts": [
+        "dedicated",
+        "dedicating",
+        "dedicate",
+        "dedication"
+      ],
+      "a": 3,
+      "point": "詞性——所有格後面要用名詞",
+      "why": "空格前面是所有格 her，後面要接名詞，選 dedication（投入、奉獻）。dedication to＋V-ing＝對做某事的投入，這裡的 to 是介系詞，所以後面接 achieving。dedicated 是形容詞／過去分詞、dedicate 是動詞。"
+    },
+    {
+      "id": "p2137",
+      "no": "2-37",
+      "part": "p6",
+      "ps": "p2-135",
+      "n": 137,
+      "q": "In fact, she was ------- two times within just three years of starting to work at Keys Electronics.",
+      "opts": [
+        "released",
+        "promoted",
+        "accepted",
+        "situated"
+      ],
+      "a": 1,
+      "point": "動詞字義——看前後文是在稱讚",
+      "why": "前面一直在稱讚瑞秋，後一句說「這證明了她的潛力」，所以三年內發生兩次的是好事，選 promoted（被升遷）。released（被釋放、被解雇）是壞事；accepted（被接受）、situated（位於）意思不合。"
+    },
+    {
+      "id": "p2138",
+      "no": "2-38",
+      "part": "p6",
+      "ps": "p2-135",
+      "n": 138,
+      "q": "This is a testament to her potential. -------",
+      "opts": [
+        "If you have any more questions about our products, don't hesitate to contact me.",
+        "Make sure that you complete the application form with care.",
+        "To summarize, I have no reservations about recommending Rachel for this opportunity.",
+        "Unfortunately, the personnel director refused to consider your request for a transfer."
+      ],
+      "a": 2,
+      "point": "句子插入——推薦信的最後一句",
+      "why": "這是一封推薦信，最後一句通常是總結推薦的立場，選 C（總之，我毫無保留地推薦瑞秋得到這個機會）。have no reservations about＝對……毫無保留。A 講產品、B 叫對方小心填申請表、D 講調職被拒，都跟推薦信無關。"
+    },
+    {
+      "id": "p2139",
+      "no": "2-39",
+      "part": "p6",
+      "ps": "p2-139",
+      "n": 139,
+      "q": "It operates completely -------.",
+      "opts": [
+        "silence",
+        "silent",
+        "silently",
+        "silencing"
+      ],
+      "a": 2,
+      "point": "詞性——修飾動詞要用副詞",
+      "why": "operates（運作）是不及物動詞，後面不需要受詞，空格要放副詞來修飾它，選 silently（安靜地）。completely 也是副詞，用來修飾 silently（完全安靜地）。silence 是名詞／動詞、silent 是形容詞、silencing 是動名詞。"
+    },
+    {
+      "id": "p2140",
+      "no": "2-40",
+      "part": "p6",
+      "ps": "p2-139",
+      "n": 140,
+      "q": "...it consumes less than half the electricity used by the previous model. -------",
+      "opts": [
+        "This feature helps wash even the dirtiest clothes in any circumstances.",
+        "That way, you can clean the floors in half the time.",
+        "This means you can change the water without much effort.",
+        "In addition, due to its compact design, it will fit in even the smallest storage room."
+      ],
+      "a": 3,
+      "point": "句子插入——繼續列產品的優點",
+      "why": "前面列了這台拖地機的優點：六種功能、沒有聲音、省電。空格再加一個優點最順，選 D（此外，因為設計小巧，最小的儲藏室也放得下），In addition 就是「再加一項」。A 洗衣服：這是拖地機不是洗衣機；B「這樣就能用一半的時間拖完」：前一句講的是省電，不是省時間；C 換水：前面沒提到水。"
+    },
+    {
+      "id": "p2141",
+      "no": "2-41",
+      "part": "p6",
+      "ps": "p2-139",
+      "n": 141,
+      "q": "We are so confident that you will be satisfied with this new -------.",
+      "opts": [
+        "clothing",
+        "produce",
+        "residence",
+        "appliance"
+      ],
+      "a": 3,
+      "point": "名詞字義——RT540 是什麼東西",
+      "why": "this new ___ 指的是 RT540 這台拖地機，是一種家電，選 appliance（家電、器具）。clothing（衣服）、residence（住宅）都不是；produce 當名詞是「農產品」，不是「產品」（產品是 product），是常見的陷阱。"
+    },
+    {
+      "id": "p2142",
+      "no": "2-42",
+      "part": "p6",
+      "ps": "p2-139",
+      "n": 142,
+      "q": "If you are not completely happy with the RT540, you can return ------- any time within three months...",
+      "opts": [
+        "theirs",
+        "it",
+        "us",
+        "yourself"
+      ],
+      "a": 1,
+      "point": "代名詞——指前面的 the RT540",
+      "why": "return 後面要接受詞，退回的東西是前面的 the RT540，單數的物品用 it。theirs（他們的東西）沒有可以指的對象；us（我們）、yourself（你自己）意思不對。"
+    },
+    {
+      "id": "p2143",
+      "no": "2-43",
+      "part": "p6",
+      "ps": "p2-143",
+      "n": 143,
+      "q": "...it can significantly reduce our time and help us ensure we ------- appropriate levels of stock.",
+      "opts": [
+        "maintaining",
+        "maintainable",
+        "maintain",
+        "maintenance"
+      ],
+      "a": 2,
+      "point": "詞性——子句裡缺動詞",
+      "why": "ensure (that) we ___ appropriate levels of stock：ensure 後面省略了 that，we 是子句的主詞，後面缺動詞，選 maintain（維持）。maintaining 不能單獨當動詞；maintainable 是形容詞；maintenance 是名詞。"
+    },
+    {
+      "id": "p2144",
+      "no": "2-44",
+      "part": "p6",
+      "ps": "p2-143",
+      "n": 144,
+      "q": "The account representatives ------- a software demonstration at the Jupiter Hotel here in New York on Thursday.",
+      "opts": [
+        "have conducted",
+        "are conducting",
+        "conducted",
+        "were conducted"
+      ],
+      "a": 1,
+      "point": "動詞時態——現在進行式表示已經排定的未來",
+      "why": "信是 5 月 9 日寫的，後面說想去看這場示範，所以週四的示範還沒發生。現在進行式可以表示「已經排好、不久就要發生的事」，選 are conducting。have conducted（已經辦了）、conducted（辦過了）都是過去的事；were conducted 是被動，後面不能再接受詞 a software demonstration。"
+    },
+    {
+      "id": "p2145",
+      "no": "2-45",
+      "part": "p6",
+      "ps": "p2-143",
+      "n": 145,
+      "q": "I think it would be really useful for me to see the software in action before we make a purchase. ------- I would really appreciate it if you could fill in for me here...",
+      "opts": [
+        "I think it would be great if you could attend the demonstration on my behalf.",
+        "Therefore, you are probably going to need some help with the installation.",
+        "At present, it is not possible for us to invest this amount of money in the software.",
+        "However, I am currently scheduled to provide staff training at that time on Thursday."
+      ],
+      "a": 3,
+      "point": "句子插入——前後語意有轉折",
+      "why": "前一句說「我想去看示範」，後一句卻請對方「來代我的班，讓我可以去看」，中間一定有個原因讓她去不了，選 D（不過，我週四那個時間排了要上員工訓練）。主旨 Thursday training 也對得上。A 請對方代她去看示範，跟後面「讓『我』可以去」矛盾；B 安裝、C 沒有預算，前後文都接不上。"
+    },
+    {
+      "id": "p2146",
+      "no": "2-46",
+      "part": "p6",
+      "ps": "p2-143",
+      "n": 146,
+      "q": "------- you are unable to do so, please let me know so that I can find an alternative solution.",
+      "opts": [
+        "If",
+        "Instead",
+        "When",
+        "Yet"
+      ],
+      "a": 0,
+      "point": "連接詞——表示假設的 If",
+      "why": "空格後面是完整句子，再接一個祈使句，要用連接詞。意思是「『如果』你沒辦法，請告訴我」，選 If。Instead（反而）、Yet（然而）當副詞不能連接兩個句子；When 是「當……的時候」，表示一定會發生，但對方不一定沒辦法，用 If 才對。"
+    },
+    {
+      "id": "p2147",
+      "no": "2-47",
+      "part": "p7",
+      "ps": "p2-147",
+      "n": 147,
+      "q": "Where would this form be found?",
+      "opts": [
+        "At a laundromat",
+        "At a hardware store",
+        "At a post office",
+        "In a hotel room"
+      ],
+      "a": 3,
+      "point": "推論地點——找表格上的線索",
+      "why": "題目問：這張表格會在哪裡看到？表格要填房號（Room），說「放在門邊會來收」，最下面寫 Times Square Hotel，是飯店房間裡的洗衣單，選 D。A 自助洗衣店是陷阱：雖然內容是洗衣，但不會要你填房號。"
+    },
+    {
+      "id": "p2148",
+      "no": "2-48",
+      "part": "p7",
+      "ps": "p2-147",
+      "n": 148,
+      "q": "What is implied on the form?",
+      "opts": [
+        "Laundry service is only available on weekdays.",
+        "Having a dress pressed will cost extra.",
+        "Room service is available 24 hours a day.",
+        "There is an extra charge for the express service."
+      ],
+      "a": 3,
+      "point": "細節——extra $5 → extra charge",
+      "why": "題目問：表格上暗示什麼？表格寫當日快速服務每件加收 5 元（An extra $5 per item），也就是快速服務要另外收費，選 D。A 只有平日、C 24 小時客房服務都沒提；B 熨燙本身沒說要加錢，加錢的是快速服務。"
+    },
+    {
+      "id": "p2149",
+      "no": "2-49",
+      "part": "p7",
+      "ps": "p2-149",
+      "n": 149,
+      "q": "What is NOT true about Wilmer Electronics according to the report?",
+      "opts": [
+        "Hundreds of workers will lose their jobs.",
+        "Several branch offices will be closed.",
+        "Some plants will be shut down.",
+        "The company has offices worldwide."
+      ],
+      "a": 2,
+      "point": "NOT 題——關閉（closed）和重整（restructured）不一樣",
+      "why": "題目問：關於 Wilmer Electronics，哪一項「不對」？A 裁員 200 人，對；B 孟買、倫敦、紐約、東京的辦公室會關閉，對；D 辦公室分布在這四個城市，遍布世界各地，對。C 工廠（plants＝factories）是「重整」（restructured），不是關閉，被關閉的是辦公室，選 C。"
+    },
+    {
+      "id": "p2150",
+      "no": "2-50",
+      "part": "p7",
+      "ps": "p2-149",
+      "n": 150,
+      "q": "What will the company do for those affected by the news?",
+      "opts": [
+        "Help them find new jobs",
+        "Provide special severance packages",
+        "Place them in a job-training program",
+        "Provide company housing"
+      ],
+      "a": 0,
+      "point": "換句話說——assist in searching for new job opportunities",
+      "why": "題目問：公司會替受影響的人做什麼？最後一句說公司會協助其他人在就業市場找新的工作機會（assist the rest in searching for new job opportunities），選 A。B 資遣費、C 職訓課程、D 宿舍都沒提。"
+    },
+    {
+      "id": "p2151",
+      "no": "2-51",
+      "part": "p7",
+      "ps": "p2-151",
+      "n": 151,
+      "q": "What is the purpose of the letter?",
+      "opts": [
+        "To announce a business loan policy",
+        "To ask about a homeowner's mortgage",
+        "To reschedule a sales meeting",
+        "To notify a client of the status of an application"
+      ],
+      "a": 3,
+      "point": "目的題——看第一句 This is to advise you that",
+      "why": "題目問：這封信的目的是什麼？第一句 This is to advise you that...（謹通知您）說房貸申請已經審核完、核准了，也就是通知客戶申請的結果，選 D。A 是房屋貸款不是企業貸款，也不是公布政策；B 是銀行通知客戶，不是詢問；C 沒提。"
+    },
+    {
+      "id": "p2152",
+      "no": "2-52",
+      "part": "p7",
+      "ps": "p2-151",
+      "n": 152,
+      "q": "Where most likely does Ms. Byrd work?",
+      "opts": [
+        "At a job placement agency",
+        "At an advertising company",
+        "At a financial institution",
+        "At a real estate agency"
+      ],
+      "a": 2,
+      "point": "推論——bank → financial institution",
+      "why": "題目問：伯德女士最可能在哪裡上班？信是 TD 銀行寄的，說伯德女士會跟王先生約時間簽貸款文件，所以她是銀行的人。銀行換句話說就是金融機構（financial institution），選 C。D 房仲是陷阱：雖然跟房子有關，但辦貸款的是銀行。"
+    },
+    {
+      "id": "p2153",
+      "no": "2-53",
+      "part": "p7",
+      "ps": "p2-153",
+      "n": 153,
+      "q": "Where is Mr. Ching?",
+      "opts": [
+        "At a shopping center",
+        "At an airport",
+        "Near a park",
+        "At his home"
+      ],
+      "a": 1,
+      "point": "推論地點——passport control、luggage",
+      "why": "題目問：Ching 先生在哪裡？他說 30 分鐘前通過護照查驗（passport control）、領了行李（luggage），這些都是機場才有的，選 B。"
+    },
+    {
+      "id": "p2154",
+      "no": "2-54",
+      "part": "p7",
+      "ps": "p2-153",
+      "n": 154,
+      "q": "At 2:44 P.M., what does Mr. Ching mean when he writes, \"Sure thing\"?",
+      "opts": [
+        "He knows where Mr. Draper is.",
+        "He doesn't have to worry about being late.",
+        "He is holding a brown leather bag.",
+        "He is sure that they will not be late for the meeting."
+      ],
+      "a": 1,
+      "point": "意圖題——看前一句說了什麼",
+      "why": "題目問：2:44 Ching 先生說「沒問題」是什麼意思？前一句 Draper 說「電話會議晚一點到也別擔心，會議是我主持的」，Ching 回 Sure thing，表示他知道了、不用擔心遲到，選 B。D 是陷阱：他不是確定「不會遲到」，而是遲到也沒關係；C 拿咖啡色皮包的是 Draper。"
+    },
+    {
+      "id": "p2155",
+      "no": "2-55",
+      "part": "p7",
+      "ps": "p2-155",
+      "n": 155,
+      "q": "Why was the letter written?",
+      "opts": [
+        "To give a reminder",
+        "To introduce a new editor",
+        "To promote a book",
+        "To offer a job"
+      ],
+      "a": 0,
+      "point": "目的題——Please note that → 提醒",
+      "why": "題目問：這封信為什麼要寫？信裡提醒布雷德先生訂閱 5 月 31 日到期（Please note that your subscription expires on May 31），請他續訂，目的是提醒，選 A。C 是陷阱：書是續訂的贈品，不是這封信要推銷的東西；B、D 沒提。"
+    },
+    {
+      "id": "p2156",
+      "no": "2-56",
+      "part": "p7",
+      "ps": "p2-155",
+      "n": 156,
+      "q": "What is Mr. Braid requested to do?",
+      "opts": [
+        "Make suggestions about an article",
+        "Send back a renewal form",
+        "Buy a copy of a book",
+        "Place an advertisement in a magazine"
+      ],
+      "a": 1,
+      "point": "要求題——complete and mail back → send back",
+      "why": "題目問：信裡要布雷德先生做什麼？第二段說附上續訂申請表，請填好寄回（the renewal application you need to complete and mail back to us），選 B。C 書是送的，不用買；A、D 沒提。"
+    },
+    {
+      "id": "p2157",
+      "no": "2-57",
+      "part": "p7",
+      "ps": "p2-155",
+      "n": 157,
+      "q": "What is suggested about Mr. Kaufmann?",
+      "opts": [
+        "He is a well-known editor.",
+        "He contributes to a magazine regularly.",
+        "He is in charge of the magazine's circulation.",
+        "He usually contacts subscribers himself."
+      ],
+      "a": 1,
+      "point": "推論——週刊裡固定出現的內容",
+      "why": "題目問：關於考夫曼先生，可以知道什麼？信裡把「比爾・考夫曼的投資建議」跟報導、專欄並列，當作這本週刊讀者平常會看到的內容，可見他固定替雜誌寫稿，選 B。contribute to a magazine＝替雜誌寫稿。C 負責發行的是寄信的山姆・庫柏；A、D 沒提。"
+    },
+    {
+      "id": "p2158",
+      "no": "2-58",
+      "part": "p7",
+      "ps": "p2-158",
+      "n": 158,
+      "q": "Why has the installation of the anchors been delayed?",
+      "opts": [
+        "The Kinetic Construction Company is currently understaffed.",
+        "A shipment has not arrived yet.",
+        "The weather has been unfavorable.",
+        "The anchors are too big to install."
+      ],
+      "a": 1,
+      "point": "細節——have not yet been received → has not arrived",
+      "why": "題目問：錨具的安裝為什麼延誤？第一段說錨具還沒從製造商那裡收到（have not yet been received from the manufacturer），也就是貨還沒到，選 B。人手不足、天氣不好、錨具太大都沒提。"
+    },
+    {
+      "id": "p2159",
+      "no": "2-59",
+      "part": "p7",
+      "ps": "p2-158",
+      "n": 159,
+      "q": "What was sent with the e-mail?",
+      "opts": [
+        "An application form",
+        "A financial document",
+        "A cost estimate",
+        "A list of contracts"
+      ],
+      "a": 1,
+      "point": "換句話說——invoice → financial document",
+      "why": "題目問：這封 e-mail 附了什麼？附件欄寫 Invoice.pdf，信裡也說 please find attached the invoice（隨信附上請款發票）。發票是一種財務文件，選 B。C 是陷阱：cost estimate 是「估價單」，是做之前估的；invoice 是做完之後請款用的。"
+    },
+    {
+      "id": "p2160",
+      "no": "2-60",
+      "part": "p7",
+      "ps": "p2-158",
+      "n": 160,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"That arrangement will protect you while solving the problems caused by our current cash flow difficulties.\"",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 2,
+      "point": "句子插入——That arrangement 指前面的哪個安排",
+      "why": "題目問：「這樣的安排既能保障您，也能解決我們現金流困難造成的問題」放在哪裡最好？That arrangement（那個安排）要指前面剛提到的一個做法。[3] 前面說「請立即付款，但保留 10% 等錨具裝好再付」：保留 10% 可以保障對方，先付款可以解決現金流，完全對得上，選 C。",
+      "ins": "That arrangement will protect you while solving the problems caused by our current cash flow difficulties."
+    },
+    {
+      "id": "p2161",
+      "no": "2-61",
+      "part": "p7",
+      "ps": "p2-161",
+      "n": 161,
+      "q": "What is the purpose of the advertisement?",
+      "opts": [
+        "To announce a new promotion",
+        "To list new flight destinations",
+        "To introduce a revised policy",
+        "To publicize a job opening"
+      ],
+      "a": 3,
+      "point": "目的題——We are currently looking for",
+      "why": "題目問：這則廣告的目的是什麼？第二段說正在找一位有經驗的導遊（We are currently looking for...），後面列出工作內容和條件，最後請人寄履歷，是徵人廣告，選 D。job opening＝職缺。"
+    },
+    {
+      "id": "p2162",
+      "no": "2-62",
+      "part": "p7",
+      "ps": "p2-161",
+      "n": 162,
+      "q": "What is NOT one of the requirements?",
+      "opts": [
+        "A driver's license",
+        "More than two years' work experience",
+        "Experience in advertising",
+        "The ability to establish relationships"
+      ],
+      "a": 2,
+      "point": "NOT 題——對照 Requirements 清單",
+      "why": "題目問：哪一項「不是」應徵條件？A 有效駕照，有；B 至少 2 年類似職務的經驗，有；D 能建立融洽關係（build rapport＝establish relationships），有。清單裡沒有廣告業的經驗，選 C。"
+    },
+    {
+      "id": "p2163",
+      "no": "2-63",
+      "part": "p7",
+      "ps": "p2-161",
+      "n": 163,
+      "q": "Where will the successful candidate possibly work?",
+      "opts": [
+        "Canada",
+        "Australia",
+        "China",
+        "New Zealand"
+      ],
+      "a": 1,
+      "point": "細節——工作地點在最後一段",
+      "why": "題目問：錄取的人可能在哪裡工作？最後一段說這份工作的地點是澳洲風景最美的地方之一（based in one of Australia's most picturesque locations），選 B。e-mail 結尾的 .com.au 也是澳洲的網域。"
+    },
+    {
+      "id": "p2164",
+      "no": "2-64",
+      "part": "p7",
+      "ps": "p2-164",
+      "n": 164,
+      "q": "What is stated about the new plant?",
+      "opts": [
+        "It will be larger than the company's plant in China.",
+        "It will be operational in March.",
+        "It will provide new jobs for 2,000 people.",
+        "It will manufacture a wide variety of shoes."
+      ],
+      "a": 2,
+      "point": "細節——數字對照",
+      "why": "題目問：關於新工廠，文中說了什麼？第一段說這個計畫預計創造 2,000 個新工作（create 2,000 new jobs），選 C。A 只說會成為「主要」生產基地，沒說比中國廠大；B 是 10 月開始運作，不是 3 月；D 做的是包包，不是鞋子。"
+    },
+    {
+      "id": "p2165",
+      "no": "2-65",
+      "part": "p7",
+      "ps": "p2-164",
+      "n": 165,
+      "q": "What is indicated about Atlantic Travel Goods Co.?",
+      "opts": [
+        "It will export leather footwear to China.",
+        "It will be investing in Vietnam for the first time.",
+        "It will sell bags made in Vietnam in February.",
+        "It will be managed by local citizens."
+      ],
+      "a": 1,
+      "point": "換句話說——the first investment → for the first time",
+      "why": "題目問：關於 Atlantic Travel Goods 公司，文中提到什麼？第二段說這個新計畫是這家公司在越南的第一筆投資（the first investment made by the well-known bag company in Vietnam），選 B。C 2 月是報導的日期；A、D 沒提。"
+    },
+    {
+      "id": "p2166",
+      "no": "2-66",
+      "part": "p7",
+      "ps": "p2-164",
+      "n": 166,
+      "q": "According to the article, why is Binh Duong a good manufacturing site for the company?",
+      "opts": [
+        "The community has experienced workers.",
+        "It offers significant incentives to foreign companies.",
+        "It already has an established distribution network for bags.",
+        "Major bag companies are relocating their operations to the province."
+      ],
+      "a": 0,
+      "point": "換句話說——skilled workers → experienced workers",
+      "why": "題目問：為什麼平陽省對這家公司是好的設廠地點？第三段執行長說新廠非常有利，因為當地有熟練的包包和皮革製造工人（given the presence of skilled workers），換句話說就是有經驗的工人，選 A。B 獎勵措施、C 配銷網路都沒提；D 其他大廠只是「開始感興趣」，沒說正在搬過去。"
+    },
+    {
+      "id": "p2167",
+      "no": "2-67",
+      "part": "p7",
+      "ps": "p2-164",
+      "n": 167,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"This means new jobs for local residents as well as numerous business opportunities for the province.\"",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 3,
+      "point": "句子插入——This means 要解釋前一句",
+      "why": "題目問：「這代表當地居民有新工作，該省也有許多商機」放在哪裡最好？This means 是在解釋前一句的原因或結果。[4] 前面說當地協會的成員對這個投資案很樂觀，接著解釋為什麼樂觀（有新工作、有商機）最順，選 D。[1] 後面的 It will be investing 的 It 要緊接著指公司，中間插一句會斷掉。",
+      "ins": "This means new jobs for local residents as well as numerous business opportunities for the province."
+    },
+    {
+      "id": "p2168",
+      "no": "2-68",
+      "part": "p7",
+      "ps": "p2-168",
+      "n": 168,
+      "q": "The word \"modified\" in paragraph 2, line 2, is closest in meaning to",
+      "opts": [
+        "assembled",
+        "revised",
+        "stipulated",
+        "translated"
+      ],
+      "a": 1,
+      "point": "同義字——modify＝修改",
+      "why": "題目問：第二段的 modified，意思最接近哪個字？regulations ... are issued and modified：法規被發布和「修改」，後一句也說 new and updated regulations（新增和更新的法規），選 revised（修訂）。assembled（組裝）、stipulated（規定）、translated（翻譯）都不合。"
+    },
+    {
+      "id": "p2169",
+      "no": "2-69",
+      "part": "p7",
+      "ps": "p2-168",
+      "n": 169,
+      "q": "According to the information, who may visit the facilities without advance notice?",
+      "opts": [
+        "Facility inspectors",
+        "Overseas customers",
+        "Cleaning personnel",
+        "The chief executive officer"
+      ],
+      "a": 0,
+      "point": "換句話說——without prior notice → without advance notice",
+      "why": "題目問：誰可以不事先通知就到廠區？INSPECTIONS 那段說檢查員依法可以不事先通知就到任何生產廠區（Inspectors are legally permitted to visit ... without prior notice），選 A。prior notice＝advance notice＝事先通知。"
+    },
+    {
+      "id": "p2170",
+      "no": "2-70",
+      "part": "p7",
+      "ps": "p2-168",
+      "n": 170,
+      "q": "What is suggested about the training sessions?",
+      "opts": [
+        "They are stored in video archives.",
+        "They take place twice a year.",
+        "They are created to train new managers.",
+        "They are held at the company headquarters."
+      ],
+      "a": 0,
+      "point": "細節——注意 quarterly 是一年四次",
+      "why": "題目問：關於訓練課程，可以知道什麼？最後一句說沒辦法看直播的人，可以之後從影片資料庫（video archive）觀看，表示課程有存成影片，選 A。B quarterly 是每季一次，一年四次，不是兩次；C 是所有主管都要上，不是只給新主管；D 是線上課程，不是在總公司上。"
+    },
+    {
+      "id": "p2171",
+      "no": "2-71",
+      "part": "p7",
+      "ps": "p2-168",
+      "n": 171,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"When this happens, the chief operating officer will inform the line managers.\"",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 2,
+      "point": "句子插入——this 指前面的哪件事",
+      "why": "題目問：「發生這種情況時，營運長會通知各線主管」放在哪裡最好？this 要指前面剛說的一個情況。[3] 前面說「有時法規變更會要求我們停止生產某個品牌或產品」，發生這種事時通知線上主管，後面再接「通常 24 小時內完成」，整段很順，選 C。這段的標題也是生產線變更，跟 line managers 對得上。",
+      "ins": "When this happens, the chief operating officer will inform the line managers."
+    },
+    {
+      "id": "p2172",
+      "no": "2-72",
+      "part": "p7",
+      "ps": "p2-172",
+      "n": 172,
+      "q": "Where most likely does Mr. Zapperossi work?",
+      "opts": [
+        "At a restaurant",
+        "In an office",
+        "At a sports shop",
+        "In a grocery store"
+      ],
+      "a": 0,
+      "point": "推論地點——訂位、食材、烤箱、廚房",
+      "why": "題目問：Zapperossi 先生最可能在哪裡上班？對話裡有 12 人訂位（reservation）、食材（ingredients）、預熱烤箱（oven）、客人點披薩、廚房（kitchen），是餐廳，選 A。D 雜貨店是陷阱：Sussie 只是去市場買食材。"
+    },
+    {
+      "id": "p2173",
+      "no": "2-73",
+      "part": "p7",
+      "ps": "p2-172",
+      "n": 173,
+      "q": "At 10:45 A.M., what does Ms. Vardy mean when she writes, \"I take it no one else can make it\"?",
+      "opts": [
+        "She has realized that no one else is available.",
+        "She can make it only if the other staff members are unable to get in early.",
+        "She thinks that she is the only one who has the skills to help.",
+        "She is highlighting the lack of space."
+      ],
+      "a": 0,
+      "point": "意圖題——I take it＝我想、看來",
+      "why": "題目問：10:45 Vardy 小姐說 I take it no one else can make it 是什麼意思？I take it (that)…＝「看來、我想是……」；make it＝趕到。前面 Sussie 要先去市場、Zoe 11 點前到不了，所以她的意思是「看來沒有別人能來」，於是休假也過去幫忙，選 A。C 不是只有她有能力，而是只有她有空；B、D 意思不對。"
+    },
+    {
+      "id": "p2174",
+      "no": "2-74",
+      "part": "p7",
+      "ps": "p2-172",
+      "n": 174,
+      "q": "What is suggested about Ms. Vardy?",
+      "opts": [
+        "She had other plans that she had to cancel.",
+        "She lives close to her workplace.",
+        "She is a supervisor.",
+        "She has another job."
+      ],
+      "a": 1,
+      "point": "換句話說——live around the corner → lives close",
+      "why": "題目問：關於 Vardy 小姐，可以知道什麼？10:54 她說 I only live around the corner（我就住在轉角），大約 10 分鐘就到，表示她住得離上班的地方很近，選 B。A 她只說今天休假，沒說取消了別的計畫；C、D 沒提。"
+    },
+    {
+      "id": "p2175",
+      "no": "2-75",
+      "part": "p7",
+      "ps": "p2-172",
+      "n": 175,
+      "q": "What are Mr. Zapperossi's instructions to Ms. Vardy?",
+      "opts": [
+        "To wash her hands",
+        "To use the back door",
+        "To greet the guests when they arrive",
+        "To get in touch with the suppliers"
+      ],
+      "a": 1,
+      "point": "細節——come around the back → use the back door",
+      "why": "題目問：Zapperossi 先生要 Vardy 小姐怎麼做？最後一則訊息：Please come around the back as the front door is locked（前門鎖著，請從後面繞進來），也就是走後門，選 B。"
+    },
+    {
+      "id": "p2176",
+      "no": "2-76",
+      "part": "p7",
+      "ps": "p2-176",
+      "n": 176,
+      "q": "What is suggested about the event?",
+      "opts": [
+        "It was launched for senior citizens.",
+        "It will showcase performances by local entertainers.",
+        "It is held every two years.",
+        "It will last until the end of the month."
+      ],
+      "a": 1,
+      "point": "換句話說——concert by local bands → local entertainers",
+      "why": "題目問：關於這個活動，可以知道什麼？第一段說藝術節有當地樂團的音樂會（a two-day concert by local bands），也就是當地表演者的演出，選 B。A 是為兒童辦的，不是銀髮族；C yearly 是每年一次，不是兩年一次；D 8 月 27 日結束，不是月底。"
+    },
+    {
+      "id": "p2177",
+      "no": "2-77",
+      "part": "p7",
+      "ps": "p2-176",
+      "n": 177,
+      "q": "What must participants do to have a chance to win raffle prizes?",
+      "opts": [
+        "Buy a ticket to the event",
+        "Purchase an item from any booth",
+        "Give a solo concert in front of the audience",
+        "Go to one of the activity booths"
+      ],
+      "a": 0,
+      "point": "細節——given away to ticketholders",
+      "why": "題目問：要怎樣才有機會抽中獎品？第二段說獎品會送給持票的人（will be given away to ticketholders），所以要買門票，選 A。raffle＝抽獎。"
+    },
+    {
+      "id": "p2178",
+      "no": "2-78",
+      "part": "p7",
+      "ps": "p2-176",
+      "n": 178,
+      "q": "When will the raffle prizes be distributed?",
+      "opts": [
+        "On August 17",
+        "On August 19",
+        "On August 25",
+        "On August 27"
+      ],
+      "a": 3,
+      "point": "兩處資訊合起來——結束時公布＋哪天結束",
+      "why": "題目問：抽獎獎品什麼時候發？第二段說得獎名單在藝術節結束時公布（at the end of the festival）；第一段說藝術節 8 月 27 日結束，選 D。A 是志工表格的截止日，B 是攤商登記截止日，C 是開始的日子。"
+    },
+    {
+      "id": "p2179",
+      "no": "2-79",
+      "part": "p7",
+      "ps": "p2-176",
+      "n": 179,
+      "q": "What is indicated about the volunteers?",
+      "opts": [
+        "They all need to mail event brochures.",
+        "They will receive discounted tickets.",
+        "They need to register by August 25.",
+        "They can register online."
+      ],
+      "a": 3,
+      "point": "換句話說——apply online → register online",
+      "why": "題目問：關於志工，文中提到什麼？報導最後一段說志工也可以上網申請（They can also apply online），選 D。B 志工是「免費」參加，不是打折；C 表格期限是 8 月 17 日；A 郵寄只是其中一種工作，不是每個人都要做。"
+    },
+    {
+      "id": "p2180",
+      "no": "2-80",
+      "part": "p7",
+      "ps": "p2-176",
+      "n": 180,
+      "q": "What is suggested about Mr. Dickerson?",
+      "opts": [
+        "He actively promotes children's rights.",
+        "He will be working at the ticket booth.",
+        "He applied to be a volunteer for the first time.",
+        "He prefers to be reached over the phone."
+      ],
+      "a": 3,
+      "point": "表格題——看打勾的地方",
+      "why": "題目問：關於迪克森先生，可以知道什麼？表格上「希望的聯絡方式」勾的是 By phone（電話），選 D。B 他勾的工作是活動服務台（Event Information Booth），不是售票；A、C 看不出來。"
+    },
+    {
+      "id": "p2181",
+      "no": "2-81",
+      "part": "p7",
+      "ps": "p2-181",
+      "n": 181,
+      "q": "What is indicated about the $50 registration charge?",
+      "opts": [
+        "It covers the entire day.",
+        "It has been discounted by $10.",
+        "It includes all the meals.",
+        "It is partly refundable."
+      ],
+      "a": 3,
+      "point": "換句話說——$10 is not refundable → partly refundable",
+      "why": "題目問：關於 50 元的報名費，文中提到什麼？第一封信說報名費 50 元，其中 10 元不能退（of which $10 is not refundable），也就是只有一部分可以退，選 D。A 是「每場」50 元，不是整天；B 10 元是不能退的部分，不是折扣；C 餐點沒提。"
+    },
+    {
+      "id": "p2182",
+      "no": "2-82",
+      "part": "p7",
+      "ps": "p2-181",
+      "n": 182,
+      "q": "What is true about the session focusing on setting shared goals?",
+      "opts": [
+        "It will conclude at 11:30 A.M.",
+        "It will be run by Sara Kim.",
+        "It will last for three hours.",
+        "It will be held in Room 4C."
+      ],
+      "a": 3,
+      "point": "表格題——找到那一列逐項核對",
+      "why": "題目問：關於「訂定共同目標」那一場，哪一項是對的？表格那一列：上午 11:30、Karen Farmer、4C 室。地點是 Room 4C，選 D。A 11:30 是「開始」的時間；B 講師是 Karen Farmer；C 每場都是兩小時。"
+    },
+    {
+      "id": "p2183",
+      "no": "2-83",
+      "part": "p7",
+      "ps": "p2-181",
+      "n": 183,
+      "q": "What does Mr. Jacobs indicate in his e-mail?",
+      "opts": [
+        "He has spoken to Ms. Kim via phone.",
+        "He was born and raised in Chorley.",
+        "He has attended events run by Ms. Kim.",
+        "An advance payment for the event has already been made."
+      ],
+      "a": 0,
+      "point": "細節——As I informed you on the phone",
+      "why": "題目問：Jacobs 先生在信裡提到什麼？第二封信說 As I informed you on the phone（就像我在電話裡跟您說的），表示他跟 Kim 女士通過電話，選 A。B 他說沒去過喬利；D 他要等確認之後才付款；C 沒提。"
+    },
+    {
+      "id": "p2184",
+      "no": "2-84",
+      "part": "p7",
+      "ps": "p2-181",
+      "n": 184,
+      "q": "At what time will the seminar that Mr. Jacobs plans to attend start?",
+      "opts": [
+        "10:00 A.M.",
+        "11:30 A.M.",
+        "12:30 P.M.",
+        "03:15 P.M."
+      ],
+      "a": 2,
+      "point": "雙篇整合——他選哪一場＋那一場幾點",
+      "why": "題目問：Jacobs 先生打算參加的那一場幾點開始？第二封信說他要參加 Kim 女士講「給予有建設性的回饋」的那一場；對照第一封信的表格，那一場是下午 12:30，選 C。B 11:30 是他原本最想上、但沒辦法參加的那一場。"
+    },
+    {
+      "id": "p2185",
+      "no": "2-85",
+      "part": "p7",
+      "ps": "p2-181",
+      "n": 185,
+      "q": "What would Mr. Jacobs like Ms. Kim to do?",
+      "opts": [
+        "Book a hotel for him",
+        "Provide him with driving directions",
+        "Update his contact number",
+        "Book a taxi for him"
+      ],
+      "a": 1,
+      "point": "要求題——provide me with directions",
+      "why": "題目問：Jacobs 先生希望 Kim 女士做什麼？第二封信最後說他沒去過喬利，希望對方告訴他怎麼去會場（provide me with directions to the venue），而且他會開車去，選 B。D 他自己開車，不用計程車；A、C 沒提。"
+    },
+    {
+      "id": "p2186",
+      "no": "2-86",
+      "part": "p7",
+      "ps": "p2-186",
+      "n": 186,
+      "q": "What did Allied Homes recently do?",
+      "opts": [
+        "Sold its furniture stores",
+        "Stopped selling traditional furniture",
+        "Changed its name to Comptoms Furnishings",
+        "Merged with a specialized furniture producer"
+      ],
+      "a": 3,
+      "point": "主旨——acquire／merger → merged with",
+      "why": "題目問：Allied Homes 最近做了什麼？報導第一句說它要收購 Comptoms Furnishings，備忘錄也說兩家的合併（merger）已經確定。Comptoms 專做傳統風格家具，是專門的家具製造商，選 D。A 是買別人，不是賣店；B 剛好相反，會繼續賣傳統家具；C 沒提改名。"
+    },
+    {
+      "id": "p2187",
+      "no": "2-87",
+      "part": "p7",
+      "ps": "p2-186",
+      "n": 187,
+      "q": "In the article, the word \"conflict\" in paragraph 1, line 7, is closest in meaning to",
+      "opts": [
+        "warfare",
+        "argument",
+        "disagreement",
+        "misjudgment"
+      ],
+      "a": 2,
+      "point": "同義字——be in conflict with＝跟……不一致",
+      "why": "題目問：報導第一段的 conflict，意思最接近哪個字？Their range is not in conflict with our strategic objective：他們的產品跟我們的策略目標不「衝突」，這裡是「兩件事不一致、互相牴觸」的意思，選 disagreement（不一致）。warfare（戰爭）、argument（爭吵）是人跟人之間的衝突，這裡講的是產品和目標；misjudgment 是判斷錯誤。"
+    },
+    {
+      "id": "p2188",
+      "no": "2-88",
+      "part": "p7",
+      "ps": "p2-186",
+      "n": 188,
+      "q": "How is Comptoms Furnishings different from Allied Homes?",
+      "opts": [
+        "Comptoms Furnishings operates throughout the nation.",
+        "The items for sale at Allied Homes include low-cost furniture.",
+        "Allied Homes keeps the same styling themes.",
+        "Comptoms Furnishings purchases pieces from a range of suppliers."
+      ],
+      "a": 1,
+      "point": "表格題——別把兩欄看反",
+      "why": "題目問：Comptoms 跟 Allied Homes 哪裡不同？看比較表：價位那一列，Comptoms 是高檔（High-end），Allied Homes 是各種預算（All budgets），所以 Allied Homes 賣的東西包含便宜的家具，選 B。其他三個選項都把兩家講反了：A 全國連鎖的是 Allied Homes；C 風格一貫不變的是 Comptoms；D 向供應商採購的是 Allied Homes。"
+    },
+    {
+      "id": "p2189",
+      "no": "2-89",
+      "part": "p7",
+      "ps": "p2-186",
+      "n": 189,
+      "q": "What is NOT suggested about the merged company?",
+      "opts": [
+        "Some Comptoms Furnishings managers will need to relocate.",
+        "Allied Homes will sell traditional furniture.",
+        "Allied Homes will no longer buy from suppliers.",
+        "Jack Lund will be a vice president in the new company."
+      ],
+      "a": 2,
+      "point": "NOT 題——三篇各找一項",
+      "why": "題目問：關於合併後的公司，哪一項「沒有」提到？A 備忘錄說 12 位主管要調到別的地區；B 報導說 Allied Homes 會繼續生產、販售 Comptoms 的傳統家具；D 報導說倫德會擔任資深副總裁。C 沒有任何地方說 Allied Homes 以後不再向供應商採購，報導反而說它不斷更新供應商，選 C。"
+    },
+    {
+      "id": "p2190",
+      "no": "2-90",
+      "part": "p7",
+      "ps": "p2-186",
+      "n": 190,
+      "q": "What will Mr. Lund probably do soon?",
+      "opts": [
+        "Stop working in the furniture business",
+        "Work in the design division of Allied Homes",
+        "Stop selling contemporary furniture",
+        "Move from Grange to Rivington"
+      ],
+      "a": 3,
+      "point": "三篇整合——他現在在哪、以後去哪",
+      "why": "題目問：倫德先生不久後可能會做什麼？報導說他現在是 Comptoms（在格蘭奇）的總裁，合併後要到 Allied Homes（在里文頓）當資深副總裁；備忘錄也說主管會被調到里文頓等地。所以他很可能從格蘭奇搬到里文頓，選 D。A 他還是在家具業；B 他是當副總裁，不是進設計部門；C 沒提。"
+    },
+    {
+      "id": "p2191",
+      "no": "2-91",
+      "part": "p7",
+      "ps": "p2-191",
+      "n": 191,
+      "q": "What is indicated about Walker Brothers?",
+      "opts": [
+        "It offers special sale prices.",
+        "It carries various household items.",
+        "It offers an unlimited warranty.",
+        "It delivers products outside the United States."
+      ],
+      "a": 3,
+      "point": "推論——從運費的說明看出來",
+      "why": "題目問：關於 Walker Brothers，文中提到什麼？收據下面說寄到美國本土運費 10 元，「其他訂單」加收 20 元，表示它也寄送到美國本土以外的地方，選 D。A 收據上是常客折扣，不是特賣；B 賣的是印表機、充電器這類電子用品，不是家用品；C 沒提保固。"
+    },
+    {
+      "id": "p2192",
+      "no": "2-92",
+      "part": "p7",
+      "ps": "p2-191",
+      "n": 192,
+      "q": "What is suggested about Mr. Trotter?",
+      "opts": [
+        "He is a regular customer at Walker Brothers.",
+        "He works at an equipment manufacturing company.",
+        "He has followed the guide properly.",
+        "He required a receipt with his delivery."
+      ],
+      "a": 0,
+      "point": "換句話說——frequent-customer → regular customer",
+      "why": "題目問：關於 Trotter 先生，可以知道什麼？收據上他拿到常客折扣（Frequent-customer discount），表示他常在這家店買東西，是老顧客，選 A。C 剛好相反，客服說說明書寫了要先確認，言下之意是他沒照做；D 收據說出貨時不會附收據；B 沒提。"
+    },
+    {
+      "id": "p2193",
+      "no": "2-93",
+      "part": "p7",
+      "ps": "p2-191",
+      "n": 193,
+      "q": "What section of the guide is referred to in the e-mail?",
+      "opts": [
+        "Thank You",
+        "Product Specifications",
+        "Instructions for Use",
+        "Warning"
+      ],
+      "a": 3,
+      "point": "三篇整合——e-mail 的話對應說明書哪一段",
+      "why": "題目問：e-mail 提到的是使用說明的哪一段？e-mail 說說明書清楚寫著「連接之前應該先確認裝置是否適用」。對照使用說明，Warning 那段寫「使用充電器前，請確認電壓是否相容」，就是這一段，選 D。"
+    },
+    {
+      "id": "p2194",
+      "no": "2-94",
+      "part": "p7",
+      "ps": "p2-191",
+      "n": 194,
+      "q": "With which item did Mr. Trotter experience a problem?",
+      "opts": [
+        "DSC101",
+        "DFC688",
+        "DSO1945",
+        "VC1918"
+      ],
+      "a": 2,
+      "point": "三篇整合——出問題的是充電器，再查編號",
+      "why": "題目問：Trotter 先生買的哪一樣東西出了問題？e-mail 說如果「您買的充電器」用不到了可以退貨，使用說明的警告也是在講充電器，所以出問題的是充電器。收據上充電器（Multiport Battery Charger）的編號是 DSO1945，選 C。"
+    },
+    {
+      "id": "p2195",
+      "no": "2-95",
+      "part": "p7",
+      "ps": "p2-191",
+      "n": 195,
+      "q": "In the e-mail, what does Walker Brothers offer Mr. Trotter?",
+      "opts": [
+        "A reduced price",
+        "A voucher for further purchase",
+        "Free delivery",
+        "Training on how to use the products"
+      ],
+      "a": 0,
+      "point": "換句話說——at cost, saving you $25 → reduced price",
+      "why": "題目問：e-mail 裡 Walker Brothers 提供 Trotter 先生什麼？第二段說替換電池可以用成本價賣給他，幫他省 25 元（provide these to you at cost, thereby saving you $25），也就是比較便宜的價格，選 A。at cost＝照成本價。折價券、免運費、使用教學都沒提。"
+    },
+    {
+      "id": "p2196",
+      "no": "2-96",
+      "part": "p7",
+      "ps": "p2-196",
+      "n": 196,
+      "q": "Which speaker focused on the issue of managing staff?",
+      "opts": [
+        "Mr. Smythe",
+        "Ms. Marceau",
+        "Mr. Trent",
+        "Ms. Yeo"
+      ],
+      "a": 2,
+      "point": "換句話說——Human Resources Management → managing staff",
+      "why": "題目問：哪一位講者談的是管理員工？管理員工就是人力資源管理（Human Resources Management），議程表上這一場是中午 12 點 Terrance Trent 先生講的，選 C。Smythe 講稅法、Marceau 講成長策略、Yeo 講現金流和財務規劃。"
+    },
+    {
+      "id": "p2197",
+      "no": "2-97",
+      "part": "p7",
+      "ps": "p2-196",
+      "n": 197,
+      "q": "Why did Ms. Estefan send the e-mail?",
+      "opts": [
+        "To arrange a meeting",
+        "To turn down an invitation",
+        "To ask about a conference program",
+        "To congratulate another speaker"
+      ],
+      "a": 1,
+      "point": "目的題——decline your kind offer → turn down",
+      "why": "題目問：Estefan 女士為什麼寄這封 e-mail？她先謝謝對方邀請她演講，接著說 10 月太忙，I am afraid I have to decline your kind offer（恐怕只能婉拒您的好意），是要拒絕邀請，選 B。turn down＝decline＝拒絕。"
+    },
+    {
+      "id": "p2198",
+      "no": "2-98",
+      "part": "p7",
+      "ps": "p2-196",
+      "n": 198,
+      "q": "What is NOT mentioned about Ms. Estefan?",
+      "opts": [
+        "She addressed the conference last year.",
+        "She is an employee at a university.",
+        "She is busy completing an important piece of work.",
+        "She lives close to where the conference is held."
+      ],
+      "a": 3,
+      "point": "NOT 題——一個一個對照 e-mail",
+      "why": "題目問：關於 Estefan 女士，哪一項「沒有」提到？A 她說去年第一次在這個活動演講；B 她說「大學這邊」會很忙，議程表也寫她是 Brackley 大學的；C 她必須在 10 月前完成一個新課程。D 她住在哪裡完全沒提，選 D。"
+    },
+    {
+      "id": "p2199",
+      "no": "2-99",
+      "part": "p7",
+      "ps": "p2-196",
+      "n": 199,
+      "q": "What is suggested about Mr. Higgins?",
+      "opts": [
+        "He made a presentation in the morning.",
+        "He is a specialist in outreach.",
+        "He attends the event every year.",
+        "He regularly makes presentations."
+      ],
+      "a": 0,
+      "point": "三篇整合——他替補誰、那一場幾點",
+      "why": "題目問：關於 Higgins 先生，可以知道什麼？信裡謝謝他「臨時替補上場」演講（stepping in ... on very short notice）；e-mail 裡 Estefan 女士婉拒了演講，並說可以推薦一個人。所以 Higgins 是替補 Estefan 的那一場，議程表上那一場是上午 11:00，選 A。B Estefan 說推薦的人專長跟她很不一樣，所以他不是社區推廣的專家；C、D 沒提。"
+    },
+    {
+      "id": "p2200",
+      "no": "2-100",
+      "part": "p7",
+      "ps": "p2-196",
+      "n": 200,
+      "q": "What was Mr. Higgins's presentation probably about?",
+      "opts": [
+        "Online banking",
+        "Small business finance",
+        "Shipping and supply management",
+        "Factory maintenance"
+      ],
+      "a": 2,
+      "point": "推論——從公司名稱和產品判斷",
+      "why": "題目問：Higgins 先生的演講可能在講什麼？他在 Greene & Sons 物流公司（Logistics）上班，信裡說很多人對他的「即時貨物追蹤應用程式」（live cargo tracking application）感興趣，所以演講跟運輸、物流有關，選 C。cargo＝貨物。"
     }
   ],
   "passages": {
@@ -5896,6 +7089,208 @@
         }
       ],
       "zh": "【產品資訊】\nLumin Telecom X-4550 智慧型手機\n\n這款暢銷手機很好用，可以上網、下載 app、通話、傳簡訊，還能做很多其他事。這支手機最有價值的功能，是就算在偏遠地區也能建立安全的無線連線。\n\n本機只相容 Lumin Telecom 的硬體，包括充電器、電源線和電池。\n\n附贈的 4 年產品保固涵蓋所有內部零件，但「不包括」外表損傷、正常磨損，或摔落造成的損壞。\n\n【網路評論】\n顧客評論\n產品：X-4550 智慧型手機\n顧客：強森・摩根\n\n這支手機大部分方面基本上都不錯。設計不夠好看，價格有點高，但收訊一直都像廣告說的一樣好。我還蠻滿意的。\n\n讓我失望的是螢幕，太容易刮傷了。用了兩週後，我拿回 Lumin Telecom 的門市，但客服人員只搬出保固條款。我覺得公司應該重新想想「正常磨損」到底是什麼意思。\n\n【回覆】\nLumin Telecom 客服部的回覆\n\n謝謝您的評論，您的意見對我們很重要。很遺憾，我們的 4 年保固明確排除表面磨損。從您描述的客服人員的回應來看，他的處理是正確的。如果您決定換手機，我們推薦 X-8000 型號，它的螢幕比您現在的型號更耐刮。我們也建議您加入白金保護方案，可以把內部零件的保固再延長一年，費用只要 175 元。我們希望確保您的產品得到最好的支援。期待您的意見，也希望未來多年都能好好為您服務。"
+    },
+    "p2-131": {
+      "title": "Questions 131-134 refer to the following article.",
+      "text": "Jet Tours, the area's biggest travel agency, will celebrate its 20th anniversary next Saturday.\n\n{131} the business was first founded, it employed just two people. The company rapidly expanded and now has over 10 branches, employing {132} 250 people. Jet Tours was recently awarded the Golden Trip Award for exemplary customer service.\n\nTo mark its anniversary, Jet Tours {133} a 15-percent discount on all vacations. In an interview yesterday, CEO Mark Peters commented, \"{134} It is our way of thanking them for their loyal business. We look forward to helping our patrons book their next vacation more affordably.\"",
+      "zh": "這一帶最大的旅行社 Jet Tours，下週六要慶祝成立 20 週年。\n\n公司剛成立時只有兩名員工。之後迅速擴張，現在有十多家分店，員工大約 250 人。Jet Tours 最近因為優異的顧客服務獲得了「黃金旅程獎」。\n\n為了紀念週年，Jet Tours 所有行程都會打 85 折。執行長馬克・彼得斯昨天受訪時說：「我們想和顧客一起慶祝週年。這是我們感謝他們長期支持的方式。期待幫我們的老主顧用更實惠的價格訂下一趟旅行。」"
+    },
+    "p2-135": {
+      "title": "Questions 135-138 refer to the following letter.",
+      "text": "To the Admissions Committee:\n\nI am writing this letter of recommendation in support of Rachel Holmes' application for admission to your institution. I have had an opportunity to get to know Rachel as her supervisor at Keys Electronics, {135} during this time, she has consistently impressed me with her {136} to achieving her objectives.\n\nRachel can always be dependable. She is punctual, pleasant and thoughtful, she is always ready to volunteer when the staff works overtime, and she is a popular member of the team. In fact, she was {137} two times within just three years of starting to work at Keys Electronics. This is a testament to her potential.\n\n{138}\n\nYours faithfully,\n\nJune Waters,\nDepartment Leader,\nKeys Electronics",
+      "zh": "致招生委員會：\n\n我寫這封推薦信，是為了支持瑞秋・霍姆斯申請貴校。我在 Keys Electronics 擔任她的主管，有機會認識她，而在這段期間，她對達成目標的投入一直讓我印象深刻。\n\n瑞秋一向很可靠。她守時、親切又體貼，同事加班時她總是樂意主動幫忙，在團隊裡也很受歡迎。事實上，她進 Keys Electronics 才三年就升遷了兩次，這足以證明她的潛力。\n\n總之，我毫無保留地推薦瑞秋得到這個機會。\n\n瓊・華特斯 敬上\n部門主管\nKeys Electronics"
+    },
+    "p2-139": {
+      "title": "Questions 139-142 refer to the following advertisement.",
+      "text": "Hygienic is delighted to announce the launch of the MopAid RT540. The RT540 includes six different sweeping functions that cover a range of surfaces and mopping speeds. It operates completely {139}. This simple, yet powerful, device also consumes very little energy; in fact, it consumes less than half the electricity used by the previous model. {140}\n\nWe are so confident that you will be satisfied with this new {141}. If you are not completely happy with the RT540, you can return {142} any time within three months of the date of purchase, and you will be provided with a full refund. For further information, visit our website at www.hygienic.com.",
+      "zh": "Hygienic 很高興宣布推出 MopAid RT540。RT540 有六種不同的清掃功能，適用各種地面和拖地速度。它運作時完全沒有聲音。這台簡單卻強大的機器也非常省電；事實上，它的耗電量不到上一代機種的一半。此外，因為設計小巧，就算是最小的儲藏室也放得下。\n\n我們非常有信心您會滿意這台新家電。如果您對 RT540 不是完全滿意，購買日起三個月內隨時可以退貨，我們會全額退款。更多資訊請上我們的網站 www.hygienic.com。"
+    },
+    "p2-143": {
+      "title": "Questions 143-146 refer to the following e-mail.",
+      "text": "To: Lee Whitaker <lwhitaker@hopeanalysis.com>\nFrom: Rachel Lutent <rlutent@hopeanalysis.com>\nDate: May 9\nSubject: Thursday training\n\nDear Lee,\n\nI have identified an organization in Chicago that provides cutting-edge inventory management software. According to the sales representative, it can significantly reduce our time and help us ensure we {143} appropriate levels of stock. The account representatives {144} a software demonstration at the Jupiter Hotel here in New York on Thursday. I think it would be really useful for me to see the software in action before we make a purchase. {145} I would really appreciate it if you could fill in for me here so that I can attend the demonstration. {146} you are unable to do so, please let me know so that I can find an alternative solution.\n\nBest regards,\n\nRachel",
+      "zh": "收件人：Lee Whitaker\n寄件人：Rachel Lutent\n日期：5 月 9 日\n主旨：週四的訓練\n\nLee 你好：\n\n我找到芝加哥一家提供最先進庫存管理軟體的公司。業務代表說，這套軟體可以大幅節省我們的時間，並幫我們維持適當的庫存量。他們的客戶代表週四要在紐約這裡的 Jupiter 飯店辦軟體示範。我覺得在購買之前，能親眼看到軟體實際運作會很有幫助。不過，我週四那個時間排了要幫員工上訓練課。如果你能來代我的班，讓我可以去看示範，我會非常感謝。如果你沒辦法，請告訴我，我好另外想辦法。\n\n祝好\n\nRachel"
+    },
+    "p2-147": {
+      "title": "Questions 147-148 refer to the following form.",
+      "docs": [
+        {
+          "k": "表格",
+          "text": "# Laundry • Dry Cleaning • Pressing\nPlease leave it by the door for pickup at 9:00 A.M. or dial 0342.\n\nPlease mark the service required.\n☐ Laundry\n☐ Dry Cleaning\n☐ Pressing\n☐ Express Service\n\nFor express same-day service,\nAn extra $5 per item will be added to your total bill.\n\nName: ________  Room: ________\n\nTimes Square Hotel New York"
+        }
+      ],
+      "zh": "洗衣・乾洗・熨燙\n請放在門邊，上午 9 點會來收，或撥 0342。\n\n請勾選需要的服務：\n□ 洗衣　□ 乾洗　□ 熨燙　□ 快速服務\n\n當日快速服務，每件加收 5 元，計入帳單。\n\n姓名：＿＿　房號：＿＿\n\n紐約時代廣場飯店"
+    },
+    "p2-149": {
+      "title": "Questions 149-150 refer to the following news report.",
+      "docs": [
+        {
+          "k": "新聞報導",
+          "text": "On December 1, Wilmer Electronics announced that it will lay off 200 employees in an effort to get the company out of the financial trouble it has been facing for the past few months. A spokesman for the company added that its offices in Mumbai, London, New York, and Tokyo will also be closed due to low productivity in those places. Further, factories in Shanghai and Beijing will be restructured to achieve cost-saving objectives. This implies a 10-percent reduction of the company's workforce. Offices in Mumbai and London will be shut down at the end of this year, and the rest will be closed in the first quarter of next year.\n\n\"While the cost-saving measures are an inevitable decision to stay competitive, Wilmer Electronics is committed to helping those affected,\" said James Hawkins, the president of Wilmer Electronics. Selected employees may be transferred to a different department or factory, and the company will assist the rest in searching for new job opportunities in the job market."
+        }
+      ],
+      "zh": "12 月 1 日，Wilmer Electronics 宣布將裁員 200 人，希望讓公司擺脫過去幾個月的財務困境。公司發言人補充說，孟買、倫敦、紐約和東京的辦公室也會因為當地生產力低而關閉。另外，上海和北京的工廠會進行重整，以達到節省成本的目標。這表示公司的員工人數會減少 10%。孟買和倫敦的辦公室今年底關閉，其他的明年第一季關閉。\n\nWilmer Electronics 總裁詹姆斯・霍金斯說：「節省成本的措施是為了保持競爭力不得不做的決定，但 Wilmer Electronics 一定會幫助受影響的人。」部分員工可能會調到別的部門或工廠，其他人公司會協助他們在就業市場找新的工作機會。"
+    },
+    "p2-151": {
+      "title": "Questions 151-152 refer to the following letter.",
+      "docs": [
+        {
+          "k": "信件",
+          "text": "# TD Bank\nDecember 17\n\nMr. Albert Wong\n830 10 Ave. SW\nCalgary, AB T2R 0A9\n\nDear Mr. Wong:\n\nMortgage Application\n\nThis is to advise you that we have completed our review of your recent application for a homeowner's mortgage and have approved it for a total loan amount of up to $175,000. The initial terms of the mortgage are 5 years at an annual fixed interest rate of 5.7%. You will soon be contacted by Megan Byrd, who will set up an appointment with you so that you can sign the final papers.\n\nWe thank you for your interest in working with our Mortgage Department, and we look forward to a long and mutually beneficial relationship. For additional information regarding the terms of your mortgage, please do not hesitate to contact me at 403-269-2420.\n\nSincerely,\n\nSusan West\nSenior Associate, Homeowner Loans"
+        }
+      ],
+      "zh": "TD 銀行\n12 月 17 日\n\n艾伯特・王先生\n（地址）\n\n王先生您好：\n\n房屋貸款申請\n\n謹通知您，我們已經審核完您最近的房屋貸款申請，並核准貸款總額最高 175,000 元。貸款初期條件是 5 年期、固定年利率 5.7%。梅根・伯德很快會跟您聯絡，跟您約時間簽最後的文件。\n\n感謝您選擇我們的房貸部門，期待長期互惠的合作關係。如果想進一步了解貸款條件，歡迎打 403-269-2420 跟我聯絡。\n\n蘇珊・韋斯特 敬上\n房屋貸款部資深專員"
+    },
+    "p2-153": {
+      "title": "Questions 153-154 refer to the following text message chain.",
+      "docs": [
+        {
+          "k": "簡訊",
+          "text": "Eric Ching [2:34 P.M.]\nWhere are you, Mr. Draper?\n\nEric Ching [2:38 P.M.]\nI cleared passport control 30 minutes ago and collected my luggage, but I cannot see you anywhere. Please let me know where you are.\n\nTom Draper [2:39 P.M.]\nPlease accept my apologies, I was stuck in traffic and have just arrived. I am in the elevator on my way up now. Are you at the agreed-upon meeting place?\n\nEric Ching [2:41 P.M.]\nOkay, no problem. I am at the meeting place now. But how can I recognize you?\n\nTom Draper [2:43 P.M.]\nI am wearing a black coat and carrying a brown leather bag. Don't worry if we are a little late for the conference call; I am leading it!\n\nEric Ching [2:44 P.M.]\nSure thing."
+        }
+      ],
+      "zh": "Eric Ching［2:34］\nDraper 先生，您在哪裡？\n\nEric Ching［2:38］\n我 30 分鐘前就通過護照查驗、領了行李，但到處都沒看到您。請告訴我您在哪裡。\n\nTom Draper［2:39］\n非常抱歉，我塞在車陣裡，剛剛才到。我在電梯裡，正要上去。您在約好的見面地點嗎？\n\nEric Ching［2:41］\n好，沒關係。我現在在見面地點。不過我要怎麼認出您？\n\nTom Draper［2:43］\n我穿黑色大衣，拿一個咖啡色皮包。電話會議就算晚一點到也別擔心，會議是我主持的！\n\nEric Ching［2:44］\n沒問題。"
+    },
+    "p2-155": {
+      "title": "Questions 155-157 refer to the following letter.",
+      "docs": [
+        {
+          "k": "信件",
+          "text": "# Finance Weekly\nApril 30\n\nDon Braid\n709 Honey Creek Dr.\nNew York, NY 10028\n\nDear Mr. Braid,\n\nDon't miss any issues of Finance Weekly! Please note that your subscription expires on May 31. If you renew your subscription before that date, you will receive a copy of Modern Finance, the latest book by financial expert Kim Bolan.\n\nEnclosed is the renewal application you need to complete and mail back to us. As you already know, Finance Weekly provides readers with a thorough analysis of the most significant news in business and finance. We hope that you have been satisfied with our timely reports, the investment tips from Bill Kaufmann, and the humorous columns of Eric Volmers.\n\nSincerely,\n\nSam Cooper\nCirculation Manager\n\nEnclosure"
+        }
+      ],
+      "zh": "《財經週刊》\n4 月 30 日\n\n唐・布雷德\n（地址）\n\n布雷德先生您好：\n\n別錯過任何一期《財經週刊》！提醒您，您的訂閱 5 月 31 日到期。如果在那之前續訂，您會收到一本《現代財經》，是財經專家金・波蘭的最新著作。\n\n隨信附上續訂申請表，請填好後寄回給我們。您也知道，《財經週刊》為讀者深入分析商業和財經界最重要的新聞。希望您一直都滿意我們即時的報導、比爾・考夫曼的投資建議，以及艾瑞克・沃默斯幽默的專欄。\n\n山姆・庫柏 敬上\n發行部經理\n\n附件"
+    },
+    "p2-158": {
+      "title": "Questions 158-160 refer to the following e-mail.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: James Newton\nFrom: Bill Gyles\nDate: June 12\nSubject: Request to Expedite Payment - Contract VHP-0754\nAttachment: Invoice.pdf\n\nDear Mr. James:\n\nDue to circumstances beyond our control, we have been unable to complete the final delivery phase of the wharf retaining wall under the contract. [1] All work has been completed except for the installation of the anchors, which have not yet been received from the manufacturer. These are expected to arrive within two weeks, and we plan to install them as soon as we receive them.\n\nIn the meantime, we are experiencing a serious cash flow problem, which is affecting our ability to complete a number of our other contracts, including the access road extension project (VHP-0820). [2] As you know, any delay in the completion of the access road will have a negative impact on other Phase 2 contracts.\n\nWe therefore request that you immediately release payment for the above-noted wharf retaining wall contract, subject to a 10% holdback to be payable upon completion of the anchors. [3]\n\nAccordingly, please find attached the invoice for the payment of $67,000 for contract VHP-0754.\n\nIf you have any questions, please contact me immediately at 250-298-6877. [4]\n\nOn behalf of our entire company, I thank you in advance for your cooperation.\n\nSincerely,\n\nBill Gyles\nContracts Manager\nKinetic Construction Company"
+        }
+      ],
+      "zh": "收件人：James Newton\n寄件人：Bill Gyles\n日期：6 月 12 日\n主旨：請求提前付款－合約 VHP-0754\n附件：Invoice.pdf\n\nJames 先生您好：\n\n由於我們無法控制的因素，合約中碼頭擋土牆的最後交付階段一直無法完成。除了錨具的安裝以外，所有工程都已完成，而錨具還沒從製造商那裡送到。預計兩週內會到，我們一收到就會安裝。\n\n同時，我們正面臨嚴重的現金流問題，影響到我們完成其他幾份合約的能力，包括聯絡道路延伸工程（VHP-0820）。您也知道，聯絡道路只要延誤，就會對第二期的其他合約造成負面影響。\n\n因此我們請求您立即支付上述碼頭擋土牆合約的款項，並保留 10%，等錨具安裝完成再付。這樣的安排既能保障您，也能解決我們目前現金流困難造成的問題。\n\n所以隨信附上合約 VHP-0754 的 67,000 元請款發票。\n\n如有任何問題，請立即打 250-298-6877 跟我聯絡。\n\n謹代表全公司，先感謝您的配合。\n\nBill Gyles 敬上\n合約經理\nKinetic 營造公司"
+    },
+    "p2-161": {
+      "title": "Questions 161-163 refer to the following advertisement.",
+      "docs": [
+        {
+          "k": "廣告",
+          "text": "# Tour Guide\n\nEscape Travel is an award-winning ecotourism group providing travelers with unique experiences in the Northern Territory. Our tailored tours offer amazing insights into the history of the land while exploring stunning Uluru-Kata Tjuta National Park.\n\nWe are currently looking for an experienced tour operator to join our team of professionals. You will be highly energetic with a strong sense of adventure and a sound knowledge of the area. A high level of communication, time management, and problem-solving skills are a must.\n\n# Responsibilities:\n• Driving guests from accommodations to the tour site and back\n• Preparing food and beverages in accordance with company guidelines\n• Guiding guests through the national park\n• Providing engaging and informative eco-focused guiding\n\n# Requirements:\n• A minimum of 2 years' experience in a comparable role\n• Excellent communication skills\n• Passion for the outdoors\n• Interest in an ability to interpret ecosystems and cultural history\n• A high level of customer service and the ability to build rapport\n• A valid driver's license\n\nThis is a rewarding position based in one of Australia's most picturesque locations. If you love the environment as much as you love people, then we want to hear from you. Send your résumé and cover letter to Harrison Mooney at hmooney@escapetravel.com.au."
+        }
+      ],
+      "zh": "導遊\n\nEscape Travel 是得過獎的生態旅遊集團，在北領地為旅客提供獨特的體驗。我們量身打造的行程，讓旅客一邊探索壯麗的烏魯魯－卡塔丘塔國家公園，一邊深入了解這片土地的歷史。\n\n我們正在找一位有經驗的導遊加入我們的專業團隊。你要精力充沛、富有冒險精神，並且非常熟悉當地。良好的溝通、時間管理和解決問題的能力是必備的。\n\n工作內容：\n• 開車接送客人往返住宿地點和景點\n• 依公司規定準備餐點和飲料\n• 帶客人遊覽國家公園\n• 提供生動又有內容的生態導覽\n\n條件：\n• 至少 2 年類似職務的經驗\n• 優秀的溝通能力\n• 熱愛戶外\n• 對解說生態系和文化歷史有興趣、有能力\n• 高水準的顧客服務，能和客人建立融洽的關係\n• 有效的駕照\n\n這是一份很有成就感的工作，工作地點是澳洲風景最美的地方之一。如果你愛環境就像愛人一樣，我們很想聽聽你的消息。請把履歷和求職信寄給 Harrison Mooney（hmooney@escapetravel.com.au）。"
+    },
+    "p2-164": {
+      "title": "Questions 164-167 refer to the following article.",
+      "docs": [
+        {
+          "k": "報導",
+          "text": "BINH DUONG, VIETNAM, FEBRUARY 20\nAtlantic Travel Goods Co. intends to move its manufacturing facility to Binh Duong province in Vietnam. [1] It will be investing $8 billion to set up its new bag manufacturing plant. The project is expected to create 2,000 new jobs for the province.\n\nLeading bag companies that are exporting bags made in China are starting to show interest in getting bags from Vietnam. The new project is the first investment made by the well-known bag company in Vietnam. The company operates a production facility in China but plans to make the Vietnamese plant its main production facility once it is set up. [2]\n\nAccording to the company's CEO, Richard Coleman, the new facility will be highly advantageous to the company, given the presence of skilled workers in bag and leather production. [3] He also revealed that the latest bag designs will be produced at the site.\n\nLan Kiet, head of the Bag and Footwear Association in Binh Duong, said that its members are optimistic about this venture. [4] Operations at the new production facility are scheduled to start in October."
+        }
+      ],
+      "zh": "越南平陽，2 月 20 日\nAtlantic Travel Goods 公司打算把製造廠搬到越南平陽省。公司將投資 80 億美元建立新的包包製造廠，預計替該省創造 2,000 個新工作。\n\n出口中國製包包的大廠，開始對從越南取得包包感興趣。這個新計畫是這家知名包包公司第一次在越南投資。公司在中國有一座生產廠，但計畫等越南廠建好後，把它當作主要的生產基地。\n\n公司執行長理查・科爾曼說，當地有熟練的包包和皮革製造工人，新廠對公司非常有利。他也透露，最新的包款會在這裡生產。\n\n平陽省箱包鞋類協會會長蘭傑說，協會成員對這個投資案很樂觀。這代表當地居民有新的工作，該省也有許多商機。新廠預計 10 月開始運作。"
+    },
+    "p2-168": {
+      "title": "Questions 168-171 refer to the following information.",
+      "docs": [
+        {
+          "k": "資訊",
+          "text": "# Paper Industry Regulations: Manager Guidelines\nSmithson Paper Co.\n\nOverview: All operations managers have full responsibility for managing their facilities and for ensuring operations are fully compliant with the legal guidelines detailed below.\n\nRegulations: The national and international regulations pertaining to the safety, production, and transportation of materials are issued and modified by the relevant authorities on a regular basis. Details of all new and updated regulations are distributed to the production managers. [1] These employees are responsible for reviewing all updates, regardless of the extent of the impact they have on the operation.\n\n# INSPECTIONS\nInspectors are legally permitted to visit any production facilities without prior notice. Such inspectors may be from the Ministries of Health, Labor, or Manufacturing. All operations and production managers have to provide the inspectors with the requested information and ensure they are satisfied with our production practices. [2]\n\n# PRODUCTION LINE CHANGES\nSometimes changes to regulations require us to cease producing a certain brand or product. [3] It will normally be done within 24 hours after receiving news of the new regulations.\n\n# TRAINING SESSIONS\nManagers are required to complete quarterly online training sessions. [4] Those who are unable to watch the live sessions due to work duties can do so later from our video archive."
+        }
+      ],
+      "zh": "造紙業法規：主管準則\nSmithson 造紙公司\n\n概要：所有營運經理都要對自己管理的廠區負全責，並確保營運完全符合下列法律規範。\n\n法規：有關物料安全、生產和運輸的國內外法規，主管機關會定期發布和修改。所有新增和更新的法規細節，都會發給生產經理。不論對營運的影響有多大，這些員工都有責任看過所有的更新。\n\n檢查\n檢查員依法可以不事先通知就到任何生產廠區。檢查員可能來自衛生部、勞動部或製造部。所有營運和生產經理都必須提供檢查員要求的資料，並確保他們對我們的生產作業滿意。\n\n生產線變更\n有時法規變更會要求我們停止生產某個品牌或產品。發生這種情況時，營運長會通知各線主管。通常會在收到新法規消息後 24 小時內完成。\n\n訓練課程\n主管每一季都要完成線上訓練課程。因為工作無法看直播的人，可以之後從影片資料庫觀看。"
+    },
+    "p2-172": {
+      "title": "Questions 172-175 refer to the following online chat discussion.",
+      "docs": [
+        {
+          "k": "線上聊天",
+          "text": "Frank Zapperossi [10:10 A.M.]\nHello, everyone. Can anyone make it into work early this morning to help me? We just received a reservation for a group of 12 people at the last minute.\n\nSussie Parcola [10:15 A.M.]\nI am on my way, but I am stopping to pick up some ingredients from the market on the way.\n\nZoe Small [10:35 A.M.]\nSorry, but I just woke up. I don't think I'll be able to make it before 11 A.M.\n\nPaula Vardy [10:45 A.M.]\nIt is my day off, but I take it no one else can make it; I will go in as soon as possible.\n\nSussie Parcola [10:54 A.M.]\nHi, Paula. How long will it take you to get here?\n\nPaula Vardy [10:54 A.M.]\nNot long as I only live around the corner. I'm about 10 minutes away.\n\nSussie Parcola [10:55 A.M.]\nGreat. Thank you, Paula. Please preheat the oven for me, and I will get there as soon as I can.\n\nFrank Zapperossi [10:57 A.M.]\nThat's a relief. Thanks, everyone.\n\nPaula Vardy [10:58 A.M.]\nI am nearly there. Can you let me know what the customers ordered?\n\nFrank Zapperossi [10:59 A.M.]\nPizza for most of the group, but there are a few other orders. Please come around the back as the front door is locked. I am waiting in the kitchen."
+        }
+      ],
+      "zh": "Frank Zapperossi［10:10］\n大家好。今天早上有誰可以提早來上班幫我？我們臨時接到一組 12 人的訂位。\n\nSussie Parcola［10:15］\n我在路上了，不過要先繞去市場買些食材。\n\nZoe Small［10:35］\n抱歉，我剛起床。11 點前應該到不了。\n\nPaula Vardy［10:45］\n我今天休假，不過看來沒有別人能到，我盡快過去。\n\nSussie Parcola［10:54］\n嗨，Paula。妳過來要多久？\n\nPaula Vardy［10:54］\n不用多久，我就住在轉角。大概 10 分鐘。\n\nSussie Parcola［10:55］\n太好了，謝謝妳，Paula。請幫我預熱烤箱，我會盡快到。\n\nFrank Zapperossi［10:57］\n鬆了一口氣。謝謝大家。\n\nPaula Vardy［10:58］\n我快到了。可以告訴我客人點了什麼嗎？\n\nFrank Zapperossi［10:59］\n大部分人點披薩，另外還有幾樣別的。前門鎖著，請從後面繞進來。我在廚房等。"
+    },
+    "p2-176": {
+      "title": "Questions 176-180 refer to the following article and form.",
+      "docs": [
+        {
+          "k": "報導",
+          "text": "# A Concert and Art Festival for Children\n\nTALLAHASSEE, FL – The yearly concert and art festival for the benefit of the Children's Charity Foundation will begin on Friday, August 25, and end on Sunday, August 27. The event is intended to raise funds for the foundation's various activities to promote awareness regarding children's health and education. The festival will include a two-day concert by local bands as well as art exhibits by local artists.\n\nTickets, which are priced at $15 per person, are sold at the main office of the charity foundation. They will also be sold at the entrance gate. Raffle prizes, including free trips to Disneyland and the Safari Zoo for the whole family, will be given away to ticketholders. Winners will be announced at the end of the festival.\n\nVarious booths, including food, toys, and activity booths, will be found on the festival grounds. Children can try out their artistic skills at the activity booths. Interested vendors may register at the charity foundation's office or call Mr. Adam McPherson at (850) 488-4735 or e-mail him at adam@ccf.org. The deadline for registration is on August 19.\n\nThe foundation is also in need of event volunteers. Interested volunteers can fill out an application form available at the foundation's main office. They can also apply online at www.childrencharity.org. Volunteers can attend the event for free."
+        },
+        {
+          "k": "表格",
+          "text": "# Volunteer Registration Form\n# August Concert and Art Festival\nMonday, July 31\n\nGeneral Instructions:\nPlease provide your contact details and other requested information below. The deadline for the submission of the form is on Thursday, August 17. Once we receive your application form, you will be given a ticket confirmation along with your volunteer number. Please bring the ticket confirmation and your volunteer number to the event.\n\nThank you for being one of our event volunteers!\n\nName: Francis Dickerson\nDate: August 17\nAddress: 325 Armor Road, Kansas City\nE-mail: dickerson@sc.net\nTelephone: 816-474-5543\n\nPlease specify your preferred mode of communication:\n☑ By phone  ☐ By e-mail\n\nPlease indicate which volunteer tasks you prefer:\n☐ Admission/Ticketing\n☑ Event Information Booth\n☐ Set-up/Breakdown\n☐ Mailings"
+        }
+      ],
+      "zh": "【報導】\n給兒童的音樂會和藝術節\n\n佛州塔拉赫西——為兒童慈善基金會募款的年度音樂會和藝術節，8 月 25 日星期五開始，8 月 27 日星期日結束。活動是要替基金會的各項活動募款，推廣大家對兒童健康和教育的重視。藝術節有當地樂團連續兩天的音樂會，還有當地藝術家的作品展。\n\n門票每人 15 元，在慈善基金會的總辦公室販售，入口處也買得到。持票的人可以參加抽獎，獎品包括全家免費去迪士尼樂園和野生動物園。得獎名單在藝術節結束時公布。\n\n會場有各種攤位，包括美食、玩具和活動攤位。小朋友可以在活動攤位試試自己的藝術才能。有興趣的攤商可以到基金會辦公室登記，或打電話、寄 e-mail 給亞當・麥克弗森先生。登記截止日是 8 月 19 日。\n\n基金會也需要活動志工。有興趣的人可以到基金會總辦公室填申請表，也可以上網申請。志工可以免費參加活動。\n\n【表格】\n志工登記表　八月音樂會和藝術節\n7 月 31 日星期一\n\n一般說明：\n請在下面填寫聯絡方式和其他資料。表格的繳交期限是 8 月 17 日星期四。收到申請表後，我們會給您門票確認單和志工編號。活動當天請帶門票確認單和志工編號。\n\n感謝您成為我們的活動志工！\n\n姓名：法蘭西斯・迪克森　日期：8 月 17 日\n地址、E-mail、電話：（略）\n\n希望的聯絡方式：☑ 電話　□ E-mail\n希望的志工工作：□ 入場／售票　☑ 活動服務台　□ 場地佈置／拆除　□ 郵寄"
+    },
+    "p2-181": {
+      "title": "Questions 181-185 refer to the following e-mails.",
+      "docs": [
+        {
+          "k": "電子郵件 1",
+          "text": "To: <colinjacobs@floored.com>\nFrom: <srkim@etuevents.com>\nDate: June 8\nSubject: Seminar Availability\n\nDear Mr. Jacobs,\n\nThanks for getting in touch about the availability of seminars at the Chorley Convention Center on September 15. We currently have the following sessions available:\n\n|Time|Instructor|Topic|Location\n|10:00 A.M.|Sara Kim|Getting Results From Meetings|Room 5F\n|11:30 A.M.|Karen Farmer|Setting Shared Goals|Room 4C\n|12:30 P.M.|Sara Kim|Providing Constructive Feedback|Room 1A\n|03:45 P.M.|David Lockwood|Assessing Development Plans|Room 5F\n\nWe currently charge a registration fee of $50 per participant per session, of which $10 is not refundable. Each session runs for two hours. The time and content may be subject to change. Please let me know should you have any further questions.\n\nSincerely,\n\nSara Kim\nETU EVENTS"
+        },
+        {
+          "k": "電子郵件 2",
+          "text": "To: <srkim@etuevents.com>\nFrom: <colinjacobs@floored.com>\nDate: June 9\nSubject: Training Seminars\n\nDear Ms. Kim,\n\nThanks for sending me a list of the conferences that still have space available. As I informed you on the phone, I have a business-critical meeting with a client that day and will not be able to attend the session I had been most interested in: Karen Farmer's seminar on setting team goals. Accordingly, I think the best option would be to attend your session on providing constructive feedback.\n\nI would appreciate it if you would reserve a seat for me at that seminar and confirm you have done so at your earliest convenience, so that I can make the appropriate payment and make my travel arrangements.\n\nI have not previously visited Chorley; therefore, it would be great if you could provide me with directions to the venue. As I will be arriving by car, it would also be useful if you could share details about the parking arrangements.\n\nThanks in advance.\n\nColin Jacobs"
+        }
+      ],
+      "zh": "【第一封】\n日期：6 月 8 日\n主旨：研討課名額\n\nJacobs 先生您好：\n\n謝謝您來詢問 9 月 15 日喬利會議中心研討課的名額。目前還有以下場次：\n\n上午 10:00｜Sara Kim｜讓會議有成果｜5F 室\n上午 11:30｜Karen Farmer｜訂定共同目標｜4C 室\n下午 12:30｜Sara Kim｜給予有建設性的回饋｜1A 室\n下午 3:45｜David Lockwood｜評估發展計畫｜5F 室\n\n目前每人每場報名費 50 元，其中 10 元不能退。每場兩小時。時間和內容可能會變動。有任何問題請告訴我。\n\nSara Kim 敬上\nETU EVENTS\n\n【第二封】\n日期：6 月 9 日\n主旨：訓練研討課\n\nKim 女士您好：\n\n謝謝您寄給我還有名額的場次清單。就像我在電話裡跟您說的，那天我跟客戶有個很重要的會議，沒辦法參加我原本最想上的那一場：Karen Farmer 講訂定團隊目標的研討課。所以我想最好的選擇是參加您講「給予有建設性的回饋」的那一場。\n\n麻煩您幫我在那一場保留一個位子，並盡快跟我確認，我好去付款和安排交通。\n\n我沒去過喬利，如果您能告訴我怎麼去會場就太好了。我會開車去，也請告訴我停車的安排。\n\n先謝謝您。\n\nColin Jacobs"
+    },
+    "p2-186": {
+      "title": "Questions 186-190 refer to the following article, memo, and chart.",
+      "docs": [
+        {
+          "k": "報導",
+          "text": "# Allied Homes Purchases Comptoms Furnishings\n\nThis week, Allied Homes of Rivington announced that it will acquire Comptoms Furnishings in Grange. According to an official news release, Allied Homes will continue to produce Comptoms' traditional line of furniture. It stated, \"Comptoms offers high-quality pieces that are produced in a classical style. Their range is not in conflict with our strategic objective of producing a wide range of furniture to suit all tastes.\"\n\nComptoms Furnishings was initially founded as a local furniture store that primarily produced 19th century-style pieces. While its product line has since significantly expanded, it has continued to maintain a strong reputation for providing traditional furniture styles, and its products have won multiple awards.\n\nAllied Homes produces a vast range of furniture styles from contemporary Scandinavian furniture to French Provincial. It continually updates its range and suppliers to ensure consumers always have access to inspiring design options. Allied Homes will sell high-quality Comptoms furniture as part of its future product lines.\n\nIt is anticipated that the current president of Comptoms Furniture, Jack Lund, will retain his position as senior vice president in the Allied Homes."
+        },
+        {
+          "k": "備忘錄",
+          "text": "To: Comptoms Executives\nFrom: Jack Lund, President\n\nAs the merger between Allied Homes and Comptoms Furnishings is now confirmed, it is likely that many of you will be assigned to new roles. Twelve executives will be asked to relocate to Rivington and other areas of the country as Traditional Design Corners are introduced to Allied Homes' stores. These temporary positions will last between three and six months."
+        },
+        {
+          "k": "比較表",
+          "text": "# Comparison Chart\n\n||Comptoms Furnishings|Allied Homes\n|Designs|Focus on traditional designs|Various styles\n|Style Themes|Consistent traditional designs|Reflective of trends\n|Source|Company built|Purchased from suppliers\n|Pricing|High-end|All budgets\n|Chain Size|Local supplier|National\n\nComptoms Furnishings is suitable for a small section within the larger Allied Homes by means of attracting high-end buyers."
+        }
+      ],
+      "zh": "【報導】\nAllied Homes 收購 Comptoms Furnishings\n\n本週，里文頓的 Allied Homes 宣布將收購格蘭奇的 Comptoms Furnishings。根據官方新聞稿，Allied Homes 會繼續生產 Comptoms 的傳統家具系列。新聞稿說：「Comptoms 提供古典風格的高品質家具。他們的產品跟我們『生產各式家具、滿足所有品味』的策略目標並不衝突。」\n\nComptoms Furnishings 一開始是一家本地家具店，主要生產 19 世紀風格的家具。之後產品線大幅擴充，但一直以提供傳統風格家具享有盛名，產品也得過很多獎。\n\nAllied Homes 生產的家具風格非常多，從當代北歐風到法式鄉村風都有。它不斷更新產品和供應商，確保消費者永遠有令人驚喜的設計可以選。Allied Homes 未來的產品線會販售高品質的 Comptoms 家具。\n\n預計 Comptoms 現任總裁傑克・倫德，會在 Allied Homes 擔任資深副總裁。\n\n【備忘錄】\n收件人：Comptoms 主管\n寄件人：總裁 傑克・倫德\n\nAllied Homes 和 Comptoms Furnishings 的合併已經確定，各位當中很多人可能會被分派新的職務。隨著 Allied Homes 的門市設立「傳統設計專區」，會有 12 位主管被要求調到里文頓和國內其他地區。這些臨時職務為期三到六個月。\n\n【比較表】\n（Comptoms Furnishings｜Allied Homes）\n設計：專注傳統設計｜各種風格\n風格主題：一貫的傳統設計｜反映流行趨勢\n來源：公司自己製造｜向供應商採購\n價位：高檔｜各種預算\n規模：本地供應商｜全國連鎖\n\nComptoms Furnishings 適合在比較大的 Allied Homes 裡當一個小專區，用來吸引高檔買家。"
+    },
+    "p2-191": {
+      "title": "Questions 191-195 refer to the following receipt, information, and e-mail.",
+      "docs": [
+        {
+          "k": "收據",
+          "text": "# WALKER BROTHERS\nCustomer name: Derrick Trotter\nAccount number: 5558888\nDate: September 1\n\n|Quantity|Ref#|Description|Price\n|1|DSC101|Laser Printer and Scanner|$345.00\n|1|DFC688|Laptop Soft Carry Case|$55.00\n|1|DSO1945|Multiport Battery Charger|$24.00\n|1|VC1918|Cordless Laser Pointer|$140.00\n\nSubtotal: $564.00\nFrequent-customer discount (7%): -$39.48\nShipping: $30.00\nAmount paid: $554.52\n\nA standard shipping cost of $10 is applied to all orders shipped within the continental United States. A $20 surcharge will be applied to all other orders.\nPlease print and retain this page as a record of your purchase as no receipt will be supplied with your delivery."
+        },
+        {
+          "k": "使用說明",
+          "text": "# USAGE GUIDE\n\nThank You: We know there are many competing products on the market, and we are grateful that you have chosen a WCW product. We guarantee that this product has been manufactured by our expert staff to the highest standards.\n\nProduct Specifications: This product is designed for international use and will function on voltage input between 110 and 250 volts. The device output is 25 volts/6 amps with an E16 socket type.\n\nInstructions for Use: Remove the product from the packaging and plug it in. There is no requirement for additional hardware or software.\n\nWarning: Before using the charger, check that the voltage level is compatible. The power level of the adapter is not adjustable, and the charger may be damaged if used with an unsuitable power supply."
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: Derrick Trotter <dertrotter@topaps.com>\nFrom: Customer Support <custsupp@walkerbros.com>\nDate: September 5\nSubject: Faulty\n\nWe regret that you experienced some issues with products purchased at our Walker Brothers store. The product guide clearly states that users should ensure the suitability of the device before connecting it. As a result, we cannot accept any responsibility for this unfortunate occurrence.\n\nWe do have replacement batteries for your laptop in stock, and, as a gesture of goodwill, we can provide these to you at cost, thereby saving you $25. If you have no further use for the charger you purchased, you can send it back to us for a full refund within 30 days of purchase in line with our return policy. Please ensure that it reaches us before September 30.\n\nSincerely,\n\nHermoine Houston\nWalker Brothers – Customer Support Team"
+        }
+      ],
+      "zh": "【收據】\nWALKER BROTHERS\n顧客姓名：Derrick Trotter　帳號：5558888　日期：9 月 1 日\n\n1｜DSC101｜雷射印表機兼掃描器｜345.00 元\n1｜DFC688｜筆電軟質提袋｜55.00 元\n1｜DSO1945｜多孔電池充電器｜24.00 元\n1｜VC1918｜無線雷射筆｜140.00 元\n\n小計：564.00 元\n常客折扣（7%）：-39.48 元\n運費：30.00 元\n實付金額：554.52 元\n\n寄送到美國本土的訂單，一律收標準運費 10 元。其他訂單加收 20 元。\n請列印並保留本頁作為購買紀錄，出貨時不會另附收據。\n\n【使用說明】\n感謝您：我們知道市面上有很多同類產品，很感謝您選擇 WCW 的產品。我們保證本產品是由專業人員以最高標準製造的。\n\n產品規格：本產品為全球通用設計，輸入電壓 110 到 250 伏特都可以用。輸出為 25 伏特／6 安培，插座類型 E16。\n\n使用方法：把產品從包裝取出，插上電源即可，不需要其他硬體或軟體。\n\n警告：使用充電器前，請確認電壓是否相容。變壓器的電力大小無法調整，如果搭配不合適的電源使用，充電器可能會損壞。\n\n【電子郵件】\n收件人：Derrick Trotter\n寄件人：客服部\n日期：9 月 5 日\n主旨：故障\n\n很遺憾您在 Walker Brothers 買的產品出了問題。產品說明清楚寫著，使用者在連接之前應該先確認裝置是否適用。因此，這次不幸的事件我們無法負責。\n\n我們有您筆電可用的替換電池現貨，為了表示善意，我們可以用成本價賣給您，幫您省 25 元。如果您買的充電器用不到了，依照我們的退貨政策，購買後 30 天內可以寄回來全額退款。請確保 9 月 30 日前寄到。\n\nHermoine Houston 敬上\nWalker Brothers 客服團隊"
+    },
+    "p2-196": {
+      "title": "Questions 196-200 refer to following schedule, e-mail, and letter.",
+      "docs": [
+        {
+          "k": "議程表",
+          "text": "# 9th Annual Small Business Conference\n# Schedule (last updated, August 13)\n\n|TIME|TOPIC\n|8:45 A.M.|Opening Address — Mr. Leo Blair – Local Chamber of Commerce\n|9:00 A.M.|Changes in Taxation Laws — Mr. Rupert Smythe – Smythe & Associates Tax Lawyers\n|9:45 A.M.|Growth Strategies — Ms. Sophie Marceau – Pronto Print Ltd.\n|10:30 A.M.|Morning Break\n|11:00 A.M.|Community Outreach — Dr. Gloria Estefan – Brackley University\n|12:00 P.M.|Human Resources Management — Mr. Terrance Trent – Trans Corp. Ltd.\n|1:00 P.M.|Lunch\n|2:00 P.M.|Cash Flow and Financial Planning — Ms. Michelle Yeo – AsiaPac Banking Corp Ltd.\n|3:00 P.M.|Open Forum (Questions and Answers)\n|4:00 P.M.|Closing Address — Mr. Leo Blair – Local Chamber of Commerce\n\nThis schedule is subject to change without notice. Please check online for updated information and details."
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: Leo Blair <lBlair@brackcoc.org.uk>\nFrom: Gloria Estefan <gestafan@bu.edu.uk>\nDate: August 25\nSubject: Small Business Conference\n\nDear Mr. Blair,\n\nMany thanks for your warm invitation to address the upcoming Small Business Conference. Having spoken at the event for the first time last year and seen firsthand what a valuable conference it is, I was very happy to receive your invitation to attend this year's event and once again to speak to the delegates. Unfortunately, this October will be a hectic time here at the university as I have to finalize a new program by then. Given the circumstances, I am afraid I have to decline your kind offer. However, I can recommend someone who is suitable for your conference. But his major interest is quite different from mine. If you would like to know more, contact me anytime. Please accept my apologies for any difficulties caused and best wishes for a successful conference this year.\n\nKind regards,\n\nGloria Estefan"
+        },
+        {
+          "k": "信件",
+          "text": "November 10\n\nAlex Higgins\nGreene & Sons Logistics\n22B Station Road\nGladstone, BK\n\nDear Mr. Higgins,\n\nI sincerely apologize for the delay in writing to you; it is a busy time of the year as we are working on our annual reports now. I would first like to thank you for stepping in to speak at the Small Business Conference on very short notice. Your experience of the industry and insight into future trends made your talk one of the most well received and regarded presentations of the day. I have received a great deal of positive feedback, and there has been a lot of interest in your live cargo tracking application. Thank you again for sharing your expertise. I wish you continued success in the future.\n\nYours Sincerely,\n\nLeo Blair"
+        }
+      ],
+      "zh": "【議程表】\n第 9 屆年度小型企業研討會\n議程（最後更新：8 月 13 日）\n\n上午 8:45｜開幕致詞：Leo Blair 先生（地方商會）\n上午 9:00｜稅法的變動：Rupert Smythe 先生（Smythe & Associates 稅務律師事務所）\n上午 9:45｜成長策略：Sophie Marceau 女士（Pronto Print 公司）\n上午 10:30｜上午休息\n上午 11:00｜社區推廣：Gloria Estefan 博士（Brackley 大學）\n中午 12:00｜人力資源管理：Terrance Trent 先生（Trans Corp. 公司）\n下午 1:00｜午餐\n下午 2:00｜現金流和財務規劃：Michelle Yeo 女士（AsiaPac 銀行）\n下午 3:00｜公開論壇（問答）\n下午 4:00｜閉幕致詞：Leo Blair 先生（地方商會）\n\n議程可能不另行通知就變動，最新資訊和細節請上網查看。\n\n【電子郵件】\n收件人：Leo Blair\n寄件人：Gloria Estefan\n日期：8 月 25 日\n主旨：小型企業研討會\n\nBlair 先生您好：\n\n非常感謝您熱情邀請我在即將舉行的小型企業研討會演講。我去年第一次在這個活動演講，親眼看到這是多有價值的研討會，所以收到您的邀請、能再次對與會者演講，我非常高興。可惜今年 10 月大學這邊會非常忙，因為我必須在那之前完成一個新的課程。在這種情況下，我恐怕只能婉拒您的好意。不過，我可以推薦一位適合貴研討會的人，只是他主要的專長跟我很不一樣。如果您想多了解，隨時跟我聯絡。造成不便請見諒，也祝今年的研討會圓滿成功。\n\nGloria Estefan 敬上\n\n【信件】\n11 月 10 日\n\nAlex Higgins\nGreene & Sons 物流公司\n（地址）\n\nHiggins 先生您好：\n\n這麼晚才寫信給您，真的很抱歉；現在是一年裡很忙的時候，我們正在做年度報告。首先要謝謝您在很臨時的情況下，替補上場在小型企業研討會演講。您對業界的經驗和對未來趨勢的見解，讓您的演講成為當天最受好評的幾場之一。我收到非常多正面的回饋，很多人對您的即時貨物追蹤應用程式很感興趣。再次謝謝您分享專業，祝您未來一切順利。\n\nLeo Blair 敬上"
     }
   }
 }
