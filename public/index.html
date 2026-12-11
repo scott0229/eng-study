@@ -1181,7 +1181,13 @@ header{display:flex;flex-direction:column;gap:14px}
     var a = EX2[c.w], i = c.xi || 0;
     return i && a && a[i - 1] ? {ex:a[i - 1][0], exz:a[i - 1][1]} : {ex:c.ex, exz:c.exz};
   }
-  function exDraw(c){ var a = c && !c.cloze && EX2[c.w]; if(c && !c.cloze) c.xi = a ? Math.floor(Math.random() * (a.length + 1)) : 0; }
+  var ex2Ready = false;   // ex2.json 載完了沒。還沒載完就抽的卡先用原本那句、記下 xiLate，載完再重抽（不然打開網頁的第一張永遠是原本那句）
+  function exDraw(c){
+    if(!c || c.cloze) return;
+    var a = EX2[c.w];
+    c.xi = a ? Math.floor(Math.random() * (a.length + 1)) : 0;
+    c.xiLate = !ex2Ready;
+  }
   var ROOTS = {};                         // 字根拆解：{單字: [[片段, 意思], …]}，public/roots.json（scripts/build_roots.py 產生）
   /* 克漏字題目：public/cloze.json（原創題）。每題變成 {cloze:true, id, q, opts, a, w:正確選項, zh, why} */
   var CLOZE = [];
@@ -5462,7 +5468,11 @@ header{display:flex;flex-direction:column;gap:14px}
   render();
   renderAccount();                        // 先照上次記得的帳號顯示；單字載入後 checkAccount 再跟伺服器確認
   fetch("/syl.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ SYL = d || {}; if(state.current && state.revealed) render(); }).catch(function(){});   // 音節斷點：載不到就不標
-  fetch("/ex2.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ EX2 = d || {}; }).catch(function(){});   // 第二、第三句例句：載不到就只用原本那句
+  fetch("/ex2.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){
+    EX2 = d || {}; ex2Ready = true;
+    var c = state.current;   // 第一張卡在 ex2.json 載完之前就抽了：還沒作答的話重抽一次
+    if(c && c.xiLate && histPos === -1 && !state.revealed){ exDraw(c); render(); }
+  }).catch(function(){});   // 第二、第三句例句：載不到就只用原本那句
   fetch("/roots.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ ROOTS = d || {}; if(state.current) render(); }).catch(function(){});   // 字根拆解：載不到就不顯示
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
