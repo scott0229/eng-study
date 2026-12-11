@@ -488,6 +488,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .wpt .wtip{padding:7px 10px;border-radius:6px;background:var(--gold-wash);color:var(--ink)}
 .wpt .wtip em{font-style:normal;font-weight:600;color:var(--gold);margin-right:.35em}
 .wpt .en{font-family:var(--f-word);font-size:1.05em}
+.wpt .nw{white-space:nowrap}
 .pos{
   font-family:var(--f-word);font-style:italic;font-weight:400;font-size:.85em;
   color:var(--shu);margin-right:.5em;   /* 詞性和後面的中文隔開一點 */
@@ -3709,11 +3710,17 @@ header{display:flex;flex-direction:column;gap:14px}
     if(!p) return;
     el.explain.textContent = "";
     el.explain.hidden = false;
-    function enText(node, t){            // 中文裡夾的英文（同類句型、拿掉空格的句子）用英文字體
-      t.split(/([A-Za-z][A-Za-z .,'’-]*[A-Za-z.])/).forEach(function(x, i){
+    function enText(node, t){            // 中文裡夾的英文（拿掉空格的句子、-ed、V-ing）用英文字體；有連字號的字整個不斷行（不然 -ed、V-ing 會從 - 斷開）
+      t.split(/(-?[A-Za-z][A-Za-z .,'’-]*[A-Za-z.])/).forEach(function(x, i){
         if(!x) return;
-        if(i % 2){ var e = document.createElement("span"); e.className = "en"; e.textContent = x; node.appendChild(e); }
-        else node.appendChild(document.createTextNode(x));
+        if(!(i % 2)){ node.appendChild(document.createTextNode(x)); return; }
+        var e = document.createElement("span"); e.className = "en";
+        x.split(/(\S*-\S*)/).forEach(function(y, j){
+          if(!y) return;
+          if(j % 2){ var n = document.createElement("span"); n.className = "nw"; n.textContent = y; e.appendChild(n); }
+          else e.appendChild(document.createTextNode(y));
+        });
+        node.appendChild(e);
       });
     }
     var h = document.createElement("div"); h.className = "wph";
