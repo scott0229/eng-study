@@ -578,9 +578,16 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 第四張 wrong-face4.png（使用者 2026-12-10 給的，頭上三個紅色問號的黑熊）：答錯的圖變四張，各 1/4（faceKind 5；4 是答對的歡呼圖）。
    圖裡問號佔了上半部，所以放 32px，臉才不會太小。 */
 .choices.face5 .choice[data-state="wrong"]::after{width:32px;height:32px;right:.6em;background-image:url("wrong-face4.png")}
+/* 第五張 wrong-face5.png（使用者 2026-12-11 自己畫的，頭上兩個「no」、戴藍帽子交叉手的白糰子；faceKind 8，class face8）：去掉深灰底、裁成正方形，使用者嫌大，放 26px。
+   答錯的袋子變六格：五張圖加「錯」印章，每六次答錯各出一次。 */
+.choices.face8 .choice[data-state="wrong"]::after{width:26px;height:26px;right:.75em;background-image:url("wrong-face5.png")}
 /* 答對的圖 right-face.png（使用者 2026-12-10 自己畫的：舉手歡呼、旁邊有彩色紙片）：答對時 1/3 的機率放在選對那格右邊，不寫 ✓。
    圖裡有手和紙片，臉只佔一部分，先放 34px，使用者要小一點，改 30px。 */
 .choices.yay .choice[data-state="right"]::after{content:"";width:30px;height:30px;right:.65em;background:url("right-face.png") center/contain no-repeat}
+/* 答對的第二、三張（使用者 2026-12-11 自己畫的）：right-face2.png 舉手、頭上一堆粉紅愛心的黑熊（faceKind 6），right-face3.png 說「耶伊~」、旁邊彩色紙片的白貓（faceKind 7）。
+   原圖是深灰底，已去背裁成正方形。使用者嫌大，先改 30px 還是大，最後放 26px（跟 wrong-face 一樣）。答對的袋子變五格：三張圖、「對」印章、寫 ✓，各 1/5。 */
+.choices.yay2 .choice[data-state="right"]::after{width:26px;height:26px;right:.75em;background-image:url("right-face2.png")}
+.choices.yay3 .choice[data-state="right"]::after{width:26px;height:26px;right:.75em;background-image:url("right-face3.png")}
 .choice[data-state]{cursor:default}
 .choice .cwrap{display:flex;flex-direction:column;gap:2px;padding:.12em 0}
 .choice .croots{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;font-size:calc(.82rem + 1px);line-height:1.4;color:var(--ink-soft)}
@@ -1826,7 +1833,7 @@ header{display:flex;flex-direction:column;gap:14px}
         var ch = cur.cloze ? cur.opts.map(function(t){ return {w:t}; })
           : (it.ch || []).map(function(w){ return BY_WORD[w]; });
         if(!ch.length || ch.some(function(x){ return !x; })) return null;
-        return {current:cur, choices:ch, picked:it.p || null, revealed:true, qm:MIX_MODES.indexOf(it.m) !== -1 ? it.m : null, xi:it.x === 1 || it.x === 2 ? it.x : 0, deco:it.d === "s" || it.d === 1 || it.d === 2 || it.d === 3 || it.d === 4 || it.d === 5 ? it.d : 0};
+        return {current:cur, choices:ch, picked:it.p || null, revealed:true, qm:MIX_MODES.indexOf(it.m) !== -1 ? it.m : null, xi:it.x === 1 || it.x === 2 ? it.x : 0, deco:it.d === "s" || it.d === 1 || it.d === 2 || it.d === 3 || it.d === 4 || it.d === 5 || it.d === 6 || it.d === 7 || it.d === 8 ? it.d : 0};
       }).filter(Boolean).slice(-HIST_MAX);
     }catch(e){ past = []; }
   }
@@ -2011,7 +2018,7 @@ header{display:flex;flex-direction:column;gap:14px}
      四張洗牌後一張一張拿，拿完再重洗，所以每四次答錯四張各出一次。袋子存在這台裝置（eng-facebag），重新整理不會重來。
      重洗後的第一張不跟上一張一樣（只管答錯的袋子）。 */
   function faceDraw(ok){   // ok：答對的袋子三格：歡呼的圖（4）、「對」印章（"s"）、寫 ✓（0），每三次答對各出一次；答錯的袋子五格：四張圖加「錯」印章，每五次答錯各出一次。STAMP_RATE 不再用
-    var all = ok ? [4, "s", 0] : [1, 2, 3, 5, "s"], key = ok ? "eng-yaybag" : "eng-facebag", bag = [], last = -1, i, j, t;
+    var all = ok ? [4, 6, 7, "s", 0] : [1, 2, 3, 5, 8, "s"], key = ok ? "eng-yaybag" : "eng-facebag", bag = [], last = -1, i, j, t;
     try{ var o = JSON.parse(localStorage.getItem(key) || "null"); if(o && Array.isArray(o.b)){ bag = o.b.filter(function(x){ return all.indexOf(x) !== -1; }).slice(0, all.length); last = o.l; } }catch(e){}
     if(!bag.length){
       bag = all.slice();
@@ -2022,6 +2029,7 @@ header{display:flex;flex-direction:column;gap:14px}
     try{ localStorage.setItem(key, JSON.stringify({b:bag, l:k})); }catch(e){}
     return k;
   }
+  function isYay(k){ return k === 4 || k === 6 || k === 7; }   // 答對的圖：4 歡呼、6 愛心黑熊、7 耶伊白貓
   var STAMP_RATE = 0.2, stampCard = null;   // 作答後 1/5 的機率蓋印章（使用者 2026-12-10 指定；之前每一題都蓋），其他照舊寫 ✓／✗。stampCard＝要蓋章的那一題
   function pick(c){
     if(!state.current || state.revealed) return;
@@ -3785,8 +3793,8 @@ header{display:flex;flex-direction:column;gap:14px}
     // 作答過（選了一個）：選的那一格右邊蓋印章，這一題不寫 ✓／✗。按愛心看答案的（沒有選）照舊寫 ✓
     var stampNow = !!(state.revealed && state.picked && stampCard === state.current);
     // 答錯而且抽中：放臉。蓋印章的那一題不放（印章和臉是同性質的東西，不同時出現；使用者 2026-12-10 指定印章優先）
-    var faceNow = !stampNow && !!(state.revealed && state.picked && state.current && faceCard === state.current && (state.picked === state.current.w) === (faceKind === 4));
-    el.choices.classList.toggle("face", faceNow && faceKind !== 4); el.choices.classList.toggle("yay", faceNow && faceKind === 4); el.choices.classList.toggle("face2", faceNow && faceKind === 2); el.choices.classList.toggle("face3", faceNow && faceKind === 3); el.choices.classList.toggle("face5", faceNow && faceKind === 5);   // 五題裡大約一題蓋章，其他照舊寫 ✓／✗
+    var faceNow = !stampNow && !!(state.revealed && state.picked && state.current && faceCard === state.current && (state.picked === state.current.w) === isYay(faceKind));
+    el.choices.classList.toggle("face", faceNow && !isYay(faceKind)); el.choices.classList.toggle("yay", faceNow && isYay(faceKind)); el.choices.classList.toggle("yay2", faceNow && faceKind === 6); el.choices.classList.toggle("yay3", faceNow && faceKind === 7); el.choices.classList.toggle("face2", faceNow && faceKind === 2); el.choices.classList.toggle("face3", faceNow && faceKind === 3); el.choices.classList.toggle("face5", faceNow && faceKind === 5); el.choices.classList.toggle("face8", faceNow && faceKind === 8);   // 五題裡大約一題蓋章，其他照舊寫 ✓／✗
     el.choices.classList.toggle("stamped", stampNow);
     if(el.choices.hidden) return;
     state.choices.forEach(function(c){
