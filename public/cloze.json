@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。 TEST 04 的 P6、P7（131–200，id p4131～p4200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 4-1～4-30。題目照書上印的謄打，書上前後不一致的地方也照留（149 的網址 www.frirus.com 和信箱 customers@fvirus.com；196 的電子郵件寫 khttampa.net、網頁網址卻是 khtstorage.com）。178 書上答案是 B（Cindy Rendowns，售後顧客關懷），D（Robert James，購買）也說得通，照書。",
   "items": [
     {
       "id": "s001",
@@ -8077,6 +8077,1198 @@
       "a": 3,
       "point": "兩篇對照——originally discussed 的那一天＝7 月 9 日",
       "why": "題目問：7 月 9 日會發生什麼事？要兩封信一起看。第一封信說 Bond 先生本來跟 Cambridge 說他 7 月 9 日有空；第二封信裡 Martin 說，Bond 先生告訴他「原本講好的那一天」沒空了，之後幾天才有空。原本講好的那一天就是 7 月 9 日，所以那天 Bond 先生會很忙，選 D。A 樣品是 Martin 自己帶去的，不是寄的；B 會員點數到期、C 客戶度假回來都沒提到。"
+    },
+    {
+      "id": "p4131",
+      "no": "4-31",
+      "part": "p6",
+      "ps": "p4-131",
+      "n": 131,
+      "q": "Thai Square, ------- on the corner of Canberra and Jamestown streets, is a new restaurant and great place to experience the tastes of Thailand.",
+      "opts": [
+        "locating",
+        "to locate",
+        "locates",
+        "located"
+      ],
+      "a": 3,
+      "point": "分詞——located（位在……的）",
+      "why": "句子的動詞已經有 is，兩個逗號中間只是補充說明 Thai Square 在哪裡，原本是 which is located on the corner…，省略 which is 之後剩下過去分詞 located。locate 是及物動詞「把……設在」，餐廳是「被設在」轉角，要用被動的 located；locating 是主動，後面要有受詞；to locate 和 locates 都不能這樣放在兩個逗號中間修飾名詞。"
+    },
+    {
+      "id": "p4132",
+      "no": "4-32",
+      "part": "p6",
+      "ps": "p4-131",
+      "n": 132,
+      "q": "------- it is by no means the best place to sample Thai food in New York, Thai Square offers a fantastic menu and delicious Thai dishes.",
+      "opts": [
+        "Since",
+        "While",
+        "If",
+        "Because"
+      ],
+      "a": 1,
+      "point": "連接詞——While（雖然）",
+      "why": "前半句說它「絕對不是紐約吃泰國菜最好的地方」，後半句說它「菜單很棒、菜很好吃」，前後意思相反，要用表示讓步的 While（雖然）。Since 和 Because 是「因為」，If 是「如果」，放進去前後都接不起來。"
+    },
+    {
+      "id": "p4133",
+      "no": "4-33",
+      "part": "p6",
+      "ps": "p4-131",
+      "n": 133,
+      "q": "（選一個句子放進空格）The curry there is certainly worth sampling, and the Thai salads and noodles are also very good. -------",
+      "opts": [
+        "I intend to share my opinions on Thai Square in the next edition.",
+        "I have nothing bad to say about the food I have sampled both times there.",
+        "In addition to Thai Square, there are a large number of Thai restaurants to try in New York.",
+        "I advise you to reserve a table because the restaurant is very small with limited seating."
+      ],
+      "a": 1,
+      "point": "句子插入——前面在稱讚菜色，接著總結自己吃過的感想",
+      "why": "前面一路在稱讚菜色（菜單很棒、咖哩值得一試、沙拉和麵也很好），接「我去吃了兩次，吃到的東西都沒什麼好挑剔的」最順，選 B。A 說下一期才要分享對 Thai Square 的看法，但這篇已經在評了；C 忽然講紐約還有很多泰國餐廳，跟前一句接不上；D 說餐廳很小、座位有限，文章沒有提過。"
+    },
+    {
+      "id": "p4134",
+      "no": "4-34",
+      "part": "p6",
+      "ps": "p4-131",
+      "n": 134,
+      "q": "If ------- do not have the time or energy to go downtown to eat at Blue Elephant, Thai Square is undoubtedly the next best choice.",
+      "opts": [
+        "I",
+        "they",
+        "you",
+        "she"
+      ],
+      "a": 2,
+      "point": "代名詞——you（指讀者）",
+      "why": "這是寫給讀者看的餐廳評論，最後一句是在給讀者建議：「如果『你』沒時間或力氣去市中心」，所以用 you。she 後面要接 does not，文法就不合；they 前面沒有可以指的人；I 是作者自己，可是這句是在建議別人。"
+    },
+    {
+      "id": "p4135",
+      "no": "4-35",
+      "part": "p6",
+      "ps": "p4-135",
+      "n": 135,
+      "q": "The first meeting will be held at the Kew Library on June 1. ------- meetings will take place on the first and third Monday of every month at 6:30 P.M.",
+      "opts": [
+        "Constant",
+        "Repetitive",
+        "Consecutive",
+        "Subsequent"
+      ],
+      "a": 3,
+      "point": "單字——subsequent（之後的）",
+      "why": "前一句講「第一次聚會」在 6 月 1 日，這一句講接下來的聚會固定在哪幾天，所以是「之後的聚會」，選 Subsequent。Constant 是持續不斷的，Repetitive 是一再重複（讓人覺得煩）的，Consecutive 是連續不間斷的，都不是「第一次之後的那些」的意思。"
+    },
+    {
+      "id": "p4136",
+      "no": "4-36",
+      "part": "p6",
+      "ps": "p4-135",
+      "n": 136,
+      "q": "（選一個句子放進空格）The first film we will discuss will be Fight Club. ------- The film is currently available for streaming and downloading through many sites.",
+      "opts": [
+        "He failed to attend the previous meetings.",
+        "It will not be available until June 12.",
+        "Participants should watch the film in advance of the meeting.",
+        "Please note that the library will not be open that day."
+      ],
+      "a": 2,
+      "point": "句子插入——前面說要討論哪部片，後面說哪裡看得到",
+      "why": "前一句說第一部要討論的電影是《Fight Club》，後一句說這部片在很多網站都看得到，中間放「參加的人要在聚會前先看完電影」最合理，後一句就是在告訴大家去哪裡看，選 C。A 的 He 前面沒有人可以指，而且這是第一次聚會；B 說 6 月 12 日前看不到，跟後一句「目前就看得到」矛盾；D 說圖書館那天不開，可是聚會就辦在圖書館。"
+    },
+    {
+      "id": "p4137",
+      "no": "4-37",
+      "part": "p6",
+      "ps": "p4-135",
+      "n": 137,
+      "q": "------- you would like to join the Kew Library film club, please e-mail Clayton Jones at cjones@kewlibrary.org to confirm your attendance.",
+      "opts": [
+        "Since",
+        "If",
+        "Until",
+        "Although"
+      ],
+      "a": 1,
+      "point": "連接詞——If（如果）",
+      "why": "後面是「請寄電子郵件確認出席」，前面是「您想加入電影社」，這是條件：「如果」想加入，就請寄信，選 If。Since 是「既然、因為」，但對方還不一定要加入；Until 是「直到」，Although 是「雖然」，意思都不通。"
+    },
+    {
+      "id": "p4138",
+      "no": "4-38",
+      "part": "p6",
+      "ps": "p4-135",
+      "n": 138,
+      "q": "Please e-mail Clayton Jones to confirm your attendance so that we ------- a sufficient number of chairs are available for all attendees.",
+      "opts": [
+        "can ensure",
+        "ensuring",
+        "has ensured",
+        "ensured"
+      ],
+      "a": 0,
+      "point": "so that + 主詞 + can + 原形動詞",
+      "why": "so that（為了讓、這樣才能）後面常接 can／will 加原形動詞，表示目的：「這樣我們『才能確保』椅子夠坐」，選 can ensure。ensuring 不能單獨當動詞；has ensured 的 has 跟主詞 we 不搭；ensured 是過去式，但這是之後才要做的事。"
+    },
+    {
+      "id": "p4139",
+      "no": "4-39",
+      "part": "p6",
+      "ps": "p4-139",
+      "n": 139,
+      "q": "（選一個句子放進空格）A recent study indicates that more and more people are experiencing workplace stress. -------",
+      "opts": [
+        "Research shows that the problem is serious for workers of all types.",
+        "It has become crucial to finding the right job.",
+        "Several female employees are not affected by these issues.",
+        "Research shows that many members of the staff are confused by this idea."
+      ],
+      "a": 0,
+      "point": "句子插入——前面提出職場壓力，接著說問題有多嚴重",
+      "why": "前一句說愈來愈多人有職場壓力，後面接著舉研究數字說明影響，中間放「研究顯示這個問題對各種工作者都很嚴重」最順，the problem 指的就是 workplace stress，選 A。B 講找到合適的工作，跟壓力無關；C 說有些女性員工不受影響，但第二段說職業婦女壓力最大；D 說員工對這個想法感到困惑，文章沒有這個意思。"
+    },
+    {
+      "id": "p4140",
+      "no": "4-40",
+      "part": "p6",
+      "ps": "p4-139",
+      "n": 140,
+      "q": "In one study, 62% of staff members ------- as being under a large amount of pressure exhibited a lack of concentration.",
+      "opts": [
+        "are described",
+        "will describe",
+        "described",
+        "to describe"
+      ],
+      "a": 2,
+      "point": "分詞——described（被形容為……的）",
+      "why": "這個句子的動詞已經有 exhibited（出現），一個句子不能再多一個動詞，所以 are described 和 will describe 不行。空格是用來修飾前面的 staff members：「『被形容為』壓力很大的員工」，是被動，用過去分詞 described（原本是 who were described as…）。to describe 是主動，後面還要有受詞。"
+    },
+    {
+      "id": "p4141",
+      "no": "4-41",
+      "part": "p6",
+      "ps": "p4-139",
+      "n": 141,
+      "q": "Organizations that operate in highly competitive industries tend to ask employees to work long hours ------- recruiting additional workers.",
+      "opts": [
+        "more than",
+        "such as",
+        "as well as",
+        "rather than"
+      ],
+      "a": 3,
+      "point": "片語——rather than（而不是）",
+      "why": "前面是「要求員工加班」，後面是「多請人」，這是兩種做法二選一：公司選擇叫人加班「而不是」多請人，選 rather than。such as 是「例如」，as well as 是「以及」，可是請人並不是加班的例子，也不是同時做的事；more than 是「比……多」，意思不通。"
+    },
+    {
+      "id": "p4142",
+      "no": "4-42",
+      "part": "p6",
+      "ps": "p4-139",
+      "n": 142,
+      "q": "Women who were combining motherhood with their professional working lives were revealed to be the most at risk of experiencing stress; -------, statistics indicate that working mothers frequently feel exhausted.",
+      "opts": [
+        "specific",
+        "specifically",
+        "specify",
+        "specification"
+      ],
+      "a": 1,
+      "point": "詞性——副詞 specifically（具體來說）",
+      "why": "空格前面是分號，後面有逗號，再接一個完整的句子，這個位置要放可以單獨修飾整句的副詞，選 specifically（具體來說），用來接著講更細的統計數字。specific 是形容詞，specify 是動詞，specification 是名詞，都不能這樣獨立放在句首。"
+    },
+    {
+      "id": "p4143",
+      "no": "4-43",
+      "part": "p6",
+      "ps": "p4-143",
+      "n": 143,
+      "q": "------- my passion for serving customers, I can offer advanced written communication skills, a confident attitude, and the ability to encourage colleagues to work cooperatively on a team.",
+      "opts": [
+        "Regardless of",
+        "In addition to",
+        "As soon as",
+        "As though"
+      ],
+      "a": 1,
+      "point": "介系詞片語——In addition to（除了……之外還有）",
+      "why": "空格後面是名詞 my passion for serving customers，再接著列出更多自己的優點，所以是「除了熱忱之外，還有……」，選 In addition to。As soon as（一……就）和 As though（好像）是連接詞，後面要接完整句子；Regardless of 是「不管」，意思不通。"
+    },
+    {
+      "id": "p4144",
+      "no": "4-44",
+      "part": "p6",
+      "ps": "p4-143",
+      "n": 144,
+      "q": "I can offer the ability to encourage colleagues to work ------- on a team.",
+      "opts": [
+        "cooperation",
+        "cooperative",
+        "cooperatively",
+        "cooperate"
+      ],
+      "a": 2,
+      "point": "詞性——副詞修飾動詞 work",
+      "why": "work 在這裡是不及物動詞，後面直接接介系詞片語 on a team，中間的空格是用來修飾動詞 work 的，要用副詞 cooperatively（合作地）。cooperation 是名詞，cooperative 是形容詞，cooperate 是動詞，都不能修飾動詞。"
+    },
+    {
+      "id": "p4145",
+      "no": "4-45",
+      "part": "p6",
+      "ps": "p4-143",
+      "n": 145,
+      "q": "（選一個句子放進空格）During the interview, I did not have the opportunity to mention that I previously did an internship as a customer service representative at Lim Industries. -------",
+      "opts": [
+        "Therefore, I am confident I will be an asset to your team.",
+        "This experience significantly enhanced my customer service skills.",
+        "I have attached my résumé to this letter for you to read.",
+        "I would be delighted to welcome you as a new team member."
+      ],
+      "a": 1,
+      "point": "句子插入——this experience 指前一句的實習",
+      "why": "前一句補充自己以前當過客服實習生，接「這段經驗讓我的客服能力進步很多」最順，This experience 指的就是那次實習，選 B。A 用 Therefore（所以），可是只說實習過，還沒說學到什麼，推不出結論；C 的履歷跟前一句沒有關係；D 是公司主管歡迎新人的話，不是應徵的人會說的。"
+    },
+    {
+      "id": "p4146",
+      "no": "4-46",
+      "part": "p6",
+      "ps": "p4-143",
+      "n": 146,
+      "q": "I ------- the interview opportunity. I would very much like a chance to work for you.",
+      "opts": [
+        "apologize",
+        "appreciate",
+        "appoint",
+        "anticipate"
+      ],
+      "a": 1,
+      "point": "單字——appreciate（感謝）",
+      "why": "面試昨天已經結束，這裡是對得到面試機會表示感謝，選 appreciate。anticipate 是「期待、預期」還沒發生的事，但面試已經面完了；apologize 是道歉，而且後面要加 for；appoint 是任命。"
+    },
+    {
+      "id": "p4147",
+      "no": "4-47",
+      "part": "p7",
+      "ps": "p4-147",
+      "n": 147,
+      "q": "Who is this notice intended for?",
+      "opts": [
+        "Dan Amman",
+        "Miko Tanaka",
+        "Mark Fields",
+        "Anthony Smith"
+      ],
+      "a": 0,
+      "point": "對象——看 Recipient（收件人）",
+      "why": "通知上寫 Recipient: Dan Amman，內文也說包裹送到「your business address」沒送成，所以這張通知是給收件人 Dan Amman 的，選 A。Miko Tanaka 是寄件人，Mark Fields 是客服部的聯絡人，Anthony Smith 是貨運公司發通知的人。"
+    },
+    {
+      "id": "p4148",
+      "no": "4-48",
+      "part": "p7",
+      "ps": "p4-147",
+      "n": 148,
+      "q": "According to the notice, what happened on March 18?",
+      "opts": [
+        "The parcel was sent back to the sender.",
+        "An employee couldn't pay for the parcel.",
+        "A second attempted delivery was made.",
+        "The parcel was claimed at the office."
+      ],
+      "a": 1,
+      "point": "細節——打勾的原因和 Remarks",
+      "why": "3 月 18 日送貨沒成功，打 X 的原因是 Payment not made upon delivery，備註寫「An employee in your office didn't have enough money for payment」，就是有員工付不出錢，選 B。包裹沒有退回寄件人；第二次投遞是 3 月 20 日的事；包裹也還沒被領走。"
+    },
+    {
+      "id": "p4149",
+      "no": "4-49",
+      "part": "p7",
+      "ps": "p4-149",
+      "n": 149,
+      "q": "Why is the company contacting Mr. Middleton?",
+      "opts": [
+        "To inform him that his subscription is about to expire",
+        "To notify him of an incomplete order he placed",
+        "To alert him to the danger of a new computer virus",
+        "To ask him to register for regular software updates"
+      ],
+      "a": 3,
+      "point": "寫信目的——第二段第一句",
+      "why": "信裡說「To receive maximum protection, sign up to receive regular software updates」，接著教他到網站輸入訂閱編號，就是請他登記定期更新，選 D。信裡沒有說訂閱快到期、訂單沒完成，也沒有警告某一種新病毒。"
+    },
+    {
+      "id": "p4150",
+      "no": "4-50",
+      "part": "p7",
+      "ps": "p4-149",
+      "n": 150,
+      "q": "What is indicated about the software?",
+      "opts": [
+        "It can be installed on more than one computer for an additional fee.",
+        "The subscription for it must be renewed every six months.",
+        "Customers receive a subscription number for it.",
+        "A new version of it is issued once a month."
+      ],
+      "a": 2,
+      "point": "細節——subscription number",
+      "why": "信裡請他輸入「your antivirus program subscription number: 03592」，表示顧客會拿到一組訂閱編號，選 C。裝在多台電腦要加錢、每半年續約一次，信裡都沒說；更新是每天（daily updates），不是每個月出新版。"
+    },
+    {
+      "id": "p4151",
+      "no": "4-51",
+      "part": "p7",
+      "ps": "p4-151",
+      "n": 151,
+      "q": "Why did Ms. Moore write the letter to Ms. Roberts?",
+      "opts": [
+        "To accept a job offer",
+        "To set up an interview",
+        "To place an order",
+        "To assign a task"
+      ],
+      "a": 0,
+      "point": "寫信目的——第一句",
+      "why": "信的第一句就是「I accept your offer to join Radio Shack Electronics as a sales director」，她是寫信接受這份工作，選 A。面試已經結束了，信裡也沒有訂東西或指派工作。"
+    },
+    {
+      "id": "p4152",
+      "no": "4-52",
+      "part": "p7",
+      "ps": "p4-151",
+      "n": 152,
+      "q": "What is indicated about Ms. Moore?",
+      "opts": [
+        "She used to work with Ms. Roberts.",
+        "She will quit Radio Shack Electronics in December.",
+        "She currently works for Future Electronics.",
+        "She plans to conduct a job interview soon."
+      ],
+      "a": 2,
+      "point": "推論——最後一段的聯絡方式",
+      "why": "她說一月前兩週還要在「my current position」（目前的工作）主持訓練，最後又說 1 月 15 日前可以打電話到 Future Electronics 找她，可見她現在在 Future Electronics 上班，選 C。Radio Shack Electronics 是她要去的新公司，不是要離開的；她跟 Roberts 小姐是面試認識的；她要主持的是訓練研討會，不是面試。"
+    },
+    {
+      "id": "p4153",
+      "no": "4-53",
+      "part": "p7",
+      "ps": "p4-153",
+      "n": 153,
+      "q": "At 4:07 P.M., what does Mr. Silcock mean when he writes, \"I was very shocked by the attendees' level of safety awareness\"?",
+      "opts": [
+        "The participants complained about the test.",
+        "The participants were not able to follow basic instructions.",
+        "Fewer employees attended the training session than he had anticipated.",
+        "The employees did not perform as well on the safety test as he had anticipated."
+      ],
+      "a": 3,
+      "point": "句意題——看這句話後面接的說明",
+      "why": "他說完很震驚，馬上解釋：請大家做安全流程的小測驗，「The average score was just 6 out of 10!」，後面又說題目不難，只是複習進公司時學過的東西。所以他的意思是員工考得比他預期的差，選 D。沒有人抱怨測驗，也沒有說大家聽不懂指示或來的人太少。"
+    },
+    {
+      "id": "p4154",
+      "no": "4-54",
+      "part": "p7",
+      "ps": "p4-153",
+      "n": 154,
+      "q": "What will Ms. Cobham most likely do next?",
+      "opts": [
+        "Send a copy of the questions",
+        "Enroll in the training course",
+        "Place an order for stationery",
+        "Contact the head of another department"
+      ],
+      "a": 3,
+      "point": "下一步——最後一則訊息",
+      "why": "Cobham 小姐最後說「I will speak to Mr. Alliash and raise the issue with him」，而 Alliash 先生是 the director of HR（人資處長），所以她接下來會去聯絡另一個部門的主管，選 D。寄題目是她請 Silcock 先生做的事，不是她自己要做的；她也沒說要報名課程或訂文具。"
+    },
+    {
+      "id": "p4155",
+      "no": "4-55",
+      "part": "p7",
+      "ps": "p4-155",
+      "n": 155,
+      "q": "Who wrote the article?",
+      "opts": [
+        "A newspaper reporter",
+        "Chief Executive Officer",
+        "A corporate consultant",
+        "A job seeker"
+      ],
+      "a": 2,
+      "point": "作者身分——文章最後一行",
+      "why": "文章最後寫「Johan Walker is the chief consultant at Global Management Consulting Firm」，他是管理顧問公司的首席顧問，選 C。chief consultant 是首席顧問，不是執行長（Chief Executive Officer）。"
+    },
+    {
+      "id": "p4156",
+      "no": "4-56",
+      "part": "p7",
+      "ps": "p4-155",
+      "n": 156,
+      "q": "What is the purpose of the article?",
+      "opts": [
+        "To discuss the best ways to find a job as a management consultant",
+        "To provide supervisors with ways to raise staff morale",
+        "To come up with the most convenient schedules for staff members",
+        "To give a list of things to be done in order to promote a product"
+      ],
+      "a": 1,
+      "point": "主旨——標題和第一段",
+      "why": "標題是 Tips on How to Motivate Your Team，第一段說主管不一定能加薪，但可以用別的方法「boosting morale」，接著列出幾個做法，所以是給主管提振員工士氣的方法，選 B。彈性工時只是其中一項做法，不是全文重點；文章也不是在講找工作或推銷產品。"
+    },
+    {
+      "id": "p4157",
+      "no": "4-57",
+      "part": "p7",
+      "ps": "p4-155",
+      "n": 157,
+      "q": "According to the article, what is NOT recommended to managers?",
+      "opts": [
+        "Increase employee salaries annually",
+        "Post the achievements of staff members in a newsletter",
+        "Celebrate special events with employees",
+        "Inform employees of opportunities to expand their learning"
+      ],
+      "a": 0,
+      "point": "NOT 題——四個建議逐一核對",
+      "why": "B 對應第一點（用公司刊物公布員工的成就），C 對應第三點（幫員工慶生），D 對應第四點（提供訓練和進修的資訊）。文章只說加薪也許最有效、但主管不一定有權力做到，並沒有建議每年加薪，選 A。"
+    },
+    {
+      "id": "p4158",
+      "no": "4-58",
+      "part": "p7",
+      "ps": "p4-158",
+      "n": 158,
+      "q": "What is being reported?",
+      "opts": [
+        "A new pricing structure for public transportation",
+        "A proposed construction project",
+        "The recent expansion of an airfield",
+        "Traffic congestion on the city's highways"
+      ],
+      "a": 1,
+      "point": "主旨——報導第一句",
+      "why": "第一句說市府官員「revealed plans for a new airport」，後面講兩個候選地點、最後決定要等明年，所以是一項規劃中的建設計畫，選 B。機場還沒蓋，不是已經擴建；擁擠的是附近的機場，不是公路；也沒有提到大眾運輸的票價。"
+    },
+    {
+      "id": "p4159",
+      "no": "4-59",
+      "part": "p7",
+      "ps": "p4-158",
+      "n": 159,
+      "q": "According to the article, why does Mr. Addison support the plan?",
+      "opts": [
+        "It will promote international travel.",
+        "It will improve the public image of Delton.",
+        "It will help the local economy.",
+        "It will provide faster rail service to Grand Rapids."
+      ],
+      "a": 2,
+      "point": "細節——第三段 Addison 先生說的話",
+      "why": "Addison 先生說機場「bring more jobs to Delton」而且「boost the number of visitors to our city」，工作機會和遊客變多都是對當地經濟有幫助，選 C。他沒有提到國際旅遊、Delton 的形象或鐵路。"
+    },
+    {
+      "id": "p4160",
+      "no": "4-60",
+      "part": "p7",
+      "ps": "p4-158",
+      "n": 160,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 2,
+      "point": "句子插入——It 指 Flint 那塊地，跟 Delton 的 30 英里對比",
+      "why": "要插入的句子說「它離市中心大約 10 英里」，It 要指一個地點。[3] 的前一句在介紹 Flint 那塊地（交通方便但靠近住宅區），後一句說 Delton「離市區 30 英里」，兩個地點的距離剛好拿來對比，所以放 [3]，選 C。[2] 的前一句是「有兩個地點」，It 不知道指哪一個；[1] 和 [4] 前面講的是機場的好處和政府的決定，都接不上。",
+      "ins": "It is located about 10 miles from the city center."
+    },
+    {
+      "id": "p4161",
+      "no": "4-61",
+      "part": "p7",
+      "ps": "p4-161",
+      "n": 161,
+      "q": "For whom is this notice most likely intended?",
+      "opts": [
+        "Hotel guests",
+        "Restaurant staff members",
+        "Fitness instructors",
+        "Lifeguards"
+      ],
+      "a": 0,
+      "point": "對象——從內容推測",
+      "why": "公告列出飯店裡健身中心、游泳池、餐廳的開放和供餐時間，還說健身中心「Accessible with your keycard」（用您的房卡進入），拿房卡的是住客，所以是給飯店住客看的，選 A。"
+    },
+    {
+      "id": "p4162",
+      "no": "4-62",
+      "part": "p7",
+      "ps": "p4-161",
+      "n": 162,
+      "q": "Which of the following is NOT open all year round?",
+      "opts": [
+        "The fitness center",
+        "The swimming pool",
+        "The restaurant",
+        "The hotel"
+      ],
+      "a": 1,
+      "point": "細節——seasonal（季節性的）",
+      "why": "游泳池寫著「Outdoor swimming pool (seasonal)」，seasonal 是只在某些季節開放，所以不是全年開放的是游泳池，選 B。健身中心和餐廳都寫 daily（每天），沒有季節限制。"
+    },
+    {
+      "id": "p4163",
+      "no": "4-63",
+      "part": "p7",
+      "ps": "p4-161",
+      "n": 163,
+      "q": "Which of the following is served at the same time every day?",
+      "opts": [
+        "Breakfast",
+        "Brunch",
+        "Lunch",
+        "Dinner"
+      ],
+      "a": 3,
+      "point": "細節——比對各餐的時間",
+      "why": "晚餐寫「Served Daily: 5:00 P.M. – 10:00 P.M.」，每天都是同樣的時間，選 D。早餐和午餐在平日、週六、週日的時間都不一樣；早午餐只有週日才有。"
+    },
+    {
+      "id": "p4164",
+      "no": "4-64",
+      "part": "p7",
+      "ps": "p4-164",
+      "n": 164,
+      "q": "What is indicated about Magic Printer?",
+      "opts": [
+        "It will have a sale until December 31.",
+        "It will release a new model next week.",
+        "It will phase out the sale of printers.",
+        "Its head office is located in Dallas."
+      ],
+      "a": 3,
+      "point": "細節——headquarters 的地址",
+      "why": "表格請顧客把資料寄到「Magic Printer's headquarters at 915 Harrison Street, Dallas, Texas」，總公司在達拉斯，選 D。到 12 月 31 日為止的是送禮物包的促銷，不是特價拍賣；下週出新機型、不再賣印表機，都沒有提到。"
+    },
+    {
+      "id": "p4165",
+      "no": "4-65",
+      "part": "p7",
+      "ps": "p4-164",
+      "n": 165,
+      "q": "For what reason did Mr. Kim complete the form?",
+      "opts": [
+        "To register for a discount at Magic stores",
+        "To write a customer review about a new product",
+        "To ask for a company's promotional item",
+        "To request a full refund for a defective item"
+      ],
+      "a": 2,
+      "point": "目的——他勾選的那句話",
+      "why": "表格上寫「Yes, I qualify for a gift pack of 10 Magic Printer ink refill cartridges. Please send it to the following address」，他填表是為了領促銷送的墨水匣禮物包，選 C。這不是折扣、不是寫評論，也不是退款。"
+    },
+    {
+      "id": "p4166",
+      "no": "4-66",
+      "part": "p7",
+      "ps": "p4-164",
+      "n": 166,
+      "q": "What is suggested about Mr. Kim?",
+      "opts": [
+        "He purchased his Magic printer from an online store.",
+        "He has worked at the Magic Printer Company.",
+        "He doesn't want any information from Magic Printer.",
+        "He bought his Magic printer in December."
+      ],
+      "a": 3,
+      "point": "推論——從領禮物的資格回推",
+      "why": "要在 12 月 1 日到 12 月 31 日之間購買才有資格領禮物包，Kim 先生填了「I qualify」，可以推出他是十二月買的，選 D。網路購買和公司員工都不符合資格，所以 A、B 不對；他填了電子郵件，就表示同意收到產品資訊，所以 C 也不對。"
+    },
+    {
+      "id": "p4167",
+      "no": "4-67",
+      "part": "p7",
+      "ps": "p4-164",
+      "n": 167,
+      "q": "What is Mr. Kim asked to do?",
+      "opts": [
+        "Send back the refill ink cartridge he received",
+        "Use the printer for four weeks",
+        "Send a proof of purchase by mail",
+        "Send an e-mail to the company's head office"
+      ],
+      "a": 2,
+      "point": "要求——第二段",
+      "why": "表格說「send it together with the original receipt to Magic Printer's headquarters」，要把表格連同收據正本一起寄過去，收據就是購買證明（proof of purchase），選 C。四個星期是禮物送達需要的時間；是用郵寄的，不是寄電子郵件；也沒有要他把墨水匣寄回去。"
+    },
+    {
+      "id": "p4168",
+      "no": "4-68",
+      "part": "p7",
+      "ps": "p4-168",
+      "n": 168,
+      "q": "At 3:06 P.M., what does Mr. Coulton mean when he writes, \"Oh, that's right.\"?",
+      "opts": [
+        "He checked that the calculation is accurate.",
+        "He was told some information previously.",
+        "He agreed to an arrival time.",
+        "He doesn't think a shipment will be delayed."
+      ],
+      "a": 1,
+      "point": "句意題——看前一句在說什麼",
+      "why": "前一句 Shepherd 先生說下週要休假、有很多事要處理，Coulton 先生回「Oh, that's right」（喔，對耶），接著問哪一天的飛機，表示他之前就聽說過休假這件事，只是一時忘了，選 B。這裡沒有在算什麼數字，也不是在同意到貨時間或談貨會不會延誤。"
+    },
+    {
+      "id": "p4169",
+      "no": "4-69",
+      "part": "p7",
+      "ps": "p4-168",
+      "n": 169,
+      "q": "What is suggested about Mr. Shepherd?",
+      "opts": [
+        "He is Mr. Coulton's immediate supervisor.",
+        "He usually finishes work after 4:00 P.M.",
+        "He recently visited a furniture store.",
+        "He is about to go on vacation."
+      ],
+      "a": 3,
+      "point": "推論——my vacation next week",
+      "why": "Shepherd 先生說「before my vacation next week」，而且星期二早上的飛機，所以他快要去度假了，選 D。看對話是 Coulton 先生在安排工作，Shepherd 先生不像是他的直屬主管；平常幾點下班、有沒有去過家具店，都沒有提到。"
+    },
+    {
+      "id": "p4170",
+      "no": "4-70",
+      "part": "p7",
+      "ps": "p4-168",
+      "n": 170,
+      "q": "What is most likely true about the company?",
+      "opts": [
+        "It is a shipping organization.",
+        "It has more than one location.",
+        "It sells office furniture.",
+        "It is located downtown."
+      ],
+      "a": 1,
+      "point": "推論——head office（總公司）",
+      "why": "Coulton 先生說他今天整天都在 the head office（總公司），而家具是送到其他人所在的這個辦公室，可見公司除了總公司還有別的據點，選 B。公司是收家具、要給研討會用，不是賣家具，也不是貨運公司；在不在市中心沒有提到。"
+    },
+    {
+      "id": "p4171",
+      "no": "4-71",
+      "part": "p7",
+      "ps": "p4-168",
+      "n": 171,
+      "q": "What is Ms. Carr likely to do next?",
+      "opts": [
+        "Pay her gas bill",
+        "Sign out from work",
+        "Get the delivery bay key",
+        "Phone a manager"
+      ],
+      "a": 2,
+      "point": "下一步——最後兩則訊息",
+      "why": "Carr 小姐說「I need the loading bay key」，Shepherd 先生馬上告訴她鑰匙在他辦公室最上面的抽屜，所以她接下來會去拿卸貨區的鑰匙，選 C。選項裡的 delivery bay 就是對話裡的 loading bay。"
+    },
+    {
+      "id": "p4172",
+      "no": "4-72",
+      "part": "p7",
+      "ps": "p4-172",
+      "n": 172,
+      "q": "What is suggested about ICEP?",
+      "opts": [
+        "It is a charitable organization.",
+        "It is mainly based in South America.",
+        "It only works in a single country.",
+        "It works on one project at a time."
+      ],
+      "a": 0,
+      "point": "推論——donations、volunteer workers",
+      "why": "這個組織靠捐款（your continued donations）推動計畫，替貧困村莊提供乾淨的水，還有 850 位志工，可以推出它是慈善組織，選 A。它主要在紐約（primarily based in New York）；計畫有國內也有海外，而且同時有三個計畫在進行，所以 B、C、D 都不對。"
+    },
+    {
+      "id": "p4173",
+      "no": "4-73",
+      "part": "p7",
+      "ps": "p4-172",
+      "n": 173,
+      "q": "Where is the ICEP headquarters?",
+      "opts": [
+        "In San Ortega",
+        "In San Francisco",
+        "In New York",
+        "In California"
+      ],
+      "a": 2,
+      "point": "細節——第二段第一句",
+      "why": "信裡說「we are primarily based in New York」，主要據點在紐約，選 C。舊金山是今年新開的分處，San Ortega 是南美洲受幫助的村莊，加州只是收件人住的地方。"
+    },
+    {
+      "id": "p4174",
+      "no": "4-74",
+      "part": "p7",
+      "ps": "p4-172",
+      "n": 174,
+      "q": "What is enclosed with the letter?",
+      "opts": [
+        "A volunteer application form",
+        "Information on the branch office",
+        "A roundtrip flight ticket",
+        "A survey result"
+      ],
+      "a": 1,
+      "point": "細節——enclosed with this letter",
+      "why": "信裡說「Please take a look at the office layout and a map enclosed with this letter」，附的是舊金山新分處的辦公室平面圖和地圖，也就是分處的資料，選 B。沒有附志工申請表、機票或調查結果。"
+    },
+    {
+      "id": "p4175",
+      "no": "4-75",
+      "part": "p7",
+      "ps": "p4-172",
+      "n": 175,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 0,
+      "point": "句子插入——接在 donations 和 overseas 後面",
+      "why": "要插入的句子說「您的資助讓我們第一次能在海外成立基金會」。[1] 的前一句剛好提到他的捐款（your continued donations）和三個計畫裡有一個在海外，後一句接著說「自從我們在南美洲成立新的淨水基金會以後……」，前後都接得上，所以放 [1]，選 A。[2]、[3] 前後已經在講計畫的細節和志工，[4] 在講舊金山分處，都跟「捐款讓海外基金會得以成立」接不上。",
+      "ins": "Your financial support has enabled us to establish an overseas foundation for the first time."
+    },
+    {
+      "id": "p4176",
+      "no": "4-76",
+      "part": "p7",
+      "ps": "p4-176",
+      "n": 176,
+      "q": "What is the purpose of the letter?",
+      "opts": [
+        "To give additional details about a computer",
+        "To schedule a service appointment",
+        "To replace a defective computer part",
+        "To request customer feedback"
+      ],
+      "a": 3,
+      "point": "寫信目的——信件第一段",
+      "why": "信裡說「we value feedback from our customers. Kindly let us know your thoughts and fill out the attached questionnaire」，是請顧客填問卷、提供意見，選 D。信裡沒有介紹電腦、約時間或更換零件。"
+    },
+    {
+      "id": "p4177",
+      "no": "4-77",
+      "part": "p7",
+      "ps": "p4-176",
+      "n": 177,
+      "q": "In the letter, the word \"value\" in paragraph 1, line 2, is closest in meaning to",
+      "opts": [
+        "miss",
+        "weigh",
+        "provide",
+        "appreciate"
+      ],
+      "a": 3,
+      "point": "同義字——value（重視）",
+      "why": "we value feedback from our customers 是「我們很重視顧客的意見」，value 當動詞是「重視、珍惜」，最接近 appreciate（重視、感激），選 D。miss 是錯過或想念，weigh 是秤重或衡量，provide 是提供。"
+    },
+    {
+      "id": "p4178",
+      "no": "4-78",
+      "part": "p7",
+      "ps": "p4-176",
+      "n": 178,
+      "q": "Which manager is most likely going to contact Mr. Harold?",
+      "opts": [
+        "John Earls",
+        "Cindy Rendowns",
+        "Edward Beale",
+        "Robert James"
+      ],
+      "a": 1,
+      "point": "整合題——信裡的負責項目加表格裡的不滿",
+      "why": "信裡說會有一位客服代表針對問卷內容跟他聯絡，並列出三個人各自負責的項目。Harold 先生同意被聯絡，而他在表格裡唯一不滿意的是服務速度（Promptness of service 勾了 Needs Improvement，補充意見說換一台新的等了 25 分鐘），這是買了之後服務方面的問題，屬於 post-sales customer care（售後顧客關懷），所以最可能是 Cindy Rendowns，選 B。Edward Beale 管維修，跟他無關；John Earls 只是寫信的人。Robert James 管購買，因為他來店的原因是買電腦，這個選項很容易誤選，但要追蹤的是他對服務的意見，不是購買本身。"
+    },
+    {
+      "id": "p4179",
+      "no": "4-79",
+      "part": "p7",
+      "ps": "p4-176",
+      "n": 179,
+      "q": "How does Mr. Harold rate the professionalism of the staff?",
+      "opts": [
+        "Excellent",
+        "Good",
+        "Fair",
+        "Needs improvement"
+      ],
+      "a": 0,
+      "point": "細節——表格第一項",
+      "why": "表格第一項 Overall professionalism shown by staff 勾的是 Excellent，選 A。他在補充意見裡也說那位員工 very professional。"
+    },
+    {
+      "id": "p4180",
+      "no": "4-80",
+      "part": "p7",
+      "ps": "p4-176",
+      "n": 180,
+      "q": "In what area does Mr. Harold indicate that Morell's Computer Services should improve?",
+      "opts": [
+        "The store staff members should be more professional.",
+        "The salespeople should be able to speak more quickly.",
+        "Customer service should be faster.",
+        "The quality of the items should be better."
+      ],
+      "a": 2,
+      "point": "細節——Needs Improvement 那一項",
+      "why": "他只有 Promptness of service（服務的速度）勾了 Needs Improvement，補充意見也說拿一台新的花了 25 分鐘，所以是服務要再快一點，選 C。專業度他給了 Excellent；他沒有嫌店員講話慢，也沒有抱怨商品品質。"
+    },
+    {
+      "id": "p4181",
+      "no": "4-81",
+      "part": "p7",
+      "ps": "p4-181",
+      "n": 181,
+      "q": "What is being advertised?",
+      "opts": [
+        "A public display by an expert",
+        "The expansion of a product line",
+        "The opening of a new branch office",
+        "The results of a consumer survey"
+      ],
+      "a": 0,
+      "point": "主旨——廣告標題和第一句",
+      "why": "廣告寫 Vegan Cooking Demonstration，第一句說主廚 Emma Ho 要「present a special cooking demonstration」，就是專家（主廚）公開示範，選 A。廣告沒有提到產品線擴大、新分店或消費者調查。"
+    },
+    {
+      "id": "p4182",
+      "no": "4-82",
+      "part": "p7",
+      "ps": "p4-181",
+      "n": 182,
+      "q": "According to the advertisement, what is NOT true about Chef Ho?",
+      "opts": [
+        "She has won awards in her field.",
+        "She has earned widespread fame.",
+        "She specializes in a certain type of food.",
+        "She has appeared on a TV show."
+      ],
+      "a": 0,
+      "point": "NOT 題——在廣告第一段逐一核對",
+      "why": "world-renowned celebrity 對應 B（名氣很大），vegan dishes 對應 C（專做某一種料理），regularly appears on the This Morning lifestyle show 對應 D（上過電視節目）。廣告只說她的食譜書成了暢銷書，沒有說她得過獎，選 A。"
+    },
+    {
+      "id": "p4183",
+      "no": "4-83",
+      "part": "p7",
+      "ps": "p4-181",
+      "n": 183,
+      "q": "Why did Mr. Lindos send the e-mail?",
+      "opts": [
+        "To give feedback on a seminar",
+        "To get details about an event",
+        "To place an order for a product",
+        "To check an upcoming schedule"
+      ],
+      "a": 1,
+      "point": "寫信目的——電子郵件第二、三段",
+      "why": "Lindos 先生說廣告沒寫清楚參加者能不能一起動手、有沒有問答時間，網址上也找不到資料，所以請對方「e-mail me the answers to these questions」，是要問活動的細節，選 B。他不是在給回饋、訂東西，日期時間他也已經知道了。"
+    },
+    {
+      "id": "p4184",
+      "no": "4-84",
+      "part": "p7",
+      "ps": "p4-181",
+      "n": 184,
+      "q": "When did Mr. Lindos first meet Chef Ho?",
+      "opts": [
+        "In January",
+        "In February",
+        "In March",
+        "In April"
+      ],
+      "a": 1,
+      "point": "整合題——電子郵件加廣告",
+      "why": "電子郵件說他是在百貨公司辦的 book-signing event 上見到主廚本人；廣告說 Ho 主廚「attended a book signing event at Noku last February」，所以是二月，選 B。一月是食譜書成為暢銷書的時間。"
+    },
+    {
+      "id": "p4185",
+      "no": "4-85",
+      "part": "p7",
+      "ps": "p4-181",
+      "n": 185,
+      "q": "In the e-mail, the word \"further\" in paragraph 2, line 4, is closest in meaning to",
+      "opts": [
+        "more",
+        "deep",
+        "wide",
+        "free"
+      ],
+      "a": 0,
+      "point": "同義字——further（更多的）",
+      "why": "could not find any further information 是「找不到更多資訊」，further 在這裡是「更多的、進一步的」，跟 more 意思一樣，選 A。deep 是深的，wide 是寬的，free 是免費的。"
+    },
+    {
+      "id": "p4186",
+      "no": "4-86",
+      "part": "p7",
+      "ps": "p4-186",
+      "n": 186,
+      "q": "Why did Ms. Nazarbaev contact Green Air?",
+      "opts": [
+        "Her credit card statement had some errors.",
+        "Her suitcase was damaged.",
+        "She was overcharged for a service.",
+        "She needed to send some paperwork."
+      ],
+      "a": 2,
+      "point": "寫信目的——網頁留言第一段",
+      "why": "留言說櫃檯人員「incorrectly charged me for two additional suitcases instead of one」，她只多帶一件行李卻被收了兩件的錢，也就是被多收費，選 C。信用卡帳單是後來才收到的，行李沒有壞，她也不是要寄文件。"
+    },
+    {
+      "id": "p4187",
+      "no": "4-87",
+      "part": "p7",
+      "ps": "p4-186",
+      "n": 187,
+      "q": "What is suggested in the e-mail?",
+      "opts": [
+        "Ms. Nazarbaev paid a fee in cash.",
+        "Fees for excess baggage may differ.",
+        "A review may take a few days.",
+        "The flight was on January 27."
+      ],
+      "a": 1,
+      "point": "細節——電子郵件第二段",
+      "why": "電子郵件說「baggage allowances and excess baggage fees vary depending on the date and time of travel, the route, and the airfare paid」，超重行李費會因情況而不同，選 B。信裡說退款會退到報到時用的卡，所以不是付現；審核要多久沒有說；班機是 1 月 30 日。"
+    },
+    {
+      "id": "p4188",
+      "no": "4-88",
+      "part": "p7",
+      "ps": "p4-186",
+      "n": 188,
+      "q": "What can be inferred about Ms. Nazarbaev?",
+      "opts": [
+        "She received a discount on her ticket to Bangkok.",
+        "She has to pay $300 by March 5.",
+        "She previously worked for Green Air.",
+        "She purchased insurance on the day of her flight."
+      ],
+      "a": 3,
+      "point": "整合題——網頁的搭機日期加帳單",
+      "why": "網頁寫搭機日期是 January 30，帳單上 Imperial Travel Insurance（旅遊保險）的消費日期也是 January 30，所以她是在搭機當天買保險的，選 D。八折是下次搭機才有的優惠；最低應繳 300 美元的期限是 3 月 20 日，3 月 5 日是帳單日期；沒有提到她在 Green Air 工作過。"
+    },
+    {
+      "id": "p4189",
+      "no": "4-89",
+      "part": "p7",
+      "ps": "p4-186",
+      "n": 189,
+      "q": "In the e-mail, the word \"address\" in paragraph 1, line 2 is closest in meaning to",
+      "opts": [
+        "stop by",
+        "deal with",
+        "speak to",
+        "put off"
+      ],
+      "a": 1,
+      "point": "同義字——address（處理）",
+      "why": "I will be very happy to address your concerns 是「我很樂意處理您的問題」，address 當動詞是「處理、解決」，跟 deal with 意思一樣，選 B。stop by 是順道去，speak to 是對某人說話，put off 是延後。"
+    },
+    {
+      "id": "p4190",
+      "no": "4-90",
+      "part": "p7",
+      "ps": "p4-186",
+      "n": 190,
+      "q": "How much was Ms. Nazarbaev overcharged?",
+      "opts": [
+        "$11.99",
+        "$651.34",
+        "$32.00",
+        "$15.86"
+      ],
+      "a": 2,
+      "point": "整合題——電子郵件說會退到卡上，再看帳單",
+      "why": "電子郵件說如果符合資格，多收的錢會退到她報到時用的卡。帳單上 2 月 25 日有一筆 Green Air Refund -$32.00，就是退回來的多收金額（1 月 30 日付給 Green Air 64 美元，是兩件行李的錢，一件 32 美元），選 C。其他金額是書店、飯店和精品店的消費。"
+    },
+    {
+      "id": "p4191",
+      "no": "4-91",
+      "part": "p7",
+      "ps": "p4-191",
+      "n": 191,
+      "q": "Why did Mr. Hewitt contact Ms. Pickering?",
+      "opts": [
+        "To thank her for dealing with some financial issues",
+        "To find out her full contact information",
+        "To let her know that he has resigned",
+        "To inform her that he would like to change his hotel booking"
+      ],
+      "a": 3,
+      "point": "寫信目的——第一封信開頭和主旨",
+      "why": "第一封信主旨是 Booking changes，第一句就請 Louisa「cancel the hotel booking … and place a new reservation」，也就是要改訂飯店，選 D。信裡沒有提到財務問題、聯絡資料或辭職。"
+    },
+    {
+      "id": "p4192",
+      "no": "4-92",
+      "part": "p7",
+      "ps": "p4-191",
+      "n": 192,
+      "q": "What is suggested about Mr. Hewitt?",
+      "opts": [
+        "He visits Venice on a weekly basis.",
+        "He likes to swim.",
+        "He works in the Sales Department.",
+        "He travels on a regular basis."
+      ],
+      "a": 1,
+      "point": "推論——從他的訂房偏好看",
+      "why": "第二封信列出 Hewitt 先生上次訂房時提的偏好，其中一項是飯店要有 swimming pool，可以推出他喜歡游泳，選 B。每週去威尼斯、在業務部、常常出差，兩封信都沒有說。"
+    },
+    {
+      "id": "p4193",
+      "no": "4-93",
+      "part": "p7",
+      "ps": "p4-191",
+      "n": 193,
+      "q": "What is indicated about Ms. Pickering?",
+      "opts": [
+        "She stayed at the Jem Central Hotel in the past.",
+        "She has a contact in Venice.",
+        "She met the required deadline.",
+        "She is using a new Internet provider."
+      ],
+      "a": 2,
+      "point": "整合題——比對兩封信的日期",
+      "why": "Hewitt 先生在 9 月 24 日的信裡請她「by the end of the day」回覆有哪些選擇，而 Pickering 小姐的回信日期也是 9 月 24 日，表示她在期限內完成了，選 C。她沒說自己住過 Jem Central Hotel，也沒提到威尼斯的熟人或網路業者。"
+    },
+    {
+      "id": "p4194",
+      "no": "4-94",
+      "part": "p7",
+      "ps": "p4-191",
+      "n": 194,
+      "q": "At which hotel is Mr. Hewitt likely to stay while he is in Venice?",
+      "opts": [
+        "The Bayside Inn",
+        "Jem Central Hotel",
+        "Jessops Hall Hotel",
+        "The Original Country Manor"
+      ],
+      "a": 3,
+      "point": "整合題——把條件一條一條拿去對清單",
+      "why": "條件是：離 Stalwart 社區中心和 Euxton 會議中心都近、每晚 150 到 200 美元、能上網、有運動設施、免費停車、有游泳池。The Bayside Inn 沒提到 Stalwart，也沒有游泳池和運動設施；Jessops Hall Hotel 每晚 220 美元超過預算；Jem Central Hotel 條件都符合，但備註說抽水機故障、不確定能不能修好。只有 The Original Country Manor（175 美元、健身房、游泳池、兩個地點都走得到）全部符合，選 D。"
+    },
+    {
+      "id": "p4195",
+      "no": "4-95",
+      "part": "p7",
+      "ps": "p4-191",
+      "n": 195,
+      "q": "What is NOT described as a local place in Venice?",
+      "opts": [
+        "A cinema complex",
+        "A park",
+        "A library",
+        "A university"
+      ],
+      "a": 1,
+      "point": "NOT 題——在清單的 Location 欄逐一找",
+      "why": "清單裡有 a cinema complex（Jem Central Hotel）、local library（Jessops Hall Hotel）、Ashurst University（The Original Country Manor），就是沒有提到公園，選 B。"
+    },
+    {
+      "id": "p4196",
+      "no": "4-96",
+      "part": "p7",
+      "ps": "p4-196",
+      "n": 196,
+      "q": "What is indicated by Mr. Duke in the letter?",
+      "opts": [
+        "He hopes Ms. Driver will be able to provide him with a delivery address.",
+        "He is responding to a request for information about his company.",
+        "He is seeking to rent some storage space for his products.",
+        "He needs to reschedule a business meeting."
+      ],
+      "a": 2,
+      "point": "細節——信件第二、三段",
+      "why": "信裡說「we are looking to rent some refrigeration space in the Tampa area」，又說想談「renting some cold storage space from you」，就是要替他的肉品租存放空間，選 C。他不是在要送貨地址，也不是回覆別人的詢問，更沒有要改會議時間。"
+    },
+    {
+      "id": "p4197",
+      "no": "4-97",
+      "part": "p7",
+      "ps": "p4-196",
+      "n": 197,
+      "q": "According to the letter, what did Ms. Rogers do recently?",
+      "opts": [
+        "Provided a business referral",
+        "Played squash",
+        "Contacted Ms. Driver",
+        "Relocated to Tampa"
+      ],
+      "a": 0,
+      "point": "細節——信件第一段",
+      "why": "信件開頭說 Kim Rogers 昨天給了他 Driver 小姐的地址，還「advised me to contact you with regard to a business opportunity」，也就是幫忙介紹生意上的對象（business referral），選 A。打壁球是以前的事（used to）；Driver 小姐在回信說很久沒見到 Kim，所以 Kim 沒有聯絡她；搬到坦帕則沒有提到。"
+    },
+    {
+      "id": "p4198",
+      "no": "4-98",
+      "part": "p7",
+      "ps": "p4-196",
+      "n": 198,
+      "q": "What does Ms. Driver ask Mr. Duke to do?",
+      "opts": [
+        "Write a letter for her",
+        "Give her e-mail address to Ms. Rogers",
+        "Send her a list of his services",
+        "Complete an application form"
+      ],
+      "a": 1,
+      "point": "要求——電子郵件第一段",
+      "why": "Driver 小姐在電子郵件裡說「please send my regards and pass on my contact details so that she can contact me」，請他把自己的聯絡方式轉給 Kim Rogers，最接近的是 B。她沒有請他寫信、寄服務清單或填申請表。"
+    },
+    {
+      "id": "p4199",
+      "no": "4-99",
+      "part": "p7",
+      "ps": "p4-196",
+      "n": 199,
+      "q": "What is indicated about Ms. Driver's storage business?",
+      "opts": [
+        "It is going to close soon.",
+        "It has its own delivery trucks.",
+        "It has expanded for the past five years.",
+        "It only stores food-based products."
+      ],
+      "a": 1,
+      "point": "整合題——電子郵件加網頁",
+      "why": "電子郵件說 Driver 小姐的倉儲生意叫 KHT Storage，而網頁說「we also offer a delivery service by which we transport goods within the local area on your behalf」，公司自己替客戶送貨，可以推出它有自己的送貨車，選 B。快要結束營業、五年來一直擴張、只放食品，文章都沒有說（網頁說可放 inventory or raw materials）。"
+    },
+    {
+      "id": "p4200",
+      "no": "4-100",
+      "part": "p7",
+      "ps": "p4-196",
+      "n": 200,
+      "q": "What is Mr. Duke likely to do?",
+      "opts": [
+        "Meet with Ms. Driver when he is in Tampa",
+        "Start his own cold storage facility",
+        "Relocate operations to Tampa",
+        "Stop distributing meat"
+      ],
+      "a": 0,
+      "point": "整合題——信件加電子郵件",
+      "why": "Duke 先生在信裡說 6 月 23 日要去坦帕，希望跟 Driver 小姐見面；Driver 小姐回信說她還在做倉儲，而且歡迎他下週到坦帕時打電話約時間地點。兩邊都有意願，所以他很可能會在坦帕跟她見面，選 A。他只是想在坦帕設小據點、先租冷藏空間，不是把營運搬過去，也不是自己蓋冷藏庫或不再賣肉。"
     }
   ],
   "passages": {
@@ -8685,6 +9877,208 @@
         }
       ],
       "zh": "【行程表】\nSamuel Martin 先生的旅遊行程\n\n日期／時間｜｜航班\n7 月 4 日晚上 9:45｜從洛杉磯國際機場出發｜DA8342\n7 月 6 日上午 7:45｜抵達基督城國際機場｜\n7 月 8 日晚上 7:30｜從基督城國際機場出發｜DA8343\n7 月 8 日上午 10:45｜抵達洛杉磯國際機場｜\n行程套裝：1 位成人 5,598 元｜稅金和費用：146 元｜總計：5,744 元\n\n飯店資訊：\n您 7 月 6 日和 7 日訂的飯店是：\nCentral Street Hotel\n172 Cumbria St, Christchurch Central,\nChristchurch 8011，紐西蘭\n電話：+64 6-745 9987\n\n您出機場海關後，會有司機等著接您到 Central Street Hotel。Sleek Rentals 會在您抵達的隔天上午 9 點前，把租的車送到飯店給您。\n\n注意：Highfly Airlines 的行李重量上限是 25 公斤。超重的行李每公斤收 15 元。\n\n【電子郵件一】\n收件人：Samuel Martin\n寄件人：Brent Cambridge\n日期：6 月 7 日\n主旨：你的基督城之行\n\nSamuel：\n\n有一家叫 Camden Medical Supplies 的公司跟我聯絡，信件附在後面。希望你去基督城的時候，可以到他們的總公司跟總經理 Roy Bond 見面。Roy 跟我說他 7 月 9 日有空。\n\n請把你的行程做必要的調整，確保你能跟他見面。這場會面你會需要多帶一組產品樣品。照我算的，你需要的樣品總重量大約 27 公斤，所以你要多帶一個行李箱。\n\n這是個很有希望的機會，Camden Medical Supplies 很有可能在未來成為我們的大客戶，所以我相信多出來的十公斤是值得的。\n\nBrent Cambridge\nRaffles Medical 執行長\n\n【電子郵件二】\n收件人：Brent Cambridge\n寄件人：Samuel Martin\n日期：6 月 8 日\n主旨：基督城之行\n\nCambridge 先生：\n\n謝謝您的來信。\n\n旅行社通知我，如果在 6 月 9 日之後才改航班，要加收 15% 的費用。\n\n我聯絡 Bond 先生的時候，他說他原本跟您講好的那一天沒空了；不過他有把握之後幾天會有空。\n\n我可以用我在 Central Street Hotel 的會員點數延長住宿，不會多花錢。我會在那裡住到 7 月 12 日，這樣就有機會跟 Bond 先生見面。\n\nSamuel Martin"
+    },
+    "p4-131": {
+      "title": "Questions 131-134 refer to the following review.",
+      "text": "Thai Square\n\nThai Square, {131} on the corner of Canberra and Jamestown streets, is a new restaurant and great place to experience the tastes of Thailand.\n\n{132} it is by no means the best place to sample Thai food in New York, Thai Square offers a fantastic menu and delicious Thai dishes. The curry there is certainly worth sampling, and the Thai salads and noodles are also very good. {133}\n\nIf {134} do not have the time or energy to go downtown to eat at Blue Elephant, Thai Square is undoubtedly the next best choice.",
+      "zh": "Thai Square\n\nThai Square 位在 Canberra 街和 Jamestown 街的轉角，是一家新開的餐廳，也是體驗泰國風味的好地方。\n\n雖然它絕對不是紐約吃泰國菜最好的地方，Thai Square 的菜單很棒，泰式料理也很好吃。那裡的咖哩絕對值得一試，泰式沙拉和麵也很不錯。我去吃了兩次，兩次吃到的東西都沒有什麼好挑剔的。\n\n如果你沒有時間或力氣跑到市中心去吃 Blue Elephant，Thai Square 無疑是第二好的選擇。"
+    },
+    "p4-135": {
+      "title": "Questions 135-138 refer to the following notice.",
+      "text": "Please accept this invitation to join our new film club. We will meet twice a month to discuss contemporary films. The first meeting will be held at the Kew Library on June 1. {135} meetings will take place on the first and third Monday of every month at 6:30 P.M.\n\nThe first film we will discuss will be Fight Club. {136} The film is currently available for streaming and downloading through many sites.\n\n{137} you would like to join the Kew Library film club, please e-mail Clayton Jones at cjones@kewlibrary.org to confirm your attendance so that we {138} a sufficient number of chairs are available for all attendees.",
+      "zh": "誠摯邀請您加入我們新成立的電影社。我們每個月聚會兩次，討論當代電影。第一次聚會 6 月 1 日在 Kew 圖書館舉行，之後的聚會在每個月第一個和第三個星期一的下午 6:30。\n\n我們要討論的第一部電影是《Fight Club》。參加的人請在聚會前先把電影看完。這部片目前在很多網站都可以線上看或下載。\n\n如果您想加入 Kew 圖書館電影社，請寄電子郵件到 cjones@kewlibrary.org 給 Clayton Jones 確認出席，這樣我們才能確保椅子夠所有參加的人坐。"
+    },
+    "p4-139": {
+      "title": "Questions 139-142 refer to the following article.",
+      "text": "A recent study indicates that more and more people are experiencing workplace stress. {139} In one study, 62% of staff members {140} as being under a large amount of pressure exhibited a lack of concentration, and their work performance did not meet expectations. Organizations that operate in highly competitive industries tend to ask employees to work long hours {141} recruiting additional workers; however, employees who work long hours often show reduced productivity.\n\nWomen who were combining motherhood with their professional working lives were revealed to be the most at risk of experiencing stress; {142}, statistics indicate that working mothers frequently feel exhausted as a result of attempting to balance their home and work lives. Experts recommend that employers provide childcare services to their staff to reduce the burden these employees are placed under.",
+      "zh": "最近一項研究指出，愈來愈多人感受到職場壓力。研究顯示，這個問題對各種類型的工作者都很嚴重。在一項研究裡，被形容為承受很大壓力的員工當中，有 62% 出現注意力不集中的情形，工作表現也沒有達到預期。在競爭非常激烈的產業裡，公司往往要求員工加班，而不是多請人；可是工時長的員工，生產力常常反而下降。\n\n研究發現，一邊當媽媽一邊上班的女性最容易有壓力；具體來說，統計數字顯示，職業婦女為了兼顧家庭和工作，常常覺得筋疲力盡。專家建議雇主為員工提供托兒服務，減輕這些員工的負擔。"
+    },
+    "p4-143": {
+      "title": "Questions 143-146 refer to the following letter.",
+      "text": "Dear Mr. Koh,\n\nThank you for taking the time to meet with me yesterday about the customer services assistant role that is currently available at the Wing Fung Corporation. I believe the job is well aligned with my skills and experiences.\n\n{143} my passion for serving customers, I can offer advanced written communication skills, a confident attitude, and the ability to encourage colleagues to work {144} on a team.\n\nDuring the interview, I did not have the opportunity to mention that I previously did an internship as a customer service representative at Lim Industries. {145}\n\nI {146} the interview opportunity. I would very much like a chance to work for you, and I look forward to hearing back from you in due course.\n\nYours sincerely,\nDavid Jones",
+      "zh": "Koh 先生您好：\n\n謝謝您昨天撥出時間跟我見面，談 Wing Fung Corporation 目前開缺的客服助理職位。我相信這份工作跟我的能力和經驗非常吻合。\n\n除了對服務顧客的熱忱之外，我還有很好的書面溝通能力、有自信的態度，也能帶動同事在團隊裡互相合作。\n\n面試的時候，我沒有機會提到我以前在 Lim Industries 當過客服人員的實習生。這段經驗讓我的客服能力進步很多。\n\n很感謝這次面試的機會。我非常希望有機會為您工作，期待之後收到您的回覆。\n\nDavid Jones 敬上"
+    },
+    "p4-147": {
+      "title": "Questions 147-148 refer to the following notice.",
+      "docs": [
+        {
+          "k": "通知",
+          "text": "# Fast Cargo Forwarder\n\nAttempted Delivery Notice\n\nRecipient: Dan Amman, Future Electronic Supply\nSender: Miko Tanaka, Tagaro Manufacturing Company\n\nOn Monday, March 18, we tried to deliver a parcel to your business address. However, the delivery could not be completed for the reason below:\n\n(　) Unable to access your building\n(X) Payment not made upon delivery\n(　) Signature required\n\nRemarks: An employee in your office didn't have enough money for payment.\n\nWe will try to deliver your parcel again on Wednesday, March 20, or you can make arrangements to pick it up in person by calling Mark Fields in the Customer Service Department at 044-1100-0156.\n\nAnthony Smith\nFast Cargo Forwarder"
+        }
+      ],
+      "zh": "Fast Cargo Forwarder\n\n投遞未成功通知\n\n收件人：Dan Amman，Future Electronic Supply\n寄件人：Miko Tanaka，Tagaro Manufacturing Company\n\n3 月 18 日星期一，我們曾把包裹送到貴公司的地址，但是因為下面的原因沒能送成：\n\n（　）無法進入大樓\n（X）貨到時沒有付款\n（　）需要簽名\n\n備註：您辦公室裡的一位員工身上的錢不夠付款。\n\n我們會在 3 月 20 日星期三再送一次，您也可以打 044-1100-0156 給客服部的 Mark Fields，安排親自來領。\n\nAnthony Smith\nFast Cargo Forwarder"
+    },
+    "p4-149": {
+      "title": "Questions 149-150 refer to the following e-mail.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: Karl Middleton\nFrom: First Virus Customer Service\nDate: Tuesday, July 12\nSubject: Your antivirus software subscription\n\nFirst Virus would like to thank you for downloading our new antivirus software program.\n\nTo receive maximum protection, sign up to receive regular software updates. These automatic updates ensure that your computer is fully protected against new viruses and also assist you in recovering infected files. Please click on the antivirus updates on our website www.frirus.com and enter your antivirus program subscription number: 03592. As a registered subscriber, you will receive daily updates.\n\nThank you for choosing First Virus. We are here to keep you protected. Our customer service team can be reached 24 hours a day, 7 days a week at 780-492-3111 or at customers@fvirus.com."
+        }
+      ],
+      "zh": "收件人：Karl Middleton\n寄件人：First Virus 客服中心\n日期：7 月 12 日星期二\n主旨：您的防毒軟體訂閱\n\nFirst Virus 感謝您下載我們新的防毒軟體。\n\n想得到最完整的保護，請登記接收定期的軟體更新。這些自動更新能確保您的電腦完全不受新病毒侵害，也能幫您救回中毒的檔案。請到我們的網站 www.frirus.com 點選防毒更新，然後輸入您的防毒軟體訂閱編號：03592。成為註冊用戶之後，您每天都會收到更新。\n\n感謝您選擇 First Virus，我們會一直保護您。我們的客服團隊全年無休、24 小時都找得到，電話是 780-492-3111，電子郵件是 customers@fvirus.com。"
+    },
+    "p4-151": {
+      "title": "Questions 151-152 refer to the following letter.",
+      "docs": [
+        {
+          "k": "信件",
+          "text": "150 Ledge Rd.\nSuite 503\nDarien, CT 06820\n\nDecember 10\n\nMs. Diane Roberts\nDirector, Personnel\nRadio Shack Electronics\n14 Danbury Rd.\nWilton, CT 06897\n\nDear Ms. Roberts:\n\nIt is with great pleasure that I accept your offer to join Radio Shack Electronics as a sales director.\n\nI appreciate you getting back to me soon after the interview process. As discussed at the interview, I will be available to report to work on Monday, January 15. As I explained at that time, I have already committed to conducting a sales staff training seminar at my current position during the first two weeks in January.\n\nI really appreciate your offer and am pleased to be able to accept it. I look forward to working with the sales team at Radio Shack Electronics.\n\nIf you would like to discuss anything with me prior to January 15, please feel free to call me at Future Electronics anytime at 203-546-3478.\n\nYours sincerely,\nDonna Moore"
+        }
+      ],
+      "zh": "150 Ledge Rd.\nSuite 503\nDarien, CT 06820\n\n12 月 10 日\n\nDiane Roberts 小姐\n人事處處長\nRadio Shack Electronics\n14 Danbury Rd.\nWilton, CT 06897\n\nRoberts 小姐您好：\n\n我非常高興接受您的邀請，加入 Radio Shack Electronics 擔任業務處長。\n\n謝謝您在面試結束後很快就回覆我。就像面試時談過的，我可以從 1 月 15 日星期一開始上班。當時我也說明過，我已經答應在目前的公司，於一月的前兩個星期主持一場業務人員的訓練研討會。\n\n真的很感謝您給我這個機會，也很高興能夠接受。我期待跟 Radio Shack Electronics 的業務團隊一起工作。\n\n如果您在 1 月 15 日之前想跟我討論任何事情，隨時歡迎打 203-546-3478 到 Future Electronics 找我。\n\nDonna Moore 敬上"
+    },
+    "p4-153": {
+      "title": "Questions 153-154 refer to the following text message chain.",
+      "docs": [
+        {
+          "k": "簡訊",
+          "text": "Paul Silcock [4:05 P.M.]\nHi. I finished the safety briefs at the Ecclestone plant yesterday.\n\nCatherine Cobham [4:06 P.M.]\nMr. Alliash, the director of HR, told me about that this morning. How did it go?\n\nPaul Silcock [4:07 P.M.]\nTo be honest, I was very shocked by the attendees' level of safety awareness. At the beginning of the workshop, I asked everyone to complete a brief test on safety processes. The average score was just 6 out of 10!\n\nCatherine Cobham [4:08 P.M.]\nThat doesn't sound too bad. Were the questions very difficult?\n\nPaul Silcock [4:10 P.M.]\nNo. The test was supposed to be a refresher on the information that the employees were given when they joined the organization.\n\nCatherine Cobham [4:12 P.M.]\nOkay. It sounds like we need to run a refresher course. I will speak to Mr. Alliash and raise the issue with him. It would be great if you could send me a copy of the questions so that I can share them with him."
+        }
+      ],
+      "zh": "Paul Silcock [下午 4:05]\n嗨。我昨天把 Ecclestone 廠的安全講習做完了。\n\nCatherine Cobham [下午 4:06]\n人資處長 Alliash 先生今天早上跟我提過。進行得怎麼樣？\n\nPaul Silcock [下午 4:07]\n老實說，參加的人的安全意識程度讓我很震驚。講習一開始，我請大家做一份關於安全流程的小測驗，結果平均才 6 分，滿分是 10 分！\n\nCatherine Cobham [下午 4:08]\n聽起來還不算太差。題目很難嗎？\n\nPaul Silcock [下午 4:10]\n不難。那份測驗只是要幫大家複習一下進公司時就學過的東西。\n\nCatherine Cobham [下午 4:12]\n好。看來我們需要開一堂複習課。我會去找 Alliash 先生，跟他提這件事。如果你能把題目寄一份給我就太好了，我可以拿給他看。"
+    },
+    "p4-155": {
+      "title": "Questions 155-157 refer to the following article.",
+      "docs": [
+        {
+          "k": "文章",
+          "text": "# Tips on How to Motivate Your Team\nBy Johan Walker\n\nEven though an increase in salary and competitive benefits may be the best means to motivate your team members, managers do not always have the power to offer such rewards. If that is the case, just expressing your gratitude for their dedication can be a more effective yet less expensive way of boosting morale and inducing higher levels of work performance. The following are some tips in order to accomplish this.\n\n• Your company newsletter is a good way to recognize the hard work of your employees. Use the company newsletter to announce awards that your staff members have won or any achievements that they have made.\n\n• Offer your staff members flexible hours by allowing them to schedule their own work hours if circumstances allow for this.\n\n• Celebrate each employee's birthday by organizing a monthly luncheon where everyone can bring food and share it.\n\n• Provide information about training or education programs your company provides in order to give employees more chances to grow professionally.\n\nJohan Walker is the chief consultant at Global Management Consulting Firm."
+        }
+      ],
+      "zh": "激勵團隊的小訣竅\nJohan Walker 撰\n\n加薪和優渥的福利也許是激勵團隊成員最好的方法，可是主管不一定有權力給這樣的獎勵。遇到這種情況，光是對他們的付出表達感謝，就可能是更有效又更省錢的方法，可以提振士氣、帶出更好的工作表現。下面是幾個做法。\n\n• 公司內部刊物是肯定員工辛勞的好管道。可以用它來公布員工得到的獎項或達成的成就。\n\n• 情況允許的話，讓員工自己安排上班時間，給他們彈性工時。\n\n• 每個月辦一次午餐聚會幫員工慶生，大家各自帶食物來分享。\n\n• 提供公司訓練或進修課程的資訊，讓員工有更多機會在專業上成長。\n\nJohan Walker 是 Global Management Consulting Firm 的首席顧問。"
+    },
+    "p4-158": {
+      "title": "Questions 158-160 refer to the following article.",
+      "docs": [
+        {
+          "k": "報導",
+          "text": "GRAND RAPIDS, MARCH 6 – City officials just revealed plans for a new airport outside Grand Rapids. The proposed airfield will relieve congestion at nearby airports and simplify travel for business commuters. [1] Ann Arbor International Airport, currently the only option for air travel in the area, frequently suffers major flight delays as it now operates at 96% capacity on peak travel dates.\n\nThere are two sites being considered for the project. [2] The Flint site is easily accessible via public transportation but is located near a residential area. [3] Delton is next to an industrial park, but it is 30 miles outside the city and has limited access to major roads.\n\nRobert Addison, the head of the Delton Chamber of Commerce, recently announced that his organization would strongly support the project. \"Not only will an airport bring more jobs to Delton, but it will also boost the number of visitors to our city,\" he remarked in an interview last night.\n\nThe Delton Neighborhood Development Group will meet on Wednesday, March 15, to discuss this opportunity. A final decision is not expected from the government until next year. [4]"
+        }
+      ],
+      "zh": "Grand Rapids，3 月 6 日 – 市府官員剛公布要在 Grand Rapids 外圍蓋新機場的計畫。這座規劃中的機場可以紓解附近機場的擁擠，也讓商務通勤的人往來更方便。Ann Arbor 國際機場是這一帶目前唯一能搭飛機的地方，在旅遊尖峰日的使用率已經到 96%，班機常常嚴重誤點。\n\n這個計畫目前有兩個地點在考慮。Flint 那塊地搭大眾運輸很容易到，但是靠近住宅區。它離市中心大約 10 英里。Delton 在工業園區旁邊，但是離市區有 30 英里，通往主要道路的路線也有限。\n\nDelton 商會會長 Robert Addison 最近宣布，他的組織會大力支持這個計畫。他昨晚受訪時說：「機場不只會給 Delton 帶來更多工作機會，還會讓來我們這座城市的人變多。」\n\nDelton 社區發展小組會在 3 月 15 日星期三開會討論這個機會。政府預計要到明年才會做出最後決定。"
+    },
+    "p4-161": {
+      "title": "Questions 161-163 refer to the following notice.",
+      "docs": [
+        {
+          "k": "公告",
+          "text": "# Radisson Suites\nVictoria Park\nPhone: (859) 755-4000   Fax: (859) 755-2975\n2775 Victoria Park Circle\nLexington, KY 40503\n\n# Fitness Center\nAccessible with your keycard,\nLocated on the ground level.\nOpen daily from 6:00 A.M. to 9:00 P.M.\n\n# Swimming Pool\nOutdoor swimming pool (seasonal)\nOpen daily from 6:00 A.M. to 11:00 P.M.\n\n# Antonio's Café\nCasual atrium setting\nEnjoy our Sunday brunch buffet\nSunday 10:30 A.M. to 2:00 P.M.\n\n|Breakfast|Lunch\n|M-F: 6:30 A.M. – 11:00 A.M.|M-F: 11:30 A.M. – 2:00 P.M.\n|SAT: 6:30 A.M. – 12:00 P.M.|SAT: 12:00 P.M. – 2:00 P.M.\n|SUN: 6:30 A.M. – 10:30 A.M.|SUN: 10:30 A.M. – 2:00 P.M.\n\nSunday Brunch Buffet\n10:30 A.M. – 2:00 P.M.\n\nDinner\nServed Daily: 5:00 P.M. – 10:00 P.M."
+        }
+      ],
+      "zh": "Radisson Suites\nVictoria Park\n電話：(859) 755-4000　傳真：(859) 755-2975\n2775 Victoria Park Circle\nLexington, KY 40503\n\n健身中心\n用您的房卡就能進入，位在一樓。\n每天早上 6:00 到晚上 9:00 開放。\n\n游泳池\n室外游泳池（季節性開放）\n每天早上 6:00 到晚上 11:00 開放。\n\nAntonio's Café\n輕鬆的中庭環境\n歡迎享用我們的週日早午餐自助吧\n週日上午 10:30 到下午 2:00\n\n早餐\n週一到週五：早上 6:30 到 11:00\n週六：早上 6:30 到中午 12:00\n週日：早上 6:30 到 10:30\n\n午餐\n週一到週五：上午 11:30 到下午 2:00\n週六：中午 12:00 到下午 2:00\n週日：上午 10:30 到下午 2:00\n\n週日早午餐自助吧\n上午 10:30 到下午 2:00\n\n晚餐\n每天供應：下午 5:00 到晚上 10:00"
+    },
+    "p4-164": {
+      "title": "Questions 164-167 refer to the following form.",
+      "docs": [
+        {
+          "k": "表格",
+          "text": "Thanks for buying a Magic Printer. If your model is DC 10, DC 15, or DC 20 and your purchase was made between December 1 and December 31, you are qualified to get a gift pack that contains 10 ink refill cartridges.\n\nPlease complete the required information below, detach this form, and send it together with the original receipt to Magic Printer's headquarters at 915 Harrison Street, Dallas, Texas. Inquiries about a gift pack can be directed to Magic Printer Customer Service at 806-554-3045.\n\nYes, I qualify for a gift pack of 10 Magic Printer ink refill cartridges. Please send it to the following address.*\n\nName: Jeff Kim\nAddress: 2260 Whitney Ave.\nCity, state, postal code: Hamden, CT 06518\nTelephone: 203-288-3831\nE-mail: jeffk@gomail.com\n\nPrinter model you purchased:\n☐ DC10   ☐ DC15   ☑ DC20\n\n* Please allow four weeks for your gift to be delivered. This promotion will end on December 31. Purchases made online or outside the United States do not qualify for this offer. In addition, employees of Magic Printer are not allowed to take advantage of this sales promotion. By providing your e-mail address, you give permission for Magic Printer to update you with the latest information on products."
+        }
+      ],
+      "zh": "感謝您購買 Magic Printer。如果您買的機型是 DC 10、DC 15 或 DC 20，而且是在 12 月 1 日到 12 月 31 日之間購買，您就可以得到一份禮物包，裡面有 10 個補充墨水匣。\n\n請填好下面的必填資料，把這張表撕下來，連同收據正本一起寄到 Magic Printer 總公司，地址是 915 Harrison Street, Dallas, Texas。有關禮物包的問題，可以打 806-554-3045 問 Magic Printer 客服。\n\n是的，我符合資格，可以領一份 10 個 Magic Printer 補充墨水匣的禮物包。請寄到下面的地址。*\n\n姓名：Jeff Kim\n地址：2260 Whitney Ave.\n城市、州、郵遞區號：Hamden, CT 06518\n電話：203-288-3831\n電子郵件：jeffk@gomail.com\n\n您購買的印表機機型：\n☐ DC10　☐ DC15　☑ DC20\n\n* 禮物大約要四個星期才會送到。這個促銷活動到 12 月 31 日結束。在網路上或美國以外購買的不適用這項優惠。另外，Magic Printer 的員工不能參加這次促銷。您提供電子郵件地址，就表示同意 Magic Printer 把最新的產品資訊寄給您。"
+    },
+    "p4-172": {
+      "title": "Questions 172-175 refer to the following letter.",
+      "docs": [
+        {
+          "k": "信件",
+          "text": "Paul Golding\n60 Walnut Leaf Drive\nSpringfield, CA 86711\n\nDear Mr. Golding,\n\nThank you for visiting the New York office of the International Council on Environmental Progress again recently. As a result of your continued donations, we have been able to make progress on three projects, one of which is overseas. [1] Since we set up our new purification foundation in South America, people in very poor villages like San Ortega and Bogola have benefited from a clean water supply. [2] The Cleanwater Project has already been implemented in six villages, and we have tailored it to meet the structural needs of each individual community. The project has given us invaluable insight into the difficulties many villagers in South America face. [3] We now have 850 dedicated volunteer workers involved in the Cleanwater Project, and they all deserve our gratitude and support. They are doing an amazing job.\n\nAs you are aware, we are primarily based in New York, but we opened a new branch in San Francisco this year. Please take a look at the office layout and a map enclosed with this letter. [4] We would be delighted to show you around the new office the next time you visit the area.\n\nYours Sincerely,\n\nMary Gandolfini\nHead of Human Resources\nInternational Council on Environmental Progress (ICEP)"
+        }
+      ],
+      "zh": "Paul Golding\n60 Walnut Leaf Drive\nSpringfield, CA 86711\n\nGolding 先生您好：\n\n謝謝您最近再次來國際環境進步協會的紐約辦公室。因為您持續捐款，我們有三個計畫得以推進，其中一個在海外。您的資助讓我們第一次能在海外成立基金會。自從我們在南美洲成立新的淨水基金會以後，像 San Ortega 和 Bogola 這樣非常貧困的村莊，居民都有乾淨的水可以用了。Cleanwater 計畫已經在六個村莊實施，我們也配合每個社區在結構上的需要做了調整。這個計畫讓我們非常深入地了解到南美洲許多村民面對的困難。我們現在有 850 位盡心盡力的志工參與 Cleanwater 計畫，他們都值得我們的感謝和支持。他們做得非常好。\n\n您也知道，我們主要的據點在紐約，不過今年我們在舊金山開了新的分處。請看看隨信附上的辦公室平面圖和地圖。下次您到那一帶的時候，我們很樂意帶您參觀新辦公室。\n\nMary Gandolfini 敬上\n人力資源主管\n國際環境進步協會（ICEP）"
+    },
+    "p4-176": {
+      "title": "Questions 176-180 refer to the following letter and form.",
+      "docs": [
+        {
+          "k": "信件",
+          "text": "# Morell's Computer Services\n\nMay 12\n\nDear Mr. Harold,\n\nThank you for selecting Morell's Computer Services. We strongly believe that excellent customer service is the key to our success today and in the future. This is why we value feedback from our customers. Kindly let us know your thoughts and fill out the attached questionnaire. Your feedback is greatly appreciated.\n\nIn addition, please let us know if one of our customer service representatives may contact you to follow up on the questionnaire.\n\n- Robert James (computer and parts purchases)\n- Edward Beale (repair services)\n- Cindy Rendowns (post-sales customer care)\n\nAs a token of our appreciation, we will send you a $30 coupon for computer accessories after you send back the questionnaire.\n\nRespectfully yours,\n\nJohn Earls\nMorell's Computer Services\n(810) 355-2866"
+        },
+        {
+          "k": "表格",
+          "text": "# Customer Feedback Form\n\nName: James Harold\nHome address: 4980 S. Highway 23, Brighton, MI 48114\nPhone: 810-355-6890\n\nReason you came to Morell's Computer Services: Purchased a new Dell computer\n\nPlease rate the quality of the service you received in the following areas:\n\n|Areas|Rating\n|Overall professionalism shown by staff|Excellent\n|Staff's accuracy in dealing with customer requests|Excellent\n|Promptness of service|Needs Improvement\n|Staff's ability to provide details about the item clearly and accurately|Good\n|Overall satisfaction with the customer service|Fair\n\nWould you like to add any comments?\nYes. I found that the staff member I talked to was very professional and friendly. He was also able to explain things clearly to me. However, when I asked to be given a new unit, it took him 25 minutes to get one. Other than that, the customer service was very good.\n\nMay we contact you with additional questions?\nYes, that would be fine."
+        }
+      ],
+      "zh": "【信件】\nMorell's Computer Services\n\n5 月 12 日\n\nHarold 先生您好：\n\n感謝您選擇 Morell's Computer Services。我們深信，出色的顧客服務是我們現在和未來成功的關鍵，所以我們很重視顧客的意見。麻煩您填寫附上的問卷，讓我們知道您的想法。非常感謝您的意見。\n\n另外，也請告訴我們，是否可以請我們的一位客服代表跟您聯絡，追蹤問卷的內容。\n\n- Robert James（電腦和零件的購買）\n- Edward Beale（維修服務）\n- Cindy Rendowns（售後顧客關懷）\n\n為了表示感謝，您把問卷寄回來之後，我們會寄給您一張 30 美元的電腦配件折價券。\n\nJohn Earls 敬上\nMorell's Computer Services\n(810) 355-2866\n\n【表格】\n顧客意見表\n\n姓名：James Harold\n住址：4980 S. Highway 23, Brighton, MI 48114\n電話：810-355-6890\n\n您來 Morell's Computer Services 的原因：買了一台新的 Dell 電腦\n\n請為您在下列各方面得到的服務品質評分（選項有：非常好、好、普通、需要改進）：\n\n員工整體的專業表現：非常好\n員工處理顧客要求的正確度：非常好\n服務的速度：需要改進\n員工清楚又正確地說明商品細節的能力：好\n對顧客服務的整體滿意度：普通\n\n您想補充什麼意見嗎？\n有。跟我接洽的那位員工非常專業，也很親切，事情也能跟我解釋得很清楚。不過，我請他換一台新的給我的時候，他花了 25 分鐘才拿來。除了這一點，顧客服務非常好。\n\n我們可以再跟您聯絡、問一些問題嗎？\n可以，沒問題。"
+    },
+    "p4-181": {
+      "title": "Questions 181-185 refer to the following advertisement and e-mail.",
+      "docs": [
+        {
+          "k": "廣告",
+          "text": "# Noku Department Store\n\n879 Klopin Road\nwww.nokudepartmentstore.com\nVegan Cooking Demonstration\nJuly 19, 9:30 A.M.\nHomeware Department, Second Floor\n\nWe are delighted to announce that Chef Emma Ho will present a special cooking demonstration in the homeware department this July. Chef Ho is a world-renowned celebrity who has developed a name for producing unique and delicious vegan dishes. Last January, her latest cookbook, Vegan Made Easy, became a New York Times' bestseller. She also regularly appears on the This Morning lifestyle show.\n\nHaving attended a book signing event at Noku last February, Chef Ho will return this July to deliver a live demonstration of her cooking skills. Attendees at the event will have an opportunity to learn Chef Ho's secrets to preparing delicious meat- and dairy-free pasta dishes, burgers, and pizzas.\n\nWe hope shoppers will make the most of this opportunity and stop by to say hello to Chef Ho.\n\nYou can learn more about the event by visiting www.nokudepartmentstore.com/cooking_ho/ or e-mailing events@nokudepartmentstore.com."
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: <events@nokudepartmentstore.com>\nFrom: <clindos@jmail.com>\nDate: July 10\nSubject: Chef Ho Event\n\nHi,\n\nI am very much looking forward to attending Chef Ho's cooking demonstration on July 19. I am a major fan of her recipe books and was delighted when I got a chance to meet her in person at the book-signing event you held.\n\nSince you are holding the event in the homeware department, I assume there will be no need to purchase a ticket to attend. However, the advertisement doesn't specify whether attendees will have an opportunity to participate in the demonstration or if there will be a question-and-answer session. I visited the URL provided in the advertisement but could not find any further information.\n\nI would appreciate it if you could e-mail me the answers to these questions as soon as possible.\n\nThanks in advance,\nColin Lindos"
+        }
+      ],
+      "zh": "【廣告】\nNoku 百貨公司\n\n879 Klopin Road\nwww.nokudepartmentstore.com\n純素料理示範\n7 月 19 日上午 9:30\n二樓家居用品部\n\n我們很高興宣布，主廚 Emma Ho 今年七月要在家居用品部做一場特別的料理示範。Ho 主廚是世界知名的名人，以做出獨特又美味的純素料理闖出名號。今年一月，她最新的食譜書《Vegan Made Easy》登上《紐約時報》暢銷榜。她也固定在生活節目《This Morning》露面。\n\nHo 主廚今年二月來 Noku 參加過簽書會，七月要再回來現場示範她的廚藝。來參加的人有機會學到 Ho 主廚的祕訣，做出好吃又不含肉和乳製品的義大利麵、漢堡和披薩。\n\n希望來逛街的顧客好好把握這個機會，過來跟 Ho 主廚打聲招呼。\n\n想多了解這場活動，可以上 www.nokudepartmentstore.com/cooking_ho/，或寄電子郵件到 events@nokudepartmentstore.com。\n\n【電子郵件】\n收件人：events@nokudepartmentstore.com\n寄件人：clindos@jmail.com\n日期：7 月 10 日\n主旨：Ho 主廚的活動\n\n您好：\n\n我非常期待參加 7 月 19 日 Ho 主廚的料理示範。我是她食譜書的忠實讀者，之前在你們辦的簽書會上有機會見到她本人，我非常開心。\n\n既然活動辦在家居用品部，我想應該不用買票就能參加。不過廣告沒有寫清楚，參加的人有沒有機會一起動手做，或者會不會有問答時間。我上了廣告裡附的網址，但找不到更多資訊。\n\n如果能盡快用電子郵件回答我這些問題，我會很感謝。\n\n先謝謝了\nColin Lindos"
+    },
+    "p4-186": {
+      "title": "Questions 186-190 refer to the following Web page, e-mail, and statement.",
+      "docs": [
+        {
+          "k": "網頁",
+          "text": "http://www.greenair/contactus/comments\n\n# Green Air Customer Care\n\nName: Aigul Nazarbaev\nE-mail: AigulNazarbaev@sprintmail.com\nFlight Number: GA41386\nDate of Flight: January 30\n\nMessage:\nI am writing to complain about the service I recently received when traveling with Green Air. I traveled from Islamabad to Bangkok on your airline for business purposes. In advance of the flight, I checked in online and registered an additional piece of luggage. Upon arrival at the airport, I paid the required departure fee. However, the check-in clerk incorrectly charged me for two additional suitcases instead of one.\n\nThe check-in clerk was not sure how to refund the payment and tried to find someone who could help but was unable to do so. I could not wait any longer because I did not want to miss my flight; therefore, I had to get on the plane without receiving a refund.\n\nI would appreciate it if you could remedy this matter."
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: Aigul Nazarbaev <AigulNazarbaev@sprintmail.com>\nFrom: Green Air <customerassistance@Greenair.com>\nDate: February 8\nSubject: Customer Complaint Response\n\nDear Ms. Nazarbaev,\n\nThank you for choosing to fly with Green Air on January 30. Firstly, please accept my sincere apologies for the difficulties you encountered at check-in. I will be very happy to address your concerns.\n\nAs you are no doubt aware, baggage allowances and excess baggage fees vary depending on the date and time of travel, the route, and the airfare paid. With that in mind, I will, of course, review the additional fees you paid to determine whether you are eligible for a refund. We will credit the card used at check-in.\n\nFurthermore, as a goodwill gesture, we would like to offer you 20% off the cost of your base fare the next time you fly with Green Air.\n\nYours Sincerely,\n\nIan Trebek\nGreen Air Customer Service"
+        },
+        {
+          "k": "帳單",
+          "text": "# BEX Credit Card Statement\n\nAccount Holder: Aigul Nazarbaev\nAccount Number: 6051-3098-115\nStatement Date: March 5\nNew Balance: $736.64\nPayment Due Date: March 20\nMinimum Payment Due: $300.00\n\n# Statement Summary\n\n|Reference No.|Sale Date|Description of Transaction|Amount\n|D689346NP|January 30|Imperial Travel Insurance|$25.45\n|KH47737F|January 30|Stratford Bookshop|$11.99\n|YN635467|January 30|Green Air|$64.00\n|L768769890XE|February 3|Fairmont Hotel|$651.34\n|YN789666|February 25|Green Air Refund|-$32.00\n|CV9347QH|February 26|Shadowbox Boutique|$15.86\n\nFor customer service, call 1-800-555-1578."
+        }
+      ],
+      "zh": "【網頁】\nhttp://www.greenair/contactus/comments\n\nGreen Air 顧客關懷\n\n姓名：Aigul Nazarbaev\n電子郵件：AigulNazarbaev@sprintmail.com\n航班號碼：GA41386\n搭機日期：1 月 30 日\n\n留言：\n我寫這封信是要投訴最近搭 Green Air 時受到的服務。我因為出差，搭貴公司的班機從伊斯蘭馬巴德飛曼谷。搭機前我在網路上辦了報到，並且登記多帶一件行李。到機場後，我付了規定的費用，可是報到櫃檯的人員弄錯了，收了我兩件加帶行李的錢，不是一件。\n\n櫃檯人員不確定怎麼退款，想找人幫忙也找不到。我怕趕不上飛機，沒辦法再等，只好沒拿到退款就上飛機了。\n\n希望你們能處理這件事，謝謝。\n\n【電子郵件】\n收件人：Aigul Nazarbaev\n寄件人：Green Air\n日期：2 月 8 日\n主旨：顧客投訴回覆\n\nNazarbaev 小姐您好：\n\n感謝您 1 月 30 日選擇搭乘 Green Air。首先，對於您在報到時遇到的困擾，請接受我誠摯的道歉。我很樂意處理您提出的問題。\n\n您一定也知道，行李額度和超重行李費會因為搭機的日期時間、航線和票價而不同。因此，我當然會審核您多付的費用，判斷您是否符合退款資格。款項會退到您報到時用的那張卡。\n\n另外，為了表示我們的心意，您下次搭 Green Air 時，基本票價可以打八折。\n\nIan Trebek 敬上\nGreen Air 客服部\n\n【帳單】\nBEX 信用卡帳單\n\n持卡人：Aigul Nazarbaev\n帳號：6051-3098-115\n帳單日期：3 月 5 日\n本期應繳：736.64 美元\n繳款期限：3 月 20 日\n最低應繳：300.00 美元\n\n帳單明細\n（編號／消費日期／交易說明／金額）\nD689346NP／1 月 30 日／Imperial 旅遊保險／25.45 美元\nKH47737F／1 月 30 日／Stratford 書店／11.99 美元\nYN635467／1 月 30 日／Green Air／64.00 美元\nL768769890XE／2 月 3 日／Fairmont 飯店／651.34 美元\nYN789666／2 月 25 日／Green Air 退款／-32.00 美元\nCV9347QH／2 月 26 日／Shadowbox 精品店／15.86 美元\n\n客服專線：1-800-555-1578。"
+    },
+    "p4-191": {
+      "title": "Questions 191-195 refer to the following e-mails and list.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: <lpickering@transcorp.com>\nFrom: <hhewitt@transcorp.com>\nDate: September 24\nSubject: Booking changes\n\nHi, Louisa,\n\nI would appreciate it if you would cancel the hotel booking you made for me last week and place a new reservation. I should arrange an additional meeting with an important customer in the Stalwart Community Center while I am at the Euxton Conference Center in Venice. I would prefer a hotel that is positioned close to both locations.\n\nIt would be great if you could let me know what options are available by the end of the day. Thanks in advance.\n\nHenry Hewitt"
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: <hhewitt@transcorp.com>\nFrom: <lpickering@transcorp.com>\nDate: September 24\nSubject: Booking changes\nAttachment: Hotel options\n\nHi, Henry,\n\nPlease find a list of the hotels that are suitable for your requirements attached.\n\nLet me know which hotel you are interested in booking, and I will make a reservation.\n\nWhen putting this list together, I took the preferences you mentioned into consideration when making the previous booking; for example, the nightly rate should be $150-200, the room should have Internet access, there should be some form of exercise facility available, and the hotel should have free parking and a swimming pool. The dates remain the same: November 12 through November 14.\n\nNote: Apparently, the water pumps at the Jem Central Hotel are not currently working. I do not know if they will be fixed or not by your planned visit.\n\nBest regards,\n\nLouisa Pickering"
+        },
+        {
+          "k": "清單",
+          "text": "# HOTEL ACCOMMODATION OPTIONS\n\n# The Bayside Inn\nLocation: Very close to Euxton Conference Center and local bars and restaurants\nRate: $180 per night\nAmenities: Free parking, Wi-Fi access, satellite television, and sauna\n\n# Jem Central Hotel\nLocation: Opposite Stalwart Community Center and within five minutes' drive of Euxton Conference Center. Close to a cinema complex\nRate: $150 per night\nAmenities: Free parking, Wi-Fi access, gym, satellite television, swimming pool, and in-room safe\n\n# Jessops Hall Hotel\nLocation: Minutes from Stalwart Community Center, Euxton Conference Center, and local library\nRate: $220 per night\nAmenities: Free parking, Wi-Fi access, satellite television, swimming pool, sauna, and fitness room\n\n# The Original Country Manor\nLocation: Within walking distance of Stalwart Community Center, Euxton Conference Center, and Ashurst University\nRate: $175 per night\nAmenities: Free parking, Wi-Fi access, gym, satellite television, swimming pool, and complimentary breakfast"
+        }
+      ],
+      "zh": "【電子郵件一】\n收件人：lpickering@transcorp.com\n寄件人：hhewitt@transcorp.com\n日期：9 月 24 日\n主旨：更改訂房\n\n嗨，Louisa：\n\n想麻煩妳把上週幫我訂的飯店取消，重新訂一間。我在威尼斯的 Euxton 會議中心開會期間，還要在 Stalwart 社區中心另外跟一位重要客戶見面，所以我想住在離這兩個地方都近的飯店。\n\n如果妳能在今天下班前告訴我有哪些選擇就太好了。先謝謝妳。\n\nHenry Hewitt\n\n【電子郵件二】\n收件人：hhewitt@transcorp.com\n寄件人：lpickering@transcorp.com\n日期：9 月 24 日\n主旨：更改訂房\n附件：飯店選項\n\n嗨，Henry：\n\n符合你需求的飯店清單在附件裡。\n\n告訴我你想訂哪一間，我就幫你訂。\n\n整理這份清單的時候，我有把你上次訂房時提到的偏好考慮進去，例如每晚房價要在 150 到 200 美元之間、房間要能上網、要有某種運動設施，飯店還要有免費停車和游泳池。日期不變，一樣是 11 月 12 日到 14 日。\n\n備註：聽說 Jem Central Hotel 的抽水機現在故障，我不知道你去的時候會不會修好。\n\nLouisa Pickering 敬上\n\n【清單】\n飯店住宿選項\n\nThe Bayside Inn\n位置：離 Euxton 會議中心和當地的酒吧、餐廳都很近\n房價：每晚 180 美元\n設施：免費停車、Wi-Fi、衛星電視、三溫暖\n\nJem Central Hotel\n位置：在 Stalwart 社區中心對面，開車五分鐘內可以到 Euxton 會議中心，靠近影城\n房價：每晚 150 美元\n設施：免費停車、Wi-Fi、健身房、衛星電視、游泳池、房內保險箱\n\nJessops Hall Hotel\n位置：離 Stalwart 社區中心、Euxton 會議中心和當地圖書館都只要幾分鐘\n房價：每晚 220 美元\n設施：免費停車、Wi-Fi、衛星電視、游泳池、三溫暖、健身室\n\nThe Original Country Manor\n位置：走路就能到 Stalwart 社區中心、Euxton 會議中心和 Ashurst 大學\n房價：每晚 175 美元\n設施：免費停車、Wi-Fi、健身房、衛星電視、游泳池、免費早餐"
+    },
+    "p4-196": {
+      "title": "Questions 196-200 refer to the following letter, e-mail, and Web page.",
+      "docs": [
+        {
+          "k": "信件",
+          "text": "June 18\n\nJanet Driver\n768 Moore Street\nTampa, FL 876254\n\nDear Ms. Driver:\n\nKim Rogers gave me your address yesterday and told me that she used to play squash with you on a regular basis. She advised me to contact you with regard to a business opportunity.\n\nI currently manage a meat distribution organization that is based in Miami. We primarily distribute products to restaurant owners, and we have a lot of customers in Tampa. We currently deliver to Tampa-based restaurants around nine times a week. However, we do not have a distribution hub in the Tampa area. To reduce our expenses, we are considering establishing a small distribution hub in Tampa. This will reduce the number of trips we need to make from Miami to Tampa. However, until we have put everything in place, we are looking to rent some refrigeration space in the Tampa area.\n\nMs. Rogers told me that you once owned some refrigeration facilities. I wondered if you still run this business. If so, I would welcome an opportunity to discuss the possibility of renting some cold storage space from you.\n\nI can be contacted by e-mail at hduke@handhmeats.com. I am planning to visit Tampa on June 23 and would like to meet you while I am there to discuss our needs in detail.\n\nBest regards,\n\nHenry Duke\nOwner, H&H Meats"
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: Henry Duke\nFrom: Janet Driver\nDate: June 20\nSubject: Cold Storage Rental\n\nDear Mr. Duke,\n\nThanks for getting in touch and considering my services. I haven't seen Kim for a very long time; please send my regards and pass on my contact details so that she can contact me if she would like to.\n\nI still have a warehousing operation near Tampa under the name KHT Storage. We currently offer four cold storage areas, and space is available for rental in two of them. You can find more detailed information about our facilities and leasing options on our website at khttampa.net.\n\nIf you would like to meet face to face when you are in Tampa next week, please give me a call at 876-9876 to arrange a place and a time. I will be available all afternoon.\n\nBest regards,\nJanet Driver"
+        },
+        {
+          "k": "網頁",
+          "text": "https://www.khtstorage.com/introduction\n\n# KHT STORAGE\n\nIf you operate a small business in the Tampa area and require additional storage for your inventory or raw materials, KHT has exactly what you need.\n\nOur cutting-edge warehouse facilities are available at affordable prices for both short- and long-term leases. You can find a list of our current rates here.\n\nAll our warehouses are fully protected by professional security personnel, and any items that are stored on our premises are covered by insurance.\n\nWe offer all our customers access to a forklift so that they can load items with ease. For an additional fee, we also offer a delivery service by which we transport goods within the local area on your behalf. Click here for further information.\n\nAll our facilities are located in the Hornby Business Park, which is located in the eastern part of downtown Tampa close to all main transportation connections."
+        }
+      ],
+      "zh": "【信件】\n6 月 18 日\n\nJanet Driver\n768 Moore Street\nTampa, FL 876254\n\nDriver 小姐您好：\n\nKim Rogers 昨天給了我您的地址，還說她以前常跟您一起打壁球。她建議我跟您聯絡，談一個生意上的機會。\n\n我目前經營一家總部在邁阿密的肉品配送公司，主要把產品送給餐廳老闆，在坦帕也有很多客戶。我們現在每週大約要送九趟貨到坦帕的餐廳，可是我們在坦帕一帶沒有配送據點。為了降低開銷，我們正考慮在坦帕設一個小型配送據點，這樣就能減少從邁阿密跑坦帕的趟數。不過在一切就緒之前，我們想先在坦帕一帶租一些冷藏空間。\n\nRogers 小姐告訴我，您以前擁有一些冷藏設施，不知道您現在還有沒有在做這門生意。如果有，我很希望有機會跟您談談向您租冷藏空間的可能。\n\n您可以寄電子郵件到 hduke@handhmeats.com 跟我聯絡。我打算 6 月 23 日去坦帕，希望能趁那時候跟您見面，詳細談談我們的需求。\n\nHenry Duke 敬上\nH&H Meats 老闆\n\n【電子郵件】\n收件人：Henry Duke\n寄件人：Janet Driver\n日期：6 月 20 日\n主旨：冷藏倉儲出租\n\nDuke 先生您好：\n\n謝謝您跟我聯絡，也謝謝您考慮我的服務。我很久沒見到 Kim 了，請代我向她問好，也請把我的聯絡方式轉給她，她想聯絡我的話就找得到我。\n\n我在坦帕附近還有倉儲生意，名字叫 KHT Storage。我們目前有四個冷藏區，其中兩個還有空間可以出租。設施和租約方案的詳細資料，可以在我們的網站 khttampa.net 上看到。\n\n如果您下週到坦帕的時候想當面談，請打 876-9876 給我，約個時間地點。我整個下午都有空。\n\nJanet Driver 敬上\n\n【網頁】\nhttps://www.khtstorage.com/introduction\n\nKHT STORAGE\n\n如果您在坦帕一帶經營小公司，需要多一點空間放存貨或原料，KHT 正好有您需要的。\n\n我們有最先進的倉庫設施，價格實惠，短期、長期租約都可以。目前的價目表可以在這裡看到。\n\n我們所有的倉庫都有專業保全人員全面保護，放在我們場地裡的物品也都有保險。\n\n我們讓所有客戶都能使用堆高機，搬貨很輕鬆。另外付費的話，我們還有配送服務，替您把貨物送到本地各處。點這裡看更多資訊。\n\n我們所有的設施都在 Hornby 商業園區，位置在坦帕市中心東邊，離各主要交通路線都很近。"
+    },
+    "p4-168": {
+      "title": "Questions 168-171 refer to the following online chat discussion.",
+      "docs": [
+        {
+          "k": "線上對話",
+          "text": "Craig Coulton [3:04 P.M.]\nHi. I am going to be at the head office for the day. However, I just remembered that we have a delivery of office furniture arriving at 4:00 P.M. today. I would appreciate it if someone could arrange access for the delivery driver. Could one of you stay around until he arrives?\n\nTim Shepherd [3:05 P.M.]\nI'm really sorry, Craig. I can't work this afternoon. I have a lot of things I need to sort out before my vacation next week.\n\nCraig Coulton [3:06 P.M.]\nOh, that's right. When are you flying?\n\nTim Shepherd [3:07 P.M.]\nOn Tuesday morning. But I have several errands to run before then. I also need to get my hair cut.\n\nCraig Coulton [3:08 P.M.]\nNo problem. Enjoy your vacation. Edna, can you wait around for the delivery?\n\nEdna Carr [3:09 P.M.]\nWell, I was intending to visit my mother, but I suppose I can go on the weekend instead. Will it take a long time to unload the delivery?\n\nCraig Coulton [3:09 P.M.]\nI don't think so. There are only a few items. We need them for the conference next week though.\n\nEdna Carr [3:10 P.M.]\nOkay. I will do it. I need the loading bay key.\n\nTim Shepherd [3:11 P.M.]\nIt is in my office in the top drawer."
+        }
+      ],
+      "zh": "Craig Coulton [下午 3:04]\n嗨。我今天整天都會在總公司。不過我剛想起來，今天下午 4:00 有一批辦公家具要送到。希望有人可以幫忙讓送貨司機進來。你們誰可以留到他來嗎？\n\nTim Shepherd [下午 3:05]\n真的很抱歉，Craig。我今天下午沒辦法上班。下週休假前，我有很多事情要處理。\n\nCraig Coulton [下午 3:06]\n喔，對耶。你哪一天的飛機？\n\nTim Shepherd [下午 3:07]\n星期二早上。不過在那之前我有好幾件雜事要辦，還要去剪頭髮。\n\nCraig Coulton [下午 3:08]\n沒問題，祝你假期愉快。Edna，妳可以留下來等送貨嗎？\n\nEdna Carr [下午 3:09]\n嗯，我本來打算去看我媽媽，不過我想改成週末再去也可以。卸貨會花很久嗎？\n\nCraig Coulton [下午 3:09]\n應該不會，只有幾件而已。不過下週的研討會要用到。\n\nEdna Carr [下午 3:10]\n好，我來處理。我需要卸貨區的鑰匙。\n\nTim Shepherd [下午 3:11]\n在我辦公室最上面的抽屜裡。"
     }
   }
 }
