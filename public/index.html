@@ -619,6 +619,10 @@ header{display:flex;flex-direction:column;gap:14px}
   transition:border-color .12s,background .12s,color .12s,opacity .12s;
 }
 /* 滑過變色只給有滑鼠的裝置：手機點完後 hover 會黏在最後點的位置 */
+/* P6／P7 的選項：字小 1px、鈕矮一點（使用者 2026-12-11 指定） */
+.choices.ps{gap:8px}
+.choices.ps .choice{min-height:0;padding-top:.26em;padding-bottom:.26em}
+.choices.ps .choice .cw{font-size:calc(1.1rem - 1px)}
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
 .choice:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 /* 作答後（滑鼠、手指、鍵盤都一樣；一開始只有鍵盤作答才有，會被重畫洗掉，使用者 2026-12-10 反映沒看到）：選的那個選項右邊出現一個印章（直接出現，沒有動畫；使用者同一天看過預覽把蓋下去的動作拿掉）（使用者 2026-12-10 看過預覽選的；一開始試過鐵鎚）。
@@ -3817,7 +3821,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardNo.hidden = true;
     el.cardSlow.hidden = true;   // 「不確定」不顯示了（使用者 2026-12-10：看了會緊張）。state.slow 照樣記、照樣同步，要再顯示把這行改回 !(c && !c.cloze && state.slow && state.slow[c.w])
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
-    if(!(c && c.cloze && c.ps)){ el.card.classList.remove("is-p6", "is-p7"); el.cq.classList.remove("p6", "p7"); }
+    if(!(c && c.cloze && c.ps)){ el.card.classList.remove("is-p6", "is-p7"); el.cq.classList.remove("p6", "p7"); el.choices.classList.remove("ps"); }
     if(c && c.cloze){ renderCloze(c); return; }
     if(!c){
       fxBurnSync(null); fxGoneSync(null);
@@ -4067,6 +4071,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cq.classList.toggle("p6", !!c.ps && !p7);
     el.card.classList.toggle("is-p7", p7);
     el.cq.classList.toggle("p7", p7);
+    el.choices.classList.toggle("ps", !!c.ps);   // P6／P7 的選項：字小 1px、鈕矮一點（使用者 2026-12-11 指定）
     if(p7) renderReading(c);
     else if(c.ps) renderPassage(c);
     else{
