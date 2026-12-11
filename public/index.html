@@ -489,7 +489,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 填進去的答案（這一題作答後、同一篇前面答過的）：粗體、底下一條淡藍線，看得出是題目（使用者 2026-12-11：灰色看不出來） */
 .cq.p6 .fill{font-weight:700;border-bottom:2px solid #A9BDE6;padding:0 .1em}
 .cq.p6 .fill.done{color:var(--ink)}
-@media (prefers-color-scheme:dark){.cq.p6 .fill{border-bottom-color:#4F6AA3}}   /* 底線淡一點、藍色系（使用者 2026-12-11） */
+@media (prefers-color-scheme:dark){.cq.p6 .fill{border-bottom-color:#4F6AA3}.cq.p6 .fill.done{color:#fff}}   /* 底線淡一點、藍色系（使用者 2026-12-11） */
 .card.is-cloze{min-height:240px}                 /* 克漏字只有一句題目，卡片矮一點 */
 .card.is-cloze .card-main{min-height:0}
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
