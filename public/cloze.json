@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。 TEST 04 的 P6、P7（131–167、172–200，id p4131～p4200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，66 題全部一致；168–171 那一篇（書上第 116–117 頁）使用者沒拍到，還沒收。P5（101–130）就是原本的 4-1～4-30。題目照書上印的謄打，書上前後不一致的地方也照留（149 的網址 www.frirus.com 和信箱 customers@fvirus.com；196 的電子郵件寫 khttampa.net、網頁網址卻是 khtstorage.com）。178 書上答案是 B（Cindy Rendowns，售後顧客關懷），D（Robert James，購買）也說得通，照書。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。 TEST 04 的 P6、P7（131–200，id p4131～p4200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 4-1～4-30。題目照書上印的謄打，書上前後不一致的地方也照留（149 的網址 www.frirus.com 和信箱 customers@fvirus.com；196 的電子郵件寫 khttampa.net、網頁網址卻是 khtstorage.com）。178 書上答案是 B（Cindy Rendowns，售後顧客關懷），D（Robert James，購買）也說得通，照書。",
   "items": [
     {
       "id": "s001",
@@ -8709,6 +8709,74 @@
       "why": "表格說「send it together with the original receipt to Magic Printer's headquarters」，要把表格連同收據正本一起寄過去，收據就是購買證明（proof of purchase），選 C。四個星期是禮物送達需要的時間；是用郵寄的，不是寄電子郵件；也沒有要他把墨水匣寄回去。"
     },
     {
+      "id": "p4168",
+      "no": "4-68",
+      "part": "p7",
+      "ps": "p4-168",
+      "n": 168,
+      "q": "At 3:06 P.M., what does Mr. Coulton mean when he writes, \"Oh, that's right.\"?",
+      "opts": [
+        "He checked that the calculation is accurate.",
+        "He was told some information previously.",
+        "He agreed to an arrival time.",
+        "He doesn't think a shipment will be delayed."
+      ],
+      "a": 1,
+      "point": "句意題——看前一句在說什麼",
+      "why": "前一句 Shepherd 先生說下週要休假、有很多事要處理，Coulton 先生回「Oh, that's right」（喔，對耶），接著問哪一天的飛機，表示他之前就聽說過休假這件事，只是一時忘了，選 B。這裡沒有在算什麼數字，也不是在同意到貨時間或談貨會不會延誤。"
+    },
+    {
+      "id": "p4169",
+      "no": "4-69",
+      "part": "p7",
+      "ps": "p4-168",
+      "n": 169,
+      "q": "What is suggested about Mr. Shepherd?",
+      "opts": [
+        "He is Mr. Coulton's immediate supervisor.",
+        "He usually finishes work after 4:00 P.M.",
+        "He recently visited a furniture store.",
+        "He is about to go on vacation."
+      ],
+      "a": 3,
+      "point": "推論——my vacation next week",
+      "why": "Shepherd 先生說「before my vacation next week」，而且星期二早上的飛機，所以他快要去度假了，選 D。看對話是 Coulton 先生在安排工作，Shepherd 先生不像是他的直屬主管；平常幾點下班、有沒有去過家具店，都沒有提到。"
+    },
+    {
+      "id": "p4170",
+      "no": "4-70",
+      "part": "p7",
+      "ps": "p4-168",
+      "n": 170,
+      "q": "What is most likely true about the company?",
+      "opts": [
+        "It is a shipping organization.",
+        "It has more than one location.",
+        "It sells office furniture.",
+        "It is located downtown."
+      ],
+      "a": 1,
+      "point": "推論——head office（總公司）",
+      "why": "Coulton 先生說他今天整天都在 the head office（總公司），而家具是送到其他人所在的這個辦公室，可見公司除了總公司還有別的據點，選 B。公司是收家具、要給研討會用，不是賣家具，也不是貨運公司；在不在市中心沒有提到。"
+    },
+    {
+      "id": "p4171",
+      "no": "4-71",
+      "part": "p7",
+      "ps": "p4-168",
+      "n": 171,
+      "q": "What is Ms. Carr likely to do next?",
+      "opts": [
+        "Pay her gas bill",
+        "Sign out from work",
+        "Get the delivery bay key",
+        "Phone a manager"
+      ],
+      "a": 2,
+      "point": "下一步——最後兩則訊息",
+      "why": "Carr 小姐說「I need the loading bay key」，Shepherd 先生馬上告訴她鑰匙在他辦公室最上面的抽屜，所以她接下來會去拿卸貨區的鑰匙，選 C。選項裡的 delivery bay 就是對話裡的 loading bay。"
+    },
+    {
       "id": "p4172",
       "no": "4-72",
       "part": "p7",
@@ -10001,6 +10069,16 @@
         }
       ],
       "zh": "【信件】\n6 月 18 日\n\nJanet Driver\n768 Moore Street\nTampa, FL 876254\n\nDriver 小姐您好：\n\nKim Rogers 昨天給了我您的地址，還說她以前常跟您一起打壁球。她建議我跟您聯絡，談一個生意上的機會。\n\n我目前經營一家總部在邁阿密的肉品配送公司，主要把產品送給餐廳老闆，在坦帕也有很多客戶。我們現在每週大約要送九趟貨到坦帕的餐廳，可是我們在坦帕一帶沒有配送據點。為了降低開銷，我們正考慮在坦帕設一個小型配送據點，這樣就能減少從邁阿密跑坦帕的趟數。不過在一切就緒之前，我們想先在坦帕一帶租一些冷藏空間。\n\nRogers 小姐告訴我，您以前擁有一些冷藏設施，不知道您現在還有沒有在做這門生意。如果有，我很希望有機會跟您談談向您租冷藏空間的可能。\n\n您可以寄電子郵件到 hduke@handhmeats.com 跟我聯絡。我打算 6 月 23 日去坦帕，希望能趁那時候跟您見面，詳細談談我們的需求。\n\nHenry Duke 敬上\nH&H Meats 老闆\n\n【電子郵件】\n收件人：Henry Duke\n寄件人：Janet Driver\n日期：6 月 20 日\n主旨：冷藏倉儲出租\n\nDuke 先生您好：\n\n謝謝您跟我聯絡，也謝謝您考慮我的服務。我很久沒見到 Kim 了，請代我向她問好，也請把我的聯絡方式轉給她，她想聯絡我的話就找得到我。\n\n我在坦帕附近還有倉儲生意，名字叫 KHT Storage。我們目前有四個冷藏區，其中兩個還有空間可以出租。設施和租約方案的詳細資料，可以在我們的網站 khttampa.net 上看到。\n\n如果您下週到坦帕的時候想當面談，請打 876-9876 給我，約個時間地點。我整個下午都有空。\n\nJanet Driver 敬上\n\n【網頁】\nhttps://www.khtstorage.com/introduction\n\nKHT STORAGE\n\n如果您在坦帕一帶經營小公司，需要多一點空間放存貨或原料，KHT 正好有您需要的。\n\n我們有最先進的倉庫設施，價格實惠，短期、長期租約都可以。目前的價目表可以在這裡看到。\n\n我們所有的倉庫都有專業保全人員全面保護，放在我們場地裡的物品也都有保險。\n\n我們讓所有客戶都能使用堆高機，搬貨很輕鬆。另外付費的話，我們還有配送服務，替您把貨物送到本地各處。點這裡看更多資訊。\n\n我們所有的設施都在 Hornby 商業園區，位置在坦帕市中心東邊，離各主要交通路線都很近。"
+    },
+    "p4-168": {
+      "title": "Questions 168-171 refer to the following online chat discussion.",
+      "docs": [
+        {
+          "k": "線上對話",
+          "text": "Craig Coulton [3:04 P.M.]\nHi. I am going to be at the head office for the day. However, I just remembered that we have a delivery of office furniture arriving at 4:00 P.M. today. I would appreciate it if someone could arrange access for the delivery driver. Could one of you stay around until he arrives?\n\nTim Shepherd [3:05 P.M.]\nI'm really sorry, Craig. I can't work this afternoon. I have a lot of things I need to sort out before my vacation next week.\n\nCraig Coulton [3:06 P.M.]\nOh, that's right. When are you flying?\n\nTim Shepherd [3:07 P.M.]\nOn Tuesday morning. But I have several errands to run before then. I also need to get my hair cut.\n\nCraig Coulton [3:08 P.M.]\nNo problem. Enjoy your vacation. Edna, can you wait around for the delivery?\n\nEdna Carr [3:09 P.M.]\nWell, I was intending to visit my mother, but I suppose I can go on the weekend instead. Will it take a long time to unload the delivery?\n\nCraig Coulton [3:09 P.M.]\nI don't think so. There are only a few items. We need them for the conference next week though.\n\nEdna Carr [3:10 P.M.]\nOkay. I will do it. I need the loading bay key.\n\nTim Shepherd [3:11 P.M.]\nIt is in my office in the top drawer."
+        }
+      ],
+      "zh": "Craig Coulton [下午 3:04]\n嗨。我今天整天都會在總公司。不過我剛想起來，今天下午 4:00 有一批辦公家具要送到。希望有人可以幫忙讓送貨司機進來。你們誰可以留到他來嗎？\n\nTim Shepherd [下午 3:05]\n真的很抱歉，Craig。我今天下午沒辦法上班。下週休假前，我有很多事情要處理。\n\nCraig Coulton [下午 3:06]\n喔，對耶。你哪一天的飛機？\n\nTim Shepherd [下午 3:07]\n星期二早上。不過在那之前我有好幾件雜事要辦，還要去剪頭髮。\n\nCraig Coulton [下午 3:08]\n沒問題，祝你假期愉快。Edna，妳可以留下來等送貨嗎？\n\nEdna Carr [下午 3:09]\n嗯，我本來打算去看我媽媽，不過我想改成週末再去也可以。卸貨會花很久嗎？\n\nCraig Coulton [下午 3:09]\n應該不會，只有幾件而已。不過下週的研討會要用到。\n\nEdna Carr [下午 3:10]\n好，我來處理。我需要卸貨區的鑰匙。\n\nTim Shepherd [下午 3:11]\n在我辦公室最上面的抽屜裡。"
     }
   }
 }
