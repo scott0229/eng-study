@@ -483,7 +483,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p6 .pst{font-size:.78rem;color:var(--ink-faint);margin-bottom:.7em}
 .cq.p6 .psb p{white-space:pre-line;margin:0 0 .6em}
 .cq.p6 .psb p:last-child{margin-bottom:0}
-.cq.p6 .blank{min-width:3.2em;height:auto;line-height:1.2;text-align:center;font-size:.72rem;color:var(--ink-faint);border-bottom-color:var(--rule-strong);padding:0 .2em}
+.cq.p6 .blank{min-width:2.6em;height:auto;line-height:1.2;text-align:center;font-size:.72rem;color:var(--ink-faint);border-bottom-color:var(--rule-strong);padding:0 .2em}
 .cq.p6 .blank.cur{color:var(--ai);font-weight:600;border:1.5px solid var(--ai);border-radius:4px;background:var(--ai-wash);padding:.05em .4em}
 .cq.p6 .fill.done{color:var(--ink-soft,var(--ink));font-weight:500;opacity:.75}
 .card.is-cloze{min-height:240px}                 /* 克漏字只有一句題目，卡片矮一點 */
@@ -3776,7 +3776,11 @@ header{display:flex;flex-direction:column;gap:14px}
      後面的空格只寫題號。按「中」顯示的是整篇的翻譯 */
   function renderPassage(c){
     var ps = c.ps;
-    if(ps.title){ var t = document.createElement("div"); t.className = "pst"; t.textContent = ps.title; el.cq.appendChild(t); }
+    /* 空格寫的是這篇裡的第幾個（1、2、3、4），不寫原本的題號 131–134（使用者 2026-12-11 指定）；標題的題號範圍也跟著換 */
+    var nums = [];
+    ps.text.replace(/\{(\d+)\}/g, function(m, d){ nums.push(+d); return m; });
+    function lab(n){ return nums.indexOf(n) + 1; }
+    if(ps.title){ var t = document.createElement("div"); t.className = "pst"; t.textContent = ps.title.replace(/\d+\s*-\s*\d+/, "1-" + nums.length); el.cq.appendChild(t); }
     var box = document.createElement("div"); box.className = "psb";
     ps.text.split(/\n\s*\n/).forEach(function(para){   // 空一行＝分段：段落之間只留一點間距，不空一整行（手機上文章才不會太長）
     var body = document.createElement("p");
@@ -3786,9 +3790,9 @@ header{display:flex;flex-direction:column;gap:14px}
       var b = document.createElement("span");
       if(n === c.n){
         if(state.revealed){ b.className = "fill"; b.textContent = c.w; }
-        else{ b.className = "blank cur"; b.textContent = n; }
+        else{ b.className = "blank cur"; b.textContent = lab(n); }
       }else if(q && n < c.n){ b.className = "fill done"; b.textContent = q.w; }
-      else{ b.className = "blank"; b.textContent = n; }
+      else{ b.className = "blank"; b.textContent = lab(n); }
       body.appendChild(b);
     });
     box.appendChild(body);
@@ -3801,7 +3805,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.card.setAttribute("aria-label", "選出空格的答案");
     el.word.hidden = el.ipa.hidden = el.roots.hidden = el.zh.hidden = el.cardtag.hidden = el.listen.hidden = true;
     var onQ = inReview(state.clozeMarks[c.id]);
-    el.cardNo.hidden = false;
+    el.cardNo.hidden = !!c.ps;               // P6 段落填空的卡片不寫編號（使用者 2026-12-11 指定；空格裡已經寫第幾題）
     el.cardNo.textContent = c.no;             // 題目編號（test-題號，例如 6-22），在愛心左邊
     el.cardHeart.hidden = false;
     el.cardHeart.setAttribute("aria-pressed", onQ ? "true" : "false");
