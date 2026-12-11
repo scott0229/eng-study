@@ -493,14 +493,14 @@ header{display:flex;flex-direction:column;gap:14px}
 /* P7 閱讀理解：文章（可以好幾篇）放在一個會捲動的框裡，題目在框下面；字體、行距、橘框、填進去的樣子跟 P6 一樣 */
 .card.is-p7 .card-main{align-items:stretch}
 .cq.p7{font-family:var(--f-ui);font-size:.9rem;line-height:1.7;max-width:none;width:100%;margin-top:.9em}
-.cq.p7 .rd{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--rule);border-radius:8px;padding:.2em .85em .7em;background:color-mix(in srgb,var(--paper) 55%,transparent)}
+.cq.p7 .rd{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;padding:0 .6em 0 0}
 /* 文章框的捲軸：跟答對統計、特效清單一樣的細捲軸（使用者 2026-12-11：瀏覽器預設的灰色粗捲軸跟網站風格不搭） */
 .cq.p7 .rd::-webkit-scrollbar{width:4px}
 .cq.p7 .rd::-webkit-scrollbar-track{background:transparent}
 .cq.p7 .rd::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
 .cq.p7 .rd::-webkit-scrollbar-button{display:none}
 @supports (-moz-appearance:none){.cq.p7 .rd{scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}}
-.cq.p7 .rdoc + .rdoc{border-top:1px dashed var(--rule-strong);margin-top:.8em}
+.cq.p7 .rdoc + .rdoc{border-top:1px dashed var(--rule-strong);margin-top:.8em;padding-top:.8em}
 .cq.p7 .rk{font-size:calc(.72rem + 1px);color:var(--ink-soft);letter-spacing:.06em;margin:.7em 0 .35em}
 .cq.p7 .rdoc p{margin:0 0 .6em;overflow-wrap:anywhere}
 .cq.p7 .rdoc p:last-child{margin-bottom:0}
@@ -521,7 +521,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .mk.cur{color:#E06A00;border:2px solid #F07C12}
 .cq.p7 .fill{font-weight:700;color:var(--ink);border-bottom:2px solid #A9BDE6;padding:0 .1em}
 @media (prefers-color-scheme:dark){.cq.p7 .mk.cur{color:#FFA04A;border-color:#FF9A33}.cq.p7 .fill{color:#fff;border-bottom-color:#4F6AA3}}
-.cq.p7 .rq{font-family:var(--f-word);font-size:1.08rem;line-height:1.5;margin-top:.85em;color:var(--ink)}
+.cq.p7 .rq{font-family:var(--f-word);font-size:1.08rem;line-height:1.5;margin-top:.75em;padding-top:.75em;border-top:1px solid var(--rule-strong);color:var(--ink)}
 .cq.p7 .rqn{display:inline-block;font-family:var(--f-ui);font-size:.78rem;font-weight:700;color:#E06A00;border:2px solid #F07C12;border-radius:4px;padding:0 .55em;margin-right:.45em;vertical-align:.12em;line-height:1.35}
 @media (prefers-color-scheme:dark){.cq.p7 .rqn{color:#FFA04A;border-color:#FF9A33}}
 .cq.p7 .rqs{margin-top:.3em;font-style:italic}
@@ -3858,7 +3858,6 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     ps.docs.forEach(function(doc){
       var box = document.createElement("div"); box.className = "rdoc";
-      if(ps.docs.length > 1 || doc.k){ var k = document.createElement("div"); k.className = "rk"; k.textContent = doc.k || ""; box.appendChild(k); }
       doc.text.split(/\n\s*\n/).forEach(function(para){
         var lines = para.split("\n");
         if(lines.every(function(l){ return l.charAt(0) === "|"; })){   // 表格
