@@ -481,7 +481,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card.is-p6 .card-main{align-items:stretch}
 .cq.p6{font-family:var(--f-ui);font-size:.9rem;line-height:1.8;max-width:none;width:100%;margin-top:.9em}
 .cq.p6 .pst{font-size:calc(.78rem + 1px);color:var(--ink-soft);margin-bottom:.7em}   /* 使用者 2026-12-11：顏色要明顯一點、字大 1px */
-.cq.p6 .psb{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;padding-right:.6em}   /* 文章太長就在框裡捲，跟 P7 一樣（使用者 2026-12-11 指定） */
+.cq.p6 .psb{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;margin-right:-.65em;padding-right:.65em}   /* 捲軸放到文章右邊的留白，不佔文章的寬度（使用者 2026-12-11 指定） */   /* 文章太長就在框裡捲，跟 P7 一樣（使用者 2026-12-11 指定） */
 .cq.p6 .psb::-webkit-scrollbar{width:4px}
 .cq.p6 .psb::-webkit-scrollbar-track{background:transparent}
 .cq.p6 .psb::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
@@ -502,7 +502,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* P7 閱讀理解：文章（可以好幾篇）放在一個會捲動的框裡，題目在框下面；字體、行距、橘框、填進去的樣子跟 P6 一樣 */
 .card.is-p7 .card-main{align-items:stretch}
 .cq.p7{font-family:var(--f-ui);font-size:.9rem;line-height:1.7;max-width:none;width:100%;margin-top:.9em}
-.cq.p7 .rd{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;padding:0 .6em 0 0}
+.cq.p7 .rd{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;margin-right:-.65em;padding:0 .65em 0 0}
 /* 文章框的捲軸：跟答對統計、特效清單一樣的細捲軸（使用者 2026-12-11：瀏覽器預設的灰色粗捲軸跟網站風格不搭） */
 .cq.p7 .rd::-webkit-scrollbar{width:4px}
 .cq.p7 .rd::-webkit-scrollbar-track{background:transparent}
