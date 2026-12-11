@@ -68,6 +68,8 @@
 }
 
 *{box-sizing:border-box}
+*:focus,*:focus-visible{outline:none}            /* 不顯示焦點框線（點擊或鍵盤都不要） */
+html{-webkit-tap-highlight-color:transparent}    /* 手機點按時不要閃藍框 */
 [hidden]{display:none!important}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{min-height:100%}
@@ -134,8 +136,6 @@ header{display:flex;flex-direction:column;gap:14px}
   font-family:inherit;font-size:inherit;color:var(--ink);
 }
 .setrow + .setrow{border-top:1px solid var(--rule)}
-.setrow:focus{outline:none}
-.setrow:focus-visible{outline:2px solid var(--ai);outline-offset:2px;border-radius:4px}
 /* 開關：打開時亮起來、圓點在右邊 */
 .tgl{position:relative;flex:none;width:34px;height:20px;border-radius:999px;background:var(--rule-strong);transition:background .12s}
 .tgl::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--card);transition:transform .12s}
@@ -157,8 +157,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .fxopts button:first-child{margin-left:0;border-radius:6px 0 0 6px}
 .fxopts button:last-child{border-radius:0 6px 6px 0}
 .fxopts button[aria-pressed="true"]{z-index:1;border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:600}
-.fxopts button:focus{outline:none}
-.fxopts button:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 連續答對的特效（煙火、彩帶、星星）：畫在字卡上面一層，不擋點擊 */
 .fxcanvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}   /* 不用 inset：舊一點的 iPhone 不認得 */
 /* 特效一起跳出來的「連對 N 題」：字卡上緣中間，彈一下再淡掉（使用者 2026-12-08 指定，簡單、困難模式都要有） */
@@ -194,8 +192,6 @@ header{display:flex;flex-direction:column;gap:14px}
 @supports (-moz-appearance:none){.lvstats,#fxdlg-list{scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}}   /* 清單太長時只捲清單，標題和 ✕ 留在原位 */   /* 沒有「確定」鈕（使用者 2026-12-09 說不用）：按右上角的 ✕ 或點外面關掉 */
 .fxdlg-h{font-size:1rem;padding-right:2rem}
 .fxgo{flex:none;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--rule-strong);border-radius:50%;color:var(--ai)}
-.outbtn:focus{outline:none}
-.outbtn:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 /* 複習頻率的對話框（外框、X、「離開」沿用正確率對話框的樣式）：兩組選項，中間一條線隔開 */
 .lvstats.rfdlg{width:340px;padding-top:26px;padding-bottom:14px}   /* 沒有標題：上面多留一點；右上角的 X 留在原本的角落（使用者指定不要跟著往下）。
                                                   要寫 .lvstats.rfdlg：只寫 .rfdlg 會被後面 .lvstats 的 padding 蓋掉 */
@@ -227,8 +223,6 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 .rfopt + .rfopt{border-left:1px solid var(--rule-strong)}
 .rfopt[aria-pressed="true"]{background:var(--ai-wash);color:var(--ai);font-weight:600}
-.rfopt:focus{outline:none}
-.rfopt:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 /* 保留率的對照表：85%／90%／95% 各一列，目前選的那一列用藍色 */
 .rftable{width:100%;border-collapse:collapse;font-size:.84rem;font-variant-numeric:tabular-nums;margin-top:2px}
 .rftable th{font-weight:500;text-align:left;vertical-align:bottom;padding:.3em .5em .4em;border-bottom:1px solid var(--rule-strong)}
@@ -266,8 +260,6 @@ header{display:flex;flex-direction:column;gap:14px}
   display:grid;place-items:center;color:var(--ink-icon);transition:color .12s;
 }
 @media (hover:hover){.lvx:hover{color:var(--ink)}}
-.lvx:focus{outline:none}
-.lvx:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 .lvstats[open]{display:flex;flex-direction:column;gap:8px}   /* 沒打開時照 dialog 預設隱藏 */
 .lvstats::backdrop{background:rgba(0,0,0,.55)}
 .lvtotal{min-height:2rem;display:flex;align-items:center;padding-right:2rem;margin-bottom:4px;color:var(--ink);font-weight:600}   /* 跟 X 一樣高、置中對齊 */
@@ -286,9 +278,6 @@ header{display:flex;flex-direction:column;gap:14px}
   border:1px solid var(--rule-strong);border-radius:6px;background:var(--card);
   color:var(--ink-soft);font-family:inherit;font-size:.88rem;padding:.55em 1.3em;transition:border-color .12s,color .12s;
 }
-.lvreset:focus{outline:none}                          /* 打開對話框時不要預設亮著哪一顆 */
-.lvreset:focus-visible{outline:2px solid var(--ai);outline-offset:2px}   /* 用鍵盤 Tab 過去才顯示 */
-.lvstats:focus{outline:none}
 @media (hover:hover){.lvreset:hover{border-color:var(--shu);color:var(--shu)}.lvclose:hover{border-color:var(--ink-faint);color:var(--ink)}}
 
 
@@ -314,6 +303,8 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 考題｜設定圖示：點圖示直接開出題設定（使用者 2026-12-11 指定） */
 #mode-cloze{display:inline-flex;align-items:center;padding-right:0}
 #mode-cloze .mset{display:inline-flex;align-items:center;align-self:stretch;margin-left:.6em;padding:0 .7em 0 .6em;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 35%,transparent);cursor:pointer}
+#mode-cloze .mset svg{transition:transform .25s ease}
+@media (hover:hover){#mode-cloze .mset:hover svg{transform:rotate(60deg)}}   /* 滑過設定圖示：齒輪轉一下，不加底色（使用者 2026-12-11 指定） */
 #mode-cloze.rand .mcl::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
 #mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
@@ -334,13 +325,9 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 分數（使用者 2026-12-08 指定；一開始是彩蛋數量）：接在模式後面，彩色的拉炮圖示＋數字。點一下問要不要歸零（是按鈕，樣子不變） */
 .score{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:.9rem;color:var(--ink);font-variant-numeric:tabular-nums;
   -webkit-appearance:none;appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;line-height:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.score:focus{outline:none}
-.score:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:4px}
 .score svg{flex:none}
 .score-icons{display:inline-flex;align-items:center;gap:1px;flex:none}   /* 一到五個拉炮排成一排 */
 .umode[aria-checked="true"]{color:var(--ai);font-weight:500}
-.utext:focus{outline:none}
-.utext:focus-visible{outline:2px solid var(--ai);outline-offset:3px;border-radius:4px}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
 .presets button{
   appearance:none;
@@ -403,7 +390,6 @@ header{display:flex;flex-direction:column;gap:14px}
   box-shadow:0 1px 0 var(--rule);
   touch-action:pan-y;              /* 只讓瀏覽器處理上下捲動：左右滑留給換題（下面 swipe），也不會觸發瀏覽器的上一頁手勢 */
 }
-.card:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
 /* 字卡右邊的 >：換下一題（還沒作答時＝跳過，不計分） */
 .card-next{
   appearance:none;position:absolute;right:0;top:50%;transform:translateY(-50%);   /* 貼近卡片邊緣 */
@@ -412,7 +398,6 @@ header{display:flex;flex-direction:column;gap:14px}
   touch-action:manipulation;transition:color .12s;
 }
 @media (hover:hover){.card-next:hover{color:var(--ink)}}   /* 滑過只變深，不加底色 */
-.card-next:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 字卡左邊的 <：回到上一題，看當時的作答結果（只能看，不能重答） */
 .card-next.prev{right:auto;left:0}
 /* 左上角的愛心：空心＝不在加強複習，實心＝在加強複習；點一下切換 */
@@ -432,7 +417,6 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.card-heart:hover{color:var(--ink)}}
 .card-heart[aria-pressed="true"]{color:var(--shu)}
 .card-heart[aria-pressed="true"] svg{fill:currentColor}
-.card-heart:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 克漏字右上角的「中」：點一下顯示／收起整句中文翻譯。沒有框，按下時字變藍 */
 .card-zh{
   appearance:none;position:absolute;top:5px;right:10px;z-index:1;   /* 中文字在框裡偏低，比左上角那排高 1px 才跟愛心對齊 */
@@ -442,7 +426,6 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 @media (hover:hover){.card-zh:hover{color:var(--ink)}}
 .card-zh[aria-pressed="true"]{color:var(--ai)}
-.card-zh:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 字卡右上角的 X：跟單字表每列的 X 同一件事，按下＝這個字不用考（變紅），再點一次取消。閱讀測驗那裡放的是「中」 */
 .card-skip{
   appearance:none;position:absolute;top:4px;right:8px;z-index:1;   /* 跟左上角的愛心同高 */
@@ -453,7 +436,6 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.card-skip:hover{color:var(--ink)}}
 .card-skip[aria-pressed="true"]{color:var(--shu)}
 .card-skip[aria-pressed="true"] svg{stroke-width:2.6}
-.card-skip:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 /* 字卡左上角、愛心右邊的難度星星：A1 1 顆 … B2 4 顆，C1／C2 5 顆；跟愛心同色 */
 .card-level{
   display:inline-flex;align-items:center;gap:2px;margin-left:2px;
@@ -627,7 +609,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .choices.ps .choice{min-height:0;padding-top:.26em;padding-bottom:.26em}
 .choices.ps .choice .cw{font-size:calc(1.1rem - 1px)}
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
-.choice:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 /* 作答後（滑鼠、手指、鍵盤都一樣；一開始只有鍵盤作答才有，會被重畫洗掉，使用者 2026-12-10 反映沒看到）：選的那個選項右邊出現一個印章（直接出現，沒有動畫；使用者同一天看過預覽把蓋下去的動作拿掉）（使用者 2026-12-10 看過預覽選的；一開始試過鐵鎚）。
    答對是綠色的「對」，答錯是紅色的「錯」。蓋完留著，到選項重畫（換題）才不見。
    印泥的質感用 SVG 濾鏡 #inkpad（寫在 body 最前面）：邊緣抖一點、墨色有深有淺、帶細細的飛白，旁邊濺幾點墨 */
@@ -693,7 +674,6 @@ header{display:flex;flex-direction:column;gap:14px}
   font:inherit;color:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .fold svg{flex:none;color:var(--ink-soft);transition:transform .18s}
 .fold[aria-expanded="false"] svg{transform:rotate(-90deg)}
-.fold:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .weak.folded > :not(.weak-head),.allcards.folded > :not(.weak-head){display:none}
 /* 加強複習：跟單字表一樣一列一個字（.all-list／.all-item），最右邊是不熟／記得次數；點一下從清單移除 */
 .weak-item .az{flex:1}
@@ -755,7 +735,6 @@ header{display:flex;flex-direction:column;gap:14px}
   transition:border-color .12s,color .12s;
 }
 @media (hover:hover){.weak-clear:hover{border-color:var(--shu);color:var(--shu)}}
-.weak-clear:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 
 /* ---- 單字表：目前字表的全部單字，點一下發音 ---- */
 .all-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:0 18px}
@@ -779,7 +758,6 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 @media (hover:hover){.all-item .askip:hover{color:var(--ink-soft)}}
 .all-item .askip[aria-pressed="true"]{color:var(--shu);font-weight:700}
-.all-item .askip:focus-visible{outline:2px solid var(--ai);outline-offset:1px}
 .all-item .an{font-size:.85rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;flex:none;margin-right:.1em}   /* 編號後面直接接單字，兩個清單的間距一樣 */
 .all-item .aw{font-family:var(--f-word);font-size:1.02rem;font-weight:600;flex:none}
 .all-item .az{font-size:.78rem;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -801,7 +779,6 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 點下去亮一下：按著時（:active）和點完的 0.4 秒（.hit，iPhone 不一定會套 :active）變藍、縮一點 */
 .totop:active,.totop.hit{background:var(--ai-wash);color:var(--ai);border-color:var(--ai);transform:scale(.92)}
 .totop{transition:color .12s,border-color .12s,background .12s,transform .12s}
-.totop:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
 }
