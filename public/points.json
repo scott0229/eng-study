@@ -106,5 +106,9 @@
   "The school is proud of its inclusion policy.": {
     "t": "複合名詞：inclusion policy",
     "tip": "policy（政策）前面接名詞說明政策內容：inclusion policy（包容政策）。選名詞，不選形容詞 inclusive。"
+  },
+  "We could see the river far beneath us.": {
+    "t": "介系詞：far + beneath",
+    "tip": "空格後面是受詞 us，要用介系詞，選 beneath（在……下面）。前面的 far 是用來加強語氣的，far beneath／far above／far below 意思是「遠在……下面／上面」。bath、breath 是名詞，typically 是副詞，後面都不能直接接 us。"
   }
 }
