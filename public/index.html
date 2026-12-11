@@ -3695,7 +3695,9 @@ header{display:flex;flex-direction:column;gap:14px}
       var n = CLOZE.filter(function(q){ return q.part === id; }).length, on = !state.weak && state.part === id;
       b.disabled = !n && CLOZE.length > 0;
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      partCnt(b, on && n ? n : -1);
+      var shown = n;
+      if(id !== "p5"){ var seen = []; shown = 0; CLOZE.forEach(function(q){ if(q.part !== id) return; if(!q.ps){ shown++; return; } if(seen.indexOf(q.ps) < 0){ seen.push(q.ps); shown++; } }); }   // q.ps 是文章物件   // P6、P7 寫大題（題組）數，不算小題（使用者 2026-12-11 指定）
+      partCnt(b, on && n ? shown : -1);
     });
     // 按鈕上不顯示數量：左邊的標題已經寫了「加強複習（N 題／N 字）」
   }
