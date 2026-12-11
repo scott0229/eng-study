@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。",
   "items": [
     {
       "id": "s001",
@@ -4500,6 +4500,81 @@
       "zh": "Qualified Franchise Certification 是一項廣受認可的資格認證，專門為加盟產業的從業人員設立。",
       "why": "exclusively 是「專門地、只限於」，made exclusively for 是「專門為……設立」，選 exclusively。rarely（很少）是否定的副詞，要放在動詞前面，不會放在 made 和 for 中間；significantly（顯著地）、effectively（有效地）接 for those… 意思不通。",
       "point": "單字——exclusively for（專門給、只給）"
+    },
+    {
+      "id": "p1131",
+      "no": "1-31",
+      "part": "p6",
+      "ps": "p1-131",
+      "n": 131,
+      "q": "I am writing in response to your ------- about one of our products.",
+      "opts": [
+        "inquiry",
+        "return",
+        "delivery",
+        "refund"
+      ],
+      "a": 0,
+      "point": "上下文——看後面的句子判斷信件在回覆什麼",
+      "why": "in response to your ___ about one of our products：回覆您「關於本公司產品的___」。後面說明對方想買的吹風機停產、推薦新款，表示對方是來詢問產品，選 inquiry（詢問）。return（退貨）、refund（退款）、delivery（送貨）都是已經買了才會有的事，但對方還在考慮購買（interested in purchasing）。"
+    },
+    {
+      "id": "p1132",
+      "no": "1-32",
+      "part": "p6",
+      "ps": "p1-131",
+      "n": 132,
+      "q": "We ------- it with the upgraded HYT-986 model.",
+      "opts": [
+        "replace",
+        "replaced",
+        "were replaced",
+        "will replace"
+      ],
+      "a": 1,
+      "point": "動詞時態和語態——看前一句判斷事情已經發生",
+      "why": "前一句說舊款「已經停產」（is no longer manufactured），後一句又說新款「現在」就有這些功能，表示換新款這件事已經發生，用過去式 replaced。空格後面有受詞 it，要用主動，were replaced（被動）不對；replace（現在式）是習慣性的事，不合；will replace（未來）跟已經停產、新款已經上市矛盾。replace A with B＝用 B 取代 A。"
+    },
+    {
+      "id": "p1133",
+      "no": "1-33",
+      "part": "p6",
+      "ps": "p1-131",
+      "n": 133,
+      "q": "This updated hairdryer not only offers the same power and drying performance as the previous product, ------- it also includes a cooling function.",
+      "opts": [
+        "and",
+        "but",
+        "then",
+        "while"
+      ],
+      "a": 1,
+      "point": "對等連接詞——not only A but (also) B",
+      "why": "前面出現 not only，後面要接 but (also)，固定搭配「不但 A，而且 B」。這裡 also 放在 it 後面（but it also includes），一樣是這個句型。and、then、while 都不能和 not only 搭配。"
+    },
+    {
+      "id": "p1134",
+      "no": "1-34",
+      "part": "p6",
+      "ps": "p1-131",
+      "n": 134,
+      "q": "...it also includes a cooling function. -------",
+      "opts": [
+        "Please accept my thanks for buying the hairdryer.",
+        "Thank you again for your flawless service, and I look forward to working with you in the future.",
+        "I am pleased to hear that you have resolved the issues you were experiencing with our product.",
+        "Please refer to the attached file and find a shop in your local area that stocks our products."
+      ],
+      "a": 3,
+      "point": "句子插入——看全文的情境和最後一段要做什麼",
+      "why": "這是客服回覆顧客詢問：顧客想買的型號停產，客服推薦新款。最後一句自然是告訴顧客去哪裡買新款，選 D（請參考附件，找一家您附近有販售本公司產品的店家）。A 謝謝對方「買了」吹風機，但對方還沒買；B 稱讚對方的服務、期待合作，是對廠商或合作夥伴說的話；C 說很高興對方解決了產品問題，信裡沒有提到任何問題。"
     }
-  ]
+  ],
+  "passages": {
+    "p1-131": {
+      "title": "Questions 131-134 refer to the following letter.",
+      "text": "Louise Reefton\n87 Eclipse Road\nTampa, FL 76435\n\nDear Ms. Reefton,\n\nI am writing in response to your {131} about one of our products. Unfortunately, the hairdryer that you are interested in purchasing is no longer manufactured. We {132} it with the upgraded HYT-986 model. This updated hairdryer not only offers the same power and drying performance as the previous product, {133} it also includes a cooling function. {134}\n\nWarm regards,\n\nJune Whittle\nCustomer Support\nNet Electrics Ltd.",
+      "zh": "路易絲・里夫頓\nEclipse 路 87 號\n佛州坦帕市 76435\n\n里夫頓女士您好：\n\n這封信是回覆您對本公司一項產品的詢問。很遺憾，您想購買的那款吹風機已經停產了。我們已經用升級版的 HYT-986 型號取代了它。這款新吹風機不但有和舊款一樣的功率和吹乾效果，還多了冷風功能。請參考附件，找一家您附近有販售本公司產品的店家。\n\n敬祝 安好\n\n瓊・惠特爾\n客服部\nNet Electrics 公司"
+    }
+  }
 }
