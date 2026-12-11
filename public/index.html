@@ -480,7 +480,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* P6 段落填空：整篇文章放在卡片裡，字小一點、照原文換行；空格裡寫題號 */
 .card.is-p6 .card-main{align-items:stretch}
 .cq.p6{font-family:var(--f-ui);font-size:.9rem;line-height:1.55;max-width:none;width:100%;margin-top:.9em}
-.cq.p6 .pst{font-size:.78rem;color:var(--ink-faint);margin-bottom:.7em}
+.cq.p6 .pst{font-size:calc(.78rem + 1px);color:var(--ink-soft);margin-bottom:.7em}   /* 使用者 2026-12-11：顏色要明顯一點、字大 1px */
 .cq.p6 .psb p{white-space:pre-line;margin:0 0 .6em}
 .cq.p6 .psb p:last-child{margin-bottom:0}
 .cq.p6 .blank{min-width:2.6em;height:auto;line-height:1.2;text-align:center;font-size:.72rem;color:var(--ink-faint);border-bottom-color:var(--rule-strong);padding:0 .2em}
@@ -3929,7 +3929,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
-    el.parts.hidden = state.mode !== "cloze";          // 換成閱讀測驗的三個部分
+    el.parts.hidden = state.mode !== "cloze" || partsFolded;   // 換成閱讀測驗的三個部分；選著歷屆考題時再點一次「歷屆考題」收起來
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
       b.hidden = b.dataset.group !== EXAM_GROUP[shown];
     });
@@ -4816,7 +4816,14 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   el.mCard.addEventListener("click", function(){ setMode("card"); });
   el.mZh.addEventListener("click", function(){ setMode("zh"); });
-  el.mCloze.addEventListener("click", function(){ setMode("cloze"); });
+  /* 歷屆考題：已經選著時再點一下，把下面 P5／P6／P7／複習那一排收起來或打開（使用者 2026-12-11 指定，跟點目前的考試收合分數段一樣）；
+     從別的模式切過來時一律打開 */
+  var partsFolded = false;
+  el.mCloze.addEventListener("click", function(){
+    if(state.mode === "cloze"){ partsFolded = !partsFolded; el.parts.hidden = partsFolded; return; }
+    partsFolded = false;
+    setMode("cloze");
+  });
   el.mListen.addEventListener("click", function(){ setMode("listen"); });
   /* 混合鈕：點一下＝選混合；長按（0.5 秒）或按右鍵＝打開「混合的類型」（還沒選混合的話一起選上）。
      長按之後放開時瀏覽器還會送一次 click，那一次不要再處理 */
