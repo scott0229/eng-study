@@ -3929,7 +3929,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
-    el.parts.hidden = state.mode !== "cloze";          // 換成閱讀測驗的三個部分
+    el.parts.hidden = state.mode !== "cloze" || partsFolded;   // 換成閱讀測驗的三個部分；選著歷屆考題時再點一次「歷屆考題」收起來
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
       b.hidden = b.dataset.group !== EXAM_GROUP[shown];
     });
@@ -4816,7 +4816,14 @@ header{display:flex;flex-direction:column;gap:14px}
   }
   el.mCard.addEventListener("click", function(){ setMode("card"); });
   el.mZh.addEventListener("click", function(){ setMode("zh"); });
-  el.mCloze.addEventListener("click", function(){ setMode("cloze"); });
+  /* 歷屆考題：已經選著時再點一下，把下面 P5／P6／P7／複習那一排收起來或打開（使用者 2026-12-11 指定，跟點目前的考試收合分數段一樣）；
+     從別的模式切過來時一律打開 */
+  var partsFolded = false;
+  el.mCloze.addEventListener("click", function(){
+    if(state.mode === "cloze"){ partsFolded = !partsFolded; el.parts.hidden = partsFolded; return; }
+    partsFolded = false;
+    setMode("cloze");
+  });
   el.mListen.addEventListener("click", function(){ setMode("listen"); });
   /* 混合鈕：點一下＝選混合；長按（0.5 秒）或按右鍵＝打開「混合的類型」（還沒選混合的話一起選上）。
      長按之後放開時瀏覽器還會送一次 click，那一次不要再處理 */
