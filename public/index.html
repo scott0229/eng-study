@@ -3694,7 +3694,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardex.hidden = !state.examples || qm === "listen" || !cx.ex || !exOk;   // 聽音不放例句（例句裡有答案）
     layoutExz();
 
-    renderPoint(state.revealed && zhMode && cx.ex && POINTS[cx.ex]);   // 考點說明：中→英答完才放在選項下面（例句挖空就是填空題）
+    renderPoint(state.revealed && zhMode && state.picked && state.picked !== c.w && cx.ex && POINTS[cx.ex]);   // 考點說明：中→英答錯才放在選項下面（例句挖空就是填空題；使用者 2026-12-11 指定答錯才出現，答對、按愛心看答案都不出現）
     el.answer.innerHTML = "";
     if(state.reviewing && !state.weak){
       var n = document.createElement("div"); n.className = "note";
