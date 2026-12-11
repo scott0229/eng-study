@@ -494,6 +494,12 @@ header{display:flex;flex-direction:column;gap:14px}
 .card.is-p7 .card-main{align-items:stretch}
 .cq.p7{font-family:var(--f-ui);font-size:.9rem;line-height:1.7;max-width:none;width:100%;margin-top:.9em}
 .cq.p7 .rd{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--rule);border-radius:8px;padding:.2em .85em .7em;background:color-mix(in srgb,var(--paper) 55%,transparent)}
+/* 文章框的捲軸：跟答對統計、特效清單一樣的細捲軸（使用者 2026-12-11：瀏覽器預設的灰色粗捲軸跟網站風格不搭） */
+.cq.p7 .rd::-webkit-scrollbar{width:4px}
+.cq.p7 .rd::-webkit-scrollbar-track{background:transparent}
+.cq.p7 .rd::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.cq.p7 .rd::-webkit-scrollbar-button{display:none}
+@supports (-moz-appearance:none){.cq.p7 .rd{scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}}
 .cq.p7 .rdoc + .rdoc{border-top:1px dashed var(--rule-strong);margin-top:.8em}
 .cq.p7 .rk{font-size:calc(.72rem + 1px);color:var(--ink-soft);letter-spacing:.06em;margin:.7em 0 .35em}
 .cq.p7 .rdoc p{margin:0 0 .6em;overflow-wrap:anywhere}
@@ -3862,7 +3868,7 @@ header{display:flex;flex-direction:column;gap:14px}
             l.slice(1).split("|").forEach(function(cell){ var td = document.createElement("td"); td.textContent = cell.trim(); tr.appendChild(td); });
             t.appendChild(tr);
           });
-          if(lines[0].split("|").length > 3) t.className = "wide";
+          if(lines[0].split("|").length > 4) t.className = "wide";   // 四欄以上才改成一列一段；三欄的比較表要留著表頭才看得出哪一欄是誰
           box.appendChild(t); return;
         }
         var p = document.createElement("p");
