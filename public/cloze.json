@@ -9701,10 +9701,10 @@
       "docs": [
         {
           "k": "卡片",
-          "text": "# Casa Williams\n30 Regent Street, Chippendale, Sydney, NSW 2008\nwww.casawillimams.com.au\n（卡片上有茶壺和茶杯的插圖）\n\nThis card entitles you to a 20% discount on any of our fine China dining sets!\n\nWe also offer a 10% discount on any purchase from our ceramic dining collection.\n\nThese discounts are valid until December 31.\n\n• This discount card is valid only at our Sydney stores."
+          "text": "![茶壺插圖](img/t3-147-teapot.png)\n![茶杯插圖](img/t3-147-cup.png)\n# Casa Williams\n30 Regent Street, Chippendale, Sydney, NSW 2008\nwww.casawillimams.com.au\n\nThis card entitles you to a 20% discount on any of our fine China dining sets!\n\nWe also offer a 10% discount on any purchase from our ceramic dining collection.\n\nThese discounts are valid until December 31.\n\n• This discount card is valid only at our Sydney stores."
         }
       ],
-      "zh": "Casa Williams\n30 Regent Street, Chippendale, Sydney, NSW 2008\n（卡片上有茶壺和茶杯的插圖）\n\n憑這張卡，購買我們任何一組精美瓷器餐具都可以打 8 折！\n\n陶瓷餐具系列的任何商品也可以打 9 折。\n\n這些折扣的使用期限到 12 月 31 日。\n\n・這張折扣卡只能在我們雪梨的門市使用。"
+      "zh": "Casa Williams\n30 Regent Street, Chippendale, Sydney, NSW 2008\n\n憑這張卡，購買我們任何一組精美瓷器餐具都可以打 8 折！\n\n陶瓷餐具系列的任何商品也可以打 9 折。\n\n這些折扣的使用期限到 12 月 31 日。\n\n・這張折扣卡只能在我們雪梨的門市使用。"
     },
     "p3-149": {
       "title": "Questions 149-150 refer to the following notice.",

@@ -515,6 +515,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .rdoc p{margin:0 0 .6em;overflow-wrap:anywhere}
 .cq.p7 .rdoc p:last-child{margin-bottom:0}
 .cq.p7 .rh{font-size:.98rem}
+.cq.p7 .rimg{display:inline-block;vertical-align:bottom;height:3.2em;width:auto;margin:.1em .9em .25em 0;opacity:.85}   /* 書上的線條插圖：黑線透明底，深色模式反白 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cq.p7 .rimg{filter:invert(1)}}
 .cq.p7 table{border-collapse:collapse;width:100%;margin:0 0 .6em;font-size:.82rem;line-height:1.45}
 .cq.p7 td{border:1px solid var(--rule);padding:.25em .4em;vertical-align:top}
 .cq.p7 tr:first-child td{font-weight:600}
@@ -3996,9 +3998,13 @@ header{display:flex;flex-direction:column;gap:14px}
         }
         var p = document.createElement("p");
         if(isMailHead(para)) p.className = "mh";
+        var prevImg = false;
         lines.forEach(function(l, i){
-          if(i) p.appendChild(document.createElement("br"));
-          if(l.slice(0, 2) === "# "){ var h = document.createElement("b"); h.className = "rh"; h.textContent = l.slice(2); p.appendChild(h); }
+          var im = /^!\[([^\]]*)\]\((img\/[\w.-]+)\)$/.exec(l);   // 書上的插圖：![說明](img/檔名)，一行一張
+          if(i && !(im && prevImg)) p.appendChild(document.createElement("br"));   // 連續兩行插圖排在同一列
+          prevImg = !!im;
+          if(im){ var pic = document.createElement("img"); pic.className = "rimg"; pic.alt = im[1]; pic.src = im[2]; p.appendChild(pic); }
+          else if(l.slice(0, 2) === "# "){ var h = document.createElement("b"); h.className = "rh"; h.textContent = l.slice(2); p.appendChild(h); }
           else inline(p, l);
         });
         box.appendChild(p);
