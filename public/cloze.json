@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。 TEST 04 的 P6、P7（131–200，id p4131～p4200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 4-1～4-30。題目照書上印的謄打，書上前後不一致的地方也照留（149 的網址 www.frirus.com 和信箱 customers@fvirus.com；196 的電子郵件寫 khttampa.net、網頁網址卻是 khtstorage.com）。178 書上答案是 B（Cindy Rendowns，售後顧客關懷），D（Robert James，購買）也說得通，照書。 TEST 05 的 P6、P7（131–200，id p5131～p5200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 5-1～5-30（q121～q150）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following advertisement…；164 的 Mayor, Winston Bull 多一個逗號）。149 的漢堡插圖是從書上照片裁下來的（img/t5-149-burger.png）。198 Claude 原本選 C（參加活動），書上答案是 B（至少捐 30 美元：獎牌給參賽者，而參賽要先捐 30 美元），已照書改。185 書上答案是 A（50 公克），但她的特殊茶罐需求寫 None，D（客製茶罐）也說得通，照書。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。 TEST 04 的 P6、P7（131–200，id p4131～p4200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 4-1～4-30。題目照書上印的謄打，書上前後不一致的地方也照留（149 的網址 www.frirus.com 和信箱 customers@fvirus.com；196 的電子郵件寫 khttampa.net、網頁網址卻是 khtstorage.com）。178 書上答案是 B（Cindy Rendowns，售後顧客關懷），D（Robert James，購買）也說得通，照書。 TEST 05 的 P6、P7（131–200，id p5131～p5200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 5-1～5-30（q121～q150）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following advertisement…；164 的 Mayor, Winston Bull 多一個逗號）。149 的漢堡插圖是從書上照片裁下來的（img/t5-149-burger.png）。198 Claude 原本選 C（參加活動），書上答案是 B（至少捐 30 美元：獎牌給參賽者，而參賽要先捐 30 美元），已照書改。185 書上答案是 A（50 公克），但她的特殊茶罐需求寫 None，D（客製茶罐）也說得通，照書。 TEST 06 的 P6、P7（131–200，id p6131～p6200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 6-1～6-30。題目照書上印的謄打，書上的錯字也照留。",
   "items": [
     {
       "id": "s001",
@@ -10461,6 +10461,1198 @@
       "a": 0,
       "point": "整合——目標 50 萬，實際募到 55 萬",
       "why": "廣告說今年的目標是募到超過 50 萬美元、創下新的募款紀錄；信裡說 3,200 名參賽者募到了 55 萬美元，超過目標，所以創了新紀錄，選 A。參賽者 3,200 人比去年的 3,000 人多，C 不對；志工人數和新增長距離賽都沒提到。"
+    },
+    {
+      "id": "p6131",
+      "no": "6-31",
+      "part": "p6",
+      "ps": "p6-131",
+      "n": 131,
+      "q": "We ------- to inform you that we are not able to fulfill your order at this time.",
+      "opts": [
+        "regret",
+        "regretful",
+        "regretfully",
+        "regretting"
+      ],
+      "a": 0,
+      "point": "詞性——主詞 We 後面缺動詞，regret to inform（很遺憾要通知）",
+      "why": "主詞 We 後面一直到 to inform 之前都沒有動詞，空格要放動詞 regret。regret to inform you that… 是通知壞消息的固定說法，意思是「很遺憾要通知您……」。regretful 是形容詞，regretfully 是副詞，regretting 前面沒有 be 動詞，都不能單獨當句子的動詞。"
+    },
+    {
+      "id": "p6132",
+      "no": "6-32",
+      "part": "p6",
+      "ps": "p6-131",
+      "n": 132,
+      "q": "（選一個句子放進空格）We regret to inform you that we are not able to fulfill your order at this time. ------- However, the supplier has guaranteed us that they will be able to deliver red oak cabinets in approximately four weeks' time.",
+      "opts": [
+        "We have encountered an unprecedented demand for this particular item and do not currently have it in stock.",
+        "The red oak cabinet is currently out of stock; however, we have a cherry wood item in stock that is very similar.",
+        "The manufacturer has stopped producing this item due to an inability to source red oak.",
+        "The increase in price was not anticipated because the supply of red oak suddenly dropped."
+      ],
+      "a": 0,
+      "point": "句子插入——前面說無法出貨，後面說四週後會到貨，中間要交代缺貨的原因",
+      "why": "前一句說目前沒辦法出貨，後一句用 However 轉折說供應商保證四個星期後能交貨，所以中間要說明為什麼現在出不了貨：這項商品需求太大，目前沒有庫存，選 A。B 自己已經用了 however 介紹另一款櫻桃木的櫃子，後面再接一個 However 講紅橡木櫃就不順，信裡也沒有再提替代品；C 說製造商已經停產，跟後面「四週後能交貨」矛盾；D 講漲價，信裡完全沒提到價格。"
+    },
+    {
+      "id": "p6133",
+      "no": "6-33",
+      "part": "p6",
+      "ps": "p6-131",
+      "n": 133,
+      "q": "Please let me know ------- you would like to cancel the order or would prefer to wait until the item becomes available.",
+      "opts": [
+        "since",
+        "however",
+        "when",
+        "whether"
+      ],
+      "a": 3,
+      "point": "連接詞——whether A or B（是 A 還是 B）",
+      "why": "後面有 or 連接兩個選擇：取消訂單，或是等到有貨。let me know whether A or B 是「告訴我是 A 還是 B」，選 whether。since 是「因為、自從」，when 是「什麼時候」，however 是副詞，都不能跟 or 搭配表示二選一。"
+    },
+    {
+      "id": "p6134",
+      "no": "6-34",
+      "part": "p6",
+      "ps": "p6-131",
+      "n": 134,
+      "q": "I can assure you that the wait will be worth it for this beautiful piece of -------.",
+      "opts": [
+        "clothing",
+        "equipment",
+        "furniture",
+        "jewelry"
+      ],
+      "a": 2,
+      "point": "單字——furniture（家具），呼應前面的 red oak cabinets",
+      "why": "前面說訂的東西是 red oak cabinets（紅橡木櫃），公司名字也是 Abode Home and Furniture，櫃子是家具，所以是 a piece of furniture（一件家具）。clothing 是衣服，equipment 是設備，jewelry 是珠寶，都跟櫃子無關。"
+    },
+    {
+      "id": "p6135",
+      "no": "6-35",
+      "part": "p6",
+      "ps": "p6-135",
+      "n": 135,
+      "q": "I am writing to inform you that your subscription to Great Recipes magazine will shortly -------.",
+      "opts": [
+        "expire",
+        "rise",
+        "apply",
+        "cancel"
+      ],
+      "a": 0,
+      "point": "單字——expire（到期）",
+      "why": "後面整封信都在講要不要 renew（續訂），所以是訂閱「快要到期」，選 expire。rise 是上升，apply 是申請、適用，意思都不對；cancel 是及物動詞，訂閱是「被取消」，要寫成 be canceled，而且這裡也不是在講取消。"
+    },
+    {
+      "id": "p6136",
+      "no": "6-36",
+      "part": "p6",
+      "ps": "p6-135",
+      "n": 136,
+      "q": "If you decide to renew your subscription within the next ten days, we will offer you a full 12-month subscription for the price of just 10 months. -------, you will be provided with a complimentary copy of our popular Home and Garden magazine.",
+      "opts": [
+        "Previously",
+        "For example",
+        "Consequently",
+        "Furthermore"
+      ],
+      "a": 3,
+      "point": "連接副詞——Furthermore（此外），再加一項好處",
+      "why": "前一句說續訂的第一個好處：12 個月只收 10 個月的錢；這一句說還會再送一本雜誌，是多加一項好處，要用 Furthermore（此外）。Previously 是「以前」，For example 是「舉例來說」，Consequently 是「因此」，前後都不是這些關係。"
+    },
+    {
+      "id": "p6137",
+      "no": "6-37",
+      "part": "p6",
+      "ps": "p6-135",
+      "n": 137,
+      "q": "However, you ------- able to continue to view a large amount of our content online as subscribers can view premium content for an additional 12 months following the end of their subscription.",
+      "opts": [
+        "were",
+        "will be",
+        "have been",
+        "had been"
+      ],
+      "a": 1,
+      "point": "時態——未來式 will be able to",
+      "why": "這句在講「如果不續訂」之後的事：訂閱結束以後還可以繼續看網路內容，是還沒發生的事，前一句也用 will receive，所以用未來式 will be able to。were 和 had been 是過去的事，have been 是從過去到現在，時間都不對。"
+    },
+    {
+      "id": "p6138",
+      "no": "6-38",
+      "part": "p6",
+      "ps": "p6-135",
+      "n": 138,
+      "q": "（選一個句子放進空格）However, you will be able to continue to view a large amount of our content online as subscribers can view premium content for an additional 12 months following the end of their subscription. -------",
+      "opts": [
+        "Therefore, you will not have an opportunity to renew after your subscription has ended.",
+        "In this regard, you will be compensated for any articles you contribute.",
+        "Accordingly, you should make sure you keep your login details handy.",
+        "For now, no additional subscribers are anticipated."
+      ],
+      "a": 2,
+      "point": "句子插入——前面說訂閱結束後還能上網看內容，所以要留著登入資料",
+      "why": "前一句說訂閱結束後 12 個月內還可以上網看付費內容，要上網看就得登入，所以接「因此請把登入資料留在手邊」最順，選 C。A 說訂閱結束後就沒有機會續訂，信裡沒這樣說，跟前一句也沒有因果關係；B 講投稿文章會有報酬，D 講預期不會有新訂戶，都跟這封信無關。"
+    },
+    {
+      "id": "p6139",
+      "no": "6-39",
+      "part": "p6",
+      "ps": "p6-139",
+      "n": 139,
+      "q": "The awards board has been sent a number of e-mails ------- the details of the nominees for the Herald Award, which were announced at the end of last month.",
+      "opts": [
+        "regard",
+        "regarding",
+        "regards",
+        "regarded"
+      ],
+      "a": 1,
+      "point": "介系詞——regarding（關於）",
+      "why": "句子的動詞已經有 has been sent，空格後面是名詞 the details，空格要放介系詞把「電子郵件」和「入圍名單的細節」連起來。regarding 是介系詞，意思是「關於」，等於 about。regard 和 regards 是動詞或名詞，regarded 是過去分詞，都不能直接接名詞表示「關於」。"
+    },
+    {
+      "id": "p6140",
+      "no": "6-40",
+      "part": "p6",
+      "ps": "p6-139",
+      "n": 140,
+      "q": "After ------- the matter, we realized that June's name did not appear on the list of nominees due to an editing error.",
+      "opts": [
+        "conducting",
+        "inquiring",
+        "looking",
+        "investigating"
+      ],
+      "a": 3,
+      "point": "單字——investigate（調查），及物動詞直接接受詞",
+      "why": "空格後面直接接受詞 the matter，要選可以直接接受詞、意思是「調查」的 investigating。inquiring 要說 inquiring into，looking 要說 looking into，少了介系詞就不能接受詞；conducting 是「進行」，要接 a survey、an investigation 這類名詞，不會說 conduct the matter。"
+    },
+    {
+      "id": "p6141",
+      "no": "6-41",
+      "part": "p6",
+      "ps": "p6-139",
+      "n": 141,
+      "q": "（選一個句子放進空格）After investigating the matter, we realized that June's name did not appear on the list of nominees due to an editing error. -------",
+      "opts": [
+        "All individuals who have been affected will be compensated appropriately.",
+        "Your letter meets our publishing requirements.",
+        "The manager sincerely apologizes for any inconvenience this may have caused.",
+        "We have already issued an updated list via e-mail."
+      ],
+      "a": 3,
+      "point": "句子插入——前面說名單漏了人，接著說已經發出更正的名單",
+      "why": "前一句說查出 June 的名字是因為編輯錯誤才沒出現在名單上，接著交代怎麼處理最合理：「我們已經用電子郵件發出更新過的名單」，選 D。A 講賠償，漏掉名字談不上賠償；B 講來信符合刊登規定，跟這件事無關；C 說「經理」道歉，可是這份通知是獎項委員會發的，出錯的也不是經理。"
+    },
+    {
+      "id": "p6142",
+      "no": "6-42",
+      "part": "p6",
+      "ps": "p6-139",
+      "n": 142,
+      "q": "The Herald Award ------- at the Christmas party. We look forward to announcing the results next Friday.",
+      "opts": [
+        "will be presenting",
+        "is to be presented",
+        "was presented",
+        "has presented"
+      ],
+      "a": 1,
+      "point": "語態和時態——be to be p.p.（預定要被……）",
+      "why": "獎是「被頒發」的，要用被動；後一句說下星期五才要宣布結果，表示還沒頒，是未來的事。is to be presented 是「預定要被頒發」，被動又是未來，選 B。will be presenting 和 has presented 是主動，後面要有受詞；was presented 是過去式，表示已經頒完，跟後一句矛盾。"
+    },
+    {
+      "id": "p6143",
+      "no": "6-43",
+      "part": "p6",
+      "ps": "p6-143",
+      "n": 143,
+      "q": "The latest InnoNews indicates that some prominent ------- will be leaving the tech firm RedNote over the course of the next month.",
+      "opts": [
+        "candidates",
+        "competitors",
+        "executives",
+        "recruiters"
+      ],
+      "a": 2,
+      "point": "單字——executives（高階主管）",
+      "why": "後面舉的離職的人是營運長（chief operating officer）和創辦人之一，後面還提到執行長，這些人都是公司的高階主管，選 executives。candidates 是應徵者、候選人，competitors 是競爭對手，recruiters 是負責招募的人，都不是要「離開公司」的這些人。"
+    },
+    {
+      "id": "p6144",
+      "no": "6-44",
+      "part": "p6",
+      "ps": "p6-143",
+      "n": 144,
+      "q": "Last January, the firm ------- long-serving Chief Executive Officer Chuck Lewis with Mayot Sengupta, a former Keystone executive.",
+      "opts": [
+        "decided",
+        "hired",
+        "interviewed",
+        "replaced"
+      ],
+      "a": 3,
+      "point": "單字——replace A with B（用 B 取代 A）",
+      "why": "句子裡有 with：把任職多年的執行長 Chuck Lewis「換成」Mayot Sengupta，replace A with B 是固定搭配，選 replaced。hired 和 interviewed 後面雖然可以接人，但不會再接 with 另一個人；decided 後面不能直接接人當受詞。"
+    },
+    {
+      "id": "p6145",
+      "no": "6-45",
+      "part": "p6",
+      "ps": "p6-143",
+      "n": 145,
+      "q": "-------, as InnoNews highlights, the departure of these prominent names does not necessarily imply that RedNote is facing troubles.",
+      "opts": [
+        "Additionally",
+        "However",
+        "Lastly",
+        "Otherwise"
+      ],
+      "a": 1,
+      "point": "連接副詞——However（不過），前後意思轉折",
+      "why": "前一段講好幾位高階主管要離開，聽起來像公司出了問題；這一句卻說「不一定代表 RedNote 遇到麻煩」，意思轉了個彎，要用 However。Additionally 是「此外」，Lastly 是「最後」，Otherwise 是「否則」，都不是轉折。"
+    },
+    {
+      "id": "p6146",
+      "no": "6-46",
+      "part": "p6",
+      "ps": "p6-143",
+      "n": 146,
+      "q": "（選一個句子放進空格）However, as InnoNews highlights, the departure of these prominent names does not necessarily imply that RedNote is facing troubles. ------- Based on the closing price of RedNote's stock on the day the news was announced, investors are very confident that suitable replacements for these positions will be named.",
+      "opts": [
+        "The price of Rednote's stock rapidly declined following the news of the high-profile exits.",
+        "Management departures are a standard part of the rapidly changing technology sector.",
+        "A certain amount of management shuffling is to be expected with a startup like RedNote.",
+        "The news indicates that the startup may be facing issues over the next few months."
+      ],
+      "a": 1,
+      "point": "句子插入——前面說主管離職不代表有麻煩，接著說明理由",
+      "why": "前一句說主管離開不一定代表公司有麻煩，接著要給理由：在變化很快的科技業，管理階層離職本來就很平常，選 B。A 說股價大跌，跟後一句「投資人很有信心」矛盾；D 說公司可能會遇到問題，跟前一句相反；C 說「像 RedNote 這樣的新創公司」，可是文章說營運長已經做了七年多、執行長也任職多年，稱不上新創公司，書上答案也是 B。"
+    },
+    {
+      "id": "p6147",
+      "no": "6-47",
+      "part": "p7",
+      "ps": "p6-147",
+      "n": 147,
+      "q": "What is true about the Calgary Library?",
+      "opts": [
+        "It will open a new website.",
+        "It lets the library users borrow a limited number of books.",
+        "It requests library users renew their books once a week.",
+        "It is open three days a week."
+      ],
+      "a": 1,
+      "point": "細節——How many items can I borrow?",
+      "why": "網頁說「You can borrow up to 99 items」，up to 是「最多」，表示借書有數量上限，選 B。網頁沒說要開新網站；書可以借三個星期，不是每週都要續借；「三」出現在三個星期和續借三次，跟一週開幾天無關。"
+    },
+    {
+      "id": "p6148",
+      "no": "6-48",
+      "part": "p7",
+      "ps": "p6-147",
+      "n": 148,
+      "q": "How can library users renew their items?",
+      "opts": [
+        "By sending a message",
+        "By renewing their membership",
+        "By replying to an e-mail",
+        "By talking to a librarian"
+      ],
+      "a": 3,
+      "point": "細節——How do I renew my items?",
+      "why": "續借的方法有三種：上網登入帳號、到館內的借還書櫃檯（at the checkout stations in the library）、打電話。選項裡只有「找館員」對得上到櫃檯辦理或打電話，選 D。傳訊息、更新會員資格、回覆電子郵件都不是網頁列的方法。"
+    },
+    {
+      "id": "p6149",
+      "no": "6-49",
+      "part": "p7",
+      "ps": "p6-149",
+      "n": 149,
+      "q": "What is indicated about the policy?",
+      "opts": [
+        "It can be revised in the CEO's absence.",
+        "It has been approved by the government.",
+        "It is related to safety procedures.",
+        "It must be periodically reported to supervisors."
+      ],
+      "a": 2,
+      "point": "主旨——這項規定在管什麼",
+      "why": "這是天氣惡劣時缺勤的規定，公告說「Our employees' safety is our greatest concern」，路況太危險時會關閉辦公室，所以規定跟安全有關，選 C。執行長不在時可以修改、政府核准、定期向主管報告，公告都沒有說（要通知主管的是自己請假這件事）。"
+    },
+    {
+      "id": "p6150",
+      "no": "6-50",
+      "part": "p7",
+      "ps": "p6-149",
+      "n": 150,
+      "q": "How can the recipients of the notice learn whether they have to work?",
+      "opts": [
+        "By going somewhere in person",
+        "By sending an e-mail",
+        "By making a telephone call",
+        "By sending a fax"
+      ],
+      "a": 2,
+      "point": "細節——employee hotline",
+      "why": "公告說「If you are unsure about whether to report to work, you may call our employee hotline at 778-623-0852」，不確定要不要上班就打員工專線，選 C。"
+    },
+    {
+      "id": "p6151",
+      "no": "6-51",
+      "part": "p7",
+      "ps": "p6-151",
+      "n": 151,
+      "q": "What is mentioned about Yoon's House?",
+      "opts": [
+        "It extends a personal invitation.",
+        "It will close the office at noon.",
+        "It will serve food for the event.",
+        "It is invited to join a campaign."
+      ],
+      "a": 2,
+      "point": "細節——a delicious meal provided by Yoon's House",
+      "why": "信裡說大家在會議室享用「a delicious meal provided by Yoon's House」，午餐會的餐點是 Yoon's House 提供的，選 C。發邀請、中午關辦公室的是管理處；被邀請參加送禮活動的是員工。"
+    },
+    {
+      "id": "p6152",
+      "no": "6-52",
+      "part": "p7",
+      "ps": "p6-151",
+      "n": 152,
+      "q": "Why should staff members contact Nicole?",
+      "opts": [
+        "To request help with a luncheon",
+        "To volunteer to distribute toys",
+        "To share their experiences",
+        "To say they cannot attend an event"
+      ],
+      "a": 3,
+      "point": "細節——第二段第一句",
+      "why": "信裡說「If you are unable to attend, please tell Nicole by Friday」，不能參加的人要告訴 Nicole，選 D。"
+    },
+    {
+      "id": "p6153",
+      "no": "6-53",
+      "part": "p7",
+      "ps": "p6-153",
+      "n": 153,
+      "q": "At 12:42 P.M., what does Mr. Jones mean when he writes, \"It's not a big deal\"?",
+      "opts": [
+        "The meeting is not important.",
+        "The contract is not worth a lot of money.",
+        "He's not worried about his mistake.",
+        "He doesn't need to reach an agreement."
+      ],
+      "a": 2,
+      "point": "句意題——看這句話前後",
+      "why": "他先說「Oh, no. I forgot them」（忘了帶計畫書），接著說 It's not a big deal，理由是「because GHT already has a copy」，意思是忘了帶也沒什麼關係，他不太擔心這個疏忽，選 C。big deal 在這裡是「大不了的事」，不是指交易或合約；他也沒說會議不重要。"
+    },
+    {
+      "id": "p6154",
+      "no": "6-54",
+      "part": "p7",
+      "ps": "p6-153",
+      "n": 154,
+      "q": "What does Mr. Jones ask Ms. Bridge to do?",
+      "opts": [
+        "Print some figures",
+        "Send him a photograph",
+        "Fax some documents",
+        "Phone a client"
+      ],
+      "a": 1,
+      "point": "要求——12:44 的訊息",
+      "why": "Jones 先生說「take a picture of the third page with your phone and then send it to me」，請她用手機拍下第三頁傳給他，選 B。傳真是 Bridge 小姐提議的，他用 Actually 婉拒了，改成拍照。"
+    },
+    {
+      "id": "p6155",
+      "no": "6-55",
+      "part": "p7",
+      "ps": "p6-155",
+      "n": 155,
+      "q": "For whom is the information most likely intended?",
+      "opts": [
+        "Catering company employees",
+        "Airline passengers",
+        "Conference coordinators",
+        "Flight attendants"
+      ],
+      "a": 1,
+      "point": "對象——內容是寫給誰的",
+      "why": "網頁在教「customers」怎麼在起飛前訂特別餐、到登機門和上飛機後要跟誰確認，這些都是搭飛機的乘客要做的事，選 B。空服員和地勤是乘客要去確認的對象，不是這份說明的讀者。"
+    },
+    {
+      "id": "p6156",
+      "no": "6-56",
+      "part": "p7",
+      "ps": "p6-155",
+      "n": 156,
+      "q": "What is mentioned about the special meals?",
+      "opts": [
+        "They should be ordered only through a Delta reservations agent.",
+        "They can be ordered any time before departure.",
+        "They are prepared by restaurants in Brooks.",
+        "They should be confirmed with a member of the cabin crew."
+      ],
+      "a": 3,
+      "point": "換句話說——flight attendant → a member of the cabin crew",
+      "why": "網頁說上飛機後要「confirm with a flight attendant」，空服員就是機組人員（cabin crew），選 D。訂餐除了找訂位人員，也可以在網站上訂，所以 A 的 only 不對；最晚要在起飛前 24 小時訂，不是隨時都可以；Brooks 是不提供特別餐的出發地。"
+    },
+    {
+      "id": "p6157",
+      "no": "6-57",
+      "part": "p7",
+      "ps": "p6-155",
+      "n": 157,
+      "q": "Which flights will probably offer a special meal?",
+      "opts": [
+        "Flights from Brooks",
+        "Flights from Sudbury",
+        "Flights from Vernon",
+        "Flights from Irvine"
+      ],
+      "a": 3,
+      "point": "推論——用排除法",
+      "why": "網頁說「Special meals are not available on flights originating from Brooks, Sudbury, or Vernon」，這三個地方出發的班機沒有特別餐。剩下的 Irvine 不在例外名單裡，所以可能有，選 D。"
+    },
+    {
+      "id": "p6158",
+      "no": "6-58",
+      "part": "p7",
+      "ps": "p6-158",
+      "n": 158,
+      "q": "What is the main reason major hotels are buying more properties?",
+      "opts": [
+        "They need to serve visitors from China and Thailand.",
+        "The largest hotels have been making huge profits.",
+        "Lanna Island charges excessive prices compared to other destinations.",
+        "The local economy is booming."
+      ],
+      "a": 0,
+      "point": "原因——第二段第一句，再配合第四段",
+      "why": "報導說「Due to the increase in demand from overseas tourists」，連鎖飯店才加蓋客房、收購附近的房地產「to cope with demand」，原因是要應付變多的海外遊客；第四段又說遊客大多來自泰國和中國，所以選 A。B 和 D 是遊客變多之後的結果，不是買房地產的原因；C 是過去被批評的事。"
+    },
+    {
+      "id": "p6159",
+      "no": "6-59",
+      "part": "p7",
+      "ps": "p6-158",
+      "n": 159,
+      "q": "According to the article, which country is the most responsible for the increase in the number of visitors?",
+      "opts": [
+        "China",
+        "Japan",
+        "England",
+        "Thailand"
+      ],
+      "a": 3,
+      "point": "細節——第四段第一句",
+      "why": "報導說「The majority of visitors come from neighboring Thailand, with around 85,000 people per year」，泰國的遊客最多，比中國的將近 60,000 人次還多，選 D。日本沒有提到；英國只是那位學者任教的學校所在地。"
+    },
+    {
+      "id": "p6160",
+      "no": "6-60",
+      "part": "p7",
+      "ps": "p6-158",
+      "n": 160,
+      "q": "What does the article indicate about many of the island's bilingual employees?",
+      "opts": [
+        "They are working longer hours than others.",
+        "They are moving to larger companies.",
+        "They are looking for ways to attract more tourists.",
+        "Many of them are working at Lanna Luxury."
+      ],
+      "a": 1,
+      "point": "推論——第五段",
+      "why": "報導說小店家很難留住有經驗的員工，因為大型連鎖飯店和餐廳開出更好的薪水，「particularly to those who speak both Thai and Mandarin Chinese」。會說兩種語言的人被大公司用高薪吸引過去，也就是他們正往大公司跑，選 B。工時、吸引遊客的方法都沒提到；Lanna Luxury 只說要多請人，沒說請的是雙語員工。"
+    },
+    {
+      "id": "p6161",
+      "no": "6-61",
+      "part": "p7",
+      "ps": "p6-161",
+      "n": 161,
+      "q": "Why did Mr. Peck write the letter?",
+      "opts": [
+        "To apply for a job at a company",
+        "To offer Mr. Smith a job",
+        "To ask about a job candidate",
+        "To improve his communication skills"
+      ],
+      "a": 2,
+      "point": "寫信目的——主旨和第一段",
+      "why": "主旨是 Reference Request，信裡說 Johns 先生來應徵、把 Smith 先生列為推薦人，然後請他提供關於 Johns 先生的資料，所以是在打聽一位應徵者，選 C。應徵工作的是 Johns 先生，不是 Peck 先生；也不是要請 Smith 先生來上班。"
+    },
+    {
+      "id": "p6162",
+      "no": "6-62",
+      "part": "p7",
+      "ps": "p6-161",
+      "n": 162,
+      "q": "What is mentioned about Mr. Johns?",
+      "opts": [
+        "He wants to work as an accountant.",
+        "He worked with Mr. Smith.",
+        "He will send his résumé to Mr. Peck.",
+        "He is satisfied with his work."
+      ],
+      "a": 1,
+      "point": "細節——第一句",
+      "why": "信裡說 Johns 先生是「a former employee at your company」，以前在 Smith 先生的公司工作，而且把他列為推薦人，可見兩人共事過，選 B。他應徵的是業務代表，不是會計；他已經送出申請資料了；滿不滿意自己的工作沒有提到（信裡問的是 Smith 先生對他滿不滿意）。"
+    },
+    {
+      "id": "p6163",
+      "no": "6-63",
+      "part": "p7",
+      "ps": "p6-161",
+      "n": 163,
+      "q": "What was included with the letter?",
+      "opts": [
+        "A draft of a contract",
+        "A photo of an employer",
+        "A business card",
+        "A prepaid envelope"
+      ],
+      "a": 3,
+      "point": "換句話說——stamped return envelope → prepaid envelope",
+      "why": "信的最後寫 Enclosure（附件）是「A stamped return envelope」，貼好郵票的回郵信封，也就是郵資已付的信封，選 D。合約草稿、照片、名片都沒有附。"
+    },
+    {
+      "id": "p6164",
+      "no": "6-64",
+      "part": "p7",
+      "ps": "p6-164",
+      "n": 164,
+      "q": "What is the issue with the existing directory?",
+      "opts": [
+        "It has a lot of spelling mistakes.",
+        "It does not contain accurate information.",
+        "It is hard to find staff information.",
+        "It is too large to carry."
+      ],
+      "a": 1,
+      "point": "換句話說——out-of-date information → 資料不正確",
+      "why": "備忘錄說通訊錄「currently contains a lot of out-of-date information」，還留著離職員工的聯絡方式，也沒有這兩年新客戶的資料，也就是內容不正確，選 B。拼字錯誤、資料難找、太大不好帶，都沒有提到。"
+    },
+    {
+      "id": "p6165",
+      "no": "6-65",
+      "part": "p7",
+      "ps": "p6-164",
+      "n": 165,
+      "q": "What will happen during the last week of December?",
+      "opts": [
+        "The contents of the directory will be finalized.",
+        "Additional information will be collected.",
+        "Employee feedback will be submitted.",
+        "Mr. Lakeland will leave the company."
+      ],
+      "a": 0,
+      "point": "換句話說——completed → finalized",
+      "why": "備忘錄說「The new directory will be completed in the last week of December」，新通訊錄在十二月最後一週完成，也就是內容定稿，選 A。意見是 11 月 30 日以前要交的；沒有說那一週還要收集資料，也沒說 Lakeland 先生要離職。"
+    },
+    {
+      "id": "p6166",
+      "no": "6-66",
+      "part": "p7",
+      "ps": "p6-164",
+      "n": 166,
+      "q": "When will the updated directory be given out?",
+      "opts": [
+        "In October",
+        "In November",
+        "In December",
+        "In January"
+      ],
+      "a": 3,
+      "point": "細節——最後一句",
+      "why": "最後一句說「We will commence distributing the updated directory in January of next year」，一月開始發放，選 D。十二月是完成的時間，不是發放的時間。"
+    },
+    {
+      "id": "p6167",
+      "no": "6-67",
+      "part": "p7",
+      "ps": "p6-164",
+      "n": 167,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 1,
+      "point": "句子插入——However 跟前一句「以前不是問題」對比",
+      "why": "要插入的句子說「但是，由於最近招募了很多新員工，這開始變成問題了」。[2] 的前一句剛好是「直到最近，這都不是問題，因為人事變動不多」，用 However 轉折過來，兩句的 problem／issue 和 staffing changes／new employees 都互相呼應，所以放 [2]，選 B。其他位置前面都沒有「以前不是問題」這層意思可以對比。",
+      "ins": "However, as a result of the recent recruitment of many new employees, it has started to become an issue."
+    },
+    {
+      "id": "p6168",
+      "no": "6-68",
+      "part": "p7",
+      "ps": "p6-168",
+      "n": 168,
+      "q": "What is indicated about Dr. Robinson?",
+      "opts": [
+        "He worked at the Goldstein Private Equity Group in the past.",
+        "He is an expert economist.",
+        "He will be working in the same division as Lucy Briggs.",
+        "He is a university professor."
+      ],
+      "a": 1,
+      "point": "細節——第一段",
+      "why": "信裡說「We are truly privileged to have an economist with your academic credentials and professional record」，他是學歷和資歷都很好的經濟學家，選 B。他是剛要加入公司的新人，不是以前待過；Briggs 小姐是集團副總裁，沒說跟他同部門；有學術資歷不等於是大學教授。"
+    },
+    {
+      "id": "p6169",
+      "no": "6-69",
+      "part": "p7",
+      "ps": "p6-168",
+      "n": 169,
+      "q": "What will take place on April 9?",
+      "opts": [
+        "Ms. Briggs will introduce Dr. Robinson to Mr. Schumer.",
+        "Ms. Briggs will introduce Dr. Robinson to Ms. Tevlova.",
+        "Dr. Robinson will have a chance to meet senior employees.",
+        "Dr. Robinson will meet Ms. Tevlova to receive a welcome pack."
+      ],
+      "a": 2,
+      "point": "細節——第三段",
+      "why": "4 月 9 日是歡迎晚宴，信裡說「This will enable you to meet several of the senior members」，可以見到幾位資深成員，選 C。介紹給 Tevlova 小姐是「明天」（4 月 5 日）的事；新人資料包是用電子郵件寄的，不是當面拿。"
+    },
+    {
+      "id": "p6170",
+      "no": "6-70",
+      "part": "p7",
+      "ps": "p6-168",
+      "n": 170,
+      "q": "How long will Dr. Robinson attend the induction program?",
+      "opts": [
+        "7 days",
+        "Two weeks",
+        "Three weeks",
+        "One month"
+      ],
+      "a": 2,
+      "point": "細節——第二段第一句",
+      "why": "信裡說「Our induction program consists of three weeks of training」，新進人員訓練一共三個星期，選 C。"
+    },
+    {
+      "id": "p6171",
+      "no": "6-71",
+      "part": "p7",
+      "ps": "p6-168",
+      "n": 171,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 3,
+      "point": "句子插入——Ana 要先在前面出現，而且是交代完事情之後的收尾",
+      "why": "要插入的句子說「如果您還有其他問題，請跟 Ana 或我聯絡」。這種話通常放在事情都交代完之後；而且直接叫 Ana，表示前面已經介紹過她。[4] 的前一句剛好說會請 Ana 寄資料給他，接這句最順，後面就是結尾的客套話，選 D。[1] 的時候 Ana 還沒出現；[2]、[3] 後面都還有事情要交代。",
+      "ins": "If you have any further questions, please contact either Ana or me."
+    },
+    {
+      "id": "p6172",
+      "no": "6-72",
+      "part": "p7",
+      "ps": "p6-172",
+      "n": 172,
+      "q": "What kind of organization is Blockbuster Entertainment?",
+      "opts": [
+        "A design company",
+        "A game manufacturer",
+        "A marketing agency",
+        "A construction firm"
+      ],
+      "a": 1,
+      "point": "細節——2:14 和 2:16 的訊息",
+      "why": "Forrester 先生說它是「one of the world's most rapidly growing game companies」，後面又說包裝是給它要推出的 new game consoles（新遊戲主機）用的，所以是做遊戲產品的公司，選 B。做設計的是 Forrester 先生他們自己的公司；施工只是隔壁在進行的工程。"
+    },
+    {
+      "id": "p6173",
+      "no": "6-73",
+      "part": "p7",
+      "ps": "p6-172",
+      "n": 173,
+      "q": "At 2:15 P.M., what does Ms. Longdale mean when she writes, \"it would be great to get to work on it\"?",
+      "opts": [
+        "She wants to join a project.",
+        "She thinks the team should commence a task immediately.",
+        "She is hoping to take the next flight to meet a customer.",
+        "She wants to see a new website."
+      ],
+      "a": 1,
+      "point": "句意題——看這句話前後",
+      "why": "她先說下週就要跟對方見面，說完這句又接「I'd really like to start coming up with some design concepts immediately」，意思是應該馬上開始動手做，選 B。get to work on 是「開始著手做」，commence 就是開始。她本來就是團隊的一員，不是想加入；也沒提到搭飛機或網站。"
+    },
+    {
+      "id": "p6174",
+      "no": "6-74",
+      "part": "p7",
+      "ps": "p6-172",
+      "n": 174,
+      "q": "What is Mr. Kent concerned about?",
+      "opts": [
+        "The construction activity has fallen behind schedule.",
+        "The office is too far away.",
+        "The meeting needs to be canceled.",
+        "Noise makes it hard to hold meetings."
+      ],
+      "a": 3,
+      "point": "細節——2:18 的訊息",
+      "why": "Kent 先生說「the ongoing construction work next door makes it hard to concentrate in the room. It's really noisy in there」，他擔心的是主會議室太吵、很難在那裡開會，選 D。他沒有說施工進度落後、辦公室太遠或要取消會議。"
+    },
+    {
+      "id": "p6175",
+      "no": "6-75",
+      "part": "p7",
+      "ps": "p6-172",
+      "n": 175,
+      "q": "According to Mr. Forrester, what will happen at the beginning of next month?",
+      "opts": [
+        "An issue will be resolved.",
+        "The company will introduce a new policy.",
+        "A new contract will be signed.",
+        "They will move to a new office."
+      ],
+      "a": 0,
+      "point": "換句話說——fully soundproof → 問題解決",
+      "why": "Forrester 先生說設施管理團隊正在處理噪音的問題，「it will be fully soundproof by the beginning of next month」，下個月初會議室就完全隔音，也就是問題會解決，選 A。新政策、簽新合約、搬辦公室都沒有提到。"
+    },
+    {
+      "id": "p6176",
+      "no": "6-76",
+      "part": "p7",
+      "ps": "p6-176",
+      "n": 176,
+      "q": "What should Mr. Houghton take to his meeting on Friday?",
+      "opts": [
+        "A project proposal",
+        "His computer",
+        "Sales reports",
+        "Some product samples"
+      ],
+      "a": 3,
+      "point": "細節——行程表第一天",
+      "why": "星期五中午的午餐會議寫著「Ensure that samples of products are available during this meeting」，要確保會議上有產品樣品，所以他要帶樣品去，選 D。企劃書、電腦、銷售報告都沒有提到。"
+    },
+    {
+      "id": "p6177",
+      "no": "6-77",
+      "part": "p7",
+      "ps": "p6-176",
+      "n": 177,
+      "q": "Who will Mr. Houghton eat with on Saturday?",
+      "opts": [
+        "James Lace",
+        "Randy Gan",
+        "Francis Defray",
+        "Warehouse managers"
+      ],
+      "a": 1,
+      "point": "細節——行程表第二天",
+      "why": "星期六下午 6:30 是「Attend a dinner meeting with Randy Gan of Hippo Ltd.」，跟 Randy Gan 吃晚餐，選 B。James Lace 和倉庫主管是星期日的行程；Francis Defray 原本只是星期六早上碰面，沒有吃飯。"
+    },
+    {
+      "id": "p6178",
+      "no": "6-78",
+      "part": "p7",
+      "ps": "p6-176",
+      "n": 178,
+      "q": "What does Ms. Tomlinson think is missing from the itinerary?",
+      "opts": [
+        "A co-worker's name",
+        "A meeting",
+        "Emergency contact information",
+        "Flight information"
+      ],
+      "a": 1,
+      "point": "細節——電子郵件第二段",
+      "why": "Tomlinson 小姐問他在芝加哥有沒有要跟 Dean 見面，「Has this meeting been omitted from the itinerary?」，她覺得行程表漏了一場會面，選 B。她不是在說漏了同事的名字、緊急聯絡方式或班機資料。"
+    },
+    {
+      "id": "p6179",
+      "no": "6-79",
+      "part": "p7",
+      "ps": "p6-176",
+      "n": 179,
+      "q": "When will Mr. Houghton meet Mr. Crook?",
+      "opts": [
+        "12:30 P.M. on Friday",
+        "11:00 A.M. on Saturday",
+        "06:30 P.M. on Saturday",
+        "10:00 A.M. on Sunday"
+      ],
+      "a": 1,
+      "point": "整合題——電子郵件加行程表",
+      "why": "電子郵件說 Francis Defray 不能來，「Tim Crook will join you instead」。行程表上原本跟 Francis Defray 碰面的時間是星期六上午 11:00，所以他會在那個時間見到 Crook 先生，選 B。"
+    },
+    {
+      "id": "p6180",
+      "no": "6-80",
+      "part": "p7",
+      "ps": "p6-176",
+      "n": 180,
+      "q": "What does Ms. Tomlinson ask Mr. Houghton to do during the trip?",
+      "opts": [
+        "Contact a client",
+        "Attend a trade show",
+        "Send her receipts",
+        "Get details from a colleague"
+      ],
+      "a": 3,
+      "point": "換句話說——touch base…to get an update → 向同事了解情況",
+      "why": "電子郵件說到了紐約倉庫時，請他「touch base with Henry Townsend to get an update on the JY-POL initiative」，也就是找 Henry Townsend 了解計畫的最新進度。Henry Townsend 在自己公司的紐約倉庫，是同事不是客戶，所以選 D，不選 A。貿易展和收據沒有提到。"
+    },
+    {
+      "id": "p6181",
+      "no": "6-81",
+      "part": "p7",
+      "ps": "p6-181",
+      "n": 181,
+      "q": "Who is likely to show interest in this advertisement?",
+      "opts": [
+        "People who will purchase green tea",
+        "People who usually drink green tea",
+        "People who wish to stay healthy",
+        "People who want to lose weight"
+      ],
+      "a": 2,
+      "point": "推論——廣告在訴求什麼",
+      "why": "廣告強調綠茶的抗氧化物質能「help maintain a healthy body」、幫身體抵抗疾病，最後說這是保護自己不生病最簡單的方法，訴求的是想保持健康的人，選 C。產品是錠劑，就是給喝不了那麼多綠茶的人吃的，所以不是賣給要買綠茶或平常喝綠茶的人；廣告也沒提到減重。"
+    },
+    {
+      "id": "p6182",
+      "no": "6-82",
+      "part": "p7",
+      "ps": "p6-181",
+      "n": 182,
+      "q": "In the advertisement, the phrase \"taken in\" in paragraph 3, line 2, is closest in meaning to",
+      "opts": [
+        "prescribed",
+        "deceived",
+        "encouraged",
+        "digested"
+      ],
+      "a": 1,
+      "point": "同義字——be taken in（被騙、上當）",
+      "why": "前一句說你可能會被一顆超過 10 美元的昂貴補充品吸引，接著說「Don't be taken in」，然後強調自己一顆只要 1.50 美元，意思是「別上當」，be taken in 是被騙，跟 deceived 一樣，選 B。prescribed 是被開處方，encouraged 是受鼓勵，digested 是被消化；take in 雖然也有「攝取」的意思，但這裡不是。"
+    },
+    {
+      "id": "p6183",
+      "no": "6-83",
+      "part": "p7",
+      "ps": "p6-181",
+      "n": 183,
+      "q": "Which of the statements below is NOT true?",
+      "opts": [
+        "Green Tea Power must be taken before breakfast.",
+        "Green Tea Power contains antioxidants.",
+        "People can request a free sample until February 28.",
+        "Green Tea Power comes in tablet form."
+      ],
+      "a": 0,
+      "point": "NOT 題——兩份文件逐一核對",
+      "why": "廣告說「You can take it after meals any time of the day」，是飯後、任何時候都可以吃，不是一定要早餐前吃，所以 A 不對，選 A。B 對應綠茶有抗氧化物質、產品含有 5 公升綠茶的營養；C 對應優惠券的 This offer is available until Feb. 28；D 對應 in one small tablet。"
+    },
+    {
+      "id": "p6184",
+      "no": "6-84",
+      "part": "p7",
+      "ps": "p6-181",
+      "n": 184,
+      "q": "How can people get a free sample of Green Tea Power?",
+      "opts": [
+        "By asking their doctor for a prescription",
+        "By writing their information and returning it to Nature's Grace",
+        "By completing a survey",
+        "By showing a coupon at a local supermarket"
+      ],
+      "a": 1,
+      "point": "細節——優惠券中間那一段",
+      "why": "優惠券說「Simply write your name and mailing address on the back of this coupon and return it to us」，在背面寫上姓名和地址寄回給公司就可以了，選 B。不用處方、不用填問卷，也不是拿到超市出示。"
+    },
+    {
+      "id": "p6185",
+      "no": "6-85",
+      "part": "p7",
+      "ps": "p6-181",
+      "n": 185,
+      "q": "How many tablets will Nature's Grace send people who use the coupon?",
+      "opts": [
+        "One tablet",
+        "Two tablets",
+        "Five tablets",
+        "Ten tablets"
+      ],
+      "a": 2,
+      "point": "細節——you'll receive five…tablets",
+      "why": "優惠券說寄回之後「you'll receive five of our Green Tea Power tablets」，會收到五顆，選 C。十顆是廣告裡一盒的數量。"
+    },
+    {
+      "id": "p6186",
+      "no": "6-86",
+      "part": "p7",
+      "ps": "p6-186",
+      "n": 186,
+      "q": "In the advertisement, the word \"set\" in paragraph 1, line 1, is closest in meaning to",
+      "opts": [
+        "mixed",
+        "hardened",
+        "meant",
+        "prepared"
+      ],
+      "a": 3,
+      "point": "同義字——be set for（準備好）",
+      "why": "we are set for the grand opening 是「我們已經準備好要盛大開幕」，be set for 是「準備就緒」，跟 prepared 一樣，選 D。set 當「凝固、變硬」時才是 hardened（例如果凍凝固），這裡不是；mixed 是混合的，meant 是有意的。"
+    },
+    {
+      "id": "p6187",
+      "no": "6-87",
+      "part": "p7",
+      "ps": "p6-186",
+      "n": 187,
+      "q": "What will some customers at Bob's Bistro receive on March 20?",
+      "opts": [
+        "10% off the bill",
+        "Window tables",
+        "A free drink",
+        "A grand opening gift"
+      ],
+      "a": 2,
+      "point": "換句話說——complimentary drink → free drink",
+      "why": "廣告說 3 月 20 日開幕當天，兩家店都會送「a complimentary drink to the first 30 customers」，complimentary 就是免費的，選 C。帳單折扣是回覆裡給 Ortega 先生的，而且是 15%；靠窗座位和開幕禮物沒有提到。"
+    },
+    {
+      "id": "p6188",
+      "no": "6-88",
+      "part": "p7",
+      "ps": "p6-186",
+      "n": 188,
+      "q": "According to the review, what did Mr. Ortega like about Bob's Bistro?",
+      "opts": [
+        "The drinks",
+        "The décor",
+        "The food",
+        "The wait staff"
+      ],
+      "a": 3,
+      "point": "細節——評論後半段",
+      "why": "評論說「The atmosphere, however, was really great, from the friendly waiting staff to the laid-back music」，他喜歡的是氣氛，包括親切的服務生和音樂，選項裡有的是服務生，選 D。食物他覺得還有進步空間；飲料和裝潢沒有提到。"
+    },
+    {
+      "id": "p6189",
+      "no": "6-89",
+      "part": "p7",
+      "ps": "p6-186",
+      "n": 189,
+      "q": "What is indicated about Mr. Ortega in the review?",
+      "opts": [
+        "He lives in Lenexa.",
+        "He lives in Olathe.",
+        "He took his colleagues out for dinner.",
+        "He is the sous chef at Bob's Bistro."
+      ],
+      "a": 0,
+      "point": "細節——評論第一句",
+      "why": "評論開頭說「Having relocated to Lenexa from Olathe just last year」，他去年從 Olathe 搬到 Lenexa，現在住在 Lenexa，選 A。Olathe 是他的老家；他是星期六早上帶同事去吃早午餐，不是晚餐；副主廚是回覆他的 Cheryl Freidline。"
+    },
+    {
+      "id": "p6190",
+      "no": "6-90",
+      "part": "p7",
+      "ps": "p6-186",
+      "n": 190,
+      "q": "According to the response, what will be improved at Bob's Bistro?",
+      "opts": [
+        "The drinks menu",
+        "The brunch menu",
+        "The service",
+        "The parking lot"
+      ],
+      "a": 1,
+      "point": "整合題——回覆加評論",
+      "why": "回覆說很抱歉餐點沒有達到期待，「we are still rolling out the new menu」，而且很快會做一些調整。Ortega 先生不滿意的是早午餐菜單上的新菜，所以要改進的是早午餐菜單，選 B。服務他是稱讚的；飲料單和停車場沒有提到。"
+    },
+    {
+      "id": "p6191",
+      "no": "6-91",
+      "part": "p7",
+      "ps": "p6-191",
+      "n": 191,
+      "q": "Why is the event held?",
+      "opts": [
+        "To help homeless people in the community",
+        "To assist families with the cost of sports equipment",
+        "To recruit volunteers to run local sports programs",
+        "To build a cohesive community spirit"
+      ],
+      "a": 1,
+      "point": "目的——報導第二段",
+      "why": "Hurd 先生說參加青少年體育活動很花錢，「equipment and uniform costs mount」，而募到的錢會用來支持比較不富裕的家庭、幫他們「keep expenses low」，所以是幫家庭負擔運動裝備的費用，選 B。報導沒有提到遊民；活動不是為了招募志工；community spirit 只是感謝信裡的一句話，不是辦活動的目的。"
+    },
+    {
+      "id": "p6192",
+      "no": "6-92",
+      "part": "p7",
+      "ps": "p6-191",
+      "n": 192,
+      "q": "In the article, the word \"multiple\" in paragraph 2, line 4, is closest in meaning to",
+      "opts": [
+        "amazing",
+        "prosperous",
+        "fake",
+        "plural"
+      ],
+      "a": 3,
+      "point": "同義字——multiple（多個的）",
+      "why": "families that have multiple children 是「有好幾個小孩的家庭」，multiple 是「多個的、不只一個的」，最接近 plural（複數的、多於一個的），選 D。amazing 是驚人的，prosperous 是富裕興旺的，fake 是假的。"
+    },
+    {
+      "id": "p6193",
+      "no": "6-93",
+      "part": "p7",
+      "ps": "p6-191",
+      "n": 193,
+      "q": "What is NOT mentioned about the For Kids event?",
+      "opts": [
+        "There is a competition involving children.",
+        "Live music is part of the entertainment.",
+        "Investors are welcome to attend.",
+        "People are encouraged to make donations."
+      ],
+      "a": 2,
+      "point": "NOT 題——在報導裡逐一核對",
+      "why": "A 對應 races…open to all children aged between 8 and 13（孩子參加的賽跑），B 對應 There will also be live music，D 對應 donations are encouraged。報導只說社區居民都可以來，完全沒有提到投資人，選 C。"
+    },
+    {
+      "id": "p6194",
+      "no": "6-94",
+      "part": "p7",
+      "ps": "p6-191",
+      "n": 194,
+      "q": "What is true about Ms. Webb's second year of involvement in the event?",
+      "opts": [
+        "There were double the number of volunteers.",
+        "The event was held at the Landry School.",
+        "The funds raised declined by 15%.",
+        "Only 20 people could take part in the race."
+      ],
+      "a": 1,
+      "point": "整合題——電子郵件加圖表",
+      "why": "電子郵件說 Webb 小姐連續三年都有幫忙，而今年是第三屆，所以她的第二年就是圖表中間那一欄，場地是 Landry School，選 B。那一年志工是 39 人，只比前一年的 35 人多一點，不是兩倍；募得金額從 4,231 增加到 4,680，是變多不是減少；參賽人數是 175 人。"
+    },
+    {
+      "id": "p6195",
+      "no": "6-95",
+      "part": "p7",
+      "ps": "p6-191",
+      "n": 195,
+      "q": "What is indicated about this year's volunteers?",
+      "opts": [
+        "Most donated money at the fundraiser.",
+        "Ms. Webb recruited most of them.",
+        "They are all business associates of Mr. Hurd.",
+        "Many also volunteered at last year's event."
+      ],
+      "a": 3,
+      "point": "細節——電子郵件第三段",
+      "why": "電子郵件說「all of our volunteers, many of whom were involved last year」，很多志工去年也有參與，選 D。信裡沒說志工有捐錢、是 Webb 小姐找來的，或是 Hurd 先生生意上的夥伴。"
+    },
+    {
+      "id": "p6196",
+      "no": "6-96",
+      "part": "p7",
+      "ps": "p6-196",
+      "n": 196,
+      "q": "What is suggested about Mr. Harroto?",
+      "opts": [
+        "He has written a dramatic play.",
+        "He will attend the first performance.",
+        "He used to work with Ms. Canon.",
+        "He helps out at the theater."
+      ],
+      "a": 0,
+      "point": "細節——廣告標題下面那一行",
+      "why": "廣告寫《Terovian Landscape》是「A drama by the renowned writer Kimtihi Harroto」，也就是 Harroto 先生寫了這齣戲，選 A。他會不會出席首演、有沒有跟 Canon 小姐共事過、有沒有在劇院幫忙，都沒有提到。"
+    },
+    {
+      "id": "p6197",
+      "no": "6-97",
+      "part": "p7",
+      "ps": "p6-196",
+      "n": 197,
+      "q": "According to the advertisement, how much does a ticket for a 10-year-old child cost?",
+      "opts": [
+        "$15",
+        "$20",
+        "$22",
+        "$30"
+      ],
+      "a": 0,
+      "point": "細節——票價表",
+      "why": "10 歲屬於 Children (12 and under) 這一欄，票價是 15 美元，選 A。20 美元是學生票，其他金額表上沒有。"
+    },
+    {
+      "id": "p6198",
+      "no": "6-98",
+      "part": "p7",
+      "ps": "p6-196",
+      "n": 198,
+      "q": "When did Ms. Rogers want to see the play?",
+      "opts": [
+        "June 1",
+        "June 29",
+        "July 1",
+        "July 4"
+      ],
+      "a": 1,
+      "point": "整合題——表單的場次編號加廣告",
+      "why": "Rogers 小姐在訂票單上填的 Performance number 是 #0，廣告說 #0 是試演場，在 6 月 29 日星期三，選 B。7 月 1 日是 #1 場。"
+    },
+    {
+      "id": "p6199",
+      "no": "6-99",
+      "part": "p7",
+      "ps": "p6-196",
+      "n": 199,
+      "q": "What is NOT indicated about the Harati Theater?",
+      "opts": [
+        "It accepts donations from its members.",
+        "It hosts events for media representatives.",
+        "It offers membership badges.",
+        "It offers reduced ticket prices to members."
+      ],
+      "a": 2,
+      "point": "NOT 題——三份文件逐一核對",
+      "why": "A 對應電子郵件最後的「Any contribution you can make…is always welcome」（歡迎捐款）；B 對應廣告說試演場開放給 members of the local media；D 對應會員票價打八折。廣告提到的是 membership card（會員卡），沒有提到會員徽章（badge），選 C。"
+    },
+    {
+      "id": "p6200",
+      "no": "6-100",
+      "part": "p7",
+      "ps": "p6-196",
+      "n": 200,
+      "q": "What is mentioned about Ms. Rogers?",
+      "opts": [
+        "She can see the Wednesday night show.",
+        "She needs to request a refund.",
+        "She may not be eligible to receive a discount.",
+        "She is entitled to the group rate."
+      ],
+      "a": 2,
+      "point": "整合題——電子郵件加廣告的會員折扣",
+      "why": "電子郵件說她的會員資格已經到期（your membership…has expired），而廣告說八折是會員才有的，所以她現在可能拿不到折扣，選 C。星期三那場的票已經賣完，她看不到；信裡沒提退款；她只訂 4 張，不到團體票要的 5 人。"
     }
   ],
   "passages": {
@@ -11473,6 +12665,208 @@
         }
       ],
       "zh": "【廣告】\n健身又健康，同時為有意義的目標募款\n\n運動服飾領導品牌 Pure Fitness 和華盛頓州立醫院攜手舉辦第三屆 Midnight 10K 路跑，為癌症研究募款。今年的目標是募到超過 50 萬美元的贊助，創下新的募款紀錄。為了達成這個目標，我們需要比去年 3,000 名參賽者更多的跑者。\n\n如果您想為這個有意義的目標出一份力，募集大家迫切需要的資金，歡迎參加今年 7 月 12 日在 Preston 公園舉行的 Midnight 10K 路跑。所有參賽者都必須至少捐款 30 美元。更多詳細資訊請看下面框裡的傳單。我們也在找志工，在活動當天發水和運動補給品給參賽者。如果您想幫忙，請打 993-7656 跟我們聯絡。\n\n【傳單】\n參加 Midnight 10K 路跑，讓自己健康有活力，也為有意義的目標做出寶貴的貢獻。請家人朋友贊助您，依照您募到的金額，就能得到免費的禮物。\n\n募到 2,000 美元：Pure Fitness 競速自行車\n募到 1,500 美元：Pure Fitness 運動鞋\n募到 1,000 美元：價值 80 美元的 Pure Fitness 禮券\n募到 100 美元：Pure Fitness 路跑 T 恤和水壺\n募到 50 美元：Pure Fitness 路跑 T 恤\n\n※ 所有參賽者也都會拿到一面獎牌。\n\n【信件】\nCarly Simeon\n89B West St.\nNewark, NY 89757\n\n8 月 3 日\n\nDove 先生您好：\n\n謝謝您參加今年由 Pure Fitness 和華盛頓州立醫院舉辦的 Midnight 10K 路跑。我們很高興，儘管氣溫飆高，還是有這麼多人參加比賽，表達對這個有意義目標的支持。大家的努力確實有了回報，3,200 名參賽者募到了驚人的 55 萬美元。\n\n為了感謝您捐出 450 美元，隨信附上 Pure Fitness 的禮物。我們也要恭喜您跑出第八名的成績。期待明年再見到您。\n\nMidnight 10K 路跑籌備委員會 敬上"
+    },
+    "p6-131": {
+      "title": "Questions 131-134 refer to the following e-mail.",
+      "text": "Dear Mr. Moore,\n\nThank you for placing an order with Abode.\n\nWe {131} to inform you that we are not able to fulfill your order at this time. {132} However, the supplier has guaranteed us that they will be able to deliver red oak cabinets in approximately four weeks' time. Please let me know {133} you would like to cancel the order or would prefer to wait until the item becomes available.\n\nPlease accept my apologies for any inconvenience this has caused you. I can assure you that the wait will be worth it for this beautiful piece of {134}.\n\nSincerely,\n\nSarah Slater\nCustomer Support\nAbode Home and Furniture",
+      "zh": "親愛的 Moore 先生：\n\n感謝您向 Abode 訂購商品。\n\n很遺憾要通知您，我們目前沒辦法出貨您的訂單。這項商品的需求多到前所未有，我們現在沒有庫存。不過，供應商已經向我們保證，大約四個星期後就能交貨紅橡木櫃。請告訴我您想取消訂單，還是願意等到商品有貨。\n\n造成您的不便，請接受我的道歉。我可以向您保證，這件漂亮的家具值得等待。\n\n敬祝 安好\n\nSarah Slater\n顧客服務部\nAbode Home and Furniture"
+    },
+    "p6-135": {
+      "title": "Questions 135-138 refer to the following letter.",
+      "text": "Dear subscriber,\n\nI am writing to inform you that your subscription to Great Recipes magazine will shortly {135}. If you decide to renew your subscription within the next ten days, we will offer you a full 12-month subscription for the price of just 10 months. {136}, you will be provided with a complimentary copy of our popular Home and Garden magazine.\n\nIf you choose not to renew your subscription, you will receive your last issue of Great Recipes magazine on the 20th of this month. However, you {137} able to continue to view a large amount of our content online as subscribers can view premium content for an additional 12 months following the end of their subscription. {138}",
+      "zh": "親愛的訂戶：\n\n寫這封信是要通知您，您訂閱的《Great Recipes》雜誌很快就要到期了。如果您決定在接下來十天內續訂，我們會用只要 10 個月的價錢，給您完整 12 個月的訂閱。此外，我們還會送您一本很受歡迎的《Home and Garden》雜誌。\n\n如果您選擇不續訂，您會在這個月 20 日收到最後一期《Great Recipes》雜誌。不過，您還是可以繼續在網路上看我們大量的內容，因為訂戶在訂閱結束後還可以多看 12 個月的付費內容。因此，請務必把您的登入資料留在手邊。"
+    },
+    "p6-139": {
+      "title": "Questions 139-142 refer to the following memo.",
+      "text": "To: All Team Members\nFrom: The Awards Board\nSubject: Nominations\n\nThe awards board has been sent a number of e-mails {139} the details of the nominees for the Herald Award, which were announced at the end of last month. Several of these e-mails informed us that June Halton, the leading sales manager in the San Francisco area, was omitted from this list. After {140} the matter, we realized that June's name did not appear on the list of nominees due to an editing error. {141}\n\nThe Herald Award {142} at the Christmas party. We look forward to announcing the results next Friday.",
+      "zh": "收件人：全體同仁\n寄件人：獎項委員會\n主旨：提名\n\n獎項委員會收到了不少電子郵件，內容跟上個月底公布的 Herald 獎入圍名單有關。其中有幾封告訴我們，舊金山地區業績最好的業務經理 June Halton 沒有被列在名單上。調查這件事之後，我們發現 June 的名字是因為編輯上的錯誤才沒有出現在入圍名單上。我們已經用電子郵件發出更新過的名單。\n\nHerald 獎會在聖誕派對上頒發。我們期待在下星期五宣布結果。"
+    },
+    "p6-143": {
+      "title": "Questions 143-146 refer to the following article.",
+      "text": "The latest InnoNews indicates that some prominent {143} will be leaving the tech firm RedNote over the course of the next month. One notable figure is Sergey Gustav, RedNote's current chief operating officer, who has been working for RedNote for over seven years. Mr. Gustav will be accompanied by James Hewton, who is one of the founders. Last January, the firm {144} long-serving Chief Executive Officer Chuck Lewis with Mayot Sengupta, a former Keystone executive.\n\n{145}, as InnoNews highlights, the departure of these prominent names does not necessarily imply that RedNote is facing troubles. {146} Based on the closing price of RedNote's stock on the day the news was announced, investors are very confident that suitable replacements for these positions will be named.",
+      "zh": "最新一期的 InnoNews 指出，幾位重要的高階主管會在接下來一個月內陸續離開科技公司 RedNote。其中一位受矚目的人物是 RedNote 現任營運長 Sergey Gustav，他已經在 RedNote 工作超過七年。跟 Gustav 先生一起離開的還有創辦人之一 James Hewton。去年一月，這家公司把任職多年的執行長 Chuck Lewis 換成了曾在 Keystone 擔任主管的 Mayot Sengupta。\n\n不過，就像 InnoNews 強調的，這些重要人物離開，不一定代表 RedNote 遇到了麻煩。在變化快速的科技業，管理階層離職是很平常的事。從消息公布當天 RedNote 的收盤股價來看，投資人很有信心公司會找到適合的人接任這些職位。"
+    },
+    "p6-147": {
+      "title": "Questions 147-148 refer to the following Web page.",
+      "docs": [
+        {
+          "k": "網頁",
+          "text": "https://calgarylibrary.ca/borrowing-basics\n\n# Borrowing Basics\n\nThe Calgary Library makes it easy and convenient for you to borrow, renew, and return your items.\n\n# How many items can I borrow?\nYou can borrow up to 99 items.\n\n# How long can I keep library materials?\nYou can keep books for three weeks.\n\n# How do I renew my items?\nYou can renew your items:\nonline by signing into your account,\nat the checkout stations in the library,\nor by calling 403-262-2928.\n\n# How many times can I renew my items?\nMost items can be renewed up to three times."
+        }
+      ],
+      "zh": "https://calgarylibrary.ca/borrowing-basics\n\n借閱須知\n\nCalgary 圖書館讓您借書、續借和還書都簡單又方便。\n\n我可以借幾件？\n您最多可以借 99 件。\n\n圖書館的資料我可以借多久？\n書可以借三個星期。\n\n要怎麼續借？\n續借的方法有：\n上網登入您的帳號、\n到館內的借還書櫃檯、\n或是打 403-262-2928。\n\n我可以續借幾次？\n大部分的館藏最多可以續借三次。"
+    },
+    "p6-149": {
+      "title": "Questions 149-150 refer to the following notice.",
+      "docs": [
+        {
+          "k": "公告",
+          "text": "As winter approaches, we want to remind you of our policy regarding absences due to severe weather conditions. Now is a good time to prepare your car for safe travel in the winter weather. Our employees' safety is our greatest concern. We have rarely found it necessary to close our offices; however, we have done so when road conditions are too hazardous for travel. If you are unsure about whether to report to work, you may call our employee hotline at 778-623-0852. We will provide information concerning company hours in case of severe weather or any other emergency. Employees are expected to be at work when the office is officially open. If you are unable to be at work, you must notify your supervisor that you are taking personal leave."
+        }
+      ],
+      "zh": "冬天快到了，我們想提醒各位，因為天氣惡劣而缺勤的相關規定。現在正是把車子整理好、準備在冬天安全上路的好時機。員工的安全是我們最在意的事。我們很少需要關閉辦公室，不過路況太危險、不適合出門的時候，我們也這麼做過。如果不確定要不要來上班，可以打員工專線 778-623-0852。遇到惡劣天氣或其他緊急狀況時，我們會提供公司上班時間的資訊。辦公室正式開放的時候，員工就應該來上班。如果沒辦法來，一定要通知主管你要請事假。"
+    },
+    "p6-151": {
+      "title": "Questions 151-152 refer to the following e-mail.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: All Staff\nFrom: The Management Office\nDate: Dec. 20\nSubject: Holiday Luncheon\n\nWe would like to extend a personal invitation to each of you to attend our annual employee holiday luncheon. We will close the office at noon on the 23rd and meet in the conference room for a delicious meal provided by Yoon's House. We also invite you to join our traditional Santa gift campaign. Everyone who wishes to participate should bring an unwrapped toy to place under the Christmas tree. The toys will be distributed to local underprivileged children on Christmas Eve.\n\nIf you are unable to attend, please tell Nicole by Friday. We wish everyone a happy holiday season and look forward to the opportunity for us all to get together on the 23rd."
+        }
+      ],
+      "zh": "收件人：全體員工\n寄件人：管理處\n日期：12 月 20 日\n主旨：節日午餐會\n\n我們想邀請每一位同仁參加一年一度的員工節日午餐會。23 日中午辦公室會關閉，大家到會議室集合，享用 Yoon's House 提供的美味餐點。我們也邀請大家參加傳統的聖誕老人送禮活動。想參加的人請帶一個沒有包裝的玩具，放在聖誕樹下。這些玩具會在聖誕夜送給本地的弱勢兒童。\n\n如果沒辦法參加，請在星期五以前告訴 Nicole。祝大家佳節愉快，期待 23 日大家聚在一起。"
+    },
+    "p6-153": {
+      "title": "Questions 153-154 refer to the following text message chain.",
+      "docs": [
+        {
+          "k": "簡訊",
+          "text": "Eleanor Bridge [12:39 P.M.]\nAre you still in the building, Mark? You left the plans I gave you on your desk. I thought you needed them for your meeting with GHT Building Supplies.\n\nMark Jones [12:42 P.M.]\nOh, no. I forgot them. It's not a big deal though because GHT already has a copy. However, I had been hoping to share the new ideas I wrote down on the third page.\n\nEleanor Bridge [12:43 P.M.]\nI can fax that page to someone at GHT if you would like.\n\nMark Jones [12:44 P.M.]\nActually, it would be really useful if you could take a picture of the third page with your phone and then send it to me.\n\nEleanor Bridge [12:46 P.M.]\nSure, I can do that. I'll see you tomorrow."
+        }
+      ],
+      "zh": "Eleanor Bridge [下午 12:39]\nMark，你還在大樓裡嗎？我給你的計畫書你留在桌上了。我以為你跟 GHT Building Supplies 開會要用到。\n\nMark Jones [下午 12:42]\n糟糕，我忘了帶。不過沒什麼大不了，因為 GHT 已經有一份了。只是我本來想跟他們分享我寫在第三頁上的新點子。\n\nEleanor Bridge [下午 12:43]\n如果你要的話，我可以把那一頁傳真給 GHT 的人。\n\nMark Jones [下午 12:44]\n其實，如果妳能用手機把第三頁拍下來傳給我，會很有幫助。\n\nEleanor Bridge [下午 12:46]\n好，沒問題。明天見。"
+    },
+    "p6-155": {
+      "title": "Questions 155-157 refer to the following Web page.",
+      "docs": [
+        {
+          "k": "網頁",
+          "text": "https://www.delta.com\n\n# DELTA.COM\nUPDATED SPECIAL MEAL DESCRIPTIONS\n\nDelta offers special meals for customers with specific dietary needs.\n\nCustomers with special meal requirements can place an order for a special meal up to 24 hours prior to their departure by selecting \"Special Service Request\" on delta.com or by speaking with a Delta reservations agent.\n\nUpon arrival at the departure gate, customers should advise the gate agent they preordered a special meal and also confirm with a flight attendant once they are onboard.\n\nWhen requesting special meals, please note the following exceptions apply:\n\n• Please be sure to select a meal from Delta's special meal listing as Delta does not fulfill meals that are not part of the special meal menu options.\n\n• Special meals are not available on flights originating from Brooks, Sudbury, or Vernon. Special meal offerings may vary depending upon regional catering availabilities."
+        }
+      ],
+      "zh": "https://www.delta.com\n\nDELTA.COM\n最新特別餐說明\n\nDelta 為有特殊飲食需求的顧客提供特別餐。\n\n需要特別餐的顧客，最晚可以在起飛前 24 小時訂餐，方法是在 delta.com 上選「Special Service Request」，或是找 Delta 的訂位人員。\n\n到了登機門，顧客要告訴登機門的地勤人員自己有預訂特別餐，上飛機後也要再跟空服員確認一次。\n\n訂特別餐時，請注意下面的例外情形：\n\n• 請務必從 Delta 的特別餐清單裡選餐，因為不在特別餐菜單上的餐點，Delta 不提供。\n\n• 從 Brooks、Sudbury 或 Vernon 出發的班機不提供特別餐。特別餐的內容可能因為各地餐點供應的情況而不同。"
+    },
+    "p6-158": {
+      "title": "Questions 158-160 refer to the following article.",
+      "docs": [
+        {
+          "k": "報導",
+          "text": "# Tourism Industry Booming on Lanna Island\nBy Uno Ekiken\n\nAnnual visitor numbers to Lanna Island have set a record for the third consecutive year.\n\nDue to the increase in demand from overseas tourists, several major hotel chains have started building additional rooms and acquiring nearby properties to cope with demand. Mayor Prasong Nantham told reporters that the local economy was booming as a result of the record influx and that the island's three largest hotels had made huge profits this year.\n\nAnalysts have put forward a number of reasons for the recent surge in tourism. In the past, Lanna Island was criticized for its excessive prices compared to other popular destinations in Asia. However, the recent high economic growth in nearby countries has driven demand for vacations on the idyllic island.\n\nThe majority of visitors come from neighboring Thailand, with around 85,000 people per year visiting, and from China, with nearly 60,000 comings, although the location is popular with tourists from all over Asia. An employee at travel agency Lanna Luxury says it is employing extra staff members to deal with the huge number of calls from customers, hotels, and Chinese tour agencies. Company manager Jane Pannaporn says she believes the massive demand from tourists will continue until the cold season in November.\n\nUnfortunately, many of the island's smaller businesses are finding it difficult to hold on to their more experienced employees. The larger hotel and restaurant chains continue to expand and to offer more attractive salaries, particularly to those who speak both Thai and Mandarin Chinese.\n\nDr. Michael Dumbledore of the London School of Economics claims the circumstances resemble that of Singapore during the early 1990s and that the local government should be wary of completely relying on seasonal tourism to sustain the island's economy."
+        }
+      ],
+      "zh": "Lanna Island 觀光業蓬勃發展\nUno Ekiken 撰\n\nLanna Island 的年度遊客人數連續第三年創下紀錄。\n\n由於海外遊客的需求增加，好幾家大型連鎖飯店已經開始加蓋客房、收購附近的房地產，來應付需求。市長 Prasong Nantham 告訴記者，創紀錄的遊客湧入讓當地經濟非常熱絡，島上三家最大的飯店今年都賺了很多錢。\n\n對於最近觀光人數暴增，分析師提出了幾個原因。過去，Lanna Island 常被批評跟亞洲其他熱門景點比起來價格太高。不過，鄰近國家最近經濟高度成長，帶動了大家到這座景色如畫的小島度假的需求。\n\n遊客大多來自鄰近的泰國，每年大約有 85,000 人來訪，其次是中國，將近 60,000 人次，不過這裡也很受亞洲各地遊客歡迎。旅行社 Lanna Luxury 的一位員工說，公司正在多請人手，來應付顧客、飯店和中國旅行社打來的大量電話。公司經理 Jane Pannaporn 說，她認為遊客的龐大需求會一直持續到十一月的寒冷季節。\n\n可惜的是，島上很多小店家發現很難留住比較有經驗的員工。大型的連鎖飯店和餐廳持續擴張，開出更吸引人的薪水，尤其是給會說泰語和中文的人。\n\n倫敦政治經濟學院的 Michael Dumbledore 博士說，這個情況很像 1990 年代初期的新加坡，當地政府應該小心，不要完全依賴季節性的觀光來支撐島上的經濟。"
+    },
+    "p6-161": {
+      "title": "Questions 161-163 refer to the following e-mail.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: Steve Smith\nFrom: Matt Peck\nDate: December 10\nSubject: Reference Request\n\nDear Mr. Smith,\n\nMr. Johns, a former employee at your company, mentioned your name as a reference in his application for the post of sales representative at our company. You are kindly requested to supply the following information:\n\nHow long did Mr. Johns work at your organization?\nHow efficient are his oral and written communication skills?\nHow much were you satisfied with his behavior and his performance?\nWhat is his major limitation?\nWhy did he leave your company?\n\nYour information will enable us to make a correct decision about Mr. Johns. Any information provided will be kept secret. A prompt reply will be highly appreciated.\n\nSincerely,\n\nMatt Peck\nManager, Human Resource Department\n\nEnclosure:\nA stamped return envelope containing the company address"
+        }
+      ],
+      "zh": "收件人：Steve Smith\n寄件人：Matt Peck\n日期：12 月 10 日\n主旨：請提供推薦資料\n\nSmith 先生您好：\n\nJohns 先生以前是貴公司的員工，他來應徵我們公司的業務代表，在申請資料裡把您列為推薦人。想麻煩您提供下面的資料：\n\nJohns 先生在貴公司工作了多久？\n他的口語和書面溝通能力好不好？\n您對他的行為和表現滿意到什麼程度？\n他最大的缺點是什麼？\n他為什麼離開貴公司？\n\n您提供的資料能幫我們對 Johns 先生做出正確的決定。所有資料都會保密。如果能盡快回覆，我們會非常感謝。\n\nMatt Peck 敬上\n人力資源部經理\n\n附件：\n一個貼好郵票、寫有公司地址的回郵信封"
+    },
+    "p6-164": {
+      "title": "Questions 164-167 refer to the following memo.",
+      "docs": [
+        {
+          "k": "備忘錄",
+          "text": "# MEMO\n\nFrom: Jean Donaldson\nTo: All Team Leaders\nSubject: In-house Directory\nDate: November 16\n\nAs we come to the end of another successful year, we would like to update the current company directory to ensure that all listings for suppliers, customers, and employees are accurate. [1] Our in-house directory is a valuable resource; however, it currently contains a lot of out-of-date information. For example, it includes the contact details of people who no longer work for the company. It also doesn't contain the relevant information for clients we have worked with in the two years since the directory was last updated. Until recently, this was not a problem because we did not have many staffing changes. [2]\n\nWe are currently updating the company directory. [3] In addition to checking and amending the data, we are also changing the color scheme from black and white to full color. Please find the current draft attached to this memo. I would appreciate it if you could look at the directory to check that it does not contain any mistakes. Any feedback you have on the new format would also be appreciated. Please send your corrections and comments to Finn Lakeland in the Communications Department by November 30 so that we can discuss them at the end-of-year board meeting. The new directory will be completed in the last week of December. [4] We will commence distributing the updated directory in January of next year."
+        }
+      ],
+      "zh": "備忘錄\n\n寄件人：Jean Donaldson\n收件人：所有組長\n主旨：公司內部通訊錄\n日期：11 月 16 日\n\n又一個成功的年度快要結束了，我們想更新現在的公司通訊錄，確保供應商、客戶和員工的所有資料都是正確的。我們的內部通訊錄是很寶貴的資源，可是目前裡面有很多過時的資料。例如，裡面還留著已經離職的人的聯絡方式，也沒有收錄通訊錄上次更新之後這兩年合作過的客戶的資料。直到最近，這都不算是問題，因為我們的人事變動不多。但是，由於最近招募了很多新員工，這開始變成問題了。\n\n我們目前正在更新公司通訊錄。除了檢查和修改資料，我們也要把配色從黑白改成全彩。目前的草稿附在這份備忘錄後面。希望各位能看一下通訊錄，確認裡面沒有錯誤。對新版面有任何意見也歡迎提出。請在 11 月 30 日以前把更正和意見寄給公關部的 Finn Lakeland，這樣我們才能在年底的董事會上討論。新的通訊錄會在十二月的最後一週完成，明年一月開始發放。"
+    },
+    "p6-168": {
+      "title": "Questions 168-171 refer to the following e-mail.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: Dr. David Robinson\nFrom: Lucy Briggs\nDate: April 4\nSubject: Welcome!\nCc: Peter Schumer\n\nDear Dr. Robinson,\n\nI'm delighted to welcome you to the Goldstein Private Equity Group, and I'm sure you will enjoy working with our investments team. We are truly privileged to have an economist with your academic credentials and professional record join our company. [1]\n\nOur induction program consists of three weeks of training. We would like you to spend the final induction week working with the manager of our investments division, Peter Schumer. [2] Tomorrow, I will introduce you to the group's deputy manager, Ana Tevlova, who will provide you with the complete schedule.\n\nIn addition, we will be holding a special reception dinner for all our new employees on April 9 from 7:00 to 9:00 P.M. at the Hoover Conference Center. This will enable you to meet several of the senior members and to get to know the other new staff. [3] In the meantime, I will ask Ana to e-mail you the welcome pack and key information for the division. [4]\n\nOnce again, we look forward to seeing you tomorrow at 10:00 A.M. in the main reception area.\n\nBest regards,\n\nLucy Briggs\nVice President, Goldstein Private Equity Group"
+        }
+      ],
+      "zh": "收件人：David Robinson 博士\n寄件人：Lucy Briggs\n日期：4 月 4 日\n主旨：歡迎！\n副本：Peter Schumer\n\nRobinson 博士您好：\n\n很高興歡迎您加入 Goldstein Private Equity Group，相信您會喜歡跟我們的投資團隊一起工作。能有像您這樣學歷和專業資歷的經濟學家加入公司，我們真的很榮幸。\n\n我們的新進人員訓練一共三個星期。最後一週，我們想請您跟投資部門的經理 Peter Schumer 一起工作。明天我會把您介紹給集團的副理 Ana Tevlova，她會給您完整的行程表。\n\n另外，我們會在 4 月 9 日晚上 7:00 到 9:00，在 Hoover 會議中心為所有新進員工辦一場特別的歡迎晚宴。到時候您可以見到幾位資深成員，也可以認識其他新同事。在那之前，我會請 Ana 把新人資料包和部門的重要資料用電子郵件寄給您。如果您還有其他問題，請跟 Ana 或我聯絡。\n\n再說一次，期待明天上午 10:00 在主接待區見到您。\n\nLucy Briggs 敬上\nGoldstein Private Equity Group 副總裁"
+    },
+    "p6-172": {
+      "title": "Questions 172-175 refer to the following online chat discussion.",
+      "docs": [
+        {
+          "k": "線上對話",
+          "text": "Kyle Forrester [2:11 P.M.]\nI've got some really great news. Some people at Blockbuster Entertainment got in touch, and they would like us to do some work for them. Specifically, they would like us to produce the designs for the packaging for two products.\n\nJim Kent [2:13 P.M.]\nBlockbuster Entertainment? I thought it is based in Hong Kong?\n\nKyle Forrester [2:14 P.M.]\nIt is. However, it has a local office. It is one of the world's most rapidly growing game companies; therefore, I'm keen to make a good impression when we meet face to face next week.\n\nMimi Longdale [2:15 P.M.]\nDid they tell you what the packaging will be for? As we're meeting with them next week, it would be great to get to work on it. I'd really like to start coming up with some design concepts immediately.\n\nKyle Forrester [2:16 P.M.]\nI spoke to the marketing director, and he told me that the designs will be for new game consoles that the company is planning to launch at the end of the year. We should receive the samples next week. Once we have them, it would be great for the design team to get together for a brainstorming session in the main meeting room.\n\nJim Kent [2:18 P.M.]\nThe only problem is that the ongoing construction work next door makes it hard to concentrate in the room. It's really noisy in there.\n\nKyle Forrester [2:19 P.M.]\nI've heard that the facilities management team is addressing that problem. Panels will be placed inside the room to prevent the sound from next door from coming through. Apparently, it will be fully soundproof by the beginning of next month.\n\nMimi Longdale [2:20 P.M.]\nThat's great news! However, that's a few weeks away. Is there somewhere else we can meet to discuss the Blockbuster project?\n\nKyle Forrester [2:21 P.M.]\nLet's meet in the conference room. It isn't quite as big as the main meeting room, but it is nowhere near the construction area, so at least it will be quiet."
+        }
+      ],
+      "zh": "Kyle Forrester [下午 2:11]\n有個很棒的消息。Blockbuster Entertainment 的人跟我們聯絡了，想請我們幫他們做一些工作。具體來說，他們想請我們設計兩樣產品的包裝。\n\nJim Kent [下午 2:13]\nBlockbuster Entertainment？我以為它的總部在香港？\n\nKyle Forrester [下午 2:14]\n是在香港沒錯，不過它在本地有辦公室。它是全世界成長最快的遊戲公司之一，所以下週當面見他們的時候，我很想留個好印象。\n\nMimi Longdale [下午 2:15]\n他們有說包裝是要給什麼產品用的嗎？既然下週就要跟他們見面，最好能趕快開始做。我真的很想馬上開始想一些設計概念。\n\nKyle Forrester [下午 2:16]\n我跟行銷總監談過，他說設計是要給公司打算年底推出的新遊戲主機用的。我們下週應該會收到樣品。拿到之後，設計團隊最好在主會議室聚一聚，一起腦力激盪。\n\nJim Kent [下午 2:18]\n唯一的問題是隔壁一直在施工，在那間會議室很難專心。裡面真的很吵。\n\nKyle Forrester [下午 2:19]\n我聽說設施管理團隊正在處理這個問題。他們會在室內裝上隔板，擋住隔壁傳過來的聲音。聽說下個月初就會完全隔音了。\n\nMimi Longdale [下午 2:20]\n太好了！不過那還要好幾個星期。有沒有別的地方可以讓我們開會討論 Blockbuster 的案子？\n\nKyle Forrester [下午 2:21]\n我們在小會議室開吧。那裡沒有主會議室大，但是離施工的地方很遠，至少會很安靜。"
+    },
+    "p6-176": {
+      "title": "Questions 176-180 refer to the following itinerary and e-mail.",
+      "docs": [
+        {
+          "k": "行程表",
+          "text": "# Jim Houghton: Business Trip Itinerary\n\n# Day 1: July 9, Friday\n10:30 A.M. — Arrive in Chicago.\n12:30 P.M. — Have a lunch meeting with representatives from the Holbeck Manufacturing Company at the Fullerton Hotel. Ensure that samples of products are available during this meeting.\n\n# Day 2: July 10, Saturday\n06:30 A.M. — Depart for San Francisco.\n11:00 A.M. — Check into the Lupton Hotel and meet with Francis Defray.\n01:00 P.M. — Confirm the details of the presentation for the Chester meeting and practice.\n04:00 P.M. — Attend the Chester meeting on the 10th floor of the Round Mason Building.\n06:30 P.M. — Attend a dinner meeting with Randy Gan of Hippo Ltd.\n11:00 P.M. — Fly to New York for an on-site inspection.\n\n# Day 3: July 11, Sunday\n10:00 A.M. — Perform an on-site warehouse inspection with James Lace. The inspection will last appropriately two hours.\n12:00 P.M. — Have a lunch session with warehouse supervisors. Provide an overview of last year's results and next year's strategy.\n05:00 P.M. — Fly back to Toronto."
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: Jim Houghton\nFrom: Kelly Tomlinson\nDate: July 7\nSubject: July itinerary\n\nHi, Jim,\n\nThanks for providing me with the itinerary for your July visits. I have taken a look at everything, and there are a few things I would like to clarify.\n\nWhile you are visiting Chicago, do you have any plans to meet with Dean? I can't see anything on the schedule. Has this meeting been omitted from the itinerary?\n\nSecond, Francis Defray will be unable to attend the meeting due to personal issues. Tim Crook will join you instead. He doesn't have a great deal of experience in this area, so please lead the presentation.\n\nFinally, I can see that you plan to visit the New York warehouse. While you are there, I would appreciate it if you could touch base with Henry Townsend to get an update on the JY-POL initiative.\n\nThanks for agreeing to complete this important series of visits. I hope the trip is a great success. I look forward to reading your report next week.\n\nKelly Tomlinson\nVice President\nKey Insights, Ltd."
+        }
+      ],
+      "zh": "【行程表】\nJim Houghton：出差行程\n\n第一天：7 月 9 日星期五\n上午 10:30 — 抵達芝加哥。\n下午 12:30 — 在 Fullerton 飯店跟 Holbeck Manufacturing Company 的代表開午餐會議。確認這場會議上有產品樣品可以用。\n\n第二天：7 月 10 日星期六\n上午 06:30 — 出發前往舊金山。\n上午 11:00 — 入住 Lupton 飯店，跟 Francis Defray 碰面。\n下午 01:00 — 確認 Chester 會議簡報的細節並練習。\n下午 04:00 — 到 Round Mason 大樓 10 樓參加 Chester 會議。\n下午 06:30 — 跟 Hippo Ltd. 的 Randy Gan 開晚餐會議。\n晚上 11:00 — 飛往紐約做現場檢查。\n\n第三天：7 月 11 日星期日\n上午 10:00 — 跟 James Lace 一起做倉庫的現場檢查，大約兩個小時。\n中午 12:00 — 跟倉庫主管們午餐座談，說明去年的成果和明年的策略。\n下午 05:00 — 飛回多倫多。\n\n【電子郵件】\n收件人：Jim Houghton\n寄件人：Kelly Tomlinson\n日期：7 月 7 日\n主旨：七月行程\n\n嗨，Jim：\n\n謝謝你給我七月出差的行程。我全部看過了，有幾件事想確認一下。\n\n你去芝加哥的時候，有打算跟 Dean 見面嗎？行程表上我沒看到。是不是這場會面漏掉沒寫進去？\n\n第二，Francis Defray 因為私人因素沒辦法參加會議，改由 Tim Crook 跟你一起。他在這方面經驗不多，所以簡報請你來主導。\n\n最後，我看到你打算去紐約的倉庫。到了那裡，希望你能找 Henry Townsend 聯絡一下，了解 JY-POL 計畫的最新進度。\n\n謝謝你答應跑這一趟重要的行程，希望一切順利。期待下週看到你的報告。\n\nKelly Tomlinson\n副總裁\nKey Insights, Ltd."
+    },
+    "p6-181": {
+      "title": "Questions 181-185 refer to the following advertisement and coupon.",
+      "docs": [
+        {
+          "k": "廣告",
+          "text": "# NATURE'S GRACE HEALTH SUPPLEMENTS\nWe are delighted to announce that we recently launched a new supplement, Green Tea Power.\n\nMany people are unaware that green tea is a source of powerful antioxidants that can help maintain a healthy body. Recent studies have found that green tea can help protect the body against numerous diseases. However, to access the full power of green tea, you would be required to consume 5 liters of it a day. Not many people can drink that much tea!\n\nThis product offers all the nutrition and health benefits of 5 liters of green tea in one small tablet. You can take it after meals any time of the day.\n\nYou may find yourself tempted by expensive green tea supplements that cost over $10 each. Don't be taken in. Each Green Tea Power tablet costs just $1.50 with a box of 10 tablets retailing for $15.00 plus tax.\n\nThere is no simpler way to protect yourself against disease. Take Green Tea Power every day!\n\nThis product has not been studied by the Department of Health.\nWe do not claim that this product can cure diseases."
+        },
+        {
+          "k": "優惠券",
+          "text": "• This coupon can be exchanged for\n# Green Tea Power\n\nFive liters of green tea a day or one small pill?\nPrevent illnesses the easy way.\n\nTo help you decide, we're delighted to offer you a free sample of Green Tea Power. Simply write your name and mailing address on the back of this coupon and return it to us, and you'll receive five of our Green Tea Power tablets.\n\nSend in your coupon now!\nThere is no charge for postage in the United States.\nThe sample will be delivered within three weeks.\nThis offer is available until Feb. 28."
+        }
+      ],
+      "zh": "【廣告】\nNATURE'S GRACE 健康補充品\n我們很高興宣布，最近推出了新的補充品 Green Tea Power。\n\n很多人不知道，綠茶含有很強的抗氧化物質，能幫助維持身體健康。最近的研究發現，綠茶可以幫助身體抵抗很多疾病。可是，想完整得到綠茶的效果，一天要喝 5 公升才夠。沒幾個人喝得了那麼多茶！\n\n這個產品把 5 公升綠茶的營養和健康好處全部放進一顆小小的錠劑裡。一天當中任何時候，飯後都可以吃。\n\n您可能會被一顆要價超過 10 美元的昂貴綠茶補充品吸引。別上當了。Green Tea Power 一顆只要 1.50 美元，一盒 10 顆零售價 15.00 美元（未稅）。\n\n要保護自己不生病，沒有比這更簡單的方法了。每天吃 Green Tea Power 吧！\n\n本產品沒有經過衛生部研究。\n我們不宣稱本產品可以治療疾病。\n\n【優惠券】\n• 這張優惠券可以兌換\nGreen Tea Power\n\n一天喝五公升綠茶，還是吃一顆小藥丸？\n用簡單的方法預防疾病。\n\n為了幫您做決定，我們很樂意送您 Green Tea Power 的免費試用品。只要在這張優惠券背面寫上姓名和郵寄地址寄回給我們，就會收到五顆 Green Tea Power 錠劑。\n\n現在就把優惠券寄來！\n美國境內免郵資。\n試用品會在三週內送達。\n這項優惠到 2 月 28 日為止。"
+    },
+    "p6-186": {
+      "title": "Questions 186-190 refer to the following advertisement, review, and response.",
+      "docs": [
+        {
+          "k": "廣告",
+          "text": "This weekend, we are set for the grand opening of the new Bob's Bistro in Lenexa. Now you can see what you have been missing all these years and enjoy the same authentic Italian dishes that have made Bob's one of the most popular restaurants in Olathe.\n\nThe Lenexa branch will serve all the usual favorites, including the highly sought-after weekend brunch as well as weekday lunches and dinner specialties. Bob's hopes to be the destination for those who are planning special occasions with family and friends.\n\nBoth locations will offer a complimentary drink to the first 30 customers at each location to celebrate the grand opening this Saturday, March 20. Make sure you stop by to enjoy amazing food and a congenial atmosphere."
+        },
+        {
+          "k": "評論",
+          "text": "# Bob's Bistro ★★★☆☆\nReviewed by: Blaise Ortega\n\nHaving relocated to Lenexa from Olathe just last year, I was excited to hear that Bob's Bistro was opening here. I was excited by the prospect that I would no longer have to make road trips to my hometown if I wanted authentic Italian fare. I saw there were some new items on the brunch menu, so I organized a group of colleagues to visit Bob's on Saturday morning to try the new dishes. The new dishes, while close to Bob's usual standard, did leave some room for improvement. The Tuscan beef wraps tasted great but lacked the succulence you normally get at Bob's. The atmosphere, however, was really great, from the friendly waiting staff to the laid-back music. If the food can live up to Bob's reputation for excellence, I would like to make a return visit and give this place another star."
+        },
+        {
+          "k": "回覆",
+          "text": "Thanks for your visit, Mr. Ortega, and for leaving a review of our new Bob's Bistro in Lenexa. We are very sorry the food did not meet your expectations, but, as you may know, we are still rolling out the new menu. I hope you will give us another try soon. We are listening to our customers and taking their views into consideration. We will soon be making some changes that we think you will like.\n\nWe would like to see you again, so please come down with a group of friends and use coupon code HDF86 to get 15% off your entire bill.\n\nCheryl Freidline,\nSous Chef\nBob's Bistro"
+        }
+      ],
+      "zh": "【廣告】\n這個週末，我們準備好要讓 Lenexa 的新 Bob's Bistro 盛大開幕了。現在您可以看看這些年來錯過了什麼，享用一樣道地的義大利菜，就是這些菜讓 Bob's 成為 Olathe 最受歡迎的餐廳之一。\n\nLenexa 分店會供應所有大家平常愛點的餐點，包括很搶手的週末早午餐，還有平日午餐和晚餐招牌菜。Bob's 希望成為大家跟家人朋友慶祝特別日子時會想去的地方。\n\n為了慶祝這個星期六 3 月 20 日的盛大開幕，兩家店都會送每家店的前 30 位客人一杯免費飲料。一定要來享受美味的食物和愉快的氣氛。\n\n【評論】\nBob's Bistro ★★★☆☆\n評論人：Blaise Ortega\n\n我去年才從 Olathe 搬到 Lenexa，聽到 Bob's Bistro 要在這裡開店非常興奮。想到以後想吃道地義大利菜不用再開車回老家，我就很期待。我看到早午餐菜單上有一些新品項，所以找了一群同事星期六早上去 Bob's 試試新菜。新菜雖然接近 Bob's 平常的水準，還是有進步的空間。托斯卡尼牛肉捲很好吃，但少了平常在 Bob's 吃得到的多汁口感。不過氣氛真的很棒，不管是親切的服務生還是輕鬆的音樂。如果食物能配得上 Bob's 一向出色的名聲，我願意再來一次，再多給這家店一顆星。\n\n【回覆】\nOrtega 先生，謝謝您光臨，也謝謝您為我們 Lenexa 的新 Bob's Bistro 留下評論。很抱歉餐點沒有達到您的期待，不過您可能也知道，我們的新菜單還在陸續推出。希望您很快再給我們一次機會。我們有在聽客人的聲音，也把他們的意見納入考慮。我們很快會做一些調整，相信您會喜歡。\n\n我們很希望再見到您，請跟一群朋友一起來，使用優惠碼 HDF86，整張帳單可以打 85 折。\n\nCheryl Freidline\n副主廚\nBob's Bistro"
+    },
+    "p6-191": {
+      "title": "Questions 191-195 refer to the following article, chart, and e-mail.",
+      "docs": [
+        {
+          "k": "報導",
+          "text": "The Rio Loco Fairgrounds host the third annual For Kids Fundraiser on April 18 from 10 A.M. to 6 P.M. The event includes a carnival and races, such as the 250-yard fun run, which will be open to all children aged between 8 and 13.\n\nThe director of operations for the Council of Youth Sports (CYS), Levi Hurd, said, \"Participation in youth sports programs can be costly, and even more so for families that have multiple children as equipment and uniform costs mount.\" All the funds raised at the event will be used to support the CYS and less wealthy families in the community. Mr. Hurd added that these events will help to \"keep expenses low\" for needy families.\n\nThe event is free for all members of the community, who are invited to attend. However, the entrance fee for the race will be $10 per contestant, and donations are encouraged. There will also be live music and food stalls for people to enjoy."
+        },
+        {
+          "k": "圖表",
+          "text": "# Annual For Kids Fundraiser Results, Three-Year Review\n\nVenue: Blue Skies Park\nFunds Raised: $4,231\nNumber of Contestants: 190\nNumber of Volunteers: 35\nNumber of Attendees: 1,150\n\nVenue: Landry School\nFunds Raised: $4,680\nNumber of Contestants: 175\nNumber of Volunteers: 39\nNumber of Attendees: 992\n\nVenue: Rio Loco Fairground\nFunds Raised: $7,500\nNumber of Contestants: 201\nNumber of Volunteers: 62\nNumber of Attendees: 1,650"
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: CYS Volunteers\nFrom: Levi Hurd\nDate: May 22\nSubject: Successful fundraiser\n\nFollowing another successful fundraising event, I would like to personally thank you for your participation and inform you that we raised a record amount of money: nearly $7,500! All the families and kids had a great time. More importantly, as a result of the success of the event, we hope that the coming year will see a record number of children able to participate in it.\n\nI would like to extend a special thanks to Loraine Webb. For 3 consecutive years, she provided her valuable time and expertise and was instrumental in securing this year's venue, which allowed the event to be attended by more people.\n\nI would also like to say a special thanks to all of our volunteers, many of whom were involved last year. It would not have been possible to hold such a successful event without your community spirit.\n\nKind regards,\n\nLevi Hurd\nDirector of Operations, CYS"
+        }
+      ],
+      "zh": "【報導】\nRio Loco Fairgrounds 將在 4 月 18 日上午 10 點到下午 6 點舉辦第三屆年度 For Kids 募款活動。活動有嘉年華和賽跑，例如 250 碼的趣味跑，8 到 13 歲的孩子都可以參加。\n\n青少年體育協會（CYS）的營運主任 Levi Hurd 說：「參加青少年體育活動可能很花錢，家裡有好幾個小孩的更是如此，因為裝備和制服的費用會愈疊愈高。」活動募到的錢全部會用來支持 CYS 和社區裡比較不富裕的家庭。Hurd 先生還說，這些活動能幫有需要的家庭「把開銷壓低」。\n\n社區的所有居民都可以免費參加這場活動。不過賽跑的報名費是每位參賽者 10 美元，也歡迎大家捐款。現場還有現場音樂和小吃攤。\n\n【圖表】\n年度 For Kids 募款活動成果，三年回顧\n\n場地：Blue Skies Park／Landry School／Rio Loco Fairground\n募得金額：4,231 美元／4,680 美元／7,500 美元\n參賽人數：190／175／201\n志工人數：35／39／62\n到場人數：1,150／992／1,650\n\n【電子郵件】\n收件人：CYS 志工\n寄件人：Levi Hurd\n日期：5 月 22 日\n主旨：募款活動很成功\n\n又一次成功的募款活動結束了，我想親自謝謝各位的參與，也告訴大家我們募到了破紀錄的金額：將近 7,500 美元！所有的家庭和孩子都玩得很開心。更重要的是，因為活動很成功，我們希望明年能有破紀錄的人數的孩子可以參加體育活動。\n\n我要特別感謝 Loraine Webb。連續三年，她付出寶貴的時間和專業，今年的場地能夠談下來她功不可沒，也因此有更多人能來參加。\n\n我也要特別謝謝所有的志工，其中很多人去年也有參與。沒有各位的社區精神，就不可能辦出這麼成功的活動。\n\nLevi Hurd 敬上\nCYS 營運主任"
+    },
+    "p6-196": {
+      "title": "Questions 196-200 refer to the following product advertisement, form, and e-mail.",
+      "docs": [
+        {
+          "k": "廣告",
+          "text": "Harati Theater is launching its new season with\n# Terovian Landscape\nA drama by the renowned writer Kimtihi Harroto\n\nOpening Performance Dates and Times:\n#1. Friday, July 1, 7:30 P.M.\n#2. Saturday, July 2, 2:30 P.M.\n#3. Sunday, July 3, 7:30 P.M.\n#4. Tuesday, July 5, 1:00 P.M.\n\nA preview show (#0) will take place on Wednesday, June 29, at 7:30 P.M.\n• Seating is exclusively limited to members of the theater and members of the local media.\n• To attend the show, a membership card or media pass is required.\n\nTicket Prices:*\n\nAdults: $25\nStudents: $20\nChildren (12 and under): $15\nGroups (5 persons or more): $18\n\n* All Harati Theater members are entitled to a 20% discount on ticket prices.\n\nVisit www.haratitheater.com for a ticket order form."
+        },
+        {
+          "k": "表單",
+          "text": "www.haratitheater.com/form\n\n# Harati Theater\n# Terovian Landscape\n\nTicket Order Form\n\nName: Mimi Rogers\nMembership account number: HT9iP098\nPerformance number: #0\nPrice: $100\nNumber of tickets: 4\nAddress: 56 The Rocks, Sydney SF461 6SY\nE-mail: mrogers@hbuzz.com"
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: <mrogers@hbuzz.com>\nFrom: <ticketsales@haratitheater.com>\nDate: May 15\nSubject: Ticket Request\n\nDear Ms. Rogers,\n\nWe received your order form for tickets for the premiere showing of Terovian Landscape. Unfortunately, we have already sold all the tickets that were available for this date.\n\nIf you would like to purchase tickets for an alternative date, please contact me at 989-9085-4327 as quickly as possible because tickets are selling fast.\n\nI also want to tell you that your membership at the Harati Theater has expired. Please renew your membership on our website at your earliest convenience.\n\nBest regards,\n\nJulie Canon,\nDirector, Harati Theater\n\n*Any contribution you can make, be it large or small, is always welcome."
+        }
+      ],
+      "zh": "【廣告】\nHarati 劇院新一季的開季作品\nTerovian Landscape\n知名作家 Kimtihi Harroto 的戲劇\n\n開幕演出的日期和時間：\n#1 7 月 1 日星期五，晚上 7:30\n#2 7 月 2 日星期六，下午 2:30\n#3 7 月 3 日星期日，晚上 7:30\n#4 7 月 5 日星期二，下午 1:00\n\n試演場（#0）在 6 月 29 日星期三晚上 7:30。\n• 座位只開放給劇院會員和當地媒體。\n• 入場需要出示會員卡或媒體證。\n\n票價*：\n成人 25 美元／學生 20 美元／兒童（12 歲以下）15 美元／團體（5 人以上）18 美元\n\n* Harati 劇院的會員票價都可以打八折。\n\n訂票單請上 www.haratitheater.com。\n\n【表單】\nwww.haratitheater.com/form\n\nHarati 劇院\nTerovian Landscape\n\n訂票單\n\n姓名：Mimi Rogers\n會員帳號：HT9iP098\n場次編號：#0\n金額：100 美元\n張數：4\n地址：56 The Rocks, Sydney SF461 6SY\n電子郵件：mrogers@hbuzz.com\n\n【電子郵件】\n收件人：mrogers@hbuzz.com\n寄件人：ticketsales@haratitheater.com\n日期：5 月 15 日\n主旨：訂票申請\n\nRogers 小姐您好：\n\n我們收到您訂《Terovian Landscape》首場演出的訂票單了。很可惜，這一天能賣的票已經全部賣完。\n\n如果您想改買其他日期的票，請盡快打 989-9085-4327 跟我聯絡，因為票賣得很快。\n\n另外也要告訴您，您在 Harati 劇院的會員資格已經到期，方便的時候請盡早上我們的網站續會。\n\nJulie Canon 敬上\nHarati 劇院總監\n\n* 不論金額大小，我們都歡迎您的捐款。"
     }
   }
 }
