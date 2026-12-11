@@ -482,7 +482,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .explain .ep{display:inline-block;margin-bottom:6px;padding:.1em .55em;border-radius:4px;background:var(--ai-wash)}   /* 第一行「考點：……」，一般字色、不加粗，淡底色 */
 /* 單字例句的考點說明（public/points.json，2026-12-11 使用者要的）：中→英答完才出現在選項下面。
    一個框：標題「考點」＋解題技巧（句子拆解、為什麼選這個、同類句型，使用者看過預覽說不要） */
-.explain.wpt{margin-top:14px;padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card)}
+.explain.wpt{margin-top:2px;padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card)}   /* 跟選項之間的距離和選項彼此一樣 10px（.stage 的 gap 8px＋這裡 2px；使用者 2026-12-11 指定） */
 .wpt .wph{display:flex;align-items:center;gap:.5em;margin-bottom:8px;font-weight:600}
 .wpt .wph .wtag{font-size:.78rem;font-weight:600;padding:.1em .55em;border-radius:4px;background:var(--ai-wash);color:var(--ai)}
 .wpt .wtip{padding:7px 10px;border-radius:6px;background:var(--gold-wash);color:var(--ink)}
@@ -1793,6 +1793,7 @@ header{display:flex;flex-direction:column;gap:14px}
   function drawMix(){ var m = peekMix(); mixBag.pop(); return m; }
   // deco＝這一題作答後右邊放的是什麼："s" 印章、1／2／3 哪一張臉、0 照舊 ✓／✗；往回看時要跟當時一樣（使用者 2026-12-10 問的）
   function snap(){ return {current:state.current, choices:state.choices, picked:state.picked, revealed:state.revealed, qm:state.qm,
+    xi:state.current && state.current.xi || 0,   // 這一題當時是三句例句的哪一句：xi 記在字卡物件上，同一個字再抽到、重新整理都會變，所以另外記（使用者 2026-12-11：回溯要回到一樣的例句）
     deco:!state.revealed ? 0 : stampCard === state.current ? "s" : faceCard === state.current ? faceKind : 0}; }
   function pushPast(){
     var sn = snap();
@@ -1806,6 +1807,7 @@ header{display:flex;flex-direction:column;gap:14px}
       localStorage.setItem(HKEY, JSON.stringify({mode:state.mode, items:past.map(function(sn){
         var it = {c:sn.current.cloze ? "q:" + sn.current.id : sn.current.w, ch:sn.choices.map(function(x){ return x.w; }), p:sn.picked};
         if(sn.qm) it.m = sn.qm;                            // 混合：這一題當時是哪一種
+        if(sn.xi) it.x = sn.xi;                            // 例句是第幾句
         if(sn.deco) it.d = sn.deco;
         return it;
       })}));
@@ -1823,13 +1825,14 @@ header{display:flex;flex-direction:column;gap:14px}
         var ch = cur.cloze ? cur.opts.map(function(t){ return {w:t}; })
           : (it.ch || []).map(function(w){ return BY_WORD[w]; });
         if(!ch.length || ch.some(function(x){ return !x; })) return null;
-        return {current:cur, choices:ch, picked:it.p || null, revealed:true, qm:MIX_MODES.indexOf(it.m) !== -1 ? it.m : null, deco:it.d === "s" || it.d === 1 || it.d === 2 || it.d === 3 || it.d === 4 || it.d === 5 ? it.d : 0};
+        return {current:cur, choices:ch, picked:it.p || null, revealed:true, qm:MIX_MODES.indexOf(it.m) !== -1 ? it.m : null, xi:it.x === 1 || it.x === 2 ? it.x : 0, deco:it.d === "s" || it.d === 1 || it.d === 2 || it.d === 3 || it.d === 4 || it.d === 5 ? it.d : 0};
       }).filter(Boolean).slice(-HIST_MAX);
     }catch(e){ past = []; }
   }
   function applySnap(sn){
     state.current = sn.current; state.choices = sn.choices; state.picked = sn.picked; state.revealed = sn.revealed;
     state.qm = sn.qm || null;
+    if(!sn.current.cloze){ sn.current.xi = sn.xi || 0; sn.current.xiLate = false; }   // 回到當時那一句例句
     stampCard = sn.deco === "s" ? sn.current : stampCard === sn.current ? null : stampCard;
     if(sn.deco && sn.deco !== "s"){ faceCard = sn.current; faceKind = sn.deco; } else if(faceCard === sn.current) faceCard = null;
     state.showZh = histPos !== -1 && !sn.current.cloze;   // 往回看答過的單字：例句的中文翻譯直接打開（使用者 2026-12-10 指定）；回到目前這一題照舊收起來
@@ -3691,7 +3694,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardex.hidden = !state.examples || qm === "listen" || !cx.ex || !exOk;   // 聽音不放例句（例句裡有答案）
     layoutExz();
 
-    renderPoint(state.revealed && zhMode && cx.ex && POINTS[cx.ex]);   // 考點說明：中→英答完才放在選項下面（例句挖空就是填空題）
+    renderPoint(state.revealed && zhMode && state.picked && state.picked !== c.w && cx.ex && POINTS[cx.ex]);   // 考點說明：中→英答錯才放在選項下面（例句挖空就是填空題；使用者 2026-12-11 指定答錯才出現，答對、按愛心看答案都不出現）
     el.answer.innerHTML = "";
     if(state.reviewing && !state.weak){
       var n = document.createElement("div"); n.className = "note";
