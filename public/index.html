@@ -482,7 +482,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .explain .ep{display:inline-block;margin-bottom:6px;padding:.1em .55em;border-radius:4px;background:var(--ai-wash)}   /* 第一行「考點：……」，一般字色、不加粗，淡底色 */
 /* 單字例句的考點說明（public/points.json，2026-12-11 使用者要的）：中→英答完才出現在選項下面。
    一個框：標題「考點」＋解題技巧（句子拆解、為什麼選這個、同類句型，使用者看過預覽說不要） */
-.explain.wpt{margin-top:14px;padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card)}
+.explain.wpt{margin-top:2px;padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card)}   /* 跟選項之間的距離和選項彼此一樣 10px（.stage 的 gap 8px＋這裡 2px；使用者 2026-12-11 指定） */
 .wpt .wph{display:flex;align-items:center;gap:.5em;margin-bottom:8px;font-weight:600}
 .wpt .wph .wtag{font-size:.78rem;font-weight:600;padding:.1em .55em;border-radius:4px;background:var(--ai-wash);color:var(--ai)}
 .wpt .wtip{padding:7px 10px;border-radius:6px;background:var(--gold-wash);color:var(--ink)}
