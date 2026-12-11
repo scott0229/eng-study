@@ -522,8 +522,11 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .fill{font-weight:700;color:var(--ink);border-bottom:2px solid #A9BDE6;padding:0 .1em}
 @media (prefers-color-scheme:dark){.cq.p7 .mk.cur{color:#FFA04A;border-color:#FF9A33}.cq.p7 .fill{color:#fff;border-bottom-color:#4F6AA3}}
 .cq.p7 .rq{font-family:var(--f-word);font-size:1.08rem;line-height:1.5;margin-top:.75em;padding-top:.75em;border-top:1px solid var(--rule-strong);color:var(--ink)}
-.cq.p7 .rqn{display:inline-block;font-family:var(--f-ui);font-size:.78rem;font-weight:700;color:#E06A00;border:2px solid #F07C12;border-radius:4px;padding:0 .55em;margin-right:.45em;vertical-align:.12em;line-height:1.35}
-@media (prefers-color-scheme:dark){.cq.p7 .rqn{color:#FFA04A;border-color:#FF9A33}}
+.cq.p7 .rqns{display:flex;flex-wrap:wrap;gap:.4em;margin-bottom:.45em}
+.cq.p7 .rqn{font-family:var(--f-ui);font-size:.8rem;font-weight:700;min-width:1.9rem;line-height:1.35;padding:.04rem .3rem;text-align:center;color:var(--ink-faint);background:none;border:1px solid var(--rule-strong);border-radius:4px;cursor:pointer;margin:0}
+.cq.p7 .rqn.cur{color:#E06A00;border:2px solid #F07C12;cursor:default}
+@media (prefers-color-scheme:dark){.cq.p7 .rqn.cur{color:#FFA04A;border-color:#FF9A33}}
+.cq.p6 .blank.go,.cq.p6 .fill.go{cursor:pointer}
 .cq.p7 .rqs{margin-top:.3em;font-style:italic}
 .card.is-cloze{min-height:240px}                 /* 克漏字只有一句題目，卡片矮一點 */
 .card.is-cloze .card-main{min-height:0}
@@ -1918,8 +1921,22 @@ header{display:flex;flex-direction:column;gap:14px}
     histSkip = true;                     // 接下來的 nextCard 不要把舊題目存進新的紀錄
     saveHist();
   }
+  /* P6、P7（題目有文章 ps）：< > 換的是大題（整篇文章），小題用點題號切（使用者 2026-12-11 指定）。
+     往回：在紀錄裡往前找到第一筆不同文章的；往後：紀錄裡往後找不同文章的，沒有就回到目前這一題，再沒有就把牌堆裡同一篇剩下的小題拿掉、出下一篇 */
+  function snapPs(sn){ return sn && sn.current && sn.current.ps || null; }
   function goBack(){
     if(!past.length || histPos === 0) return;
+    var cps = state.current && state.current.ps;
+    if(cps){
+      var bi = (histPos === -1 ? past.length : histPos) - 1;
+      while(bi >= 0 && snapPs(past[bi]) === cps) bi--;
+      if(bi < 0) return;
+      clearTimeout(quizTimer);
+      if(histPos === -1) liveSnap = snap();
+      histPos = bi;
+      applySnap(past[bi]);
+      return;
+    }
     clearTimeout(quizTimer);             // 答對後的自動換題先停住
     if(histPos === -1){ liveSnap = snap(); histPos = past.length - 1; }
     else histPos--;
@@ -1931,6 +1948,20 @@ header{display:flex;flex-direction:column;gap:14px}
     if(qMode() === "card" && state.current && !state.current.cloze) speak(state.current.w);
   }
   function goNext(){
+    var cps = state.current && state.current.ps;
+    if(cps){
+      if(histPos !== -1){
+        var ni = histPos + 1;
+        while(ni < past.length && snapPs(past[ni]) === cps) ni++;
+        if(ni < past.length){ histPos = ni; applySnap(past[ni]); return; }
+        histPos = -1; var lv = liveSnap; liveSnap = null; applySnap(lv);
+        if(snapPs(lv) !== cps) return;             // 回到目前這一題，是另一篇：停在這裡
+      }
+      clearTimeout(quizTimer);
+      state.queue = state.queue.filter(function(q){ return q.ps !== cps; });   // 這一篇剩下的小題這一輪不出了
+      nextCard();
+      return;
+    }
     if(histPos !== -1){
       if(histPos < past.length - 1){ histPos++; applySnap(past[histPos]); }
       else{ histPos = -1; var l = liveSnap; liveSnap = null; applySnap(l); }
@@ -2249,9 +2280,11 @@ header{display:flex;flex-direction:column;gap:14px}
      答錯或按愛心不扣已經拿到的分數，但連對中斷、倍數回到 ×1。一題最少 1 分（一顆星、簡單、連對前 5 題），最多 50 分（五顆星、困難、連對 21 題起）。
      只有單字卡算分 */
   function scoreFor(n, hard, stars){ return (stars || 1) * (hard ? 2 : 1) * Math.min(5, 1 + Math.floor((n - 1) / 5)); }
+  var subDone = {};                      // 這次開著網頁作答過的題目：P6 文章裡只有答過的空格才填上答案（可以跳著做，沒答過的不能先露出答案）
   function record(ok){
     if(state.current.cloze){                    // 克漏字：記在題號底下，只存本機
       var cm = state.clozeMarks[state.current.id] || {r:0,w:0};
+      subDone[state.current.id] = 1;
       var wasInQ = inReview(cm);
       if(ok) cm.r = (cm.r || 0) + 1;
       else   cm.w = (cm.w || 0) + 1;
@@ -3846,8 +3879,9 @@ header{display:flex;flex-direction:column;gap:14px}
       if(n === c.n){
         if(state.revealed){ b.className = "fill"; b.textContent = c.w; }
         else{ b.className = "blank cur"; b.textContent = lab(n); }
-      }else if(q && n < c.n){ b.className = "fill done"; b.textContent = q.w; }
+      }else if(q && subDone[q.id]){ b.className = "fill done"; b.textContent = q.w; }
       else{ b.className = "blank"; b.textContent = lab(n); }
+      if(q && q !== c){ b.classList.add("go"); b.setAttribute("role", "button"); b.title = "切到第 " + lab(n) + " 小題"; b.addEventListener("click", function(e){ e.stopPropagation(); switchSub(q); }); }
       body.appendChild(b);
     });
     box.appendChild(body);
@@ -3898,8 +3932,14 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     el.cq.appendChild(wrap);
     var q = document.createElement("div"); q.className = "rq";
-    var no = document.createElement("span"); no.className = "rqn"; no.textContent = (set.indexOf(c) + 1) + "／" + set.length;
-    q.appendChild(no);
+    var nos = document.createElement("div"); nos.className = "rqns";   // 這一大題的小題編號一排：橘框＝現在這一題，點別的數字切過去
+    set.forEach(function(x, i){
+      var no = document.createElement("button"); no.type = "button"; no.className = x === c ? "rqn cur" : "rqn"; no.textContent = i + 1;
+      if(x !== c){ no.title = "切到第 " + (i + 1) + " 小題"; no.addEventListener("click", function(e){ e.stopPropagation(); switchSub(x); }); }
+      else no.setAttribute("aria-current", "true");
+      nos.appendChild(no);
+    });
+    q.appendChild(nos);
     c.q.split("\n").forEach(function(l, i){
       var s = document.createElement(i ? "div" : "span"); if(i) s.className = "rqs"; s.textContent = l; q.appendChild(s);
     });
@@ -4207,6 +4247,25 @@ header{display:flex;flex-direction:column;gap:14px}
   }
 
   // 直接跳到某一題克漏字（從加強複習清單點進來）
+  /* 點題號切到同一篇的另一個小題（P6 點文章裡的空格編號、P7 點題目上面那排數字）。
+     正在作答的那一題還沒答就放回牌堆最前面，之後還會出；文章捲到哪裡保持不動 */
+  function switchSub(q){
+    var cur = state.current;
+    if(!q || q === cur) return;
+    clearTimeout(quizTimer);
+    if(histPos !== -1){ histPos = -1; liveSnap = null; }
+    else if(cur){
+      if(state.revealed) pushPast();
+      else if(state.queue.indexOf(cur) === -1) state.queue.unshift(cur);
+    }
+    state.queue = state.queue.filter(function(x){ return x !== q; });
+    var rd = el.cq.querySelector(".rd"), top = rd ? rd.scrollTop : 0;
+    state.current = q; state.revealed = false; state.picked = null; state.showZh = false; kbIdx = -1;
+    state.choices = q.opts.map(function(t){ return {w:t}; });
+    rtStart();
+    render();
+    rd = el.cq.querySelector(".rd"); if(rd) rd.scrollTop = top;
+  }
   function jumpToCloze(q){
     if(histPos !== -1){ histPos = -1; liveSnap = null; }   // 正在看舊題目時，直接跳出來
     else if(state.current) pushPast();
