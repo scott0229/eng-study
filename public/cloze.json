@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。",
   "items": [
     {
       "id": "s001",
@@ -6885,6 +6885,1198 @@
       "a": 2,
       "point": "推論——從公司名稱和產品判斷",
       "why": "題目問：Higgins 先生的演講可能在講什麼？他在 Greene & Sons 物流公司（Logistics）上班，信裡說很多人對他的「即時貨物追蹤應用程式」（live cargo tracking application）感興趣，所以演講跟運輸、物流有關，選 C。cargo＝貨物。"
+    },
+    {
+      "id": "p3131",
+      "no": "3-31",
+      "part": "p6",
+      "ps": "p3-131",
+      "n": 131,
+      "q": "The performance of Oliver was the first stage ------- at the venue after it closed for refurbishment six months ago.",
+      "opts": [
+        "to produce",
+        "production",
+        "productively",
+        "productive"
+      ],
+      "a": 1,
+      "point": "詞性——複合名詞 stage production",
+      "why": "空格前面是 the first stage，後面是介系詞 at，這裡要一個名詞跟 stage 組成複合名詞 stage production（舞台作品、舞台劇），選 production。to produce 是不定詞，productively 是副詞，productive 是形容詞，都不能放在這裡當名詞。"
+    },
+    {
+      "id": "p3132",
+      "no": "3-32",
+      "part": "p6",
+      "ps": "p3-131",
+      "n": 132,
+      "q": "The renovation included the installation of a high-tech lighting system ------- new seating to update the theater's appearance and to enhance audience comfort.",
+      "opts": [
+        "so that",
+        "together",
+        "as well as",
+        "such as"
+      ],
+      "a": 2,
+      "point": "連接語——as well as（還有、以及）",
+      "why": "空格前面是 a high-tech lighting system（燈光系統），後面是 new seating（新座椅），兩個都是整修的項目，要用「以及」連起來，選 as well as。so that 是連接詞，後面要接完整句子；together 要寫成 together with 才能接名詞；such as 是「例如」，但新座椅不是燈光系統的例子。"
+    },
+    {
+      "id": "p3133",
+      "no": "3-33",
+      "part": "p6",
+      "ps": "p3-131",
+      "n": 133,
+      "q": "The first guests at the theater applauded for the appearance and feel of the newly ------- venue.",
+      "opts": [
+        "refurbished",
+        "established",
+        "relocated",
+        "named"
+      ],
+      "a": 0,
+      "point": "單字——refurbished（整修過的）",
+      "why": "整篇都在講劇院關閉整修（refurbishment、renovation）後重新開幕，所以是「剛整修好的場地」，選 refurbished。established 是新成立的，但這是有名的老劇院；relocated 是搬遷，named 是命名，文章都沒提到。"
+    },
+    {
+      "id": "p3134",
+      "no": "3-34",
+      "part": "p6",
+      "ps": "p3-131",
+      "n": 134,
+      "q": "（選一個句子放進空格）The first guests at the theater applauded for the appearance and feel of the newly refurbished venue. -------",
+      "opts": [
+        "Tickets for Oliver will be on sale starting next week.",
+        "The actors also liked the theater's changes.",
+        "The majority of people revealed that they preferred the old layout.",
+        "The theater will be fully opened at the end of next month."
+      ],
+      "a": 1,
+      "point": "句子插入——前一句講觀眾的反應，接著講演員的反應",
+      "why": "前一句說第一批觀眾稱讚整修後的場地，接「演員們『也』喜歡劇院的改變」最順，also 就是接著前面觀眾的好評，選 B。A 說票下週才開賣，但下一段說票大多賣完了；C 說多數人比較喜歡舊的樣子，跟前一句的稱讚相反；D 說下個月底才全面開放，但劇院上週已經重新開幕。"
+    },
+    {
+      "id": "p3135",
+      "no": "3-35",
+      "part": "p6",
+      "ps": "p3-135",
+      "n": 135,
+      "q": "This manual contains ------- that will help you install your Bransla device.",
+      "opts": [
+        "guidelines",
+        "entertainment",
+        "accommodation",
+        "solutions"
+      ],
+      "a": 0,
+      "point": "單字——guidelines（指南、說明）",
+      "why": "手冊（manual）裡面有的、能幫你安裝裝置的東西，是「指南、說明」，選 guidelines；下一句的 these instructions 指的就是它。entertainment 是娛樂，accommodation 是住宿，solutions 是解決辦法，都不是安裝手冊的內容。"
+    },
+    {
+      "id": "p3136",
+      "no": "3-36",
+      "part": "p6",
+      "ps": "p3-135",
+      "n": 136,
+      "q": "Please seek the services of a ------- electrician.",
+      "opts": [
+        "qualify",
+        "qualification",
+        "qualified",
+        "qualifying"
+      ],
+      "a": 2,
+      "point": "詞性——名詞前面用形容詞 qualified",
+      "why": "空格在冠詞 a 和名詞 electrician 中間，要放形容詞。qualified 是「有資格的、合格的」，a qualified electrician 是合格的電工，選 C。qualify 是動詞，qualification 是名詞；qualifying 是「資格賽的、取得資格的」，不是用來形容有執照的人。"
+    },
+    {
+      "id": "p3137",
+      "no": "3-37",
+      "part": "p6",
+      "ps": "p3-135",
+      "n": 137,
+      "q": "------- the installation instructions are not properly followed, the Bransla system may not work as intended.",
+      "opts": [
+        "Although",
+        "When",
+        "However",
+        "Upon"
+      ],
+      "a": 1,
+      "point": "連接詞——When（在……的情況下）",
+      "why": "空格後面是完整句子，逗點後面又是另一個完整句子，要用連接詞。意思是「沒有照說明安裝『的時候』，系統可能無法正常運作」，選 When。Although 是「雖然」，前後沒有相反的意思；However 是副詞，不能連接兩個句子；Upon 是介系詞，後面只能接名詞。"
+    },
+    {
+      "id": "p3138",
+      "no": "3-38",
+      "part": "p6",
+      "ps": "p3-135",
+      "n": 138,
+      "q": "（選一個句子放進空格）Furthermore, improper installation may void the warranty. -------",
+      "opts": [
+        "You can extend your warranty by visiting your local store.",
+        "Please read the safety manual in full before installing the system.",
+        "You will be charged $800 for a checkup.",
+        "It is imperative that the installation procedures be correctly followed."
+      ],
+      "a": 3,
+      "point": "句子插入——最後一句再強調一次重點",
+      "why": "這一段在講沒照說明安裝的後果：系統可能不正常、保固可能失效。最後一句接「務必正確遵守安裝步驟」當結論最合理，選 D。A 延長保固、C 檢查費 800 元，文章都沒提到；B 的安全手冊（safety manual）是另一本，前面也沒出現過。"
+    },
+    {
+      "id": "p3139",
+      "no": "3-39",
+      "part": "p6",
+      "ps": "p3-139",
+      "n": 139,
+      "q": "Please accept this letter of acknowledgment to confirm we ------- the Samsway 87HY scanner you recently returned to us.",
+      "opts": [
+        "will receive",
+        "are receiving",
+        "have received",
+        "have been received"
+      ],
+      "a": 2,
+      "point": "時態和語態——現在完成式主動 have received",
+      "why": "客人「最近退回」掃描器，這封信是確認公司「已經收到」，要用現在完成式；後面有受詞 the Samsway 87HY scanner，所以是主動，選 have received。will receive 是還沒收到，are receiving 是正在收；have been received 是被動，後面不能再接受詞。"
+    },
+    {
+      "id": "p3140",
+      "no": "3-40",
+      "part": "p6",
+      "ps": "p3-139",
+      "n": 140,
+      "q": "We have shipped a replacement scanner to you, and it is ------- to reach its destination within two working days.",
+      "opts": [
+        "involved",
+        "expected",
+        "distributed",
+        "exhibited"
+      ],
+      "a": 1,
+      "point": "固定用法——be expected to V（預計會……）",
+      "why": "be expected to V 是「預計會……」，意思是替換的掃描器預計兩個工作天內送到，選 expected。involved 是牽涉其中，distributed 是被分送，exhibited 是被展示，放在 be ___ to reach 這裡意思都不通。"
+    },
+    {
+      "id": "p3141",
+      "no": "3-41",
+      "part": "p6",
+      "ps": "p3-139",
+      "n": 141,
+      "q": "-------, we would like to offer you a voucher for 15% off any items you purchase from us in the future.",
+      "opts": [
+        "Therefore",
+        "As a result",
+        "Nevertheless",
+        "In addition"
+      ],
+      "a": 3,
+      "point": "連接副詞——In addition（此外）",
+      "why": "前一段說已經寄出替換品，這一段說「另外」還要送一張 85 折優惠券，是再加一項補償，選 In addition。Therefore 和 As a result 都是「因此」，但送優惠券不是寄替換品的結果；Nevertheless 是「然而」，前後沒有轉折。"
+    },
+    {
+      "id": "p3142",
+      "no": "3-42",
+      "part": "p6",
+      "ps": "p3-139",
+      "n": 142,
+      "q": "（選一個句子放進空格）Thank you for your understanding. -------",
+      "opts": [
+        "It is unfortunate that the item was damaged when it arrived.",
+        "Please send me your phone number so that I can call you.",
+        "You can use the coupon only during the next 90 days.",
+        "We welcome the opportunity to serve you again in the future."
+      ],
+      "a": 3,
+      "point": "句子插入——信的最後一句是客套的結尾",
+      "why": "空格是整封信的最後一句，前面是「謝謝您的諒解」，接「期待以後有機會再為您服務」當結尾最自然，選 D。A 的道歉在第一段已經說過，放在最後很突兀；B 要電話號碼、C 優惠券只能用 90 天，信裡都沒有提到。"
+    },
+    {
+      "id": "p3143",
+      "no": "3-43",
+      "part": "p6",
+      "ps": "p3-143",
+      "n": 143,
+      "q": "Recently, there ------- a lot of trash left on the grass in Worden Park.",
+      "opts": [
+        "will be",
+        "were",
+        "are",
+        "has been"
+      ],
+      "a": 3,
+      "point": "時態和單複數——recently 配現在完成式，trash 不可數",
+      "why": "recently（最近）要配現在完成式或過去式，先刪掉 will be 和 are。主詞 a lot of trash 的 trash 是不可數名詞，動詞要用單數，were 是複數不行，所以選 has been。"
+    },
+    {
+      "id": "p3144",
+      "no": "3-44",
+      "part": "p6",
+      "ps": "p3-143",
+      "n": 144,
+      "q": "I would like to remind you that no individuals, ------- the cleaning staff, are permitted to walk on the grass as per our house rules.",
+      "opts": [
+        "except for",
+        "exempt",
+        "include",
+        "thanks to"
+      ],
+      "a": 0,
+      "point": "介系詞片語——except for（除了……以外）",
+      "why": "空格後面是名詞 the cleaning staff，前後用逗點隔開，是插進去的補充說明，要用介系詞。意思是「『除了』清潔人員以外，任何人都不能走在草地上」，選 except for。exempt 是形容詞或動詞，include 是動詞，這個位置都放不進去；thanks to 是「多虧」，意思不合。"
+    },
+    {
+      "id": "p3145",
+      "no": "3-45",
+      "part": "p6",
+      "ps": "p3-143",
+      "n": 145,
+      "q": "-------, children are required to adhere to the same rules, and it is the responsibility of their parents or guardians to ensure that they do so.",
+      "opts": [
+        "However",
+        "Furthermore",
+        "Even so",
+        "Therefore"
+      ],
+      "a": 1,
+      "point": "連接副詞——Furthermore（此外）",
+      "why": "前一句講寵物的規定，這一句說小孩「也」要遵守同樣的規定，是再補充一項，選 Furthermore。However 和 Even so 都是轉折，前後沒有相反的意思；Therefore 是「因此」，小孩要守規定不是寵物規定造成的結果。"
+    },
+    {
+      "id": "p3146",
+      "no": "3-46",
+      "part": "p6",
+      "ps": "p3-143",
+      "n": 146,
+      "q": "（選一個句子放進空格）（公告的最後一段，在「先謝謝各位的諒解」前面）-------",
+      "opts": [
+        "Should you desire more information about the refund, please contact the box office in advance.",
+        "For further details about the house rules, please contact the management office.",
+        "Please consult the board on a regular basis as the starting date may change.",
+        "Any modifications to the program will be communicated via e-mail."
+      ],
+      "a": 1,
+      "point": "句子插入——內容要跟整篇公告的主題一致",
+      "why": "整篇公告都在講公寓的住戶規約（house rules），最後補一句「想知道更多住戶規約的細節，請洽管理辦公室」最合理，選 B。A 講退款和售票處，C 講開始日期可能更動，D 講課程或活動內容的修改，都跟這篇公告無關。"
+    },
+    {
+      "id": "p3147",
+      "no": "3-47",
+      "part": "p7",
+      "ps": "p3-147",
+      "n": 147,
+      "q": "What most likely is Casa Williams?",
+      "opts": [
+        "A kitchen supplies store",
+        "A local restaurant",
+        "A factory outlet",
+        "A coffee shop"
+      ],
+      "a": 0,
+      "point": "推論店家類型——從賣的東西判斷",
+      "why": "題目問：Casa Williams 最可能是什麼店？卡片上打折的商品是瓷器餐具組（China dining sets）和陶瓷餐具系列（ceramic dining collection），賣的是餐具，所以是廚房用品店，選 A。B 餐廳、D 咖啡店是用餐具的地方，不是賣餐具的；C 工廠直營店卡片上沒提到。"
+    },
+    {
+      "id": "p3148",
+      "no": "3-48",
+      "part": "p7",
+      "ps": "p3-147",
+      "n": 148,
+      "q": "What is indicated about the discounts offered?",
+      "opts": [
+        "They are offered to first-time customers only.",
+        "They are limited to store employees only.",
+        "They are valid for a limited time at selected outlets.",
+        "They are applicable to online customers."
+      ],
+      "a": 2,
+      "point": "換句話說——until December 31、only at our Sydney stores → limited time at selected outlets",
+      "why": "題目問：關於這些折扣，可以知道什麼？卡片說折扣到 12 月 31 日為止（限時），而且只能在雪梨的門市使用（限定門市），合起來就是 C。A 只給第一次來的客人、B 只給員工，卡片都沒說；D 剛好相反，只能在雪梨門市用，沒有說線上也可以。"
+    },
+    {
+      "id": "p3149",
+      "no": "3-49",
+      "part": "p7",
+      "ps": "p3-149",
+      "n": 149,
+      "q": "Who is Ms. Yolen?",
+      "opts": [
+        "The owner of Neo Books",
+        "A book critic",
+        "An author of a popular book series",
+        "A librarian"
+      ],
+      "a": 2,
+      "point": "換句話說——writer、bestsellers → author of a popular book series",
+      "why": "題目問：Yolen 女士是誰？公告說她是童書作家（a writer of children's books），她的「Let's Play in the Clouds」系列每一本都是暢銷書（bestsellers），所以是暢銷系列書的作者，選 C。A Neo Books 是辦活動的書店，不是她開的；B 書評家是稱讚她的人；D 圖書館員沒提到。"
+    },
+    {
+      "id": "p3150",
+      "no": "3-50",
+      "part": "p7",
+      "ps": "p3-149",
+      "n": 150,
+      "q": "What is indicated about The Cloud Castle?",
+      "opts": [
+        "It won the Cambridge Children's Book Award.",
+        "It has been sold all over the world.",
+        "It is the last book in a series.",
+        "It was written more than two years ago."
+      ],
+      "a": 2,
+      "point": "換句話說——the third and final installment → the last book in a series",
+      "why": "題目問：關於《The Cloud Castle》，可以知道什麼？公告說這本小說是系列的第三集，也是最後一集（the third and final installment），選 C。A 是陷阱：得過兩次獎的是 Yolen 女士本人，沒說是這本書得獎；B 她是世界知名的作家，但沒說這本書賣到全世界；D 只說系列這兩年都暢銷，沒說這本是兩年多前寫的。"
+    },
+    {
+      "id": "p3151",
+      "no": "3-51",
+      "part": "p7",
+      "ps": "p3-151",
+      "n": 151,
+      "q": "What is stated about Yogo?",
+      "opts": [
+        "It recently opened another branch office.",
+        "It plans to hire additional staff members.",
+        "It is famous for restoring antique furniture.",
+        "It is a family-owned company."
+      ],
+      "a": 1,
+      "point": "換句話說——looking for people to join our team → hire additional staff",
+      "why": "題目問：關於 Yogo，廣告說了什麼？第一句說 Yogo 正在找人在假期旺季加入團隊，也就是打算多請員工，選 B。A 新開分店沒提到；C 它賣的是現代家具（contemporary furniture），不是修復古董家具；D 是陷阱：family atmosphere 是「像家庭一樣的氣氛」，不是家族企業。"
+    },
+    {
+      "id": "p3152",
+      "no": "3-52",
+      "part": "p7",
+      "ps": "p3-151",
+      "n": 152,
+      "q": "How can readers contact Ms. Wu?",
+      "opts": [
+        "By sending their résumé by express mail",
+        "By sending a text message",
+        "By visiting the store",
+        "By signing up on a company's website"
+      ],
+      "a": 2,
+      "point": "換句話說——In person at store → visiting the store",
+      "why": "題目問：讀者可以怎麼聯絡 Wu 女士？應徵方式寫「親自到店裡（In person at store），或用 e-mail 寄履歷」，親自到店就是 C。A 是陷阱：履歷是用 e-mail 寄，不是快遞（express mail）；B 簡訊、D 在公司網站註冊都沒提到。"
+    },
+    {
+      "id": "p3153",
+      "no": "3-53",
+      "part": "p7",
+      "ps": "p3-153",
+      "n": 153,
+      "q": "Why is Mr. Edwards visiting the clinic?",
+      "opts": [
+        "He works there.",
+        "He is having a physical examination.",
+        "He is decorating the reception area.",
+        "His office was relocated there."
+      ],
+      "a": 1,
+      "point": "換句話說——checkup → physical examination",
+      "why": "題目問：Edwards 先生為什麼去診所？他 4:04 說「我在市立診所做健康檢查（checkup）」，checkup 就是 physical examination，選 B。A 在那裡上班、C 裝潢接待區都沒提到；D 是陷阱：搬家的是診所，不是他的辦公室。"
+    },
+    {
+      "id": "p3154",
+      "no": "3-54",
+      "part": "p7",
+      "ps": "p3-153",
+      "n": 154,
+      "q": "At 4:10 P.M., what does Mr. Edwards mean when he writes, \"That would be great.\"?",
+      "opts": [
+        "He would like Sharon to see his doctor.",
+        "He is happy to accept Sharon's offer.",
+        "He knows Sharon very well.",
+        "He thinks they should move to a different location."
+      ],
+      "a": 1,
+      "point": "說話者的意思——看前一句對方說了什麼",
+      "why": "題目問：下午 4:10 Edwards 先生說「那太好了」是什麼意思？前一句 Sharon 問「要我去接你嗎？」，他回「那太好了」，就是很樂意接受她的提議，選 B。A 要 Sharon 去看醫生、C 跟她很熟、D 覺得該搬到別的地方，都不是這句話的意思。"
+    },
+    {
+      "id": "p3155",
+      "no": "3-55",
+      "part": "p7",
+      "ps": "p3-155",
+      "n": 155,
+      "q": "Where is the River Cree Inn located?",
+      "opts": [
+        "In downtown Edmonton",
+        "In the rural area",
+        "20 minutes from Edmonton Airport",
+        "40 minutes from downtown Edmonton"
+      ],
+      "a": 1,
+      "point": "換句話說——in the beautiful countryside → in the rural area",
+      "why": "題目問：River Cree Inn 在哪裡？第一句說它位在美麗的鄉間（countryside），也就是鄉村地區，選 B。A 它離市中心 20 分鐘，不在市中心；C、D 把數字對調了：離市中心 20 分鐘、離機場 40 分鐘才對。"
+    },
+    {
+      "id": "p3156",
+      "no": "3-56",
+      "part": "p7",
+      "ps": "p3-155",
+      "n": 156,
+      "q": "What is available for an extra charge?",
+      "opts": [
+        "Transportation to Edmonton Airport",
+        "Wireless Internet access",
+        "An exercise facility",
+        "A room upgrade"
+      ],
+      "a": 2,
+      "point": "換句話說——fitness center for a minimal charge → exercise facility、extra charge",
+      "why": "題目問：什麼要另外付費？第一段最後說房客付一點點費用（for a minimal charge）可以用健身中心（fitness center），健身中心就是運動設施，選 C。B 網路是房間本來就有的；A 機場接送、D 房間升等都沒提到。"
+    },
+    {
+      "id": "p3157",
+      "no": "3-57",
+      "part": "p7",
+      "ps": "p3-155",
+      "n": 157,
+      "q": "According to the advertisement, how can a person make a room reservation?",
+      "opts": [
+        "By visiting the hotel's website",
+        "By calling the front desk",
+        "By contacting a travel agency",
+        "By filling out a reservation form"
+      ],
+      "a": 1,
+      "point": "找細節——For reservations 後面寫的方法",
+      "why": "題目問：怎麼訂房？第三段說訂房請打電話給櫃檯（contact the front desk at 780-484-2121）或寄 e-mail，選 B。A 是陷阱：網站是看更多資訊和交通路線用的，沒說可以在上面訂房；C 旅行社、D 填訂房表都沒提到。"
+    },
+    {
+      "id": "p3158",
+      "no": "3-58",
+      "part": "p7",
+      "ps": "p3-158",
+      "n": 158,
+      "q": "For what reason did Mr. Guy write the e-mail?",
+      "opts": [
+        "To promote a new product",
+        "To apologize for failing to meet customer service levels",
+        "To inform a customer of his contact details",
+        "To announce changes in a company policy"
+      ],
+      "a": 1,
+      "point": "寫信目的——apologize、not meeting our service standards",
+      "why": "題目問：Guy 先生為什麼寫這封信？第一段說處理 Hilton 女士問題的時間超過規定，第二段開頭就道歉（I would like to apologize），第三段還說要補償「沒有達到服務標準」，所以是為了沒達到客服水準道歉，選 B。A 推銷新產品、C 告知聯絡方式都沒有；D 信裡提到公司的規定，但沒有說規定要改。"
+    },
+    {
+      "id": "p3159",
+      "no": "3-59",
+      "part": "p7",
+      "ps": "p3-158",
+      "n": 159,
+      "q": "What caused the problem according to Mr. Guy?",
+      "opts": [
+        "The Customer Service Department received a number of calls.",
+        "Mr. Guy's payment was late.",
+        "Mr. Guy's address was incorrect on the system.",
+        "Novaris did not meet its revenue targets."
+      ],
+      "a": 0,
+      "point": "換句話說——an increase in the volume of customer calls → received a number of calls",
+      "why": "題目問：依 Guy 先生的說法，問題是什麼造成的？第二段說過去幾週出狀況，是因為系統更動和顧客來電量增加（an increase in the volume of customer calls），也就是客服部門接到很多電話，選 A。B 付款延遲、C 地址登記錯誤、D 沒達到營收目標，信裡都沒提到。"
+    },
+    {
+      "id": "p3160",
+      "no": "3-60",
+      "part": "p7",
+      "ps": "p3-158",
+      "n": 160,
+      "q": "What will take place at the beginning of next month?",
+      "opts": [
+        "Novaris will introduce a new billing system.",
+        "Novaris's products will go on sale.",
+        "Ms. Hilton will receive compensation.",
+        "A system will be upgraded."
+      ],
+      "a": 2,
+      "point": "推算時間——信是 11 月寫的，下個月初＝12 月第一週",
+      "why": "題目問：下個月初會發生什麼事？信是 11 月 21 日寫的，下個月初就是 12 月第一週。第三段說補償的 30 元會出現在下一期電話帳單上，帳單 12 月第一週寄出，所以 Hilton 女士那時候會收到補償，選 C。A 新的計費系統、B 產品特價都沒提到；D 系統更動是已經發生的事，而且是出問題的原因。"
+    },
+    {
+      "id": "p3161",
+      "no": "3-61",
+      "part": "p7",
+      "ps": "p3-161",
+      "n": 161,
+      "q": "Why did the Central Exchange close?",
+      "opts": [
+        "The department store went out of business.",
+        "There was a fire in the building.",
+        "The neighborhood became unclean and unsafe.",
+        "The clock tower was too noisy."
+      ],
+      "a": 1,
+      "point": "找細節——Following the fire, the Central Exchange closed",
+      "why": "題目問：Central Exchange 為什麼關閉？第一段說大樓在 1965 年被大火燒毀，「火災之後，Central Exchange 關閉了」，選 B。A 沒說百貨公司倒閉；C 街道變乾淨安全是 1990 年代整修後的事，跟關閉的原因無關；D 鐘聲太吵是現在修鐘時有人擔心的事。"
+    },
+    {
+      "id": "p3162",
+      "no": "3-62",
+      "part": "p7",
+      "ps": "p3-161",
+      "n": 162,
+      "q": "What will NOT be included in the building to be restored?",
+      "opts": [
+        "Apartments",
+        "Restaurants",
+        "Retail stores",
+        "Offices"
+      ],
+      "a": 3,
+      "point": "NOT 題——一個一個對，找沒提到的",
+      "why": "題目問：修復後的大樓「不會」有什麼？第二段最後說上半部改成豪華公寓（A），下面的樓層有商店（shops，就是 C 的 retail stores）、餐廳（B）和娛樂場所。只有辦公室沒提到，選 D。"
+    },
+    {
+      "id": "p3163",
+      "no": "3-63",
+      "part": "p7",
+      "ps": "p3-161",
+      "n": 163,
+      "q": "What will most likely happen to the clock?",
+      "opts": [
+        "It will be sold.",
+        "It will be taken down.",
+        "It will be repaired.",
+        "It will be left as it is."
+      ],
+      "a": 2,
+      "point": "推論——市府想修、歷史學會也要求完整修復",
+      "why": "題目問：那口鐘最可能會怎麼樣？第三段說都市計畫人員想把鐘修好（would like to fix the clock），歷史學會也要求連鐘樓和鐘一起完整修復，會長只建議把音量和次數降低、不要拿掉。所以最可能是修好，選 C。A 賣掉沒提到；B 拆掉是會長反對的；D 維持原狀跟市府想修的說法不合。"
+    },
+    {
+      "id": "p3164",
+      "no": "3-64",
+      "part": "p7",
+      "ps": "p3-164",
+      "n": 164,
+      "q": "What is the main purpose of the letter?",
+      "opts": [
+        "To promote the Golden Elephant",
+        "To announce three new dishes and a lunchtime menu",
+        "To say thank you to Ms. Mensch",
+        "To request a review article in Gourmet London"
+      ],
+      "a": 2,
+      "point": "寫信目的——第一句 I'm writing to thank you",
+      "why": "題目問：這封信的主要目的是什麼？第一句就說「我寫這封信是要謝謝您」寫了那篇評論，最後一段又再謝一次，所以是向 Mensch 小姐道謝，選 C。B 新菜色和午餐菜單信裡有提到，但只是順便講的近況，不是主要目的；A 不是在打廣告；D 評論已經登出來了，不是要求她寫。"
+    },
+    {
+      "id": "p3165",
+      "no": "3-65",
+      "part": "p7",
+      "ps": "p3-164",
+      "n": 165,
+      "q": "What are the features of the Golden Elephant Restaurant?",
+      "opts": [
+        "It has unique menus.",
+        "It is located in London.",
+        "It has a range of lunchtime budget dishes.",
+        "It serves both Thai and Western food."
+      ],
+      "a": 0,
+      "point": "換句話說——differentiate from those of other businesses、unique dishes → unique menus",
+      "why": "題目問：Golden Elephant 餐廳有什麼特色？第一段說他們很努力讓菜單跟別家不一樣（differentiate），第二段也說 our unique dishes（我們獨特的菜色），所以特色是菜單很獨特，選 A。這題照書上的答案選 A。C 平價午餐菜單是「即將」推出的，現在還沒有；D 只說是泰國餐廳，沒有西餐；B 書上不選，信裡把重點放在菜單的獨特。"
+    },
+    {
+      "id": "p3166",
+      "no": "3-66",
+      "part": "p7",
+      "ps": "p3-164",
+      "n": 166,
+      "q": "What is NOT the future plan of the restaurant?",
+      "opts": [
+        "Introducing a new premium menu",
+        "Providing lunch menu",
+        "Opening a new restaurant",
+        "Posting ads in newspapers"
+      ],
+      "a": 3,
+      "point": "NOT 題——一個一個對，找沒提到的",
+      "why": "題目問：哪一個「不是」餐廳未來的計畫？第二段說接下來要推出三道高級菜色（A）、替午餐客人推出新的平價菜單（B）、在倫敦開第二家餐廳（C）。在報紙登廣告信裡沒提到，選 D。"
+    },
+    {
+      "id": "p3167",
+      "no": "3-67",
+      "part": "p7",
+      "ps": "p3-164",
+      "n": 167,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 2,
+      "point": "句子插入——Oxford Street 是開第二家店考慮的地點",
+      "why": "要放進去的句子是「事實上，我們目前正在考慮牛津街」。牛津街是倫敦的一條街，是在說新店的地點，所以要接在「下一步是在倫敦開第二家餐廳」那一句後面，也就是 [3]，選 C。[1]、[2] 前面在講雜誌報導和菜單，[4] 前面是最後的道謝，都跟地點無關。",
+      "ins": "As a matter of fact, we're currently considering Oxford Street."
+    },
+    {
+      "id": "p3168",
+      "no": "3-68",
+      "part": "p7",
+      "ps": "p3-168",
+      "n": 168,
+      "q": "What is Dr. Singh being invited to do?",
+      "opts": [
+        "Speak about his research with Dr. Peruzzi",
+        "Speak about Dr. Peruzzi's research on giant pumpkins",
+        "Present his research findings at a hotel in Vienna",
+        "Attend a conference at Bells Lab in England"
+      ],
+      "a": 2,
+      "point": "找細節——speaker at our event in Vienna、at the Hotel Maria Zernova",
+      "why": "題目問：Singh 博士被邀請做什麼？第一段說他獲選為維也納那場活動的講者，地點在 Maria Zernova 飯店的會議中心；第二段說想請他發表自己對巨型南瓜的研究發現。合起來就是在維也納的一家飯店發表研究成果，選 C。A、B 都弄錯了：巨型南瓜是 Singh 自己的研究，Peruzzi 講的是另一個題目，兩人也不是一起講；D Bells 實驗室是培育雜交種的地方，不是開會的地方。"
+    },
+    {
+      "id": "p3169",
+      "no": "3-69",
+      "part": "p7",
+      "ps": "p3-168",
+      "n": 169,
+      "q": "When does Dr. Lloyd want Dr. Singh to speak at the conference?",
+      "opts": [
+        "On February 9",
+        "On February 10",
+        "On February 11",
+        "On February 12"
+      ],
+      "a": 2,
+      "point": "推算日期——2 月 9 日是星期二，星期四就是 11 日",
+      "why": "題目問：Lloyd 博士希望 Singh 博士哪一天演講？第三段說 Peruzzi 博士在「2 月 9 日星期二」演講，又說會安排 Singh 博士在「星期四」演講。星期二是 9 日，往後兩天的星期四就是 2 月 11 日，選 C。A 2 月 9 日是 Peruzzi 演講的日子。"
+    },
+    {
+      "id": "p3170",
+      "no": "3-70",
+      "part": "p7",
+      "ps": "p3-168",
+      "n": 170,
+      "q": "What is NOT included with the invitation letter?",
+      "opts": [
+        "A conference timetable",
+        "Information on menu options",
+        "An acceptance form",
+        "The objectives of the event"
+      ],
+      "a": 1,
+      "point": "NOT 題——一個一個對，找沒提到的",
+      "why": "題目問：邀請函「沒有」附上什麼？第四段說附上的歡迎資料有研討會的宗旨（conference aims，就是 D）、四天的議程（schedule，就是 A），另外還附了接受邀請要填的表格（enclosed form，就是 C）。菜單選項信裡沒提到，選 B。"
+    },
+    {
+      "id": "p3171",
+      "no": "3-71",
+      "part": "p7",
+      "ps": "p3-168",
+      "n": 171,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 3,
+      "point": "句子插入——also included 要接在講附件內容的句子後面",
+      "why": "要放進去的句子是「我『也』附上了我們在 Maria Zernova 提供的住宿說明」。also included 表示前面已經在講附上了什麼，所以要接在第四段「歡迎資料裡有宗旨、議程、酬勞規定和交通資訊」後面，也就是 [4]，選 D。其他三個位置前面都不是在講附件。",
+      "ins": "I've also included a description of our offer of accommodations at the Maria Zernova."
+    },
+    {
+      "id": "p3172",
+      "no": "3-72",
+      "part": "p7",
+      "ps": "p3-172",
+      "n": 172,
+      "q": "What did the hotel recently do?",
+      "opts": [
+        "Renovated some of its restaurants",
+        "Added more rooms",
+        "Increased the frequency of shuttle runs",
+        "Hired a new manager"
+      ],
+      "a": 2,
+      "point": "換句話說——added two more runs → increased the frequency of shuttle runs",
+      "why": "題目問：飯店最近做了什麼？Rachel 在 1:33 說廣告寫接駁車一天五班，但 James 先生最近又加了兩班（added two more runs），也就是接駁車的班次增加了，選 C。A 整修餐廳、B 增加房間、D 請了新經理，對話裡都沒提到。"
+    },
+    {
+      "id": "p3173",
+      "no": "3-73",
+      "part": "p7",
+      "ps": "p3-172",
+      "n": 173,
+      "q": "Who most likely is Mr. James?",
+      "opts": [
+        "A hotel manager",
+        "A newspaper reporter",
+        "An airline representative",
+        "An employee at an advertising agency"
+      ],
+      "a": 0,
+      "point": "推論身分——能決定飯店接駁車班次的人",
+      "why": "題目問：James 先生最可能是誰？他決定幫飯店的接駁車加兩班，Andrew 也說 James 先生希望「我們」跟著航空公司增加班次，能替飯店做這種決定的是飯店的主管，選 A。B 報社、C 航空公司（Sun Air）、D 廣告公司，都是對話裡提到的別的單位，不是他。"
+    },
+    {
+      "id": "p3174",
+      "no": "3-74",
+      "part": "p7",
+      "ps": "p3-172",
+      "n": 174,
+      "q": "What does Mr. Yalk think about the new service?",
+      "opts": [
+        "It will require the hotel to purchase more buses.",
+        "It will increase the reservation of hotel rooms.",
+        "It will decrease restaurant bookings.",
+        "It will secure him a promotion."
+      ],
+      "a": 1,
+      "point": "推論——a major draw for business travelers → 訂房會變多",
+      "why": "題目問：Yalk 先生對新的服務有什麼看法？他在 1:40 說接駁車班次變多對很多商務旅客是很大的吸引力（a major draw），值得宣傳。能吸引更多旅客，就是會讓飯店的訂房增加，選 B。A 要多買巴士、C 餐廳訂位減少、D 讓他升官，他都沒說。"
+    },
+    {
+      "id": "p3175",
+      "no": "3-75",
+      "part": "p7",
+      "ps": "p3-172",
+      "n": 175,
+      "q": "At 1:43 P.M., what does Mr. Yalk mean when he writes, \"I'll double-check that immediately\"?",
+      "opts": [
+        "He will contact the newspaper.",
+        "He will e-mail some guests.",
+        "He will determine whether some information is correct.",
+        "He will pay for another advertisement."
+      ],
+      "a": 2,
+      "point": "說話者的意思——that 指前一句提到的傳真號碼",
+      "why": "題目問：下午 1:43 Yalk 先生說「我馬上再確認一次」是什麼意思？前一句 Rachel 請他確認廣告上的傳真號碼還有沒有在用，所以他是要去確認這項資料對不對，選 C。A 是陷阱：要聯絡報社的是 Andrew，而且那是為了改班次的事；B 寄信給房客、D 再付錢登一則廣告都沒提到。"
+    },
+    {
+      "id": "p3176",
+      "no": "3-76",
+      "part": "p7",
+      "ps": "p3-176",
+      "n": 176,
+      "q": "For whom is the advertisement most likely intended?",
+      "opts": [
+        "Travel agents",
+        "Tourists",
+        "Local residents",
+        "Business owners"
+      ],
+      "a": 1,
+      "point": "推論對象——Are you visiting London soon?",
+      "why": "題目問：這則廣告最可能是給誰看的？第一句就問「您最近要來倫敦嗎？」，接著介紹觀光景點的導覽行程，是寫給要來倫敦玩的觀光客，選 B。A 旅行社是登廣告的一方；C 當地居民、D 企業老闆都不是對象。"
+    },
+    {
+      "id": "p3177",
+      "no": "3-77",
+      "part": "p7",
+      "ps": "p3-176",
+      "n": 177,
+      "q": "What does Around London NOT provide?",
+      "opts": [
+        "Drinks",
+        "Entrance fees",
+        "Hotel pickup",
+        "Bus transportation"
+      ],
+      "a": 2,
+      "point": "NOT 題——一個一個對，找沒提到的",
+      "why": "題目問：Around London「沒有」提供什麼？廣告說費用包含所有景點的門票（admission，就是 B）、雙層巴士接送（D）、導遊和茶點（refreshments，就是 A 的飲料）。所有行程都是從 King's Cross 車站出發，沒有到飯店接人，選 C。"
+    },
+    {
+      "id": "p3178",
+      "no": "3-78",
+      "part": "p7",
+      "ps": "p3-176",
+      "n": 178,
+      "q": "According to the advertisement, what is available on the website?",
+      "opts": [
+        "The costs of packages",
+        "A list of hotels",
+        "Admission fees for sites",
+        "The summer schedule"
+      ],
+      "a": 0,
+      "point": "換句話說——information on rates → the costs of packages",
+      "why": "題目問：依廣告，網站上有什麼？最後一句說團體和個人的費用（rates）請上網站查，rates 就是行程的價錢，選 A。C 是陷阱：門票已經包含在團費裡，網站上查的是團費，不是各景點的門票價格；B 飯店名單、D 夏季時間表都沒提到。"
+    },
+    {
+      "id": "p3179",
+      "no": "3-79",
+      "part": "p7",
+      "ps": "p3-176",
+      "n": 179,
+      "q": "At what time did Roberta Hanson start her tour?",
+      "opts": [
+        "8:30 A.M.",
+        "9:00 A.M.",
+        "1:00 P.M.",
+        "1:30 P.M."
+      ],
+      "a": 0,
+      "point": "兩篇對照——信裡的景點對回廣告的行程",
+      "why": "題目問：Roberta Hanson 的行程幾點出發？要兩篇一起看。她在信裡說她去了聖保羅大教堂、西敏寺、白金漢宮和特拉法加廣場，對回廣告，這四個景點是「歷史倫敦」行程，巴士上午 8:30 出發，選 A。B 9 點是伊莉莎白時代的倫敦，C 1 點是倫敦建築，D 1:30 是倫敦購物。"
+    },
+    {
+      "id": "p3180",
+      "no": "3-80",
+      "part": "p7",
+      "ps": "p3-176",
+      "n": 180,
+      "q": "Which tour does Roberta suggest Jake take?",
+      "opts": [
+        "Historic London",
+        "Elizabethan London",
+        "London Shopping",
+        "London Architecture"
+      ],
+      "a": 1,
+      "point": "兩篇對照——Shakespeare 對回有 Shakespeare's Globe Theatre 的行程",
+      "why": "題目問：Roberta 建議 Jake 參加哪個行程？要兩篇一起看。她在信裡說知道 Jake 對莎士比亞有興趣，所以推薦「另一個行程」。廣告裡有莎士比亞環球劇場（Shakespeare's Globe Theatre）的是「伊莉莎白時代的倫敦」，選 B。A 歷史倫敦是她自己參加的那一團，不是她推薦給 Jake 的。"
+    },
+    {
+      "id": "p3181",
+      "no": "3-81",
+      "part": "p7",
+      "ps": "p3-181",
+      "n": 181,
+      "q": "What is the main purpose of the memo?",
+      "opts": [
+        "To inform employees about a temporary procedure",
+        "To ask for a meeting on community responsibility",
+        "To sponsor a community event",
+        "To set up a weekend conference"
+      ],
+      "a": 0,
+      "point": "寫信目的——派對當天改走員工出入口＝暫時的做法",
+      "why": "題目問：這份備忘錄的主要目的是什麼？第一段說街頭派對當天第四大道禁止通行，所有員工要改走員工出入口，還要出示員工證。這是只有當天才有的做法，所以是通知員工一項暫時的程序，選 A。C 是陷阱：公司的確是贊助商，但備忘錄不是為了「去贊助」而寫的；B 開會、D 週末研討會都沒提到。"
+    },
+    {
+      "id": "p3182",
+      "no": "3-82",
+      "part": "p7",
+      "ps": "p3-181",
+      "n": 182,
+      "q": "How can employees use the service entrance?",
+      "opts": [
+        "By attending the Street Party",
+        "By asking for a special badge from the guards",
+        "By showing their company ID cards",
+        "By calling the event organizing committee"
+      ],
+      "a": 2,
+      "point": "換句話說——present your company ID → showing their company ID cards",
+      "why": "題目問：員工要怎麼走員工出入口？第一段說「請在員工出入口向警衛出示公司的員工證」，選 C。B 是陷阱：是把自己的員工證拿給警衛看，不是跟警衛要特別的識別證；A 參加派對、D 打電話給主辦單位都沒提到。"
+    },
+    {
+      "id": "p3183",
+      "no": "3-83",
+      "part": "p7",
+      "ps": "p3-181",
+      "n": 183,
+      "q": "According to the article, what will NOT take place at the event?",
+      "opts": [
+        "Live music",
+        "A lecture on parenting",
+        "Children's rides",
+        "A craft workshop"
+      ],
+      "a": 1,
+      "point": "NOT 題——一個一個對，找沒提到的",
+      "why": "題目問：依報導，活動上「不會」有什麼？第二段說有各種遊樂設施（park rides，就是 C）、手作工作坊（D），還有現場表演和娛樂節目（Live performances，就是 A）。育兒講座沒提到，選 B。這題照書上的答案，把現場表演算成 A 的現場音樂。"
+    },
+    {
+      "id": "p3184",
+      "no": "3-84",
+      "part": "p7",
+      "ps": "p3-181",
+      "n": 184,
+      "q": "What does the article imply about the Street Party?",
+      "opts": [
+        "It has been held for about ten years.",
+        "It is a quarterly event.",
+        "Local companies participate actively in the event.",
+        "The town generously supports local artists."
+      ],
+      "a": 2,
+      "point": "換句話說——companies usually serve as sponsors → participate actively",
+      "why": "題目問：報導暗示了街頭派對的什麼事？第一段說在第四大道有辦公室的幾家公司通常都會當贊助商，也就是當地的公司很積極參與，選 C。A 是陷阱：活動 2012 年開始，報導是 2018 年，才六年左右，不是十年；B 是一年一次（annual），不是一季一次；D 支持當地藝術家沒提到。"
+    },
+    {
+      "id": "p3185",
+      "no": "3-85",
+      "part": "p7",
+      "ps": "p3-181",
+      "n": 185,
+      "q": "Who is an executive at Thunder Shipping?",
+      "opts": [
+        "Mr. Daniels",
+        "Mr. Gibbins",
+        "Ms. Stewart",
+        "Mr. Robertson"
+      ],
+      "a": 3,
+      "point": "找細節——CEO Blake Robertson",
+      "why": "題目問：誰是 Thunder Shipping 的高階主管？備忘錄第二段說「包括執行長 Blake Robertson 在內的高階主管」，CEO 就是 executive，選 D。B 是陷阱：Gibbins 是人資經理，備忘錄把他和 top managers 分開講；A Daniels 是寫報導的記者，C Stewart 是活動的聯絡人。"
+    },
+    {
+      "id": "p3186",
+      "no": "3-86",
+      "part": "p7",
+      "ps": "p3-186",
+      "n": 186,
+      "q": "Why did Ms. Ramsbottom contact Ms. Whitfeld?",
+      "opts": [
+        "To tell her that a project will not be completed on time",
+        "To inform her that there have been some changes in some ongoing work",
+        "To seek agreement for a plan she has developed",
+        "To share some information she was asked to provide"
+      ],
+      "a": 3,
+      "point": "寫信目的——Further to your recent request",
+      "why": "題目問：Ramsbottom 小姐為什麼聯絡 Whitfeld 小姐？第一封信開頭說「照妳最近的要求」，她去問了四家公司的報價，把結果整理成表格附上。所以是把對方要她找的資料交給對方，選 D。A 工程來不及、B 進行中的工作有變動都沒提到；C 她沒有自己訂出計畫要對方同意，而是問對方下一步想怎麼做。"
+    },
+    {
+      "id": "p3187",
+      "no": "3-87",
+      "part": "p7",
+      "ps": "p3-186",
+      "n": 187,
+      "q": "Which vendor has Ms. Ramsbottom previously worked with?",
+      "opts": [
+        "Moreton Gardens Landscaping",
+        "Robeson Gardens",
+        "Heavenly Garden Sculpting",
+        "Shrubs Plus"
+      ],
+      "a": 2,
+      "point": "兩篇對照——the most expensive vendor 對回表格的估價",
+      "why": "題目問：Ramsbottom 小姐以前跟哪一家合作過？要信和表格一起看。她在信裡說跟「最貴的那一家」合作過。表格裡估價最高的是 Heavenly Garden Sculpting 的 5,900 元，選 C。"
+    },
+    {
+      "id": "p3188",
+      "no": "3-88",
+      "part": "p7",
+      "ps": "p3-186",
+      "n": 188,
+      "q": "In the first e-mail, the phrase \"vouch for\" in paragraph 3, line 3, is closest in meaning to",
+      "opts": [
+        "buy",
+        "observe",
+        "confirm",
+        "watch"
+      ],
+      "a": 2,
+      "point": "同義字——vouch for（擔保、保證）≈ confirm",
+      "why": "題目問：第一封信第三段的 vouch for 意思最接近哪一個？原句是 can vouch for the quality of its work，意思是「我可以替他們的施工品質擔保」，也就是可以證實他們的品質是好的，最接近 confirm（證實、確認），選 C。buy 是買，observe 和 watch 都是觀看，意思不合。"
+    },
+    {
+      "id": "p3189",
+      "no": "3-89",
+      "part": "p7",
+      "ps": "p3-186",
+      "n": 189,
+      "q": "What is suggested about Ms. Ramsbottom in the second e-mail?",
+      "opts": [
+        "She has experience working as a landscape gardener.",
+        "She is June's superior.",
+        "She just took the position.",
+        "She really likes roses."
+      ],
+      "a": 2,
+      "point": "換句話說——you are new to the role → just took the position",
+      "why": "題目問：從第二封信可以知道 Ramsbottom 小姐什麼事？June 在信裡稱讚她：「妳才剛接這個職位（you are new to the role），能做到這樣很值得稱讚」，選 C。B 剛好相反：June 是總經理，是她的上司；A 她是設施經理，沒說當過園藝師；D 喜歡玫瑰沒提到。"
+    },
+    {
+      "id": "p3190",
+      "no": "3-90",
+      "part": "p7",
+      "ps": "p3-186",
+      "n": 190,
+      "q": "What is the cost of the landscaping likely to be?",
+      "opts": [
+        "$3,400",
+        "$3,600",
+        "$5,900",
+        "$2,500"
+      ],
+      "a": 1,
+      "point": "兩篇對照——fragrant flowers 對回表格的備註",
+      "why": "題目問：造景大概會花多少錢？要信和表格一起看。June 在第二封信說覺得香花（fragrant flowers）很加分，「就選那個方案」。表格備註寫 Fragrant flowers 的是 Robeson Gardens，估價 3,600 元，選 B。它 10 月 30 日就能完工，也符合要在 11 月 3 日前做完的條件。C 5,900 元那一家最早 11 月 9 日才完工，來不及。"
+    },
+    {
+      "id": "p3191",
+      "no": "3-91",
+      "part": "p7",
+      "ps": "p3-191",
+      "n": 191,
+      "q": "What does Mr. Roberts mention about online ordering?",
+      "opts": [
+        "He was not able to pay online.",
+        "He always experiences issues with online ordering.",
+        "He does not like to order online.",
+        "He has ordered online before."
+      ],
+      "a": 3,
+      "point": "換句話說——purchased many items online in the past → has ordered online before",
+      "why": "題目問：Roberts 先生提到線上訂購的什麼事？第一封信第三段說「我以前在你們的網站買過很多東西，從來沒出過問題」，也就是他以前就在線上訂過，選 D。B 剛好相反：他以前都沒出過問題；A 沒辦法線上付款、C 不喜歡線上訂購，他都沒說。"
+    },
+    {
+      "id": "p3192",
+      "no": "3-92",
+      "part": "p7",
+      "ps": "p3-191",
+      "n": 192,
+      "q": "In the first e-mail, the word \"incident\" in paragraph 3, line 1, is closest in meaning to",
+      "opts": [
+        "penalty",
+        "access",
+        "trouble",
+        "opportunity"
+      ],
+      "a": 2,
+      "point": "同義字——without incident（沒出狀況）≈ without trouble",
+      "why": "題目問：第一封信第三段的 incident 意思最接近哪一個？原句是 purchased many items ... without incident，意思是「買了很多東西都沒出過狀況」，incident 在這裡是「（不好的）事件、麻煩」，最接近 trouble，選 C。penalty 是罰款，access 是使用權，opportunity 是機會，意思都不合。"
+    },
+    {
+      "id": "p3193",
+      "no": "3-93",
+      "part": "p7",
+      "ps": "p3-191",
+      "n": 193,
+      "q": "Why was the second e-mail sent?",
+      "opts": [
+        "To offer to replace an item",
+        "To confirm the time of a delivery",
+        "To tell Mr. Roberts how to place an online order",
+        "To inform Mr. Roberts of a sales promotion"
+      ],
+      "a": 0,
+      "point": "寫信目的——providing you with a replacement bookshelf",
+      "why": "題目問：為什麼會寄第二封信？第二封信先為商品損壞道歉，然後說會提供新的書櫃來換（a replacement bookshelf），還免費到府組裝、載走舊的，所以是提出要替他換貨，選 A。B 是陷阱：信裡是請他自己打電話或上網「預約」配送時間，不是跟他確認時間；C 教他怎麼下單、D 通知促銷活動都不是。"
+    },
+    {
+      "id": "p3194",
+      "no": "3-94",
+      "part": "p7",
+      "ps": "p3-191",
+      "n": 194,
+      "q": "What does Mr. Potts NOT offer to do?",
+      "opts": [
+        "Send Mr. Roberts a new item",
+        "Issue a discount coupon",
+        "Pick up a damaged item",
+        "Assemble the new item"
+      ],
+      "a": 1,
+      "point": "NOT 題——一個一個對，找沒提到的",
+      "why": "題目問：Potts 先生「沒有」說要做什麼？第二封信說會提供新的書櫃（A）、到府替他組裝（D）、把損壞的書櫃載走（C）。折扣券信裡沒提到，選 B。"
+    },
+    {
+      "id": "p3195",
+      "no": "3-95",
+      "part": "p7",
+      "ps": "p3-191",
+      "n": 195,
+      "q": "What is suggested on the order form?",
+      "opts": [
+        "Mr. Roberts entered some incorrect information.",
+        "Some items will be delivered on May 14.",
+        "A shipping charge will be refunded.",
+        "Mr. Roberts ordered an additional item."
+      ],
+      "a": 3,
+      "point": "讀表格——訂單上除了換貨的書櫃還多了一張地毯",
+      "why": "題目問：從訂單可以知道什麼？訂單上除了 0 元的木製書櫃（換貨的那一個，代碼跟第二封信給的一樣），還有一張 36.98 元的地毯（Rug），所以他多訂了一樣東西，選 D。B 5 月 14 日是下訂單的日期，希望的配送日是 5 月 16 日；C 運費是因為滿 30 元免運所以是 0 元，不是退還；A 填錯資料看不出來。"
+    },
+    {
+      "id": "p3196",
+      "no": "3-96",
+      "part": "p7",
+      "ps": "p3-196",
+      "n": 196,
+      "q": "According to the itinerary, where will Mr. Martin pick his rental car up from?",
+      "opts": [
+        "The Central Street Hotel",
+        "Christchurch International Airport",
+        "Sleek Rentals",
+        "Camden Medical Supplies"
+      ],
+      "a": 0,
+      "point": "找細節——drop off a rental car for you at the hotel",
+      "why": "題目問：依行程表，Martin 先生會在哪裡拿到租的車？行程表說 Sleek Rentals 會在他抵達的隔天上午 9 點前，把車送到飯店（at the hotel）給他，而他住的是 Central Street Hotel，選 A。B 是陷阱：在機場是司機來接他去飯店，不是在那裡拿車；C Sleek Rentals 是租車公司，車是他們送過來的，不用去他們那裡拿。"
+    },
+    {
+      "id": "p3197",
+      "no": "3-97",
+      "part": "p7",
+      "ps": "p3-196",
+      "n": 197,
+      "q": "Why will an additional fee be charged?",
+      "opts": [
+        "To hire a driver",
+        "To change a flight reservation",
+        "To carry extra luggage",
+        "To have vegetarian meals"
+      ],
+      "a": 2,
+      "point": "兩篇對照——樣品 27 公斤，超過行李上限 25 公斤",
+      "why": "題目問：為什麼會被多收一筆費用？要行程表和第一封信一起看。行程表最下面說行李上限 25 公斤，超重每公斤收 15 元；第一封信說他要多帶的樣品大約 27 公斤，還要多帶一個行李箱，一定會超重，所以是因為多帶行李，選 C。這題照書上的答案選 C。B 是陷阱：改航班要「在 6 月 9 日之後」才加收 15%，那是有條件的，他 6 月 8 日就在處理了。"
+    },
+    {
+      "id": "p3198",
+      "no": "3-98",
+      "part": "p7",
+      "ps": "p3-196",
+      "n": 198,
+      "q": "In the first e-mail, the word \"promising\" in paragraph 3, line 1, is closest in meaning to",
+      "opts": [
+        "assuring",
+        "guaranteed",
+        "hopeful",
+        "unique"
+      ],
+      "a": 2,
+      "point": "同義字——promising（有希望的、有前途的）≈ hopeful",
+      "why": "題目問：第一封信第三段的 promising 意思最接近哪一個？原句是 This is a promising opportunity，後面說對方「很有可能」成為大客戶，所以是「很有希望的機會」，最接近 hopeful，選 C。A、B 是陷阱：promising 雖然長得像 promise（保證），但意思不是「保證的」，後面也只說 strong possibility（很有可能），不是一定；unique 是獨特的。"
+    },
+    {
+      "id": "p3199",
+      "no": "3-99",
+      "part": "p7",
+      "ps": "p3-196",
+      "n": 199,
+      "q": "What is suggested about Camden Medical Supplies?",
+      "opts": [
+        "It specializes in first-aid products.",
+        "It is based in New Zealand.",
+        "It has acquired a government contract.",
+        "It is closed for a week in July."
+      ],
+      "a": 1,
+      "point": "兩篇對照——總公司在 Christchurch，Christchurch 在紐西蘭",
+      "why": "題目問：關於 Camden Medical Supplies，可以知道什麼？要第一封信和行程表一起看。信裡說請 Martin 趁去基督城（Christchurch）的時候，到這家公司的總公司（headquarters）跟總經理見面；行程表的飯店地址寫 Christchurch 在紐西蘭。所以這家公司的總部在紐西蘭，選 B。A 專賣急救用品、C 拿到政府合約、D 七月休息一週，都沒提到。"
+    },
+    {
+      "id": "p3200",
+      "no": "3-100",
+      "part": "p7",
+      "ps": "p3-196",
+      "n": 200,
+      "q": "What will happen on July 9?",
+      "opts": [
+        "A set of product samples will be shipped.",
+        "Mr. Martin's membership points will expire.",
+        "A client will return from vacation.",
+        "Mr. Bond will be busy."
+      ],
+      "a": 3,
+      "point": "兩篇對照——originally discussed 的那一天＝7 月 9 日",
+      "why": "題目問：7 月 9 日會發生什麼事？要兩封信一起看。第一封信說 Bond 先生本來跟 Cambridge 說他 7 月 9 日有空；第二封信裡 Martin 說，Bond 先生告訴他「原本講好的那一天」沒空了，之後幾天才有空。原本講好的那一天就是 7 月 9 日，所以那天 Bond 先生會很忙，選 D。A 樣品是 Martin 自己帶去的，不是寄的；B 會員點數到期、C 客戶度假回來都沒提到。"
     }
   ],
   "passages": {
@@ -7291,6 +8483,208 @@
         }
       ],
       "zh": "【議程表】\n第 9 屆年度小型企業研討會\n議程（最後更新：8 月 13 日）\n\n上午 8:45｜開幕致詞：Leo Blair 先生（地方商會）\n上午 9:00｜稅法的變動：Rupert Smythe 先生（Smythe & Associates 稅務律師事務所）\n上午 9:45｜成長策略：Sophie Marceau 女士（Pronto Print 公司）\n上午 10:30｜上午休息\n上午 11:00｜社區推廣：Gloria Estefan 博士（Brackley 大學）\n中午 12:00｜人力資源管理：Terrance Trent 先生（Trans Corp. 公司）\n下午 1:00｜午餐\n下午 2:00｜現金流和財務規劃：Michelle Yeo 女士（AsiaPac 銀行）\n下午 3:00｜公開論壇（問答）\n下午 4:00｜閉幕致詞：Leo Blair 先生（地方商會）\n\n議程可能不另行通知就變動，最新資訊和細節請上網查看。\n\n【電子郵件】\n收件人：Leo Blair\n寄件人：Gloria Estefan\n日期：8 月 25 日\n主旨：小型企業研討會\n\nBlair 先生您好：\n\n非常感謝您熱情邀請我在即將舉行的小型企業研討會演講。我去年第一次在這個活動演講，親眼看到這是多有價值的研討會，所以收到您的邀請、能再次對與會者演講，我非常高興。可惜今年 10 月大學這邊會非常忙，因為我必須在那之前完成一個新的課程。在這種情況下，我恐怕只能婉拒您的好意。不過，我可以推薦一位適合貴研討會的人，只是他主要的專長跟我很不一樣。如果您想多了解，隨時跟我聯絡。造成不便請見諒，也祝今年的研討會圓滿成功。\n\nGloria Estefan 敬上\n\n【信件】\n11 月 10 日\n\nAlex Higgins\nGreene & Sons 物流公司\n（地址）\n\nHiggins 先生您好：\n\n這麼晚才寫信給您，真的很抱歉；現在是一年裡很忙的時候，我們正在做年度報告。首先要謝謝您在很臨時的情況下，替補上場在小型企業研討會演講。您對業界的經驗和對未來趨勢的見解，讓您的演講成為當天最受好評的幾場之一。我收到非常多正面的回饋，很多人對您的即時貨物追蹤應用程式很感興趣。再次謝謝您分享專業，祝您未來一切順利。\n\nLeo Blair 敬上"
+    },
+    "p3-131": {
+      "title": "Questions 131-134 refer to the following article.",
+      "text": "Local theatergoers welcomed last week's reopening of the celebrated Chorley Little Theater. The performance of Oliver was the first stage {131} at the venue after it closed for refurbishment six months ago.\n\nThe renovation included the installation of a high-tech lighting system {132} new seating to update the theater's appearance and to enhance audience comfort. When asked to provide feedback, the first guests at the theater applauded for the appearance and feel of the newly {133} venue. {134}\n\nAlthough most of the tickets for Oliver have sold out, a few are still available for sale at the theater's box office.",
+      "zh": "知名的 Chorley Little Theater 上週重新開幕，當地的戲迷都很歡迎。《Oliver》是這個場地六個月前關閉整修之後的第一齣舞台作品。\n\n這次整修包括安裝高科技的燈光系統，還有換新座椅，讓劇院的外觀更新，觀眾也坐得更舒服。被問到感想時，第一批進場的觀眾都稱讚這個剛整修好的場地看起來和感覺起來都很棒。演員們也喜歡劇院的改變。\n\n《Oliver》的票雖然大多賣完了，劇院售票處還有幾張可以買。"
+    },
+    "p3-135": {
+      "title": "Questions 135-138 refer to the following manual.",
+      "text": "This manual contains {135} that will help you install your Bransla device. If you carefully follow these instructions, your new system will provide you with years of consistent service. If you or the installer has any questions about the electrical configuration of the system or if you have any other inquiries related to the installation, please seek the services of a {136} electrician.\n\n{137} the installation instructions are not properly followed, the Bransla system may not work as intended. Furthermore, improper installation may void the warranty. {138}",
+      "zh": "這本手冊裡有幫您安裝 Bransla 裝置的指南。只要仔細照著這些說明做，您的新系統就能穩定運作很多年。如果您或安裝人員對系統的電氣配置有任何疑問，或是有其他跟安裝有關的問題，請找合格的電工幫忙。\n\n沒有正確照著安裝說明做的話，Bransla 系統可能無法正常運作。此外，安裝不當可能會讓保固失效。請務必正確遵守安裝步驟。"
+    },
+    "p3-139": {
+      "title": "Questions 139-142 refer to the following letter.",
+      "text": "Mrs. S.E. Garside\n2013 Holborn Street\nKarlington, 90705\n\nDear Mrs. Garside,\n\nPlease accept this letter of acknowledgment to confirm we {139} the Samsway 87HY scanner you recently returned to us. We are very sorry to hear that the item arrived with damaged packaging, and we apologize for any inconvenience caused.\n\nWe have shipped a replacement scanner to you, and it is {140} to reach its destination within two working days.\n\n{141}, we would like to offer you a voucher for 15% off any items you purchase from us in the future.\n\nThank you for your understanding. {142}\n\nClaire Fridam\nCustomer Service Manager,\nSawsway Limited",
+      "zh": "S.E. Garside 太太\n2013 Holborn Street\nKarlington, 90705\n\n親愛的 Garside 太太：\n\n謹以這封確認信通知您，我們已經收到您最近退回的 Samsway 87HY 掃描器。得知商品送達時包裝破損，我們很抱歉，也為造成的不便向您道歉。\n\n我們已經寄出替換的掃描器，預計兩個工作天內送到。\n\n此外，我們想送您一張優惠券，以後跟我們買任何商品都可以打 85 折。\n\n謝謝您的諒解。期待以後有機會再為您服務。\n\nClaire Fridam\n客服經理\nSawsway Limited"
+    },
+    "p3-143": {
+      "title": "Questions 143-146 refer to the following notice.",
+      "text": "# Apartment Notice\n\nDear Resident,\n\nRecently, there {143} a lot of trash left on the grass in Worden Park, which is on the 19th floor of the building. I would like to remind you that no individuals, {144} the cleaning staff, are permitted to walk on the grass as per our house rules. To ensure that the grass is kept clean and tidy, please do not leave garbage on it.\n\nPlease also note that pets should be exercised in Chorley Park, which is located adjacent to our building. {145}, children are required to adhere to the same rules, and it is the responsibility of their parents or guardians to ensure that they do so.\n\n{146}\n\nThanks in advance for your understanding on this matter.\n\nAnne Jules\nJervois Apartment Manager",
+      "zh": "公寓公告\n\n親愛的住戶：\n\n最近，大樓 19 樓 Worden Park 的草地上有很多垃圾。我想提醒大家，依照住戶規約，除了清潔人員以外，任何人都不能走在草地上。為了讓草地保持乾淨整齊，請不要把垃圾留在上面。\n\n也請注意，寵物要帶到我們大樓旁邊的 Chorley Park 活動。此外，小孩也要遵守同樣的規定，父母或監護人有責任確認他們做到。\n\n想進一步了解住戶規約，請洽管理辦公室。\n\n先謝謝各位的諒解。\n\nAnne Jules\nJervois 公寓經理"
+    },
+    "p3-147": {
+      "title": "Questions 147-148 refer to the following card.",
+      "docs": [
+        {
+          "k": "卡片",
+          "text": "# Casa Williams\n30 Regent Street, Chippendale, Sydney, NSW 2008\nwww.casawillimams.com.au\n\nThis card entitles you to a 20% discount on any of our fine China dining sets!\n\nWe also offer a 10% discount on any purchase from our ceramic dining collection.\n\nThese discounts are valid until December 31.\n\n• This discount card is valid only at our Sydney stores."
+        }
+      ],
+      "zh": "Casa Williams\n30 Regent Street, Chippendale, Sydney, NSW 2008\n\n憑這張卡，購買我們任何一組精美瓷器餐具都可以打 8 折！\n\n陶瓷餐具系列的任何商品也可以打 9 折。\n\n這些折扣的使用期限到 12 月 31 日。\n\n・這張折扣卡只能在我們雪梨的門市使用。"
+    },
+    "p3-149": {
+      "title": "Questions 149-150 refer to the following notice.",
+      "docs": [
+        {
+          "k": "公告",
+          "text": "Neo Books is pleased to hold a public reading by Jane Yolen, a writer of children's books, on Friday, May 3, from 4:00 P.M. to 6:00 P.M. Ms. Yolen has twice won the Cambridge Children's Book Award. For this public reading, Ms. Yolen will be reading from The Cloud Castle. This novel is the third and final installment in the Let's Play in the Clouds series, all of which have been bestsellers for the last two years and received acclaim from book critics. Take advantage of this opportunity to meet one of the most famous children's book writers in the world! Tickets are $6 and can be bought from Neo Books, 126 Houghton Road, Cambridge, or you can call the store to purchase tickets at 581-4422."
+        }
+      ],
+      "zh": "Neo Books 很高興在 5 月 3 日星期五下午 4 點到 6 點，舉辦童書作家 Jane Yolen 的公開朗讀會。Yolen 女士得過兩次劍橋童書獎。這次朗讀會，她會朗讀《The Cloud Castle》。這本小說是「Let's Play in the Clouds」系列的第三集，也是最後一集；這個系列過去兩年每一本都是暢銷書，也受到書評家的好評。把握這個機會，見見世界上最有名的童書作家之一！門票 6 元，可以到 Neo Books（劍橋 Houghton Road 126 號）買，也可以打 581-4422 向書店購票。"
+    },
+    "p3-151": {
+      "title": "Questions 151-152 refer to the following advertisement.",
+      "docs": [
+        {
+          "k": "廣告",
+          "text": "# SEASONAL SALES ASSOCIATE - YOGO\n# November 10\n\nYogo is looking for energetic, hardworking people to join our team for the holiday season.\n\nYogo features contemporary furniture and accessories. We invite you to join our family atmosphere at a fast-growing company.\n\nThe work schedule requires a combination of day, evening, and weekend/holiday work. Come and work with us in a unique environment where you can gain experience and have fun making money! Our seasonal positions are a great way to get your foot in the door at an awesome company.\n\nType: Part-time\nHours: 20-30 per week\nExperience: Experience in customer service and experience working in a team environment\nContact: Nancy Wu\nHow to apply: In person at store or e-mail your résumé to nwu@yogo.ca"
+        }
+      ],
+      "zh": "短期銷售人員——YOGO\n11 月 10 日\n\nYogo 正在找有活力、肯努力的人，在假期旺季加入我們的團隊。\n\nYogo 賣的是現代風格的家具和配件。歡迎您加入這家快速成長、氣氛像家庭一樣的公司。\n\n班表會有白天、晚上和週末／假日的班。來跟我們一起在獨特的環境工作，累積經驗，開心賺錢！我們的短期職缺是踏進這家超棒公司的好機會。\n\n類型：兼職\n時數：每週 20 到 30 小時\n經驗：有客服經驗，也有團隊合作的經驗\n聯絡人：Nancy Wu\n應徵方式：親自到店裡，或把履歷 e-mail 到 nwu@yogo.ca"
+    },
+    "p3-153": {
+      "title": "Questions 153-154 refer to the following text message chain.",
+      "docs": [
+        {
+          "k": "簡訊",
+          "text": "Dave Edwards [4:01 P.M.]\nHi, Sharon. Where are you at the moment?\n\nSharon Steel [4:03 P.M.]\nI'm still in the office.\n\nDave Edwards [4:04 P.M.]\nI'm at the city clinic for a checkup. I should be finished by 4:45.\n\nSharon Steel [4:08 P.M.]\nWould you like me to pick you up?\n\nDave Edwards [4:10 P.M.]\nThat would be great. Do you know where the clinic is? It recently relocated."
+        }
+      ],
+      "zh": "Dave Edwards［下午 4:01］\n嗨，Sharon。妳現在在哪裡？\n\nSharon Steel［下午 4:03］\n我還在辦公室。\n\nDave Edwards［下午 4:04］\n我在市立診所做健康檢查，應該 4:45 前會結束。\n\nSharon Steel［下午 4:08］\n要我去接你嗎？\n\nDave Edwards［下午 4:10］\n那太好了。妳知道診所在哪裡嗎？它最近搬家了。"
+    },
+    "p3-155": {
+      "title": "Questions 155-157 refer to the following advertisement.",
+      "docs": [
+        {
+          "k": "廣告",
+          "text": "# River Cree Inn\n\nSituated in the beautiful countryside, the River Cree Inn is only 20 minutes away from downtown Edmonton and 40 minutes from Edmonton Airport. The River Cree Inn is an ideal location for business travelers. Our rooms have office equipment, Internet access, and, of course, plenty of space. In addition, our guests can have access to our fitness center for a minimal charge.\n\nWith conference rooms ranging from small to large, the River Cree Inn is the perfect place for corporations to hold business events. Our staff will be happy to help you plan your next business meeting.\n\nFor reservations, please contact the front desk at 780-484-2121 or e-mail us at reservation@rivercreeinn.com. To speak with one of our event planners directly, please call 780-484-2100. More information about the River Cree Inn, including detailed directions, can be seen on our website at www.rivercreeinn.com."
+        }
+      ],
+      "zh": "River Cree Inn\n\nRiver Cree Inn 位在美麗的鄉間，離艾德蒙頓市中心只要 20 分鐘，離艾德蒙頓機場 40 分鐘，是商務旅客理想的住宿地點。我們的房間有辦公設備、網路，當然還有寬敞的空間。此外，房客只要付一點點費用就可以使用健身中心。\n\n我們有大大小小的會議室，是企業辦商務活動的最佳場地。我們的員工很樂意幫您規劃下一場商務會議。\n\n訂房請打 780-484-2121 找櫃檯，或 e-mail 到 reservation@rivercreeinn.com。想直接跟活動企劃人員談，請打 780-484-2100。River Cree Inn 的更多資訊（包括詳細的交通路線），請看我們的網站 www.rivercreeinn.com。"
+    },
+    "p3-158": {
+      "title": "Questions 158-160 refer to the following e-mail.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: <mayahilton@bigmail.com>\nFrom: <customerhelp@novaris.com>\nDate: November 21\nSubject: Your service complaint\n\nDear Ms. Hilton,\n\nNovaris is proud to have earned a solid reputation for being the leading name in our industry. This has been possible due to our successful track record of providing exceptional service to our customers via various channels. According to our records, you contacted our Customer Service Department on November 7, and the time it took to deal with your inquiry exceeded our required response time.\n\nI would like to apologize for any inconvenience the wait caused you. Novaris operates a strict policy of ensuring all customer inquiries are responded to within a target time. However, over the last few weeks, we have experienced issues as a result of system changes and an increase in the volume of customer calls.\n\nI am writing to assure you that we have made a concerted effort to address the problems and that service levels have now been returned to our high standards. As a form of compensation for not meeting our service standards, I have applied $30 to your account. This payment will show on your next phone bill, which will be sent to you in the first week of December.\n\nThank you for choosing Novaris.\n\nBest regards,\n\nPercy Guy\nCustomer Service Director"
+        }
+      ],
+      "zh": "收件人：<mayahilton@bigmail.com>\n寄件人：<customerhelp@novaris.com>\n日期：11 月 21 日\n主旨：您的服務客訴\n\n親愛的 Hilton 女士：\n\nNovaris 很自豪能成為業界的領導品牌，建立穩固的名聲。這都是因為我們一直透過各種管道提供顧客優異的服務。依照我們的紀錄，您在 11 月 7 日聯絡過我們的客服部門，而處理您的問題花的時間超過了我們規定的回覆時間。\n\n讓您久等造成不便，我要向您道歉。Novaris 有嚴格的規定，所有顧客的詢問都要在目標時間內回覆。但過去幾週，因為系統更動和顧客來電量增加，我們出了一些狀況。\n\n我寫這封信是要向您保證，我們已經一起努力解決這些問題，服務水準現在已經回到原本的高標準。為了補償這次沒有達到服務標準，我已經撥了 30 元到您的帳戶。這筆款項會出現在您下一期的電話帳單上，帳單會在 12 月的第一週寄給您。\n\n感謝您選擇 Novaris。\n\nPercy Guy\n客服主管"
+    },
+    "p3-161": {
+      "title": "Questions 161-163 refer to the following article.",
+      "docs": [
+        {
+          "k": "報導",
+          "text": "# City Gives New Landmark the Thumbs Up\n\nFRIDAY, JULY 12 – Since it was first built in 1852, the Central Exchange Building on 7th Avenue has been one of the city's most famous landmarks. In addition to playing a major role in commerce, it was also home to Weston's first department store before the building was destroyed by a fire in 1965. Following the fire, the Central Exchange closed, and suburbanization gradually harmed Weston's downtown vitality. As businesses started to relocate elsewhere, the once-affluent area transformed from rows of enchanting Edwardian buildings into abandoned ruins. The situation remained unchanged for almost a generation.\n\nIn the 1990s, a series of renovation projects returned the downtown area to its former glory. Mayor Mike Barnes noted, \"The historical buildings are a sight to behold, and the streets are much cleaner and safer.\" However, the Central Exchange was not included in the revitalization plan, and it remained in a state of disrepair as calls to invest in the building were ignored due to a lack of funds. On Wednesday, city officials finally gave the authorization to fund the restoration of the Central Exchange. According to the current plans, the upper half of the building will be converted into luxury apartments while the lower levels will feature a range of shops, restaurants, and entertainment venues.\n\nHowever, there is just one problem remaining. The clock in the building's famous clock tower has been frozen since the fire in 1965. Mr. Barnes stated that city planners would like to fix the clock but a number of concerns have been raised regarding the noise pollution caused by the bells. The Weston Historical Society has called for the building, including its clock tower and bells, to be fully restored. \"The chimes of the clock have a long history, and they should ring once again,\" said the president of the association, Shelley Alston. She has suggested that the volume and frequency of the chimes should be reduced rather than removing them all together."
+        }
+      ],
+      "zh": "市府對新地標點頭\n\n7 月 12 日星期五——第七大道上的 Central Exchange 大樓從 1852 年蓋好以來，一直是這個城市最有名的地標之一。它除了在商業上扮演重要角色，在 1965 年被大火燒毀以前，也是 Weston 第一家百貨公司的所在地。火災之後，Central Exchange 關閉了，郊區化也慢慢削弱了 Weston 市中心的活力。隨著商家開始搬到別處，這個曾經富裕的地區，從一排排迷人的愛德華時代建築變成被遺棄的廢墟。這種情況將近一個世代都沒有改變。\n\n1990 年代，一連串的整修計畫讓市中心恢復了過去的榮景。市長 Mike Barnes 說：「這些歷史建築很值得一看，街道也乾淨、安全多了。」不過 Central Exchange 沒有被納入復興計畫，因為缺乏經費，投資這棟建築的呼聲一直被忽略，它也就一直年久失修。星期三，市府官員終於核准撥款修復 Central Exchange。依照目前的計畫，大樓的上半部會改建成豪華公寓，下面的樓層會有各種商店、餐廳和娛樂場所。\n\n不過還剩一個問題。大樓那座有名的鐘樓，上面的鐘從 1965 年火災以後就停了。Barnes 先生說，都市計畫人員想把鐘修好，但有不少人擔心鐘聲造成的噪音污染。Weston 歷史學會呼籲把整棟建築完整修復，包括鐘樓和鐘。學會會長 Shelley Alston 說：「這口鐘的鐘聲有很長的歷史，應該要再次響起。」她建議把鐘聲的音量和次數降低，而不是全部拿掉。"
+    },
+    "p3-164": {
+      "title": "Questions 164-167 refer to the following e-mail.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "Dear Samantha Mensch,\n\nI'm writing to thank you for the wonderful review article you wrote about our Thai restaurant in the magazine Gourmet London. My employees and I at the Golden Elephant were so delighted to see our restaurant featured in a national magazine, and we're very grateful for the coverage. [1] I'd also like to say thank you for the attention you paid to our menu, which we've worked hard to differentiate from those of other businesses. [2]\n\nI'm also pleased to announce that we'll be launching three premium dishes in the upcoming months, and we're also introducing a new budget menu for our lunchtime customers. We believe the next step is to open a second restaurant in London so that we can begin to expose our unique dishes to the rest of the capital. [3]\n\nOnce again, I'd like you to know how much I appreciate the fantastic exposure. [4]\n\nSincerely,\n\nPreeyah Kaewsak\nGolden Elephant Restaurant, South Woodford"
+        }
+      ],
+      "zh": "親愛的 Samantha Mensch：\n\n我寫這封信是要謝謝您在《Gourmet London》雜誌上，替我們的泰國餐廳寫了那篇很棒的評論。我和 Golden Elephant 的員工看到我們的餐廳登上全國性的雜誌都非常高興，很感謝這篇報導。也要謝謝您特別留意我們的菜單，我們一直很努力讓它跟別家不一樣。\n\n我也很高興告訴您，接下來幾個月我們會推出三道高級菜色，還會替午餐時段的客人推出新的平價菜單。我們認為下一步是在倫敦開第二家餐廳，這樣就能開始讓首都其他地區的人也認識我們獨特的菜色。事實上，我們目前正在考慮牛津街。\n\n再說一次，我真的很感謝這麼棒的曝光。\n\nPreeyah Kaewsak\nGolden Elephant Restaurant，South Woodford"
+    },
+    "p3-168": {
+      "title": "Questions 168-171 refer to the following letter.",
+      "docs": [
+        {
+          "k": "信件",
+          "text": "November 15\n\nDr. Susan J. Lloyd\nH.T. Barker National Nutrition Center\n92 Rockland Street\nAtwater, CA 95301\n\nDear Dr. Singh:\n\nI'm delighted to inform you that, on behalf of the International Nutritional Health Conference (INHC) committee, you have been selected as the speaker at our event in Vienna, Austria, next year. [1] The INHC will take place in the Amadeus Conference Center at the Hotel Maria Zernova from February 9 to 13.\n\nWe will meet with leading nutritional scientists to discuss a range of issues on the topic of genetically modified vitamin sources, and we would like you to present your findings on giant pumpkins, which recently appeared in the Natural Agricultural Science and Nutrition Journal. I believe your pioneering research will be of particular interest to other scientists and attendees at our annual conference. [2]\n\nFurthermore, Dr. Sirius Peruzzi, whom I believe was your research associate at NYU, will be speaking at the INHC on Tuesday, February 9. He will be presenting his findings on hybrid potato-pumpkins, which were recently developed at Bells Lab in England. If you are willing to attend the event, we will arrange for you to speak on Thursday. [3]\n\nPlease find our welcome package for guest speakers attached. It provides the conference aims, the four-day schedule, the guest speaker payment policy, and transportation information. [4] If you would like to accept our offer to speak at the event, please complete the enclosed form and send it to the INHC committee by December 10.\n\nYours Faithfully,\n\nSusan J. Lloyd\nCommittee Chairperson\nInternational Nutritional Health Conference"
+        }
+      ],
+      "zh": "11 月 15 日\n\nSusan J. Lloyd 博士\nH.T. Barker 國家營養中心\n92 Rockland Street\nAtwater, CA 95301\n\n親愛的 Singh 博士：\n\n我很高興代表國際營養健康研討會（INHC）委員會通知您，您獲選為明年我們在奧地利維也納那場活動的講者。INHC 會在 2 月 9 日到 13 日，在 Maria Zernova 飯店的 Amadeus 會議中心舉行。\n\n我們會跟頂尖的營養科學家見面，討論基因改造維生素來源的各種議題，想請您發表您對巨型南瓜的研究發現，這項成果最近刊在《自然農業科學與營養期刊》上。我相信您開創性的研究，會讓我們年度研討會的其他科學家和與會者特別感興趣。\n\n此外，Sirius Peruzzi 博士（我想他是您在紐約大學時的研究夥伴）會在 2 月 9 日星期二在 INHC 演講。他會發表他對馬鈴薯南瓜雜交種的研究發現，這是最近在英國 Bells 實驗室培育出來的。如果您願意參加，我們會安排您在星期四演講。\n\n隨信附上給受邀講者的歡迎資料，裡面有研討會的宗旨、四天的議程、講者酬勞的規定和交通資訊。我也附上了我們在 Maria Zernova 提供的住宿說明。如果您願意接受邀請來演講，請填好附上的表格，在 12 月 10 日以前寄給 INHC 委員會。\n\nSusan J. Lloyd\n委員會主席\n國際營養健康研討會"
+    },
+    "p3-172": {
+      "title": "Questions 172-175 refer to the following online chat discussion.",
+      "docs": [
+        {
+          "k": "線上對話",
+          "text": "Rachel Long [1:30 P.M.]\nHi, all. I just reviewed the copy of the advertisement campaign for our hotel that we plan on running in the Kingston Times and would like to request one change.\n\nNigel Yalk [1:31 P.M.]\nHi, Rachel. What would you like to change?\n\nRachel Long [1:33 P.M.]\nThe ad states that the free airport shuttle bus operates five times a day. However, Mr. James recently added two more runs.\n\nAndrew Rose [1:35 P.M.]\nYes, that's correct. Sun Air recently started to offer more regular flights to the city, and Mr. James is keen to ensure that we do the same.\n\nNigel Yalk [1:37 P.M.]\nOh, no. I sent the ad to the newspaper this morning. The deadline for this Friday's issue was lunchtime today.\n\nAndrew Rose [1:39 P.M.]\nI've worked on ad campaigns with that news outlet before. That place is usually quite flexible. I have a contact who works on the advertisement team. I will get in touch with him and ask if we can make a minor change to the ad.\n\nNigel Yalk [1:40 P.M.]\nThat would be really useful. I know that more shuttle runs will be a major draw for many business travelers, so it would be great to promote them.\n\nRachel Long [1:42 P.M.]\nThanks, Nigel. One more thing that you may wish to check is whether the fax number you provided in the ad is still in use. I'm not sure whether we have a fax number anymore.\n\nNigel Yalk [1:43 P.M.]\nGood point. I'll double-check that immediately."
+        }
+      ],
+      "zh": "Rachel Long［下午 1:30］\n大家好。我剛看完我們飯店打算登在《Kingston Times》的廣告文案，想改一個地方。\n\nNigel Yalk［下午 1:31］\n嗨，Rachel。妳想改什麼？\n\nRachel Long［下午 1:33］\n廣告上寫免費機場接駁車一天五班。但 James 先生最近又加了兩班。\n\nAndrew Rose［下午 1:35］\n對，沒錯。Sun Air 最近開始增加飛這裡的定期航班，James 先生很希望我們也跟著增加。\n\nNigel Yalk［下午 1:37］\n糟了。我今天早上已經把廣告寄給報社了。這個星期五那一期的截稿時間是今天中午。\n\nAndrew Rose［下午 1:39］\n我以前跟那家報社合作過廣告，他們通常滿有彈性的。我認識廣告部門的人，我來聯絡他，問問能不能把廣告小改一下。\n\nNigel Yalk［下午 1:40］\n那就幫大忙了。我知道接駁車班次變多對很多商務旅客很有吸引力，能宣傳一下就太好了。\n\nRachel Long［下午 1:42］\n謝謝，Nigel。還有一件事你可能要確認：你放在廣告上的傳真號碼還有沒有在用。我不確定我們現在還有沒有傳真號碼。\n\nNigel Yalk［下午 1:43］\n說得對。我馬上再確認一次。"
+    },
+    "p3-176": {
+      "title": "Questions 176-180 refer to the following advertisement and e-mail.",
+      "docs": [
+        {
+          "k": "廣告",
+          "text": "# AROUND LONDON DAILY TOURS!\n\nAre you visiting London soon? See all the amazing sites in this city by going on Around London's amazing daily tours! We conduct four tours every day: two in the morning and two in the afternoon. Fees include admission to all sites, double-decker bus transportation, a tour guide, and refreshments. All tours leave from King's Cross Station. Choose from the following packages:\n\n• Historic London: St. Paul's Cathedral, Westminster Abbey, Buckingham Palace, and Trafalgar Square. Bus leaves at 8:30 A.M. from King's Cross and returns to the same location by 12:30 P.M.\n\n• Elizabethan London: Westminster Abbey, Tower of London, Shakespeare's Globe Theatre, and Tower Bridge. Bus leaves at 9 A.M. from King's Cross and returns to the same location by 1 P.M.\n\n• London Shopping: Harrods Department Store, Portobello Market, Camden Market, and Harvey Nichols Department Store. Bus leaves at 1:30 P.M. from King's Cross and returns to the same location by 5:30 P.M.\n\n• London Architecture: Westminster Abbey, the London Eye, Tower Bridge, and Canary Wharf. Bus leaves at 1 P.M. from King's Cross and returns to the same location by 5 P.M.\n\nFor information on rates for both groups and individuals or to make a reservation, visit www.aroundlondontours.co.uk."
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: Jake Murphy <jakem@hotmail.com>\nFrom: Roberta Hanson <robhanson@zoommail.com>\nDate: April 29\nSubject: London Trip\n\nHi, Jake!\n\nYou and your wife must be so excited about your trip! I loved visiting London. Yes, it is quite an expensive city, and you can pay a lot of money for admission fees to all the sites. But I used a tour agency while I was there and highly recommend it. Admission fees for all the sites were included in the price, so it might help you save some money. I visited St. Paul's Cathedral, Westminster Abbey, Buckingham Palace, and Trafalgar Square on my tour, and the cost was only $65. But I know you are interested in Shakespeare, so there is another tour which is offered that I would recommend.\n\nYou don't have to worry about transportation or even drinks as everything is provided. The website is www.aroundlondontours.co.uk if you want more information.\nI hope you have a great trip!\n\nRoberta"
+        }
+      ],
+      "zh": "【廣告】\nAROUND LONDON 每日導覽！\n\n您最近要來倫敦嗎？參加 Around London 超棒的每日導覽，把這個城市所有精彩的景點都看遍！我們每天有四場導覽：上午兩場，下午兩場。費用包含所有景點的門票、雙層巴士接送、導遊和茶點。所有行程都從 King's Cross 車站出發。請從下面的行程挑選：\n\n・歷史倫敦：聖保羅大教堂、西敏寺、白金漢宮和特拉法加廣場。巴士上午 8:30 從 King's Cross 出發，中午 12:30 前回到原地。\n\n・伊莉莎白時代的倫敦：西敏寺、倫敦塔、莎士比亞環球劇場和倫敦塔橋。巴士上午 9 點從 King's Cross 出發，下午 1 點前回到原地。\n\n・倫敦購物：Harrods 百貨、Portobello 市集、Camden 市集和 Harvey Nichols 百貨。巴士下午 1:30 從 King's Cross 出發，下午 5:30 前回到原地。\n\n・倫敦建築：西敏寺、倫敦眼、倫敦塔橋和 Canary Wharf。巴士下午 1 點從 King's Cross 出發，下午 5 點前回到原地。\n\n團體和個人的費用，或是要預約，請上 www.aroundlondontours.co.uk。\n\n【電子郵件】\n收件人：Jake Murphy\n寄件人：Roberta Hanson\n日期：4 月 29 日\n主旨：倫敦行\n\n嗨，Jake！\n\n你和你太太一定很期待這趟旅行！我很喜歡倫敦。沒錯，那是個很貴的城市，所有景點的門票加起來要花不少錢。但我在那裡的時候找了一家旅行社，非常推薦。所有景點的門票都包含在價格裡，可以幫你省一點錢。我那一團去了聖保羅大教堂、西敏寺、白金漢宮和特拉法加廣場，只要 65 元。不過我知道你對莎士比亞有興趣，所以他們還有另一個行程，我會推薦你參加。\n\n交通和飲料都不用擔心，全部都有提供。想知道更多可以看網站 www.aroundlondontours.co.uk。\n祝你們旅途愉快！\n\nRoberta"
+    },
+    "p3-181": {
+      "title": "Questions 181-185 refer to the following memo and article.",
+      "docs": [
+        {
+          "k": "備忘錄",
+          "text": "# MEMO\n\nTo: All Employees\nFrom: Randy Gibbins, Human Resources Manager\nDate: May 31\nSubject: The Street Party\n\nThe traditional Street Party will be held on June 4. As regularly done, Fourth Avenue will be closed to traffic during that date from 7:00 A.M. to 5:00 P.M. All employees are requested to use the service entrance during the day of the street party. Please present your company ID to the guards at the service entrance. Thank you in advance for your patience.\n\nJust like at last year's celebration, Thunder Shipping is one of the event sponsors. The top managers, including CEO Blake Robertson, will attend the event along with their families. Everyone is also encouraged to participate in the annual celebration. This has become a part of our annual recreational program. Hope to see everyone there!"
+        },
+        {
+          "k": "報導",
+          "text": "# The Street Party starts soon!\nby James Daniels\n\nTAUNTON (JUNE 4, 2018) – Taunton is celebrating its annual Street Party with the community. The activity was started as part of a community recreation program in 2012. Several companies with offices on Fourth Avenue usually serve as sponsors of the events.\n\nThe party is scheduled to start at 8:00 A.M. and will end at 4:30 P.M. More than 50 exhibitors will be at the event. For this year, the theme of the event is family fun. Souvenir stands, various park rides, market stalls, and craft workshops can be enjoyed by attendees. Live performances and entertainment will take place to make the event more fun.\n\nDetails of all the activities will be published in the Taunton Gazette as well as on the website of the Taunton Town Center. Leaflets containing more details of the events will be distributed by shops and libraries to encourage more people to attend. According to the organizers, most of the activities are free of charge. For more information, contact Martha Stewart at (877) 345-255661."
+        }
+      ],
+      "zh": "【備忘錄】\n收件人：全體員工\n寄件人：人力資源部經理 Randy Gibbins\n日期：5 月 31 日\n主旨：街頭派對\n\n傳統的街頭派對會在 6 月 4 日舉行。跟往年一樣，第四大道當天上午 7 點到下午 5 點禁止車輛通行。街頭派對當天，請所有員工改走員工出入口，並在員工出入口向警衛出示公司的員工證。先謝謝大家的耐心配合。\n\n跟去年的慶祝活動一樣，Thunder Shipping 是活動的贊助商之一。包括執行長 Blake Robertson 在內的高階主管都會帶家人參加。也鼓勵大家一起參加這個年度慶祝活動，它已經是我們年度休閒活動的一部分。希望到時候見到大家！\n\n【報導】\n街頭派對即將開始！\n撰文：James Daniels\n\nTaunton（2018 年 6 月 4 日）——Taunton 正在和社區一起慶祝一年一度的街頭派對。這個活動從 2012 年開始，是社區休閒活動計畫的一部分。在第四大道有辦公室的幾家公司，通常都會擔任活動的贊助商。\n\n派對預定上午 8 點開始，下午 4:30 結束，會有超過 50 個攤商參加。今年活動的主題是闔家同樂，有紀念品攤位、各種遊樂設施、市集攤位和手作工作坊。現場還有表演和娛樂節目，讓活動更好玩。\n\n所有活動的細節會刊在《Taunton Gazette》和 Taunton Town Center 的網站上。商店和圖書館也會發傳單，上面有更多活動細節，鼓勵更多人參加。主辦單位說，大部分的活動都是免費的。想知道更多，請打 (877) 345-255661 找 Martha Stewart。"
+    },
+    "p3-186": {
+      "title": "Questions 186-190 refer to the following e-mails and table.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: June Whitfeld\nFrom: Cara Ramsbottom\nDate: July 1, 2018\nSubject: Quotations for landscaping services\n\nHi, June,\n\nFurther to your recent request, I contacted four landscaping companies to request quotations for the work we require to improve the appearance of the area outside the building. Please find the table attached that contains the full details of the estimates I received.\n\nI would appreciate it if you could inform me how flexible you are in terms of the budget of $5,000 and the target completion date of November 3.\n\nAs you will see from the attached table, each proposal is relatively unique, and it is difficult to decide which provider to recommend. However, I do have previous experience working with the most expensive vendor and can vouch for the quality of its work. I am confident that firm will do good work.\n\nPlease inform me of the next step you wish to take.\n\nCara\nBuilding Facilities Manager"
+        },
+        {
+          "k": "表格",
+          "text": "|Provider|Vegetation and Shrubbery|Earliest Completion Date|Estimate|Notes\n|Moreton Gardens Landscaping|Carnations, box tree hedges, and roses|October 15|$3,400|Bright and colorful design\n|Robeson Gardens|Lavender and juniper bushes|October 30|$3,600|Fragrant flowers that will attract wildlife\n|Heavenly Garden Sculpting|Hyacinths, chrysanthemums, and roses|November 9|$5,900|Expensive but will remain colorful all year round\n|Shrubs Plus|Hedges and bushes|November 1|$2,500|Lowest price but relatively plain design"
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: Cara Ramsbottom\nFrom: June Whitfeld\nDate: July 2\nSubject: Quotations for landscaping services\n\nHi, Cara,\n\nThanks for your e-mail and the detailed information.\n\nUnfortunately, we are only able to consider providers who are able to complete the project in advance of the targeted completion date because we are hosting an open house in the middle of November and it is important that the landscaping be completed by then.\n\nI personally think that the fragrant flowers would be a nice addition and might be more attractive than box hedges, so let's go with that option.\n\nI want to take this opportunity to tell you that I have been impressed with the way in which you have handled this task. Given the fact that you are new to the role, your approach has been commendable.\n\nPlease make the appropriate arrangements with the vendor and let me know when you have finalized the work schedule.\n\nBest regards,\n\nJune Whitfeld\nGeneral Manager"
+        }
+      ],
+      "zh": "【電子郵件一】\n收件人：June Whitfeld\n寄件人：Cara Ramsbottom\n日期：2018 年 7 月 1 日\n主旨：庭園造景報價\n\n嗨，June：\n\n照妳最近的要求，我聯絡了四家庭園造景公司，請他們替改善大樓外面那一區外觀的工程報價。我收到的估價細節都在附上的表格裡。\n\n想請妳告訴我，5,000 元的預算和 11 月 3 日的目標完工日，有多少彈性。\n\n妳從附上的表格可以看到，每一家的提案都很不一樣，很難決定要推薦哪一家。不過我以前跟最貴的那一家合作過，可以替他們的施工品質擔保。我有信心那家公司會做得很好。\n\n請告訴我妳想怎麼進行下一步。\n\nCara\n大樓設施經理\n\n【表格】\n廠商｜植栽和灌木｜最早完工日｜估價｜備註\nMoreton Gardens Landscaping｜康乃馨、黃楊樹籬和玫瑰｜10 月 15 日｜3,400 元｜明亮多彩的設計\nRobeson Gardens｜薰衣草和杜松灌木｜10 月 30 日｜3,600 元｜會吸引野生動物的香花\nHeavenly Garden Sculpting｜風信子、菊花和玫瑰｜11 月 9 日｜5,900 元｜貴，但一整年都色彩繽紛\nShrubs Plus｜樹籬和灌木｜11 月 1 日｜2,500 元｜最便宜，但設計比較單調\n\n【電子郵件二】\n收件人：Cara Ramsbottom\n寄件人：June Whitfeld\n日期：7 月 2 日\n主旨：庭園造景報價\n\n嗨，Cara：\n\n謝謝妳的信和詳細的資料。\n\n很可惜，我們只能考慮能在目標完工日之前做完的廠商，因為 11 月中我們要辦開放參觀日，造景一定要在那之前完成。\n\n我個人覺得香花會很加分，可能比黃楊樹籬更吸引人，所以我們就選那個方案吧。\n\n我想趁這個機會告訴妳，妳處理這件事的方式讓我印象很深刻。妳才剛接這個職位，能做到這樣很值得稱讚。\n\n請跟廠商做好安排，工程時間表確定之後告訴我。\n\nJune Whitfeld\n總經理"
+    },
+    "p3-191": {
+      "title": "Questions 191-195 refer to the following e-mails and order form.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: <customer.services@homecare.com>\nFrom: <jroberts@androidmail.com>\nDate: May 12\nSubject: Online Order T-8745\n\nTo Whom It May Concern:\n\nLast weekend, I placed an order online for a new bookcase. The box in which the bookcase was shipped appeared to be undamaged when I signed for the item. However, when I unpacked it, I found that the side of the bookcase was severely scratched.\n\nI have attached some pictures of the bookcase and the packaging for your attention.\n\nI have purchased many items from you online in the past without incident. As opposed to a refund, I would appreciate it if you could send me a replacement bookshelf. Please resolve this matter at your earliest convenience.\n\nBest regards,\n\nJ. Roberts"
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: <jroberts@androidmail.com>\nFrom: <customer.services@homecare.com>\nDate: May 12\nSubject: Online Order T-8745\n\nDear Mr. Roberts,\n\nThank you for contacting us regarding online order T-8745.\n\nPlease accept our sincere apologies for the fact that the item arrived damaged. In addition to providing you with a replacement bookshelf, we would like to arrange for our delivery team to assemble the item for you in your home and to remove the damaged bookcase at no additional charge.\n\nPlease contact our toll-free customer call center at 1-800-786-5423 between 9:30 A.M. and 5:30 P.M. from Monday to Friday to schedule delivery. Alternatively, you can book a delivery slot online at any time. Simply enter the code BKSHLF2645JMG in the item field.\n\nOnce again, we apologize for any inconvenience caused.\n\nBest regards,\n\nHarry Potts\nManager, Homecare Customer Service"
+        },
+        {
+          "k": "訂單",
+          "text": "# Order Form\n\nName: Roberts, Jim\nDate: Sat., May 14, 8:54 P.M.\nOrder No. 3712-C\n\n|Item(s)|Item No.|Price\n|Wooden bookshelf|BKSHLF2645JMG|$0.00\n|Rug|RUG3309|$36.98\n|Shipping||$0.00\n|ORDER TOTAL||$36.98\n\n|Payment|Debit Card\n|Preferred Delivery Date|Mon., May 16\n|Preferred Delivery Time|02:00 - 05:00 P.M.\n\nSpend over $30.00 and get free shipping!"
+        }
+      ],
+      "zh": "【電子郵件一】\n收件人：<customer.services@homecare.com>\n寄件人：<jroberts@androidmail.com>\n日期：5 月 12 日\n主旨：線上訂單 T-8745\n\n敬啟者：\n\n上週末我在網路上訂了一個新書櫃。簽收的時候，裝書櫃的箱子看起來沒有損壞。但拆開之後，我發現書櫃的側面有很嚴重的刮痕。\n\n我附上了幾張書櫃和包裝的照片，請你們看一下。\n\n我以前在你們的網站買過很多東西，從來沒出過問題。我不要退款，希望你們寄一個新的書櫃來換。請盡快處理這件事。\n\nJ. Roberts\n\n【電子郵件二】\n收件人：<jroberts@androidmail.com>\n寄件人：<customer.services@homecare.com>\n日期：5 月 12 日\n主旨：線上訂單 T-8745\n\n親愛的 Roberts 先生：\n\n謝謝您就線上訂單 T-8745 跟我們聯絡。\n\n商品送到時有損壞，請接受我們誠摯的道歉。除了提供您一個新的書櫃，我們還想安排配送人員到府替您組裝，並把損壞的書櫃載走，這些都不另外收費。\n\n請在星期一到星期五上午 9:30 到下午 5:30 之間，撥免付費客服專線 1-800-786-5423 預約配送時間。您也可以隨時上網預約配送時段，只要在品項欄輸入代碼 BKSHLF2645JMG 就可以了。\n\n造成不便，再次向您致歉。\n\nHarry Potts\nHomecare 客服經理\n\n【訂單】\n姓名：Roberts, Jim\n日期：5 月 14 日星期六，晚上 8:54\n訂單編號：3712-C\n\n品項｜品項代碼｜價格\n木製書櫃｜BKSHLF2645JMG｜0 元\n地毯｜RUG3309｜36.98 元\n運費｜｜0 元\n訂單總額｜｜36.98 元\n\n付款方式：簽帳金融卡\n希望配送日期：5 月 16 日星期一\n希望配送時段：下午 2 點到 5 點\n\n消費滿 30 元免運費！"
+    },
+    "p3-196": {
+      "title": "Questions 196-200 refer to following itinerary and e-mails.",
+      "docs": [
+        {
+          "k": "行程表",
+          "text": "# Travel Itinerary for Mr. Samuel Martin\n\n|Date/Time||Flight\n|July 4 9:45 P.M.|Depart L.A. International Airport (Los Angeles)|DA8342\n|July 6 7:45 A.M.|Arrive Christchurch International Airport (Christchurch)|\n|July 8 7:30 P.M.|Depart Christchurch International Airport (Christchurch)|DA8343\n|July 8 10:45 A.M.|Arrive L.A. International Airport (Los Angeles)|\n|Travel package for: 1 Adult $5,598.00|Taxes and fees: $146.00|Total: $5,744.00\n\nHotel Details:\nYou have a hotel reservation for July 6 and 7 at the following place:\nCentral Street Hotel\n172 Cumbria St, Christchurch Central,\nChristchurch 8011, New Zealand\nTEL: +64 6-745 9987\n\nWhen you exit airport customs, you will find a driver waiting for you to transfer you to the Central Street Hotel. Sleek Rentals will drop off a rental car for you at the hotel by 9:00 A.M. the day after your arrival.\n\nNote: Highfly Airlines permits a maximum luggage weight of 25 kilograms. You will be charged $15 per kilogram for any excess luggage."
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: Samuel Martin <smartin@rafflesmedical.com>\nFrom: Brent Cambridge <bcambridge@rafflesmedical.com>\nDate: June 7\nSubject: Your visit to Christchurch\n\nSamuel,\n\nI have been contacted by a company called Camden Medical Supplies. Please find the e-mail attached. I would appreciate it if you could meet with the general manager, Roy Bond, at its headquarters during your trip to Christchurch. Roy told me that he is available on July 9.\n\nPlease make the required adjustments to your schedule to ensure you are available to meet him. You will need an additional set of product samples for this meeting. According to my calculations, the total weight of all the samples you will require will be about 27 kilograms; therefore, you will need to take an additional suitcase.\n\nThis is a promising opportunity, and there is a strong possibility that Camden Medical Supplies could become a major client in the future, so I am sure the extra ten kilograms of weight will prove to be worth it.\n\nRegards,\n\nBrent Cambridge\nCEO, Raffles Medical"
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: Brent Cambridge <bcambridge@rafflesmedical.com>\nFrom: Samuel Martin <smartin@rafflesmedical.com>\nDate: June 8\nSubject: Christchurch trip\n\nMr. Cambridge,\n\nThanks for the e-mail.\n\nThe travel booking company informed me that I will be charged an additional 15% if I change my flight after June 9.\n\nWhen I contacted Mr. Bond, he told me that he would not be available on the day that he had originally discussed with you; however, he was confident he would have some time free on the days thereafter.\n\nI can use my loyalty points with the Central Street Hotel to extend my stay without incurring any additional costs. I will extend my stay there until July 12 so that I will have an opportunity to meet with Mr. Bond.\n\nRegards,\n\nSamuel Martin"
+        }
+      ],
+      "zh": "【行程表】\nSamuel Martin 先生的旅遊行程\n\n日期／時間｜｜航班\n7 月 4 日晚上 9:45｜從洛杉磯國際機場出發｜DA8342\n7 月 6 日上午 7:45｜抵達基督城國際機場｜\n7 月 8 日晚上 7:30｜從基督城國際機場出發｜DA8343\n7 月 8 日上午 10:45｜抵達洛杉磯國際機場｜\n行程套裝：1 位成人 5,598 元｜稅金和費用：146 元｜總計：5,744 元\n\n飯店資訊：\n您 7 月 6 日和 7 日訂的飯店是：\nCentral Street Hotel\n172 Cumbria St, Christchurch Central,\nChristchurch 8011，紐西蘭\n電話：+64 6-745 9987\n\n您出機場海關後，會有司機等著接您到 Central Street Hotel。Sleek Rentals 會在您抵達的隔天上午 9 點前，把租的車送到飯店給您。\n\n注意：Highfly Airlines 的行李重量上限是 25 公斤。超重的行李每公斤收 15 元。\n\n【電子郵件一】\n收件人：Samuel Martin\n寄件人：Brent Cambridge\n日期：6 月 7 日\n主旨：你的基督城之行\n\nSamuel：\n\n有一家叫 Camden Medical Supplies 的公司跟我聯絡，信件附在後面。希望你去基督城的時候，可以到他們的總公司跟總經理 Roy Bond 見面。Roy 跟我說他 7 月 9 日有空。\n\n請把你的行程做必要的調整，確保你能跟他見面。這場會面你會需要多帶一組產品樣品。照我算的，你需要的樣品總重量大約 27 公斤，所以你要多帶一個行李箱。\n\n這是個很有希望的機會，Camden Medical Supplies 很有可能在未來成為我們的大客戶，所以我相信多出來的十公斤是值得的。\n\nBrent Cambridge\nRaffles Medical 執行長\n\n【電子郵件二】\n收件人：Brent Cambridge\n寄件人：Samuel Martin\n日期：6 月 8 日\n主旨：基督城之行\n\nCambridge 先生：\n\n謝謝您的來信。\n\n旅行社通知我，如果在 6 月 9 日之後才改航班，要加收 15% 的費用。\n\n我聯絡 Bond 先生的時候，他說他原本跟您講好的那一天沒空了；不過他有把握之後幾天會有空。\n\n我可以用我在 Central Street Hotel 的會員點數延長住宿，不會多花錢。我會在那裡住到 7 月 12 日，這樣就有機會跟 Bond 先生見面。\n\nSamuel Martin"
     }
   }
 }
