@@ -479,12 +479,12 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq .fill{color:var(--ai);font-weight:600}
 /* P6 段落填空：整篇文章放在卡片裡，字小一點、照原文換行；空格裡寫題號 */
 .card.is-p6 .card-main{align-items:stretch}
-.cq.p6{font-family:var(--f-ui);font-size:.9rem;line-height:1.55;max-width:none;width:100%;margin-top:.9em}
+.cq.p6{font-family:var(--f-ui);font-size:.9rem;line-height:1.8;max-width:none;width:100%;margin-top:.9em}
 .cq.p6 .pst{font-size:calc(.78rem + 1px);color:var(--ink-soft);margin-bottom:.7em}   /* 使用者 2026-12-11：顏色要明顯一點、字大 1px */
 .cq.p6 .psb p{white-space:pre-line;margin:0 0 .6em}
 .cq.p6 .psb p:last-child{margin-bottom:0}
-.cq.p6 .blank{min-width:2.6em;height:auto;line-height:1.2;text-align:center;font-size:.72rem;color:var(--ink-faint);border-bottom-color:var(--rule-strong);padding:0 .2em}
-.cq.p6 .blank.cur{color:#E06A00;font-weight:700;border:2px solid #F07C12;border-radius:4px;background:none;padding:.05em .4em}   /* 現在這一題的空格：空心橘框、橘字（使用者 2026-12-11 指定明顯的橘色、空心） */
+.cq.p6 .blank{min-width:1.87rem;height:auto;line-height:.87rem;text-align:center;font-size:.9rem;color:var(--ink-faint);border-bottom-color:var(--rule-strong);padding:0 .14rem}   /* 數字大、框照舊（框的大小用 rem 固定，跟原本 .72rem 字時一樣；使用者 2026-12-11） */
+.cq.p6 .blank.cur{color:#E06A00;font-weight:700;border:2px solid #F07C12;border-radius:4px;background:none;padding:.04rem .29rem}   /* 現在這一題的空格：空心橘框、橘字（使用者 2026-12-11 指定明顯的橘色、空心） */
 @media (prefers-color-scheme:dark){.cq.p6 .blank.cur{color:#FFA04A;border-color:#FF9A33}}
 /* 填進去的答案（這一題作答後、同一篇前面答過的）：粗體、底下一條淡藍線，看得出是題目（使用者 2026-12-11：灰色看不出來） */
 .cq.p6 .fill{font-weight:700;border-bottom:2px solid #A9BDE6;padding:0 .1em}
@@ -3784,7 +3784,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var nums = [];
     ps.text.replace(/\{(\d+)\}/g, function(m, d){ nums.push(+d); return m; });
     function lab(n){ return nums.indexOf(n) + 1; }
-    if(ps.title){ var t = document.createElement("div"); t.className = "pst"; t.textContent = ps.title.replace(/\d+\s*-\s*\d+/, "1-" + nums.length); el.cq.appendChild(t); }
+    // 「Questions 1-4 refer to the following letter.」這行不顯示（使用者 2026-12-11 指定）；資料裡的 title 留著
     var box = document.createElement("div"); box.className = "psb";
     ps.text.split(/\n\s*\n/).forEach(function(para){   // 空一行＝分段：段落之間只留一點間距，不空一整行（手機上文章才不會太長）
     var body = document.createElement("p");
