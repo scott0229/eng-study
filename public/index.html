@@ -500,7 +500,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .rd::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
 .cq.p7 .rd::-webkit-scrollbar-button{display:none}
 @supports (-moz-appearance:none){.cq.p7 .rd{scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}}
-.cq.p7 .rdoc + .rdoc{border-top:1px dashed var(--rule-strong);margin-top:.8em}
+.cq.p7 .rdoc + .rdoc{border-top:1px dashed var(--rule-strong);margin-top:.8em;padding-top:.8em}
 .cq.p7 .rk{font-size:calc(.72rem + 1px);color:var(--ink-soft);letter-spacing:.06em;margin:.7em 0 .35em}
 .cq.p7 .rdoc p{margin:0 0 .6em;overflow-wrap:anywhere}
 .cq.p7 .rdoc p:last-child{margin-bottom:0}
@@ -3858,7 +3858,6 @@ header{display:flex;flex-direction:column;gap:14px}
     }
     ps.docs.forEach(function(doc){
       var box = document.createElement("div"); box.className = "rdoc";
-      if(ps.docs.length > 1 || doc.k){ var k = document.createElement("div"); k.className = "rk"; k.textContent = doc.k || ""; box.appendChild(k); }
       doc.text.split(/\n\s*\n/).forEach(function(para){
         var lines = para.split("\n");
         if(lines.every(function(l){ return l.charAt(0) === "|"; })){   // 表格
