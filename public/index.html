@@ -578,16 +578,16 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 第四張 wrong-face4.png（使用者 2026-12-10 給的，頭上三個紅色問號的黑熊）：答錯的圖變四張，各 1/4（faceKind 5；4 是答對的歡呼圖）。
    圖裡問號佔了上半部，所以放 32px，臉才不會太小。 */
 .choices.face5 .choice[data-state="wrong"]::after{width:32px;height:32px;right:.6em;background-image:url("wrong-face4.png")}
-/* 第五張 wrong-face5.png（使用者 2026-12-11 自己畫的，頭上兩個「no」、戴藍帽子交叉手的白糰子；faceKind 8，class face8）：去掉深灰底、裁成正方形，「no」佔上面一截所以放 34px。
+/* 第五張 wrong-face5.png（使用者 2026-12-11 自己畫的，頭上兩個「no」、戴藍帽子交叉手的白糰子；faceKind 8，class face8）：去掉深灰底、裁成正方形，使用者嫌大，放 30px。
    答錯的袋子變六格：五張圖加「錯」印章，每六次答錯各出一次。 */
-.choices.face8 .choice[data-state="wrong"]::after{width:34px;height:34px;right:.55em;background-image:url("wrong-face5.png")}
+.choices.face8 .choice[data-state="wrong"]::after{width:30px;height:30px;right:.65em;background-image:url("wrong-face5.png")}
 /* 答對的圖 right-face.png（使用者 2026-12-10 自己畫的：舉手歡呼、旁邊有彩色紙片）：答對時 1/3 的機率放在選對那格右邊，不寫 ✓。
    圖裡有手和紙片，臉只佔一部分，先放 34px，使用者要小一點，改 30px。 */
 .choices.yay .choice[data-state="right"]::after{content:"";width:30px;height:30px;right:.65em;background:url("right-face.png") center/contain no-repeat}
 /* 答對的第二、三張（使用者 2026-12-11 自己畫的）：right-face2.png 舉手、頭上一堆粉紅愛心的黑熊（faceKind 6），right-face3.png 說「耶伊~」、旁邊彩色紙片的白貓（faceKind 7）。
-   原圖是深灰底，已去背裁成正方形。黑熊放 36px；白貓旁邊有字和紙片、貓本身比較小，放 38px。答對的袋子變五格：三張圖、「對」印章、寫 ✓，各 1/5。 */
-.choices.yay2 .choice[data-state="right"]::after{width:36px;height:36px;right:.5em;background-image:url("right-face2.png")}
-.choices.yay3 .choice[data-state="right"]::after{width:38px;height:38px;right:.45em;background-image:url("right-face3.png")}
+   原圖是深灰底，已去背裁成正方形。使用者嫌大，跟第一張答對的圖一樣放 30px。答對的袋子變五格：三張圖、「對」印章、寫 ✓，各 1/5。 */
+.choices.yay2 .choice[data-state="right"]::after{width:30px;height:30px;right:.65em;background-image:url("right-face2.png")}
+.choices.yay3 .choice[data-state="right"]::after{width:30px;height:30px;right:.65em;background-image:url("right-face3.png")}
 .choice[data-state]{cursor:default}
 .choice .cwrap{display:flex;flex-direction:column;gap:2px;padding:.12em 0}
 .choice .croots{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;font-size:calc(.82rem + 1px);line-height:1.4;color:var(--ink-soft)}
