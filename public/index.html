@@ -3683,11 +3683,16 @@ header{display:flex;flex-direction:column;gap:14px}
     c.textContent = n < 0 ? "" : fmt(n);
     c.hidden = n < 0;
   }
+  function bigCount(list){               // 大題數：同一篇文章（q.ps 是文章物件）的小題只算一次；P5 沒有文章，一題算一大題
+    var seen = [], n = 0;
+    list.forEach(function(q){ if(!q.ps){ n++; return; } if(seen.indexOf(q.ps) < 0){ seen.push(q.ps); n++; } });
+    return n;
+  }
   function renderPresets(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
       b.setAttribute("aria-pressed", state.weak ? "true" : "false");
       b.hidden = state.mode !== "cloze";   // 單字的加強複習改用第一排的「複習」；這顆只留給歷屆考題（只練答錯過的題目）
-      partCnt(b, state.weak ? CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); }).length : -1);
+      partCnt(b, state.weak ? bigCount(CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); })) : -1);
     });
     /* 這一排同時只亮一顆（使用者 2026-12-09 指定）：選了「複習」，「句子填空」就不亮；亮著的那顆後面寫題數（跟第一排的考試寫字數一樣） */
     ["p5", "p6", "p7"].forEach(function(id){
@@ -3695,8 +3700,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var n = CLOZE.filter(function(q){ return q.part === id; }).length, on = !state.weak && state.part === id;
       b.disabled = !n && CLOZE.length > 0;
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      var shown = n;
-      if(id !== "p5"){ var seen = []; shown = 0; CLOZE.forEach(function(q){ if(q.part !== id) return; if(!q.ps){ shown++; return; } if(seen.indexOf(q.ps) < 0){ seen.push(q.ps); shown++; } }); }   // q.ps 是文章物件   // P6、P7 寫大題（題組）數，不算小題（使用者 2026-12-11 指定）
+      var shown = bigCount(CLOZE.filter(function(q){ return q.part === id; }));   // P6、P7 寫大題（題組）數，不算小題（使用者 2026-12-11 指定）
       partCnt(b, on && n ? shown : -1);
     });
     // 按鈕上不顯示數量：左邊的標題已經寫了「加強複習（N 題／N 字）」
