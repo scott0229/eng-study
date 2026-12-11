@@ -304,7 +304,7 @@ header{display:flex;flex-direction:column;gap:14px}
 #mode-cloze{display:inline-flex;align-items:center;padding-right:0}
 #mode-cloze .mset{display:inline-flex;align-items:center;align-self:stretch;margin-left:.6em;padding:0 .7em 0 .6em;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 35%,transparent);cursor:pointer}
 #mode-cloze .mset svg{transition:transform .25s ease}
-@media (hover:hover){#mode-cloze .mset{transition:background-color .15s}#mode-cloze .mset:hover{background:color-mix(in srgb,currentColor 14%,transparent)}#mode-cloze .mset:hover svg{transform:rotate(60deg)}}   /* 滑過設定圖示：底色變深一點、齒輪轉一下（使用者 2026-12-11 指定） */
+@media (hover:hover){#mode-cloze .mset:hover svg{transform:rotate(60deg)}}   /* 滑過設定圖示：齒輪轉一下，不加底色（使用者 2026-12-11 指定） */
 #mode-cloze.rand .mcl::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
 #mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
