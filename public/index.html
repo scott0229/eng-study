@@ -485,9 +485,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p6 .psb{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;margin-right:-.65em;padding-right:.65em}   /* 捲軸放到文章右邊的留白，不佔文章的寬度（使用者 2026-12-11 指定） */   /* 文章太長就在框裡捲，跟 P7 一樣（使用者 2026-12-11 指定） */
 .cq.p6 .psb::-webkit-scrollbar{width:4px}
 .cq.p6 .psb::-webkit-scrollbar-track{background:transparent}
-.cq.p6 .psb::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.cq.p6 .psb::-webkit-scrollbar-thumb{background:transparent;border-radius:2px}
+.cq.p6 .psb.scrolling::-webkit-scrollbar-thumb{background:var(--rule-strong)}
 .cq.p6 .psb::-webkit-scrollbar-button{display:none}
-@supports (-moz-appearance:none){.cq.p6 .psb{scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}}
+@supports (-moz-appearance:none){.cq.p6 .psb{scrollbar-width:thin;scrollbar-color:transparent transparent}.cq.p6 .psb.scrolling{scrollbar-color:var(--rule-strong) transparent}}
 .cq.p6 .psb p{white-space:pre-line;margin:0 0 .6em}
 .cq.p6 .psb p:last-child{margin-bottom:0}
 .cq.p6 .psb .mh,.cq.p7 .rdoc .mh{background:rgba(0,0,0,.055);border-radius:6px;padding:.4em .6em}
@@ -507,9 +508,13 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 文章框的捲軸：跟答對統計、特效清單一樣的細捲軸（使用者 2026-12-11：瀏覽器預設的灰色粗捲軸跟網站風格不搭） */
 .cq.p7 .rd::-webkit-scrollbar{width:4px}
 .cq.p7 .rd::-webkit-scrollbar-track{background:transparent}
-.cq.p7 .rd::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.cq.p7 .rd::-webkit-scrollbar-thumb{background:transparent;border-radius:2px}
+.cq.p7 .rd.scrolling::-webkit-scrollbar-thumb{background:var(--rule-strong)}
 .cq.p7 .rd::-webkit-scrollbar-button{display:none}
-@supports (-moz-appearance:none){.cq.p7 .rd{scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}}
+@supports (-moz-appearance:none){.cq.p7 .rd{scrollbar-width:thin;scrollbar-color:transparent transparent}.cq.p7 .rd.scrolling{scrollbar-color:var(--rule-strong) transparent}}
+/* 捲軸平常不顯示、捲動時才出現；下面還有內容時，底部蓋一層往下變淡的漸層加一個向下的箭頭（使用者 2026-12-11 指定） */
+.cq.p6 .psb.more::after,.cq.p7 .rd.more::after{content:"";display:block;position:sticky;bottom:0;height:3em;margin-top:-3em;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a93a8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center bottom/1.15em no-repeat,linear-gradient(to bottom,transparent,var(--card) 80%)}
 .cq.p7 .rdoc + .rdoc{border-top:1px dashed var(--rule-strong);margin-top:.8em;padding-top:.8em}
 .cq.p7 .rk{font-size:calc(.72rem + 1px);color:var(--ink-soft);letter-spacing:.06em;margin:.7em 0 .35em}
 .cq.p7 .rdoc p{margin:0 0 .6em;overflow-wrap:anywhere}
@@ -3911,6 +3916,17 @@ header{display:flex;flex-direction:column;gap:14px}
     box.insertBefore(w, kids[0]);
     for(var j = 0; j < idx; j++){ kids[j].classList.remove("mh"); w.appendChild(kids[j]); }
   }
+  /* 文章的捲動框：還沒捲到底就加 more（底部的漸層和箭頭），捲動時加 scrolling（顯示捲軸），停 0.8 秒後收起來 */
+  function watchScroll(box){
+    var t = null;
+    function upd(){ box.classList.toggle("more", box.scrollTop + box.clientHeight < box.scrollHeight - 4); }
+    box.addEventListener("scroll", function(){
+      upd();
+      box.classList.add("scrolling");
+      clearTimeout(t); t = setTimeout(function(){ box.classList.remove("scrolling"); }, 800);
+    }, {passive:true});
+    upd();
+  }
   function renderPassage(c){
     var ps = c.ps;
     /* 空格寫的是這篇裡的第幾個（1、2、3、4），不寫原本的題號 131–134（使用者 2026-12-11 指定）；標題的題號範圍也跟著換 */
@@ -3944,6 +3960,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var br = curB.getBoundingClientRect(), xr = box.getBoundingClientRect();
       if(br.top < xr.top || br.bottom > xr.bottom) box.scrollTop += br.top - xr.top - (box.clientHeight - br.height) / 2;
     }
+    watchScroll(box);
   }
 
   /* P7 閱讀理解：上面是文章（一篇或兩、三篇，每篇一個框，框上寫種類），太長就在框裡捲動；下面是題目（「1／4」＝這組的第幾題）。
@@ -3990,6 +4007,7 @@ header{display:flex;flex-direction:column;gap:14px}
       wrap.appendChild(box);
     });
     el.cq.appendChild(wrap);
+    watchScroll(wrap);
     var q = document.createElement("div"); q.className = "rq";
     var nos = document.createElement("div"); nos.className = "rqns";   // 這一大題的小題編號一排：橘框＝現在這一題，點別的數字切過去
     set.forEach(function(x, i){
