@@ -302,7 +302,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 混合鈕要能長按：手機上長按不要跳出選字、複製那些選單。
    iPhone 長按時會圈選手指附近「選得到」的文字：對話框一打開，後面的頁面都不能選，最近的就變成對話框的標題
    （使用者 2026-12-08 遇到「混合」兩個字被圈起來、跳出拷貝選單）。所以按鈕那一排、提示那一行、整個對話框都不給選 */
-#mode-cloze.rand::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#F2B400;margin-left:.4em;vertical-align:.12em}
+#mode-cloze.rand::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
 #mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
 .chk{flex:none;width:20px;height:20px;border:1.5px solid var(--rule-strong);border-radius:5px;display:grid;place-items:center;color:transparent;transition:background .12s,border-color .12s}
@@ -4137,7 +4137,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
-    el.mCloze.classList.toggle("rand", state.clozeOrder !== "seq");   // 隨機出題：文字右邊一個黃點（使用者 2026-12-11 指定）
+    el.mCloze.classList.toggle("rand", state.clozeOrder !== "seq");   // 隨機出題：文字右邊一個紅點（原本黃點，使用者說不夠清楚改紅色）（使用者 2026-12-11 指定）
     el.parts.hidden = state.mode !== "cloze" || partsFolded;   // 換成閱讀測驗的三個部分；選著歷屆考題時再點一次「歷屆考題」收起來
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
       b.hidden = b.dataset.group !== EXAM_GROUP[shown];
