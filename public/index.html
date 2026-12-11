@@ -302,7 +302,8 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 混合鈕要能長按：手機上長按不要跳出選字、複製那些選單。
    iPhone 長按時會圈選手指附近「選得到」的文字：對話框一打開，後面的頁面都不能選，最近的就變成對話框的標題
    （使用者 2026-12-08 遇到「混合」兩個字被圈起來、跳出拷貝選單）。所以按鈕那一排、提示那一行、整個對話框都不給選 */
-#mode-mix,.seg,.mixhint,#mixdlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#mode-cloze.rand::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
+#mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
 .chk{flex:none;width:20px;height:20px;border:1.5px solid var(--rule-strong);border-radius:5px;display:grid;place-items:center;color:transparent;transition:background .12s,border-color .12s}
 .setrow[aria-checked="true"] .chk{background:var(--ai);border-color:var(--ai);color:var(--card)}
@@ -895,7 +896,7 @@ header{display:flex;flex-direction:column;gap:14px}
       </div>
       <!-- 考題自己一顆膠囊，緊接在單字模式右邊（使用者 2026-12-08 指定）：它不是從單字表出題，跟左邊四個單字模式分開 -->
       <div class="seg" role="group" aria-label="歷屆考題">
-        <button id="mode-cloze" aria-pressed="false" title="多益歷屆考題：句子填空、段落填空、閱讀理解">歷屆考題</button>
+        <button id="mode-cloze" aria-pressed="false" title="多益歷屆考題：句子填空、段落填空、閱讀理解（長按或按右鍵可以選順序出題或隨機出題）">歷屆考題</button>
       </div>
     </div>
     <!-- 帳號對話框：這台裝置現在登入的是誰、登出／登入，還有例句、複習頻率兩個設定。樣式跟複習頻率的對話框一樣 -->
@@ -1004,6 +1005,22 @@ header{display:flex;flex-direction:column;gap:14px}
       </div>
       <div class="lvbtns">
         <button class="lvreset lvclose" id="mix-close" type="button">確定</button>
+      </div>
+    </dialog>
+    <!-- 歷屆考題的出題順序：長按（電腦上也可以按右鍵）歷屆考題鈕打開。二選一，點了馬上生效（使用者 2026-12-11 指定） -->
+    <dialog class="lvstats rfdlg" id="orddlg" aria-label="出題順序" tabindex="-1">
+      <button class="lvx" id="ord-x" type="button" title="關閉" aria-label="關閉">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="rfsec">
+        <div class="rfh">出題順序</div>
+      </div>
+      <div class="setrows" role="radiogroup" aria-label="出題順序">
+        <button class="setrow" type="button" role="radio" aria-checked="false" data-ord="seq"><span>順序出題</span><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+        <button class="setrow" type="button" role="radio" aria-checked="true" data-ord="rand"><span>隨機出題</span><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      </div>
+      <div class="lvbtns">
+        <button class="lvreset lvclose" id="ord-close" type="button">確定</button>
       </div>
     </dialog>
     <!-- 複習頻率的對話框：兩個設定，點了馬上生效。樣式跟正確率的對話框一樣 -->
@@ -1294,6 +1311,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:[], picked:null,
     sound:true, examples:true,
     fold:{weak:true, all:true},                    // 加強複習、單字表收起來了沒（true＝收起來）；每次進來都收起來，不記上次的狀態
+    clozeOrder:"rand",                             // 歷屆考題的出題順序："rand" 隨機、"seq" 照題號（長按歷屆考題鈕選；只記在這台裝置）
     mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
     /* 連續答對幾題放一次特效（0＝關），預設 5；跟著帳號同步。
        2026-12-08 使用者指定「升級一版，把大家的這個數值改設為 5」：本機改存在 fxEvery2、同步改用 prefs.fx2，
@@ -1428,6 +1446,7 @@ header{display:flex;flex-direction:column;gap:14px}
         }
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
         if(d.part === "p6" || d.part === "p7") state.part = d.part;
+        if(d.clozeOrder === "seq") state.clozeOrder = "seq";
         if(d.skip && typeof d.skip === "object") state.skip = d.skip;
         if(d.review && typeof d.review === "object"){
           ["toeic","toefl","ielts","cefr"].forEach(function(x){ if(d.review[x] && typeof d.review[x] === "object") state.review[x] = d.review[x]; });
@@ -1486,7 +1505,7 @@ header{display:flex;flex-direction:column;gap:14px}
         phrOn:2,
         sound:state.sound, examples:state.examples, syl:state.syl, rtFsrs:state.rtFsrs, auto:state.auto, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
         rt:state.rt, slow:state.slow,
-        marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, part:state.part, review:state.review, skip:state.skip,
+        marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, part:state.part, clozeOrder:state.clozeOrder, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
         nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty, lrAdopt:state.lrAdopt, selT:state.selT, selDirty:state.selDirty,
@@ -1790,14 +1809,17 @@ header{display:flex;flex-direction:column;gap:14px}
     if(state.mode === "cloze"){
       if(state.weak){                           // 克漏字的加強複習：選錯過或按了愛心的題目
         state.reviewing = false;
-        state.queue = shuffle(CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); }));
+        var wq = CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); });
+        state.queue = state.clozeOrder === "seq" ? wq : shuffle(wq);   // 順序出題：照 cloze.json 裡的順序（測驗、題號）
         return;
       }
       // 克漏字：先出還沒答對過的題目，全部答對才拿出來複習
       var all = partQs();
       var qs = all.filter(function(q){ var m = state.clozeMarks[q.id] || {}; return !((m.r || 0) > weakCount(m)); });
       state.reviewing = !qs.length && all.length > 0;
-      qs = shuffle((qs.length ? qs : all).slice());
+      qs = (qs.length ? qs : all).slice();
+      if(state.clozeOrder === "seq"){ state.queue = qs; return; }   // 順序出題：照題號，不洗牌（P6、P7 的資料本來就是一篇一篇照題號排）
+      qs = shuffle(qs);
       if(state.part !== "p5"){                  // 段落填空、閱讀理解：文章的順序隨機，同一篇的題目照題號順序出（131、132、133、134）
         var order = [];
         qs.forEach(function(q){ if(order.indexOf(q.ps) === -1) order.push(q.ps); });
@@ -4115,6 +4137,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.mCard.setAttribute("aria-pressed", state.mode === "card" ? "true" : "false");
     el.mZh.setAttribute("aria-pressed", state.mode === "zh" ? "true" : "false");
     el.mCloze.setAttribute("aria-pressed", state.mode === "cloze" ? "true" : "false");
+    el.mCloze.classList.toggle("rand", state.clozeOrder !== "seq");   // 隨機出題：文字右邊一個紅點（原本黃點，使用者說不夠清楚改紅色）（使用者 2026-12-11 指定）
     el.parts.hidden = state.mode !== "cloze" || partsFolded;   // 換成閱讀測驗的三個部分；選著歷屆考題時再點一次「歷屆考題」收起來
     Array.prototype.forEach.call(document.querySelectorAll(".setchip[data-set]"), function(b){
       b.hidden = b.dataset.group !== EXAM_GROUP[shown];
@@ -5065,6 +5088,56 @@ header{display:flex;flex-direction:column;gap:14px}
     if(!el.mixDlg.open){
       if(mixPtr && mixPtr !== "mouse") mixLong = true;     // 手指長按：放開時還會送一次 click；滑鼠右鍵不會
       openMixPicker();
+    }
+  });
+  /* 歷屆考題鈕：點一下照舊（選歷屆考題／收合那一排）；長按（0.5 秒）或按右鍵＝打開「出題順序」。做法跟混合鈕一樣 */
+  var ordDlg = $("orddlg"), ordRows = ordDlg.querySelectorAll("[data-ord]"), ordPress = null, ordLong = false, ordPtr = "", ordOpenAt = 0;
+  function renderOrd(){
+    Array.prototype.forEach.call(ordRows, function(b){ b.setAttribute("aria-checked", b.dataset.ord === state.clozeOrder ? "true" : "false"); });
+  }
+  function showOrd(open){
+    if(open){
+      renderOrd();
+      if(!ordDlg.open){ if(ordDlg.showModal) ordDlg.showModal(); else ordDlg.setAttribute("open", ""); ordDlg.focus(); }
+    }else if(ordDlg.open){ if(ordDlg.close) ordDlg.close(); else ordDlg.removeAttribute("open"); }
+  }
+  function openOrdPicker(){
+    if(state.mode !== "cloze"){ partsFolded = false; setMode("cloze"); }
+    ordOpenAt = Date.now();
+    showOrd(true);
+    clearPickSelection();
+  }
+  document.addEventListener("selectionchange", function(){ if(ordDlg.open && Date.now() - ordOpenAt < 1500) clearPickSelection(); });
+  el.mCloze.addEventListener("click", function(e){ if(ordLong){ ordLong = false; e.stopImmediatePropagation(); } }, true);
+  el.mCloze.addEventListener("pointerdown", function(e){
+    if(e.button) return;
+    ordLong = false; ordPtr = e.pointerType;
+    clearTimeout(ordPress);
+    ordPress = setTimeout(function(){ ordLong = true; openOrdPicker(); }, 500);
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function(t){ el.mCloze.addEventListener(t, function(){ clearTimeout(ordPress); }); });
+  el.mCloze.addEventListener("contextmenu", function(e){
+    e.preventDefault();
+    clearTimeout(ordPress);
+    if(!ordDlg.open){ if(ordPtr && ordPtr !== "mouse") ordLong = true; openOrdPicker(); }
+  });
+  Array.prototype.forEach.call(ordRows, function(b){
+    b.addEventListener("click", function(){
+      if(state.clozeOrder === b.dataset.ord) return;
+      state.clozeOrder = b.dataset.ord;
+      renderOrd(); renderTop();
+      if(state.mode === "cloze"){ clearHistory(); save(); refill(); nextCard(); }   // 馬上照新的順序重新排、換題
+      else save();
+    });
+  });
+  ordDlg.addEventListener("close", function(){ ordLong = false; });
+  $("ord-x").addEventListener("click", function(){ showOrd(false); });
+  $("ord-close").addEventListener("click", function(){ showOrd(false); });
+  ordDlg.addEventListener("click", function(e){
+    if(Date.now() - ordOpenAt < 700) return;
+    if(e.target === ordDlg){
+      var r = ordDlg.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showOrd(false);
     }
   });
   function renderMix(){
