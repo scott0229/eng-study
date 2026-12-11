@@ -86,5 +86,25 @@
   "I recommend that you see a doctor.": {
     "t": "建議類動詞＋that＋原形",
     "tip": "recommend、suggest 後面的 that 子句用原形動詞，所以是 you see，不是 you sees 或 you saw。"
+  },
+  "She works in the compliance department.": {
+    "t": "複合名詞：compliance department",
+    "tip": "department 前面是固定的複合名詞 compliance department（合規部門），選名詞 compliance，不是形容詞 compliant。"
+  },
+  "There is a small registration fee.": {
+    "t": "複合名詞：registration fee",
+    "tip": "fee（費用）前面常接名詞，表示「什麼的費用」：registration fee（註冊費）。選名詞，不選動詞 register。"
+  },
+  "The entrance fee is five dollars.": {
+    "t": "複合名詞：entrance fee",
+    "tip": "entrance fee（入場費）是固定的複合名詞，空格選名詞 entrance，不選動詞 enter。"
+  },
+  "The site has a high conversion rate.": {
+    "t": "複合名詞：conversion rate",
+    "tip": "rate（比率）前面接名詞說明是什麼的比率：conversion rate（轉換率）。選名詞，不選動詞 convert。"
+  },
+  "The school is proud of its inclusion policy.": {
+    "t": "複合名詞：inclusion policy",
+    "tip": "policy（政策）前面接名詞說明政策內容：inclusion policy（包容政策）。選名詞，不選形容詞 inclusive。"
   }
 }
