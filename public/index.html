@@ -483,6 +483,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p6 .pst{font-size:calc(.78rem + 1px);color:var(--ink-soft);margin-bottom:.7em}   /* 使用者 2026-12-11：顏色要明顯一點、字大 1px */
 .cq.p6 .psb p{white-space:pre-line;margin:0 0 .6em}
 .cq.p6 .psb p:last-child{margin-bottom:0}
+.cq.p6 .psb p.mh,.cq.p7 .rdoc p.mh{background:rgba(0,0,0,.055);border-radius:6px;padding:.4em .6em}
+@media (prefers-color-scheme:dark){.cq.p6 .psb p.mh,.cq.p7 .rdoc p.mh{background:rgba(0,0,0,.24)}}
 .cq.p6 .blank{min-width:1.87rem;height:auto;line-height:.87rem;text-align:center;font-size:.9rem;color:var(--ink-faint);border-bottom-color:var(--rule-strong);padding:0 .14rem}   /* 數字大、框照舊（框的大小用 rem 固定，跟原本 .72rem 字時一樣；使用者 2026-12-11） */
 .cq.p6 .blank.cur{color:#E06A00;font-weight:700;border:2px solid #F07C12;border-radius:4px;background:none;padding:.04rem .29rem}   /* 現在這一題的空格：空心橘框、橘字（使用者 2026-12-11 指定明顯的橘色、空心） */
 @media (prefers-color-scheme:dark){.cq.p6 .blank.cur{color:#FFA04A;border-color:#FF9A33}}
@@ -3862,6 +3864,12 @@ header{display:flex;flex-direction:column;gap:14px}
   /* P6 段落填空：卡片裡放整篇文章（照原文換行），每個空格標題號。
      現在這一題的空格用藍框標出來，作答後填入正確答案；同一篇前面的空格（題號比較小、照順序剛答過的）填入正確答案（灰色），
      後面的空格只寫題號。按「中」顯示的是整篇的翻譯 */
+  /* email／備忘錄開頭那幾行（From、To、Date、Subject…）：整段每一行都是「欄位: 內容」，而且有 From 也有 To，就加深一點的底色（使用者 2026-12-11 指定） */
+  function isMailHead(para){
+    var ls = para.split("\n");
+    return ls.length >= 2 && ls.every(function(l){ return /^[A-Za-z][A-Za-z -]{0,14}:\s/.test(l); })
+      && ls.some(function(l){ return /^From:/.test(l); }) && ls.some(function(l){ return /^To:/.test(l); });
+  }
   function renderPassage(c){
     var ps = c.ps;
     /* 空格寫的是這篇裡的第幾個（1、2、3、4），不寫原本的題號 131–134（使用者 2026-12-11 指定）；標題的題號範圍也跟著換 */
@@ -3872,6 +3880,7 @@ header{display:flex;flex-direction:column;gap:14px}
     var box = document.createElement("div"); box.className = "psb";
     ps.text.split(/\n\s*\n/).forEach(function(para){   // 空一行＝分段：段落之間只留一點間距，不空一整行（手機上文章才不會太長）
     var body = document.createElement("p");
+    if(isMailHead(para)) body.className = "mh";
     para.split(/\{(\d+)\}/).forEach(function(seg, i){
       if(i % 2 === 0){ if(seg) body.appendChild(document.createTextNode(seg)); return; }
       var n = +seg, q = CLOZE.filter(function(x){ return x.ps === ps && x.n === n; })[0];
@@ -3921,6 +3930,7 @@ header{display:flex;flex-direction:column;gap:14px}
           box.appendChild(t); return;
         }
         var p = document.createElement("p");
+        if(isMailHead(para)) p.className = "mh";
         lines.forEach(function(l, i){
           if(i) p.appendChild(document.createElement("br"));
           if(l.slice(0, 2) === "# "){ var h = document.createElement("b"); h.className = "rh"; h.textContent = l.slice(2); p.appendChild(h); }
