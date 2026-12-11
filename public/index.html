@@ -481,6 +481,12 @@ header{display:flex;flex-direction:column;gap:14px}
 .card.is-p6 .card-main{align-items:stretch}
 .cq.p6{font-family:var(--f-ui);font-size:.9rem;line-height:1.8;max-width:none;width:100%;margin-top:.9em}
 .cq.p6 .pst{font-size:calc(.78rem + 1px);color:var(--ink-soft);margin-bottom:.7em}   /* 使用者 2026-12-11：顏色要明顯一點、字大 1px */
+.cq.p6 .psb{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;padding-right:.6em}   /* 文章太長就在框裡捲，跟 P7 一樣（使用者 2026-12-11 指定） */
+.cq.p6 .psb::-webkit-scrollbar{width:4px}
+.cq.p6 .psb::-webkit-scrollbar-track{background:transparent}
+.cq.p6 .psb::-webkit-scrollbar-thumb{background:var(--rule-strong);border-radius:2px}
+.cq.p6 .psb::-webkit-scrollbar-button{display:none}
+@supports (-moz-appearance:none){.cq.p6 .psb{scrollbar-width:thin;scrollbar-color:var(--rule-strong) transparent}}
 .cq.p6 .psb p{white-space:pre-line;margin:0 0 .6em}
 .cq.p6 .psb p:last-child{margin-bottom:0}
 .cq.p6 .psb .mh,.cq.p7 .rdoc .mh{background:rgba(0,0,0,.055);border-radius:6px;padding:.4em .6em}
@@ -3910,6 +3916,12 @@ header{display:flex;flex-direction:column;gap:14px}
     });
     wrapHead(box);
     el.cq.appendChild(box);
+    /* 文章在框裡捲動時：現在這一題的空格（或剛填上的答案）不在看得到的範圍，就捲到框的中間 */
+    var curB = box.querySelector(".blank.cur") || box.querySelector(".fill:not(.done)");
+    if(curB && box.scrollHeight > box.clientHeight){
+      var br = curB.getBoundingClientRect(), xr = box.getBoundingClientRect();
+      if(br.top < xr.top || br.bottom > xr.bottom) box.scrollTop += br.top - xr.top - (box.clientHeight - br.height) / 2;
+    }
   }
 
   /* P7 閱讀理解：上面是文章（一篇或兩、三篇，每篇一個框，框上寫種類），太長就在框裡捲動；下面是題目（「1／4」＝這組的第幾題）。
@@ -4289,7 +4301,7 @@ header{display:flex;flex-direction:column;gap:14px}
     state.choices = q.opts.map(function(t){ return {w:t}; });
     rtStart();
     render();
-    rd = el.cq.querySelector(".rd"); if(rd) rd.scrollTop = top;
+    rd = el.cq.querySelector(".rd"); if(rd) rd.scrollTop = top;   // P6（.psb）不用還原：renderPassage 自己會把現在的空格捲進來
   }
   function jumpToCloze(q){
     if(histPos !== -1){ histPos = -1; liveSnap = null; }   // 正在看舊題目時，直接跳出來
