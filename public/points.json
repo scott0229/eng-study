@@ -2,5 +2,29 @@
   "Her success was largely due to hard work.": {
     "t": "詞性判斷：要選副詞",
     "tip": "把空格拿掉，Her success was due to hard work. 還是完整的句子，代表空格只是修飾語，選副詞。"
+  },
+  "We went out despite the rain.": {
+    "t": "介系詞和連接詞：要選介系詞",
+    "tip": "空格後面是名詞 the rain，不是一個句子，要用介系詞 despite。後面接完整句子才用 although。"
+  },
+  "You cannot enter unless you have a ticket.": {
+    "t": "連接詞：條件",
+    "tip": "空格後面是完整句子，要用連接詞。前面是「不能進去」，後面是「有票」，意思是「除非」，選 unless。"
+  },
+  "I try to avoid eating too much sugar.": {
+    "t": "動詞後面接 V-ing",
+    "tip": "空格後面接 eating（V-ing）。avoid、enjoy、consider、postpone 後面都接 V-ing，不接 to V。"
+  },
+  "I have lived here since 2010.": {
+    "t": "現在完成式：since 和 for",
+    "tip": "看到 have lived（現在完成式）加上一個時間點，用 since。如果後面是一段時間（ten years），就用 for。"
+  },
+  "All staff must comply with the rules.": {
+    "t": "固定搭配：comply with",
+    "tip": "空格後面是 with，選一定要跟 with 一起用的動詞 comply（comply with 遵守）。"
+  },
+  "I know a girl whose father is a pilot.": {
+    "t": "關係代名詞：whose",
+    "tip": "空格後面直接接名詞 father，表示「她的爸爸」，要用所有格 whose。"
   }
 }
