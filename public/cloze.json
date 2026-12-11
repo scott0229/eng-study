@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。",
   "items": [
     {
       "id": "s001",
@@ -4568,6 +4568,1130 @@
       "a": 3,
       "point": "句子插入——看全文的情境和最後一段要做什麼",
       "why": "這是客服回覆顧客詢問：顧客想買的型號停產，客服推薦新款。最後一句自然是告訴顧客去哪裡買新款，選 D（請參考附件，找一家您附近有販售本公司產品的店家）。A 謝謝對方「買了」吹風機，但對方還沒買；B 稱讚對方的服務、期待合作，是對廠商或合作夥伴說的話；C 說很高興對方解決了產品問題，信裡沒有提到任何問題。"
+    },
+    {
+      "id": "p1135",
+      "no": "1-35",
+      "part": "p6",
+      "ps": "p1-135",
+      "n": 135,
+      "q": "-------. Although it is not as large as some of the islands in the region, such as Bok and Lobod, it has plenty to offer visitors...",
+      "opts": [
+        "A five-star hotel recently opened.",
+        "There are not many places as beautiful as Jupiter Island.",
+        "A new ferry service to Jupiter Island will be launched soon.",
+        "Golfers will be happy to learn that a new course is being constructed."
+      ],
+      "a": 1,
+      "point": "句子插入——文章第一句要點出主題",
+      "why": "空格是整篇文章的第一句，後面的 it 指的是一個島，接著說它「雖然不大，但有很多東西可以提供遊客」。B（很少有地方像木星島一樣美）先點出島名和主題，後面的 it 才有東西可以指，選 B。A 新的五星級飯店、D 正在蓋新球場，文章後面都沒有再提；C 說很快會有新渡輪，跟最後一段「沒有直達渡輪、要轉船」矛盾。"
+    },
+    {
+      "id": "p1136",
+      "no": "1-36",
+      "part": "p6",
+      "ps": "p1-135",
+      "n": 136,
+      "q": "...it has plenty to offer visitors in terms of -------.",
+      "opts": [
+        "recreation",
+        "employment",
+        "education",
+        "transportation"
+      ],
+      "a": 0,
+      "point": "上下文——看下一段列出的內容",
+      "why": "in terms of ___＝在___方面。下一段列出飯店、高爾夫球場、單車和健行步道、海灘，都是休閒娛樂，選 recreation（休閒娛樂）。employment（就業）、education（教育）文章都沒提；transportation（交通）剛好相反，最後一段說交通是這個島的問題。"
+    },
+    {
+      "id": "p1137",
+      "no": "1-37",
+      "part": "p6",
+      "ps": "p1-135",
+      "n": 137,
+      "q": "In addition, there are ------- biking and hiking trails and some of the country's most stunning beaches...",
+      "opts": [
+        "numerical",
+        "numeracy",
+        "numerously",
+        "numerous"
+      ],
+      "a": 3,
+      "point": "詞性——名詞前面要用形容詞",
+      "why": "空格後面是名詞片語 biking and hiking trails（單車和健行步道），前面要放形容詞，選 numerous（許多的）。numerical 也是形容詞，但意思是「數字的」，不合；numeracy 是名詞（計算能力）、numerously 是副詞。"
+    },
+    {
+      "id": "p1138",
+      "no": "1-38",
+      "part": "p6",
+      "ps": "p1-135",
+      "n": 138,
+      "q": "------- its more popular neighbors, Jupiter Island does not have a direct ferry connection with the mainland.",
+      "opts": [
+        "In fact",
+        "Likewise",
+        "Unlike",
+        "Regarding"
+      ],
+      "a": 2,
+      "point": "介系詞 vs. 連接副詞——空格後面接名詞",
+      "why": "空格後面是名詞 its more popular neighbors（比較熱門的鄰居），再接一個完整句子，所以要用介系詞。意思是「跟比較熱門的鄰近島嶼不同，木星島沒有直達渡輪」，選 Unlike（不像）。Regarding 也是介系詞，但意思是「關於」，不合；In fact、Likewise 是副詞，不能直接接名詞。"
+    },
+    {
+      "id": "p1139",
+      "no": "1-39",
+      "part": "p6",
+      "ps": "p1-139",
+      "n": 139,
+      "q": "I am sorry to do this after we had difficulty ------- schedules...",
+      "opts": [
+        "matching",
+        "objecting",
+        "concentrating",
+        "renovating"
+      ],
+      "a": 0,
+      "point": "have difficulty (in) V-ing＋上下文選字義",
+      "why": "have difficulty (in) V-ing＝做某事有困難，四個選項都是 V-ing，要看意思。後面說要「改會議時間」，前面是「之前很難把雙方的時間對上」，選 matching（配合、對上）。match schedules＝喬時間。objecting（反對，要接 to）、concentrating（專心，要接 on）、renovating（翻修）都不合。"
+    },
+    {
+      "id": "p1140",
+      "no": "1-40",
+      "part": "p6",
+      "ps": "p1-139",
+      "n": 140,
+      "q": "I can visit your office as opposed to you coming here as we had originally planned. -------.",
+      "opts": [
+        "I have booked a meeting room here for us on Wednesday.",
+        "It's my way of making up for the inconvenience.",
+        "We will visit the site, and you can share your ideas.",
+        "The presentation will last around 40 minutes."
+      ],
+      "a": 1,
+      "point": "句子插入——接前一句的語意",
+      "why": "前一句說「改成我去您的辦公室，不用您過來」，這是寫信的人為了改時間做的讓步，接 B（這是我對造成不便的彌補）最順。A 說在「我們這裡」訂了會議室，跟「我去您的辦公室」矛盾；C 去參觀現場、D 簡報 40 分鐘，前後文都沒提。"
+    },
+    {
+      "id": "p1141",
+      "no": "1-41",
+      "part": "p6",
+      "ps": "p1-139",
+      "n": 141,
+      "q": "She ... is keen to observe ------- meetings with clients go.",
+      "opts": [
+        "as",
+        "how",
+        "though",
+        "when"
+      ],
+      "a": 1,
+      "point": "名詞子句——observe 後面要接受詞",
+      "why": "observe（觀察）後面要接受詞，空格帶出的 ___ meetings with clients go 是名詞子句當受詞。意思是「觀察跟客戶開會是怎麼進行的」，選 how。how ... go＝（事情）進行得如何。as、though 是副詞子句連接詞，不能當受詞；when 意思（什麼時候進行）不合。"
+    },
+    {
+      "id": "p1142",
+      "no": "1-42",
+      "part": "p6",
+      "ps": "p1-139",
+      "n": 142,
+      "q": "Please let me ------- as soon as possible if you will be available next Wednesday.",
+      "opts": [
+        "knowing",
+        "to know",
+        "known",
+        "know"
+      ],
+      "a": 3,
+      "point": "使役動詞 let＋原形動詞",
+      "why": "let＋人＋原形動詞，let me know＝告訴我。所以選原形 know。let 後面不接 to 不定詞、V-ing 或過去分詞。"
+    },
+    {
+      "id": "p1143",
+      "no": "1-43",
+      "part": "p6",
+      "ps": "p1-143",
+      "n": 143,
+      "q": "Every item ------- extensive quality checks before it is shipped.",
+      "opts": [
+        "undergone",
+        "undergo",
+        "underwent",
+        "undergoes"
+      ],
+      "a": 3,
+      "point": "主詞動詞一致＋時態",
+      "why": "主詞 Every item 是單數，句子說的是公司一向的做法（每件出貨前都要檢查），用現在簡單式，動詞要加 s，選 undergoes（經歷、接受）。undergone 是過去分詞，不能單獨當動詞；undergo 是複數主詞用的；underwent 是過去式，但後面 before it is shipped 是現在式，說的是平常的做法。"
+    },
+    {
+      "id": "p1144",
+      "no": "1-44",
+      "part": "p6",
+      "ps": "p1-143",
+      "n": 144,
+      "q": "During the final ------- of the process, a team of experts verifies the overall quality of the piece.",
+      "opts": [
+        "destination",
+        "archive",
+        "phase",
+        "proceed"
+      ],
+      "a": 2,
+      "point": "名詞字義——the final ___ of the process",
+      "why": "the final ___ of the process＝流程的最後___，選 phase（階段）。destination（目的地）、archive（檔案庫）意思不合；proceed 是動詞（進行），不能放在 the final 後面當名詞。"
+    },
+    {
+      "id": "p1145",
+      "no": "1-45",
+      "part": "p6",
+      "ps": "p1-143",
+      "n": 145,
+      "q": "-------. All our products come with a two-year guarantee...",
+      "opts": [
+        "We guarantee that our products will meet your expectations.",
+        "We required a weekend delivery timeslot.",
+        "You can ask for a free membership card.",
+        "Please bear in mind that you may need to extend the contract duration."
+      ],
+      "a": 0,
+      "point": "句子插入——接後面的保固和顧客滿意",
+      "why": "後面說「所有產品都有兩年保固，有信心顧客都會滿意」，前面放 A（我們保證產品會符合您的期待）最順，都在講對品質的保證。B 週末送貨時段、C 免費會員卡、D 延長合約期限，跟這則品質廣告都沒關係。"
+    },
+    {
+      "id": "p1146",
+      "no": "1-46",
+      "part": "p6",
+      "ps": "p1-143",
+      "n": 146,
+      "q": "...and we ------- confident that all customers will be fully satisfied with their purchases.",
+      "opts": [
+        "make",
+        "hold",
+        "have",
+        "remain"
+      ],
+      "a": 3,
+      "point": "連綴動詞＋形容詞",
+      "why": "空格後面是形容詞 confident，要用可以接形容詞的連綴動詞，選 remain（保持、仍然）：we remain confident＝我們一直很有信心。make、hold、have 都是一般動詞，後面要接名詞當受詞，不能直接接形容詞。"
+    },
+    {
+      "id": "p1147",
+      "no": "1-47",
+      "part": "p7",
+      "ps": "p1-147",
+      "n": 147,
+      "q": "According to the receipt, which of the following was used for payment?",
+      "opts": [
+        "A credit card",
+        "A check",
+        "Cash",
+        "A bank transfer"
+      ],
+      "a": 2,
+      "point": "細節——找收據上打勾的地方",
+      "why": "題目問：根據收據，用什麼付款？Payment Form（付款方式）那一行只有 Cash（現金）打勾，選 C。"
+    },
+    {
+      "id": "p1148",
+      "no": "1-48",
+      "part": "p7",
+      "ps": "p1-147",
+      "n": 148,
+      "q": "What is NOT included on this receipt?",
+      "opts": [
+        "The date of issue of the receipt",
+        "The telephone number of the repair shop",
+        "The name of the customer",
+        "The period of the repair guarantee"
+      ],
+      "a": 1,
+      "point": "NOT 題——一個一個對照，找沒出現的",
+      "why": "題目問：收據上「沒有」哪一項？日期有（Date: DEC 20）、顧客名字有（Peter Wang）、保固期間有（one-month warranty）。店名下面只有地址，沒有電話號碼，選 B。"
+    },
+    {
+      "id": "p1149",
+      "no": "1-49",
+      "part": "p7",
+      "ps": "p1-149",
+      "n": 149,
+      "q": "What is the article about?",
+      "opts": [
+        "An interchange-related project",
+        "A decline in vehicle production",
+        "Restricted access to a bridge",
+        "A negative impact on residents"
+      ],
+      "a": 0,
+      "point": "主旨——看第一段",
+      "why": "題目問：這篇報導在講什麼？第一句就說新的交流道（interchange）今天正式通車，市長也說這是四個交流道相關工程的最後一個，選 A。B 汽車產量下降沒提；C 橋的通行限制、D 對居民的負面影響，只是文章裡的小細節（而且已經結束了），不是主旨。"
+    },
+    {
+      "id": "p1150",
+      "no": "1-50",
+      "part": "p7",
+      "ps": "p1-149",
+      "n": 150,
+      "q": "What is the city thankful for?",
+      "opts": [
+        "The patience of the work crews",
+        "The short-term work",
+        "The cooperation of residents",
+        "The amount of donations"
+      ],
+      "a": 2,
+      "point": "換句話說——grateful for → thankful for",
+      "why": "題目問：市政府感謝什麼？最後一段 The city is grateful for the patience and understanding of the many residents and businesses：感謝居民和商家的耐心和體諒，換句話說就是居民的配合，選 C。A 感謝的是居民的耐心，不是工人的；B 工程做了兩年，不是短期；D 捐款沒提。"
+    },
+    {
+      "id": "p1151",
+      "no": "1-51",
+      "part": "p7",
+      "ps": "p1-151",
+      "n": 151,
+      "q": "How did Mr. Lim first learn about the WBF Hotel?",
+      "opts": [
+        "While browsing a website",
+        "From a previous guest",
+        "While on vacation in Japan",
+        "From a travel magazine"
+      ],
+      "a": 1,
+      "point": "細節——注意「第一次」知道",
+      "why": "題目問：林先生最早是怎麼知道 WBF 飯店的？第二段說兩個月前同事住過這家飯店，推薦給他，所以是從以前住過的房客那裡知道的，選 B。D 旅遊雜誌是後來找到 e-mail 地址的地方，不是第一次知道飯店；A 網站打不開；C 他是要去日本「出差」，而且還沒去。"
+    },
+    {
+      "id": "p1152",
+      "no": "1-52",
+      "part": "p7",
+      "ps": "p1-151",
+      "n": 152,
+      "q": "What is NOT included in the details requested by Mr. Lim?",
+      "opts": [
+        "If there is a conference room available",
+        "The price of a single guest room",
+        "Whether he can be offered a special rate",
+        "If a complimentary breakfast is provided"
+      ],
+      "a": 0,
+      "point": "NOT 題——對照第三段問的事",
+      "why": "題目問：林先生想問的事情裡「沒有」哪一項？第三段問了房間和價格、只要單人房（B）、有沒有商務旅客特別方案（C）、有沒有免費早餐（D，complimentary＝免費的）。沒有問會議室，選 A。"
+    },
+    {
+      "id": "p1153",
+      "no": "1-53",
+      "part": "p7",
+      "ps": "p1-153",
+      "n": 153,
+      "q": "At 12:47 P.M., what does Ms. Lim mean when she writes, \"Not right away\"?",
+      "opts": [
+        "She can't help Mr. Woodall at that moment.",
+        "She thinks a flight will be delayed.",
+        "She knows Mr. Woodall can wait.",
+        "She does not have enough information."
+      ],
+      "a": 0,
+      "point": "意圖題——看引號這句的前後文",
+      "why": "題目問：12:47 林小姐說「沒辦法馬上」是什麼意思？前一句 Woodall 請她傳確認號碼，她接著說自己在外面吃午餐、十分鐘後才回辦公室，所以意思是她「現在」沒辦法幫忙，選 A。B 班機延誤沒提；C 她是在「問」對方能不能等（Can you wait until then?），不是已經知道；D 不是資訊不夠，是人不在桌子旁邊。"
+    },
+    {
+      "id": "p1154",
+      "no": "1-54",
+      "part": "p7",
+      "ps": "p1-153",
+      "n": 154,
+      "q": "What is Mr. Woodall likely to do next?",
+      "opts": [
+        "Exit a bus",
+        "Check his e-mail",
+        "Check his luggage",
+        "Get on a flight"
+      ],
+      "a": 0,
+      "point": "推論下一步——找 just about to",
+      "why": "題目問：Woodall 先生接下來可能會做什麼？最後一句 I'm just about to get off the bus（我正要下公車），be about to＝正要做某事，get off the bus 換句話說就是 exit a bus，選 A。D 飛機四點才起飛，不是接下來馬上要做的事；B、C 都沒提。"
+    },
+    {
+      "id": "p1155",
+      "no": "1-55",
+      "part": "p7",
+      "ps": "p1-155",
+      "n": 155,
+      "q": "Who most likely is James Milton?",
+      "opts": [
+        "An executive chef",
+        "A food critic",
+        "The owner of a restaurant",
+        "A newspaper reporter"
+      ],
+      "a": 3,
+      "point": "推論身分——看文章最後的署名",
+      "why": "題目問：James Milton 最可能是誰？文章最後的署名是 James Milton，下面寫《富勒頓日報》（Fullerton Daily News），表示他是替這家報社寫稿的人，選 D（報社記者）。B（美食評論家）是陷阱：他說自己幾乎評過富勒頓所有的餐廳，看起來很像，但文章沒有說他的職稱是評論家，能直接確定的只有他在報社寫稿。C 老闆是 Maria Glavas；A 主廚沒提。"
+    },
+    {
+      "id": "p1156",
+      "no": "1-56",
+      "part": "p7",
+      "ps": "p1-155",
+      "n": 156,
+      "q": "What is indicated about the KEG?",
+      "opts": [
+        "It has been in business for a long time.",
+        "It only serves vegetarian meals.",
+        "It serves food at affordable prices.",
+        "It is only open on weekdays."
+      ],
+      "a": 2,
+      "point": "換句話說——moderately priced → affordable prices",
+      "why": "題目問：關於 KEG，文中提到什麼？第三段說菜 are moderately priced（價格合理），換句話說就是價格實惠，選 C。A 它是「最新」的餐廳，剛開幕；B 有肉、禽肉、海鮮，不是只有素食；D 是每天（daily）營業。"
+    },
+    {
+      "id": "p1157",
+      "no": "1-57",
+      "part": "p7",
+      "ps": "p1-155",
+      "n": 157,
+      "q": "According to the review, what was included with an entrée at the opening?",
+      "opts": [
+        "Bread",
+        "A beverage",
+        "A dessert",
+        "A salad"
+      ],
+      "a": 2,
+      "point": "細節——注意題目問的是「開幕時」",
+      "why": "題目問：開幕期間，點主菜送什麼？第一段說為了慶祝開幕，每點一份主菜就送一份免費甜點（a free dessert for every entrée ordered），選 C。麵包、沙拉、飲料是「每日特餐」附的，不是開幕送的。"
+    },
+    {
+      "id": "p1158",
+      "no": "1-58",
+      "part": "p7",
+      "ps": "p1-158",
+      "n": 158,
+      "q": "Why did Mr. McDonald write the letter?",
+      "opts": [
+        "To ask Mr. Meltzer for a refund",
+        "To ask Mr. Meltzer to make a speech",
+        "To become a member of the California Children's Association",
+        "To invite Mr. Meltzer to a board meeting"
+      ],
+      "a": 1,
+      "point": "目的題——看第一句 The purpose of this letter",
+      "why": "題目問：麥當勞先生為什麼寫這封信？第一句說寫信的目的是邀請梅爾策先生擔任研討會的閉幕演講人（closing speaker），也就是請他演講，選 B。D 是陷阱：信是「代表董事會」（on behalf of the board）邀請，不是邀他去開董事會。"
+    },
+    {
+      "id": "p1159",
+      "no": "1-59",
+      "part": "p7",
+      "ps": "p1-158",
+      "n": 159,
+      "q": "What is indicated about the IDCRI Conference?",
+      "opts": [
+        "It will be held in Irvine.",
+        "It will last for three days.",
+        "It will offer participants a free meal.",
+        "Jennifer Lee will be the closing speaker."
+      ],
+      "a": 1,
+      "point": "細節——日期換算成天數",
+      "why": "題目問：關於 IDCRI 研討會，文中提到什麼？第二段說 12 月 3 日到 5 日舉行，共三天，選 B。A 研討會在 Monterey，Irvine 是梅爾策先生基金會的地址；C 免費餐點沒提；D 珍妮佛・李是「開幕」演講人。"
+    },
+    {
+      "id": "p1160",
+      "no": "1-60",
+      "part": "p7",
+      "ps": "p1-158",
+      "n": 160,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"The provisional title of her presentation is 'The Disabled Environment'.\"",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 2,
+      "point": "句子插入——代名詞 her 要找得到人",
+      "why": "題目問：「她演講的暫定題目是『身障者的環境』」這句放在哪裡最好？句中的 her 要指一位女性，而且是講者。[3] 前面剛好說珍妮佛・李會擔任開幕演講人，放在這裡 her 就是她，選 C。[1]、[2]、[4] 前面都沒有提到女性講者。provisional＝暫定的。",
+      "ins": "The provisional title of her presentation is 'The Disabled Environment'."
+    },
+    {
+      "id": "p1161",
+      "no": "1-61",
+      "part": "p7",
+      "ps": "p1-161",
+      "n": 161,
+      "q": "Why did Mr. Brown send the letter?",
+      "opts": [
+        "To place an order for an upcoming conference",
+        "To schedule a meeting with clients",
+        "To invite Mr. Hong to his office",
+        "To ask about the status of an order"
+      ],
+      "a": 3,
+      "point": "目的題——看第一段的問句",
+      "why": "題目問：布朗先生為什麼寄這封信？他 10 月 1 日訂的椅子到現在還沒收到，問對方貨為什麼延誤、現在在哪裡，也就是詢問訂單的狀況，選 D。A 他已經訂過了，不是要下新訂單；B、C 都沒提。"
+    },
+    {
+      "id": "p1162",
+      "no": "1-62",
+      "part": "p7",
+      "ps": "p1-161",
+      "n": 162,
+      "q": "According to the letter, what is true about Mr. Brown?",
+      "opts": [
+        "He used to work for a delivery company.",
+        "He should determine whether to buy office chairs.",
+        "He has bought furniture from Furnisys before.",
+        "He redesigned the Furnisys Web page."
+      ],
+      "a": 2,
+      "point": "換句話說——done business with → bought from",
+      "why": "題目問：關於布朗先生，哪一項是對的？第二段說 I have done business with Furnisys, Inc. in the past（以前跟 Furnisys 做過生意），Furnisys 是賣辦公家具的，所以是以前買過他們的家具，選 C。B 他已經買了，不是還在考慮；A、D 都沒提。"
+    },
+    {
+      "id": "p1163",
+      "no": "1-63",
+      "part": "p7",
+      "ps": "p1-161",
+      "n": 163,
+      "q": "When was the shipment supposed to arrive?",
+      "opts": [
+        "By October 1",
+        "By October 3",
+        "By October 5",
+        "By October 7"
+      ],
+      "a": 3,
+      "point": "日期推算——訂購日＋出貨日＋送達天數",
+      "why": "題目問：貨原本應該什麼時候送到？10 月 1 日訂貨，兩天後（10 月 3 日）收到出貨通知，網站說寄出後 5 個工作天內送達。10/1 是訂貨日、10/3 是出貨日，10/5 才過兩天；出貨後幾天內送到，四個選項裡只有 10 月 7 日符合，選 D。"
+    },
+    {
+      "id": "p1164",
+      "no": "1-64",
+      "part": "p7",
+      "ps": "p1-164",
+      "n": 164,
+      "q": "What is the purpose of this memo?",
+      "opts": [
+        "To inform the staff of activities",
+        "To announce the opening of a new facility",
+        "To invite the staff to a movie premiere",
+        "To encourage the staff to work harder"
+      ],
+      "a": 0,
+      "point": "目的題——看第一段最後和表格",
+      "why": "題目問：這份備忘錄的目的是什麼？第一段說要邀請員工參加以下活動，請大家記下日期和活動，接著列出一週的活動表，目的是通知員工有哪些活動，選 A。B 只有攝影展開幕，不是新設施；C 電影首映沒提；D 是感謝大家的努力，不是要大家更努力。"
+    },
+    {
+      "id": "p1165",
+      "no": "1-65",
+      "part": "p7",
+      "ps": "p1-164",
+      "n": 165,
+      "q": "What special event will be held on May 19?",
+      "opts": [
+        "A sports competition",
+        "An evening banquet",
+        "An opening ceremony",
+        "A tree-planting event"
+      ],
+      "a": 1,
+      "point": "表格題——對日期找活動",
+      "why": "題目問：5 月 19 日有什麼特別活動？表格上 5/19 是 Anniversary Dinner（週年晚宴），晚上 7 點到 11 點在飯店，換句話說就是晚宴（evening banquet），選 B。A 保齡球賽是 5/18；C 攝影展開幕是 5/16；D 植樹是 5/17。"
+    },
+    {
+      "id": "p1166",
+      "no": "1-66",
+      "part": "p7",
+      "ps": "p1-164",
+      "n": 166,
+      "q": "On what date may bowlers pick up their T-shirts?",
+      "opts": [
+        "May 10",
+        "May 17",
+        "May 18",
+        "May 19"
+      ],
+      "a": 0,
+      "point": "細節——別被表格的日期騙",
+      "why": "題目問：參加保齡球賽的人哪一天可以領 T 恤？倒數第二段說 T-shirts ... will be available on May 10（T 恤 5 月 10 日可以領），選 A。C 5/18 是比賽當天，不是領 T 恤的日子。"
+    },
+    {
+      "id": "p1167",
+      "no": "1-67",
+      "part": "p7",
+      "ps": "p1-164",
+      "n": 167,
+      "q": "How are the workers asked to contact Chester Carlson?",
+      "opts": [
+        "By meeting him at the Metro Bowling Center",
+        "By seeing him in his office",
+        "By sending him an e-mail",
+        "By giving him a call"
+      ],
+      "a": 3,
+      "point": "細節——call ... at extension → 打電話",
+      "why": "題目問：員工要怎麼聯絡切斯特・卡爾森？文中說 You may call Chester Carlson at extension 846（打分機 846 給他），選 D。A 保齡球館是比賽地點；B、C 都沒提。"
+    },
+    {
+      "id": "p1168",
+      "no": "1-68",
+      "part": "p7",
+      "ps": "p1-168",
+      "n": 168,
+      "q": "What is happening at the university?",
+      "opts": [
+        "Lecturers should work a specific number of hours per week.",
+        "Lecturers must teach 16 hours per week.",
+        "Lecturers will be paid a different rate for overtime.",
+        "Lecturers must work fewer days per week."
+      ],
+      "a": 0,
+      "point": "細節——數字題要看清楚範圍",
+      "why": "題目問：學校發生了什麼事？第一段說教職員現在每週要工作滿 40 小時（a 40-hour workweek），也就是每週要工作固定的時數，選 A。B 授課是 16 到 18 小時，不是剛好 16；C 加班費沒提；D 還是週一到週五，沒有減少天數。"
+    },
+    {
+      "id": "p1169",
+      "no": "1-69",
+      "part": "p7",
+      "ps": "p1-168",
+      "n": 169,
+      "q": "What are the university staff asked to do?",
+      "opts": [
+        "To indicate a preference for meals",
+        "To fill out the form",
+        "To create a timetable",
+        "To send the final report"
+      ],
+      "a": 1,
+      "point": "要求題——找 Please ...",
+      "why": "題目問：學校要教職員做什麼？第二段 Please complete one of the forms below（請填寫下面其中一張表格），complete a form＝fill out a form，選 B。A 填的是授課時段的偏好，不是餐點；C 時間表是學校來排；D 報告是學校寄給大家。"
+    },
+    {
+      "id": "p1170",
+      "no": "1-70",
+      "part": "p7",
+      "ps": "p1-168",
+      "n": 170,
+      "q": "How can lecturers obtain additional information?",
+      "opts": [
+        "By accessing the website",
+        "By receiving an e-mail",
+        "By contacting the administrator",
+        "By referring to the university brochure"
+      ],
+      "a": 1,
+      "point": "換句話說——further details → additional information",
+      "why": "題目問：講師要怎麼得到更多資訊？最後一句說更多細節（further details）在期末報告裡，6 月 9 日會用電子郵件寄給所有教職員，所以是收 e-mail，選 B。網站、行政人員、學校手冊都沒提。"
+    },
+    {
+      "id": "p1171",
+      "no": "1-71",
+      "part": "p7",
+      "ps": "p1-168",
+      "n": 171,
+      "q": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"Please also mark your availability outside standard office hours.\"",
+      "opts": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]"
+      ],
+      "a": 2,
+      "point": "句子插入——also 要接在類似的要求後面",
+      "why": "題目問：「也請一併標出你在正常上班時間以外可以的時段」放在哪裡最好？句子裡有 also（也），表示前面已經有一個類似的要求。[3] 前面剛好說「請填表，寫下你希望的授課時段和其他活動」，接著「也請標出上班時間以外的時段」最順，選 C。availability＝有空的時間。",
+      "ins": "Please also mark your availability outside standard office hours."
+    },
+    {
+      "id": "p1172",
+      "no": "1-72",
+      "part": "p7",
+      "ps": "p1-172",
+      "n": 172,
+      "q": "What type of business do the writers probably work for?",
+      "opts": [
+        "A bank",
+        "A manufacturing firm",
+        "An accounting office",
+        "A hotel"
+      ],
+      "a": 1,
+      "point": "推論——從關鍵字判斷公司類型",
+      "why": "題目問：這幾個人可能在哪一種公司上班？Tolley 先生說他去公司的工廠（plant），生產線（production line）出了問題，還要找生產經理（production manager），所以是製造業公司，選 B。firm＝公司。"
+    },
+    {
+      "id": "p1173",
+      "no": "1-73",
+      "part": "p7",
+      "ps": "p1-172",
+      "n": 173,
+      "q": "What will Mr. Tolley most likely do tomorrow morning?",
+      "opts": [
+        "Arrange a meeting",
+        "Order office supplies",
+        "Confer with the manager",
+        "Visit a supplier"
+      ],
+      "a": 2,
+      "point": "推論——speak to → confer with",
+      "why": "題目問：Tolley 先生明天早上最可能做什麼？10:57 他說生產經理今天休假，他需要跟她談，所以要在工廠過夜、明天上午晚一點才離開，可見明天早上他要跟經理討論，選 C。confer with＝跟……商量。A 安排會議的是 Costa 和 Viceroy；B、D 沒提。"
+    },
+    {
+      "id": "p1174",
+      "no": "1-74",
+      "part": "p7",
+      "ps": "p1-172",
+      "n": 174,
+      "q": "At 11:00 A.M., what does Mr. Tolley mean when he writes, \"That's good for me\"?",
+      "opts": [
+        "The fault at the Littleton site has been fixed.",
+        "He cannot make the suggested time and needs it to be changed.",
+        "He does not understand the proposal.",
+        "He can make a new time."
+      ],
+      "a": 3,
+      "point": "意圖題——看前一句在問什麼",
+      "why": "題目問：11:00 Tolley 先生說「這樣我沒問題」是什麼意思？前一句 Costa 問把會議延到 3 點可不可以，Tolley 2 點半才到得了，3 點他趕得上，所以是說新的時間他可以，選 D。make a time＝趕得上那個時間。A 工廠的問題還沒解決；B 剛好相反。"
+    },
+    {
+      "id": "p1175",
+      "no": "1-75",
+      "part": "p7",
+      "ps": "p1-172",
+      "n": 175,
+      "q": "What does Ms. Viceroy indicate she will do?",
+      "opts": [
+        "E-mailing Ms. Packer with some details",
+        "Checking if a conference room is available at 3:00 P.M.",
+        "Speaking to her supervisor to approve a meeting change",
+        "Printing some paperwork before a meeting"
+      ],
+      "a": 1,
+      "point": "細節——最後一則訊息的 I will ...",
+      "why": "題目問：Viceroy 女士說她會做什麼？最後一則訊息：她會打電話給帕克女士，確認她 3 點可不可以，可以的話就訂 3 點的會議室。訂 3 點的會議室，等於要看 3 點有沒有會議室可用，四個選項裡最接近的是 B。A 是陷阱：她要「打電話」給帕克女士，不是寄 e-mail；C、D 都沒提。"
+    },
+    {
+      "id": "p1176",
+      "no": "1-76",
+      "part": "p7",
+      "ps": "p1-176",
+      "n": 176,
+      "q": "Why did the customer write to the product manufacturer?",
+      "opts": [
+        "The product was not working properly.",
+        "The product was missing some accessories.",
+        "The product had a damaged part.",
+        "The product did not meet her expectations."
+      ],
+      "a": 2,
+      "point": "目的題——cracked shelf → damaged part",
+      "why": "題目問：顧客為什麼寫信給製造商？第一封信說冰箱裡有一片層架裂了（one of the adjustable shelves ... has cracked），要換一片，也就是有一個零件壞了，選 C。A 冰箱本身運作得很好，他很滿意；D 他說很滿意，不是不符合期待；B 少配件沒提。"
+    },
+    {
+      "id": "p1177",
+      "no": "1-77",
+      "part": "p7",
+      "ps": "p1-176",
+      "n": 177,
+      "q": "Which of the following is NOT a feature of the product?",
+      "opts": [
+        "Adjustable shelves",
+        "Temperature control functionality",
+        "A built-in water dispenser",
+        "A high-speed ice maker"
+      ],
+      "a": 3,
+      "point": "NOT 題——對照第一封信第一段",
+      "why": "題目問：哪一項「不是」這台冰箱的功能？第一封信提到內建飲水機（C）、精準的溫控功能（B）、可調式層架（A）。沒提到快速製冰機，選 D。"
+    },
+    {
+      "id": "p1178",
+      "no": "1-78",
+      "part": "p7",
+      "ps": "p1-176",
+      "n": 178,
+      "q": "In the first e-mail, the word \"approach\" in paragraph 2, line 2, is closest in meaning to",
+      "opts": [
+        "contact",
+        "visit",
+        "approve",
+        "request"
+      ],
+      "a": 0,
+      "point": "同義字——看 approach 在句子裡的意思",
+      "why": "題目問：第一封信第二段的 approach，意思最接近哪個字？I needed to approach you directly for a replacement：經銷商叫他直接「找」製造商要求更換，這裡 approach＝聯絡、找某人談，選 contact。他是寫 e-mail，不是親自去（visit）；approve 是批准；request 是要求某樣東西，後面不會接人（you）。"
+    },
+    {
+      "id": "p1179",
+      "no": "1-79",
+      "part": "p7",
+      "ps": "p1-176",
+      "n": 179,
+      "q": "What did the customer service agent offer the customer?",
+      "opts": [
+        "A partial refund",
+        "A referral to a repair agent",
+        "Some replacement parts",
+        "A new fridge"
+      ],
+      "a": 2,
+      "point": "細節——第二封信寄了什麼",
+      "why": "題目問：客服人員提供顧客什麼？第二封信說會寄一片替換層架，再加三片備用，也就是替換零件，選 C。另外還附了一張 85 折優惠券，但不是退款（A）；轉介修理人員（B）、換新冰箱（D）都沒提。"
+    },
+    {
+      "id": "p1180",
+      "no": "1-80",
+      "part": "p7",
+      "ps": "p1-176",
+      "n": 180,
+      "q": "By when should the customer request a refund?",
+      "opts": [
+        "March 18",
+        "February 20",
+        "March 22",
+        "May 20"
+      ],
+      "a": 3,
+      "point": "雙篇整合——購買日（第一封）＋退貨期限（第二封）",
+      "why": "題目問：顧客最晚要在什麼時候要求退款？第二封信說只接受「購買日起三個月內」退貨；第一封信說冰箱是 2 月 20 日買的。2 月 20 日加三個月是 5 月 20 日，選 D。A、C 是兩封信的日期，B 是購買日。"
+    },
+    {
+      "id": "p1181",
+      "no": "1-81",
+      "part": "p7",
+      "ps": "p1-181",
+      "n": 181,
+      "q": "Why was the notice written?",
+      "opts": [
+        "To request donations of books",
+        "To ask for volunteers for an event",
+        "To promote a public facility",
+        "To announce a program of events"
+      ],
+      "a": 1,
+      "point": "目的題——看標題和第一段",
+      "why": "題目問：這則公告為什麼要寫？標題 HELP NEEDED!（徵求幫手），第一段說書展要找志工（We are looking for volunteers），選 B。A 是募款，不是募書；C、D 不是重點。"
+    },
+    {
+      "id": "p1182",
+      "no": "1-82",
+      "part": "p7",
+      "ps": "p1-181",
+      "n": 182,
+      "q": "Who is Sandy Cox?",
+      "opts": [
+        "A volunteer at the book fair",
+        "A member of the library staff",
+        "A representative of a charity organization",
+        "A well-known author"
+      ],
+      "a": 1,
+      "point": "身分題——associate librarian → library staff",
+      "why": "題目問：珊蒂・考克斯是誰？公告最後說要找 our associate librarian Sandy Cox（我們的副館員），librarian 是圖書館員，也就是圖書館的員工，選 B。"
+    },
+    {
+      "id": "p1183",
+      "no": "1-83",
+      "part": "p7",
+      "ps": "p1-181",
+      "n": 183,
+      "q": "On which date will Ms. McDowell NOT volunteer at the fair?",
+      "opts": [
+        "June 3",
+        "June 4",
+        "June 5",
+        "June 6"
+      ],
+      "a": 2,
+      "point": "雙篇整合——「第三天」換算成日期",
+      "why": "題目問：麥克道爾女士哪一天「不能」來當志工？表格裡她說書展第三天要看牙醫；公告說書展從 6 月 3 日開始，第一天 6/3、第二天 6/4、第三天就是 6/5，選 C。"
+    },
+    {
+      "id": "p1184",
+      "no": "1-84",
+      "part": "p7",
+      "ps": "p1-181",
+      "n": 184,
+      "q": "What is suggested about Ms. McDowell?",
+      "opts": [
+        "She has participated in the book fair before.",
+        "She would like to make a donation.",
+        "She has previous experience in sales.",
+        "She lives close to the Jasper Public Library."
+      ],
+      "a": 2,
+      "point": "換句話說——sales clerk → experience in sales",
+      "why": "題目問：關於麥克道爾女士，可以知道什麼？她說 I've worked as a sales clerk before（我以前當過店員），也就是有銷售經驗，選 C。A 以前參加過書展、B 捐款、D 住得近，文中都看不出來。"
+    },
+    {
+      "id": "p1185",
+      "no": "1-85",
+      "part": "p7",
+      "ps": "p1-181",
+      "n": 185,
+      "q": "What will Jack most likely do for the event?",
+      "opts": [
+        "Help set up tables",
+        "Work at the cash desk",
+        "Assist event visitors",
+        "Put away items"
+      ],
+      "a": 3,
+      "point": "雙篇整合——最後一天傍晚的工作",
+      "why": "題目問：傑克最可能幫書展做什麼？表格說他可以在「最後一天傍晚」幫忙。對照公告，最後一天是 6/6，下午 4 點起的工作是拆攤位、把桌子和書收起來（put away tables and books），選 D。A 擺桌子是第一天早上；B、C 是上午 10 點到下午 4 點。"
+    },
+    {
+      "id": "p1186",
+      "no": "1-86",
+      "part": "p7",
+      "ps": "p1-186",
+      "n": 186,
+      "q": "What is mentioned in the notice?",
+      "opts": [
+        "Some meetings will be taking place at the hotel.",
+        "Construction work has started.",
+        "Some of the construction dates may be revised.",
+        "The pool area will be renovated."
+      ],
+      "a": 3,
+      "point": "細節——只看第一篇（公告）",
+      "why": "題目問：公告裡提到什麼？公告說 During this period, we will also be renovating the pool area（這段期間也會整修泳池區），選 D。B 公告說工程「即將」開始（will shortly commence），還沒開工；C 公告沒說日期可能改（雖然報導說後來晚了一個月，但那是報導，不是公告）；A 開會沒提。"
+    },
+    {
+      "id": "p1187",
+      "no": "1-87",
+      "part": "p7",
+      "ps": "p1-186",
+      "n": 187,
+      "q": "What does Mr. Jones request?",
+      "opts": [
+        "Further details about the hotel facilities",
+        "Confirmation of a reservation",
+        "A reduced room rate",
+        "Accommodations for three nights"
+      ],
+      "a": 1,
+      "point": "要求題——e-mail 最後的 Please confirm",
+      "why": "題目問：Jones 先生要求什麼？他請飯店幫他訂房，並且 Please confirm by e-mail（用 e-mail 確認），也就是要訂房確認，選 B。A 他問的是有哪些房間，不是飯店設施；C 他沒要求折扣；D 12/6 到 12/18 是 12 晚，不是 3 晚。"
+    },
+    {
+      "id": "p1188",
+      "no": "1-88",
+      "part": "p7",
+      "ps": "p1-186",
+      "n": 188,
+      "q": "What is probably true about Mr. Jones?",
+      "opts": [
+        "He wants to see the new entertainment area.",
+        "He is an interior designer.",
+        "He could reserve a Gold Room.",
+        "He intended to travel to Jamaica for business purposes."
+      ],
+      "a": 2,
+      "point": "雙篇整合——入住日期對照不開放的日期",
+      "why": "題目問：關於 Jones 先生，哪一項可能是對的？他要住 12/6–12/18，想住鑽石房，沒有的話就訂金級房。對照公告：鑽石房 12/5–12/20 不開放，所以訂不到；金級房只有 12/1–12/5 不開放，12/6 以後可以住，所以他可以訂到金級房，選 C。A 他訂房時新娛樂區還沒蓋好；B、D 都看不出來。"
+    },
+    {
+      "id": "p1189",
+      "no": "1-89",
+      "part": "p7",
+      "ps": "p1-186",
+      "n": 189,
+      "q": "What does the article NOT indicate about the resort?",
+      "opts": [
+        "It has an outdoor cooking area.",
+        "It is managed by Ms. Tuson.",
+        "It was temporarily closed.",
+        "It is busier after the renovation."
+      ],
+      "a": 2,
+      "point": "NOT 題——注意「整間關閉」和「部分房間關閉」",
+      "why": "題目問：報導「沒有」提到度假村的哪一點？A 新設施有烤肉區（BBQ area），是戶外烹飪區；B Tuson 女士是總經理（general manager）；D 完工後訂房創新高。C 報導說施工期間「很多房間」不開放（close many rooms），不是整間度假村暫停營業，公告也說飯店照常營業，選 C。"
+    },
+    {
+      "id": "p1190",
+      "no": "1-90",
+      "part": "p7",
+      "ps": "p1-186",
+      "n": 190,
+      "q": "When was the construction at the resort completed?",
+      "opts": [
+        "In January",
+        "In February",
+        "In March",
+        "In April"
+      ],
+      "a": 1,
+      "point": "雙篇整合——原定時間＋延後多久",
+      "why": "題目問：度假村的工程什麼時候完工？公告說原定 1 月中完工；報導說比原定晚了一個月完工（ended one month later than initially scheduled）。1 月中再晚一個月就是 2 月中，選 B。"
+    },
+    {
+      "id": "p1191",
+      "no": "1-91",
+      "part": "p7",
+      "ps": "p1-191",
+      "n": 191,
+      "q": "What most likely is Mr. Allan's job?",
+      "opts": [
+        "Freelance journalist",
+        "Business owner",
+        "Journalist at the Springfield Echo",
+        "Ad salesman"
+      ],
+      "a": 1,
+      "point": "三篇整合——e-mail 的收件人＝廣告的主角",
+      "why": "題目問：艾倫先生最可能是做什麼的？e-mail 是報社寫給艾倫先生，回覆他想刊登「公司廣告」的需求，第二篇就是他那則廣告的範例：披薩店的廣告用「我和我的廚師們」的口吻寫，可見艾倫先生是披薩店老闆，選 B。C 在報社上班的是寄信的 Sarah Morgan；D 賣廣告的也是她；A 自由記者沒提。"
+    },
+    {
+      "id": "p1192",
+      "no": "1-92",
+      "part": "p7",
+      "ps": "p1-191",
+      "n": 192,
+      "q": "How long will the larger advertisement appear on the Springfield Echo website?",
+      "opts": [
+        "One week",
+        "Three weeks",
+        "Four weeks",
+        "Six weeks"
+      ],
+      "a": 2,
+      "point": "細節——the same period 指前面的 28 天",
+      "why": "題目問：比較大的廣告會在網站上刊登多久？e-mail 說小橫幅「標準 28 天」127 元，大的版本「同樣期間」（for the same period）240 元，所以也是 28 天，就是四週，選 C。D 六週是已經停掉的摩天大樓廣告。"
+    },
+    {
+      "id": "p1193",
+      "no": "1-93",
+      "part": "p7",
+      "ps": "p1-191",
+      "n": 193,
+      "q": "How much does the Springfield Echo charge to publish a sample ad?",
+      "opts": [
+        "$127",
+        "$199",
+        "$240",
+        "$254"
+      ],
+      "a": 2,
+      "point": "三篇整合——sample ad 是哪一種廣告",
+      "why": "題目問：《春田回聲報》刊登這則範例廣告要收多少錢？第二篇的標題是 Large Leaderboard Sample Ad（大型橫幅廣告範例），e-mail 說比較大的版本（大型橫幅）是 240 元，選 C。A 127 元是小橫幅；B 199 元是停掉的方案。"
+    },
+    {
+      "id": "p1194",
+      "no": "1-94",
+      "part": "p7",
+      "ps": "p1-191",
+      "n": 194,
+      "q": "What does Fabrizio's Pizzeria NOT sell?",
+      "opts": [
+        "Oven-baked pasta",
+        "Thin-crust pizzas",
+        "Salads",
+        "Bread"
+      ],
+      "a": 0,
+      "point": "NOT 題——在廣告和優惠券裡找",
+      "why": "題目問：法布里奇歐披薩店「沒有」賣什麼？廣告提到大份薄餅特餐（thin-crust specials，B）、用陶窯烤的蒜味麵包（garlic bread，D）；優惠券提到附青菜沙拉（green salad，C）。窯烤的是披薩和麵包，沒提到義大利麵，選 A。"
+    },
+    {
+      "id": "p1195",
+      "no": "1-95",
+      "part": "p7",
+      "ps": "p1-191",
+      "n": 195,
+      "q": "In the coupon, the word \"runs\" in line 2 is closest in meaning to",
+      "opts": [
+        "races",
+        "lasts",
+        "displays",
+        "flows"
+      ],
+      "a": 1,
+      "point": "同義字——run until＋時間",
+      "why": "題目問：優惠券第二行的 runs，意思最接近哪個字？This offer runs until 11:59 P.M. on December 31：優惠「持續」到 12 月 31 日，run 在這裡是「持續、有效」，選 lasts。races（賽跑）、displays（展示）、flows（流動）都不合。"
+    },
+    {
+      "id": "p1196",
+      "no": "1-96",
+      "part": "p7",
+      "ps": "p1-196",
+      "n": 196,
+      "q": "What is NOT mentioned in the product information?",
+      "opts": [
+        "Internet use",
+        "Battery components",
+        "Access security",
+        "Sales ranking"
+      ],
+      "a": 2,
+      "point": "NOT 題——一個一個對照，找原文沒寫的",
+      "why": "題目問：產品資訊「沒有」提到哪一項？A 上網：有，Web browsing（瀏覽網頁）。D 銷售排名：有，bestselling（最暢銷）。B 電池零件：有，第二段說只相容 Lumin Telecom 的硬體，包括充電器、電源線和電池（batteries）。C 資安（Access security）：沒有，原文只說可以建立安全的無線連線，講的是連線功能，沒有講到帳號、密碼這類存取安全，選 C。"
+    },
+    {
+      "id": "p1197",
+      "no": "1-97",
+      "part": "p7",
+      "ps": "p1-196",
+      "n": 197,
+      "q": "In the online review, the word \"respects\" in paragraph 1, line 1, is closest in meaning to",
+      "opts": [
+        "predictions",
+        "transmissions",
+        "aspects",
+        "patterns"
+      ],
+      "a": 2,
+      "point": "同義字——in most respects",
+      "why": "題目問：評論第一段的 respects，意思最接近哪個字？This phone is basically good in most respects：這支手機「大部分方面」都不錯，respect 在這裡是「方面」，選 aspects。不是常見的「尊敬」。predictions（預測）、transmissions（傳輸）、patterns（模式）都不合。"
+    },
+    {
+      "id": "p1198",
+      "no": "1-98",
+      "part": "p7",
+      "ps": "p1-196",
+      "n": 198,
+      "q": "What does Mr. Morgan especially like about his mobile phone?",
+      "opts": [
+        "Its connectivity",
+        "Its price",
+        "Its design",
+        "Its compatibility"
+      ],
+      "a": 0,
+      "point": "換句話說——reception → connectivity",
+      "why": "題目問：摩根先生特別喜歡手機的哪一點？他說設計不夠好看（C 不對）、價格有點高（B 不對），但收訊一直都很好（consistently gets excellent reception），所以他很滿意。收訊好就是連線能力好，選 A。D 相容性他沒提。"
+    },
+    {
+      "id": "p1199",
+      "no": "1-99",
+      "part": "p7",
+      "ps": "p1-196",
+      "n": 199,
+      "q": "What was the customer service representative right about?",
+      "opts": [
+        "How to avoid scratches",
+        "The need for program enrollment",
+        "The coverage of the warranty",
+        "The warranty period"
+      ],
+      "a": 2,
+      "point": "三篇整合——門市人員說了什麼、公司怎麼回",
+      "why": "題目問：客服人員哪一點是對的？評論說門市的客服人員只搬出保固條款（only cited the warranty information），公司回覆說保固明確排除表面磨損，他的處理是正確的。所以他說對的是保固的範圍（刮傷不在保固內），選 C。"
+    },
+    {
+      "id": "p1200",
+      "no": "1-100",
+      "part": "p7",
+      "ps": "p1-196",
+      "n": 200,
+      "q": "What is the extended warranty period?",
+      "opts": [
+        "3 years",
+        "4 years",
+        "5 years",
+        "6 years"
+      ],
+      "a": 2,
+      "point": "三篇整合——原本保固＋延長的時間",
+      "why": "題目問：延長後的保固是幾年？產品資訊說原本保固 4 年；回覆說加入白金保護方案可以再延長一年（for an additional year）。4＋1＝5 年，選 C。B 4 年是原本的保固。"
     }
   ],
   "passages": {
@@ -4575,6 +5699,203 @@
       "title": "Questions 131-134 refer to the following letter.",
       "text": "Louise Reefton\n87 Eclipse Road\nTampa, FL 76435\n\nDear Ms. Reefton,\n\nI am writing in response to your {131} about one of our products. Unfortunately, the hairdryer that you are interested in purchasing is no longer manufactured. We {132} it with the upgraded HYT-986 model. This updated hairdryer not only offers the same power and drying performance as the previous product, {133} it also includes a cooling function. {134}\n\nWarm regards,\n\nJune Whittle\nCustomer Support\nNet Electrics Ltd.",
       "zh": "路易絲・里夫頓\nEclipse 路 87 號\n佛州坦帕市 76435\n\n里夫頓女士您好：\n\n這封信是回覆您對本公司一項產品的詢問。很遺憾，您想購買的那款吹風機已經停產了。我們已經用升級版的 HYT-986 型號取代了它。這款新吹風機不但有和舊款一樣的功率和吹乾效果，還多了冷風功能。請參考附件，找一家您附近有販售本公司產品的店家。\n\n敬祝 安好\n\n瓊・惠特爾\n客服部\nNet Electrics 公司"
+    },
+    "p1-135": {
+      "title": "Questions 135-138 refer to the following article.",
+      "text": "{135} Although it is not as large as some of the islands in the region, such as Bok and Lobod, it has plenty to offer visitors in terms of {136}.\n\nThere are a large number of hotels to choose from on the island, many of which have their own golf courses. In addition, there are {137} biking and hiking trails and some of the country's most stunning beaches for those who enjoy outdoor pursuits.\n\nThe main problem that visitors encounter is getting there. {138} its more popular neighbors, Jupiter Island does not have a direct ferry connection with the mainland. Those who wish to visit Jupiter Island need to switch ferries at either Bok or Lodod for the onward trip to Jupiter.",
+      "zh": "很少有地方像木星島一樣美。雖然它沒有這一帶的一些島（例如 Bok 島和 Lobod 島）那麼大，但在休閒娛樂方面，它能提供遊客的東西非常多。\n\n島上有很多飯店可以選，其中許多都有自己的高爾夫球場。另外，島上還有許多單車和健行步道，以及全國數一數二美的海灘，很適合喜歡戶外活動的人。\n\n遊客遇到的主要問題是交通。和比較熱門的鄰近島嶼不同，木星島沒有直達本島的渡輪。想去木星島的人，必須在 Bok 或 Lodod 轉搭渡輪才能到。"
+    },
+    "p1-139": {
+      "title": "Questions 139-142 refer to the following e-mail.",
+      "text": "From: Raymond Ralph <rralph@huntandallen.com>\nTo: Pamela Lunt <plunt@cityscape.com>\nDate: June 19\nSubject: Meeting schedule\n\nDear Mrs. Lunt,\n\nI am sorry to do this after we had difficulty {139} schedules, but I unfortunately need to reschedule our meeting for next week. I hope that you have some free time available next Wednesday. I can visit your office as opposed to you coming here as we had originally planned. {140}. Would it also be all right if a coworker sits in on the meeting? She recently joined the team here at Hunt and Allen and is keen to observe {141} meetings with clients go.\n\nPlease let me {142} as soon as possible if you will be available next Wednesday. Please accept my apologies for any inconvenience.\n\nBest regards,\n\nRaymond",
+      "zh": "寄件人：Raymond Ralph\n收件人：Pamela Lunt\n日期：6 月 19 日\n主旨：會議時間\n\n倫特女士您好：\n\n我們之前好不容易才把時間喬好，現在又要改真的很抱歉，但我必須把我們的會議改到下週。希望您下週三有空。這次改成我去您的辦公室，不用您照原本說好的過來我們這裡。這算是我對造成不便的一點彌補。另外，可以讓一位同事旁聽會議嗎？她最近剛加入 Hunt and Allen 的團隊，很想看看跟客戶開會是怎麼進行的。\n\n請盡快告訴我您下週三是否有空。造成不便，敬請見諒。\n\n敬祝 安好\n\n雷蒙"
+    },
+    "p1-143": {
+      "title": "Questions 143-146 refer to the following advertisement.",
+      "text": "Cumbria Glass Designs\n\nAt Cumbria Glass Designs, product quality is our top priority. Every item {143} extensive quality checks before it is shipped. We have recently updated our quality-control facilities. Now, all of our products are subjected to quality-control tests that simulate everyday use. During the testing process, inspectors are required to strictly adhere to the quality-checking procedures. Once the glass has been tested for performance, it goes through defect inspections. During the final {144} of the process, a team of experts verifies the overall quality of the piece. Every item we produced is designed for everyday use.\n\n{145}. All our products come with a two-year guarantee, and we {146} confident that all customers will be fully satisfied with their purchases.",
+      "zh": "Cumbria 玻璃設計\n\n在 Cumbria 玻璃設計，產品品質是我們的第一優先。每件商品出貨前都要經過大量的品質檢查。我們最近更新了品管設備。現在，我們所有的產品都要接受模擬日常使用的品管測試。測試過程中，檢驗員必須嚴格遵守品質檢查程序。玻璃通過性能測試後，還要經過瑕疵檢查。在流程的最後階段，由專家團隊確認整件作品的品質。我們生產的每一件商品都是為日常使用而設計的。\n\n我們保證我們的產品會符合您的期待。我們所有的產品都有兩年保固，我們有信心每位顧客都會對買到的東西非常滿意。"
+    },
+    "p1-147": {
+      "title": "Questions 147-148 refer to the following receipt.",
+      "docs": [
+        {
+          "k": "收據",
+          "text": "# Alberta Cellphone Repair Shop\n4851 Westwinds Dr. NE, Calgary, AB T3J 4L4\n\n# OFFICIAL RECEIPT\nDate: DEC 20\n\nReceived from: Peter Wang\nAddress: 3575 20 Ave NE, Calgary\nReceived the amount of: $35.63\nAs payment for: Signal check and repair (one-month warranty)\n\nPayment Form: ☐ Credit card  ☑ Cash  ☐ Bank transfer  ☐ Check"
+        }
+      ],
+      "zh": "亞伯達手機維修店\n（地址）\n\n正式收據\n日期：12 月 20 日\n\n付款人：Peter Wang\n地址：卡加利市 20 大道東北 3575 號\n收款金額：35.63 元\n付款項目：訊號檢查與維修（保固一個月）\n\n付款方式：□ 信用卡　☑ 現金　□ 銀行轉帳　□ 支票"
+    },
+    "p1-149": {
+      "title": "Questions 149-150 refer to the following article.",
+      "docs": [
+        {
+          "k": "報導",
+          "text": "After two years of construction, the new Canada Highway and Bow Road interchange officially opened today. The new interchange includes six lanes on the Canada Highway, which travels under the Bow Road Bridge.\n\n\"This is the last of four interchange-related projects we are opening this summer,\" said Mayor Naheed Nenshi. \"The city is planning to complete 20 transportation projects this year, with a total investment of 400 million dollars, which will have a positive impact on Calgary's road network.\"\n\nThe city is grateful for the patience and understanding of the many residents and businesses that were impacted by the significant detours and lane restrictions over the past two years."
+        }
+      ],
+      "zh": "經過兩年施工，新的加拿大公路與弓路交流道今天正式通車。新交流道在加拿大公路上有六線道，從弓路大橋下方穿過。\n\n市長納希德・南希說：「這是我們今年夏天開放的四個交流道相關工程中的最後一個。市政府今年計畫完成 20 項交通工程，總投資 4 億元，會對卡加利的道路網帶來正面影響。」\n\n過去兩年，許多居民和商家受到大規模改道和車道管制的影響，市政府感謝他們的耐心和體諒。"
+    },
+    "p1-151": {
+      "title": "Questions 151-152 refer to the following e-mail.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: WBF Hotel <cservice@wbfhotel.com>\nFrom: Minkyu Lim <minqlim@hotmail.net>\nDate: September 24\nSubject: Request for information\n\nAttention - Reservation Department\n\nIn a few weeks, I will be going on a business trip to Japan, and I will be staying in Fukuoka for several days.\n\nTwo months ago, a colleague of mine stayed at your hotel. He recommended your hotel to me, and he gave me the Internet address of your hotel's website. I tried to access the website, but a message on the screen indicated that the site is temporarily unavailable because it is being updated. Luckily, I came across your e-mail address in a travel magazine.\n\nCan you please give me some information about available rooms and their prices? I plan to be in Fukuoka from Oct. 16 through Oct. 19 and will only need a single room during my stay there. In addition, please let me know if you have any special packages for business travelers and if your hotel provides free breakfast for guests.\n\nThank you in advance for your assistance in this matter. I look forward to hearing from you at your earliest convenience.\n\nSincerely,\n\nMinkyu Lim"
+        }
+      ],
+      "zh": "收件人：WBF 飯店\n寄件人：林敏奎\n日期：9 月 24 日\n主旨：詢問資訊\n\n訂房部 收\n\n再過幾週我要去日本出差，會在福岡待幾天。\n\n兩個月前，我的一位同事住過貴飯店。他推薦貴飯店給我，也給了我飯店網站的網址。我試著上網站，但畫面顯示網站正在更新，暫時無法使用。幸好我在一本旅遊雜誌上看到了你們的電子郵件地址。\n\n可以請您提供目前可訂的房間和價格嗎？我預計 10 月 16 日到 19 日在福岡，只需要一間單人房。另外，也請告訴我你們有沒有給商務旅客的特別方案，以及飯店是否提供房客免費早餐。\n\n先謝謝您的協助。期待盡快收到您的回覆。\n\n林敏奎 敬上"
+    },
+    "p1-153": {
+      "title": "Questions 153-154 refer to the following text message chain.",
+      "docs": [
+        {
+          "k": "簡訊",
+          "text": "Clive Woodall [12:43 P.M.]\nHi. I'm on the bus on my way to the airport. Could you do me a favor?\n\nVeronica Lim [12:45 P.M.]\nSure. How can I help?\n\nClive Woodall [12:46 P.M.]\nI forgot to put the printout of my e-ticket in my bag. It's on my desk. Could you please send me the flight confirmation number? I'll need it to check in.\n\nVeronica Lim [12:47 P.M.]\nNot right away. I'm away from the office having lunch at the moment. I'll be back in the office in ten minutes. Can you wait until then?\n\nClive Woodall [12:48 P.M.]\nAbsolutely. I'm just about to get off the bus, but my flight isn't leaving until four."
+        }
+      ],
+      "zh": "Clive Woodall［12:43］\n嗨，我在去機場的公車上。可以幫我一個忙嗎？\n\nVeronica Lim［12:45］\n好啊，要幫什麼？\n\nClive Woodall［12:46］\n我忘了把電子機票的列印本放進包包，它在我桌上。可以把班機確認號碼傳給我嗎？報到的時候要用。\n\nVeronica Lim［12:47］\n沒辦法馬上。我現在不在辦公室，在外面吃午餐。十分鐘後回辦公室，你可以等到那時候嗎？\n\nClive Woodall［12:48］\n當然可以。我正要下公車，不過我的飛機四點才起飛。"
+    },
+    "p1-155": {
+      "title": "Questions 155-157 refer to the following review.",
+      "docs": [
+        {
+          "k": "評論",
+          "text": "# The City's Newest Restaurant\n\nI had dinner last night at the KEG, the newest family restaurant in Fullerton. Having reviewed nearly all of the restaurants in Fullerton, I can truthfully say that the KEG is one of the most fantastic restaurants I've ever enjoyed visiting. The food served was excellent, the ambience was bright and pleasant, and the staff was well trained and friendly. As part of its grand opening celebration, Maria Glavas, the owner, provided a free dessert for every entrée ordered.\n\nAs you would expect at a family restaurant, the KEG has a variety of food items on its menu that will surely appeal to customers' different tastes.\n\nThe entrées consist of delicious Italian pastas with meat, poultry, seafood, or vegetables. All the dishes are freshly cooked and are moderately priced.\n\nFrom June 7 until June 14, the KEG will serve all kinds of entrées at a discounted price. In addition, all daily specials will be served with fresh bread, salad, and juice, tea, or coffee. The KEG is located on Main Street in Fullerton. The restaurant is open daily from 11:00 A.M. to 11:00 P.M. Catering services for all occasions are also offered by the restaurant.\n\nJames Milton\nFullerton Daily News"
+        }
+      ],
+      "zh": "本市最新的餐廳\n\n我昨晚在 KEG 吃晚餐，這是富勒頓最新的家庭餐廳。富勒頓的餐廳我幾乎都評過了，我可以老實說，KEG 是我去過最棒的餐廳之一。菜色很好，氣氛明亮舒服，員工訓練有素又親切。為了慶祝開幕，老闆瑪麗亞・格拉瓦斯每點一份主菜就送一份免費甜點。\n\n就像一般家庭餐廳一樣，KEG 的菜單有各式各樣的餐點，一定能滿足不同顧客的口味。\n\n主菜是美味的義大利麵，配肉類、禽肉、海鮮或蔬菜。所有菜都是現做的，價格也很合理。\n\n6 月 7 日到 6 月 14 日，KEG 所有主菜都打折。另外，每日特餐都附新鮮麵包、沙拉，以及果汁、茶或咖啡。KEG 在富勒頓的大街上，每天上午 11 點營業到晚上 11 點。餐廳也提供各種場合的外燴服務。\n\n詹姆斯・米爾頓\n《富勒頓日報》"
+    },
+    "p1-158": {
+      "title": "Questions 158-160 refer to the following e-mail.",
+      "docs": [
+        {
+          "k": "信件",
+          "text": "August 15\n\nMr. Dave Meltzer\nExecutive Director\nChildren with Disabilities Foundation\n5500 Irvine Center Dr.\nIrvine, CA 92618\n\nDear Mr. Meltzer:\n\nThe purpose of this letter is to formally invite you, on behalf of the board of directors, to be the closing speaker at the upcoming International Disabled Children Research Institute (IDCRI) Conference. [1]\n\nThe theme of this conference is \"Disabling Disabilities.\" It will be held at the Newport Conference Facility in Monterey from December 3 to 5. [2]\n\nFor your information, Jennifer Lee of the California Children's Association will be the opening speaker. [3] We will forward a complete list of the program to you in a couple of weeks to give you an idea of the specific subjects that will be covered by the other speakers.\n\nIn closing, we would be pleased and honored if you would consent to be our closing speaker at the IDCRI Conference. [4]\n\nYours sincerely,\n\nChristopher McDonald\nExecutive Director"
+        }
+      ],
+      "zh": "8 月 15 日\n\n戴夫・梅爾策先生\n執行長\n身障兒童基金會\n（地址）\n\n梅爾策先生您好：\n\n這封信是代表董事會，正式邀請您擔任即將舉行的國際身障兒童研究所（IDCRI）研討會的閉幕演講人。\n\n這次研討會的主題是「讓障礙不再是障礙」，12 月 3 日到 5 日在蒙特雷的紐波特會議中心舉行。\n\n順帶告訴您，加州兒童協會的珍妮佛・李會擔任開幕演講人。她演講的暫定題目是「身障者的環境」。我們會在兩三週內把完整的議程寄給您，讓您了解其他講者會談哪些主題。\n\n最後，如果您願意擔任 IDCRI 研討會的閉幕演講人，我們會非常高興和榮幸。\n\n克里斯多福・麥當勞 敬上\n執行長"
+    },
+    "p1-161": {
+      "title": "Questions 161-163 refer to the following letter.",
+      "docs": [
+        {
+          "k": "信件",
+          "text": "Bio Care Company, Inc.\n218 Elm Drive\nLos Angeles, California 90002\n\nOctober 15\n\nMr. John Hong\nCustomer Service Representative\nFurnisys, Inc.\n87 Widget Street\nMiami, Florida 33111\n\nDear Mr. Hong:\n\nI am writing you concerning my recent purchase of office chairs. Approximately two weeks ago, on October 1, I ordered a total of 20 office chairs via the Furnisys Web page. I received an e-mail notification two days later confirming the receipt of payment and the shipment of the office chairs. According to your website, shipments should reach the destination within 5 business days of being sent, but I have yet to receive the office chairs. Do you have any information on what may have happened to delay the shipment or where the shipment is currently?\n\nI have done business with Furnisys, Inc. in the past and have the greatest confidence in your products and customer service. We need the shipment of office chairs soon, and I hope you are able to provide me with an idea of when I can expect them. Thank you in advance for any help you might be able to offer.\n\nSincerely,\n\nSam Brown\nPurchasing Director, Bio Care Company, Inc.\n305-871-3805\ns.brown@biocare.com"
+        }
+      ],
+      "zh": "Bio Care 公司\n（地址）\n\n10 月 15 日\n\n約翰・洪先生\n客服專員\nFurnisys 公司\n（地址）\n\n洪先生您好：\n\n我寫信是關於我最近買的辦公椅。大約兩週前，10 月 1 日，我在 Furnisys 網站上訂了 20 張辦公椅。兩天後我收到電子郵件通知，確認已收到款項並已出貨。根據你們的網站，貨品寄出後 5 個工作天內應該會送達，但我到現在還沒收到椅子。請問您知不知道是什麼原因讓貨延誤了，或貨現在在哪裡？\n\n我以前跟 Furnisys 公司做過生意，對你們的產品和客服非常有信心。我們很快就需要這批辦公椅，希望您能告訴我大概什麼時候可以收到。先謝謝您的協助。\n\n山姆・布朗 敬上\nBio Care 公司採購主任\n（電話、e-mail）"
+    },
+    "p1-164": {
+      "title": "Questions 164-167 refer to the following memo.",
+      "docs": [
+        {
+          "k": "備忘錄",
+          "text": "# Dow Chemical\n\nTo: All staff\nFrom: Robert Allen\nDate: May 2\nSubject: May 15-19\n\nDow Chemical would like to thank all of you on the occasion of our 25th anniversary. Everything we have achieved since our inception would not have been possible without your dedication and hard work. In recognition of your valuable contributions to the company's continuing success, we would like to invite you to participate in the following events, which we are putting together not only for our own benefit but also for that of the community. Please mark the following dates and activities.\n\n|DATE|EVENT|LOCATION|TIME\n|Monday, May 15|Thanksgiving Ceremony|8th Floor|10:00 A.M. to 12:00 P.M.\n|Tuesday, May 16|Dow Chemical Photo Exhibit Opening|Lobby|10:00 A.M. to 11:00 A.M.\n|Wednesday, May 17|Tree-Planting Ceremony|Maple Hills|07:00 A.M. to 10:00 A.M.\n|Thursday, May 18|Bowling Tournament|Metro Bowling Center|03:00 P.M. to 05:00 P.M.\n|Friday, May 19|Anniversary Dinner|Adabco Hotel|07:00 P.M. to 11:00 P.M.\n\nValued clients, government officials, and media representatives have been invited to our Thanksgiving ceremony. We would like to request that everyone come in semi-formal or smart casual attire. Please wear your company IDs.\n\nT-shirts for those who are participating in the bowling tournament will be available on May 10. You may call Chester Carlson at extension 846 to specify your T-shirt size. Those who are not playing are encouraged to go there to show support for respective departments.\n\nI look forward to your active participation in these events. This is a milestone that we should celebrate together as a company. Again, thank you and congratulations, everyone!\n\nRobert Allen, HR Manager\nDow Chemical"
+        }
+      ],
+      "zh": "陶氏化學\n\n收件人：全體員工\n寄件人：羅伯特・艾倫\n日期：5 月 2 日\n主旨：5 月 15–19 日\n\n在公司 25 週年之際，陶氏化學要感謝各位。公司成立以來的所有成就，都要歸功於大家的投入和努力。為了感謝各位對公司持續成功的寶貴貢獻，我們想邀請大家參加以下活動，這些活動不只是為了我們自己，也是為了社區。請記下以下日期和活動。\n\n5/15（一）感恩典禮｜8 樓｜上午 10 點到中午 12 點\n5/16（二）陶氏化學攝影展開幕｜大廳｜上午 10 點到 11 點\n5/17（三）植樹典禮｜楓樹丘｜上午 7 點到 10 點\n5/18（四）保齡球賽｜Metro 保齡球館｜下午 3 點到 5 點\n5/19（五）週年晚宴｜Adabco 飯店｜晚上 7 點到 11 點\n\n我們邀請了重要客戶、政府官員和媒體代表參加感恩典禮。請大家穿半正式或時尚休閒的服裝，並配戴員工證。\n\n參加保齡球賽的人，T 恤 5 月 10 日可以領。請打分機 846 給切斯特・卡爾森，告訴他你的 T 恤尺寸。沒有參賽的人，也歡迎到場替各自的部門加油。\n\n期待大家踴躍參加這些活動。這是值得全公司一起慶祝的里程碑。再次謝謝大家，恭喜大家！\n\n人資經理 羅伯特・艾倫\n陶氏化學"
+    },
+    "p1-168": {
+      "title": "Questions 168-171 refer to the following notice.",
+      "docs": [
+        {
+          "k": "公告",
+          "text": "# For the attention of all academic staff members:\n\nAfter meeting with the university board and teachers' union, we have decided to make tentative changes to the teaching schedules of all lecturers, and we request your cooperation during this period. [1] All academic staff members in the faculty of humanities now need to complete a 40-hour workweek, which includes 16-18 standard teaching hours, preparing for classes and doing administrative tasks. [2] These hours should take place from Monday to Friday from 9:00 A.M. until 5:00 P.M., but individual times can vary depending on the activity required.\n\nPlease complete one of the forms below and indicate your preference for teaching hours and additional activities. [3] We can then assign timetables and increase productivity by creating an overall university schedule. We will evaluate the new system at the end of the second semester next year. [4] Further details are available in the final report, which will be e-mailed to all staff members on June 9.\n\nProfessor John McGonagall\nVice Chairman"
+        }
+      ],
+      "zh": "致全體教職員：\n\n跟校董會和教師工會開會之後，我們決定暫時調整所有講師的授課時間表，這段期間請大家配合。人文學院的所有教職員，現在每週要工作滿 40 小時，包括 16 到 18 小時的正規授課、備課和行政工作。這些時數應該在週一到週五上午 9 點到下午 5 點之間，但個人的時間可以依工作內容調整。\n\n請填寫下面其中一張表格，寫下你希望的授課時段和其他活動。也請一併標出你在正常上班時間以外可以的時段。這樣我們就能排課，並且做出全校的整體時間表來提高效率。我們會在明年第二學期結束時評估新制度。更多細節請見期末報告，6 月 9 日會用電子郵件寄給所有教職員。\n\n副主席 約翰・麥高納格教授"
+    },
+    "p1-172": {
+      "title": "Questions 172-175 refer to the following online chat discussion.",
+      "docs": [
+        {
+          "k": "線上聊天",
+          "text": "Angela Viceroy [10:40 A.M.]\nI need to inform you all that the time of the meeting tomorrow has been changed from 1:00 to 2:00 P.M. Ms. Packer from Denver Consulting has called to let me know that she cannot make it until then.\n\nPeter Costa [10:47 A.M.]\nI have a morning meeting with a customer, so that actually works better for me because it means I will also be able to get some lunch. Thanks for letting me know.\n\nAngela Viceroy [10:48 A.M.]\nOkay, good to know. Thanks. Is the new time good for you David?\n\nDavid Tolley [10:54 A.M.]\nI took the train up to the Littleton plant this morning. There is a technical glitch on the production line that I need to deal with right away.\n\nDavid Tolley [10:57 A.M.]\nI was about to tell you that it looks like I will need to stay overnight as the production manager is off today, and I need to speak to her. I will not be able to leave until late tomorrow morning, so I think I will not be able to get there until 2:30 P.M.\n\nPeter Costa [10:58 A.M.]\nIf I can push the meeting back to 3:00 P.M., would that be okay?\n\nDavid Tolley [11:00 A.M.]\nYes, that's good for me.\n\nAngela Viceroy [11:01 A.M.]\nThat sounds like a workable plan. I will give Ms. Packer a call and check if she can make that time. If it works, I will book the conference room for 3:00 P.M."
+        }
+      ],
+      "zh": "Angela Viceroy［10:40］\n通知大家，明天的會議時間從 1 點改到下午 2 點。丹佛顧問公司的帕克女士打電話來說，她要到那時候才能到。\n\nPeter Costa［10:47］\n我早上要跟客戶開會，所以這樣其實對我比較好，我還能順便吃個午餐。謝謝通知。\n\nAngela Viceroy［10:48］\n好，知道了，謝謝。David，新的時間你可以嗎？\n\nDavid Tolley［10:54］\n我今天早上搭火車到利特爾頓工廠。生產線出了技術問題，我得馬上處理。\n\nDavid Tolley［10:57］\n我剛要說，看起來我得在這裡過夜，因為生產經理今天休假，我需要跟她談。我明天要到上午晚一點才能離開，所以我想我要到下午 2 點半才到得了。\n\nPeter Costa［10:58］\n如果我把會議延到下午 3 點，可以嗎？\n\nDavid Tolley［11:00］\n可以，這樣我沒問題。\n\nAngela Viceroy［11:01］\n聽起來可行。我會打電話給帕克女士，確認她那個時間可不可以。可以的話，我就把會議室訂在下午 3 點。"
+    },
+    "p1-176": {
+      "title": "Questions 176-180 refer to the following e-mails.",
+      "docs": [
+        {
+          "k": "電子郵件 1",
+          "text": "To: Customer Service <service@neoappliance.com>\nFrom: Kit Delanski <kdelanski@scoffee.com>\nDate: March 18\nSubject: Shelving issue\n\nTo Whom It May Concern:\n\nOn February 20, I bought the KJI890 commercial refrigerator from an approved Neoappliance dealer. (Please see the attached invoice.) I have been very pleased with the refrigerator, especially the built-in water dispenser and highly accurate temperature control functionality. However, one of the adjustable shelves in the fridge has cracked. I am not sure what caused this as I do not store particularly heavy items in the refrigerator.\n\nLast week, I contacted the dealer from whom I purchased the appliance to request a replacement shelf. However, I was told that I needed to approach you directly for a replacement of this nature.\n\nI would appreciate it if you could send me a replacement shelf to the address provided below.\n\nThanks in advance.\n\nKit Delanski\n88 62nd Street West\nJamestown, MA 35453"
+        },
+        {
+          "k": "電子郵件 2",
+          "text": "To: Kit Delanski <kdelanski@scoffee.com>\nFrom: Customer Service <service@neoappliance.com>\nDate: March 22\nSubject: Replacement shelves\n\nDear Mr. Delanski,\n\nPlease accept my apologies for the issue you experienced with your refrigerator shelf. While problems such as this are very rare, the shelves occasionally crack. I have arranged to send you a replacement shelf together with three additional shelves in case you experience further issues. The shelves will be shipped tomorrow via Parcel Quick by next-day delivery service at no cost to you. You should receive the shelves on Wednesday.\n\nIf you experience any further issues with your appliance, please contact me directly. I would like to take this opportunity to remind you that we only accept returns up to three months after the purchase date. Replacements for any damaged appliances or parts are covered by the 12-month warranty.\n\nAs a token of our appreciation for you being a valued customer, I have enclosed a coupon that can be used for 15% off any of the products listed in our online store at www.hotpush.com/store. We look forward to serving you again in the future.\n\nWarm regards,\n\nJames Finn\nHead of Customer Service\nNeoappliance Limited"
+        }
+      ],
+      "zh": "【第一封】\n收件人：客服部\n寄件人：Kit Delanski\n日期：3 月 18 日\n主旨：層架問題\n\n敬啟者：\n\n2 月 20 日，我在 Neoappliance 的授權經銷商買了 KJI890 商用冰箱（請見附件發票）。我對這台冰箱很滿意，尤其是內建的飲水機和非常精準的溫控功能。不過，冰箱裡有一片可調式層架裂了。我不確定原因，因為我沒有在冰箱裡放特別重的東西。\n\n上週我聯絡了賣我冰箱的經銷商，要求換一片層架，但對方說這種更換要直接找你們。\n\n如果你們能寄一片新的層架到下面的地址，我會很感謝。\n\n先謝謝了。\n\nKit Delanski\n（地址）\n\n【第二封】\n收件人：Kit Delanski\n寄件人：客服部\n日期：3 月 22 日\n主旨：替換層架\n\nDelanski 先生您好：\n\n冰箱層架的問題，非常抱歉。這種問題很少見，但層架偶爾會裂。我已經安排寄給您一片替換層架，另外再加三片，以防之後再出問題。層架明天會用 Parcel Quick 隔日送達服務寄出，您不用付任何費用，應該週三會收到。\n\n如果您的冰箱還有其他問題，請直接聯絡我。也藉這個機會提醒您，我們只接受購買日起三個月內退貨。任何損壞的家電或零件，都在 12 個月保固內可以更換。\n\n為了感謝您這位重要的顧客，我附上一張優惠券，在我們網路商店買任何商品都可以打 85 折。期待以後再為您服務。\n\n敬祝 安好\n\n詹姆斯・芬恩\n客服部主管\nNeoappliance 公司"
+    },
+    "p1-181": {
+      "title": "Questions 181-185 refer to the following notice and form.",
+      "docs": [
+        {
+          "k": "公告",
+          "text": "# HELP NEEDED!\n\nThe Jasper Public Library will be hosting its annual book fair from June 3 to 6 to raise funds for regional reading programs. We are looking for volunteers in the following areas:\n\n• June 3 — We need people to help set up tables, booths, and books in our parking area at 7:30 A.M. The work should only take about 2 hours.\n• June 3-6 — We need people to help at the cash desk on all days of the fair. The hours are from 10 A.M. to 4 P.M.\n• June 3-6 — We need volunteers to assist customers with selecting books and answer questions they might have. The hours are from 10 A.M. to 4 P.M.\n• June 6 — We need volunteers to help take down booths and put away tables and books from 4 P.M. The work should only take about 2 hours.\n\nIf you would like to assist us in any way, please call (780) 852-3652 and speak with our associate librarian Sandy Cox or simply ask for a volunteer form at our front desk! Thanks for your consideration."
+        },
+        {
+          "k": "表格",
+          "text": "# Jasper Public Library\nVOLUNTEER FORM:\n\n|NAME|Maggie McDowell\n|HOME PHONE|(780) 803-3847\n|MAILING ADDRESS|158 Robson Street Jasper, AB\n|E-MAIL|MM3847@canada.com\n\nNOTES AND AVAILABILITY:\nI would like to volunteer at the library's upcoming book fair. I've worked as a sales clerk before, so I would be happy to help out at the cash desk. However, I have a dental appointment on the third day of the event, so I will not be available on that date. In addition, my husband Jack said he could probably help out in the evening on the last day of the book fair."
+        }
+      ],
+      "zh": "【公告】\n徵求幫手！\n\n賈斯伯公立圖書館 6 月 3 日到 6 日要舉辦年度書展，替地區閱讀計畫募款。我們正在找以下幾個工作的志工：\n\n• 6 月 3 日：早上 7 點半在停車場幫忙擺桌子、攤位和書，大約只要 2 小時。\n• 6 月 3–6 日：書展每天都需要人在收銀台幫忙，時間是上午 10 點到下午 4 點。\n• 6 月 3–6 日：需要志工幫顧客挑書、回答問題，時間是上午 10 點到下午 4 點。\n• 6 月 6 日：下午 4 點起需要志工幫忙拆攤位、把桌子和書收起來，大約只要 2 小時。\n\n如果你願意幫忙，請打 (780) 852-3652 找我們的副館員珊蒂・考克斯，或直接到櫃台索取志工表格！謝謝你的考慮。\n\n【表格】\n賈斯伯公立圖書館　志工表格\n姓名：瑪姬・麥克道爾　住家電話：（略）\n地址：（略）　E-mail：（略）\n\n備註和可以的時間：\n我想在圖書館這次的書展當志工。我以前當過店員，所以很樂意在收銀台幫忙。不過書展第三天我要看牙醫，那天沒辦法來。另外，我先生傑克說他書展最後一天傍晚應該可以來幫忙。"
+    },
+    "p1-186": {
+      "title": "Questions 186-190 refer to the following notice, e-mail, and article.",
+      "docs": [
+        {
+          "k": "公告",
+          "text": "# CONSTRUCTION NOTICE\n\nJamaica Bay Resort will shortly commence the development of a new outdoor entertainment area.\n\nThe work will start at the end of November and will be completed by mid-January in the following year.\n\nDuring this period, we will also be renovating the pool area.\n\nAlthough the hotel will remain open, the following guestrooms will not be available during the dates listed below:\n\n|Silver Rooms:|November 25 – November 30\n|Gold Rooms:|December 1 – December 5\n|Diamond Rooms:|December 5 – December 20\n|Platinum Rooms:|January 1 – January 10\n\nWe would like to thank our guests in advance for their patience during the renovation period. All guests who stay at the hotel between November and January will be provided with rooms at a discounted rate."
+        },
+        {
+          "k": "電子郵件",
+          "text": "To: <reservations@jamaicabay.com>\nFrom: <djones@hotly.co.uk>\nDate: October 30\nSubject: Booking\n\nDear Sir or Madam:\n\nI am visiting Jamaica at the beginning of December and would like to book a room at the Jamaica Bay Resort from December 6 to December 18. I usually stay in a Diamond Room because I like to have a beach view. However, if one of these rooms is not available, I would like to book a Gold Room.\n\nCould you please inform me what rooms you have available and make a booking under the name of Dean Jones if you are able to meet my request? Please confirm by e-mail.\n\nBest regards,\n\nDean Jones"
+        },
+        {
+          "k": "報導",
+          "text": "# New Improved Jamaica Bay Hotel Attracts More Guests\n\nOcho Rios – The Jamaica Bay Resort, one of the oldest hotels in Jamaica, opened a new outdoor entertainment facility last month. The 15,000-square-foot area includes an additional bar, a restaurant, and a BBQ area.\n\nAlthough the construction of the new facility ended one month later than initially scheduled, the hotel has wasted no time attracting new guests. According to Donna Tuson, Jamaica Bay's general manager, the resort has been filled to capacity during the past month. However, during the construction period, bookings were significantly down.\n\n\"The end of the year is usually a very busy time for Jamaica Bay,\" she said. \"However, during the construction period, we were forced to close many rooms due to their proximity to the construction. Now that the work has finished, Jamaica Bay has a lot more to offer guests, and we have seen record levels of bookings!\""
+        }
+      ],
+      "zh": "【公告】\n施工公告\n\n牙買加灣度假村即將開始興建新的戶外娛樂區。\n\n工程 11 月底開工，隔年 1 月中完工。\n\n這段期間，我們也會整修泳池區。\n\n飯店照常營業，但以下客房在下列日期無法入住：\n銀級房：11/25–11/30\n金級房：12/1–12/5\n鑽石房：12/5–12/20\n白金房：1/1–1/10\n\n整修期間，先感謝各位房客的耐心。11 月到 1 月入住的所有房客，房價都有折扣。\n\n【電子郵件】\n收件人：訂房部\n寄件人：Dean Jones\n日期：10 月 30 日\n主旨：訂房\n\n您好：\n\n我 12 月初要去牙買加，想訂牙買加灣度假村 12 月 6 日到 12 月 18 日的房間。我通常住鑽石房，因為我喜歡看得到海灘。不過如果鑽石房沒有空房，我想訂金級房。\n\n可以請您告訴我有哪些房間，如果能符合我的需求，就用 Dean Jones 的名字幫我訂房嗎？請用 e-mail 確認。\n\nDean Jones 敬上\n\n【報導】\n煥然一新的牙買加灣飯店吸引更多房客\n\n奧喬里奧斯報導——牙買加灣度假村是牙買加最老的飯店之一，上個月開放了新的戶外娛樂設施。這個 1 萬 5 千平方英尺的區域，多了一間酒吧、一間餐廳和烤肉區。\n\n雖然新設施比原定晚了一個月完工，飯店馬上就吸引了新房客。牙買加灣的總經理唐娜・塔森說，過去一個月度假村都客滿。不過施工期間，訂房量大幅下滑。\n\n她說：「年底通常是牙買加灣很忙的時候。但施工期間，很多房間因為太靠近工地，我們只好不開放。現在工程結束了，牙買加灣能提供房客的東西多了很多，訂房量也創下新高！」"
+    },
+    "p1-191": {
+      "title": "Questions 191-195 refer to the following e-mail, advertisement, and coupon.",
+      "docs": [
+        {
+          "k": "電子郵件",
+          "text": "To: James Allan\nFrom: Sarah Morgan\nDate: September 23\nSubject: Ad Pricing\n\nDear Mr. Allan,\n\nRegarding your request for corporate advertising space on the Springfield Echo Web page, having looked at your ad text, I believe the longer version would be the most suitable for our site. The large leaderboard ad is 970×90 pixels and occupies the full width of the page. If you'd still prefer to use the shorter text, our 468×60 banner costs $127 for the standard 28 days. The larger version, which is located at the top of the page just below the site header, costs $240 for the same period. We recently discontinued the $199 six-week skyscraper ad option.\n\nIf you're happy to go with the large leaderboard, I can issue the advertising contract today. Please call me at 401-2221 or send me an e-mail at s.morgan@springfieldecho.org.\n\nSincerely,\n\nSarah Morgan\nMarketing Division, Springfield Echo"
+        },
+        {
+          "k": "廣告",
+          "text": "# Large Leaderboard Sample Ad\n\nNo one makes pizza like Fabrizio!\nMy chefs and I have provided Springfield with authentic Italian pizzas for the past 25 years! We use traditional clay ovens to bake our pizzas and garlic bread so that they can always have the true taste of Naples.\n\nVisit our restaurant at the Coronation Street intersection, call us at 388-1010, or visit fabriziospizzeria.com to place your order. First-time customers get a free 7-inch deep pan pizza worth $6.99 when they order any of our large thin-crust specials for $18.99.\n\nAsk any of our restaurant staff members for a loyalty card, and we'll stamp it every time you eat at Fabrizio's. Once you get six stamps, you'll get a free large pizza!\n\nFabrizio's Pizzeria 388-1010\nExperience the true Napolitano flavor with our oven-baked mozzarella cheese pizzas."
+        },
+        {
+          "k": "優惠券",
+          "text": "# COUPON\n$5.00 OFF\nCODE: 553napoli\n\nThis coupon is valid for any large thin-crust special with a green salad. This offer runs until 11:59 P.M. on December 31 of this year. To use it, simply enter the code above into the coupon box when you order your pizza online. First-time customers get a free 7-inch deep pan pizza!\n\nFabrizio's Pizzeria"
+        }
+      ],
+      "zh": "【電子郵件】\n收件人：James Allan\n寄件人：Sarah Morgan\n日期：9 月 23 日\n主旨：廣告價格\n\n艾倫先生您好：\n\n關於您想在《春田回聲報》網頁上刊登公司廣告的需求，看過您的廣告文字後，我認為比較長的版本最適合我們的網站。大型橫幅廣告是 970×90 像素，占滿整個頁面寬度。如果您還是想用比較短的文字，我們 468×60 的橫幅廣告標準 28 天是 127 元。比較大的版本放在頁面最上方、網站標頭正下方，同樣期間是 240 元。我們最近停掉了 199 元、六週的摩天大樓（直式）廣告方案。\n\n如果您決定用大型橫幅廣告，我今天就可以開廣告合約給您。請打 401-2221 或寄 e-mail 給我。\n\n莎拉・摩根 敬上\n《春田回聲報》行銷部\n\n【廣告】\n大型橫幅廣告範例\n\n沒有人做披薩比得上法布里奇歐！\n我和我的廚師們 25 年來一直為春田市提供道地的義大利披薩！我們用傳統陶窯烤披薩和蒜味麵包，讓它們永遠保有拿坡里的真正味道。\n\n歡迎到加冕街路口的餐廳、打 388-1010，或上網站訂餐。第一次光顧的客人，點任何一款 18.99 元的大份薄餅特餐，就送一個價值 6.99 元的 7 吋厚片披薩。\n\n向任何一位店員索取集點卡，每次來店用餐我們就幫你蓋一個章。集滿六個章就送一個大披薩！\n\n法布里奇歐披薩店 388-1010\n用我們窯烤的莫札瑞拉起司披薩，體驗真正的拿坡里風味。\n\n【優惠券】\n折價 5 元　代碼：553napoli\n\n本券適用任何一款附青菜沙拉的大份薄餅特餐。優惠到今年 12 月 31 日晚上 11:59 為止。使用方式：網路訂披薩時，在優惠券欄位輸入上面的代碼即可。第一次光顧的客人送 7 吋厚片披薩！\n\n法布里奇歐披薩店"
+    },
+    "p1-196": {
+      "title": "Questions 196-200 refer to following product information, review, and response.",
+      "docs": [
+        {
+          "k": "產品資訊",
+          "text": "# Lumin Telecom X-4550 Smartphone\n\nThis bestselling device is easy to use for Web browsing, downloading apps, talking, texting, and performing many other activities. The phone's most valuable feature is its capability to establish secure wireless connections even in remote locations.\n\nThe device is only compatible with Lumin Telecom hardware, including chargers, power cords, and batteries.\n\nThe included 4-year product warranty covers all internal components. It does NOT include external surface damage, normal wear and tear, or damage from dropping the device."
+        },
+        {
+          "k": "網路評論",
+          "text": "www.shopelectronics/reviews/486291/\n\n# Customer Review\nProduct: X-4550 Smartphone\nCustomer: Johnson Morgan\n\nThis phone is basically good in most respects. The design is not elegant enough, and the price is a little high, but it consistently gets excellent reception as advertised. I'm quite happy with it.\n\nMy disappointment centers around the screen. It is too easily scratched. Following two weeks of use, I took it back to a Lumin Telecom store, but the customer service representative only cited the warranty information. I think the company should reevaluate the true meaning of \"ordinary wear and tear.\""
+        },
+        {
+          "k": "回覆",
+          "text": "# Customer Review\nProduct: X-4550 Smartphone\nCustomer: Johnson Morgan\nResponse from: Lumin Telecom Customer Service\n\nThank you for your review. Your feedback means a lot to us. Unfortunately, our 4-year warranty clearly excludes surface wear. Your report on the customer service representative's response showed that he acted properly. If you do choose to replace your phone, we recommend our X-8000 model. Its screen is more scratch resistant than your current model. We also suggest enrolling in our Platinum Care Program. This would extend your internal components warranty for an additional year. The program only costs $175. We want to be sure you get the very best support for your product. We look forward to your feedback and hope to serve you effectively for years to come."
+        }
+      ],
+      "zh": "【產品資訊】\nLumin Telecom X-4550 智慧型手機\n\n這款暢銷手機很好用，可以上網、下載 app、通話、傳簡訊，還能做很多其他事。這支手機最有價值的功能，是就算在偏遠地區也能建立安全的無線連線。\n\n本機只相容 Lumin Telecom 的硬體，包括充電器、電源線和電池。\n\n附贈的 4 年產品保固涵蓋所有內部零件，但「不包括」外表損傷、正常磨損，或摔落造成的損壞。\n\n【網路評論】\n顧客評論\n產品：X-4550 智慧型手機\n顧客：強森・摩根\n\n這支手機大部分方面基本上都不錯。設計不夠好看，價格有點高，但收訊一直都像廣告說的一樣好。我還蠻滿意的。\n\n讓我失望的是螢幕，太容易刮傷了。用了兩週後，我拿回 Lumin Telecom 的門市，但客服人員只搬出保固條款。我覺得公司應該重新想想「正常磨損」到底是什麼意思。\n\n【回覆】\nLumin Telecom 客服部的回覆\n\n謝謝您的評論，您的意見對我們很重要。很遺憾，我們的 4 年保固明確排除表面磨損。從您描述的客服人員的回應來看，他的處理是正確的。如果您決定換手機，我們推薦 X-8000 型號，它的螢幕比您現在的型號更耐刮。我們也建議您加入白金保護方案，可以把內部零件的保固再延長一年，費用只要 175 元。我們希望確保您的產品得到最好的支援。期待您的意見，也希望未來多年都能好好為您服務。"
     }
   }
 }

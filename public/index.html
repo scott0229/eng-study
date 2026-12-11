@@ -490,6 +490,35 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p6 .fill{font-weight:700;border-bottom:2px solid #A9BDE6;padding:0 .1em}
 .cq.p6 .fill.done{color:var(--ink)}
 @media (prefers-color-scheme:dark){.cq.p6 .fill{border-bottom-color:#4F6AA3}.cq.p6 .fill.done{color:#fff}}   /* 底線淡一點、藍色系（使用者 2026-12-11） */
+/* P7 閱讀理解：文章（可以好幾篇）放在一個會捲動的框裡，題目在框下面；字體、行距、橘框、填進去的樣子跟 P6 一樣 */
+.card.is-p7 .card-main{align-items:stretch}
+.cq.p7{font-family:var(--f-ui);font-size:.9rem;line-height:1.7;max-width:none;width:100%;margin-top:.9em}
+.cq.p7 .rd{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--rule);border-radius:8px;padding:.2em .85em .7em;background:color-mix(in srgb,var(--paper) 55%,transparent)}
+.cq.p7 .rdoc + .rdoc{border-top:1px dashed var(--rule-strong);margin-top:.8em}
+.cq.p7 .rk{font-size:calc(.72rem + 1px);color:var(--ink-soft);letter-spacing:.06em;margin:.7em 0 .35em}
+.cq.p7 .rdoc p{margin:0 0 .6em;overflow-wrap:anywhere}
+.cq.p7 .rdoc p:last-child{margin-bottom:0}
+.cq.p7 .rh{font-size:.98rem}
+.cq.p7 table{border-collapse:collapse;width:100%;margin:0 0 .6em;font-size:.82rem;line-height:1.45}
+.cq.p7 td{border:1px solid var(--rule);padding:.25em .4em;vertical-align:top}
+.cq.p7 tr:first-child td{font-weight:600}
+/* 手機：三欄以上的表格放不下（框只有 220px 左右），改成一列一段：第一格粗體，後面的格子用「·」接起來，表頭那一列不顯示 */
+@media (max-width:600px){
+  .cq.p7 table.wide,.cq.p7 table.wide tbody{display:block}
+  .cq.p7 table.wide tr{display:block;padding:.3em 0;border-top:1px solid var(--rule)}
+  .cq.p7 table.wide tr:first-child{display:none}
+  .cq.p7 table.wide td{display:inline;border:0;padding:0}
+  .cq.p7 table.wide td:first-child{font-weight:600}
+  .cq.p7 table.wide td + td::before{content:" · ";color:var(--ink-soft)}
+}
+.cq.p7 .mk{display:inline-block;min-width:1.35rem;text-align:center;font-size:.8rem;font-weight:700;color:var(--ink-soft);border:1px solid var(--rule-strong);border-radius:4px;line-height:1.15rem;margin:0 .15em}
+.cq.p7 .mk.cur{color:#E06A00;border:2px solid #F07C12}
+.cq.p7 .fill{font-weight:700;color:var(--ink);border-bottom:2px solid #A9BDE6;padding:0 .1em}
+@media (prefers-color-scheme:dark){.cq.p7 .mk.cur{color:#FFA04A;border-color:#FF9A33}.cq.p7 .fill{color:#fff;border-bottom-color:#4F6AA3}}
+.cq.p7 .rq{font-family:var(--f-word);font-size:1.08rem;line-height:1.5;margin-top:.85em;color:var(--ink)}
+.cq.p7 .rqn{display:inline-block;font-family:var(--f-ui);font-size:.78rem;font-weight:700;color:#E06A00;border:1.5px solid #F07C12;border-radius:999px;padding:0 .55em;margin-right:.45em;vertical-align:.12em;line-height:1.35}
+@media (prefers-color-scheme:dark){.cq.p7 .rqn{color:#FFA04A;border-color:#FF9A33}}
+.cq.p7 .rqs{margin-top:.3em;font-style:italic}
 .card.is-cloze{min-height:240px}                 /* 克漏字只有一句題目，卡片矮一點 */
 .card.is-cloze .card-main{min-height:0}
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
@@ -1009,9 +1038,9 @@ header{display:flex;flex-direction:column;gap:14px}
     <div class="presets">
       <button data-part="p5" aria-pressed="true" title="多益 Part 5 句子填空：一句挖一個空，從四個選項選一個">P5-句子填空</button>
       <button data-part="p6" aria-pressed="false" title="多益 Part 6 段落填空：一篇短文挖四個空，從四個選項選一個（有一題是選一整句放進文章）">P6-段落填空</button>
-      <button data-part="p7" aria-pressed="false" disabled title="多益 Part 7 閱讀理解：還沒有題目">P7-閱讀理解</button>
+      <button data-part="p7" aria-pressed="false" title="多益 Part 7 閱讀理解：讀一篇（或兩、三篇）文章，回答幾個問題">P7-閱讀理解</button>
       <!-- 考題的「複習」：只練答錯過、按了愛心的題目，再點一次回到全部。原本叫「加強複習」、放在下面加強複習標題列的最右邊，使用者 2026-12-09 看過預覽改到這裡、改名 -->
-      <button data-preset="weak" type="button" aria-pressed="false" title="只練加強複習清單裡的題目（答錯過或按了愛心的，P5、P6 都算）；點「P5-句子填空」或「P6-段落填空」回到全部題目">複習</button>
+      <button data-preset="weak" type="button" aria-pressed="false" title="只練加強複習清單裡的題目（答錯過或按了愛心的，P5、P6、P7 都算）；點「P5-句子填空」「P6-段落填空」或「P7-閱讀理解」回到全部題目">複習</button>
     </div>
   </section>
 
@@ -1380,7 +1409,7 @@ header{display:flex;flex-direction:column;gap:14px}
           });
         }
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
-        if(d.part === "p6") state.part = "p6";
+        if(d.part === "p6" || d.part === "p7") state.part = d.part;
         if(d.skip && typeof d.skip === "object") state.skip = d.skip;
         if(d.review && typeof d.review === "object"){
           ["toeic","toefl","ielts","cefr"].forEach(function(x){ if(d.review[x] && typeof d.review[x] === "object") state.review[x] = d.review[x]; });
@@ -1751,7 +1780,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var qs = all.filter(function(q){ var m = state.clozeMarks[q.id] || {}; return !((m.r || 0) > weakCount(m)); });
       state.reviewing = !qs.length && all.length > 0;
       qs = shuffle((qs.length ? qs : all).slice());
-      if(state.part === "p6"){                  // 段落填空：文章的順序隨機，同一篇的空格照題號順序出（131、132、133、134）
+      if(state.part !== "p5"){                  // 段落填空、閱讀理解：文章的順序隨機，同一篇的題目照題號順序出（131、132、133、134）
         var order = [];
         qs.forEach(function(q){ if(order.indexOf(q.ps) === -1) order.push(q.ps); });
         qs.sort(function(a, b){ return (order.indexOf(a.ps) - order.indexOf(b.ps)) || (a.n - b.n); });
@@ -3655,7 +3684,7 @@ header{display:flex;flex-direction:column;gap:14px}
       partCnt(b, state.weak ? CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); }).length : -1);
     });
     /* 這一排同時只亮一顆（使用者 2026-12-09 指定）：選了「複習」，「句子填空」就不亮；亮著的那顆後面寫題數（跟第一排的考試寫字數一樣） */
-    ["p5", "p6"].forEach(function(id){
+    ["p5", "p6", "p7"].forEach(function(id){
       var b = document.querySelector('[data-part="' + id + '"]'); if(!b) return;
       var n = CLOZE.filter(function(q){ return q.part === id; }).length, on = !state.weak && state.part === id;
       b.disabled = !n && CLOZE.length > 0;
@@ -3681,7 +3710,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardNo.hidden = true;
     el.cardSlow.hidden = true;   // 「不確定」不顯示了（使用者 2026-12-10：看了會緊張）。state.slow 照樣記、照樣同步，要再顯示把這行改回 !(c && !c.cloze && state.slow && state.slow[c.w])
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
-    if(!(c && c.cloze && c.ps)){ el.card.classList.remove("is-p6"); el.cq.classList.remove("p6"); }
+    if(!(c && c.cloze && c.ps)){ el.card.classList.remove("is-p6", "is-p7"); el.cq.classList.remove("p6", "p7"); }
     if(c && c.cloze){ renderCloze(c); return; }
     if(!c){
       fxBurnSync(null); fxGoneSync(null);
@@ -3691,7 +3720,7 @@ header{display:flex;flex-direction:column;gap:14px}
       el.answer.innerHTML = "";
       var p = document.createElement("div"); p.className = "placeholder";
       p.textContent = !LISTS.ngsl.length ? "載入單字中…"
-        : state.mode === "cloze" && !partQs().length ? (state.part === "p6" ? "段落填空" : "句子填空") + "還沒有題目"
+        : state.mode === "cloze" && !partQs().length ? ({p6:"段落填空", p7:"閱讀理解"}[state.part] || "句子填空") + "還沒有題目"
         : state.weak ? (Object.keys(reviewAll()).some(function(w){ return BY_WORD[w]; })
             ? "加強複習裡的字都設成不用考了（X）。點上面的考試回到一般練習"
             : "還沒有加強複習。練習時選錯的字會加進來")
@@ -3804,6 +3833,58 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cq.appendChild(box);
   }
 
+  /* P7 閱讀理解：上面是文章（一篇或兩、三篇，每篇一個框，框上寫種類），太長就在框裡捲動；下面是題目（「1／4」＝這組的第幾題）。
+     文章格式（cloze.json 的 docs[].text）：空一行分段、「# 」開頭是標題、每行都 | 開頭的段落是表格、[1]～[4] 是句子插入的位置。
+     句子插入題：現在這一題的 [n] 用橘框標出來；作答後正確的位置換成那一句（粗體加淡藍底線，跟 P6 填進去的答案一樣） */
+  function renderReading(c){
+    var ps = c.ps;
+    var set = CLOZE.filter(function(x){ return x.ps === ps; }).sort(function(a, b){ return a.n - b.n; });
+    var insQ = !!c.ins, right = insQ ? c.w : "";
+    var wrap = document.createElement("div"); wrap.className = "rd";
+    function inline(node, line){                   // 一行文字：[1]～[4] 變成小方框
+      line.split(/(\[[1-4]\])/).forEach(function(seg){
+        if(!/^\[[1-4]\]$/.test(seg)){ if(seg) node.appendChild(document.createTextNode(seg)); return; }
+        var m = document.createElement("span");
+        if(insQ && state.revealed && seg === right){ m.className = "fill"; m.textContent = c.ins; }
+        else{ m.className = "mk" + (insQ && !state.revealed ? " cur" : ""); m.textContent = seg.slice(1, 2); }
+        node.appendChild(m);
+      });
+    }
+    ps.docs.forEach(function(doc){
+      var box = document.createElement("div"); box.className = "rdoc";
+      if(ps.docs.length > 1 || doc.k){ var k = document.createElement("div"); k.className = "rk"; k.textContent = doc.k || ""; box.appendChild(k); }
+      doc.text.split(/\n\s*\n/).forEach(function(para){
+        var lines = para.split("\n");
+        if(lines.every(function(l){ return l.charAt(0) === "|"; })){   // 表格
+          var t = document.createElement("table");
+          lines.forEach(function(l){
+            var tr = document.createElement("tr");
+            l.slice(1).split("|").forEach(function(cell){ var td = document.createElement("td"); td.textContent = cell.trim(); tr.appendChild(td); });
+            t.appendChild(tr);
+          });
+          if(lines[0].split("|").length > 3) t.className = "wide";
+          box.appendChild(t); return;
+        }
+        var p = document.createElement("p");
+        lines.forEach(function(l, i){
+          if(i) p.appendChild(document.createElement("br"));
+          if(l.slice(0, 2) === "# "){ var h = document.createElement("b"); h.className = "rh"; h.textContent = l.slice(2); p.appendChild(h); }
+          else inline(p, l);
+        });
+        box.appendChild(p);
+      });
+      wrap.appendChild(box);
+    });
+    el.cq.appendChild(wrap);
+    var q = document.createElement("div"); q.className = "rq";
+    var no = document.createElement("span"); no.className = "rqn"; no.textContent = (set.indexOf(c) + 1) + "／" + set.length;
+    q.appendChild(no);
+    c.q.split("\n").forEach(function(l, i){
+      var s = document.createElement(i ? "div" : "span"); if(i) s.className = "rqs"; s.textContent = l; q.appendChild(s);
+    });
+    el.cq.appendChild(q);
+  }
+
   // 克漏字：卡片中間放題目，空格作答後填入正確答案；選項下面顯示翻譯和解析
   function renderCloze(c){
     el.card.setAttribute("aria-label", "選出空格的答案");
@@ -3827,9 +3908,13 @@ header{display:flex;flex-direction:column;gap:14px}
     el.cardPrev.disabled = !past.length || histPos === 0;
     el.cq.hidden = false;
     el.cq.textContent = "";
-    el.card.classList.toggle("is-p6", !!c.ps);
-    el.cq.classList.toggle("p6", !!c.ps);
-    if(c.ps) renderPassage(c);
+    var p7 = !!(c.ps && c.ps.docs);
+    el.card.classList.toggle("is-p6", !!c.ps && !p7);
+    el.cq.classList.toggle("p6", !!c.ps && !p7);
+    el.card.classList.toggle("is-p7", p7);
+    el.cq.classList.toggle("p7", p7);
+    if(p7) renderReading(c);
+    else if(c.ps) renderPassage(c);
     else{
     var parts = c.q.split("-------");
     el.cq.appendChild(document.createTextNode(parts[0]));
@@ -4917,7 +5002,7 @@ header{display:flex;flex-direction:column;gap:14px}
       save(); refill(); nextCard();
     });
   });
-  ["p5", "p6"].forEach(function(id){       // 換句子填空／段落填空，或從「複習」回到全部題目
+  ["p5", "p6", "p7"].forEach(function(id){       // 換句子填空／段落填空，或從「複習」回到全部題目
     document.querySelector('[data-part="' + id + '"]').addEventListener("click", function(){
       if(state.mode !== "cloze" || (!state.weak && state.part === id)) return;
       clearHistory();
@@ -5608,11 +5693,11 @@ header{display:flex;flex-direction:column;gap:14px}
   fetch("/points.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ POINTS = d || {}; if(state.current) render(); }).catch(function(){});   // 考點說明：載不到就不顯示
   fetch("/roots.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ ROOTS = d || {}; if(state.current) render(); }).catch(function(){});   // 字根拆解：載不到就不顯示
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
-    PASSAGES = d && d.passages || {};    // P6 段落填空的文章：文章代號 -> {title, text（{131} 是空格）, zh}
+    PASSAGES = d && d.passages || {};    // P6 段落填空的文章：文章代號 -> {title, text（{131} 是空格）, zh}；P7 閱讀理解用 docs:[{k, text}] 不用 text
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
       var ps = q.ps && PASSAGES[q.ps];
       return {cloze:true, id:q.id, no:q.no || (i + 1) + ".", q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:ps ? ps.zh : q.zh, why:q.why, point:q.point || "",
-        part:q.part || "p5", ps:ps || null, n:q.n || 0};
+        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || ""};
     });
   }).catch(function(){ CLOZE = []; });
   fetch("/words.json").then(function(res){
