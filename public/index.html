@@ -3688,6 +3688,16 @@ header{display:flex;flex-direction:column;gap:14px}
     list.forEach(function(q){ if(!q.ps){ n++; return; } if(seen.indexOf(q.ps) < 0){ seen.push(q.ps); n++; } });
     return n;
   }
+  function bigNo(c){                     // P6、P7 的大題編號：test-第幾大題（同一回測驗、同一個部分裡，照文章出現的順序數）
+    var t = String(c.no).split("-")[0], seen = [];
+    for(var i = 0; i < CLOZE.length; i++){
+      var q = CLOZE[i];
+      if(!q.ps || q.part !== c.part || String(q.no).split("-")[0] !== t) continue;
+      if(seen.indexOf(q.ps) < 0) seen.push(q.ps);
+      if(q.ps === c.ps) break;
+    }
+    return t + "-" + seen.length;
+  }
   function renderPresets(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function(b){
       b.setAttribute("aria-pressed", state.weak ? "true" : "false");
@@ -3901,8 +3911,8 @@ header{display:flex;flex-direction:column;gap:14px}
     el.card.setAttribute("aria-label", "選出空格的答案");
     el.word.hidden = el.ipa.hidden = el.roots.hidden = el.zh.hidden = el.cardtag.hidden = el.listen.hidden = true;
     var onQ = inReview(state.clozeMarks[c.id]);
-    el.cardNo.hidden = !!c.ps;               // P6 段落填空的卡片不寫編號（使用者 2026-12-11 指定；空格裡已經寫第幾題）
-    el.cardNo.textContent = c.no;             // 題目編號（test-題號，例如 6-22），在愛心左邊
+    el.cardNo.hidden = false;
+    el.cardNo.textContent = c.ps ? bigNo(c) : c.no;   // 題目編號，在愛心左邊：P5 是 test-題號（例如 6-22）；P6、P7 是 test-大題編號（例如 2-1＝TEST 2 這個部分的第一大題，使用者 2026-12-11 指定）
     el.cardHeart.hidden = false;
     el.cardHeart.setAttribute("aria-pressed", onQ ? "true" : "false");
     el.cardHeart.title = onQ ? "已在加強複習，點一下移除" : "加入加強複習";
