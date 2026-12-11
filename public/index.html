@@ -302,6 +302,15 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 混合鈕要能長按：手機上長按不要跳出選字、複製那些選單。
    iPhone 長按時會圈選手指附近「選得到」的文字：對話框一打開，後面的頁面都不能選，最近的就變成對話框的標題
    （使用者 2026-12-08 遇到「混合」兩個字被圈起來、跳出拷貝選單）。所以按鈕那一排、提示那一行、整個對話框都不給選 */
+/* 出題設定裡的測驗範圍：一格一回測驗，可以多選（使用者 2026-12-11 指定） */
+.ordsw{border-top:0;margin-top:14px}
+.tsec{border-top:1px solid var(--rule);padding-top:14px;margin-top:0}
+.tsec .rfh{display:flex;align-items:center;justify-content:space-between;padding-right:0 !important}
+.tall{appearance:none;border:0;background:none;color:var(--ai);font:inherit;font-size:.86rem;font-weight:400;cursor:pointer;padding:0 2px}
+.tall:disabled{color:var(--ink-faint);cursor:default}
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.tgrid button{appearance:none;font:inherit;font-size:.68rem;white-space:nowrap;padding:.5em 0;border:1px solid var(--rule-strong);border-radius:8px;background:none;color:var(--ink-soft);cursor:pointer}
+.tgrid button[aria-checked="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:500}
 #mode-cloze.rand::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
 #mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
@@ -494,7 +503,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p6 .psb .mh,.cq.p7 .rdoc .mh{background:rgba(0,0,0,.055);border-radius:6px;padding:.4em .6em}
 .cq.p6 .psb div.mh,.cq.p7 .rdoc div.mh{margin:0 0 .6em}
 @media (prefers-color-scheme:dark){.cq.p6 .psb .mh,.cq.p7 .rdoc .mh{background:rgba(0,0,0,.24)}}
-.cq.p6 .blank{min-width:1.87rem;height:auto;line-height:.87rem;text-align:center;font-size:.9rem;color:var(--ink-faint);border-bottom-color:var(--rule-strong);padding:0 .14rem}   /* 數字大、框照舊（框的大小用 rem 固定，跟原本 .72rem 字時一樣；使用者 2026-12-11） */
+.cq.p6 .blank{min-width:1.87rem;height:auto;line-height:.87rem;text-align:center;font-size:.9rem;color:var(--ink-soft);border-bottom:1px solid var(--ink-soft);padding:0 .14rem}   /* 底線跟數字加深加粗（使用者 2026-12-11 說不夠明顯） */
+/* 舊註解：   /* 數字大、框照舊（框的大小用 rem 固定，跟原本 .72rem 字時一樣；使用者 2026-12-11） */
 .cq.p6 .blank.cur{color:#E06A00;font-weight:700;border:2px solid #F07C12;border-radius:4px;background:none;padding:.04rem .29rem}   /* 現在這一題的空格：空心橘框、橘字（使用者 2026-12-11 指定明顯的橘色、空心） */
 @media (prefers-color-scheme:dark){.cq.p6 .blank.cur{color:#FFA04A;border-color:#FF9A33}}
 /* 填進去的答案（這一題作答後、同一篇前面答過的）：粗體、底下一條淡藍線，看得出是題目（使用者 2026-12-11：灰色看不出來） */
@@ -901,7 +911,7 @@ header{display:flex;flex-direction:column;gap:14px}
       </div>
       <!-- 考題自己一顆膠囊，緊接在單字模式右邊（使用者 2026-12-08 指定）：它不是從單字表出題，跟左邊四個單字模式分開 -->
       <div class="seg" role="group" aria-label="歷屆考題">
-        <button id="mode-cloze" aria-pressed="false" title="多益歷屆考題：句子填空、段落填空、閱讀理解（長按或按右鍵可以選順序出題或隨機出題）">歷屆考題</button>
+        <button id="mode-cloze" aria-pressed="false" title="多益歷屆考題：句子填空、段落填空、閱讀理解（長按或按右鍵可以選出題順序和測驗範圍）">歷屆考題</button>
       </div>
     </div>
     <!-- 帳號對話框：這台裝置現在登入的是誰、登出／登入，還有例句、複習頻率兩個設定。樣式跟複習頻率的對話框一樣 -->
@@ -1013,16 +1023,18 @@ header{display:flex;flex-direction:column;gap:14px}
       </div>
     </dialog>
     <!-- 歷屆考題的出題順序：長按（電腦上也可以按右鍵）歷屆考題鈕打開。二選一，點了馬上生效（使用者 2026-12-11 指定） -->
-    <dialog class="lvstats rfdlg" id="orddlg" aria-label="出題順序" tabindex="-1">
+    <dialog class="lvstats rfdlg" id="orddlg" aria-label="出題設定" tabindex="-1">
       <button class="lvx" id="ord-x" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
-      <div class="rfsec">
-        <div class="rfh">出題順序</div>
+      <div class="setrows ordsw">
+        <button class="setrow" id="ord-rand" type="button" role="switch" aria-checked="true" title="開：題目隨機出。關：照題號順序出">
+          <span>隨機出題</span><span class="tgl" aria-hidden="true"></span>
+        </button>
       </div>
-      <div class="setrows" role="radiogroup" aria-label="出題順序">
-        <button class="setrow" type="button" role="radio" aria-checked="false" data-ord="seq"><span>順序出題</span><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
-        <button class="setrow" type="button" role="radio" aria-checked="true" data-ord="rand"><span>隨機出題</span><span class="chk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      <div class="rfsec tsec">
+        <div class="rfh">測驗範圍<button class="tall" id="ord-all" type="button">全選</button></div>
+        <div class="tgrid" id="ord-tests" role="group" aria-label="測驗範圍"></div>
       </div>
       <div class="lvbtns">
         <button class="lvreset lvclose" id="ord-close" type="button">確定</button>
@@ -1297,7 +1309,9 @@ header{display:flex;flex-direction:column;gap:14px}
   var ROOTS = {};                         // 字根拆解：{單字: [[片段, 意思], …]}，public/roots.json（scripts/build_roots.py 產生）
   /* 克漏字題目：public/cloze.json（原創題）。每題變成 {cloze:true, id, q, opts, a, w:正確選項, zh, why} */
   var CLOZE = [], PASSAGES = {};
-  function partQs(){ return CLOZE.filter(function(q){ return q.part === state.part; }); }   // 目前選的部分（P5／P6）的題目
+  function testOf(q){ return String(q.no).split("-")[0]; }                    // 1-5 → "1"（第幾回測驗）
+  function inTests(q){ return !state.clozeTests || state.clozeTests.indexOf(testOf(q)) !== -1; }   // 這一題在不在勾選的測驗範圍裡（沒設＝全選）
+  function partQs(){ return CLOZE.filter(function(q){ return q.part === state.part && inTests(q); }); }   // 目前選的部分（P5／P6）的題目
 
   /* ---------- 狀態 ---------- */
   var AUTO_OPTS = [0, 2, 2.5, 3];    // 答題後幾秒自動換下一題（0＝關）
@@ -1316,6 +1330,7 @@ header{display:flex;flex-direction:column;gap:14px}
     choices:[], picked:null,
     sound:true, examples:true,
     fold:{weak:true, all:true},                    // 加強複習、單字表收起來了沒（true＝收起來）；每次進來都收起來，不記上次的狀態
+    clozeTests:null,                               // 歷屆考題要練哪幾回測驗：null＝全部，不然是 ["1","3"] 這樣的清單（長按歷屆考題鈕勾選；只記在這台裝置）
     clozeOrder:"rand",                             // 歷屆考題的出題順序："rand" 隨機、"seq" 照題號（長按歷屆考題鈕選；只記在這台裝置）
     mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
     /* 連續答對幾題放一次特效（0＝關），預設 5；跟著帳號同步。
@@ -1452,6 +1467,7 @@ header{display:flex;flex-direction:column;gap:14px}
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
         if(d.part === "p6" || d.part === "p7") state.part = d.part;
         if(d.clozeOrder === "seq") state.clozeOrder = "seq";
+        if(Array.isArray(d.clozeTests) && d.clozeTests.length) state.clozeTests = d.clozeTests.map(String);
         if(d.skip && typeof d.skip === "object") state.skip = d.skip;
         if(d.review && typeof d.review === "object"){
           ["toeic","toefl","ielts","cefr"].forEach(function(x){ if(d.review[x] && typeof d.review[x] === "object") state.review[x] = d.review[x]; });
@@ -1510,7 +1526,7 @@ header{display:flex;flex-direction:column;gap:14px}
         phrOn:2,
         sound:state.sound, examples:state.examples, syl:state.syl, rtFsrs:state.rtFsrs, auto:state.auto, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, again:state.again, retention2:state.retention, weak:state.weak,
         rt:state.rt, slow:state.slow,
-        marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, part:state.part, clozeOrder:state.clozeOrder, review:state.review, skip:state.skip,
+        marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, part:state.part, clozeOrder:state.clozeOrder, clozeTests:state.clozeTests, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
         nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty, lrAdopt:state.lrAdopt, selT:state.selT, selDirty:state.selDirty,
@@ -3779,7 +3795,7 @@ header{display:flex;flex-direction:column;gap:14px}
       var n = CLOZE.filter(function(q){ return q.part === id; }).length, on = !state.weak && state.part === id;
       b.disabled = !n && CLOZE.length > 0;
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      var shown = bigCount(CLOZE.filter(function(q){ return q.part === id; }));   // P6、P7 寫大題（題組）數，不算小題（使用者 2026-12-11 指定）
+      var shown = bigCount(CLOZE.filter(function(q){ return q.part === id && inTests(q); }));   // P6、P7 寫大題（題組）數，不算小題（使用者 2026-12-11 指定）
       partCnt(b, on && n ? shown : -1);
     });
     // 按鈕上不顯示數量：左邊的標題已經寫了「加強複習（N 題／N 字）」
@@ -5109,13 +5125,38 @@ header{display:flex;flex-direction:column;gap:14px}
     }
   });
   /* 歷屆考題鈕：點一下照舊（選歷屆考題／收合那一排）；長按（0.5 秒）或按右鍵＝打開「出題順序」。做法跟混合鈕一樣 */
-  var ordDlg = $("orddlg"), ordRows = ordDlg.querySelectorAll("[data-ord]"), ordPress = null, ordLong = false, ordPtr = "", ordOpenAt = 0;
+  var ordDlg = $("orddlg"), ordSw = $("ord-rand"), ordPress = null, ordLong = false, ordPtr = "", ordOpenAt = 0;
   function renderOrd(){
-    Array.prototype.forEach.call(ordRows, function(b){ b.setAttribute("aria-checked", b.dataset.ord === state.clozeOrder ? "true" : "false"); });
+    ordSw.setAttribute("aria-checked", state.clozeOrder !== "seq" ? "true" : "false");
   }
+  var ordTests = $("ord-tests"), ordAll = $("ord-all");
+  function allTests(){ var ts = []; CLOZE.forEach(function(q){ var t = testOf(q); if(ts.indexOf(t) === -1) ts.push(t); }); return ts.sort(function(a, b){ return a - b; }); }
+  function renderTests(){
+    var ts = allTests();
+    ordTests.textContent = "";
+    ts.forEach(function(t){
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "checkbox");
+      b.setAttribute("aria-checked", !state.clozeTests || state.clozeTests.indexOf(t) !== -1 ? "true" : "false");
+      b.textContent = "TEST " + t;
+      b.addEventListener("click", function(){
+        var cur = (state.clozeTests || ts).filter(function(x){ return ts.indexOf(x) !== -1; }), on = cur.indexOf(t) !== -1;
+        if(on && cur.length <= 1) return;                       // 至少留一回
+        setTests(ts.filter(function(x){ return x === t ? !on : cur.indexOf(x) !== -1; }), ts);
+      });
+      ordTests.appendChild(b);
+    });
+    ordAll.disabled = !state.clozeTests;
+  }
+  function setTests(list, ts){
+    state.clozeTests = list.length >= ts.length ? null : list;   // 全部勾選就存成 null：以後新增的測驗也自動算進來
+    renderTests();
+    if(state.mode === "cloze"){ clearHistory(); state.weak = false; save(); refill(); nextCard(); }   // 馬上照新的範圍重新排、換題
+    else save();
+  }
+  ordAll.addEventListener("click", function(){ if(state.clozeTests) setTests(allTests(), allTests()); });
   function showOrd(open){
     if(open){
-      renderOrd();
+      renderOrd(); renderTests();
       if(!ordDlg.open){ if(ordDlg.showModal) ordDlg.showModal(); else ordDlg.setAttribute("open", ""); ordDlg.focus(); }
     }else if(ordDlg.open){ if(ordDlg.close) ordDlg.close(); else ordDlg.removeAttribute("open"); }
   }
@@ -5139,14 +5180,11 @@ header{display:flex;flex-direction:column;gap:14px}
     clearTimeout(ordPress);
     if(!ordDlg.open){ if(ordPtr && ordPtr !== "mouse") ordLong = true; openOrdPicker(); }
   });
-  Array.prototype.forEach.call(ordRows, function(b){
-    b.addEventListener("click", function(){
-      if(state.clozeOrder === b.dataset.ord) return;
-      state.clozeOrder = b.dataset.ord;
-      renderOrd(); renderTop();
-      if(state.mode === "cloze"){ clearHistory(); save(); refill(); nextCard(); }   // 馬上照新的順序重新排、換題
-      else save();
-    });
+  ordSw.addEventListener("click", function(){
+    state.clozeOrder = state.clozeOrder === "seq" ? "rand" : "seq";   // 隨機出題 ON／OFF 開關（使用者 2026-12-11 指定，原本是順序／隨機兩個選項）
+    renderOrd(); renderTop();
+    if(state.mode === "cloze"){ clearHistory(); save(); refill(); nextCard(); }   // 馬上照新的順序重新排、換題
+    else save();
   });
   ordDlg.addEventListener("close", function(){ ordLong = false; });
   $("ord-x").addEventListener("click", function(){ showOrd(false); });
