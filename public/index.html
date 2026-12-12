@@ -494,8 +494,9 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (prefers-color-scheme:dark){.cq.p6 .blank.cur{color:#FFA04A;border-color:#FF9A33}}
 /* 填進去的答案（這一題作答後、同一篇前面答過的）：粗體、底下一條淡藍線，看得出是題目（使用者 2026-12-11：灰色看不出來） */
 .cq.p6 .fill{font-weight:700;border-bottom:2px solid #A9BDE6;padding:0 .1em}
+.cq.p6 .fill:not(.done){color:#E06A00}   /* 這一題答案揭曉後填進去的字：橘色，跟作答前的橘框同色（使用者 2026-12-11） */
 .cq.p6 .fill.done{color:var(--ink)}
-@media (prefers-color-scheme:dark){.cq.p6 .fill{border-bottom-color:#4F6AA3}.cq.p6 .fill.done{color:#fff}}   /* 底線淡一點、藍色系（使用者 2026-12-11） */
+@media (prefers-color-scheme:dark){.cq.p6 .fill{border-bottom-color:#4F6AA3}.cq.p6 .fill.done{color:#fff}.cq.p6 .fill:not(.done){color:#FFA04A}}   /* 底線淡一點、藍色系（使用者 2026-12-11） */
 /* P7 閱讀理解：文章（可以好幾篇）放在一個會捲動的框裡，題目在框下面；字體、行距、橘框、填進去的樣子跟 P6 一樣 */
 .card.is-p7 .card-main{align-items:stretch}
 .cq.p7{font-family:var(--f-ui);font-size:.9rem;line-height:1.7;max-width:none;width:100%;margin-top:.9em}
