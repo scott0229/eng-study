@@ -261,6 +261,14 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 @media (hover:hover){.lvx:hover{color:var(--ink)}}
 .lvstats[open]{display:flex;flex-direction:column;gap:8px}   /* 沒打開時照 dialog 預設隱藏 */
+.lvstats[open] > *{flex-shrink:0}   /* 手機上對話框比內容矮時：裡面的東西不要被壓扁（之前最下面的按鈕會被壓到看不見，使用者 2026-12-12），改成在框裡捲 */
+#kb-rows .setrow > span:first-child{white-space:nowrap}
+#kb-rows .kbopts button{min-width:0;padding-left:.45em;padding-right:.45em}   /* 手機上四顆鍵放得下 */   /* 手機上「標為複習」不要斷成兩行 */
+#acctdlg{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+#acctdlg.lvstats.rfdlg{padding-top:18px;padding-bottom:12px}   /* 設定對話框的留白縮小（使用者 2026-12-12），手機上比較放得下 */
+#acctdlg .setrow{padding:7px 0;line-height:1.3}   /* 行高縮小（使用者 2026-12-12）：換成兩行的「連對幾題放特效」不會撐太高 */
+#acctdlg .lvbtns{margin-top:8px}
+#acctdlg .rfsec{gap:4px;padding-bottom:4px}   /* 設定對話框在手機上拉高到幾乎整個螢幕，下面的按鈕才看得到（使用者 2026-12-12；其他對話框還是最多三分之二） */
 .lvstats::backdrop{background:rgba(0,0,0,.55)}
 .lvtotal{min-height:2rem;display:flex;align-items:center;padding-right:2rem;margin-bottom:4px;color:var(--ink);font-weight:600}   /* 跟 X 一樣高、置中對齊 */
 .lvrows{display:flex;flex-direction:column;gap:10px}   /* 每一行之間留空 */
