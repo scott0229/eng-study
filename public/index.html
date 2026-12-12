@@ -892,8 +892,8 @@ header{display:flex;flex-direction:column;gap:14px}
       <div class="seg" role="group" aria-label="單字的練習方式">
         <button id="mode-card" aria-pressed="true" title="看英文，從四個中文意思選一個">英→中</button>
         <button id="mode-zh" aria-pressed="false" title="看中文，從四個英文單字選一個">中→英</button>
-        <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個">聽音</button>
-        <button id="mode-mix" aria-pressed="false" title="英→中、中→英、聽音混著出題，每一題隨機一種（長按或按右鍵可以挑選類型）">混合</button>
+        <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個" hidden>聽音</button>   <!-- 聽音先隱藏（使用者 2026-12-12 指定） -->
+        <button id="mode-mix" aria-pressed="false" title="英→中、中→英混著出題，每一題隨機一種">混合</button>
       </div>
       <!-- 考題自己一顆膠囊，緊接在單字模式右邊（使用者 2026-12-08 指定）：它不是從單字表出題，跟左邊四個單字模式分開 -->
       <div class="seg" role="group" aria-label="考題">
@@ -1376,7 +1376,7 @@ header{display:flex;flex-direction:column;gap:14px}
       if(!raw) return;
       var d = JSON.parse(raw);
       if(d && typeof d === "object"){
-        if(MODE_IDS.indexOf(d.mode) !== -1) state.mode = d.mode;
+        if(MODE_IDS.indexOf(d.mode) !== -1) state.mode = d.mode === "listen" ? "card" : d.mode;   // 聽音隱藏了（2026-12-12），上次停在聽音的改回英→中
         // 上次選的考試和單字集（只存本機）
         if(typeof d.exam === "string" && EXAMS[d.exam]) state.exam = d.exam;
         if(Array.isArray(d.sets)) state.sets = d.sets.filter(function(l){ return LIST_IDS.indexOf(l) !== -1; });
@@ -1892,11 +1892,11 @@ header{display:flex;flex-direction:column;gap:14px}
      state.mode 是 "mix"，這一題實際用哪一種記在 state.qm；畫面、發音、作答都看 qMode()，
      統計、回溯紀錄、按鈕亮哪一顆看 state.mode（混合有自己的 ✗／✓，不算進另外三個模式）。
      三種各出一次才重新洗一輪，不會連續好幾題都是同一種 */
-  var MIX_MODES = ["card", "zh", "listen"], mixBag = [];
+  /* 2026-12-12 使用者指定：聽音隱藏，混合固定是英→中＋中→英，不再長按挑類型（state.mixModes 還留著同步，但不再用） */
+  var MIX_MODES = ["card", "zh"], mixBag = [];
   function qMode(){ return state.mode === "mix" ? (state.qm || "card") : state.mode; }
   function mixList(){                    // 長按混合鈕勾選的類型（至少一種）
-    var l = MIX_MODES.filter(function(m){ return state.mixModes.indexOf(m) !== -1; });
-    return l.length ? l : MIX_MODES.slice();
+    return MIX_MODES.slice();
   }
   function peekMix(){                    // 下一題會是哪一種（先看不拿）
     if(!mixBag.length) mixBag = shuffle(mixList());
@@ -4170,11 +4170,7 @@ header{display:flex;flex-direction:column;gap:14px}
     el.allSection.hidden = state.mode === "cloze" && !partQs().length;   // 克漏字：這一區換成題目表（列出全部題目），沒有題目就收起來
     el.mListen.setAttribute("aria-pressed", state.mode === "listen" ? "true" : "false");
     el.mMix.setAttribute("aria-pressed", state.mode === "mix" ? "true" : "false");
-    // 混合鈕：沒有三種全選時，後面寫選了幾種（「混合 2」；使用者 2026-12-08 指定），三種全選就只寫「混合」
-    var mixN = mixList().length, mixCnt = el.mMix.querySelector(".cnt");
-    if(!mixCnt){ mixCnt = document.createElement("span"); mixCnt.className = "cnt"; el.mMix.appendChild(mixCnt); }
-    mixCnt.textContent = mixN < MIX_MODES.length ? mixN : "";
-    mixCnt.hidden = !mixCnt.textContent;
+    // 混合鈕固定英→中＋中→英，不再標選了幾種（使用者 2026-12-12 指定）
     el.mixHint.hidden = !(state.mode === "mix" && mixHintOn);
     el.sound.setAttribute("aria-pressed", state.sound ? "false" : "true");   // 只有靜音時亮起來
     el.soundLabel.textContent = state.sound ? "發音" : "靜音";      // 預設發音（喇叭有聲波）；點了變靜音（喇叭打叉）
@@ -5062,7 +5058,6 @@ header{display:flex;flex-direction:column;gap:14px}
 
   var mixHintOn = false;                 // 混合的提示：選了混合時打開，開始作答就收起來
   function setMode(m){
-    if(m === "mix") mixHintOn = true;
     if(state.mode === m) return;
     clearHistory();
     state.mode = m; save(); refill(); nextCard();
@@ -5078,43 +5073,13 @@ header{display:flex;flex-direction:column;gap:14px}
     setMode("cloze");
   });
   el.mListen.addEventListener("click", function(){ setMode("listen"); });
-  /* 混合鈕：點一下＝選混合；長按（0.5 秒）或按右鍵＝打開「混合的類型」（還沒選混合的話一起選上）。
-     長按之後放開時瀏覽器還會送一次 click，那一次不要再處理 */
-  var mixPress = null, mixLong = false, mixPtr = "", mixOpenAt = 0;
-  function openMixPicker(){
-    if(state.mode !== "mix") setMode("mix");
-    mixOpenAt = Date.now();
-    showMix(true);
-    clearPickSelection();
-  }
-  // 長按時手機如果還是圈選了文字：馬上取消（剛打開的 1.5 秒內圈到的都取消），拷貝選單就不會留著
+  /* 混合鈕：點一下＝選混合。以前長按可以挑類型，2026-12-12 使用者指定拿掉，固定英→中＋中→英 */
+  el.mMix.addEventListener("click", function(){ setMode("mix"); });
+  var mixLong = false, mixOpenAt = 0;    // 「混合的類型」對話框打不開了，下面它的程式先留著，用到的變數也留著
+  // 長按時手機如果還是圈選了文字：馬上取消（剛打開的 1.5 秒內圈到的都取消），拷貝選單就不會留著（考題鈕的長按在用）
   function clearPickSelection(){
     try{ var sel = window.getSelection && window.getSelection(); if(sel && sel.rangeCount && !sel.isCollapsed) sel.removeAllRanges(); }catch(e){}
   }
-  document.addEventListener("selectionchange", function(){
-    if(el.mixDlg.open && Date.now() - mixOpenAt < 1500) clearPickSelection();
-  });
-  el.mMix.addEventListener("click", function(){
-    if(mixLong){ mixLong = false; return; }
-    setMode("mix");
-  });
-  el.mMix.addEventListener("pointerdown", function(e){
-    if(e.button) return;                                   // 只管左鍵和手指
-    mixLong = false; mixPtr = e.pointerType;
-    clearTimeout(mixPress);
-    mixPress = setTimeout(function(){ mixLong = true; openMixPicker(); }, 500);
-  });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(function(t){
-    el.mMix.addEventListener(t, function(){ clearTimeout(mixPress); });
-  });
-  el.mMix.addEventListener("contextmenu", function(e){     // 右鍵；Android 長按也會送這個
-    e.preventDefault();
-    clearTimeout(mixPress);
-    if(!el.mixDlg.open){
-      if(mixPtr && mixPtr !== "mouse") mixLong = true;     // 手指長按：放開時還會送一次 click；滑鼠右鍵不會
-      openMixPicker();
-    }
-  });
   /* 考題鈕：點一下照舊（選考題／收合那一排）；長按（0.5 秒）或按右鍵＝打開「出題順序」。做法跟混合鈕一樣 */
   var ordDlg = $("orddlg"), ordSw = $("ord-rand"), ordPress = null, ordLong = false, ordPtr = "", ordOpenAt = 0;
   function renderOrd(){
