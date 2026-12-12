@@ -26,7 +26,7 @@
 // 每個帳號的紀錄：
 //   marks：單字 -> {r: 答對次數}。
 //   fsrs ：單字 -> [S, D, 上次作答時間（秒）]，起始狀態多一格到期日（見 public/index.html 的 seedFsrs）。
-//   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, mix: 混合要混哪幾種, ex: 字卡顯示例句（1／0）, hard: 選項難度（1＝困難）, fx2: 連對幾題放特效（0＝關；fx 是 2026-12-08 升級前的舊欄位）, ky: 鍵盤設定 {heart, zh, say}（esc／ctrl／space／shift）, t: 改的時間（毫秒）}
+//   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, mix: 混合要混哪幾種, ex: 字卡顯示例句（1／0）, hard: 選項難度（1＝困難）, fx2: 連對幾題放特效（0＝關；fx 是 2026-12-08 升級前的舊欄位）, ky: 鍵盤設定 {heart, zh, say}（esc／ctrl／space／shift）, ak: 答題用的鍵（["enter","right"] 的子集）, t: 改的時間（毫秒）}
 //   pts：分數（每答對一題加分，算法在網頁的 scoreFor）。裝置代號 -> 那台裝置拿到的總分；畫面上顯示全部加起來。只會變多，合併時每台取較大值
 //   ptsE：上次「分數歸零」的時間（點分數可以歸零）。比這個時間舊的分數不收，歸零時 pts 整個清掉
 //   （2026-12-08 一開始是 eggs＝連對特效放過幾次，同一天改成分數；舊的 eggs 不再讀寫）
@@ -405,6 +405,8 @@ function cleanUser(body) {
     if (p.hard === 0 || p.hard === 1) out.prefs.hard = p.hard;   // 選項難度（1＝困難）
     const ky = cleanKeys(p.ky);
     if (ky) out.prefs.ky = ky;                                  // 鍵盤設定（2026-12-12）
+    const ak = Array.isArray(p.ak) ? ["enter", "right"].filter((k) => p.ak.includes(k)) : [];
+    if (ak.length) out.prefs.ak = ak;                           // 答題用哪幾個鍵（Enter、→）
     // 連續答對幾題放一次特效（0＝關）。2026-12-08 升級：新版網頁改用 fx2（大家都從 5 開始），fx 是升級前的舊值，只有還沒更新的網頁在用
     if ([0, 3, 5, 10, 20].includes(p.fx)) out.prefs.fx = p.fx;
     if ([0, 3, 5, 10, 20].includes(p.fx2)) out.prefs.fx2 = p.fx2;
@@ -518,6 +520,7 @@ function mergeInto(merged, incoming) {
     if (merged.prefs.rt === undefined && (old.rt === 0 || old.rt === 1)) merged.prefs.rt = old.rt;
     if (merged.prefs.an === undefined && [0, 2, 2.5, 3].includes(old.an)) merged.prefs.an = old.an;
     if (merged.prefs.ky === undefined && cleanKeys(old.ky)) merged.prefs.ky = old.ky;
+    if (merged.prefs.ak === undefined && Array.isArray(old.ak)) merged.prefs.ak = old.ak;
     if (merged.prefs.hard === undefined && (old.hard === 0 || old.hard === 1)) merged.prefs.hard = old.hard;
     if (merged.prefs.fx === undefined && [0, 3, 5, 10, 20].includes(old.fx)) merged.prefs.fx = old.fx;
     if (merged.prefs.fx2 === undefined && [0, 3, 5, 10, 20].includes(old.fx2)) merged.prefs.fx2 = old.fx2;   // 還沒更新的網頁不會送 fx2：留著
