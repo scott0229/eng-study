@@ -1963,6 +1963,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* iPhone 主畫面 App 切到背景再回來，舊的 AudioContext 常常卡住（jplt-study 遇過），
      所以離開畫面就關掉，下次點擊時重建一個新的。已解碼的音檔是綁在舊的 actx 上，一起丟掉。 */
   function dropAudio(){
+    fbStop();
     if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
     if(actx){
       try{ var c = actx.close(); if(c && c.catch) c.catch(function(){}); }catch(e){}
@@ -1974,7 +1975,23 @@ catch(e){ document.documentElement.classList.add("locked"); }
   });
   window.addEventListener("pagehide", dropAudio);
 
-  // 備用：音檔載不到時，用瀏覽器內建的英文語音
+  /* 備用一：Web Audio 起不來或解碼失敗時，同一個音檔改用 <audio> 播。手機上反覆切換之後 Web Audio 有時整個不能用，
+     這時英文還有內建語音可以頂，中文在 iPhone 上內建語音沒聲音，就變成「中文都不唸了」（使用者 2026-12-13 回報）。
+     <audio> 也播不了（檔案不存在、網路斷）才退回內建語音 */
+  var fbAudio = null, fbSeq = 0;
+  function fbStop(){ fbSeq++; if(fbAudio){ try{ fbAudio.pause(); }catch(e){} } }
+  function fbPlay(path, fail){
+    var my = ++fbSeq, done = false;
+    var bad = function(){ if(done) return; done = true; if(my === fbSeq) fail(); };
+    try{
+      if(!fbAudio) fbAudio = new Audio();
+      fbAudio.onerror = bad;
+      fbAudio.src = path;
+      var p = fbAudio.play();
+      if(p && p.catch) p.catch(bad);
+    }catch(e){ bad(); }
+  }
+  // 備用二：音檔載不到時，用瀏覽器內建的英文語音
   var synth = window.speechSynthesis || null;
   function speakWithVoice(text){
     if(!synth || !text) return;
@@ -1995,8 +2012,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var text = zhm ? "" : ex ? (entry && entry.ex) : word;
     if(text) text = text.replace(/\bsb\./g, "somebody").replace(/\bsth\./g, "something");   // 片語裡的 sb.／sth.：內建語音唸成完整的字
     var path = "/audio/" + (zhm ? "z/" : ex ? "s/" : "w/") + audioName(word);
-    var voice = function(){ if(zhm) speakZh(entry && entry.zh); else speakWithVoice(text); };
+    var voice = function(){ fbPlay(path, function(){ if(zhm) speakZh(entry && entry.zh); else speakWithVoice(text); }); };
     var my = ++speakSeq;
+    fbStop();
     try{ if(synth) synth.cancel(); }catch(e){}
     if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
     // 來電、別的 App 搶走聲音：interrupted／closed 的直接換新的
@@ -2031,7 +2049,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   var speakLoading = 0;
   // 馬上安靜：正在唸的停掉，還在下載、還沒出聲的也作廢（複習的播放按暫停時用）
   function stopSpeak(){
-    speakSeq++; speakLoading = 0;
+    speakSeq++; speakLoading = 0; fbStop();
     if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
     if(actx) lastEnd = actx.currentTime;
     try{ if(synth) synth.cancel(); }catch(e){}
@@ -2039,6 +2057,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function speakBusy(){
     if(speakLoading && speakLoading === speakSeq) return true;
     if(actx && actx.state === "running" && actx.currentTime < lastEnd) return true;
+    if(fbAudio && !fbAudio.paused && !fbAudio.ended) return true;
     try{ if(synth && (synth.speaking || synth.pending)) return true; }catch(e){}
     return false;
   }
