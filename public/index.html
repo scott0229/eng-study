@@ -290,7 +290,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frrow .frmail{color:var(--ink-faint);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frbtns{display:flex;align-items:center;gap:6px;flex:none}
 .frbtns .outbtn{margin:0}
-#fr-req .frbtns .outbtn{padding:.38em .9em;font-size:.9rem}
+#frinv-list .frbtns .outbtn,#fr-req .frbtns .outbtn{padding:.38em .9em;font-size:.9rem}
 .fradd input:focus{border-color:var(--ai)}
 .frmsg{font-size:.82rem;color:var(--shu);margin-top:4px}
 .frmsg.good{color:var(--matcha)}
@@ -1100,6 +1100,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
         <div class="frmsg" id="fr-msg" hidden></div>
       </div>
       <div class="frsec" id="fr-sent-sec" hidden><div class="frh">送出的題目</div><div class="setrows" id="fr-sent"></div></div>
+    </dialog>
+    <!-- 邀請通知：最上面分數左邊的「邀請通知 N」打開，只列出誰邀請我，接受或拒絕 -->
+    <dialog class="lvstats rfdlg frdlg" id="frinv" aria-label="邀請通知" tabindex="-1">
+      <button class="lvx" id="frinv-x" type="button" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="rfsec"><div class="rfh fxdlg-h">邀請通知</div></div>
+      <div class="setrows" id="frinv-list"></div>
     </dialog>
     <!-- 發給朋友：字卡左上角的紙飛機打開。勾選朋友後按「發送」 -->
     <dialog class="lvstats rfdlg" id="frsend" aria-label="發給朋友" tabindex="-1">
@@ -5420,7 +5426,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function keyBlocked(e){
     var tag = (e.target && e.target.tagName) || "";
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
-    if(document.querySelector("#frdlg[open],#frsend[open],#frq[open]")) return true;   // 朋友圈的對話框
+    if(document.querySelector("#frdlg[open],#frsend[open],#frq[open],#frinv[open]")) return true;   // 朋友圈的對話框
     return el.rfDlg.open || el.acctDlg.open || el.mixDlg.open || el.lvStats.open || el.kbDlg.open || ordDlg.open;   // 對話框開著：按鍵留給對話框（Esc 關掉、空白鍵按按鈕），不要動到後面的字卡
   }
   function runKeyAct(act){
@@ -5749,17 +5755,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
     renderSend();
     if(!fr.data) return;
     // 朋友邀請：接受／拒絕
-    var req = $("fr-req"); req.innerHTML = "";
+    frReqRows($("fr-req"));
     $("fr-req-sec").hidden = !fr.data.requests.length;
-    fr.data.requests.forEach(function(f){
-      var r = frPersonRow(f), bt = document.createElement("span"); bt.className = "frbtns";
-      var ok = document.createElement("button"); ok.type = "button"; ok.className = "outbtn in"; ok.textContent = "接受";
-      ok.addEventListener("click", function(){ frApi({op:"accept", id:f.id}).then(function(d){ frSet(d); frMsg("已加入 " + f.name, true); }).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
-      var no = document.createElement("button"); no.type = "button"; no.className = "outbtn"; no.textContent = "拒絕";   // 接受、拒絕兩顆並排（使用者 2026-12-13 指定）
-      no.addEventListener("click", function(){ frApi({op:"decline", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
-      bt.appendChild(ok); bt.appendChild(no);
-      r.appendChild(bt); req.appendChild(r);
-    });
+    frReqRows($("frinv-list"));
+    if(!fr.data.requests.length) dlgShow($("frinv"), false);   // 都回覆完了：邀請通知的視窗自己關掉
     // 收到的題目
     var inbox = frPending(), box = $("fr-inbox");
     $("fr-inbox-sec").hidden = !inbox.length;
@@ -5804,6 +5803,18 @@ catch(e){ document.documentElement.classList.add("locked"); }
       r.appendChild(l); r.appendChild(v); sent.appendChild(r);
     });
   }
+  function frReqRows(box){                        // 別人邀請我：名字、email，右邊「接受」「拒絕」
+    box.innerHTML = "";
+    fr.data.requests.forEach(function(f){
+      var r = frPersonRow(f), bt = document.createElement("span"); bt.className = "frbtns";
+      var ok = document.createElement("button"); ok.type = "button"; ok.className = "outbtn in"; ok.textContent = "接受";
+      ok.addEventListener("click", function(){ frApi({op:"accept", id:f.id}).then(function(d){ frSet(d); frMsg("已加入 " + f.name, true); }).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
+      var no = document.createElement("button"); no.type = "button"; no.className = "outbtn"; no.textContent = "拒絕";   // 接受、拒絕兩顆並排（使用者 2026-12-13 指定）
+      no.addEventListener("click", function(){ frApi({op:"decline", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
+      bt.appendChild(ok); bt.appendChild(no);
+      r.appendChild(bt); box.appendChild(r);
+    });
+  }
   function frPersonRow(f){                        // 一列：名字，下面一行小字 email
     var r = document.createElement("div"); r.className = "setrow static frrow";
     var who = document.createElement("span"); who.className = "frwho";
@@ -5828,7 +5839,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
     dlgShow($("frdlg"), open);
   }
   $("fr-open").addEventListener("click", function(){ commitNick(); showFr(true); });
-  $("fr-inv").addEventListener("click", function(){ showFr(true); });
+  // 點「邀請通知」：只跳出誰邀請我，接受或拒絕（使用者 2026-12-13 指定，不開整個朋友圈）
+  $("fr-inv").addEventListener("click", function(){ frRender(); dlgShow($("frinv"), true); });
+  $("frinv-x").addEventListener("click", function(){ dlgShow($("frinv"), false); });
+  dlgOutside($("frinv"), function(){ dlgShow($("frinv"), false); });
   $("frdlg-x").addEventListener("click", function(){ showFr(false); });
   dlgOutside($("frdlg"), function(){ showFr(false); });
   $("frdlg").addEventListener("close", function(){ if(el.acctDlg.open) el.acctDlg.focus(); });
