@@ -299,8 +299,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .frsay{appearance:none;background:none;border:0;padding:4px 6px;margin-left:2px;color:var(--ink-faint);cursor:pointer;vertical-align:-4px;line-height:0}.frsay:hover{color:var(--ink)}   /* 標題「一緒に勉強」旁的喇叭：點了用日文唸（使用者 2026-12-13） */
 .frrow.frsoff{cursor:default}.frrow.frsoff .frname{opacity:.45}   /* 出題給朋友：邀請中的人不能選 */
 .frrow .frhov{display:none}                                        /* 好友列的「刪除」、邀請中的「收回」：手機不顯示（用滑的），有滑鼠的裝置移上去才出現 */
-#fr-list .frrow{min-height:2.75em}                                 /* 沒按鈕的列和有按鈕的列一樣高 */
-@media (hover:hover) and (pointer:fine){ .frrow .frhov{display:inline-block;visibility:hidden} .frrow:hover .frhov{visibility:visible} }
+#fr-list .frrow{min-height:3.45em}                                 /* 沒按鈕的列和有按鈕的列一樣高 */
+@media (hover:hover) and (pointer:fine){ .frrow:hover .frhov{display:inline-block} #fr-list .frrow:hover .frwait{display:none} }   /* 電腦：平常「邀請中」靠右，滑鼠移上去才換成「收回」；好友列移上去才出現「刪除」（使用者 2026-12-13） */
 .frrow .frname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frrow .frsub{color:var(--ink-faint);font-size:.84rem;margin-left:.5em}
 .frtag{font-size:.8rem;color:var(--ai);background:var(--ai-wash);border-radius:6px;padding:.12em .45em;white-space:nowrap}
