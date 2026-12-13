@@ -4956,6 +4956,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   // 點音標：重播單字；點例句：唸整句。都不會換下一題
   el.ipa.addEventListener("click", function(e){
     e.stopPropagation();
+    if(playOn){ el.mPlay.click(); return; }        // 複習的播放中：點音標跟點字卡其他地方一樣＝暫停／繼續（使用者 2026-12-13 指定不要例外）
     if(state.current) speak(state.current.w, true);
   });
   // 點英文例句（或下面的中文）：顯示／收起這句的中文翻譯。換到下一題會自動收起來
