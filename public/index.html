@@ -364,7 +364,7 @@ header{display:flex;flex-direction:column;gap:14px}
 #kb-rows .kbopts button{min-width:0;padding-left:.45em;padding-right:.45em}   /* 手機上四顆鍵放得下 */   /* 手機上「標為複習」不要斷成兩行 */
 #acctdlg{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
 #acctdlg.lvstats.rfdlg{padding-top:18px;padding-bottom:12px}   /* 設定對話框的留白縮小（使用者 2026-12-12），手機上比較放得下 */
-#acctdlg .setrow{padding:7px 0;line-height:1.3}   /* 行高縮小（使用者 2026-12-12）：換成兩行的「連對幾題放特效」不會撐太高 */
+#acctdlg .setrow{padding:9px 0;line-height:1.3}   /* 2026-12-13 使用者要行高加高一點點（7px→9px）。行高縮小（使用者 2026-12-12）：換成兩行的「連對幾題放特效」不會撐太高 */
 #acctdlg .lvbtns{margin-top:8px}
 #acctdlg .rfsec{gap:4px;padding-bottom:4px}   /* 設定對話框在手機上拉高到幾乎整個螢幕，下面的按鈕才看得到（使用者 2026-12-12；其他對話框還是最多三分之二） */
 .lvstats::backdrop{background:rgba(0,0,0,.55)}
@@ -1075,7 +1075,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         </button>
         <!-- 增加選答案的難度（2026-12-09 使用者改成開關、預設開；原本叫「選項難度」，顯示「簡單／困難」）：開＝困難（最上面那一排的「困難模式／簡單模式」也是同一個）。困難＝錯的選項挑長得像、同詞性、同等級的字（見 makeChoices） -->
         <button class="setrow" id="hard" type="button" role="switch" aria-checked="false" title="困難：錯的選項會挑長得像的字，以及同詞性、同等級的字。點一下切換">
-          <span>增加選答案的難度</span><span class="tgl" aria-hidden="true"></span>
+          <span>提高答題難度</span><span class="tgl" aria-hidden="true"></span>
         </button>
         <!-- 主畫面圖示的數字顯示預估成績（2026-12-10）：只有加入主畫面、支援 setAppBadge 的裝置才出現這一列；預設關 -->
         <button class="setrow" id="badge" type="button" role="switch" aria-checked="false" hidden title="把預估的多益成績顯示在主畫面圖示右上角的數字。需要允許通知">
