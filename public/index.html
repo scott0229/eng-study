@@ -267,6 +267,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frcnt,#acct.frdot .uname::after{background:var(--shu);color:#fff;border-radius:999px}
 .frcnt{display:inline-block;min-width:1.35em;padding:0 .4em;font-size:.78rem;font-weight:600;line-height:1.35em;text-align:center;font-variant-numeric:tabular-nums;margin-right:2px}
 .frcnt[hidden]{display:none}
+.frnum{color:var(--ink-faint);font-size:.9rem;margin-right:.5em;font-variant-numeric:tabular-nums}   /* 帳號選單「朋友圈」右邊寫有幾位好友（使用者 2026-12-13 指定） */
 .frcnt.frcnt-q{background:var(--rule);color:var(--ink-soft)}   /* 送出的題目：只是數量、不是要處理的事，用灰底（收到的題目用紅底）。使用者 2026-12-13 指定數字做成 pill */
 .frfold .frcnt{margin:0 2px}
 .frqpts{margin-top:10px;text-align:center;color:var(--matcha);font-weight:600;font-variant-numeric:tabular-nums}
@@ -1053,7 +1054,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         <!-- 朋友圈（2026-12-13）：登入後才有。右邊的數字＝朋友發來、還沒答的題目 -->
         <button class="setrow" id="fr-open" type="button" aria-haspopup="dialog" hidden>
           <span>朋友圈</span>
-          <span class="setval"><span class="frcnt" id="fr-cnt" hidden></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+          <span class="setval"><span class="frnum" id="fr-num"></span><span class="frcnt" id="fr-cnt" hidden></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
         <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
           <span>字卡顯示例句</span><span class="tgl" aria-hidden="true"></span>
@@ -5844,6 +5845,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     $("fr-inv").hidden = $("fr-inv-sep").hidden = !reqs;
     $("fr-inv").textContent = "好友通知 " + reqs;
     $("fr-cnt").hidden = !n; $("fr-cnt").textContent = n;
+    var nf = on && fr.data ? fr.data.friends.length : 0;
+    $("fr-num").textContent = nf ? nf + " 位好友" : "";
     el.acct.classList.toggle("frdot", n > 0);
     renderSend();
     if(!fr.data) return;
