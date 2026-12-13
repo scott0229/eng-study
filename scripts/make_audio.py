@@ -10,6 +10,7 @@
 檔案位置：
     public/audio/w/<碼位>.mp3   單字
     public/audio/s/<碼位>.mp3   這個字的例句
+    public/audio/z/<碼位>.mp3   這個字的中文意思（--zh-only 只做這個；聲音 cmn-TW-Wavenet-A）
 <碼位>＝單字每個字元的 Unicode 碼位（16 進位）用 - 連起來，例如 ice cream → 69-63-65-20-63-72-65-61-6d。
 大小寫不同的字（I）不會在 Windows 上撞名。網頁的 audioName() 用同樣的算法。
 
@@ -19,6 +20,7 @@ import argparse
 import base64
 import json
 import pathlib
+import re
 import sys
 import time
 import urllib.error
@@ -51,7 +53,7 @@ def read_key():
 def synthesize(key, text, voice, rate):
     body = json.dumps({
         "input": {"text": text},
-        "voice": {"languageCode": voice[:5], "name": voice},
+        "voice": {"languageCode": "-".join(voice.split("-")[:2]), "name": voice},   # en-US-Neural2-F → en-US；cmn-TW-Wavenet-A → cmn-TW
         "audioConfig": {"audioEncoding": "MP3", "speakingRate": rate},
     }).encode("utf-8")
     for attempt in range(6):
@@ -75,6 +77,18 @@ def synthesize(key, text, voice, rate):
             raise
 
 
+def zh_say(zh):
+    """中文意思要唸的字（複習的播放用，2026-12-13）：詞性（adj.、v.）和括號裡的補充不唸，「；」當停頓。
+    例：「adj. 向上的；上升的 adv. 向上地」→「向上的，上升的。向上地」。跟網頁 zhSay() 同一套規則。"""
+    t = re.sub(r"[（(][^（）()]*[）)]", " ", zh or "")
+    t = re.sub(r"(^|\s)[A-Za-z]+\.(?=\s|$)", "。", t)
+    t = re.sub(r"…+", "，", t)
+    t = re.sub(r"[；;]", "，", t)
+    t = re.sub(r"\s+", "", t)
+    t = re.sub(r"^[。，]+|[。，]+$", "", t)
+    return re.sub(r"[。，]{2,}", "。", t)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--voice", default="en-US-Neural2-F")
@@ -83,6 +97,10 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", nargs="*", help="只做這幾個字（單字和例句都做）")
+    # 中文意思（複習的播放：英文唸完再唸中文，使用者 2026-12-13 要的）：放在 audio/z/，檔名規則一樣
+    ap.add_argument("--zh-only", action="store_true", help="只做中文意思（public/audio/z/）")
+    ap.add_argument("--zh-voice", default="cmn-TW-Wavenet-A")
+    ap.add_argument("--zh-rate", type=float, default=1.0)
     ap.add_argument("--words-only", action="store_true", help="只做單字，不做例句（例如只改單字語速時配 --force）")
     # 帳號是 Workers Paid（一個網站最多 100,000 個檔案），所以預設全部都錄。
     # 檔案數要省的時候可以用 --no-ex-if-only c1,c2：只出現在這些字表的字不錄例句（網頁會退回瀏覽器語音）
@@ -107,6 +125,11 @@ def main():
     ex2 = {} if args.words_only or not ex2_path.exists() else json.loads(ex2_path.read_text(encoding="utf-8"))
     jobs = []
     for w, e in entries.items():
+        z = zh_say(e[2])
+        if z and not args.words_only:
+            jobs.append((OUT / "z" / audio_name(w), z, args.zh_rate, args.zh_voice))
+        if args.zh_only:
+            continue
         jobs.append((OUT / "w" / audio_name(w), w, args.word_rate))
         if args.words_only:
             continue
@@ -120,13 +143,14 @@ def main():
     (OUT / "s").mkdir(parents=True, exist_ok=True)
     (OUT / "s2").mkdir(parents=True, exist_ok=True)
     (OUT / "s3").mkdir(parents=True, exist_ok=True)
+    (OUT / "z").mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
     todo = [j for j in jobs if args.force or not j[0].exists()]
     print(f"{len(jobs)} 段，要產生 {len(todo)}（聲音 {args.voice}）", flush=True)
 
     def run(job):
-        path, text, rate = job
-        data = synthesize(key, text, args.voice, rate)
+        path, text, rate = job[:3]
+        data = synthesize(key, text, job[3] if len(job) > 3 else args.voice, rate)
         # 先寫到 public/ 外面再搬進去：中斷不會留下壞檔，wrangler dev 也不會看到一閃而過的暫存檔而當掉
         tmp = TMP / (path.parent.name + "-" + path.name)
         tmp.write_bytes(data)
