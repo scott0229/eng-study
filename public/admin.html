@@ -33,6 +33,7 @@ tr:last-child td{border-bottom:0}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .em{color:var(--ink-soft);font-size:.88rem}
 .recent{color:var(--matcha)}
+.no{display:inline-block;min-width:1.8em;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}   /* 編號 1. 2. 3.（使用者 2026-12-13） */
 .msg{color:var(--ink-soft);text-align:center;padding:60px 0}
 /* 手機：表格換成一列一張小卡 */
 @media (max-width:640px){
@@ -45,9 +46,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   tr{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;margin-bottom:8px;
      display:grid;grid-template-columns:1fr auto;gap:2px 12px}
   td{padding:0;white-space:normal}
-  td.name{font-weight:600}
+  td.name{grid-column:1/-1;order:2}
   td.last{text-align:right;order:1}
-  td.em{grid-column:1/-1;word-break:break-all;order:2}
+  td.em{word-break:break-all;order:0;font-weight:600;color:var(--ink);font-size:inherit}
   td.num{order:3}
   td.num:nth-child(5){text-align:right}
   td.num{text-align:left;font-size:.86rem;color:var(--ink-soft)}
@@ -67,7 +68,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <div class="tile"><div class="n" id="t-30">0</div><div class="l">30 天內有用</div></div>
     </div>
     <table>
-      <thead><tr><th>名字</th><th>Email</th><th>最後使用</th><th class="num">單字量</th><th class="num">登入裝置</th></tr></thead>
+      <thead><tr><th>帳號</th><th>暱稱</th><th>最後使用</th><th class="num">單字量</th><th class="num">登入裝置</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -95,13 +96,13 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     $("t-total").textContent = fmt(d.total);
     $("t-7").textContent = fmt(d.active7);
     $("t-30").textContent = fmt(d.active30);
-    $("rows").innerHTML = (d.users || []).map(function(u){
+    $("rows").innerHTML = (d.users || []).map(function(u, i){
       var recent = Date.now() - u.last < 7 * 864e5;
-      return "<tr><td class=\"name\">" + esc(u.name || "（沒有名字）") + "</td>" +
-        "<td class=\"em\">" + esc(u.email) + "</td>" +
+      return "<tr><td class=\"em\"><span class=\"no\">" + (i + 1) + ".</span>" + esc(u.email) + "</td>" +
+        "<td class=\"name\">" + esc(u.name || "（沒有暱稱）") + "</td>" +
         "<td class=\"last" + (recent ? " recent" : "") + "\">" + when(u.last) + "</td>" +
         "<td class=\"num\" data-l=\"單字量\">" + fmt(u.words) + "</td>" +
-        "<td class=\"num dev\" data-l=\"\">" + esc((u.devices || []).join("、") || "—") + "</td></tr>";
+        "<td class=\"num dev\" data-l=\"\">" + esc((u.devices || []).join("、")) + "</td></tr>";
     }).join("");
     $("msg").hidden = true; $("main").hidden = false;
   }).catch(function(e){ $("msg").textContent = typeof e === "string" ? e : "載入失敗，請重新整理。"; });
