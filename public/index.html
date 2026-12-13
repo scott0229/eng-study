@@ -294,8 +294,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .frrow.frsw{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .frrow.frsw > *{transition:transform .18s}
 .frrow.frsw .frdel{position:absolute;top:0;right:0;bottom:0;width:72px;display:flex;align-items:center;justify-content:center;background:var(--shu);color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;transform:translateX(100%)}
-.frrow.frsw.open > :not(.frname){transform:translateX(-80px)}   /* 名字留在原地，只有右邊讓位 */
+.frrow.frsw.open > :not(.frname):not(.frwho):not(.frdel){transform:translateX(-80px)}   /* 名字留在原地，只有右邊讓位 */
 .frrow.frsw.open .frdel{transform:none}
+.frrow .frhov{visibility:hidden}                                   /* 好友列的「刪除」鈕：手機不顯示（用滑的），有滑鼠的裝置移上去才出現 */
+@media (hover:hover) and (pointer:fine){ .frrow:hover .frhov{visibility:visible} }
 .frrow .frname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frrow .frsub{color:var(--ink-faint);font-size:.84rem;margin-left:.5em}
 .frtag{font-size:.8rem;color:var(--ai);background:var(--ai-wash);border-radius:6px;padding:.12em .45em;white-space:nowrap}
@@ -5797,7 +5799,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   /* 題目列往左滑出「刪除」：滑超過 30px 就打開，往右滑或點別的地方收回；按「刪除」才真的刪（使用者 2026-12-13 指定）。
      滑鼠拖曳也算。滑過之後那一下不算點擊，免得順便開了題目。 */
-  function frSwipe(row, id){
+  function frSwipe(row, id, onDel){   // onDel：按「刪除」要做的事；沒給就是刪掉 id 這一題
     row.classList.add("frsw");
     var del = document.createElement("span"); del.className = "frdel"; del.setAttribute("role", "button"); del.textContent = "刪除";
     row.appendChild(del);
@@ -5815,6 +5817,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     row.addEventListener("click", function(e){
       if(e.target === del){
         e.stopImmediatePropagation(); e.preventDefault();
+        if(onDel){ onDel(); return; }
         fr.done[id] = 1;
         frApi({op:"drop", id:id}).then(frSet).catch(function(){ delete fr.done[id]; frRender(); frMsg("沒有成功，請再試一次"); });
         return;
@@ -5870,12 +5873,16 @@ catch(e){ document.documentElement.classList.add("locked"); }
     frReqRows(list);                                      // 先列邀請我的人（加好友｜拒絕），接著才是好友
     fr.data.friends.forEach(function(f){
       var r = frPersonRow(f);
-      var del = document.createElement("button"); del.type = "button"; del.className = "outbtn"; del.textContent = "刪除";   // 原本是 ✕，使用者 2026-12-13 指定改成「刪除」
-      del.addEventListener("click", function(){            // 點一下變成紅字「確定刪除」，再點一次才真的刪
+      /* 刪除好友：往左滑出紅色「刪除」再按（使用者 2026-12-13 指定，不再常駐顯示按鈕）。
+         電腦上滑鼠往左拖一樣可以；另外滑鼠移到這一列才浮出「刪除」鈕（frhov），點一下變「確定刪除」再點才刪。 */
+      var rm = function(){ frApi({op:"remove", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); }); };
+      var del = document.createElement("button"); del.type = "button"; del.className = "outbtn frhov"; del.textContent = "刪除";
+      del.addEventListener("click", function(){
         if(!del.classList.contains("sure")){ del.classList.add("sure"); del.textContent = "確定刪除"; return; }
-        frApi({op:"remove", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); });
+        rm();
       });
       r.appendChild(del);
+      frSwipe(r, null, rm);
       list.appendChild(r);
     });
     if(!fr.data.friends.length && !fr.data.invites.length && !fr.data.requests.length){   // 一個朋友都沒有（使用者 2026-12-13 指定要寫出來）
