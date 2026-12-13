@@ -119,7 +119,10 @@ async function adminUsers(request, env) {
        json_extract(data, '$.profile.email') AS email,
        json_extract(data, '$.profile.name') AS name,
        json_extract(data, '$.nick.v') AS nick,
-       (SELECT COUNT(*) FROM json_each(data, '$.fsrs')) AS words,
+       -- 單字數：跟網頁計數器的「單字數」同一個來源（stats 的 ws＝上次「重新統計」之後答過的不重複單字），
+       -- 英→中、中→英、聽音、混合四個模式合起來、重複的字只算一次；歷屆考題不算（2026-12-13 使用者要跟網頁上的數字一致）
+       (SELECT COUNT(DISTINCT w.value) FROM json_each(data, '$.stats') m, json_each(m.value, '$.ws') w
+          WHERE m.key IN ('card', 'zh', 'listen', 'mix')) AS words,
        (SELECT COALESCE(SUM(value), 0) FROM json_each(data, '$.pts')) AS pts
      FROM progress WHERE id LIKE 'u:%' ORDER BY updated_at DESC`).all()).results || [];
   // 每個帳號現在有幾台裝置是登入的（沒過期的登入狀態）
