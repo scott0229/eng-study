@@ -4357,6 +4357,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.choices.classList.toggle("stamped", stampNow);
     if(el.choices.hidden) return;
     state.choices.forEach(function(c){
+      if(playOn && !(state.revealed && c.w === state.current.w)) return;   // 播放：只放正確的那一格，亮答案時才出現（使用者 2026-12-13 指定）
       var b = document.createElement("button");
       b.className = "choice" + (!state.revealed && state.choices.indexOf(c) === kbIdx ? " kb" : ""); b.type = "button";
       // 作答後只標 ✓（正確答案）和 ✗（選錯的），版面不變
