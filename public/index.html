@@ -380,7 +380,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvest{margin-top:6px;padding-top:10px;border-top:1px solid var(--rule);max-width:21em;line-height:1.6;color:var(--ink)}   /* 多益詞彙估算：跟上面各列隔一條線 */
 .lvest b{font-weight:600;color:var(--matcha);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lvbtns{display:flex;justify-content:center;gap:12px;margin-top:8px}
-/* 帳號對話框下面現在有三顆（顯示彩蛋／鍵盤設定／分享 APP）：平分寬度、字不折行，窄手機上間距跟左右留白縮一點 */
+/* 帳號對話框下面現在有三顆（全部彩蛋／鍵盤設定／分享 APP）：平分寬度、字不折行，窄手機上間距跟左右留白縮一點 */
 #acctdlg .lvbtns{gap:8px}
 #acctdlg .lvbtns .lvreset{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:.4em;padding-right:.4em}
 .lvreset{
@@ -1137,8 +1137,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
         </button>
       </div>
       <div class="lvbtns">
-        <!-- 「顯示所有特效」改叫「顯示彩蛋」（使用者 2026-12-13 指定，跟日文那邊一樣） -->
-        <button class="lvreset" id="fx-all" type="button">顯示彩蛋</button>
+        <!-- 「顯示所有特效」改叫「全部彩蛋」（使用者 2026-12-13 指定，跟日文那邊一樣） -->
+        <button class="lvreset" id="fx-all" type="button">全部彩蛋</button>
         <!-- 「確定」換成「鍵盤設定」（使用者 2026-12-12 指定）：關對話框用右上角的 ✕ 或點外面 -->
         <button class="lvreset" id="kb-open" type="button" aria-haspopup="dialog">鍵盤設定</button>
         <!-- 「分享 APP」（使用者 2026-12-13 指定，跟日文那邊一樣）：開 LINE 的分享頁，選朋友／群組把網站連結傳出去 -->
