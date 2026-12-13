@@ -5806,7 +5806,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       list.appendChild(em0);
     }
     fr.data.invites.forEach(function(f){                  // 我邀請了、對方還沒接受的：綠字「邀請中」和「收回」
-      var r = frPersonRow({name:f.email}), bt = document.createElement("span"); bt.className = "frbtns";   // 只寫 email（使用者 2026-12-13 指定）
+      var r = frPersonRow({name:f.name}), bt = document.createElement("span"); bt.className = "frbtns";   // 只寫暱稱：可以用暱稱邀請，不能讓人看到對方的 email（使用者 2026-12-13 同意）
       var w = document.createElement("span"); w.className = "frwait"; w.textContent = "邀請中";
       var back = document.createElement("button"); back.type = "button"; back.className = "outbtn"; back.textContent = "收回";   // 對方還沒回答前可以收回（使用者 2026-12-13 指定）
       back.addEventListener("click", function(){ frApi({op:"cancel", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
