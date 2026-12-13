@@ -283,7 +283,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frtag{font-size:.8rem;color:var(--ai);background:var(--ai-wash);border-radius:6px;padding:.12em .45em;white-space:nowrap}
 .frok{color:var(--matcha-strong);font-weight:700}
 .frbad{color:var(--shu-strong);font-weight:700}
-.frwait{color:var(--ink-faint);font-size:.84rem}
+.frwait{color:var(--matcha);font-size:.84rem}
 .frdel{appearance:none;border:0;background:none;cursor:pointer;color:var(--ink-icon);padding:2px 4px;font:inherit;font-size:.8rem;display:grid;place-items:center}
 .frdel.sure{color:var(--shu);font-weight:600}
 .fradd{display:flex;gap:8px;margin-top:10px}
@@ -5802,7 +5802,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var em0 = document.createElement("div"); em0.className = "setrow static frrow frnone"; em0.textContent = "目前沒有好友";
       list.appendChild(em0);
     }
-    fr.data.invites.forEach(function(f){                  // 我邀請了、對方還沒接受的：灰字「邀請中」和「收回」
+    fr.data.invites.forEach(function(f){                  // 我邀請了、對方還沒接受的：綠字「邀請中」和「收回」
       var r = frPersonRow({name:f.email}), bt = document.createElement("span"); bt.className = "frbtns";   // 只寫 email（使用者 2026-12-13 指定）
       var w = document.createElement("span"); w.className = "frwait"; w.textContent = "邀請中";
       var back = document.createElement("button"); back.type = "button"; back.className = "outbtn"; back.textContent = "收回";   // 對方還沒回答前可以收回（使用者 2026-12-13 指定）
@@ -5886,7 +5886,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       inp.value = ""; frSet(d);
       if(d.added) frMsg("已加入 " + d.added.name, true);
       else if(d.already) frMsg(d.already.name + " 已經是朋友了", true);
-      else frMsg("已送出邀請，等 " + (d.invited && d.invited.name || "對方") + " 接受", true);
+      else frMsg("");   // 邀請送出：列表已顯示「邀請中」，不另外寫字（使用者 2026-12-13 指定）
     }).catch(function(e){ frMsg(e === "no_such_user" ? "找不到這個帳號，請對方先登入一次" : e === "self" ? "這是你自己的帳號" : "沒有成功，請再試一次"); });
   }
   $("fr-add").addEventListener("click", frAdd);
