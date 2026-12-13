@@ -5749,9 +5749,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
     return it.w;
   }
   function frRender(){
-    var on = !!account.user, n = on ? frPending().length + (fr.data ? fr.data.requests.length : 0) : 0;
+    var on = !!account.user, n = on ? frPending().length + frNotify().length : 0;
     $("fr-open").hidden = !on;
-    var reqs = on && fr.data ? fr.data.requests.length : 0;
+    var reqs = on ? frNotify().length : 0;
     $("fr-inv").hidden = $("fr-inv-sep").hidden = !reqs;
     $("fr-inv").textContent = "好友通知 " + reqs;   // 後面接幾個邀請（使用者 2026-12-13 指定）
     $("fr-cnt").hidden = !n; $("fr-cnt").textContent = n;
@@ -5761,8 +5761,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     // 朋友邀請：接受／拒絕
     frReqRows($("fr-req"));
     $("fr-req-sec").hidden = !fr.data.requests.length;
-    frReqRows($("frinv-list"));
-    if(!fr.data.requests.length) dlgShow($("frinv"), false);   // 都回覆完了：邀請通知的視窗自己關掉
+    frReqRows($("frinv-list"), true);
+    if(!frNotify().length) dlgShow($("frinv"), false);   // 都回覆完了：邀請通知的視窗自己關掉
     // 收到的題目
     var inbox = frPending(), box = $("fr-inbox");
     $("fr-inbox-sec").hidden = !inbox.length;
@@ -5807,14 +5807,24 @@ catch(e){ document.documentElement.classList.add("locked"); }
       r.appendChild(l); r.appendChild(v); sent.appendChild(r);
     });
   }
-  function frReqRows(box){                        // 別人邀請我：名字、email，右邊「接受」「拒絕」
+  /* 別人邀請我：名字、email，右邊「接受｜再想想」接成一整條（使用者 2026-12-13 指定）。
+     再想想＝先不回覆：從「好友通知」拿掉（記在這台裝置 eng-frlater），邀請還留著，對方那邊照舊是「邀請中」；
+     之後在朋友圈的「別人邀請我」還能接受（那裡是「接受｜拒絕」）。 */
+  var frLater = {};
+  try{ frLater = JSON.parse(localStorage.getItem("eng-frlater") || "{}") || {}; }catch(e){}
+  function frNotify(){ return fr.data ? fr.data.requests.filter(function(f){ return !frLater[f.id]; }) : []; }
+  function frReqRows(box, notify){
     box.innerHTML = "";
-    fr.data.requests.forEach(function(f){
-      var r = frPersonRow(f), bt = document.createElement("span"); bt.className = "frbtns frseg";   // 接受｜拒絕接成一整條（使用者 2026-12-13 指定）
+    (notify ? frNotify() : fr.data.requests).forEach(function(f){
+      var r = frPersonRow(f), bt = document.createElement("span"); bt.className = "frbtns frseg";
       var ok = document.createElement("button"); ok.type = "button"; ok.className = "outbtn in"; ok.textContent = "接受";
       ok.addEventListener("click", function(){ frApi({op:"accept", id:f.id}).then(function(d){ frSet(d); frMsg("已加入 " + f.name, true); }).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
-      var no = document.createElement("button"); no.type = "button"; no.className = "outbtn"; no.textContent = "拒絕";   // 接受、拒絕兩顆並排（使用者 2026-12-13 指定）
-      no.addEventListener("click", function(){ frApi({op:"decline", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
+      var no = document.createElement("button"); no.type = "button"; no.className = "outbtn"; no.textContent = notify ? "再想想" : "拒絕";
+      no.addEventListener("click", notify ? function(){
+        frLater[f.id] = 1;
+        try{ localStorage.setItem("eng-frlater", JSON.stringify(frLater)); }catch(e){}
+        frRender();
+      } : function(){ frApi({op:"decline", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
       bt.appendChild(ok); bt.appendChild(no);
       r.appendChild(bt); box.appendChild(r);
     });
