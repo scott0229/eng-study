@@ -5763,7 +5763,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     return fr.data ? fr.data.inbox.filter(function(x){ return !fr.done[x.id]; }) : [];
   }
   function frHint(it){
-    if(it.q || it.m === "listen") return "";
+    if(it.q) return frItemLabel(it);
+    if(it.m === "listen") return "";
     if(it.m === "card") return it.w;
     var e = BY_WORD[it.w]; if(!e) return "";
     var z = quizZh(e.zh).replace(/\b[a-z]+\.\s*/gi, "").split(/[；;，,\s]/).filter(Boolean)[0] || "";
@@ -5796,10 +5797,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var b = document.createElement("button"); b.type = "button"; b.className = "setrow frrow";
       var nm = document.createElement("span"); nm.className = "frname"; nm.textContent = x.name;
       var tg = document.createElement("span"); tg.className = "setval";
-      var t = document.createElement("span"); t.className = "frtag"; t.textContent = x.item.q ? "考題" : FR_MODE[x.item.m];
       var hint = frHint(x.item);                          // 英→中寫單字、中→英寫中文（最多五個字），聽音不寫（使用者 2026-12-13 指定）
       if(hint){ var h = document.createElement("span"); h.className = "frhint"; h.textContent = hint; tg.appendChild(h); }
-      tg.appendChild(t); tg.insertAdjacentHTML("beforeend", CHEV_SVG);
+      tg.insertAdjacentHTML("beforeend", CHEV_SVG);   // 題型標籤（英→中／中→英／聽音）使用者 2026-12-13 說不用顯示
       b.appendChild(nm); b.appendChild(tg);
       b.addEventListener("click", function(){ frqOpen(x); });
       box.appendChild(b);
