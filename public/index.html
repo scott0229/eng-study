@@ -290,6 +290,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .frrow .frmail{color:var(--ink-faint);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frbtns{display:flex;align-items:center;gap:6px;flex:none}
 .frbtns .outbtn{margin:0}
+.frbtns.frseg{gap:0}
+.frseg .outbtn{border-radius:0}
+.frseg .outbtn:first-child{border-radius:6px 0 0 6px;position:relative;z-index:1}
+.frseg .outbtn:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
 #frinv-list .frbtns .outbtn,#fr-req .frbtns .outbtn{padding:.38em .9em;font-size:.9rem}
 .fradd input:focus{border-color:var(--ai)}
 .frmsg{font-size:.82rem;color:var(--shu);margin-top:4px}
@@ -5806,7 +5810,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function frReqRows(box){                        // 別人邀請我：名字、email，右邊「接受」「拒絕」
     box.innerHTML = "";
     fr.data.requests.forEach(function(f){
-      var r = frPersonRow(f), bt = document.createElement("span"); bt.className = "frbtns";
+      var r = frPersonRow(f), bt = document.createElement("span"); bt.className = "frbtns frseg";   // 接受｜拒絕接成一整條（使用者 2026-12-13 指定）
       var ok = document.createElement("button"); ok.type = "button"; ok.className = "outbtn in"; ok.textContent = "接受";
       ok.addEventListener("click", function(){ frApi({op:"accept", id:f.id}).then(function(d){ frSet(d); frMsg("已加入 " + f.name, true); }).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
       var no = document.createElement("button"); no.type = "button"; no.className = "outbtn"; no.textContent = "拒絕";   // 接受、拒絕兩顆並排（使用者 2026-12-13 指定）
