@@ -5,7 +5,7 @@
 // GET  /api/auth/start     → 轉到 Google 的登入畫面
 // POST /api/auth/callback  → Google 登入完把 id_token 送回這裡（form_post），建立登入狀態後轉回首頁
 // POST /api/auth/logout    → 登出這台裝置
-// GET  /api/friends       → 要先登入。朋友圈：{friends, requests: 別人的邀請, invites: 我送出的邀請, inbox: 還沒答的題目, sent: 最近送出的題目和結果}
+// GET  /api/friends       → 要先登入。朋友圈：{friends, requests: 別人的邀請, invites: 我送出的邀請, inbox: 還沒答的題目, sent: 送出的題目和結果（每個朋友最新 3 題）}
 // POST /api/friends       → 要先登入。{"op":"add","email"}｜{"op":"accept"/"decline"/"cancel","id"}｜{"op":"remove","id"}｜{"op":"send","to":[id…],"item":{…}}｜{"op":"answer","id","pick","ok"}
 // GET  /api/admin/users     → 只有管理者（ADMIN_EMAIL_HASHES）：所有帳號的名單和人數，給 /admin.html 用
 // POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "sk":{…}, "sl":{…}, "nick":{…}, "sel":{…}, "lr":時間, "lrNew":1, "pull":true}
@@ -336,8 +336,11 @@ async function friendsView(env, self) {
     env.DB.prepare("SELECT p.uid AS id, p.name, p.email FROM friend_requests r JOIN people p ON p.uid = r.b WHERE r.a = ?1 ORDER BY r.created_at").bind(self.uid),
     env.DB.prepare(`SELECT a.id, a.from_uid, p.name, a.item, a.created_at FROM asks a LEFT JOIN people p ON p.uid = a.from_uid
                     WHERE a.to_uid = ?1 AND a.answered_at IS NULL ORDER BY a.created_at, a.id LIMIT ?2`).bind(self.uid, PENDING_MAX),
-    env.DB.prepare(`SELECT a.id, a.to_uid, p.name, a.item, a.created_at, a.answered_at, a.ok, a.pick FROM asks a LEFT JOIN people p ON p.uid = a.to_uid
-                    WHERE a.from_uid = ?1 ORDER BY a.created_at DESC, a.id DESC LIMIT 30`).bind(self.uid),
+    // 送出的題目：每個朋友只留最新 ASK_KEEP 題（答過的也算），新的取代舊的（使用者 2026-12-13）
+    env.DB.prepare(`SELECT a.id, a.to_uid, p.name, a.item, a.created_at, a.answered_at, a.ok, a.pick FROM
+                      (SELECT *, ROW_NUMBER() OVER (PARTITION BY to_uid ORDER BY id DESC) AS rn FROM asks WHERE from_uid = ?1) a
+                    LEFT JOIN people p ON p.uid = a.to_uid
+                    WHERE a.rn <= ?2 ORDER BY a.created_at DESC, a.id DESC LIMIT 60`).bind(self.uid, ASK_KEEP),
   ]);
   return {
     email: self.email, name: self.name,
