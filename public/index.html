@@ -852,9 +852,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
       <span class="usep" aria-hidden="true"></span>
       <!-- 分數：連續答對到放特效的那一刻，把這幾題的分數一次加上去；單字越難、連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
-      <button class="score" id="score" type="button" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 2,000 分依序多一個圖示：拉炮、煙火、星星、獎牌、獎盃、皇冠，最多六個。點一下可以把分數歸零（會先問）">
-        <!-- 分數旁邊的圖示（使用者 2026-12-08 指定）：每 2,000 分依序多一個，最多六個——拉炮（0–1,999）、煙火（2,000 起）、
-             星星（4,000 起）、獎牌（6,000 起）、獎盃（8,000 起）、皇冠（10,000 以上）。六個都在這裡，renderTop 照分數顯示前幾個 -->
+      <button class="score" id="score" type="button" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 10,000 分依序多一個圖示：拉炮、煙火、星星、獎牌、獎盃、皇冠，最多六個。點一下可以把分數歸零（會先問）">
+        <!-- 分數旁邊的圖示（使用者 2026-12-08 指定；2026-12-13 從每 2,000 分改成每 10,000 分）：每 10,000 分依序多一個，最多六個——拉炮（0–9,999）、煙火（10,000 起）、
+             星星（20,000 起）、獎牌（30,000 起）、獎盃（40,000 起）、皇冠（50,000 以上）。六個都在這裡，renderTop 照分數顯示前幾個 -->
         <span class="score-icons" id="score-icons"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
           <path d="M2.6 21.4L8.4 8.6l7 7z" fill="#84A7DE"/>
           <path d="M5 16.2l3.6 3.4M6.8 12.2l5.8 5.6" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
@@ -1377,7 +1377,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var used = {};
     return KEY_ACTS.every(function(a){ var v = k[a]; if(KEY_OPTS.indexOf(v) === -1 || used[v]) return false; used[v] = 1; return true; });
   }
-  var SCORE_PER_ICON = 2000, SCORE_ICONS_MAX = 6;   // 分數旁邊的圖示：每 2,000 分依序多一個（拉炮、煙火、星星、獎牌、獎盃、皇冠），最多六個
+  var SCORE_PER_ICON = 10000, SCORE_ICONS_MAX = 6;   // 分數旁邊的圖示：每 10,000 分（2026-12-13 使用者從 2,000 改成 10,000）依序多一個（拉炮、煙火、星星、獎牌、獎盃、皇冠），最多六個
   var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"考題"};   // 閱讀測驗 → 考題（2026-12-07）→ 考題（2026-12-08，使用者指定）
 
   var state = {
@@ -4261,7 +4261,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.hardQuick.textContent = state.hard ? "困難模式" : "簡單模式";
     var pts = state.ptsMine + state.ptsOther;
     el.scoreN.textContent = fmt(pts);
-    // 分數旁邊的圖示：每 2,000 分依序多一個，最多六個（0–1,999 只有拉炮，10,000 以上六個全部）。六個都寫在 HTML 裡，這裡只決定顯示前幾個
+    // 分數旁邊的圖示：每 10,000 分依序多一個，最多六個（0–9,999 只有拉炮，50,000 以上六個全部）。六個都寫在 HTML 裡，這裡只決定顯示前幾個
     var want = Math.min(SCORE_ICONS_MAX, 1 + Math.floor(pts / SCORE_PER_ICON));
     Array.prototype.forEach.call(el.scoreIcons.children, function(svg, i){ svg.style.display = i < want ? "" : "none"; });
     Array.prototype.forEach.call(el.autoOpts.querySelectorAll("button"), function(b){
