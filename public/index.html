@@ -301,6 +301,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frseg .outbtn:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
 #frinv-list .frbtns .outbtn,#fr-req .frbtns .outbtn{padding:.38em .9em;font-size:.9rem}
 .fradd input:focus{border-color:var(--ai)}
+.frnone{color:var(--ink-faint)}
 .frmsg{font-size:.82rem;color:var(--shu);margin-top:4px}
 .frmsg.good{color:var(--matcha)}
 .frme{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.86rem}
@@ -5794,6 +5795,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
       r.appendChild(del);
       list.appendChild(r);
     });
+    if(!fr.data.friends.length && !fr.data.invites.length){   // 一個朋友都沒有（使用者 2026-12-13 指定要寫出來）
+      var em0 = document.createElement("div"); em0.className = "setrow static frrow frnone"; em0.textContent = "目前沒有好友";
+      list.appendChild(em0);
+    }
     fr.data.invites.forEach(function(f){                  // 我邀請了、對方還沒接受的：灰字「邀請中」和「收回」
       var r = frPersonRow({name:f.email}), bt = document.createElement("span"); bt.className = "frbtns";   // 只寫 email（使用者 2026-12-13 指定）
       var w = document.createElement("span"); w.className = "frwait"; w.textContent = "邀請中";
