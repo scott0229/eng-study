@@ -421,7 +421,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .usep{flex:none;width:1px;height:1.05em;background:var(--rule-strong)}
 .usep[hidden],.utext[hidden]{display:none}
 .utext.frinv{white-space:nowrap}   /* 「通知」用一般顏色，數字放橘色 pill（使用者 2026-12-13 指定；原本整個是橘紅粗體） */
-.utext.frinv .frcnt{margin:0 0 0 4px}
+.utext.frinv .frcnt{margin:0 0 0 4px;font-size:.68rem;min-width:1.3em;line-height:1.3em;padding:0 .35em;vertical-align:1px}   /* 上方這顆縮小一點（使用者 2026-12-13 覺得太大） */
 .umode{flex:none;white-space:nowrap}
 /* 分數（使用者 2026-12-08 指定；一開始是彩蛋數量）：接在模式後面，彩色的拉炮圖示＋數字。點一下問要不要歸零（是按鈕，樣子不變） */
 .score{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:.9rem;color:var(--ink);font-variant-numeric:tabular-nums;
