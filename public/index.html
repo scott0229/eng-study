@@ -6002,7 +6002,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* 朋友出的題：自己畫一張小字卡＋四個選項，不動主畫面的字卡 */
   function frqOpen(x){
     fr.q = x; fr.qPick = null; $("frq-pts").hidden = true;
-    dlgShow($("frdlg"), false); dlgShow(el.acctDlg, false);   // 不要疊在朋友圈上面，答完直接回到字卡
+    dlgShow($("frdlg"), false); dlgShow($("frinv"), false); dlgShow(el.acctDlg, false);   // 不要疊在朋友圈上面，答完直接回到字卡
     $("frq-h").textContent = x.name + " 出的題";
     frqRender();
     dlgShow($("frq"), true);

@@ -310,6 +310,9 @@ async function friendsApi(request, env, url) {
       // 同一個人發給同一個朋友、還沒答的最多 ASK_KEEP 題：新的蓋掉最舊的（使用者 2026-12-13 指定）
       stmts.push(env.DB.prepare(`DELETE FROM asks WHERE from_uid = ?1 AND to_uid = ?2 AND answered_at IS NULL AND id NOT IN
         (SELECT id FROM asks WHERE from_uid = ?1 AND to_uid = ?2 AND answered_at IS NULL ORDER BY id DESC LIMIT ?3)`).bind(self.uid, id, ASK_KEEP));
+      // 答過的舊題：畫面只列每個朋友最新 ASK_KEEP 題，更舊的沒有人看得到了，順手清掉
+      stmts.push(env.DB.prepare(`DELETE FROM asks WHERE from_uid = ?1 AND to_uid = ?2 AND answered_at IS NOT NULL AND id NOT IN
+        (SELECT id FROM asks WHERE from_uid = ?1 AND to_uid = ?2 ORDER BY id DESC LIMIT ?3)`).bind(self.uid, id, ASK_KEEP));
     }
     if (stmts.length) await env.DB.batch(stmts);
     return json({ ...(await friendsView(env, self)), sentTo });
