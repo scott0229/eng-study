@@ -1984,7 +1984,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if((!state.sound && !force) || !word) return;
     if(document.documentElement.classList.contains("locked")) return;   // 還沒登入：登入畫面後面不唸
     var entry = BY_WORD[word];
-    var zhm = ex === "zh";                         // 唸中文意思（複習的播放）：播 audio/z/ 錄好的音檔，載不到退回內建的中文語音
+    var zhm = ex === "zh";                         // 唸中文意思（複習的播放、中→英的題目）：播 audio/z/ 錄好的音檔，載不到退回內建的中文語音
     var text = zhm ? "" : ex ? (entry && entry.ex) : word;
     if(text) text = text.replace(/\bsb\./g, "somebody").replace(/\bsth\./g, "something");   // 片語裡的 sb.／sth.：內建語音唸成完整的字
     var path = "/audio/" + (zhm ? "z/" : ex ? "s/" : "w/") + audioName(word);
@@ -2250,6 +2250,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   // 英→中：用 < > 切到前面的題目時也唸那個字（看「發音」開關）
   function sayShown(){
     if(qMode() === "card" && state.current && !state.current.cloze) speak(state.current.w);
+    else if(qMode() === "zh" && state.current && !state.current.cloze && !state.revealed) speak(state.current.w, false, "zh");
   }
   function goNext(){
     var cps = state.current && state.current.ps;
@@ -2328,6 +2329,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(state.current && qMode() === "listen" && touched) speak(state.current.w, true);
     // 英→中：切到新字就唸（看「發音」開關）。剛打開網站還沒點過畫面時瀏覽器不准出聲，所以第一張不唸
     else if(state.current && qMode() === "card" && touched && state.sound) speak(state.current.w);
+    // 中→英：題目的中文唸出來（使用者 2026-12-13 指定；看「發音」開關），播 audio/z/ 錄好的音檔
+    else if(state.current && qMode() === "zh" && touched && state.sound){
+      speak(state.current.w, false, "zh");
+      if(actx) loadBuffer("/audio/w/" + audioName(state.current.w), actx).catch(function(){});   // 英文的也先載好，作答時馬上出聲
+    }
     // 中→英：先把這張的發音載好，作答時馬上出聲（音訊還沒啟動時跳過，等第一次點擊）
     else if(state.current && !state.current.cloze && actx && state.sound) loadBuffer("/audio/w/" + audioName(state.current.w), actx).catch(function(){});
     // 下一張的發音先載好，換過去時馬上出聲，不用等下載
@@ -5089,8 +5095,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
      選擇題認字會高估，所以往下修：顯示「加總 − 75 ～ 加總 − 25」這 50 分，取到 5 分。只看單字，不含聽力、文法、閱讀速度。 */
   var EST_BANDS = [["x120", 545], ["x550", 235], ["x785", 160], ["x945", 50]], EST_MIN = 50;
   // 回傳 {lo, hi}；題數不夠回傳 {need:還差幾題}；不是多益、不是單字模式回傳 null
-  function lvEstimate(lv){
-    if(state.mode === "cloze" || EXAM_GROUP[state.exam] !== "toeic") return null;
+  function lvEstimate(lv, any){
+    if((state.mode === "cloze" && !any) || EXAM_GROUP[state.exam] !== "toeic") return null;
     var total = 0, known = EST_BANDS.map(function(b){
       var r = 0, w = 0;
       var sl = 0;
@@ -5122,10 +5128,21 @@ catch(e){ document.documentElement.classList.add("locked"); }
      不跟帳號同步：每台裝置要各自允許通知。只在打開網站、作答時更新；沒估算（題數不夠、不是多益）就清掉。 */
   var BADGE_KEY = "eng-badge", badgeOn = false;
   try{ badgeOn = localStorage.getItem(BADGE_KEY) === "1"; }catch(e){}
+  /* 圖示上的數字：目前這個模式估得出來就用它；估不出來（題數還不夠、或在考題）就用答最多題、估得出來的那個模式，
+     不要一換模式數字就不見（使用者 2026-12-13 回報切到複習後不見） */
+  function badgeEst(){
+    var ms = ["card", "zh", "listen", "mix"].sort(function(a, b){
+      if(a === state.mode) return -1; if(b === state.mode) return 1;
+      var x = statOf(state.modeStats, a), y = statOf(state.modeStats, b);
+      return (y.r + y.w) - (x.r + x.w);
+    });
+    for(var i = 0; i < ms.length; i++){ var e = lvEstimate(statOf(state.modeStats, ms[i]).lv, true); if(e && e.hi) return e; }
+    return null;
+  }
   function badgeUpdate(){
     if(!navigator.setAppBadge) return;
     try{
-      var e = badgeOn ? lvEstimate(modeStat().lv) : null;
+      var e = badgeOn ? badgeEst() : null;
       var p = e && e.hi ? navigator.setAppBadge(Math.round((e.lo + e.hi) / 2)) : (navigator.clearAppBadge ? navigator.clearAppBadge() : navigator.setAppBadge(0));
       if(p && p.catch) p.catch(function(){});
     }catch(err){}
@@ -5574,6 +5591,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         state.qm = drawMix(); kbIdx = -1; render();
         if(qMode() === "listen" && touched) speak(state.current.w, true);
         else if(qMode() === "card" && touched && state.sound) speak(state.current.w);
+        else if(qMode() === "zh" && touched && state.sound) speak(state.current.w, false, "zh");
       }
     });
   });
