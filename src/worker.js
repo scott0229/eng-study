@@ -5,7 +5,7 @@
 // GET  /api/auth/start     → 轉到 Google 的登入畫面
 // POST /api/auth/callback  → Google 登入完把 id_token 送回這裡（form_post），建立登入狀態後轉回首頁
 // POST /api/auth/logout    → 登出這台裝置
-// GET  /api/friends       → 要先登入。朋友圈：{friends, requests: 別人的邀請, invites: 我送出的邀請, inbox: 還沒答的題目, sent: 最近送出的題目和結果}
+// GET  /api/friends       → 要先登入。朋友圈：{friends, requests: 別人的邀請, invites: 我送出的邀請, inbox: 還沒答的題目, sent: 送出的題目和結果（每個朋友最新 3 題）}
 // POST /api/friends       → 要先登入。{"op":"add","email"}｜{"op":"accept"/"decline"/"cancel","id"}｜{"op":"remove","id"}｜{"op":"send","to":[id…],"item":{…}}｜{"op":"answer","id","pick","ok"}
 // GET  /api/admin/users     → 只有管理者（ADMIN_EMAIL_HASHES）：所有帳號的名單和人數，給 /admin.html 用
 // POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "sk":{…}, "sl":{…}, "nick":{…}, "sel":{…}, "lr":時間, "lrNew":1, "pull":true}
@@ -159,7 +159,7 @@ async function adminUsers(request, env) {
    兩個人互相邀請＝直接變成朋友。
    題目：單字 {w: 單字, m: card／zh／listen（英→中／中→英／聽音）, x: 第幾句例句, ch: 四個選項（照送出時的順序）}，
          考題 {q: 題號}（只有句子填空，段落填空和閱讀理解要整篇文章，不發）。 */
-const FRIEND_MAX = 200, PENDING_MAX = 100, SEND_MAX = 50, REQ_MAX = 50;
+const FRIEND_MAX = 200, PENDING_MAX = 100, ASK_KEEP = 3, FRIEND_PTS = 100, SEND_MAX = 50, REQ_MAX = 50;
 const FRIEND_SQL = [
   "CREATE TABLE IF NOT EXISTS people (uid TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT NOT NULL, updated_at INTEGER NOT NULL)",
   "CREATE INDEX IF NOT EXISTS people_email ON people (email)",
@@ -301,13 +301,18 @@ async function friendsApi(request, env, url) {
     const ok = to.filter((id) => mine.has(id));
     if (!ok.length) return json({ error: "no_friend" }, 400);
     const it = JSON.stringify(item), stmts = [];
+    let sentTo = 0;
     for (const id of ok) {
       const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM asks WHERE to_uid = ?1 AND answered_at IS NULL").bind(id).first();
       if (n && n.n >= PENDING_MAX) continue;                // 對方累積太多還沒答的：這次不送給他
       stmts.push(env.DB.prepare("INSERT INTO asks (from_uid, to_uid, item, created_at) VALUES (?1, ?2, ?3, ?4)").bind(self.uid, id, it, now));
+      sentTo++;
+      // 同一個人發給同一個朋友、還沒答的最多 ASK_KEEP 題：新的蓋掉最舊的（使用者 2026-12-13 指定）
+      stmts.push(env.DB.prepare(`DELETE FROM asks WHERE from_uid = ?1 AND to_uid = ?2 AND answered_at IS NULL AND id NOT IN
+        (SELECT id FROM asks WHERE from_uid = ?1 AND to_uid = ?2 AND answered_at IS NULL ORDER BY id DESC LIMIT ?3)`).bind(self.uid, id, ASK_KEEP));
     }
     if (stmts.length) await env.DB.batch(stmts);
-    return json({ ...(await friendsView(env, self)), sentTo: stmts.length });
+    return json({ ...(await friendsView(env, self)), sentTo });
   }
   if (body.op === "answer") {
     const id = Number(body.id);
@@ -319,7 +324,8 @@ async function friendsApi(request, env, url) {
     const right = item.w ? pick === item.w : !!body.ok;     // 單字自己對答案；考題的答案伺服器沒有，照網頁說的
     await env.DB.prepare("UPDATE asks SET answered_at = ?3, ok = ?4, pick = ?5 WHERE id = ?1 AND to_uid = ?2 AND answered_at IS NULL")
       .bind(id, self.uid, now, right ? 1 : 0, pick).run();
-    return json(await friendsView(env, self));
+    // scored：這次才答、而且答對 → 網頁加 FRIEND_PTS 分（使用者 2026-12-13 指定一題 100 分）。另一台裝置答過的上面就回了，不會重複加
+    return json({ ...(await friendsView(env, self)), scored: right ? FRIEND_PTS : 0 });
   }
   return json({ error: "bad_op" }, 400);
 }
@@ -330,8 +336,11 @@ async function friendsView(env, self) {
     env.DB.prepare("SELECT p.uid AS id, p.name, p.email FROM friend_requests r JOIN people p ON p.uid = r.b WHERE r.a = ?1 ORDER BY r.created_at").bind(self.uid),
     env.DB.prepare(`SELECT a.id, a.from_uid, p.name, a.item, a.created_at FROM asks a LEFT JOIN people p ON p.uid = a.from_uid
                     WHERE a.to_uid = ?1 AND a.answered_at IS NULL ORDER BY a.created_at, a.id LIMIT ?2`).bind(self.uid, PENDING_MAX),
-    env.DB.prepare(`SELECT a.id, a.to_uid, p.name, a.item, a.created_at, a.answered_at, a.ok, a.pick FROM asks a LEFT JOIN people p ON p.uid = a.to_uid
-                    WHERE a.from_uid = ?1 ORDER BY a.created_at DESC, a.id DESC LIMIT 30`).bind(self.uid),
+    // 送出的題目：每個朋友只留最新 ASK_KEEP 題（答過的也算），新的取代舊的（使用者 2026-12-13）
+    env.DB.prepare(`SELECT a.id, a.to_uid, p.name, a.item, a.created_at, a.answered_at, a.ok, a.pick FROM
+                      (SELECT *, ROW_NUMBER() OVER (PARTITION BY to_uid ORDER BY id DESC) AS rn FROM asks WHERE from_uid = ?1) a
+                    LEFT JOIN people p ON p.uid = a.to_uid
+                    WHERE a.rn <= ?2 ORDER BY a.created_at DESC, a.id DESC LIMIT 60`).bind(self.uid, ASK_KEEP),
   ]);
   return {
     email: self.email, name: self.name,

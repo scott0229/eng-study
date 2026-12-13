@@ -267,6 +267,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .frcnt,#acct.frdot .uname::after{background:var(--shu);color:#fff;border-radius:999px}
 .frcnt{display:inline-block;min-width:1.35em;padding:0 .4em;font-size:.78rem;font-weight:600;line-height:1.35em;text-align:center;font-variant-numeric:tabular-nums;margin-right:2px}
 .frcnt[hidden]{display:none}
+.frqpts{margin-top:10px;text-align:center;color:var(--matcha);font-weight:600;font-variant-numeric:tabular-nums}
+.frqpts[hidden]{display:none}
+.frhint{color:var(--ink-soft);margin-right:.6em;white-space:nowrap}
 #acct.frdot .uname{overflow:visible;position:relative;padding-right:10px}
 #acct.frdot .uname::after{content:"";position:absolute;top:1px;right:0;width:7px;height:7px}
 .frdlg{width:360px}
@@ -275,18 +278,24 @@ header{display:flex;flex-direction:column;gap:14px}
 #frdlg .frsec:first-of-type{margin-top:0}
 .frsec:not([hidden]) ~ .frsec{margin-top:10px}   /* 只有上面真的有區塊才隔開：標題和第一列不要空太多（使用者 2026-12-13） */
 .frh{font-size:.8rem;color:var(--ink-faint);margin-bottom:2px}
+/* 送出的題目：預設收起來，標題寫題數，點了才展開（使用者 2026-12-13） */
+.frfold{appearance:none;background:none;border:0;padding:4px 0;font-family:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:4px}
+.frfold svg{transition:transform .15s}
+.frfold[aria-expanded="true"] svg{transform:rotate(90deg)}
+#fr-sent[hidden],#fr-inbox[hidden]{display:none}
 .frsec .setrows{margin-top:0}
 .frsec .setrows:empty{display:none}
 .frrow{color:var(--ink)}
 .frrow .frname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frrow .frsub{color:var(--ink-faint);font-size:.84rem;margin-left:.5em}
 .frtag{font-size:.8rem;color:var(--ai);background:var(--ai-wash);border-radius:6px;padding:.12em .45em;white-space:nowrap}
-.frok{color:var(--matcha-strong);font-weight:700}
-.frbad{color:var(--shu-strong);font-weight:700}
+.frok{color:var(--matcha-strong)}
+.frbad{color:var(--shu-strong)}
 .frwait{color:var(--matcha);font-size:.84rem}
 .frdel{appearance:none;border:0;background:none;cursor:pointer;color:var(--ink-icon);padding:2px 4px;font:inherit;font-size:.8rem;display:grid;place-items:center}
 .frdel.sure{color:var(--shu);font-weight:600}
 .fradd{display:flex;gap:0;margin-top:10px}
+#fr-req,#fr-inbox-sec,#fr-sent-sec{border-bottom:1px solid var(--rule)}   /* 收到的題目、別人邀請我 和下面的朋友名單之間畫分隔線（使用者 2026-12-13） */
 #fr-list{border-top:0}   /* 標題「朋友圈」和第一個朋友中間不畫線（使用者 2026-12-13 指定） */
 #fr-list:not(:empty){border-bottom:1px solid var(--rule)}   /* 朋友名單和下面的 Gmail 輸入框中間一條分隔線（使用者 2026-12-13 指定） */
 .fradd{margin-top:12px}
@@ -1106,17 +1115,17 @@ catch(e){ document.documentElement.classList.add("locked"); }
         <div class="setrow static" title="用 ↑↓ 選好選項後按這個鍵作答，答完再按一次換下一題。可以兩個都開"><span>答題</span><span class="fxopts" id="kb-ans" role="group" aria-label="答題用哪個鍵"><button type="button" data-a="enter">ENTER</button><button type="button" data-a="right">&gt;</button></span></div>
       </div>
     </dialog>
-    <!-- 朋友圈（2026-12-13）：收到的題目、朋友名單、加朋友（好友碼）、送出的題目和朋友答得怎樣 -->
+    <!-- 朋友圈（2026-12-13）：依序 別人邀請我、收到的題目（預設收起）、送出的題目（預設收起）、朋友名單、加朋友（使用者 2026-12-13 指定順序） -->
     <dialog class="lvstats rfdlg frdlg" id="frdlg" aria-label="朋友圈" tabindex="-1">
       <button class="lvx" id="frdlg-x" type="button" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="rfsec"><div class="rfh fxdlg-h">朋友圈</div></div>
       <div class="frsec" id="fr-req-sec" hidden><div class="frh">別人邀請我</div><div class="setrows" id="fr-req"></div></div>
-      <div class="frsec" id="fr-inbox-sec" hidden><div class="frh">收到的題目</div><div class="setrows" id="fr-inbox"></div></div>
+      <div class="frsec" id="fr-inbox-sec" hidden><button class="frh frfold" id="fr-inbox-h" type="button" aria-expanded="false">收到的題目 <span id="fr-inbox-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-inbox" hidden></div></div>
+      <div class="frsec" id="fr-sent-sec" hidden><button class="frh frfold" id="fr-sent-h" type="button" aria-expanded="false">送出的題目 <span id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-sent" hidden></div></div>
       <div class="frsec"><div class="setrows" id="fr-list"></div>
         <div class="fradd"><input id="fr-code" type="text" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="朋友的 Gmail 或暱稱" aria-label="朋友的 Gmail 或暱稱"><button class="outbtn in" id="fr-add" type="button">邀請</button></div>
         <div class="frmsg" id="fr-msg" hidden></div>
       </div>
-      <div class="frsec" id="fr-sent-sec" hidden><div class="frh">送出的題目</div><div class="setrows" id="fr-sent"></div></div>
     </dialog>
     <!-- 邀請通知：最上面分數左邊的「邀請通知 N」打開，只列出誰邀請我，接受或拒絕 -->
     <dialog class="lvstats rfdlg frdlg" id="frinv" aria-label="好友通知" tabindex="-1">
@@ -1125,9 +1134,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="setrows" id="frinv-list"></div>
     </dialog>
     <!-- 發給朋友：字卡左上角的紙飛機打開。勾選朋友後按「發送」 -->
-    <dialog class="lvstats rfdlg" id="frsend" aria-label="發給朋友" tabindex="-1">
+    <dialog class="lvstats rfdlg" id="frsend" aria-label="出題給朋友" tabindex="-1">
       <button class="lvx" id="frsend-x" type="button" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="rfsec"><div class="rfh fxdlg-h">發給朋友</div><div class="rfd" id="frsend-what"></div></div>
+      <div class="rfsec"><div class="rfh fxdlg-h">出題給朋友</div><div class="rfd" id="frsend-what"></div></div>
       <div class="setrows" id="frsend-list"></div>
       <div class="lvbtns"><button class="lvreset frgo" id="frsend-go" type="button">發送</button></div>
     </dialog>
@@ -1137,6 +1146,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="rfsec"><div class="rfh fxdlg-h" id="frq-h"></div></div>
       <div class="frqcard notranslate" translate="no" id="frq-card"></div>
       <div class="choices notranslate" translate="no" id="frq-ch"></div>
+      <div class="frqpts" id="frq-pts" hidden></div>
       <div class="lvbtns"><button class="lvreset frgo" id="frq-next" type="button" hidden>下一題</button></div>
     </dialog>
     <!-- 所有特效（使用者 2026-12-09 指定）：帳號對話框「確定」左邊的「顯示所有特效」打開。十一種連對特效一列一個（不分模式；fire 煙火使用者說移除），
@@ -1277,7 +1287,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
           </svg>
         </button>
         <!-- 發給朋友（朋友圈，2026-12-13）：登入後、單字卡和句子填空才有 -->
-        <button class="card-heart card-send" id="card-send" type="button" title="發給朋友" aria-label="發給朋友" hidden>
+        <button class="card-heart card-send" id="card-send" type="button" title="出題給朋友" aria-label="出題給朋友" hidden>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/></svg>
         </button>
         <span class="card-level" id="card-level" hidden></span>
@@ -5757,6 +5767,14 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function frPending(){
     return fr.data ? fr.data.inbox.filter(function(x){ return !fr.done[x.id]; }) : [];
   }
+  function frHint(it){
+    if(it.q) return frItemLabel(it);
+    if(it.m === "listen") return "";
+    if(it.m === "card") return it.w;
+    var e = BY_WORD[it.w]; if(!e) return "";
+    var z = quizZh(e.zh).replace(/\b[a-z]+\.\s*/gi, "").split(/[；;，,\s]/).filter(Boolean)[0] || "";
+    return Array.from(z).slice(0, 5).join("");
+  }
   function frItemLabel(it){
     if(it.q){ var q = CLOZE.filter(function(x){ return x.id === it.q; })[0]; return "考題 " + (q ? q.no : ""); }
     return it.w;
@@ -5779,13 +5797,18 @@ catch(e){ document.documentElement.classList.add("locked"); }
     // 收到的題目
     var inbox = frPending(), box = $("fr-inbox");
     $("fr-inbox-sec").hidden = !inbox.length;
+    $("fr-inbox-n").textContent = inbox.length;
     box.innerHTML = "";
     inbox.forEach(function(x){
       var b = document.createElement("button"); b.type = "button"; b.className = "setrow frrow";
       var nm = document.createElement("span"); nm.className = "frname"; nm.textContent = x.name;
       var tg = document.createElement("span"); tg.className = "setval";
-      var t = document.createElement("span"); t.className = "frtag"; t.textContent = x.item.q ? "考題" : FR_MODE[x.item.m];
-      tg.appendChild(t); tg.insertAdjacentHTML("beforeend", CHEV_SVG);
+      var hint = frHint(x.item);                          // 英→中寫單字、中→英寫中文（最多五個字），聽音不寫（使用者 2026-12-13 指定）
+      if(hint){ var h = document.createElement("span"); h.className = "frhint"; h.textContent = hint; tg.appendChild(h); }
+      else if(x.item.m === "listen"){                       // 聽音題：放一個喇叭（使用者 2026-12-13 指定），不寫單字免得洩漏答案
+        tg.insertAdjacentHTML("beforeend", '<span class="frhint" aria-label="聽音"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>');
+      }
+      tg.insertAdjacentHTML("beforeend", CHEV_SVG);   // 題型標籤（英→中／中→英／聽音）使用者 2026-12-13 說不用顯示
       b.appendChild(nm); b.appendChild(tg);
       b.addEventListener("click", function(){ frqOpen(x); });
       box.appendChild(b);
@@ -5817,16 +5840,18 @@ catch(e){ document.documentElement.classList.add("locked"); }
     // 送出的題目（最近 30 個）
     var sent = $("fr-sent"); sent.innerHTML = "";
     $("fr-sent-sec").hidden = !fr.data.sent.length;
+    $("fr-sent-n").textContent = fr.data.sent.length;
     fr.data.sent.forEach(function(x){
       var r = document.createElement("div"); r.className = "setrow static frrow";
       var l = document.createElement("span"); l.className = "frname";
       l.textContent = x.name;
-      var w = document.createElement("span"); w.className = "frsub"; w.textContent = frItemLabel(x.item); l.appendChild(w);
+      var rt = document.createElement("span");   // 單字靠右、放在結果前面（使用者 2026-12-13 指定）
+      var w = document.createElement("span"); w.className = "frhint"; w.textContent = frItemLabel(x.item); rt.appendChild(w);
       var v = document.createElement("span");
-      if(x.ok === null){ v.className = "frwait"; v.textContent = "還沒答"; }
-      else if(x.ok){ v.className = "frok"; v.textContent = "✓︎"; }
-      else{ v.className = "frbad"; v.textContent = "✗︎"; if(x.pick && !x.item.q){ v.title = "選了 " + x.pick; } }
-      r.appendChild(l); r.appendChild(v); sent.appendChild(r);
+      if(x.ok === null){ v.className = "frsub"; v.textContent = "還沒答"; }
+      else if(x.ok){ v.className = "frok"; v.textContent = "答對"; }   // 原本是 ✓／✗，使用者 2026-12-13 指定改成文字
+      else{ v.className = "frbad"; v.textContent = "答錯"; if(x.pick && !x.item.q){ v.title = "選了 " + x.pick; } }
+      rt.appendChild(v); r.appendChild(l); r.appendChild(rt); sent.appendChild(r);
     });
   }
   /* 別人邀請我：名字、email，右邊「接受｜再想想」接成一整條（使用者 2026-12-13 指定）。
@@ -5871,7 +5896,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   var CHEV_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   function frMsg(t, good){ var m = $("fr-msg"); m.hidden = !t; m.textContent = t || ""; m.classList.toggle("good", !!good); }
   function showFr(open){
-    if(open){ frMsg(""); frRender(); frLoad(); }
+    if(open){ frMsg(""); ["fr-sent", "fr-inbox"].forEach(function(id){ $(id + "-h").setAttribute("aria-expanded", "false"); $(id).hidden = true; }); frRender(); frLoad(); }   // 每次打開「送出的題目」都先收起來
     dlgShow($("frdlg"), open);
   }
   $("fr-open").addEventListener("click", function(){ commitNick(); showFr(true); });
@@ -5896,6 +5921,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function frAddState(){ $("fr-add").disabled = !$("fr-code").value.trim(); }   // 沒輸入時邀請鈕 disable
   frAddState();
   $("fr-code").addEventListener("input", frAddState);
+  ["fr-sent", "fr-inbox"].forEach(function(id){          // 收到的題目、送出的題目：預設收起來，點標題展開（使用者 2026-12-13）
+    $(id + "-h").addEventListener("click", function(){
+      var open = this.getAttribute("aria-expanded") !== "true";
+      this.setAttribute("aria-expanded", open ? "true" : "false"); $(id).hidden = !open;
+    });
+  });
   $("fr-add").addEventListener("click", frAdd);
   $("fr-code").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); frAdd(); } });
   /* 發給朋友：字卡左上角的紙飛機 */
@@ -5960,7 +5991,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
 
   /* 朋友出的題：自己畫一張小字卡＋四個選項，不動主畫面的字卡 */
   function frqOpen(x){
-    fr.q = x; fr.qPick = null;
+    fr.q = x; fr.qPick = null; $("frq-pts").hidden = true;
     dlgShow($("frdlg"), false); dlgShow(el.acctDlg, false);   // 不要疊在朋友圈上面，答完直接回到字卡
     $("frq-h").textContent = x.name + " 出的題";
     frqRender();
@@ -6017,7 +6048,14 @@ catch(e){ document.documentElement.classList.add("locked"); }
     fr.qPick = w; fr.done[x.id] = 1;
     frqRender(); frRender();
     if(x.item.w && x.item.m !== "listen") speak(x.item.w, true);
-    frApi({op:"answer", id:x.id, pick:w, ok:w === right}).then(frSet).catch(function(){ delete fr.done[x.id]; frRender(); });
+    frApi({op:"answer", id:x.id, pick:w, ok:w === right}).then(function(d){
+      frSet(d);
+      var g = Math.max(0, Math.floor(num(d.scored)));        // 答對朋友的題：一題 100 分（使用者 2026-12-13 指定），伺服器說這次才算數才加
+      if(g){
+        state.ptsMine += g; state.ptsDirty = true; save(); scheduleSync(); renderTop();
+        if(fr.q === x){ $("frq-pts").textContent = "+" + g + " 分"; $("frq-pts").hidden = false; }
+      }
+    }).catch(function(){ delete fr.done[x.id]; frRender(); });
   }
   $("frq-next").addEventListener("click", function(){
     var nx = frPending()[0];
