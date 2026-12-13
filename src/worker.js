@@ -452,7 +452,8 @@ function cleanUser(body) {
     if (p.ex === 0 || p.ex === 1) out.prefs.ex = p.ex;
     if (p.syl === 0 || p.syl === 1) out.prefs.syl = p.syl;   // 答完標示音節（1＝開；2026-12-09）
     if (p.rt === 0 || p.rt === 1) out.prefs.rt = p.rt;       // 作答時間算進 FSRS（1＝開；2026-12-10）
-    if ([0, 2, 2.5, 3].includes(p.an)) out.prefs.an = p.an;   // 自動播下一題的秒數（0＝關）
+    if ([0, 1.5, 2, 2.5].includes(p.an)) out.prefs.an = p.an;   // 自動播下一題的秒數（0＝關）
+    else if (p.an === 3) out.prefs.an = 2.5;                    // 3 秒 2026-12-13 拿掉，舊的值改成 2.5 秒
     if (p.hard === 0 || p.hard === 1) out.prefs.hard = p.hard;   // 選項難度（1＝困難）
     const ky = cleanKeys(p.ky);
     if (ky) out.prefs.ky = ky;                                  // 鍵盤設定（2026-12-12）
@@ -569,7 +570,7 @@ function mergeInto(merged, incoming) {
     if (merged.prefs.ex === undefined && (old.ex === 0 || old.ex === 1)) merged.prefs.ex = old.ex;
     if (merged.prefs.syl === undefined && (old.syl === 0 || old.syl === 1)) merged.prefs.syl = old.syl;
     if (merged.prefs.rt === undefined && (old.rt === 0 || old.rt === 1)) merged.prefs.rt = old.rt;
-    if (merged.prefs.an === undefined && [0, 2, 2.5, 3].includes(old.an)) merged.prefs.an = old.an;
+    if (merged.prefs.an === undefined && [0, 1.5, 2, 2.5, 3].includes(old.an)) merged.prefs.an = old.an === 3 ? 2.5 : old.an;
     if (merged.prefs.ky === undefined && cleanKeys(old.ky)) merged.prefs.ky = old.ky;
     if (merged.prefs.ak === undefined && Array.isArray(old.ak)) merged.prefs.ak = old.ak;
     if (merged.prefs.hard === undefined && (old.hard === 0 || old.hard === 1)) merged.prefs.hard = old.hard;
