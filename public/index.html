@@ -2350,29 +2350,26 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function zhTerms(zh){
     return String(zh || "").replace(/（[^）]*）|\([^)]*\)|〈[^〉]*〉/g, "").replace(/[A-Za-z]+\./g, " ").split(/[；;、，,\s／\/]+/).filter(Boolean);
   }
-  /* 中文意思裡連續兩個中文字的組合（「令人屏息的」→ 令人、人屏、屏息），含「的、地、得、之」的不算，免得「……的人」之類全部撞在一起。
-     算過就記在那個字上 */
-  function zhGrams(c){
-    if(c._zg) return c._zg;
+  /* 中文意思裡用到的中文字（「的、地、得、之」不算）。算過就記在那個字上。
+     原本看連續兩個字（「屏息」），2026-12-13 使用者要求再檢查後改成一個字就算：「污垢」和「污漬」、「快速」和「迅速」這種只差一個字的近義詞也要避開 */
+  function zhChars(c){
+    if(c._zc) return c._zc;
     var g = {};
-    zhTerms(c.zh).forEach(function(t){
-      t = t.replace(/[^一-鿿]/g, "");
-      for(var i = 0; i + 1 < t.length; i++){ var s = t.substr(i, 2); if(!/[的地得之]/.test(s)) g[s] = true; }
-    });
-    return (c._zg = g);
+    zhTerms(c.zh).join("").replace(/[一-鿿]/g, function(ch){ if(!/[的地得之]/.test(ch)) g[ch] = true; return ch; });
+    return (c._zc = g);
   }
   /* 答案＋三個意思不同的字：先從正在練的字裡挑，不夠再從整個字表補。
      跟答案有任何一個中文意思相同的字不拿來當選項（例如 intent「意圖；目的」和 intention「意圖；打算；目的」），
-     中文意思裡有相同的兩個字也不拿（例如「屏息的」和 breathtaking「令人屏息的」，使用者 2026-12-13 回報），
+     中文意思裡有任何一個相同的中文字也不拿（例如「屏息的」和 breathtaking「令人屏息的」、「污垢」和「污漬」，使用者 2026-12-13 回報），
      不然會出現兩個都說得通的選項。三種單字模式都用這裡挑選項 */
   function makeChoices(c){
-    var out = [c], used = {}, mine = {}, myGrams = zhGrams(c);
+    var out = [c], used = {}, mine = {}, myChars = zhChars(c);
     used[c.zh] = true; used["w:" + c.w.toLowerCase()] = true;
     zhTerms(c.zh).forEach(function(t){ mine[t] = true; });
     function sameMeaning(x){
       if(zhTerms(x.zh).some(function(t){ return mine[t]; })) return true;
-      var g = zhGrams(x);
-      for(var k in g) if(myGrams[k]) return true;
+      var g = zhChars(x);
+      for(var k in g) if(myChars[k]) return true;
       return false;
     }
     function ok(x){ return !used[x.zh] && !used["w:" + x.w.toLowerCase()] && !sameMeaning(x); }
