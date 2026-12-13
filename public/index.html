@@ -112,7 +112,7 @@ header{display:flex;flex-direction:column;gap:14px}
   white-space:nowrap;
 }
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:500}
-#mode-play svg{vertical-align:-3px}   /* 播放鈕的 ▶／❚❚ 圖示跟旁邊的字對齊 */
+#mode-play svg{vertical-align:-3px;margin-right:.25em}   /* 播放鈕的 ▶／❚❚ 圖示跟後面的字對齊 */
 /* 字表按鈕上的單字數：比字表名稱小一點、淡一點 */
 .cnt{margin-left:.4em;font-size:.95em;font-weight:500;font-variant-numeric:tabular-nums}   /* 跟名稱同色，不再調淡 */
 
@@ -4433,12 +4433,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.mMix.setAttribute("aria-pressed", state.mode === "mix" && !playOn ? "true" : "false");
     el.mPlay.hidden = !rvOn;
     el.mPlay.setAttribute("aria-pressed", playOn ? "true" : "false");
-    var pIcon = playOn && !playPaused ? "pause" : "play";   // 圖示（使用者 2026-12-13 指定）：沒在播、暫停中＝▶，播放中＝❚❚
+    var pIcon = playOn && !playPaused ? "pause" : "play";   // 圖示加字（使用者 2026-12-13 指定）：沒在播、暫停中＝▶ 播放，播放中＝❚❚ 暫停
     if(el.mPlay.dataset.icon !== pIcon){
       el.mPlay.dataset.icon = pIcon;
       el.mPlay.innerHTML = pIcon === "pause"
-        ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
-        : '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+        ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>暫停'
+        : '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>播放';
     }
     el.mPlay.setAttribute("aria-label", !playOn ? "播放" : playPaused ? "繼續" : "暫停");
     if(playOn){ el.mCard.setAttribute("aria-pressed", "false"); el.mZh.setAttribute("aria-pressed", "false"); }
