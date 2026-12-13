@@ -1112,7 +1112,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="frsec" id="fr-req-sec" hidden><div class="frh">別人邀請我</div><div class="setrows" id="fr-req"></div></div>
       <div class="frsec" id="fr-inbox-sec" hidden><div class="frh">收到的題目</div><div class="setrows" id="fr-inbox"></div></div>
       <div class="frsec"><div class="setrows" id="fr-list"></div>
-        <div class="fradd"><input id="fr-code" type="email" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="朋友的 Gmail" aria-label="朋友的 Gmail"><button class="outbtn in" id="fr-add" type="button">邀請</button></div>
+        <div class="fradd"><input id="fr-code" type="text" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="朋友的 Gmail 或暱稱" aria-label="朋友的 Gmail 或暱稱"><button class="outbtn in" id="fr-add" type="button">邀請</button></div>
         <div class="frmsg" id="fr-msg" hidden></div>
       </div>
       <div class="frsec" id="fr-sent-sec" hidden><div class="frh">送出的題目</div><div class="setrows" id="fr-sent"></div></div>
@@ -5884,13 +5884,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function frAdd(){
     var inp = $("fr-code"), email = inp.value.trim();
     if(!email) return;
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ frMsg("請輸入完整的 Gmail，例如 name@gmail.com"); return; }
+    if(email.indexOf("@") >= 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ frMsg("請輸入完整的 Gmail，例如 name@gmail.com"); return; }
     frApi({op:"add", email:email}).then(function(d){
       inp.value = ""; frSet(d);
       if(d.added) frMsg("已加入 " + d.added.name, true);
       else if(d.already) frMsg(d.already.name + " 已經是朋友了", true);
       else frMsg("");   // 邀請送出：列表已顯示「邀請中」，不另外寫字（使用者 2026-12-13 指定）
-    }).catch(function(e){ frMsg(e === "no_such_user" ? "找不到這個帳號，請對方先登入一次" : e === "self" ? "這是你自己的帳號" : "沒有成功，請再試一次"); });
+    }).catch(function(e){ frMsg(e === "no_such_user" ? "找不到這個帳號，請對方先登入一次" : e === "many" ? "有好幾個人用這個暱稱，請改輸入 Gmail" : e === "self" ? "這是你自己的帳號" : "沒有成功，請再試一次"); });
   }
   $("fr-add").addEventListener("click", frAdd);
   $("fr-code").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); frAdd(); } });
