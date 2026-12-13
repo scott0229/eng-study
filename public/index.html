@@ -330,11 +330,11 @@ header{display:flex;flex-direction:column;gap:14px}
 .uname{display:block;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .usep{flex:none;width:1px;height:1.05em;background:var(--rule-strong)}
 .umode{flex:none;white-space:nowrap}
-/* 分數（使用者 2026-12-08 指定；一開始是彩蛋數量）：接在模式後面，寶石圖示＋數字（2026-12-13 起；原本是彩色拉炮）。點一下問要不要歸零（是按鈕，樣子不變） */
+/* 分數（使用者 2026-12-08 指定；一開始是彩蛋數量）：接在模式後面，彩色的拉炮圖示＋數字。點一下問要不要歸零（是按鈕，樣子不變） */
 .score{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:.9rem;color:var(--ink);font-variant-numeric:tabular-nums;
   -webkit-appearance:none;appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;line-height:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .score svg{flex:none}
-.score-icons{display:inline-flex;align-items:center;gap:1px;flex:none}   /* 一到六顆寶石排成一排 */
+.score-icons{display:inline-flex;align-items:center;gap:1px;flex:none}   /* 一到五個拉炮排成一排 */
 .umode[aria-checked="true"]{color:var(--ai);font-weight:500}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
 .presets button{
@@ -852,39 +852,42 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
       <span class="usep" aria-hidden="true"></span>
       <!-- 分數：連續答對到放特效的那一刻，把這幾題的分數一次加上去；單字越難、連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
-      <button class="score" id="score" type="button" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 10,000 分依序多一顆寶石：紫水晶、黃寶石、祖母綠、藍寶石、紅寶石、鑽石，最多六顆。點一下可以把分數歸零（會先問）">
-        <!-- 分數旁邊的圖示（使用者 2026-12-08 指定；2026-12-13 從每 2,000 分改成每 10,000 分）：每 10,000 分依序多一個，最多六個——2026-12-13 使用者改成寶石：紫水晶（0–9,999）、黃寶石（10,000 起）、
-             祖母綠（20,000 起）、藍寶石（30,000 起）、紅寶石（40,000 起）、鑽石（50,000 以上）。六個都在這裡，renderTop 照分數顯示前幾個 -->
-        <span class="score-icons" id="score-icons"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><!-- 1. 紫水晶 -->
-          <path d="M2 9L7 4L9.5 9Z" fill="#B98AF0"/><path d="M7 4H17L14.5 9H9.5Z" fill="#E3C8FF"/><path d="M17 4L22 9H14.5Z" fill="#B98AF0"/>
-          <path d="M2 9H9.5L12 21Z" fill="#B98AF0"/><path d="M9.5 9H14.5L12 21Z" fill="#E3C8FF"/><path d="M14.5 9H22L12 21Z" fill="#7E4FC4"/>
-          <path d="M7 4H17L22 9L12 21L2 9Z" fill="none" stroke="#7E4FC4" stroke-width=".8" stroke-linejoin="round"/>
-          <path d="M9 5.4l1.6 0" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
-        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 2. 黃寶石 -->
-          <path d="M2 9L7 4L9.5 9Z" fill="#F2C443"/><path d="M7 4H17L14.5 9H9.5Z" fill="#FFF0B0"/><path d="M17 4L22 9H14.5Z" fill="#F2C443"/>
-          <path d="M2 9H9.5L12 21Z" fill="#F2C443"/><path d="M9.5 9H14.5L12 21Z" fill="#FFF0B0"/><path d="M14.5 9H22L12 21Z" fill="#B8860B"/>
-          <path d="M7 4H17L22 9L12 21L2 9Z" fill="none" stroke="#B8860B" stroke-width=".8" stroke-linejoin="round"/>
-          <path d="M9 5.4l1.6 0" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
-        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 3. 祖母綠 -->
-          <path d="M2 9L7 4L9.5 9Z" fill="#3FBF73"/><path d="M7 4H17L14.5 9H9.5Z" fill="#B8F0C8"/><path d="M17 4L22 9H14.5Z" fill="#3FBF73"/>
-          <path d="M2 9H9.5L12 21Z" fill="#3FBF73"/><path d="M9.5 9H14.5L12 21Z" fill="#B8F0C8"/><path d="M14.5 9H22L12 21Z" fill="#1E7A45"/>
-          <path d="M7 4H17L22 9L12 21L2 9Z" fill="none" stroke="#1E7A45" stroke-width=".8" stroke-linejoin="round"/>
-          <path d="M9 5.4l1.6 0" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
-        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 4. 藍寶石 -->
-          <path d="M2 9L7 4L9.5 9Z" fill="#4A86E8"/><path d="M7 4H17L14.5 9H9.5Z" fill="#BFD8FF"/><path d="M17 4L22 9H14.5Z" fill="#4A86E8"/>
-          <path d="M2 9H9.5L12 21Z" fill="#4A86E8"/><path d="M9.5 9H14.5L12 21Z" fill="#BFD8FF"/><path d="M14.5 9H22L12 21Z" fill="#1F4FA8"/>
-          <path d="M7 4H17L22 9L12 21L2 9Z" fill="none" stroke="#1F4FA8" stroke-width=".8" stroke-linejoin="round"/>
-          <path d="M9 5.4l1.6 0" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
-        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 5. 紅寶石 -->
-          <path d="M2 9L7 4L9.5 9Z" fill="#E5394F"/><path d="M7 4H17L14.5 9H9.5Z" fill="#FFC2C8"/><path d="M17 4L22 9H14.5Z" fill="#E5394F"/>
-          <path d="M2 9H9.5L12 21Z" fill="#E5394F"/><path d="M9.5 9H14.5L12 21Z" fill="#FFC2C8"/><path d="M14.5 9H22L12 21Z" fill="#9C1428"/>
-          <path d="M7 4H17L22 9L12 21L2 9Z" fill="none" stroke="#9C1428" stroke-width=".8" stroke-linejoin="round"/>
-          <path d="M9 5.4l1.6 0" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
-        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 6. 鑽石 -->
-          <path d="M2 9L7 4L9.5 9Z" fill="#CFE8F5"/><path d="M7 4H17L14.5 9H9.5Z" fill="#FFFFFF"/><path d="M17 4L22 9H14.5Z" fill="#CFE8F5"/>
-          <path d="M2 9H9.5L12 21Z" fill="#CFE8F5"/><path d="M9.5 9H14.5L12 21Z" fill="#FFFFFF"/><path d="M14.5 9H22L12 21Z" fill="#8FB8D0"/>
-          <path d="M7 4H17L22 9L12 21L2 9Z" fill="none" stroke="#8FB8D0" stroke-width=".8" stroke-linejoin="round"/>
-          <path d="M9 5.4l1.6 0" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+      <button class="score" id="score" type="button" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 10,000 分依序多一個圖示：拉炮、煙火、星星、獎牌、獎盃、皇冠，最多六個。點一下可以把分數歸零（會先問）">
+        <!-- 分數旁邊的圖示（使用者 2026-12-08 指定；2026-12-13 從每 2,000 分改成每 10,000 分）：每 10,000 分依序多一個，最多六個——拉炮（0–9,999）、煙火（10,000 起）、
+             星星（20,000 起）、獎牌（30,000 起）、獎盃（40,000 起）、皇冠（50,000 以上）。六個都在這裡，renderTop 照分數顯示前幾個 -->
+        <span class="score-icons" id="score-icons"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+          <path d="M2.6 21.4L8.4 8.6l7 7z" fill="#84A7DE"/>
+          <path d="M5 16.2l3.6 3.4M6.8 12.2l5.8 5.6" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="13.2" y="3" width="2.6" height="2.6" rx=".5" fill="#EB7259" transform="rotate(20 14.5 4.3)"/>
+          <rect x="18.6" y="7.4" width="2.6" height="2.6" rx=".5" fill="#94B884" transform="rotate(-18 19.9 8.7)"/>
+          <circle cx="19.6" cy="3.6" r="1.4" fill="#E8C56B"/>
+          <circle cx="10.8" cy="4.6" r="1.1" fill="#C59BE8"/>
+          <path d="M15.4 9.6c1.6-1 2-2.6 1.4-4.2" fill="none" stroke="#F29CB7" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M17.6 13.2c1.4-.2 2.8.2 3.8 1.2" fill="none" stroke="#5FC4C0" stroke-width="1.6" stroke-linecap="round"/>
+        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 2. 煙火 -->
+          <g stroke-width="1.8" stroke-linecap="round"><path d="M15.2 12h4.6" stroke="#EB7259"/><path d="M14.26 14.26l2.4 2.4" stroke="#E8C56B"/><path d="M12 15.2v4.6" stroke="#5FC4C0"/><path d="M9.74 14.26l-2.4 2.4" stroke="#C59BE8"/><path d="M8.8 12H4.2" stroke="#94B884"/><path d="M9.74 9.74l-2.4-2.4" stroke="#F29CB7"/><path d="M12 8.8V4.2" stroke="#84A7DE"/><path d="M14.26 9.74l2.4-2.4" stroke="#E8C56B"/></g>
+          <circle cx="21.6" cy="12" r="1.1" fill="#EB7259"/><circle cx="17.9" cy="17.9" r="1" fill="#E8C56B"/><circle cx="12" cy="21.6" r="1.1" fill="#5FC4C0"/><circle cx="6.1" cy="17.9" r="1" fill="#C59BE8"/>
+          <circle cx="2.4" cy="12" r="1.1" fill="#94B884"/><circle cx="6.1" cy="6.1" r="1" fill="#F29CB7"/><circle cx="12" cy="2.4" r="1.1" fill="#84A7DE"/><circle cx="17.9" cy="6.1" r="1" fill="#E8C56B"/><circle cx="12" cy="12" r="1.6" fill="#E8C56B"/>
+        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 3. 星星 -->
+          <path d="M10 3Q11 11 19 12Q11 13 10 21Q9 13 1 12Q9 11 10 3Z" fill="#E8C56B"/>
+          <path d="M19 1.6Q19.4 4.6 22.4 5Q19.4 5.4 19 8.4Q18.6 5.4 15.6 5Q18.6 4.6 19 1.6Z" fill="#F29CB7"/>
+          <path d="M19.5 15.4Q19.8 17.5 21.9 17.8Q19.8 18.1 19.5 20.2Q19.2 18.1 17.1 17.8Q19.2 17.5 19.5 15.4Z" fill="#5FC4C0"/>
+          <circle cx="3.6" cy="4.2" r="1.1" fill="#C59BE8"/><circle cx="4" cy="20" r=".9" fill="#84A7DE"/>
+        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 4. 獎牌 -->
+          <path d="M17.5 1.5h-4.2l-3 8.1h4.2z" fill="#EB7259"/><path d="M6.5 1.5h4.2l3 8.1H9.5z" fill="#84A7DE"/>
+          <circle cx="12" cy="15.2" r="6.2" fill="#E8C56B"/><circle cx="12" cy="15.2" r="4.4" fill="none" stroke="#C9A24E" stroke-width="1.2"/>
+          <path d="M12 12.4L12.68 14.27L14.66 14.33L13.09 15.56L13.65 17.47L12 16.35L10.35 17.47L10.91 15.56L9.34 14.33L11.32 14.27Z" fill="#C9A24E"/>
+        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 5. 獎盃 -->
+          <path d="M7 3.5h10v4.6a5 5 0 0 1-10 0z" fill="#E8C56B"/>
+          <path d="M7 5.2H4.6v1.4a3.2 3.2 0 0 0 3 3.2M17 5.2h2.4v1.4a3.2 3.2 0 0 1-3 3.2" fill="none" stroke="#E8C56B" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="10.9" y="12.8" width="2.2" height="3.6" fill="#C9A24E"/><rect x="7.6" y="16.2" width="8.8" height="2.8" rx=".7" fill="#C9A24E"/>
+          <path d="M9.6 5.4v2.4" stroke="#FFF3CF" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+          <circle cx="3.2" cy="14.6" r="1.1" fill="#F29CB7"/><rect x="19.4" y="12.6" width="2.2" height="2.2" rx=".5" fill="#5FC4C0" transform="rotate(20 20.5 13.7)"/>
+          <circle cx="20.6" cy="20.6" r="1" fill="#C59BE8"/><circle cx="3.4" cy="20.8" r="1" fill="#94B884"/><circle cx="21.2" cy="2.6" r="1" fill="#EB7259"/>
+        </svg><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" style="display:none"><!-- 6. 皇冠 -->
+          <path d="M3 18L4.5 8L9 12.5L12 5.5L15 12.5L19.5 8L21 18Z" fill="#E8C56B"/><rect x="3" y="18" width="18" height="2.6" rx=".6" fill="#C9A24E"/>
+          <circle cx="4.5" cy="8" r="1.3" fill="#E8C56B"/><circle cx="12" cy="5.5" r="1.3" fill="#E8C56B"/><circle cx="19.5" cy="8" r="1.3" fill="#E8C56B"/>
+          <circle cx="12" cy="15" r="1.4" fill="#EB7259"/><circle cx="7.6" cy="15.4" r="1.05" fill="#84A7DE"/><circle cx="16.4" cy="15.4" r="1.05" fill="#94B884"/>
         </svg></span>
         <span id="score-n">0</span>
       </button>
@@ -1374,7 +1377,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var used = {};
     return KEY_ACTS.every(function(a){ var v = k[a]; if(KEY_OPTS.indexOf(v) === -1 || used[v]) return false; used[v] = 1; return true; });
   }
-  var SCORE_PER_ICON = 10000, SCORE_ICONS_MAX = 6;   // 分數旁邊的寶石：每 10,000 分（2026-12-13 使用者從 2,000 改成 10,000）依序多一顆（紫水晶、黃寶石、祖母綠、藍寶石、紅寶石、鑽石），最多六顆
+  var SCORE_PER_ICON = 10000, SCORE_ICONS_MAX = 6;   // 分數旁邊的圖示：每 10,000 分（2026-12-13 使用者從 2,000 改成 10,000）依序多一個（拉炮、煙火、星星、獎牌、獎盃、皇冠），最多六個
   var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"考題"};   // 閱讀測驗 → 考題（2026-12-07）→ 考題（2026-12-08，使用者指定）
 
   var state = {
@@ -4258,7 +4261,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.hardQuick.textContent = state.hard ? "困難模式" : "簡單模式";
     var pts = state.ptsMine + state.ptsOther;
     el.scoreN.textContent = fmt(pts);
-    // 分數旁邊的圖示：每 10,000 分依序多一個，最多六個（0–9,999 只有紫水晶，50,000 以上六顆全部）。六個都寫在 HTML 裡，這裡只決定顯示前幾個
+    // 分數旁邊的圖示：每 10,000 分依序多一個，最多六個（0–9,999 只有拉炮，50,000 以上六個全部）。六個都寫在 HTML 裡，這裡只決定顯示前幾個
     var want = Math.min(SCORE_ICONS_MAX, 1 + Math.floor(pts / SCORE_PER_ICON));
     Array.prototype.forEach.call(el.scoreIcons.children, function(svg, i){ svg.style.display = i < want ? "" : "none"; });
     Array.prototype.forEach.call(el.autoOpts.querySelectorAll("button"), function(b){
