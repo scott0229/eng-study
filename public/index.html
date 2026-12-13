@@ -773,6 +773,7 @@ header{display:flex;flex-direction:column;gap:14px}
    答對的袋子變六格：四張圖、「對」印章、寫 ✓。 */
 .choices.yay4 .choice[data-state="right"]::after{width:30px;height:30px;right:.65em;background-image:url("right-face4.png")}
 .choice[data-state]{cursor:default}
+.choice .cipa{font-family:var(--f-ipa);font-size:.95rem;color:var(--ink-soft);margin-left:.6em}
 .choice .cwrap{display:flex;flex-direction:column;gap:2px;padding:.12em 0}
 .choice .croots{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;font-size:calc(.82rem + 1px);line-height:1.4;color:var(--ink-soft)}
 .choice .croots b{font-family:var(--f-word);font-weight:600;font-size:1.12em;color:var(--ink)}
@@ -4408,6 +4409,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
       }
       var z = document.createElement("span");
       if(qMode() === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh));
+      // 中→英：正確答案那一格，單字後面寫音標（答完才有；使用者 2026-12-13 指定）
+      if(qMode() === "zh" && state.revealed && c.w === state.current.w && !state.current.cloze && c.ipa){
+        var ip = document.createElement("span"); ip.className = "cipa"; ip.textContent = c.ipa; z.appendChild(ip);
+      }
       b.appendChild(z);
       // 字根拆解寫在正確答案那一格（英→中、中→英、聽音；答完才有）
       var rt = state.revealed && c.w === state.current.w && !state.current.cloze && ROOTS[c.w];
