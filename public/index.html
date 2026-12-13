@@ -1327,7 +1327,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     <div class="card" id="card" tabindex="0" role="button" aria-live="polite" aria-label="字卡，按一下顯示答案">
       <canvas class="fxcanvas" id="fx" aria-hidden="true"></canvas>
       <div class="fxtxt" id="fx-txt" aria-hidden="true"></div>
-      <div class="playov" id="playov" aria-hidden="true" hidden></div>   <!-- 複習的播放：字卡上淡淡的大圖示（播放中＝暫停圖示、暫停中＝播放圖示），點字卡＝暫停／繼續 -->
+      <div class="playov" id="playov" aria-hidden="true" hidden></div>   <!-- 複習的播放：暫停中字卡上有淡淡的大 ▶，點字卡＝暫停／繼續 -->
       <div class="card-tag" id="cardtag" hidden></div>
       <button class="card-zh" id="card-zh" type="button" aria-pressed="false" title="顯示中文翻譯" aria-label="顯示中文翻譯" hidden>中</button>
       <button class="card-skip" id="card-skip" type="button" aria-pressed="false" hidden>
@@ -4501,7 +4501,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }
     el.mPlay.setAttribute("aria-label", !playOn ? "播放" : playPaused ? "繼續" : "暫停");
     // 字卡上疊一層淡淡的大圖示（使用者 2026-12-13 指定），跟鈕上的圖示一樣
-    var pov = playOn ? pIcon : "";
+    var pov = playOn && playPaused ? "play" : "";      // 只有暫停中才放 ▶；播放中的 ❚❚ 不放（使用者 2026-12-13 指定）
     if(el.playov.dataset.icon !== pov){
       el.playov.dataset.icon = pov; el.playov.hidden = !pov;
       el.playov.innerHTML = !pov ? "" : pov === "pause"
