@@ -273,6 +273,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frqpts{margin-top:10px;text-align:center;color:var(--matcha);font-weight:600;font-variant-numeric:tabular-nums}
 .frqpts[hidden]{display:none}
 .frhint{color:var(--ink-soft);margin-right:.6em;white-space:nowrap}
+.frrow .frgoq{padding:.38em .9em;font-size:.9rem;display:inline-block}
 #acct.frdot .uname{overflow:visible;position:relative;padding-right:10px}
 #acct.frdot .uname::after{content:"";position:absolute;top:1px;right:0;width:7px;height:7px}
 .frdlg{width:360px}
@@ -5831,7 +5832,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
       else if(x.item.m === "listen"){                       // 聽音題：放一個喇叭（使用者 2026-12-13 指定），不寫單字免得洩漏答案
         tg.insertAdjacentHTML("beforeend", '<span class="frhint" aria-label="聽音"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>');
       }
-      tg.insertAdjacentHTML("beforeend", CHEV_SVG);   // 題型標籤（英→中／中→英／聽音）使用者 2026-12-13 說不用顯示
+      // 右邊放「答題」鈕（原本只有 > 箭頭，使用者 2026-12-13 說看不出來是要答題）。題型標籤（英→中／中→英／聽音）使用者說不用顯示
+      var go = document.createElement("span"); go.className = "outbtn in frgoq"; go.textContent = "答題"; tg.appendChild(go);
       b.appendChild(nm); b.appendChild(tg);
       b.addEventListener("click", function(){ frqOpen(x); });
       frSwipe(b, x.id);
