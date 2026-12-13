@@ -1062,7 +1062,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="setrows">
         <!-- 朋友圈（2026-12-13）：登入後才有。右邊的數字＝朋友發來、還沒答的題目 -->
         <button class="setrow" id="fr-open" type="button" aria-haspopup="dialog" hidden>
-          <span>一緒に勉強</span>
+          <span>一緒に勉強<span class="frsay" id="fr-say2" role="button" tabindex="0" title="發音" aria-label="發音"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span></span>
           <span class="setval"><span class="frnum" id="fr-num"></span><span class="frcnt" id="fr-cnt" hidden></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
         <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
@@ -5995,7 +5995,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       this.setAttribute("aria-expanded", open ? "true" : "false"); $(id).hidden = !open;
     });
   });
-  $("fr-say").addEventListener("click", function(){   // 唸標題：播 Google 錄的音檔 public/audio/x/issho.mp3，載不到才退回瀏覽器內建的日文語音
+  function frSay(){   // 唸標題：播 Google 錄的音檔 public/audio/x/issho.mp3，載不到才退回瀏覽器內建的日文語音
     function voice(){
       if(!synth) return;
       try{
@@ -6021,7 +6021,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
       lastEnd = Math.max(when, now) + a.buf.duration - a.lead;
       playing = src;
     }, function(){ if(my === speakSeq && ctx === actx) voice(); });
-  });
+  }
+  $("fr-say").addEventListener("click", frSay);
+  $("fr-say2").addEventListener("click", function(e){ e.stopPropagation(); frSay(); });   // 帳號選單那一列的喇叭：只唸，不打開視窗
+  $("fr-say2").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); e.stopPropagation(); frSay(); } });
   $("fr-add").addEventListener("click", frAdd);
   $("fr-code").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); frAdd(); } });
   /* 發給朋友：字卡左上角的紙飛機 */
