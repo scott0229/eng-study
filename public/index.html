@@ -2290,6 +2290,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
 
   function nextCard(){
     clearTimeout(quizTimer);
+    if(playOn && !rvTab()) stopPlay();             // 播放中點了考試（離開複習）：先停，下一題照常四個選項（使用者 2026-12-13 回報選項不見）
     if(histPos === -1 && state.current && !histSkip) pushPast();   // 答過的、跳過的都存
     histSkip = false;
     if(updateReady){ location.reload(); return; }   // 有新版本：趁換下一張時更新（紀錄已經存起來）
@@ -5391,7 +5392,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   function stopPlay(){
     playOn = false; playPaused = false; clearTimeout(playTimer); playWake(false);
-    renderTop();
+    renderTop(); renderChoices();   // 選項放回四格（播放時只放正確的那一格）
   }
   /* 播放中再點一下＝暫停（使用者 2026-12-13 指定）：停在這個字，鈕上寫「暫停」→「繼續」；再點從這個字重新唸起。
      要回到作答，點英→中／中→英／混合 */
