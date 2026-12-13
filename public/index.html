@@ -265,7 +265,8 @@ header{display:flex;flex-direction:column;gap:14px}
 #kb-rows .setrow > span:first-child{white-space:nowrap}
 /* ---- 朋友圈（2026-12-13） ---- */
 .frcnt,#acct.frdot .uname::after{background:var(--shu);color:#fff;border-radius:999px}
-.frcnt{min-width:1.35em;padding:0 .4em;font-size:.78rem;font-weight:600;line-height:1.35em;text-align:center;font-variant-numeric:tabular-nums;margin-right:2px}
+.frcnt{display:inline-block;min-width:1.35em;padding:0 .4em;font-size:.78rem;font-weight:600;line-height:1.35em;text-align:center;font-variant-numeric:tabular-nums;margin-right:2px}
+.frcnt[hidden]{display:none}
 #acct.frdot .uname{overflow:visible;position:relative;padding-right:10px}
 #acct.frdot .uname::after{content:"";position:absolute;top:1px;right:0;width:7px;height:7px}
 .frdlg{width:360px}
