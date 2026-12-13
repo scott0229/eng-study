@@ -5,6 +5,7 @@
 // GET  /api/auth/start     → 轉到 Google 的登入畫面
 // POST /api/auth/callback  → Google 登入完把 id_token 送回這裡（form_post），建立登入狀態後轉回首頁
 // POST /api/auth/logout    → 登出這台裝置
+// GET  /api/admin/users     → 只有管理者（ADMIN_EMAIL_HASHES）：所有帳號的名單和人數，給 /admin.html 用
 // POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "sk":{…}, "sl":{…}, "nick":{…}, "sel":{…}, "lr":時間, "lrNew":1, "pull":true}
 //                            跟這個帳號在 D1 裡的紀錄合併；pull 是 true 就回傳合併後的整份紀錄（加上版本 rev），不然只回 {"ok":true,"rev","prev"}。
 //                            pull 時帶 since＝網頁手上的版本：別的裝置沒改過就只回 {"ok":true,"same":true,"rev"}，所以網頁可以每分鐘問一次。
@@ -80,6 +81,7 @@ export default {
     if (p === "/api/auth/callback") return authCallback(request, env);
     if (p === "/api/auth/logout") return authLogout(request, env, url);
     if (p === "/api/progress") return progress(request, env, url);
+    if (p === "/api/admin/users") return adminUsers(request, env);
     if (p.startsWith("/api/")) return json({ error: "not_found" }, 404);
     return env.ASSETS.fetch(request);
   },
@@ -96,7 +98,43 @@ async function me(request, env) {
     await put(env, s.key, { sub: s.sub, uid: s.uid, name: s.name, email: s.email, exp: s.exp });
     headers["Set-Cookie"] = cookie("sid", s.sid, { maxAge: SESSION_SEC });
   }
-  return json({ login: !!env.GOOGLE_CLIENT_ID, user: s ? { id: s.uid, name: s.name, email: s.email } : null }, 200, headers);
+  return json({ login: !!env.GOOGLE_CLIENT_ID, user: s ? { id: s.uid, name: s.name, email: s.email } : null, admin: await isAdmin(env, s) }, 200, headers);
+}
+
+/* ---------- 使用者統計（2026-12-13 使用者要的，只有管理者看得到） ----------
+   管理者：wrangler.toml 的 ADMIN_EMAIL_HASHES，逗號分開，每個是 SHA-256("eng-study-admin:" + 小寫 email)。
+   放雜湊不放 email，因為這個 repo 是公開的。 */
+async function isAdmin(env, s) {
+  if (!s || !s.email || !env.ADMIN_EMAIL_HASHES) return false;
+  const h = await sha256hex("eng-study-admin:" + s.email.trim().toLowerCase());
+  return String(env.ADMIN_EMAIL_HASHES).split(",").map((x) => x.trim().toLowerCase()).includes(h);
+}
+async function adminUsers(request, env) {
+  if (request.method !== "GET") return json({ error: "method_not_allowed" }, 405, { Allow: "GET" });
+  const s = await session(request, env);
+  if (!s) return json({ error: "login_required" }, 401);
+  if (!(await isAdmin(env, s))) return json({ error: "forbidden" }, 403);
+  const rows = (await env.DB.prepare(
+    `SELECT id, updated_at,
+       json_extract(data, '$.profile.email') AS email,
+       json_extract(data, '$.profile.name') AS name,
+       json_extract(data, '$.nick.v') AS nick,
+       (SELECT COUNT(*) FROM json_each(data, '$.fsrs')) AS words,
+       (SELECT COALESCE(SUM(value), 0) FROM json_each(data, '$.pts')) AS pts
+     FROM progress WHERE id LIKE 'u:%' ORDER BY updated_at DESC`).all()).results || [];
+  // 每個帳號現在有幾台裝置是登入的（沒過期的登入狀態）
+  const dev = {};
+  const ss = (await env.DB.prepare(
+    `SELECT json_extract(data, '$.sub') AS sub, COUNT(*) AS n FROM progress
+     WHERE id LIKE 's:%' AND json_extract(data, '$.exp') > ?1 GROUP BY sub`).bind(nowSec()).all()).results || [];
+  for (const r of ss) dev[r.sub] = Number(r.n) || 0;
+  const now = Date.now();
+  const users = rows.map((r) => ({
+    name: str(r.nick, 20) || str(r.name, 80), email: str(r.email, 254), last: Number(r.updated_at) || 0,
+    words: Number(r.words) || 0, pts: Number(r.pts) || 0, devices: dev[String(r.id).slice(USER.length)] || 0,
+  }));
+  const since = (d) => users.filter((u) => now - u.last <= d * DAY * 1000).length;
+  return json({ total: users.length, active7: since(7), active30: since(30), users }, 200, { "Cache-Control": "no-store" });
 }
 
 function authStart(request, env, url) {
