@@ -273,7 +273,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frsec{display:flex;flex-direction:column}
 .frsec[hidden]{display:none}   /* 沒有東西的區塊整個不佔位置：之前空的區塊還在，標題下面空一大塊（使用者 2026-12-13 說太大） */
 #frdlg .frsec:first-of-type{margin-top:0}
-.frsec + .frsec{margin-top:10px}
+.frsec:not([hidden]) ~ .frsec{margin-top:10px}   /* 只有上面真的有區塊才隔開：標題和第一列不要空太多（使用者 2026-12-13） */
 .frh{font-size:.8rem;color:var(--ink-faint);margin-bottom:2px}
 .frsec .setrows{margin-top:0}
 .frsec .setrows:empty{display:none}
@@ -286,12 +286,14 @@ header{display:flex;flex-direction:column;gap:14px}
 .frwait{color:var(--matcha);font-size:.84rem}
 .frdel{appearance:none;border:0;background:none;cursor:pointer;color:var(--ink-icon);padding:2px 4px;font:inherit;font-size:.8rem;display:grid;place-items:center}
 .frdel.sure{color:var(--shu);font-weight:600}
-.fradd{display:flex;gap:8px;margin-top:10px}
+.fradd{display:flex;gap:0;margin-top:10px}
 #fr-list{border-top:0}   /* 標題「朋友圈」和第一個朋友中間不畫線（使用者 2026-12-13 指定） */
 #fr-list:not(:empty){border-bottom:1px solid var(--rule)}   /* 朋友名單和下面的 Gmail 輸入框中間一條分隔線（使用者 2026-12-13 指定） */
 .fradd{margin-top:12px}
 .fradd input{flex:1;min-width:0;font:inherit;font-size:.95rem;color:var(--ink);background:none;border:1px solid var(--rule-strong);border-radius:6px;padding:.38em .7em}
 .fradd input::placeholder{color:var(--ink-faint)}
+.fradd input{border-radius:6px 0 0 6px;border-right:0}   /* 輸入框和「邀請」接成一個元件（使用者 2026-12-13） */
+.fradd .outbtn{margin:0;border-radius:0 6px 6px 0}
 .frrow .frwho{display:flex;flex-direction:column;min-width:0}
 .frrow .frmail{color:var(--ink-faint);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frbtns{display:flex;align-items:center;gap:6px;flex:none}
@@ -303,6 +305,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frseg .outbtn:first-child{border-radius:6px 0 0 6px;position:relative;z-index:1}
 .frseg .outbtn:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
 #frinv-list .frbtns .outbtn,#fr-req .frbtns .outbtn{padding:.38em .9em;font-size:.9rem}
+#frinv-list{border-top:0;margin-top:0}   /* 好友通知標題下面不畫線（使用者 2026-12-13） */
 .fradd input:focus{border-color:var(--ai)}
 .frnone{color:var(--ink-faint)}
 .frmsg{font-size:.82rem;color:var(--shu);margin-top:4px}
