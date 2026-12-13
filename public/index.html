@@ -281,7 +281,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frsec[hidden]{display:none}   /* 沒有東西的區塊整個不佔位置：之前空的區塊還在，標題下面空一大塊（使用者 2026-12-13 說太大） */
 #frdlg .frsec:first-of-type{margin-top:0}
 .frsec:not([hidden]) ~ .frsec{margin-top:10px}   /* 只有上面真的有區塊才隔開：標題和第一列不要空太多（使用者 2026-12-13） */
-.frh{font-size:.8rem;color:var(--ink-faint);margin-bottom:2px}
+.frh{font-size:calc(.8rem + 1px);color:var(--ink-faint);margin-bottom:2px}
 /* 送出的題目：預設收起來，標題寫題數，點了才展開（使用者 2026-12-13） */
 .frfold{appearance:none;background:none;border:0;padding:4px 0;font-family:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:4px}
 .frfold svg{transition:transform .15s}
@@ -296,6 +296,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frrow.frsw .frdel{position:absolute;top:0;right:0;bottom:0;width:72px;display:flex;align-items:center;justify-content:center;background:var(--shu);color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;transform:translateX(100%)}
 .frrow.frsw.open > :not(.frname):not(.frwho):not(.frdel){transform:translateX(-80px)}   /* 名字留在原地，只有右邊讓位 */
 .frrow.frsw.open .frdel{transform:none}
+.frrow.frsoff{cursor:default}.frrow.frsoff .frname{opacity:.45}   /* 出題給朋友：邀請中的人不能選 */
 .frrow .frhov{display:none}                                        /* 好友列的「刪除」、邀請中的「收回」：手機不顯示（用滑的），有滑鼠的裝置移上去才出現 */
 #fr-list .frrow{min-height:2.75em}                                 /* 沒按鈕的列和有按鈕的列一樣高 */
 @media (hover:hover) and (pointer:fine){ .frrow .frhov{display:inline-block;visibility:hidden} .frrow:hover .frhov{visibility:visible} }
@@ -320,7 +321,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frrow .frmail{color:var(--ink-faint);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frbtns{display:flex;align-items:center;gap:6px;flex:none}
 .frbtns .outbtn{margin:0}
-.frrow .outbtn{margin:0;flex:none}
+.frrow .outbtn{margin:0;flex:none;padding:.38em .9em;font-size:.9rem}   /* 朋友圈每一列的按鈕（加好友、再想想、刪除、收回、答題）字和大小都一樣（使用者 2026-12-13 問到） */
 .outbtn.sure{border-color:var(--shu);color:var(--shu)}
 .fradd .outbtn:disabled{border-color:var(--rule-strong);background:none;color:var(--ink-faint);cursor:default}   /* 還沒輸入：邀請鈕變灰不能按（使用者 2026-12-13） */
 .frbtns.frseg{gap:0}
@@ -1058,7 +1059,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="setrows">
         <!-- 朋友圈（2026-12-13）：登入後才有。右邊的數字＝朋友發來、還沒答的題目 -->
         <button class="setrow" id="fr-open" type="button" aria-haspopup="dialog" hidden>
-          <span>朋友圈</span>
+          <span>一緒に勉強</span>
           <span class="setval"><span class="frnum" id="fr-num"></span><span class="frcnt" id="fr-cnt" hidden></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
         <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
@@ -1134,9 +1135,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
       </div>
     </dialog>
     <!-- 朋友圈（2026-12-13）：依序 別人邀請我、收到的題目（預設收起）、送出的題目（預設收起）、朋友名單、加朋友（使用者 2026-12-13 指定順序） -->
-    <dialog class="lvstats rfdlg frdlg" id="frdlg" aria-label="朋友圈" tabindex="-1">
+    <dialog class="lvstats rfdlg frdlg" id="frdlg" aria-label="一緒に勉強" tabindex="-1">
       <button class="lvx" id="frdlg-x" type="button" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="rfsec"><div class="rfh fxdlg-h">朋友圈</div></div>
+      <div class="rfsec"><div class="rfh fxdlg-h">一緒に勉強</div></div>
       <div class="frsec" id="fr-req-sec" hidden><div class="setrows" id="fr-req"></div></div>
       <div class="frsec" id="fr-inbox-sec" hidden><button class="frh frfold" id="fr-inbox-h" type="button" aria-expanded="false">收到的題目 <span class="frcnt" id="fr-inbox-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-inbox" hidden></div></div>
       <div class="frsec" id="fr-sent-sec" hidden><button class="frh frfold" id="fr-sent-h" type="button" aria-expanded="false">送出的題目 <span class="frcnt frcnt-q" id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-sent" hidden></div></div>
@@ -6030,6 +6031,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
         r.appendChild(nm); r.appendChild(ck);
         r.addEventListener("click", function(){ r.setAttribute("aria-checked", r.getAttribute("aria-checked") === "true" ? "false" : "true"); sendBtn(); });
         list.appendChild(r);
+      });
+      fr.data.invites.forEach(function(f){                       // 邀請中的人也列出來，但還不是好友：灰掉不能勾（使用者 2026-12-13 指定）
+        var r = document.createElement("button"); r.type = "button"; r.className = "setrow frrow frsoff"; r.disabled = true;
+        var nm = document.createElement("span"); nm.className = "frname"; nm.textContent = f.name;
+        var w = document.createElement("span"); w.className = "frwait"; w.textContent = "邀請中";
+        r.appendChild(nm); r.appendChild(w); list.appendChild(r);
       });
       sendBtn();
     }
