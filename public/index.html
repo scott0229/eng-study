@@ -6098,8 +6098,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
     b.hidden = !it || !(fr.data && fr.data.friends.length);   // 還沒有已加入的好友（只有邀請中也算沒有）就不顯示「出題」（使用者 2026-12-13）
     b.classList.toggle("sent", !!(it && fr.sentKeys[sendKey(it)]));
   }
-  var frPicked = {};
-  try{ frPicked = JSON.parse(localStorage.getItem("eng-frpick") || "{}") || {}; }catch(e){}
   function showSend(open){
     var d = $("frsend");
     if(open){
@@ -6112,7 +6110,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       friends.forEach(function(f){
         var r = document.createElement("button"); r.type = "button"; r.className = "setrow frrow"; r.setAttribute("role", "checkbox");
         r.dataset.id = f.id;
-        r.setAttribute("aria-checked", one || frPicked[f.id] ? "true" : "false");
+        r.setAttribute("aria-checked", one ? "true" : "false");   // 每次打開都重新選，不記上一次勾了誰（使用者 2026-12-13）；只有一位好友時直接勾好
         var nm = document.createElement("span"); nm.className = "frname"; nm.textContent = f.name;
         var ck = document.createElement("span"); ck.className = "chk"; ck.setAttribute("aria-hidden", "true");
         ck.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -6138,8 +6136,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
   $("frsend-go").addEventListener("click", function(){
     var it = sendItem(), to = sendTo(), b = this;
     if(!it || !to.length) return;
-    frPicked = {}; to.forEach(function(id){ frPicked[id] = 1; });
-    try{ localStorage.setItem("eng-frpick", JSON.stringify(frPicked)); }catch(e){}
     b.disabled = true; b.textContent = "發送中…";
     frApi({op:"send", to:to, item:it}).then(function(d){
       frSet(d); fr.sentKeys[sendKey(it)] = 1; renderSend();
