@@ -112,6 +112,7 @@ header{display:flex;flex-direction:column;gap:14px}
   white-space:nowrap;
 }
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:500}
+#mode-play svg{vertical-align:-3px;margin-right:.25em}   /* 播放鈕的 ▶／❚❚ 圖示跟後面的字對齊 */
 /* 字表按鈕上的單字數：比字表名稱小一點、淡一點 */
 .cnt{margin-left:.4em;font-size:.95em;font-weight:500;font-variant-numeric:tabular-nums}   /* 跟名稱同色，不再調淡 */
 
@@ -1041,7 +1042,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個" hidden>聽音</button>   <!-- 聽音先隱藏（使用者 2026-12-12 指定） -->
         <button id="mode-mix" aria-pressed="false" title="英→中、中→英混著出題，每一題隨機一種">混合</button>
         <!-- 播放（使用者 2026-12-13 指定）：只有第一排選著「複習」時出現。不用作答，一直唸下去：唸單字 → 亮出中文 → 再唸一次 → 換下一個。再點一下或點別的模式停 -->
-        <button id="mode-play" aria-pressed="false" hidden title="不用作答，自動一個接一個唸加強複習的字；再點一下停">播放</button>
+        <button id="mode-play" aria-pressed="false" aria-label="播放" hidden title="不用作答，自動一個接一個唸加強複習的字；播放中再點一下暫停">播放</button>
       </div>
       <!-- 考題自己一顆膠囊，緊接在單字模式右邊（使用者 2026-12-08 指定）：它不是從單字表出題，跟左邊四個單字模式分開 -->
       <div class="seg" role="group" aria-label="考題">
@@ -2308,7 +2309,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       : makeChoices(state.current);
     render();
     if(shatterRun) shatterRun();
-    if(playOn){ playRun(); return; }               // 播放：唸、亮答案、換下一個都由 playRun 來
+    if(playOn){ if(playPaused){ if(state.current) speak(state.current.w, true); } else playRun(); return; }   // 播放：唸、亮答案、換下一個都由 playRun 來；暫停時按 > 只唸一次
     // 聽音：新題目自動唸一次。還沒點過畫面時瀏覽器不准出聲，等點喇叭再唸
     if(state.current && qMode() === "listen" && touched) speak(state.current.w, true);
     // 英→中：切到新字就唸（看「發音」開關）。剛打開網站還沒點過畫面時瀏覽器不准出聲，所以第一張不唸
@@ -4432,6 +4433,14 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.mMix.setAttribute("aria-pressed", state.mode === "mix" && !playOn ? "true" : "false");
     el.mPlay.hidden = !rvOn;
     el.mPlay.setAttribute("aria-pressed", playOn ? "true" : "false");
+    var pIcon = playOn && !playPaused ? "pause" : "play";   // 圖示加字（使用者 2026-12-13 指定）：沒在播、暫停中＝▶ 播放，播放中＝❚❚ 暫停
+    if(el.mPlay.dataset.icon !== pIcon){
+      el.mPlay.dataset.icon = pIcon;
+      el.mPlay.innerHTML = pIcon === "pause"
+        ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>暫停'
+        : '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>播放';
+    }
+    el.mPlay.setAttribute("aria-label", !playOn ? "播放" : playPaused ? "繼續" : "暫停");
     if(playOn){ el.mCard.setAttribute("aria-pressed", "false"); el.mZh.setAttribute("aria-pressed", "false"); }
     // 混合鈕固定英→中＋中→英，不再標選了幾種（使用者 2026-12-12 指定）
     el.mixHint.hidden = !(state.mode === "mix" && mixHintOn);
@@ -5344,28 +5353,28 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* 播放（使用者 2026-12-13：「複習模式下，多一個自動播放的功能，就一直播，我聽就好」）：
      只在第一排選著「複習」時出現。每個字：唸單字 → 唸完停一下亮出中文（不算作答、不動熟練度）→ 再唸一次 → 停一下換下一個，一直循環。
      播放時字卡照英→中顯示、選項點了沒反應；再點「播放」、點別的模式、離開複習就停。開著時請螢幕不要自動關（Wake Lock） */
-  var playOn = false, playTimer = null, playLock = null, PLAY_GAP = 700, PLAY_HOLD = 1500;
+  var playOn = false, playPaused = false, playTimer = null, playLock = null, PLAY_GAP = 2000, PLAY_HOLD = 2000;   // 同一個字兩次發音之間、第二次唸完到換下一個字：各 2 秒（使用者 2026-12-13 指定）
   function playWait(card, then){                   // 等發音唸完（最多 8 秒）再做下一步
     var t0 = Date.now();
     (function w(){
-      if(!playOn || state.current !== card) return;
+      if(!playOn || playPaused || state.current !== card) return;
       if(speakBusy() && Date.now() - t0 < 8000){ playTimer = setTimeout(w, 100); return; }
       then();
     })();
   }
   function playRun(){
     clearTimeout(playTimer);
-    if(!playOn) return;
+    if(!playOn || playPaused) return;
     if(!rvTab()){ stopPlay(); return; }
     var c = state.current;
     if(!c){ stopPlay(); return; }                  // 加強複習清單是空的
     speak(c.w, true);
     playWait(c, function(){
       playTimer = setTimeout(function(){
-        if(!playOn || state.current !== c) return;
+        if(!playOn || playPaused || state.current !== c) return;
         state.revealed = true; state.picked = null; renderCard(); renderChoices();
         speak(c.w, true);
-        playWait(c, function(){ playTimer = setTimeout(function(){ if(playOn && state.current === c) nextCard(); }, PLAY_HOLD); });
+        playWait(c, function(){ playTimer = setTimeout(function(){ if(playOn && !playPaused && state.current === c) nextCard(); }, PLAY_HOLD); });
       }, PLAY_GAP);
     });
   }
@@ -5376,18 +5385,21 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }catch(e){}
   }
   function stopPlay(){
-    playOn = false; clearTimeout(playTimer); playWake(false);
+    playOn = false; playPaused = false; clearTimeout(playTimer); playWake(false);
     renderTop();
   }
+  /* 播放中再點一下＝暫停（使用者 2026-12-13 指定）：停在這個字，鈕上寫「暫停」→「繼續」；再點從這個字重新唸起。
+     要回到作答，點英→中／中→英／混合 */
   el.mPlay.addEventListener("click", function(){
-    if(playOn){ stopPlay(); nextCard(); return; }
+    if(playOn && !playPaused){ playPaused = true; clearTimeout(playTimer); playWake(false); renderTop(); return; }
+    if(playOn){ touched = true; ensureAudio(); playPaused = false; playWake(true); renderTop(); playRun(); return; }
     touched = true; ensureAudio();
     playOn = true; playWake(true);
     clearHistory(); clearTimeout(quizTimer);
     nextCard();
   });
   // 螢幕鎖定再回來時 Wake Lock 會被收掉：回來還在播就再要一次
-  document.addEventListener("visibilitychange", function(){ if(!document.hidden && playOn){ playLock = null; playWake(true); } });
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden && playOn && !playPaused){ playLock = null; playWake(true); } });
   var mixLong = false, mixOpenAt = 0;    // 「混合的類型」對話框打不開了，下面它的程式先留著，用到的變數也留著
   // 長按時手機如果還是圈選了文字：馬上取消（剛打開的 1.5 秒內圈到的都取消），拷貝選單就不會留著（考題鈕的長按在用）
   function clearPickSelection(){
