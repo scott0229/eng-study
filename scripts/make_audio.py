@@ -79,7 +79,24 @@ def synthesize(key, text, voice, rate):
 
 def zh_say(zh):
     """中文意思要唸的字（複習的播放用，2026-12-13）：詞性（adj.、v.）和括號裡的補充不唸，「；」當停頓。
+    不同詞性裡一樣的意思只唸一次（使用者 2026-12-13 指定）：「n. 挑戰 v. 挑戰；質疑」→「挑戰。質疑」。
     例：「adj. 向上的；上升的 adv. 向上地」→「向上的，上升的。向上地」。跟網頁 zhSay() 同一套規則。"""
+    t = re.sub(r"[（(][^（）()]*[）)]", " ", zh or "")
+    seen, out = set(), []
+    for g in re.split(r"(?:^|\s)[A-Za-z]+\.(?=\s|$)", t):
+        items = []
+        for i in re.split(r"[；;]", g):
+            i = re.sub(r"[。，]{2,}", "。", re.sub(r"^[。，]+|[。，]+$", "", re.sub(r"\s+", "", re.sub(r"…+", "，", i))))
+            if i and i not in seen:
+                seen.add(i)
+                items.append(i)
+        if items:
+            out.append("，".join(items))
+    return "。".join(out)
+
+
+def zh_say_old(zh):
+    """2026-12-13 第一次錄音時的規則（沒有去掉重複的意思）：只給 --zh-redo-dups 比對哪些字要重錄。"""
     t = re.sub(r"[（(][^（）()]*[）)]", " ", zh or "")
     t = re.sub(r"(^|\s)[A-Za-z]+\.(?=\s|$)", "。", t)
     t = re.sub(r"…+", "，", t)
@@ -101,6 +118,7 @@ def main():
     ap.add_argument("--zh-only", action="store_true", help="只做中文意思（public/audio/z/）")
     ap.add_argument("--zh-voice", default="cmn-TW-Wavenet-A")
     ap.add_argument("--zh-rate", type=float, default=1.0)
+    ap.add_argument("--zh-redo-dups", action="store_true", help="只重錄去掉重複意思後唸法有變的中文（配 --zh-only）")
     ap.add_argument("--words-only", action="store_true", help="只做單字，不做例句（例如只改單字語速時配 --force）")
     # 帳號是 Workers Paid（一個網站最多 100,000 個檔案），所以預設全部都錄。
     # 檔案數要省的時候可以用 --no-ex-if-only c1,c2：只出現在這些字表的字不錄例句（網頁會退回瀏覽器語音）
@@ -126,6 +144,8 @@ def main():
     jobs = []
     for w, e in entries.items():
         z = zh_say(e[2])
+        if args.zh_redo_dups and z == zh_say_old(e[2]):
+            z = ""
         if z and not args.words_only:
             jobs.append((OUT / "z" / audio_name(w), z, args.zh_rate, args.zh_voice))
         if args.zh_only:
@@ -145,7 +165,7 @@ def main():
     (OUT / "s3").mkdir(parents=True, exist_ok=True)
     (OUT / "z").mkdir(parents=True, exist_ok=True)
     TMP.mkdir(parents=True, exist_ok=True)
-    todo = [j for j in jobs if args.force or not j[0].exists()]
+    todo = [j for j in jobs if args.force or args.zh_redo_dups or not j[0].exists()]
     print(f"{len(jobs)} 段，要產生 {len(todo)}（聲音 {args.voice}）", flush=True)
 
     def run(job):

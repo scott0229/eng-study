@@ -5437,9 +5437,17 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* 播放時唸中文意思：用瀏覽器內建的中文語音（沒有錄音檔；英文是錄好的 mp3）。詞性（adj.、v.）和括號裡的補充不唸，
      「；」換成停頓。挑台灣中文的語音，沒有就用其他中文；完全沒有中文語音回 false */
   var PLAY_ZH_GAP = 700;
-  function zhSay(zh){
-    return String(zh || "").replace(/[（(][^（）()]*[）)]/g, " ").replace(/(^|\s)[a-z]+\.(?=\s|$)/gi, "。")
-      .replace(/…+/g, "，").replace(/[；;]/g, "，").replace(/\s+/g, "").replace(/^[。，]+|[。，]+$/g, "").replace(/[。，]{2,}/g, "。");
+  function zhSay(zh){                              // 不同詞性裡一樣的意思只唸一次（使用者 2026-12-13 指定）；跟 scripts/make_audio.py 的 zh_say 同一套
+    var seen = {}, out = [];
+    String(zh || "").replace(/[（(][^（）()]*[）)]/g, " ").split(/(?:^|\s)[a-z]+\.(?=\s|$)/i).forEach(function(g){
+      var items = [];
+      g.split(/[；;]/).forEach(function(i){
+        i = i.replace(/…+/g, "，").replace(/\s+/g, "").replace(/^[。，]+|[。，]+$/g, "").replace(/[。，]{2,}/g, "。");
+        if(i && !seen["_" + i]){ seen["_" + i] = 1; items.push(i); }
+      });
+      if(items.length) out.push(items.join("，"));
+    });
+    return out.join("。");
   }
   function zhVoice(){
     var vs = []; try{ vs = synth.getVoices() || []; }catch(e){}
