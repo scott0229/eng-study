@@ -7,6 +7,8 @@
 // POST /api/auth/logout    → 登出這台裝置
 // GET  /api/friends       → 要先登入。朋友圈：{friends, requests: 別人的邀請, invites: 我送出的邀請, inbox: 還沒答的題目, got: 收到、答過的題目和結果（每個朋友最新 3 題）, sent: 送出的題目和結果（每個朋友最新 3 題）}
 // POST /api/friends       → 要先登入。{"op":"add","email"}｜{"op":"accept"/"decline"/"cancel","id"}｜{"op":"remove","id"}｜{"op":"send","to":[id…],"item":{…}}｜{"op":"answer","id","pick","ok"}
+// GET  /api/push          → 要先登入。{key: 推播用的 VAPID 公開金鑰}（見 src/push.js）
+// POST /api/push          → 要先登入。{"op":"sub","sub":{endpoint,keys}}｜{"op":"unsub","endpoint"}：這台裝置收／不收推播通知
 // GET  /api/admin/users     → 只有管理者（ADMIN_EMAIL_HASHES）：所有帳號的名單和人數，給 /admin.html 用
 // POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "sk":{…}, "sl":{…}, "nick":{…}, "sel":{…}, "lr":時間, "lrNew":1, "pull":true}
 //                            跟這個帳號在 D1 裡的紀錄合併；pull 是 true 就回傳合併後的整份紀錄（加上版本 rev），不然只回 {"ok":true,"rev","prev"}。
@@ -51,6 +53,8 @@
 //   stats：e 比較新的整個取代（重新統計過了，舊的不算）；e 一樣就各裝置各自取較大值（次數只會增加），ws 取聯集；e 比較舊的不理。
 //   rv、cz、sk：每一格看 m，比較晚改的贏；刪除也是一種修改（留著 {x:1, m}，別台的舊資料才不會把它加回來）。
 
+import { pushApi, pushTo, pushLogout } from "./push.js";
+
 const USER = "u:", SESSION = "s:";
 // 單字：英文字母開頭，可含空白、連字號、撇號、重音字母（ice cream、e-book、o'clock、résumé）
 const WORD_KEY = /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9' .\-]{0,31}$/;   // 數字也可以（MP3 player）
@@ -74,7 +78,7 @@ const RENEW_AFTER_SEC = 30 * DAY;
 const AUTH_SEC = 600;                                   // 按下登入到 Google 送回來，最多 10 分鐘
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const p = url.pathname;
     if (p === "/api/version") return json({ id: env.CF_VERSION_METADATA?.id || null });
@@ -84,11 +88,22 @@ export default {
     if (p === "/api/auth/logout") return authLogout(request, env, url);
     if (p === "/api/progress") return progress(request, env, url);
     if (p === "/api/admin/users") return adminUsers(request, env);
-    if (p === "/api/friends") return friendsApi(request, env, url);
+    if (p === "/api/friends") return friendsApi(request, env, url, ctx);
+    if (p === "/api/push") return push(request, env, url);
     if (p.startsWith("/api/")) return json({ error: "not_found" }, 404);
     return env.ASSETS.fetch(request);
   },
 };
+
+/* ---------- 推播通知（見 src/push.js） ---------- */
+async function push(request, env, url) {
+  if (request.method !== "GET" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "GET, POST" });
+  if (request.method === "POST" && !sameOrigin(request, url)) return json({ error: "forbidden" }, 403);
+  const s = await session(request, env);
+  if (!s) return json({ error: "signed_out" }, 401);
+  const r = await pushApi(request, env, s, await uidOf(s.sub));
+  return r.error ? json({ error: r.error }, r.status || 400) : json(r);
+}
 
 /* ---------- 登入 ---------- */
 
@@ -230,7 +245,9 @@ function cleanItem(x) {
   return { w: x.w, m: x.m, x: xi, ch: x.ch.slice() };
 }
 function parseItem(t) { try { return JSON.parse(t); } catch { return null; } }
-async function friendsApi(request, env, url) {
+async function friendsApi(request, env, url, ctx) {
+  // 推播（src/push.js）：背景送，不拖慢回應
+  const notify = (uids, msg) => { const t = pushTo(env, uids, msg); if (ctx && ctx.waitUntil) ctx.waitUntil(t); };
   if (request.method !== "GET" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "GET, POST" });
   if (request.method === "POST" && !sameOrigin(request, url)) return json({ error: "forbidden" }, 403);
   const s = await session(request, env);
@@ -269,7 +286,9 @@ async function friendsApi(request, env, url) {
     }
     const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM friend_requests WHERE b = ?1").bind(p.uid).first();
     if (r && r.n >= REQ_MAX) return json({ error: "too_many" }, 400);
+    const had = await env.DB.prepare("SELECT 1 FROM friend_requests WHERE a = ?1 AND b = ?2").bind(self.uid, p.uid).first();
     await env.DB.prepare("INSERT INTO friend_requests (a, b, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING").bind(self.uid, p.uid, now).run();
+    if (!had) notify([p.uid], { title: self.name, body: "邀請你當朋友", tag: "fr-req" });
     return json({ ...(await friendsView(env, self)), invited: { id: p.uid, name: p.name } });
   }
   if (body.op === "accept") {
@@ -302,11 +321,13 @@ async function friendsApi(request, env, url) {
     if (!ok.length) return json({ error: "no_friend" }, 400);
     const it = JSON.stringify(item), stmts = [];
     let sentTo = 0;
+    const pushed = [];
     for (const id of ok) {
       const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM asks WHERE to_uid = ?1 AND answered_at IS NULL").bind(id).first();
       if (n && n.n >= PENDING_MAX) continue;                // 對方累積太多還沒答的：這次不送給他
       stmts.push(env.DB.prepare("INSERT INTO asks (from_uid, to_uid, item, created_at) VALUES (?1, ?2, ?3, ?4)").bind(self.uid, id, it, now));
       sentTo++;
+      pushed.push(id);
       // 同一個人發給同一個朋友、還沒答的最多 ASK_KEEP 題：新的蓋掉最舊的（使用者 2026-12-13 指定）
       stmts.push(env.DB.prepare(`DELETE FROM asks WHERE from_uid = ?1 AND to_uid = ?2 AND answered_at IS NULL AND id NOT IN
         (SELECT id FROM asks WHERE from_uid = ?1 AND to_uid = ?2 AND answered_at IS NULL ORDER BY id DESC LIMIT ?3)`).bind(self.uid, id, ASK_KEEP));
@@ -315,6 +336,7 @@ async function friendsApi(request, env, url) {
         (SELECT id FROM asks WHERE from_uid = ?1 AND to_uid = ?2 ORDER BY id DESC LIMIT ?3)`).bind(self.uid, id, ASK_KEEP));
     }
     if (stmts.length) await env.DB.batch(stmts);
+    notify(pushed, { title: self.name, body: "傳了一題給你", tag: "fr-ask" });
     return json({ ...(await friendsView(env, self)), sentTo });
   }
   if (body.op === "answer") {
@@ -436,7 +458,11 @@ async function authLogout(request, env, url) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
   if (!sameOrigin(request, url)) return json({ error: "forbidden" }, 403);
   const sid = cookies(request).sid;
-  if (sid) await env.DB.prepare("DELETE FROM progress WHERE id = ?1").bind(SESSION + (await sha256hex(sid))).run();
+  if (sid) {
+    const key = SESSION + (await sha256hex(sid));
+    await env.DB.prepare("DELETE FROM progress WHERE id = ?1").bind(key).run();
+    await pushLogout(env, key);                            // 登出的裝置不再收這個帳號的推播
+  }
   return json({ ok: true }, 200, { "Set-Cookie": cookie("sid", "", { maxAge: 0 }) });
 }
 
