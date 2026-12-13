@@ -5,8 +5,8 @@
 // GET  /api/auth/start     → 轉到 Google 的登入畫面
 // POST /api/auth/callback  → Google 登入完把 id_token 送回這裡（form_post），建立登入狀態後轉回首頁
 // POST /api/auth/logout    → 登出這台裝置
-// GET  /api/friends       → 要先登入。朋友圈：{code: 我的好友碼, friends:[{id,name}], inbox:[還沒答的題目], sent:[最近送出的題目和結果]}
-// POST /api/friends       → 要先登入。{"op":"add","code"}｜{"op":"remove","id"}｜{"op":"send","to":[id…],"item":{…}}｜{"op":"answer","id","pick","ok"}
+// GET  /api/friends       → 要先登入。朋友圈：{friends, requests: 別人的邀請, invites: 我送出的邀請, inbox: 還沒答的題目, sent: 最近送出的題目和結果}
+// POST /api/friends       → 要先登入。{"op":"add","email"}｜{"op":"accept"/"decline"/"cancel","id"}｜{"op":"remove","id"}｜{"op":"send","to":[id…],"item":{…}}｜{"op":"answer","id","pick","ok"}
 // GET  /api/admin/users     → 只有管理者（ADMIN_EMAIL_HASHES）：所有帳號的名單和人數，給 /admin.html 用
 // POST /api/progress       → 要先登入。body {"marks":{…}, "fsrs":{…}, "prefs":{…}, "stats":{…}, "dev":"…", "rv":{…}, "cz":{…}, "sk":{…}, "sl":{…}, "nick":{…}, "sel":{…}, "lr":時間, "lrNew":1, "pull":true}
 //                            跟這個帳號在 D1 裡的紀錄合併；pull 是 true 就回傳合併後的整份紀錄（加上版本 rev），不然只回 {"ok":true,"rev","prev"}。
@@ -154,14 +154,18 @@ async function adminUsers(request, env) {
 
 /* ---------- 朋友圈（2026-12-13 使用者要的）：加朋友、把題目發給朋友答 ----------
    資料表見 migrations/0002_friends.sql。第一次用到時這裡也會 CREATE TABLE IF NOT EXISTS，沒跑 migration 也能用。
-   加朋友：輸入對方的好友碼（或打開對方分享的 ?f=好友碼 連結），雙方直接變成朋友，不用再按接受。
+   加朋友（使用者 2026-12-13 指定用 Gmail 帳號）：輸入對方登入用的 email → 對方收到邀請，按「接受」才變成朋友
+   （不用接受的話，任何知道 email 的人都能把人加進來、一直發題目）。對方要先在這個網站登入過一次才找得到。
+   兩個人互相邀請＝直接變成朋友。
    題目：單字 {w: 單字, m: card／zh／listen（英→中／中→英／聽音）, x: 第幾句例句, ch: 四個選項（照送出時的順序）}，
          考題 {q: 題號}（只有句子填空，段落填空和閱讀理解要整篇文章，不發）。 */
-const FRIEND_MAX = 200, PENDING_MAX = 100, SEND_MAX = 50;
-const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const FRIEND_MAX = 200, PENDING_MAX = 100, SEND_MAX = 50, REQ_MAX = 50;
 const FRIEND_SQL = [
-  "CREATE TABLE IF NOT EXISTS people (uid TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, name TEXT NOT NULL, updated_at INTEGER NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS people (uid TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT NOT NULL, updated_at INTEGER NOT NULL)",
+  "CREATE INDEX IF NOT EXISTS people_email ON people (email)",
   "CREATE TABLE IF NOT EXISTS friends (a TEXT NOT NULL, b TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (a, b))",
+  "CREATE TABLE IF NOT EXISTS friend_requests (a TEXT NOT NULL, b TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (a, b))",
+  "CREATE INDEX IF NOT EXISTS friend_requests_b ON friend_requests (b)",
   "CREATE TABLE IF NOT EXISTS asks (id INTEGER PRIMARY KEY AUTOINCREMENT, from_uid TEXT NOT NULL, to_uid TEXT NOT NULL, item TEXT NOT NULL, created_at INTEGER NOT NULL, answered_at INTEGER, ok INTEGER, pick TEXT)",
   "CREATE INDEX IF NOT EXISTS asks_to ON asks (to_uid, answered_at)",
   "CREATE INDEX IF NOT EXISTS asks_from ON asks (from_uid, created_at)",
@@ -172,29 +176,39 @@ async function ensureFriendTables(env) {
   await env.DB.batch(FRIEND_SQL.map((q) => env.DB.prepare(q)));
   friendTables = true;
 }
-function friendCode() {
-  const a = crypto.getRandomValues(new Uint8Array(6));
-  return [...a].map((b) => CODE_CHARS[b % CODE_CHARS.length]).join("");
+// 一個帳號在朋友圈的那一列：從帳號紀錄（progress 的 u:<sub>）拿 email 和名字（自己設定的名字優先），沒有就建、改了就更新
+async function person(env, sub) {
+  const u = await env.DB.prepare(
+    "SELECT json_extract(data, '$.profile.email') AS email, json_extract(data, '$.profile.name') AS name, json_extract(data, '$.nick.v') AS nick FROM progress WHERE id = ?1"
+  ).bind(USER + sub).first();
+  if (!u) return null;
+  const uid = await uidOf(sub), email = str(u.email, 254).trim().toLowerCase();
+  const name = (str(u.nick, 20).trim() || str(u.name, 80) || email.split("@")[0] || "朋友").slice(0, 40);
+  const row = await env.DB.prepare("SELECT email, name FROM people WHERE uid = ?1").bind(uid).first();
+  if (!row || row.email !== email || row.name !== name) {
+    await env.DB.prepare("INSERT INTO people (uid, email, name, updated_at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(uid) DO UPDATE SET email = ?2, name = ?3, updated_at = ?4")
+      .bind(uid, email, name, Date.now()).run();
+  }
+  return { uid, email, name };
 }
-// 自己在朋友圈的那一列：沒有就建一列（配一個好友碼），名字改了就跟著改
-async function me2(env, s) {
-  const uid = s.uid || (await uidOf(s.sub));
-  const u = await env.DB.prepare("SELECT json_extract(data, '$.nick.v') AS nick FROM progress WHERE id = ?1").bind(USER + s.sub).first();
-  const name = (str(u && u.nick, 20).trim() || s.name || s.email.split("@")[0] || "朋友").slice(0, 40);
-  const row = await env.DB.prepare("SELECT code, name FROM people WHERE uid = ?1").bind(uid).first();
-  if (row) {
-    if (row.name !== name) await env.DB.prepare("UPDATE people SET name = ?2, updated_at = ?3 WHERE uid = ?1").bind(uid, name, Date.now()).run();
-    return { uid, code: row.code, name };
-  }
-  for (let i = 0; i < 8; i++) {
-    const code = friendCode();
-    const r = await env.DB.prepare("INSERT INTO people (uid, code, name, updated_at) VALUES (?1, ?2, ?3, ?4) ON CONFLICT DO NOTHING")
-      .bind(uid, code, name, Date.now()).run();
-    if (r && r.meta && r.meta.changes > 0) return { uid, code, name };
-    const again = await env.DB.prepare("SELECT code FROM people WHERE uid = ?1").bind(uid).first();
-    if (again) return { uid, code: again.code, name };     // 同時另一個請求先建好了
-  }
-  throw new Error("no_code");
+// email → 那個帳號（要在這個網站登入過）。Gmail 的點和大小寫不影響：a.b@gmail.com＝ab@gmail.com
+function normEmail(e) {
+  let [u, d] = String(e || "").trim().toLowerCase().split("@");
+  if (!u || !d) return "";
+  if (d === "googlemail.com") d = "gmail.com";
+  if (d === "gmail.com") u = u.split("+")[0].replace(/\./g, "");
+  return u + "@" + d;
+}
+async function findByEmail(env, email) {
+  const want = normEmail(email);
+  if (!want) return null;
+  const [u, d] = want.split("@");
+  const like = d === "gmail.com" ? "%@%gmail.com" : "%@" + d;
+  const rows = (await env.DB.prepare(
+    "SELECT id, json_extract(data, '$.profile.email') AS email FROM progress WHERE id LIKE 'u:%' AND lower(json_extract(data, '$.profile.email')) LIKE ?1"
+  ).bind(like).all()).results || [];
+  const hit = rows.find((r) => normEmail(r.email) === want);
+  return hit ? person(env, String(hit.id).slice(USER.length)) : null;
 }
 function cleanItem(x) {
   if (!x || typeof x !== "object") return null;
@@ -212,7 +226,8 @@ async function friendsApi(request, env, url) {
   const s = await session(request, env);
   if (!s) return json({ error: "signed_out" }, 401);
   await ensureFriendTables(env);
-  const self = await me2(env, s);
+  const self = await person(env, s.sub);
+  if (!self) return json({ error: "signed_out" }, 401);
   if (request.method === "GET") return json(await friendsView(env, self));
 
   const text = await request.text();
@@ -222,18 +237,39 @@ async function friendsApi(request, env, url) {
   if (!body || typeof body !== "object") return json({ error: "bad_json" }, 400);
   const now = Date.now();
 
-  if (body.op === "add") {
-    const code = str(body.code, 12).toUpperCase().replace(/[^A-Z0-9]/g, "");
-    const p = code && await env.DB.prepare("SELECT uid, name FROM people WHERE code = ?1").bind(code).first();
-    if (!p) return json({ error: "no_such_code" }, 404);
+  const isFriend = async (id) => !!(await env.DB.prepare("SELECT 1 FROM friends WHERE a = ?1 AND b = ?2").bind(self.uid, id).first());
+  const makeFriends = (id) => env.DB.batch([
+    env.DB.prepare("INSERT INTO friends (a, b, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING").bind(self.uid, id, now),
+    env.DB.prepare("INSERT INTO friends (a, b, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING").bind(id, self.uid, now),
+    env.DB.prepare("DELETE FROM friend_requests WHERE (a = ?1 AND b = ?2) OR (a = ?2 AND b = ?1)").bind(self.uid, id),
+  ]);
+  if (body.op === "add") {                                 // 用 email 邀請
+    const p = await findByEmail(env, str(body.email, 254));
+    if (!p) return json({ error: "no_such_user" }, 404);
     if (p.uid === self.uid) return json({ error: "self" }, 400);
+    if (await isFriend(p.uid)) return json({ ...(await friendsView(env, self)), already: { id: p.uid, name: p.name } });
     const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM friends WHERE a = ?1").bind(self.uid).first();
     if (n && n.n >= FRIEND_MAX) return json({ error: "too_many" }, 400);
-    await env.DB.batch([
-      env.DB.prepare("INSERT INTO friends (a, b, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING").bind(self.uid, p.uid, now),
-      env.DB.prepare("INSERT INTO friends (a, b, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING").bind(p.uid, self.uid, now),
-    ]);
-    return json({ ...(await friendsView(env, self)), added: { id: p.uid, name: p.name } });
+    // 對方也邀請過我：直接變成朋友
+    if (await env.DB.prepare("SELECT 1 FROM friend_requests WHERE a = ?1 AND b = ?2").bind(p.uid, self.uid).first()) {
+      await makeFriends(p.uid);
+      return json({ ...(await friendsView(env, self)), added: { id: p.uid, name: p.name } });
+    }
+    const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM friend_requests WHERE b = ?1").bind(p.uid).first();
+    if (r && r.n >= REQ_MAX) return json({ error: "too_many" }, 400);
+    await env.DB.prepare("INSERT INTO friend_requests (a, b, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING").bind(self.uid, p.uid, now).run();
+    return json({ ...(await friendsView(env, self)), invited: { id: p.uid, name: p.name } });
+  }
+  if (body.op === "accept") {
+    const id = str(body.id, 64);
+    if (!(await env.DB.prepare("SELECT 1 FROM friend_requests WHERE a = ?1 AND b = ?2").bind(id, self.uid).first())) return json(await friendsView(env, self));
+    await makeFriends(id);
+    return json(await friendsView(env, self));
+  }
+  if (body.op === "decline" || body.op === "cancel") {     // 拒絕別人的邀請／取消自己送出的邀請
+    const id = str(body.id, 64);
+    await env.DB.prepare("DELETE FROM friend_requests WHERE (a = ?1 AND b = ?2) OR (a = ?2 AND b = ?1)").bind(self.uid, id).run();
+    return json(await friendsView(env, self));
   }
   if (body.op === "remove") {
     const id = str(body.id, 64);
@@ -276,16 +312,20 @@ async function friendsApi(request, env, url) {
   return json({ error: "bad_op" }, 400);
 }
 async function friendsView(env, self) {
-  const [f, inbox, sent] = await env.DB.batch([
-    env.DB.prepare("SELECT p.uid AS id, p.name FROM friends f JOIN people p ON p.uid = f.b WHERE f.a = ?1 ORDER BY f.created_at").bind(self.uid),
+  const [f, rin, rout, inbox, sent] = await env.DB.batch([
+    env.DB.prepare("SELECT p.uid AS id, p.name, p.email FROM friends f JOIN people p ON p.uid = f.b WHERE f.a = ?1 ORDER BY f.created_at").bind(self.uid),
+    env.DB.prepare("SELECT p.uid AS id, p.name, p.email FROM friend_requests r JOIN people p ON p.uid = r.a WHERE r.b = ?1 ORDER BY r.created_at").bind(self.uid),
+    env.DB.prepare("SELECT p.uid AS id, p.name, p.email FROM friend_requests r JOIN people p ON p.uid = r.b WHERE r.a = ?1 ORDER BY r.created_at").bind(self.uid),
     env.DB.prepare(`SELECT a.id, a.from_uid, p.name, a.item, a.created_at FROM asks a LEFT JOIN people p ON p.uid = a.from_uid
                     WHERE a.to_uid = ?1 AND a.answered_at IS NULL ORDER BY a.created_at, a.id LIMIT ?2`).bind(self.uid, PENDING_MAX),
     env.DB.prepare(`SELECT a.id, a.to_uid, p.name, a.item, a.created_at, a.answered_at, a.ok, a.pick FROM asks a LEFT JOIN people p ON p.uid = a.to_uid
                     WHERE a.from_uid = ?1 ORDER BY a.created_at DESC, a.id DESC LIMIT 30`).bind(self.uid),
   ]);
   return {
-    code: self.code, name: self.name,
-    friends: (f.results || []).map((r) => ({ id: r.id, name: r.name })),
+    email: self.email, name: self.name,
+    friends: (f.results || []).map((r) => ({ id: r.id, name: r.name, email: r.email })),
+    requests: (rin.results || []).map((r) => ({ id: r.id, name: r.name, email: r.email })),   // 別人邀請我、我還沒接受的
+    invites: (rout.results || []).map((r) => ({ id: r.id, name: r.name, email: r.email })),    // 我邀請別人、對方還沒接受的
     inbox: (inbox.results || []).map((r) => ({ id: r.id, from: r.from_uid, name: r.name || "朋友", item: parseItem(r.item), t: r.created_at })).filter((r) => r.item),
     sent: (sent.results || []).map((r) => ({
       id: r.id, to: r.to_uid, name: r.name || "朋友", item: parseItem(r.item), t: r.created_at,
