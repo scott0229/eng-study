@@ -490,6 +490,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .stage{display:flex;flex-direction:column;align-items:center;gap:8px}
 .playov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:var(--ink);opacity:.09;z-index:1}
 .playov svg{width:min(150px,46%);height:auto}
+.playov.pop{animation:playov-pop .45s ease-out}
+@keyframes playov-pop{0%{opacity:.4;transform:scale(1.3)}100%{opacity:.09;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.playov.pop{animation:none}}
 .card{
   position:relative;
   width:100%;
@@ -4504,6 +4507,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
       el.playov.innerHTML = !pov ? "" : pov === "pause"
         ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4" width="4.5" height="16" rx="1"/><rect x="14" y="4" width="4.5" height="16" rx="1"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
+      // 換圖示時亮一下、放大再縮回去（使用者 2026-12-13 問點下去有沒有視覺效果）
+      if(pov){ el.playov.classList.remove("pop"); void el.playov.offsetWidth; el.playov.classList.add("pop"); }
     }
     if(playOn){ el.mCard.setAttribute("aria-pressed", "false"); el.mZh.setAttribute("aria-pressed", "false"); }
     // 混合鈕固定英→中＋中→英，不再標選了幾種（使用者 2026-12-12 指定）
