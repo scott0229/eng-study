@@ -6064,7 +6064,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var g = Math.max(0, Math.floor(num(d.scored)));        // 答對朋友的題：一題 100 分（使用者 2026-12-13 指定），伺服器說這次才算數才加
       if(g){
         state.ptsMine += g; state.ptsDirty = true; save(); scheduleSync(); renderTop();
-        if(fr.q === x){ $("frq-pts").textContent = "+" + g + " 分"; $("frq-pts").hidden = false; }
+        // 原本在選項下面寫「+100 分」，使用者 2026-12-13 說不用顯示；分數照加，上方的總分會變
       }
     }).catch(function(){ delete fr.done[x.id]; frRender(); });
   }
