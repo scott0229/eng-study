@@ -5823,7 +5823,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       l.textContent = x.name;
       var w = document.createElement("span"); w.className = "frsub"; w.textContent = frItemLabel(x.item); l.appendChild(w);
       var v = document.createElement("span");
-      if(x.ok === null){ v.className = "frwait"; v.textContent = "還沒答"; }
+      if(x.ok === null){ v.className = "frsub"; v.textContent = "還沒答"; }
       else if(x.ok){ v.className = "frok"; v.textContent = "✓︎"; }
       else{ v.className = "frbad"; v.textContent = "✗︎"; if(x.pick && !x.item.q){ v.title = "選了 " + x.pick; } }
       r.appendChild(l); r.appendChild(v); sent.appendChild(r);

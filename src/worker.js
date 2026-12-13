@@ -159,7 +159,7 @@ async function adminUsers(request, env) {
    兩個人互相邀請＝直接變成朋友。
    題目：單字 {w: 單字, m: card／zh／listen（英→中／中→英／聽音）, x: 第幾句例句, ch: 四個選項（照送出時的順序）}，
          考題 {q: 題號}（只有句子填空，段落填空和閱讀理解要整篇文章，不發）。 */
-const FRIEND_MAX = 200, PENDING_MAX = 100, SEND_MAX = 50, REQ_MAX = 50;
+const FRIEND_MAX = 200, PENDING_MAX = 100, ASK_KEEP = 3, SEND_MAX = 50, REQ_MAX = 50;
 const FRIEND_SQL = [
   "CREATE TABLE IF NOT EXISTS people (uid TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT NOT NULL, updated_at INTEGER NOT NULL)",
   "CREATE INDEX IF NOT EXISTS people_email ON people (email)",
@@ -305,6 +305,9 @@ async function friendsApi(request, env, url) {
       const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM asks WHERE to_uid = ?1 AND answered_at IS NULL").bind(id).first();
       if (n && n.n >= PENDING_MAX) continue;                // 對方累積太多還沒答的：這次不送給他
       stmts.push(env.DB.prepare("INSERT INTO asks (from_uid, to_uid, item, created_at) VALUES (?1, ?2, ?3, ?4)").bind(self.uid, id, it, now));
+      // 同一個人發給同一個朋友、還沒答的最多 ASK_KEEP 題：新的蓋掉最舊的（使用者 2026-12-13 指定）
+      stmts.push(env.DB.prepare(`DELETE FROM asks WHERE from_uid = ?1 AND to_uid = ?2 AND answered_at IS NULL AND id NOT IN
+        (SELECT id FROM asks WHERE from_uid = ?1 AND to_uid = ?2 AND answered_at IS NULL ORDER BY id DESC LIMIT ?3)`).bind(self.uid, id, ASK_KEEP));
     }
     if (stmts.length) await env.DB.batch(stmts);
     return json({ ...(await friendsView(env, self)), sentTo: stmts.length });
