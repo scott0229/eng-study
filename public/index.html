@@ -5805,6 +5805,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var tg = document.createElement("span"); tg.className = "setval";
       var hint = frHint(x.item);                          // 英→中寫單字、中→英寫中文（最多五個字），聽音不寫（使用者 2026-12-13 指定）
       if(hint){ var h = document.createElement("span"); h.className = "frhint"; h.textContent = hint; tg.appendChild(h); }
+      else if(x.item.m === "listen"){                       // 聽音題：放一個喇叭（使用者 2026-12-13 指定），不寫單字免得洩漏答案
+        tg.insertAdjacentHTML("beforeend", '<span class="frhint" aria-label="聽音"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>');
+      }
       tg.insertAdjacentHTML("beforeend", CHEV_SVG);   // 題型標籤（英→中／中→英／聽音）使用者 2026-12-13 說不用顯示
       b.appendChild(nm); b.appendChild(tg);
       b.addEventListener("click", function(){ frqOpen(x); });
