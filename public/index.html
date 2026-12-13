@@ -267,6 +267,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .frcnt,#acct.frdot .uname::after{background:var(--shu);color:#fff;border-radius:999px}
 .frcnt{display:inline-block;min-width:1.35em;padding:0 .4em;font-size:.78rem;font-weight:600;line-height:1.35em;text-align:center;font-variant-numeric:tabular-nums;margin-right:2px}
 .frcnt[hidden]{display:none}
+.frcnt.frcnt-q{background:var(--rule);color:var(--ink-soft)}   /* 送出的題目：只是數量、不是要處理的事，用灰底（收到的題目用紅底）。使用者 2026-12-13 指定數字做成 pill */
+.frfold .frcnt{margin:0 2px}
 .frqpts{margin-top:10px;text-align:center;color:var(--matcha);font-weight:600;font-variant-numeric:tabular-nums}
 .frqpts[hidden]{display:none}
 .frhint{color:var(--ink-soft);margin-right:.6em;white-space:nowrap}
@@ -1124,8 +1126,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <button class="lvx" id="frdlg-x" type="button" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="rfsec"><div class="rfh fxdlg-h">朋友圈</div></div>
       <div class="frsec" id="fr-req-sec" hidden><div class="setrows" id="fr-req"></div></div>
-      <div class="frsec" id="fr-inbox-sec" hidden><button class="frh frfold" id="fr-inbox-h" type="button" aria-expanded="false">收到的題目 <span id="fr-inbox-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-inbox" hidden></div></div>
-      <div class="frsec" id="fr-sent-sec" hidden><button class="frh frfold" id="fr-sent-h" type="button" aria-expanded="false">送出的題目 <span id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-sent" hidden></div></div>
+      <div class="frsec" id="fr-inbox-sec" hidden><button class="frh frfold" id="fr-inbox-h" type="button" aria-expanded="false">收到的題目 <span class="frcnt" id="fr-inbox-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-inbox" hidden></div></div>
+      <div class="frsec" id="fr-sent-sec" hidden><button class="frh frfold" id="fr-sent-h" type="button" aria-expanded="false">送出的題目 <span class="frcnt frcnt-q" id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-sent" hidden></div></div>
       <div class="frsec"><div class="setrows" id="fr-list"></div>
         <div class="fradd"><input id="fr-code" type="text" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="朋友的 Gmail 或暱稱" aria-label="朋友的 Gmail 或暱稱"><button class="outbtn in" id="fr-add" type="button">邀請</button></div>
         <div class="frmsg" id="fr-msg" hidden></div>
