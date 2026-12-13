@@ -296,8 +296,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .frrow.frsw .frdel{position:absolute;top:0;right:0;bottom:0;width:72px;display:flex;align-items:center;justify-content:center;background:var(--shu);color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;transform:translateX(100%)}
 .frrow.frsw.open > :not(.frname):not(.frwho):not(.frdel){transform:translateX(-80px)}   /* 名字留在原地，只有右邊讓位 */
 .frrow.frsw.open .frdel{transform:none}
-.frrow .frhov{visibility:hidden}                                   /* 好友列的「刪除」鈕：手機不顯示（用滑的），有滑鼠的裝置移上去才出現 */
-@media (hover:hover) and (pointer:fine){ .frrow:hover .frhov{visibility:visible} }
+.frrow .frhov{display:none}                                        /* 好友列的「刪除」、邀請中的「收回」：手機不顯示（用滑的），有滑鼠的裝置移上去才出現 */
+#fr-list .frrow{min-height:2.75em}                                 /* 沒按鈕的列和有按鈕的列一樣高 */
+@media (hover:hover) and (pointer:fine){ .frrow .frhov{display:inline-block;visibility:hidden} .frrow:hover .frhov{visibility:visible} }
 .frrow .frname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frrow .frsub{color:var(--ink-faint);font-size:.84rem;margin-left:.5em}
 .frtag{font-size:.8rem;color:var(--ai);background:var(--ai-wash);border-radius:6px;padding:.12em .45em;white-space:nowrap}
@@ -5799,9 +5800,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   /* 題目列往左滑出「刪除」：滑超過 30px 就打開，往右滑或點別的地方收回；按「刪除」才真的刪（使用者 2026-12-13 指定）。
      滑鼠拖曳也算。滑過之後那一下不算點擊，免得順便開了題目。 */
-  function frSwipe(row, id, onDel){   // onDel：按「刪除」要做的事；沒給就是刪掉 id 這一題
+  function frSwipe(row, id, onDel, label){   // onDel：按「刪除」要做的事；沒給就是刪掉 id 這一題
     row.classList.add("frsw");
-    var del = document.createElement("span"); del.className = "frdel"; del.setAttribute("role", "button"); del.textContent = "刪除";
+    var del = document.createElement("span"); del.className = "frdel"; del.setAttribute("role", "button"); del.textContent = label || "刪除";
     row.appendChild(del);
     var x0 = null, y0 = 0, moved = false;
     row.addEventListener("pointerdown", function(e){ x0 = e.clientX; y0 = e.clientY; moved = false; });
@@ -5892,10 +5893,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
     fr.data.invites.forEach(function(f){                  // 我邀請了、對方還沒接受的：綠字「邀請中」和「收回」
       var r = frPersonRow({name:f.name}), bt = document.createElement("span"); bt.className = "frbtns";   // 只寫暱稱：可以用暱稱邀請，不能讓人看到對方的 email（使用者 2026-12-13 同意）
       var w = document.createElement("span"); w.className = "frwait"; w.textContent = "邀請中";
-      var back = document.createElement("button"); back.type = "button"; back.className = "outbtn"; back.textContent = "收回";   // 對方還沒回答前可以收回（使用者 2026-12-13 指定）
-      back.addEventListener("click", function(){ frApi({op:"cancel", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
+      var back = document.createElement("button"); back.type = "button"; back.className = "outbtn frhov"; back.textContent = "收回";   // 和好友的「刪除」一樣：手機往左滑出「收回」，電腦滑鼠移上去才顯示（使用者 2026-12-13）   // 對方還沒回答前可以收回（使用者 2026-12-13 指定）
+      var undo = function(){ frApi({op:"cancel", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); }); };
+      back.addEventListener("click", undo);
       bt.appendChild(w); bt.appendChild(back);
       r.appendChild(bt); list.appendChild(r);
+      frSwipe(r, null, undo, "收回");
     });
     // 送出的題目（最近 30 個）
     var sent = $("fr-sent"); sent.innerHTML = "";
