@@ -52,7 +52,6 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   td.num:nth-child(5){text-align:right}
   td.num{text-align:left;font-size:.86rem;color:var(--ink-soft)}
   td.num::before{content:attr(data-l) " "}
-  td.dev{grid-column:1/-1}
 }
 </style>
 </head>
@@ -67,7 +66,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <div class="tile"><div class="n" id="t-30">0</div><div class="l">30 天內有用</div></div>
     </div>
     <table>
-      <thead><tr><th>名字</th><th>Email</th><th>最後使用</th><th class="num">練過的字</th><th class="num">分數</th><th class="num">登入裝置</th></tr></thead>
+      <thead><tr><th>名字</th><th>Email</th><th>最後使用</th><th class="num">練過的字</th><th class="num">登入裝置</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -77,12 +76,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   var $ = function(id){ return document.getElementById(id); };
   function fmt(n){ return Number(n || 0).toLocaleString("en-US"); }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
-  // 最後使用：今天寫幾點，7 天內寫幾天前，更早寫日期（都是這台裝置的時區）
+  // 最後使用：今天寫「今天」，7 天內寫幾天前，更早寫日期（都是這台裝置的時區）
   function when(t){
     if(!t) return "—";
     var d = new Date(t), now = new Date(), days = Math.floor((now - d) / 864e5);
     var p = function(x){ return (x < 10 ? "0" : "") + x; };
-    if(d.toDateString() === now.toDateString()) return "今天 " + p(d.getHours()) + ":" + p(d.getMinutes());
+    if(d.toDateString() === now.toDateString()) return "今天";   // 不寫幾點（使用者 2026-12-13）
     if(days < 7) return Math.max(1, days) + " 天前";
     return d.getFullYear() + "/" + p(d.getMonth() + 1) + "/" + p(d.getDate());
   }
@@ -101,8 +100,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
         "<td class=\"em\">" + esc(u.email) + "</td>" +
         "<td class=\"last" + (recent ? " recent" : "") + "\">" + when(u.last) + "</td>" +
         "<td class=\"num\" data-l=\"練過\">" + fmt(u.words) + "</td>" +
-        "<td class=\"num\" data-l=\"分數\">" + fmt(u.pts) + "</td>" +
-        "<td class=\"num dev\" data-l=\"登入裝置\">" + fmt(u.devices) + "</td></tr>";
+        "<td class=\"num dev\" data-l=\"登入裝置\">" + esc((u.devices || []).join("、") || "—") + "</td></tr>";
     }).join("");
     $("msg").hidden = true; $("main").hidden = false;
   }).catch(function(e){ $("msg").textContent = typeof e === "string" ? e : "載入失敗，請重新整理。"; });
