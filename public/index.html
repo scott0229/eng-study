@@ -5930,7 +5930,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var r = frPersonRow(f), bt = document.createElement("span"); bt.className = "frbtns frseg";
       var ok = document.createElement("button"); ok.type = "button"; ok.className = "outbtn in"; ok.textContent = "加好友";   // 原本是「接受」，使用者 2026-12-13 指定改
       ok.addEventListener("click", function(){ frApi({op:"accept", id:f.id}).then(function(d){ frSet(d); frMsg("已加入 " + f.name, true); }).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
-      var no = document.createElement("button"); no.type = "button"; no.className = "outbtn"; no.textContent = notify ? "再想想" : "拒絕";
+      var no = document.createElement("button"); no.type = "button"; no.className = "outbtn"; no.textContent = "再想想";   // 朋友圈裡原本寫「拒絕」，使用者 2026-12-13 指定也寫「再想想」；朋友圈這顆按了仍是把邀請拿掉
       no.addEventListener("click", notify ? function(){
         frLater[f.id] = 1;
         try{ localStorage.setItem("eng-frlater", JSON.stringify(frLater)); }catch(e){}
