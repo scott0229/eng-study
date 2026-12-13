@@ -5353,7 +5353,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* 播放（使用者 2026-12-13：「複習模式下，多一個自動播放的功能，就一直播，我聽就好」）：
      只在第一排選著「複習」時出現。每個字：唸單字 → 唸完停一下亮出中文（不算作答、不動熟練度）→ 再唸一次 → 停一下換下一個，一直循環。
      播放時字卡照英→中顯示、選項點了沒反應；再點「播放」、點別的模式、離開複習就停。開著時請螢幕不要自動關（Wake Lock） */
-  var playOn = false, playPaused = false, playTimer = null, playLock = null, PLAY_GAP = 700, PLAY_HOLD = 1500;
+  var playOn = false, playPaused = false, playTimer = null, playLock = null, PLAY_GAP = 2000, PLAY_HOLD = 2000;   // 同一個字兩次發音之間、第二次唸完到換下一個字：各 2 秒（使用者 2026-12-13 指定）
   function playWait(card, then){                   // 等發音唸完（最多 8 秒）再做下一步
     var t0 = Date.now();
     (function w(){
