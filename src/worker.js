@@ -210,6 +210,16 @@ async function findByEmail(env, email) {
   const hit = rows.find((r) => normEmail(r.email) === want);
   return hit ? person(env, String(hit.id).slice(USER.length)) : null;
 }
+// 暱稱 → 那個帳號（自己設的暱稱；沒設就用 Google 名字，和畫面上顯示的一樣；不分大小寫）。同名的不只一個就回 "many"，請對方改用 Gmail
+async function findByNick(env, nick) {
+  const want = String(nick || "").trim().toLowerCase();
+  if (!want) return null;
+  const rows = (await env.DB.prepare(
+    "SELECT id FROM progress WHERE id LIKE 'u:%' AND lower(trim(coalesce(nullif(trim(json_extract(data, '$.nick.v')), ''), json_extract(data, '$.profile.name')))) = ?1 LIMIT 2"
+  ).bind(want).all()).results || [];
+  if (rows.length > 1) return "many";
+  return rows.length ? person(env, String(rows[0].id).slice(USER.length)) : null;
+}
 function cleanItem(x) {
   if (!x || typeof x !== "object") return null;
   if (typeof x.q === "string") return QID.test(x.q) ? { q: x.q } : null;
@@ -243,8 +253,10 @@ async function friendsApi(request, env, url) {
     env.DB.prepare("INSERT INTO friends (a, b, created_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING").bind(id, self.uid, now),
     env.DB.prepare("DELETE FROM friend_requests WHERE (a = ?1 AND b = ?2) OR (a = ?2 AND b = ?1)").bind(self.uid, id),
   ]);
-  if (body.op === "add") {                                 // 用 email 邀請
-    const p = await findByEmail(env, str(body.email, 254));
+  if (body.op === "add") {                                 // 用 email 或暱稱邀請
+    const q = str(body.email, 254).trim();
+    const p = q.includes("@") ? await findByEmail(env, q) : await findByNick(env, q.slice(0, 20));
+    if (p === "many") return json({ error: "many" }, 409);
     if (!p) return json({ error: "no_such_user" }, 404);
     if (p.uid === self.uid) return json({ error: "self" }, 400);
     if (await isFriend(p.uid)) return json({ ...(await friendsView(env, self)), already: { id: p.uid, name: p.name } });
@@ -325,7 +337,7 @@ async function friendsView(env, self) {
     email: self.email, name: self.name,
     friends: (f.results || []).map((r) => ({ id: r.id, name: r.name, email: r.email })),
     requests: (rin.results || []).map((r) => ({ id: r.id, name: r.name, email: r.email })),   // 別人邀請我、我還沒接受的
-    invites: (rout.results || []).map((r) => ({ id: r.id, name: r.name, email: r.email })),    // 我邀請別人、對方還沒接受的
+    invites: (rout.results || []).map((r) => ({ id: r.id, name: r.name })),    // 我邀請別人、對方還沒接受的（不給 email：用暱稱邀請的人不該看到對方的 email）
     inbox: (inbox.results || []).map((r) => ({ id: r.id, from: r.from_uid, name: r.name || "朋友", item: parseItem(r.item), t: r.created_at })).filter((r) => r.item),
     sent: (sent.results || []).map((r) => ({
       id: r.id, to: r.to_uid, name: r.name || "朋友", item: parseItem(r.item), t: r.created_at,
