@@ -2475,9 +2475,22 @@ catch(e){ document.documentElement.classList.add("locked"); }
         shNow();
       }
     }
-    // 中→英：作答後唸單字（看「發音」開關），題目出來時唸會洩漏答案；英→中已經在換字時唸過；聽音：答錯再唸一次；克漏字不唸
+    // 中→英：作答後唸單字（看「發音」開關），題目出來時唸會洩漏答案；英→中：英文已經在換字時唸過，作答後唸中文；聽音：答錯再唸一次；克漏字不唸
     if(state.current.cloze){}
     else if(qMode() === "zh") speak(state.current.w);
+    // 英→中：選了答案之後唸中文意思（使用者 2026-12-13 指定；看「發音」開關）。答錯照舊先再唸一次英文，唸完接中文
+    else if(qMode() === "card"){
+      if(ok) speak(state.current.w, false, "zh");
+      else{
+        speak(state.current.w, true);
+        var zhCard = state.current, zhSeq = speakSeq, zhT0 = Date.now();
+        (function zhAfter(){
+          if(state.current !== zhCard || !state.revealed || speakSeq !== zhSeq) return;   // 換題了、或中間又唸了別的：不接
+          if(speakBusy() && Date.now() - zhT0 < 8000){ setTimeout(zhAfter, 100); return; }
+          speak(zhCard.w, false, "zh");
+        })();
+      }
+    }
     else if(!ok) speak(state.current.w, true);
     // 預設答對、答錯都停著，按字卡右邊的 > 再換下一張（使用者 2026-12-09 要的：答完要看字根拆解）。
     // 設定裡「單字自動播下一題」選了秒數（同一天加的）：答完停那麼久自動換；特效在放的時候至少等特效放完（時間同 autoNext）
