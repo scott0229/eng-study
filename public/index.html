@@ -5848,6 +5848,14 @@ catch(e){ document.documentElement.classList.add("locked"); }
       if(moved || row.classList.contains("open")){ e.stopImmediatePropagation(); e.preventDefault(); if(!moved) row.classList.remove("open"); moved = false; }
     }, true);
   }
+  function frResult(x){   // 題目的結果：還沒答／打勾／打叉（送出的題目和收到的題目共用）
+    var v = document.createElement("span");
+    if(x.ok === null){ v.className = "frsub"; v.textContent = "還沒答"; }
+    // 答對打勾、答錯打叉，用圖示不寫字（使用者 2026-12-13 指定；先前是「答對／答錯」文字）
+    else if(x.ok){ v.className = "frok"; v.setAttribute("aria-label", "答對"); v.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; }
+    else{ v.className = "frbad"; v.setAttribute("aria-label", "答錯"); v.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px"><path d="M6 6l12 12M18 6L6 18"/></svg>'; if(x.pick && !x.item.q){ v.title = "選了 " + x.pick; } }
+    return v;
+  }
   function frInboxRows(box){   // 收到的題目一列一列：朋友圈和好友通知共用
     box.innerHTML = "";
     frPending().forEach(function(x){
@@ -5888,9 +5896,18 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(!frNotify().length && !frPending().length) dlgShow($("frinv"), false);   // 都處理完了：好友通知的視窗自己關掉
     // 收到的題目
     var inbox = frPending(), box = $("fr-inbox");
-    $("fr-inbox-sec").hidden = !inbox.length;
-    $("fr-inbox-n").textContent = inbox.length;
+    var got = (fr.data.got || []).filter(function(x){ return !fr.done[x.id] || x.at; });   // 答過的也留著（每位朋友最新 3 題），看得到答對答錯（使用者 2026-12-13）
+    $("fr-inbox-sec").hidden = !inbox.length && !got.length;
+    $("fr-inbox-n").textContent = inbox.length || got.length;
+    $("fr-inbox-n").classList.toggle("frcnt-q", !inbox.length);   // 還有沒答的：紅底寫沒答的題數；都答完了：灰底寫總數
     frInboxRows(box);
+    got.forEach(function(x){
+      var r = document.createElement("div"); r.className = "setrow static frrow";
+      var l = document.createElement("span"); l.className = "frname"; l.textContent = x.name;
+      var rt = document.createElement("span");
+      var w = document.createElement("span"); w.className = "frhint"; w.textContent = frItemLabel(x.item); rt.appendChild(w);
+      rt.appendChild(frResult(x)); r.appendChild(l); r.appendChild(rt); box.appendChild(r);
+    });
     // 朋友
     var list = $("fr-list");
     frReqRows(list);                                      // 先列邀請我的人（加好友｜拒絕），接著才是好友
@@ -5932,11 +5949,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       l.textContent = x.name;
       var rt = document.createElement("span");   // 單字靠右、放在結果前面（使用者 2026-12-13 指定）
       var w = document.createElement("span"); w.className = "frhint"; w.textContent = frItemLabel(x.item); rt.appendChild(w);
-      var v = document.createElement("span");
-      if(x.ok === null){ v.className = "frsub"; v.textContent = "還沒答"; }
-      // 答對打勾、答錯打叉，用圖示不寫字（使用者 2026-12-13 指定；先前是「答對／答錯」文字）
-      else if(x.ok){ v.className = "frok"; v.setAttribute("aria-label", "答對"); v.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; }
-      else{ v.className = "frbad"; v.setAttribute("aria-label", "答錯"); v.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px"><path d="M6 6l12 12M18 6L6 18"/></svg>'; if(x.pick && !x.item.q){ v.title = "選了 " + x.pick; } }
+      var v = frResult(x);
       rt.appendChild(v); r.appendChild(l); r.appendChild(rt); frSwipe(r, x.id); sent.appendChild(r);
     });
   }
