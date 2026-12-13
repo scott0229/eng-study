@@ -917,8 +917,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     <div class="userbar">
       <button class="utext" id="acct" type="button" aria-label="登入和設定"><span class="uname" id="acct-label">登入</span></button>
       <span class="usep" aria-hidden="true"></span>
-      <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
-      <span class="usep" aria-hidden="true"></span>
+      <!-- 「困難模式／簡單模式」2026-12-13 使用者說不用顯示：藏起來（程式還在用 el.hardQuick），設定改在帳號對話框「增加選答案的難度」 -->
+      <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" hidden>簡單模式</button>
       <!-- 邀請通知（使用者 2026-12-13 指定放在分數左邊，原本叫「好友邀請」）：有人用 Gmail 邀請我、還沒接受時才出現，點了打開朋友圈按「接受」 -->
       <button class="utext frinv" id="fr-inv" type="button" hidden>好友通知</button>
       <span class="usep" id="fr-inv-sep" aria-hidden="true" hidden></span>
