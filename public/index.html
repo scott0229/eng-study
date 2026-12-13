@@ -1984,16 +1984,18 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if((!state.sound && !force) || !word) return;
     if(document.documentElement.classList.contains("locked")) return;   // 還沒登入：登入畫面後面不唸
     var entry = BY_WORD[word];
-    var text = ex ? (entry && entry.ex) : word;
+    var zhm = ex === "zh";                         // 唸中文意思（複習的播放）：播 audio/z/ 錄好的音檔，載不到退回內建的中文語音
+    var text = zhm ? "" : ex ? (entry && entry.ex) : word;
     if(text) text = text.replace(/\bsb\./g, "somebody").replace(/\bsth\./g, "something");   // 片語裡的 sb.／sth.：內建語音唸成完整的字
-    var path = "/audio/" + (ex ? "s/" : "w/") + audioName(word);
+    var path = "/audio/" + (zhm ? "z/" : ex ? "s/" : "w/") + audioName(word);
+    var voice = function(){ if(zhm) speakZh(entry && entry.zh); else speakWithVoice(text); };
     var my = ++speakSeq;
     try{ if(synth) synth.cancel(); }catch(e){}
     if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
     // 來電、別的 App 搶走聲音：interrupted／closed 的直接換新的
     if(actx && (actx.state === "interrupted" || actx.state === "closed")) dropAudio();
     var ctx = ensureAudio();
-    if(!ctx){ speakWithVoice(text); return; }
+    if(!ctx){ voice(); return; }
     if(ctx.state !== "running" && ctx.resume){    // 一定要在點擊當下呼叫
       var r = ctx.resume();
       if(r && r.catch) r.catch(function(){});
@@ -2014,7 +2016,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       playing = src;
     }, function(){
       if(my === speakLoading) speakLoading = 0;
-      if(my === speakSeq && ctx === actx) speakWithVoice(text);   // 檔案不存在、網路斷：退回內建語音
+      if(my === speakSeq && ctx === actx) voice();   // 檔案不存在、網路斷：退回內建語音
     });
   }
   /* 現在還有發音在下載或在唸嗎？「單字自動播下一題」要等唸完才開始倒數（使用者 2026-12-13 反映：還沒唸完就翻下一張）。
@@ -5389,10 +5391,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
         speak(c.w, true);
         playWait(c, function(){
           var next = function(){ playTimer = setTimeout(function(){ if(playOn && !playPaused && state.current === c) nextCard(); }, PLAY_HOLD); };
-          // 英文唸完兩次，停一下再唸中文意思（使用者 2026-12-13 指定）；這台沒有中文語音就跳過
+          // 英文唸完兩次，停一下再唸中文意思（使用者 2026-12-13 指定）
           playTimer = setTimeout(function(){
             if(!playOn || playPaused || state.current !== c) return;
-            if(speakZh(c.zh)) playWait(c, next); else next();
+            speak(c.w, true, "zh"); playWait(c, next);   // Google 錄的中文音檔（public/audio/z/）；載不到才用內建語音
           }, PLAY_ZH_GAP);
         });
       }, PLAY_GAP);
