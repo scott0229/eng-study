@@ -348,7 +348,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-send.sent{color:var(--ai)}
 .card-send{position:absolute;top:3px;right:calc(8px + 2.2rem + 2px);z-index:1;transition:color .12s,opacity .18s;width:auto;padding:0 .35rem;font-family:var(--f-ui);font-size:calc(.85rem + 1px);font-weight:500;line-height:1;white-space:nowrap}   /* 原本是紙飛機，使用者 2026-12-13 指定改成「出題」兩個字 */
 .card.fxon .card-send{opacity:0;pointer-events:none}
-.card-send::after{content:"";position:absolute;right:-2px;top:50%;width:1px;height:.95rem;margin-top:-.45rem;background:var(--ink-faint);opacity:.45}   /* 「出題」和右邊 X／中 之間的分隔線（使用者 2026-12-13） */
+.card-send::after{content:"";position:absolute;right:-5px;top:50%;width:1px;height:.95rem;margin-top:-.45rem;background:var(--ink-faint);opacity:.45}   /* 「出題」和右邊 X／中 之間的分隔線（使用者 2026-12-13） */
 .frq{width:400px}
 .frqcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 4px;text-align:center;color:var(--ink)}
 .frqcard .fw{font-family:var(--f-word);font-size:2rem;line-height:1.15;cursor:pointer;overflow-wrap:anywhere}
