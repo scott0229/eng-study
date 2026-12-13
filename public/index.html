@@ -296,6 +296,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frrow.frsw .frdel{position:absolute;top:0;right:0;bottom:0;width:72px;display:flex;align-items:center;justify-content:center;background:var(--shu);color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;transform:translateX(100%)}
 .frrow.frsw.open > :not(.frname):not(.frwho):not(.frdel){transform:translateX(-80px)}   /* 名字留在原地，只有右邊讓位 */
 .frrow.frsw.open .frdel{transform:none}
+.frrow.frsoff{cursor:default}.frrow.frsoff .frname{opacity:.45}   /* 出題給朋友：邀請中的人不能選 */
 .frrow .frhov{display:none}                                        /* 好友列的「刪除」、邀請中的「收回」：手機不顯示（用滑的），有滑鼠的裝置移上去才出現 */
 #fr-list .frrow{min-height:2.75em}                                 /* 沒按鈕的列和有按鈕的列一樣高 */
 @media (hover:hover) and (pointer:fine){ .frrow .frhov{display:inline-block;visibility:hidden} .frrow:hover .frhov{visibility:visible} }
@@ -6030,6 +6031,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
         r.appendChild(nm); r.appendChild(ck);
         r.addEventListener("click", function(){ r.setAttribute("aria-checked", r.getAttribute("aria-checked") === "true" ? "false" : "true"); sendBtn(); });
         list.appendChild(r);
+      });
+      fr.data.invites.forEach(function(f){                       // 邀請中的人也列出來，但還不是好友：灰掉不能勾（使用者 2026-12-13 指定）
+        var r = document.createElement("button"); r.type = "button"; r.className = "setrow frrow frsoff"; r.disabled = true;
+        var nm = document.createElement("span"); nm.className = "frname"; nm.textContent = f.name;
+        var w = document.createElement("span"); w.className = "frwait"; w.textContent = "邀請中";
+        r.appendChild(nm); r.appendChild(w); list.appendChild(r);
       });
       sendBtn();
     }
