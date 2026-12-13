@@ -2029,6 +2029,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* 現在還有發音在下載或在唸嗎？「單字自動播下一題」要等唸完才開始倒數（使用者 2026-12-13 反映：還沒唸完就翻下一張）。
      音訊沒在跑（被系統暫停）時時鐘不會走，就不算在唸 */
   var speakLoading = 0;
+  // 馬上安靜：正在唸的停掉，還在下載、還沒出聲的也作廢（複習的播放按暫停時用）
+  function stopSpeak(){
+    speakSeq++; speakLoading = 0;
+    if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
+    if(actx) lastEnd = actx.currentTime;
+    try{ if(synth) synth.cancel(); }catch(e){}
+  }
   function speakBusy(){
     if(speakLoading && speakLoading === speakSeq) return true;
     if(actx && actx.state === "running" && actx.currentTime < lastEnd) return true;
@@ -5517,7 +5524,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* 播放中再點一下＝暫停（使用者 2026-12-13 指定）：停在這個字，鈕上寫「暫停」→「繼續」；再點從這個字重新唸起。
      要回到作答，點英→中／中→英／混合 */
   el.mPlay.addEventListener("click", function(){
-    if(playOn && !playPaused){ playPaused = true; clearTimeout(playTimer); playWake(false); try{ if(synth) synth.cancel(); }catch(e){} renderTop(); return; }
+    // 暫停：聲音也馬上停。之前只停計時，剛送出去還在下載的發音會在暫停後才唸出來（使用者 2026-12-13 回報：點字卡沒暫停反而發音）
+    if(playOn && !playPaused){ playPaused = true; clearTimeout(playTimer); playWake(false); stopSpeak(); renderTop(); return; }
     if(playOn){ playResume(); return; }
     touched = true; ensureAudio();
     try{ if(synth){ var u0 = new SpeechSynthesisUtterance(" "); u0.volume = 0; u0.lang = "zh-TW"; synth.speak(u0); } }catch(e){}   // iPhone：內建語音要在點擊當下用過一次，之後才能自動唸中文
@@ -5534,7 +5542,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   document.addEventListener("visibilitychange", function(){
     if(document.hidden){
-      if(playOn && !playPaused){ playAway = true; clearTimeout(playTimer); try{ if(synth) synth.cancel(); }catch(e){} }
+      if(playOn && !playPaused){ playAway = true; clearTimeout(playTimer); stopSpeak(); }
       return;
     }
     if(!playAway) return;
