@@ -52,6 +52,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   td.num:nth-child(5){text-align:right}
   td.num{text-align:left;font-size:.86rem;color:var(--ink-soft)}
   td.num::before{content:attr(data-l) " "}
+  td.dev::before{content:none}   /* 裝置類型不寫「登入裝置」（使用者 2026-12-13） */
 }
 </style>
 </head>
@@ -66,7 +67,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <div class="tile"><div class="n" id="t-30">0</div><div class="l">30 天內有用</div></div>
     </div>
     <table>
-      <thead><tr><th>名字</th><th>Email</th><th>最後使用</th><th class="num">練過的字</th><th class="num">登入裝置</th></tr></thead>
+      <thead><tr><th>名字</th><th>Email</th><th>最後使用</th><th class="num">單字量</th><th class="num"></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -99,8 +100,8 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       return "<tr><td class=\"name\">" + esc(u.name || "（沒有名字）") + "</td>" +
         "<td class=\"em\">" + esc(u.email) + "</td>" +
         "<td class=\"last" + (recent ? " recent" : "") + "\">" + when(u.last) + "</td>" +
-        "<td class=\"num\" data-l=\"練過\">" + fmt(u.words) + "</td>" +
-        "<td class=\"num dev\" data-l=\"登入裝置\">" + esc((u.devices || []).join("、") || "—") + "</td></tr>";
+        "<td class=\"num\" data-l=\"單字量\">" + fmt(u.words) + "</td>" +
+        "<td class=\"num dev\" data-l=\"\">" + esc((u.devices || []).join("、") || "—") + "</td></tr>";
     }).join("");
     $("msg").hidden = true; $("main").hidden = false;
   }).catch(function(e){ $("msg").textContent = typeof e === "string" ? e : "載入失敗，請重新整理。"; });
