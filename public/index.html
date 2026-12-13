@@ -5959,6 +5959,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     $("fr-sent-sec").hidden = !fr.data.sent.length;
     if($("frqs").open && $(fr.list === "fr-sent" ? "fr-sent-sec" : "fr-inbox-sec").hidden) dlgShow($("frqs"), false);   // 清單刪到空了：視窗自己關掉
     $("fr-sent-n").textContent = fr.data.sent.length;
+    $("fr-sent-n").classList.toggle("frcnt-q", !fr.data.sent.some(function(x){ return x.ok === null; }));   // 還有對方沒答的題目：數字標色；都答完了才是灰底（使用者 2026-12-13）
     fr.data.sent.forEach(function(x){
       var r = document.createElement("div"); r.className = "setrow static frrow";
       var l = document.createElement("span"); l.className = "frname";
