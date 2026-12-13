@@ -314,7 +314,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frseg .outbtn{border-radius:0}
 .frseg .outbtn:first-child{border-radius:6px 0 0 6px;position:relative;z-index:1}
 .frseg .outbtn:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
-#frinv-list .frbtns .outbtn,#fr-req .frbtns .outbtn{padding:.38em .9em;font-size:.9rem}
+#frinv-list .frbtns .outbtn,#fr-list .frseg .outbtn{padding:.38em .9em;font-size:.9rem}
 #frinv-list{border-top:0;margin-top:0}   /* 好友通知標題下面不畫線（使用者 2026-12-13） */
 #frinv-list[hidden],#frinv-q[hidden]{display:none}
 #fr-req{border-top:0;margin-top:0}   /* 「別人邀請我」標題拿掉了（使用者 2026-12-13），上面也不畫線 */
@@ -5812,8 +5812,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     renderSend();
     if(!fr.data) return;
     // 朋友邀請：接受／拒絕
-    frReqRows($("fr-req"));
-    $("fr-req-sec").hidden = !fr.data.requests.length;
+    $("fr-req-sec").hidden = true;   // 邀請我的人改成和好友列在同一張名單（使用者 2026-12-13 指定，不要標題、不要分隔線）
     frReqRows($("frinv-list"), true);
     frInboxRows($("frinv-q"));
     $("frinv-q").hidden = !frPending().length;   // 沒有題目時整塊藏起來，不然邀請下面會多一條線
@@ -5825,7 +5824,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     $("fr-inbox-n").textContent = inbox.length;
     frInboxRows(box);
     // 朋友
-    var list = $("fr-list"); list.innerHTML = "";
+    var list = $("fr-list");
+    frReqRows(list);                                      // 先列邀請我的人（加好友｜拒絕），接著才是好友
     fr.data.friends.forEach(function(f){
       var r = frPersonRow(f);
       var del = document.createElement("button"); del.type = "button"; del.className = "outbtn"; del.textContent = "刪除";   // 原本是 ✕，使用者 2026-12-13 指定改成「刪除」
@@ -5836,7 +5836,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       r.appendChild(del);
       list.appendChild(r);
     });
-    if(!fr.data.friends.length && !fr.data.invites.length){   // 一個朋友都沒有（使用者 2026-12-13 指定要寫出來）
+    if(!fr.data.friends.length && !fr.data.invites.length && !fr.data.requests.length){   // 一個朋友都沒有（使用者 2026-12-13 指定要寫出來）
       var em0 = document.createElement("div"); em0.className = "setrow static frrow frnone"; em0.textContent = "目前沒有好友";
       list.appendChild(em0);
     }
