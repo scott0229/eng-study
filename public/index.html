@@ -420,7 +420,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .uname{display:block;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .usep{flex:none;width:1px;height:1.05em;background:var(--rule-strong)}
 .usep[hidden],.utext[hidden]{display:none}
-.utext.frinv{color:var(--shu);font-weight:600;white-space:nowrap}
+.utext.frinv{white-space:nowrap}   /* 「通知」用一般顏色，數字放橘色 pill（使用者 2026-12-13 指定；原本整個是橘紅粗體） */
+.utext.frinv .frcnt{margin:0 0 0 4px}
 .umode{flex:none;white-space:nowrap}
 /* 分數（使用者 2026-12-08 指定；一開始是彩蛋數量）：接在模式後面，彩色的拉炮圖示＋數字。點一下問要不要歸零（是按鈕，樣子不變） */
 .score{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:.9rem;color:var(--ink);font-variant-numeric:tabular-nums;
@@ -5845,11 +5846,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
     $("fr-open").hidden = !on;
     var reqs = n;   // 邀請＋朋友出給我還沒答的題目（使用者 2026-12-13 指定題目也算進來）
     $("fr-inv").hidden = $("fr-inv-sep").hidden = !reqs;
-    $("fr-inv").textContent = "通知 " + reqs;   // 原本是「好友通知」，使用者 2026-12-13 指定改成「通知」
+    $("fr-inv").innerHTML = '通知<span class="frcnt">' + reqs + "</span>";   // 原本是「好友通知」，使用者 2026-12-13 指定改成「通知」
     $("fr-cnt").hidden = !n; $("fr-cnt").textContent = n;
     var nf = on && fr.data ? fr.data.friends.length : 0;
     $("fr-num").textContent = nf ? nf + " 位好友" : "";
-    el.acct.classList.toggle("frdot", n > 0);
+    // 名字右上角原本有個紅點（frdot），使用者 2026-12-13 說不用：旁邊已經有「通知 N」
     renderSend();
     if(!fr.data) return;
     // 朋友邀請：接受／拒絕
