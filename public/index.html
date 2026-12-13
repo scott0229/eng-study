@@ -1971,7 +1971,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var r = ctx.resume();
       if(r && r.catch) r.catch(function(){});
     }
+    speakLoading = my;                             // 音檔還在下載：自動換題要等（speakBusy）
     loadBuffer(path, ctx).then(function(a){
+      if(my === speakLoading) speakLoading = 0;
       if(my !== speakSeq || ctx !== actx) return; // 已經換下一個了，或音訊已經重建
       var buf = a.buf;
       var src = ctx.createBufferSource();
@@ -1984,8 +1986,18 @@ catch(e){ document.documentElement.classList.add("locked"); }
       lastEnd = Math.max(when, now) + buf.duration - a.lead;
       playing = src;
     }, function(){
+      if(my === speakLoading) speakLoading = 0;
       if(my === speakSeq && ctx === actx) speakWithVoice(text);   // 檔案不存在、網路斷：退回內建語音
     });
+  }
+  /* 現在還有發音在下載或在唸嗎？「單字自動播下一題」要等唸完才開始倒數（使用者 2026-12-13 反映：還沒唸完就翻下一張）。
+     音訊沒在跑（被系統暫停）時時鐘不會走，就不算在唸 */
+  var speakLoading = 0;
+  function speakBusy(){
+    if(speakLoading && speakLoading === speakSeq) return true;
+    if(actx && actx.state === "running" && actx.currentTime < lastEnd) return true;
+    try{ if(synth && (synth.speaking || synth.pending)) return true; }catch(e){}
+    return false;
   }
 
   /* ---------- 牌堆 ---------- */
@@ -2428,8 +2440,15 @@ catch(e){ document.documentElement.classList.add("locked"); }
         nextCard();
       };
       autoGo.fx = el.card.classList.contains("fxon") && !fxShatterKind;
+      /* 倒數要等發音唸完才開始（中→英答完才唸、英→中出題時唸的可能還沒唸完）。之前是一答完就開始算，
+         音檔下載慢一點或字比較長時，還沒唸完就換掉（使用者 2026-12-13 反映）。最多等 8 秒，網路卡住也不會停在這 */
+      var autoWait = function(){
+        if(state.current !== autoCard || !state.revealed) return;
+        if(speakBusy() && Date.now() - autoT0 < 8000){ quizTimer = setTimeout(autoWait, 100); return; }
+        quizTimer = setTimeout(autoGo, state.auto * 1000);
+      };
       clearTimeout(quizTimer);
-      quizTimer = setTimeout(autoGo, state.auto * 1000);
+      autoWait();
     }
   }
   /* 答對後自動換題：停 1.2 秒（噴火燒焦、飛機撞字的特效在放時停 2.3 秒，小鳥叼字 2.7 秒，沖進馬桶 1.9 秒）。
