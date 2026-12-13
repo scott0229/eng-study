@@ -5387,9 +5387,41 @@ catch(e){ document.documentElement.classList.add("locked"); }
       playTimer = setTimeout(function(){
         if(!playOn || playPaused || state.current !== c) return;
         speak(c.w, true);
-        playWait(c, function(){ playTimer = setTimeout(function(){ if(playOn && !playPaused && state.current === c) nextCard(); }, PLAY_HOLD); });
+        playWait(c, function(){
+          var next = function(){ playTimer = setTimeout(function(){ if(playOn && !playPaused && state.current === c) nextCard(); }, PLAY_HOLD); };
+          // 英文唸完兩次，停一下再唸中文意思（使用者 2026-12-13 指定）；這台沒有中文語音就跳過
+          playTimer = setTimeout(function(){
+            if(!playOn || playPaused || state.current !== c) return;
+            if(speakZh(c.zh)) playWait(c, next); else next();
+          }, PLAY_ZH_GAP);
+        });
       }, PLAY_GAP);
     });
+  }
+  /* 播放時唸中文意思：用瀏覽器內建的中文語音（沒有錄音檔；英文是錄好的 mp3）。詞性（adj.、v.）和括號裡的補充不唸，
+     「；」換成停頓。挑台灣中文的語音，沒有就用其他中文；完全沒有中文語音回 false */
+  var PLAY_ZH_GAP = 700;
+  function zhSay(zh){
+    return String(zh || "").replace(/[（(][^（）()]*[）)]/g, " ").replace(/(^|\s)[a-z]+\.(?=\s|$)/gi, "。")
+      .replace(/…+/g, "，").replace(/[；;]/g, "，").replace(/\s+/g, "").replace(/^[。，]+|[。，]+$/g, "").replace(/[。，]{2,}/g, "。");
+  }
+  function zhVoice(){
+    var vs = []; try{ vs = synth.getVoices() || []; }catch(e){}
+    var pick = function(re){ return vs.filter(function(v){ return re.test(v.lang.replace("_", "-")); })[0]; };
+    return pick(/^zh-TW/i) || pick(/^zh-Hant/i) || pick(/^cmn-Hant/i) || pick(/^zh-CN/i) || pick(/^zh(?!-HK)/i) || null;
+  }
+  function speakZh(zh){
+    var text = zhSay(zh);
+    if(!synth || !text || document.documentElement.classList.contains("locked")) return false;
+    try{
+      var v = zhVoice(), vs = synth.getVoices() || [];
+      if(!v && vs.length) return false;             // 語音清單拿到了但沒有中文的：跳過（清單還沒載好的瀏覽器照樣試，交給 lang）
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = v ? v.lang.replace("_", "-") : "zh-TW"; if(v){ try{ u.voice = v; }catch(e){} }
+      synth.speak(u);
+      return true;
+    }catch(e){ return false; }
   }
   function playWake(on){
     try{
@@ -5398,15 +5430,16 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }catch(e){}
   }
   function stopPlay(){
-    playOn = false; playPaused = false; clearTimeout(playTimer); playWake(false);
+    playOn = false; playPaused = false; clearTimeout(playTimer); playWake(false); try{ if(synth) synth.cancel(); }catch(e){}
     renderTop(); renderChoices();   // 選項放回四格（播放時只放正確的那一格）
   }
   /* 播放中再點一下＝暫停（使用者 2026-12-13 指定）：停在這個字，鈕上寫「暫停」→「繼續」；再點從這個字重新唸起。
      要回到作答，點英→中／中→英／混合 */
   el.mPlay.addEventListener("click", function(){
-    if(playOn && !playPaused){ playPaused = true; clearTimeout(playTimer); playWake(false); renderTop(); return; }
+    if(playOn && !playPaused){ playPaused = true; clearTimeout(playTimer); playWake(false); try{ if(synth) synth.cancel(); }catch(e){} renderTop(); return; }
     if(playOn){ touched = true; ensureAudio(); playPaused = false; playWake(true); renderTop(); playRun(); return; }
     touched = true; ensureAudio();
+    try{ if(synth){ var u0 = new SpeechSynthesisUtterance(" "); u0.volume = 0; u0.lang = "zh-TW"; synth.speak(u0); } }catch(e){}   // iPhone：內建語音要在點擊當下用過一次，之後才能自動唸中文
     playOn = true; playWake(true);
     clearHistory(); clearTimeout(quizTimer);
     nextCard();
