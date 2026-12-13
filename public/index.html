@@ -5847,12 +5847,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
       r.appendChild(bt); box.appendChild(r);
     });
   }
-  function frPersonRow(f){                        // 一列：名字，下面一行小字 email
+  function frPersonRow(f){                        // 一列：名字
     var r = document.createElement("div"); r.className = "setrow static frrow";
     var who = document.createElement("span"); who.className = "frwho";
     var nm = document.createElement("span"); nm.className = "frname"; nm.textContent = f.name;
     who.appendChild(nm);
-    if(f.email){ var em = document.createElement("span"); em.className = "frmail"; em.textContent = f.email; who.appendChild(em); } r.appendChild(who);
+    r.appendChild(who);   // 只寫名字，不顯示 email（使用者 2026-12-13 指定）
     return r;
   }
   function frDelBtn(word, run){                   // ✕：點一下變成文字（移除／拒絕／取消），再點一次才真的做
