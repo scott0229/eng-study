@@ -300,6 +300,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frbtns .outbtn{margin:0}
 .frrow .outbtn{margin:0;flex:none}
 .outbtn.sure{border-color:var(--shu);color:var(--shu)}
+.fradd .outbtn:disabled{border-color:var(--rule-strong);background:none;color:var(--ink-faint);cursor:default}   /* 還沒輸入：邀請鈕變灰不能按（使用者 2026-12-13） */
 .frbtns.frseg{gap:0}
 .frseg .outbtn{border-radius:0}
 .frseg .outbtn:first-child{border-radius:6px 0 0 6px;position:relative;z-index:1}
@@ -917,8 +918,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     <div class="userbar">
       <button class="utext" id="acct" type="button" aria-label="登入和設定"><span class="uname" id="acct-label">登入</span></button>
       <span class="usep" aria-hidden="true"></span>
-      <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" title="選項難度，點一下切換。困難：錯的選項會挑長得像的字，以及同詞性、同等級的字">簡單模式</button>
-      <span class="usep" aria-hidden="true"></span>
+      <!-- 「困難模式／簡單模式」2026-12-13 使用者說不用顯示：藏起來（程式還在用 el.hardQuick），設定改在帳號對話框「增加選答案的難度」 -->
+      <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" hidden>簡單模式</button>
       <!-- 邀請通知（使用者 2026-12-13 指定放在分數左邊，原本叫「好友邀請」）：有人用 Gmail 邀請我、還沒接受時才出現，點了打開朋友圈按「接受」 -->
       <button class="utext frinv" id="fr-inv" type="button" hidden>好友通知</button>
       <span class="usep" id="fr-inv-sep" aria-hidden="true" hidden></span>
@@ -5886,12 +5887,15 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(!email) return;
     if(email.indexOf("@") >= 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ frMsg("請輸入完整的 Gmail，例如 name@gmail.com"); return; }
     frApi({op:"add", email:email}).then(function(d){
-      inp.value = ""; frSet(d);
+      inp.value = ""; frAddState(); frSet(d);
       if(d.added) frMsg("已加入 " + d.added.name, true);
       else if(d.already) frMsg(d.already.name + " 已經是朋友了", true);
       else frMsg("");   // 邀請送出：列表已顯示「邀請中」，不另外寫字（使用者 2026-12-13 指定）
     }).catch(function(e){ frMsg(e === "no_such_user" ? "找不到這個帳號，請對方先登入一次" : e === "many" ? "有好幾個人用這個暱稱，請改輸入 Gmail" : e === "self" ? "這是你自己的帳號" : "沒有成功，請再試一次"); });
   }
+  function frAddState(){ $("fr-add").disabled = !$("fr-code").value.trim(); }   // 沒輸入時邀請鈕 disable
+  frAddState();
+  $("fr-code").addEventListener("input", frAddState);
   $("fr-add").addEventListener("click", frAdd);
   $("fr-code").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); frAdd(); } });
   /* 發給朋友：字卡左上角的紙飛機 */
