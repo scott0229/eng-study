@@ -270,6 +270,8 @@ header{display:flex;flex-direction:column;gap:14px}
 #acct.frdot .uname::after{content:"";position:absolute;top:1px;right:0;width:7px;height:7px}
 .frdlg{width:360px}
 .frsec{display:flex;flex-direction:column}
+.frsec[hidden]{display:none}   /* 沒有東西的區塊整個不佔位置：之前空的區塊還在，標題下面空一大塊（使用者 2026-12-13 說太大） */
+#frdlg .frsec:first-of-type{margin-top:0}
 .frsec + .frsec{margin-top:10px}
 .frh{font-size:.8rem;color:var(--ink-faint);margin-bottom:2px}
 .frsec .setrows{margin-top:0}
