@@ -68,7 +68,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <div class="tile"><div class="n" id="t-30">0</div><div class="l">30 天內有用</div></div>
     </div>
     <table>
-      <thead><tr><th>帳號</th><th>名字</th><th>最後使用</th><th class="num">單字量</th><th class="num">登入裝置</th></tr></thead>
+      <thead><tr><th>帳號</th><th>暱稱</th><th>最後使用</th><th class="num">單字量</th><th class="num">登入裝置</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -99,7 +99,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
     $("rows").innerHTML = (d.users || []).map(function(u, i){
       var recent = Date.now() - u.last < 7 * 864e5;
       return "<tr><td class=\"em\"><span class=\"no\">" + (i + 1) + ".</span>" + esc(u.email) + "</td>" +
-        "<td class=\"name\">" + esc(u.name || "（沒有名字）") + "</td>" +
+        "<td class=\"name\">" + esc(u.name || "（沒有暱稱）") + "</td>" +
         "<td class=\"last" + (recent ? " recent" : "") + "\">" + when(u.last) + "</td>" +
         "<td class=\"num\" data-l=\"單字量\">" + fmt(u.words) + "</td>" +
         "<td class=\"num dev\" data-l=\"\">" + esc((u.devices || []).join("、")) + "</td></tr>";
