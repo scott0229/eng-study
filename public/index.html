@@ -269,6 +269,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frcnt[hidden]{display:none}
 .frqpts{margin-top:10px;text-align:center;color:var(--matcha);font-weight:600;font-variant-numeric:tabular-nums}
 .frqpts[hidden]{display:none}
+.frhint{color:var(--ink-soft);margin-right:.6em;white-space:nowrap}
 #acct.frdot .uname{overflow:visible;position:relative;padding-right:10px}
 #acct.frdot .uname::after{content:"";position:absolute;top:1px;right:0;width:7px;height:7px}
 .frdlg{width:360px}
@@ -5761,6 +5762,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function frPending(){
     return fr.data ? fr.data.inbox.filter(function(x){ return !fr.done[x.id]; }) : [];
   }
+  function frHint(it){
+    if(it.q || it.m === "listen") return "";
+    if(it.m === "card") return it.w;
+    var e = BY_WORD[it.w]; if(!e) return "";
+    var z = quizZh(e.zh).replace(/\b[a-z]+\.\s*/gi, "").split(/[；;，,\s]/).filter(Boolean)[0] || "";
+    return Array.from(z).slice(0, 5).join("");
+  }
   function frItemLabel(it){
     if(it.q){ var q = CLOZE.filter(function(x){ return x.id === it.q; })[0]; return "考題 " + (q ? q.no : ""); }
     return it.w;
@@ -5789,6 +5797,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var nm = document.createElement("span"); nm.className = "frname"; nm.textContent = x.name;
       var tg = document.createElement("span"); tg.className = "setval";
       var t = document.createElement("span"); t.className = "frtag"; t.textContent = x.item.q ? "考題" : FR_MODE[x.item.m];
+      var hint = frHint(x.item);                          // 英→中寫單字、中→英寫中文（最多五個字），聽音不寫（使用者 2026-12-13 指定）
+      if(hint){ var h = document.createElement("span"); h.className = "frhint"; h.textContent = hint; tg.appendChild(h); }
       tg.appendChild(t); tg.insertAdjacentHTML("beforeend", CHEV_SVG);
       b.appendChild(nm); b.appendChild(tg);
       b.addEventListener("click", function(){ frqOpen(x); });
