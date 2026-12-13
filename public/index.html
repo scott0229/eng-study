@@ -346,6 +346,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvreset.frgo:disabled{opacity:.45;cursor:default}
 @media (hover:hover){.lvreset.frgo:hover{border-color:var(--ai);color:var(--ai)}}
 .card-send.sent{color:var(--ai)}
+.card-send{position:absolute;top:3px;right:calc(8px + 2.2rem + 2px);z-index:1;transition:color .12s,opacity .18s;width:auto;padding:0 .35rem;font-family:var(--f-ui);font-size:calc(.85rem + 1px);font-weight:500;line-height:1;white-space:nowrap}   /* 原本是紙飛機，使用者 2026-12-13 指定改成「出題」兩個字 */
+.card.fxon .card-send{opacity:0;pointer-events:none}
+.card-send::after{content:"";position:absolute;right:-5px;top:50%;width:1px;height:.95rem;margin-top:-.45rem;background:var(--ink-faint);opacity:.45}   /* 「出題」和右邊 X／中 之間的分隔線（使用者 2026-12-13） */
 .frq{width:400px}
 .frqcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 4px;text-align:center;color:var(--ink)}
 .frqcard .fw{font-family:var(--f-word);font-size:2rem;line-height:1.15;cursor:pointer;overflow-wrap:anywhere}
@@ -1060,7 +1063,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="setrows">
         <!-- 朋友圈（2026-12-13）：登入後才有。右邊的數字＝朋友發來、還沒答的題目 -->
         <button class="setrow" id="fr-open" type="button" aria-haspopup="dialog" hidden>
-          <span>一緒に勉強</span>
+          <span>一緒に勉強<span class="frsay" id="fr-say2" role="button" tabindex="0" title="發音" aria-label="發音"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span></span>
           <span class="setval"><span class="frnum" id="fr-num"></span><span class="frcnt" id="fr-cnt" hidden></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
         <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
@@ -1307,12 +1310,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
             <path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7C19.5 15.9 12 20.5 12 20.5z"/>
           </svg>
         </button>
-        <!-- 發給朋友（朋友圈，2026-12-13）：登入後、單字卡和句子填空才有 -->
-        <button class="card-heart card-send" id="card-send" type="button" title="出題給朋友" aria-label="出題給朋友" hidden>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/></svg>
-        </button>
         <span class="card-level" id="card-level" hidden></span>
       </div>
+      <!-- 發給朋友（2026-12-13）：放在右上角 X 的左邊（使用者 2026-12-13 指定）：登入後、單字卡和句子填空才有 -->
+      <button class="card-heart card-send" id="card-send" type="button" title="出題給朋友" aria-label="出題給朋友" hidden>出題</button>
       <button class="card-next prev" id="card-prev" type="button" title="上一題" aria-label="上一題">
         <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 5l-7 7 7 7"/>
@@ -5993,7 +5994,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       this.setAttribute("aria-expanded", open ? "true" : "false"); $(id).hidden = !open;
     });
   });
-  $("fr-say").addEventListener("click", function(){   // 唸標題：播 Google 錄的音檔 public/audio/x/issho.mp3，載不到才退回瀏覽器內建的日文語音
+  function frSay(){   // 唸標題：播 Google 錄的音檔 public/audio/x/issho.mp3，載不到才退回瀏覽器內建的日文語音
     function voice(){
       if(!synth) return;
       try{
@@ -6019,7 +6020,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
       lastEnd = Math.max(when, now) + a.buf.duration - a.lead;
       playing = src;
     }, function(){ if(my === speakSeq && ctx === actx) voice(); });
-  });
+  }
+  $("fr-say").addEventListener("click", frSay);
+  $("fr-say2").addEventListener("click", function(e){ e.stopPropagation(); frSay(); });   // 帳號選單那一列的喇叭：只唸，不打開視窗
+  $("fr-say2").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); e.stopPropagation(); frSay(); } });
   $("fr-add").addEventListener("click", frAdd);
   $("fr-code").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); frAdd(); } });
   /* 發給朋友：字卡左上角的紙飛機 */
@@ -6035,7 +6039,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function renderSend(){
     if(!fr) return;
     var b = $("card-send"), it = sendItem();
-    b.hidden = !it;
+    b.hidden = !it || !(fr.data && fr.data.friends.length);   // 還沒有已加入的好友（只有邀請中也算沒有）就不顯示「出題」（使用者 2026-12-13）
     b.classList.toggle("sent", !!(it && fr.sentKeys[sendKey(it)]));
   }
   var frPicked = {};
