@@ -288,6 +288,12 @@ header{display:flex;flex-direction:column;gap:14px}
 .frsec .setrows{margin-top:0}
 .frsec .setrows:empty{display:none}
 .frrow{color:var(--ink)}
+/* 題目列往左滑：右邊滑出紅色「刪除」（使用者 2026-12-13 指定） */
+.frrow.frsw{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.frrow.frsw > *{transition:transform .18s}
+.frrow.frsw .frdel{position:absolute;top:0;right:0;bottom:0;width:72px;display:flex;align-items:center;justify-content:center;background:var(--shu);color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;transform:translateX(100%)}
+.frrow.frsw.open > :not(.frname){transform:translateX(-80px)}   /* 名字留在原地，只有右邊讓位 */
+.frrow.frsw.open .frdel{transform:none}
 .frrow .frname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frrow .frsub{color:var(--ink-faint);font-size:.84rem;margin-left:.5em}
 .frtag{font-size:.8rem;color:var(--ai);background:var(--ai-wash);border-radius:6px;padding:.12em .45em;white-space:nowrap}
@@ -5786,6 +5792,33 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(it.q){ var q = CLOZE.filter(function(x){ return x.id === it.q; })[0]; return "考題 " + (q ? q.no : ""); }
     return it.w;
   }
+  /* 題目列往左滑出「刪除」：滑超過 30px 就打開，往右滑或點別的地方收回；按「刪除」才真的刪（使用者 2026-12-13 指定）。
+     滑鼠拖曳也算。滑過之後那一下不算點擊，免得順便開了題目。 */
+  function frSwipe(row, id){
+    row.classList.add("frsw");
+    var del = document.createElement("span"); del.className = "frdel"; del.setAttribute("role", "button"); del.textContent = "刪除";
+    row.appendChild(del);
+    var x0 = null, y0 = 0, moved = false;
+    row.addEventListener("pointerdown", function(e){ x0 = e.clientX; y0 = e.clientY; moved = false; });
+    row.addEventListener("pointermove", function(e){
+      if(x0 === null) return;
+      var dx = e.clientX - x0, dy = e.clientY - y0;
+      if(Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      moved = true; x0 = null;
+      if(dx < 0){ Array.prototype.forEach.call(document.querySelectorAll(".frsw.open"), function(o){ if(o !== row) o.classList.remove("open"); }); row.classList.add("open"); }
+      else row.classList.remove("open");
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function(t){ row.addEventListener(t, function(){ x0 = null; }); });
+    row.addEventListener("click", function(e){
+      if(e.target === del){
+        e.stopImmediatePropagation(); e.preventDefault();
+        fr.done[id] = 1;
+        frApi({op:"drop", id:id}).then(frSet).catch(function(){ delete fr.done[id]; frRender(); frMsg("沒有成功，請再試一次"); });
+        return;
+      }
+      if(moved || row.classList.contains("open")){ e.stopImmediatePropagation(); e.preventDefault(); if(!moved) row.classList.remove("open"); moved = false; }
+    }, true);
+  }
   function frInboxRows(box){   // 收到的題目一列一列：朋友圈和好友通知共用
     box.innerHTML = "";
     frPending().forEach(function(x){
@@ -5800,6 +5833,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       tg.insertAdjacentHTML("beforeend", CHEV_SVG);   // 題型標籤（英→中／中→英／聽音）使用者 2026-12-13 說不用顯示
       b.appendChild(nm); b.appendChild(tg);
       b.addEventListener("click", function(){ frqOpen(x); });
+      frSwipe(b, x.id);
       box.appendChild(b);
     });
   }
@@ -5862,9 +5896,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var w = document.createElement("span"); w.className = "frhint"; w.textContent = frItemLabel(x.item); rt.appendChild(w);
       var v = document.createElement("span");
       if(x.ok === null){ v.className = "frsub"; v.textContent = "還沒答"; }
-      else if(x.ok){ v.className = "frok"; v.textContent = "答對"; }   // 原本是 ✓／✗，使用者 2026-12-13 指定改成文字
-      else{ v.className = "frbad"; v.textContent = "答錯"; if(x.pick && !x.item.q){ v.title = "選了 " + x.pick; } }
-      rt.appendChild(v); r.appendChild(l); r.appendChild(rt); sent.appendChild(r);
+      // 答對打勾、答錯打叉，用圖示不寫字（使用者 2026-12-13 指定；先前是「答對／答錯」文字）
+      else if(x.ok){ v.className = "frok"; v.setAttribute("aria-label", "答對"); v.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; }
+      else{ v.className = "frbad"; v.setAttribute("aria-label", "答錯"); v.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="vertical-align:-3px"><path d="M6 6l12 12M18 6L6 18"/></svg>'; if(x.pick && !x.item.q){ v.title = "選了 " + x.pick; } }
+      rt.appendChild(v); r.appendChild(l); r.appendChild(rt); frSwipe(r, x.id); sent.appendChild(r);
     });
   }
   /* 別人邀請我：名字、email，右邊「接受｜再想想」接成一整條（使用者 2026-12-13 指定）。

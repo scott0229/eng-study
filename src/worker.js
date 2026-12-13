@@ -330,6 +330,12 @@ async function friendsApi(request, env, url) {
     // scored：這次才答、而且答對 → 網頁加 FRIEND_PTS 分（使用者 2026-12-13 指定一題 100 分）。另一台裝置答過的上面就回了，不會重複加
     return json({ ...(await friendsView(env, self)), scored: right ? FRIEND_PTS : 0 });
   }
+  if (body.op === "drop") {                                // 刪掉一題：自己送出的（對方還沒答就等於收回），或自己收到不想答的（使用者 2026-12-13：往左滑刪除）
+    const id = Number(body.id);
+    if (!Number.isInteger(id)) return json({ error: "bad_id" }, 400);
+    await env.DB.prepare("DELETE FROM asks WHERE id = ?1 AND (from_uid = ?2 OR (to_uid = ?2 AND answered_at IS NULL))").bind(id, self.uid).run();
+    return json(await friendsView(env, self));
+  }
   return json({ error: "bad_op" }, 400);
 }
 async function friendsView(env, self) {
