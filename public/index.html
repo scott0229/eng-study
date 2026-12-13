@@ -5373,11 +5373,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(!rvTab()){ stopPlay(); return; }
     var c = state.current;
     if(!c){ stopPlay(); return; }                  // 加強複習清單是空的
+    if(!state.revealed){ state.revealed = true; state.picked = null; renderCard(); renderChoices(); }   // 第一次唸就亮出答案（使用者 2026-12-13 指定）
     speak(c.w, true);
     playWait(c, function(){
       playTimer = setTimeout(function(){
         if(!playOn || playPaused || state.current !== c) return;
-        state.revealed = true; state.picked = null; renderCard(); renderChoices();
         speak(c.w, true);
         playWait(c, function(){ playTimer = setTimeout(function(){ if(playOn && !playPaused && state.current === c) nextCard(); }, PLAY_HOLD); });
       }, PLAY_GAP);
