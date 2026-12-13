@@ -5496,15 +5496,44 @@ catch(e){ document.documentElement.classList.add("locked"); }
      要回到作答，點英→中／中→英／混合 */
   el.mPlay.addEventListener("click", function(){
     if(playOn && !playPaused){ playPaused = true; clearTimeout(playTimer); playWake(false); try{ if(synth) synth.cancel(); }catch(e){} renderTop(); return; }
-    if(playOn){ touched = true; ensureAudio(); playPaused = false; playWake(true); renderTop(); playRun(); return; }
+    if(playOn){ playResume(); return; }
     touched = true; ensureAudio();
     try{ if(synth){ var u0 = new SpeechSynthesisUtterance(" "); u0.volume = 0; u0.lang = "zh-TW"; synth.speak(u0); } }catch(e){}   // iPhone：內建語音要在點擊當下用過一次，之後才能自動唸中文
     playOn = true; playWake(true);
     clearHistory(); clearTimeout(quizTimer);
     nextCard();
   });
-  // 螢幕鎖定再回來時 Wake Lock 會被收掉：回來還在播就再要一次
-  document.addEventListener("visibilitychange", function(){ if(!document.hidden && playOn && !playPaused){ playLock = null; playWake(true); } });
+  /* 播放中切到別的 App／鎖螢幕再回來（使用者 2026-12-13 回報：回來就沒辦法繼續播）：離開畫面時聲音會被關掉（dropAudio），
+     手機回來後要再點一下畫面才准出聲。所以離開時先停住；回來時試著接著播（電腦可以），
+     聲音起不來（手機）就變成暫停，鈕上寫「繼續」，點畫面任何地方就從這個字接著播。Wake Lock 也會被收掉，接著播時再要一次 */
+  var playAway = false, playTap = false;
+  function playResume(){
+    playTap = false; touched = true; ensureAudio(); playPaused = false; playLock = null; playWake(true); renderTop(); playRun();
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){
+      if(playOn && !playPaused){ playAway = true; clearTimeout(playTimer); try{ if(synth) synth.cancel(); }catch(e){} }
+      return;
+    }
+    if(!playAway) return;
+    playAway = false;
+    if(!playOn || playPaused) return;
+    var ctx = ensureAudio();
+    try{ if(ctx && ctx.state !== "running" && ctx.resume){ var r = ctx.resume(); if(r && r.catch) r.catch(function(){}); } }catch(e){}
+    clearTimeout(playTimer);
+    playTimer = setTimeout(function(){
+      if(!playOn || playPaused) return;
+      if(actx && actx.state === "running"){ playLock = null; playWake(true); playRun(); return; }
+      playPaused = true; playTap = true; playWake(false); renderTop();
+    }, 400);
+  });
+  ["click", "touchend"].forEach(function(ev){
+    document.addEventListener(ev, function(e){
+      if(!playTap || !playOn || !playPaused) return;
+      if(e.target && e.target.closest && e.target.closest("button, dialog")) { playTap = false; return; }   // 點的是按鈕：照按鈕自己的意思
+      playResume();
+    }, true);
+  });
   var mixLong = false, mixOpenAt = 0;    // 「混合的類型」對話框打不開了，下面它的程式先留著，用到的變數也留著
   // 長按時手機如果還是圈選了文字：馬上取消（剛打開的 1.5 秒內圈到的都取消），拷貝選單就不會留著（考題鈕的長按在用）
   function clearPickSelection(){
