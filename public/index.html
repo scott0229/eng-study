@@ -380,6 +380,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvest{margin-top:6px;padding-top:10px;border-top:1px solid var(--rule);max-width:21em;line-height:1.6;color:var(--ink)}   /* 多益詞彙估算：跟上面各列隔一條線 */
 .lvest b{font-weight:600;color:var(--matcha);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lvbtns{display:flex;justify-content:center;gap:12px;margin-top:8px}
+/* 帳號對話框下面現在有三顆（全部彩蛋／鍵盤設定／分享 APP）：平分寬度、字不折行，窄手機上間距跟左右留白縮一點 */
+#acctdlg .lvbtns{gap:8px}
+#acctdlg .lvbtns .lvreset{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:.4em;padding-right:.4em}
 .lvreset{
   appearance:none;cursor:pointer;min-width:6.5em;
   border:1px solid var(--rule-strong);border-radius:6px;background:var(--card);
@@ -1134,9 +1137,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
         </button>
       </div>
       <div class="lvbtns">
-        <button class="lvreset" id="fx-all" type="button">顯示所有特效</button>
+        <!-- 「顯示所有特效」改叫「全部彩蛋」（使用者 2026-12-13 指定，跟日文那邊一樣） -->
+        <button class="lvreset" id="fx-all" type="button">全部彩蛋</button>
         <!-- 「確定」換成「鍵盤設定」（使用者 2026-12-12 指定）：關對話框用右上角的 ✕ 或點外面 -->
         <button class="lvreset" id="kb-open" type="button" aria-haspopup="dialog">鍵盤設定</button>
+        <!-- 「分享 APP」（使用者 2026-12-13 指定，跟日文那邊一樣）：開 LINE 的分享頁，選朋友／群組把網站連結傳出去 -->
+        <button class="lvreset" id="share-app" type="button">分享 APP</button>
       </div>
     </dialog>
     <!-- 鍵盤設定（使用者 2026-12-12 指定）：標為複習、例句翻譯、發音各用哪個鍵，ESC／CTRL／SPACE／SHIFT 選一個；點了馬上生效，跟著帳號同步。
@@ -5832,6 +5838,18 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(e.key === "Enter"){ e.preventDefault(); commitNick(); el.acctNick.blur(); }   // Enter：存起來
     e.stopPropagation();                                               // 打字時不要觸發字卡的快速鍵
   });
+  /* 「分享 APP」：開 LINE 的分享頁，選朋友／群組就把網站連結傳出去（2026-12-13，做法跟日文那邊一樣）。
+     手機用 line.me/R/share（直接跳進 LINE App 選對象）；電腦用 social-plugins 的網頁版（登入 LINE 後選對象）。 */
+  $("share-app").addEventListener("click", function(){
+    var url = "https://eng.scottlee.app/";
+    var text = "一起來背英文單字";
+    var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+    var link = mobile
+      ? "https://line.me/R/share?text=" + encodeURIComponent(text + "\n" + url)
+      : "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
+    window.open(link, "_blank", "noopener");
+  });
+
   /* 鍵盤設定：帳號對話框下面的「鍵盤設定」打開（2026-12-12，原本那裡是「確定」） */
   function renderKeys(){
     Array.prototype.forEach.call(el.kbRows.querySelectorAll(".kbopts"), function(g){
