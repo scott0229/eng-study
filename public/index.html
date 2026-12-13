@@ -1064,6 +1064,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
       </div>
       <!-- 設定：原本在 ⋮ 打開的那一排，使用者 2026-12-07 指定搬進帳號對話框（沒登入也能打開這個對話框來改） -->
       <div class="setrows">
+        <!-- 推播通知（使用者 2026-12-13 要的）：朋友傳題目、邀請當朋友時手機跳通知。登入、瀏覽器支援才出現（iPhone 要從主畫面打開）；開關只管這台裝置；使用者同一天指定放在第一列 -->
+        <button class="setrow" id="pushsw" type="button" role="switch" aria-checked="false" hidden>
+          <span>推播通知</span><span class="tgl" aria-hidden="true"></span>
+        </button>
         <!-- 朋友圈（2026-12-13）：登入後才有。右邊的數字＝朋友發來、還沒答的題目 -->
         <button class="setrow" id="fr-open" type="button" aria-haspopup="dialog" hidden>
           <span>一緒に勉強<span class="frsay" id="fr-say2" role="button" tabindex="0" title="發音" aria-label="發音"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span></span>
@@ -5961,6 +5965,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var on = !!account.user, n = on ? frPending().length + frNotify().length : 0;
     $("fr-open").hidden = !on;
     if(!on) $("fr-inbox-sec").hidden = $("fr-sent-sec").hidden = true;
+    pushRender();
     var reqs = n;   // 邀請＋朋友出給我還沒答的題目（使用者 2026-12-13 指定題目也算進來）
     $("fr-inv").hidden = $("fr-inv-sep").hidden = !reqs;
     $("fr-inv").innerHTML = '通知<span class="frcnt">' + reqs + "</span>";   // 原本是「好友通知」，使用者 2026-12-13 指定改成「通知」
@@ -6290,6 +6295,65 @@ catch(e){ document.documentElement.classList.add("locked"); }
   dlgOutside($("frq"), function(){ dlgShow($("frq"), false); });
   setInterval(function(){ if(!document.hidden) frLoad(); }, 120000);   // 兩分鐘問一次有沒有新的題目、朋友答了沒
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) frLoad(); });
+  /* 推播通知（使用者 2026-12-13 要的）：朋友傳題目、邀請當朋友時，手機像 App 一樣跳通知。
+     public/sw.js 收推播；伺服器 /api/push 存訂閱、src/push.js 發送。開關只管這台裝置（看瀏覽器有沒有訂閱），
+     登入後才出現；iPhone 要把網站加入主畫面、從主畫面打開才支援（沒有 PushManager 就整列不出現）。 */
+  var pushSub = null, pushBusy = false;
+  var pushOk = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  function pushRender(){
+    var b = $("pushsw"); if(!b) return;
+    b.hidden = !pushOk || !account.user;
+    b.setAttribute("aria-checked", pushSub ? "true" : "false");
+  }
+  function pushReg(){ return navigator.serviceWorker.register("/sw.js").then(function(){ return navigator.serviceWorker.ready; }); }
+  function pushPost(body){
+    return fetch("/api/push", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)})
+      .then(function(res){ if(!res.ok) throw new Error("HTTP " + res.status); });
+  }
+  function pushKey(k){
+    var s = atob(k.replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(s.length);
+    for(var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    return a;
+  }
+  function pushOn(){
+    return pushReg().then(function(reg){
+      return fetch("/api/push", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+        return reg.pushManager.getSubscription().then(function(old){
+          return old || reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:pushKey(d.key)});
+        });
+      });
+    }).then(function(sub){ pushSub = sub; return pushPost({op:"sub", sub:sub.toJSON()}); });
+  }
+  function pushToggle(){
+    if(pushBusy) return;
+    pushBusy = true;
+    var job;
+    if(pushSub){
+      var sub = pushSub; pushSub = null;
+      job = pushPost({op:"unsub", endpoint:sub.endpoint}).catch(function(){}).then(function(){ return sub.unsubscribe(); });
+    }else{
+      // 一定要在點擊當下問（iPhone 不是點擊觸發的會直接拒絕）
+      job = Notification.requestPermission().then(function(res){ if(res === "granted") return pushOn(); });
+    }
+    pushRender();
+    job.catch(function(){}).then(function(){ pushBusy = false; pushRender(); });
+  }
+  if(pushOk){
+    $("pushsw").addEventListener("click", pushToggle);
+    // 打開網站時：這台已經訂閱過就再送一次（換帳號登入、伺服器那邊被清掉都會補回來）
+    navigator.serviceWorker.getRegistration("/sw.js").then(function(reg){
+      if(!reg) return null;
+      return reg.pushManager.getSubscription();
+    }).then(function(sub){
+      if(!sub || Notification.permission !== "granted"){ pushRender(); return; }
+      pushSub = sub; pushRender();
+      (function retry(n){                                  // 登入狀態還沒問到：等一下再送
+        if(account.user) pushPost({op:"sub", sub:sub.toJSON()}).catch(function(){});
+        else if(n < 10) setTimeout(function(){ retry(n + 1); }, 2000);
+      })(0);
+    }).catch(function(){});
+    navigator.serviceWorker.addEventListener("message", function(e){ if(e.data && e.data.type === "fr") frLoad(); });   // 點了通知回到網頁：馬上更新紅點
+  }
   el.kbAns.addEventListener("click", function(e){         // 答題：點一下開／關；兩個都關掉不行，最後一個點了不動
     var b = e.target.closest && e.target.closest("button[data-a]");
     if(!b) return;
