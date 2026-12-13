@@ -137,8 +137,9 @@ async function adminUsers(request, env) {
   const ss = (await env.DB.prepare(
     `SELECT DISTINCT json_extract(data, '$.sub') AS sub, json_extract(data, '$.dt') AS dt FROM progress
      WHERE id LIKE 's:%' AND json_extract(data, '$.exp') > ?1`).bind(nowSec()).all()).results || [];
-  for (const r of ss) (dev[r.sub] = dev[r.sub] || new Set()).add(DEV_TYPES.includes(r.dt) ? r.dt : "不明");
-  const devList = (set) => set ? [...DEV_TYPES, "不明"].filter((t) => set.has(t)) : [];
+  // 還沒記類型的裝置（2026-12-13 以前登入、之後還沒打開過網頁）不列出來（使用者 2026-12-13：「不明就不用寫了」）
+  for (const r of ss) if (DEV_TYPES.includes(r.dt)) (dev[r.sub] = dev[r.sub] || new Set()).add(r.dt);
+  const devList = (set) => set ? DEV_TYPES.filter((t) => set.has(t)) : [];
   const now = Date.now();
   const users = rows.map((r) => ({
     name: str(r.nick, 20) || str(r.name, 80), email: str(r.email, 254), last: Number(r.updated_at) || 0,

@@ -101,7 +101,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
         "<td class=\"em\">" + esc(u.email) + "</td>" +
         "<td class=\"last" + (recent ? " recent" : "") + "\">" + when(u.last) + "</td>" +
         "<td class=\"num\" data-l=\"單字量\">" + fmt(u.words) + "</td>" +
-        "<td class=\"num dev\" data-l=\"\">" + esc((u.devices || []).join("、") || "—") + "</td></tr>";
+        "<td class=\"num dev\" data-l=\"\">" + esc((u.devices || []).join("、")) + "</td></tr>";
     }).join("");
     $("msg").hidden = true; $("main").hidden = false;
   }).catch(function(e){ $("msg").textContent = typeof e === "string" ? e : "載入失敗，請重新整理。"; });
