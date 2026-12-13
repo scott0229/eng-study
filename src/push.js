@@ -11,6 +11,7 @@
 // iPhone／iPad：要先把網站「加入主畫面」，從主畫面打開才能訂閱（iOS 16.4 起）。
 
 const KEY_ROW = "k:vapid";
+const PUSH_HOSTS = /(^|\.)(googleapis\.com|push\.apple\.com|mozilla\.com|mozaws\.net|windows\.com)$/;
 const SUB_MAX = 10;                                       // 一個帳號最多幾台裝置收推播
 const SUB_SQL = [
   "CREATE TABLE IF NOT EXISTS push_subs (endpoint TEXT PRIMARY KEY, uid TEXT NOT NULL, sess TEXT, p256dh TEXT NOT NULL, auth TEXT NOT NULL, created_at INTEGER NOT NULL)",
@@ -140,6 +141,8 @@ export async function pushApi(request, env, s, uid) {
   let u;
   try { u = new URL(ep); } catch { return { error: "bad_endpoint", status: 400 }; }
   if (u.protocol !== "https:" || ep.length > 1024) return { error: "bad_endpoint", status: 400 };
+  // 只收瀏覽器推播服務的網址（Chrome／Android、iPhone／Safari、Firefox、Edge），免得有人填別的網址讓伺服器幫他發請求
+  if (body.op === "sub" && !PUSH_HOSTS.test(u.hostname)) return { error: "bad_endpoint", status: 400 };
   if (body.op === "unsub") {
     await env.DB.prepare("DELETE FROM push_subs WHERE endpoint = ?1 AND uid = ?2").bind(ep, uid).run();
     return { ok: true };

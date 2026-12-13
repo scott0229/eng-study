@@ -1066,7 +1066,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="setrows">
         <!-- 推播通知（使用者 2026-12-13 要的）：朋友傳題目、邀請當朋友時手機跳通知。登入、瀏覽器支援才出現（iPhone 要從主畫面打開）；開關只管這台裝置；使用者同一天指定放在第一列 -->
         <button class="setrow" id="pushsw" type="button" role="switch" aria-checked="false" hidden>
-          <span>推播通知</span><span class="tgl" aria-hidden="true"></span>
+          <span>推播通知<small id="push-note" hidden style="display:block;font-size:.8em;color:var(--ink-soft)">要先允許通知（設定 → 通知 → 這個 App）</small></span><span class="tgl" aria-hidden="true"></span>
         </button>
         <!-- 朋友圈（2026-12-13）：登入後才有。右邊的數字＝朋友發來、還沒答的題目 -->
         <button class="setrow" id="fr-open" type="button" aria-haspopup="dialog" hidden>
@@ -2293,7 +2293,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(playOn && !rvTab()) stopPlay();             // 播放中點了考試（離開複習）：先停，下一題照常四個選項（使用者 2026-12-13 回報選項不見）
     if(histPos === -1 && state.current && !histSkip) pushPast();   // 答過的、跳過的都存
     histSkip = false;
-    if(updateReady){ location.reload(); return; }   // 有新版本：趁換下一張時更新（紀錄已經存起來）
+    if(updateReady && !(playOn && !playPaused)){ location.reload(); return; }   // 播放中不更新（重新載入會把播放停掉）：等暫停或回到作答再換版本   // 有新版本：趁換下一張時更新（紀錄已經存起來）
     // 字卡碎掉的特效：換內容之前先把現在這張字卡複製成碎片，換完再讓它們飛走
     var shatterRun = null;
     if(fxShatterKind){ var shKind = fxShatterKind; fxShatterKind = null; if(state.current && !state.current.cloze) shatterRun = fxShatterStart(shKind); }
@@ -6334,7 +6334,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
       job = pushPost({op:"unsub", endpoint:sub.endpoint}).catch(function(){}).then(function(){ return sub.unsubscribe(); });
     }else{
       // 一定要在點擊當下問（iPhone 不是點擊觸發的會直接拒絕）
-      job = Notification.requestPermission().then(function(res){ if(res === "granted") return pushOn(); });
+      // 沒允許（之前按過拒絕，系統不會再問）：開關下面寫要去哪裡打開，不然按了沒反應（跟「圖示顯示預估成績」那一列一樣）
+      job = Notification.requestPermission().then(function(res){ $("push-note").hidden = res === "granted"; if(res === "granted") return pushOn(); });
     }
     pushRender();
     job.catch(function(){}).then(function(){ pushBusy = false; pushRender(); });
