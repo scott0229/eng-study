@@ -5993,15 +5993,32 @@ catch(e){ document.documentElement.classList.add("locked"); }
       this.setAttribute("aria-expanded", open ? "true" : "false"); $(id).hidden = !open;
     });
   });
-  $("fr-say").addEventListener("click", function(){   // 用瀏覽器內建的日文語音唸標題
-    if(!synth) return;
-    try{
-      synth.cancel();
-      var u = new SpeechSynthesisUtterance("一緒に勉強"); u.lang = "ja-JP";
-      var v = (synth.getVoices() || []).filter(function(x){ return /^ja/i.test(x.lang); })[0];
-      if(v) u.voice = v;
-      synth.speak(u);
-    }catch(e){}
+  $("fr-say").addEventListener("click", function(){   // 唸標題：播 Google 錄的音檔 public/audio/x/issho.mp3，載不到才退回瀏覽器內建的日文語音
+    function voice(){
+      if(!synth) return;
+      try{
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance("一緒に勉強"); u.lang = "ja-JP";
+        var v = (synth.getVoices() || []).filter(function(x){ return /^ja/i.test(x.lang); })[0];
+        if(v) u.voice = v;
+        synth.speak(u);
+      }catch(e){}
+    }
+    var my = ++speakSeq;
+    try{ if(synth) synth.cancel(); }catch(e){}
+    if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
+    if(actx && (actx.state === "interrupted" || actx.state === "closed")) dropAudio();
+    var ctx = ensureAudio();
+    if(!ctx){ voice(); return; }
+    if(ctx.state !== "running" && ctx.resume){ var r = ctx.resume(); if(r && r.catch) r.catch(function(){}); }
+    loadBuffer("/audio/x/issho.mp3", ctx).then(function(a){
+      if(my !== speakSeq || ctx !== actx) return;
+      var src = ctx.createBufferSource(); src.buffer = a.buf; src.connect(outNode);
+      var now = ctx.currentTime, when = now - lastEnd > 1 ? now + 0.25 : 0;
+      src.start(when, a.lead);
+      lastEnd = Math.max(when, now) + a.buf.duration - a.lead;
+      playing = src;
+    }, function(){ if(my === speakSeq && ctx === actx) voice(); });
   });
   $("fr-add").addEventListener("click", frAdd);
   $("fr-code").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); frAdd(); } });
