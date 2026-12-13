@@ -316,7 +316,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frseg .outbtn:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
 #frinv-list .frbtns .outbtn,#fr-req .frbtns .outbtn{padding:.38em .9em;font-size:.9rem}
 #frinv-list{border-top:0;margin-top:0}   /* 好友通知標題下面不畫線（使用者 2026-12-13） */
-#frinv-list[hidden]{display:none}
+#frinv-list[hidden],#frinv-q[hidden]{display:none}
 #frinv-q{margin-top:0}
 #frinv-list[hidden]+#frinv-q{border-top:0}   /* 只有題目時，標題下面一樣不畫線 */
 .fradd input:focus{border-color:var(--ai)}
@@ -5815,6 +5815,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     $("fr-req-sec").hidden = !fr.data.requests.length;
     frReqRows($("frinv-list"), true);
     frInboxRows($("frinv-q"));
+    $("frinv-q").hidden = !frPending().length;   // 沒有題目時整塊藏起來，不然邀請下面會多一條線
     $("frinv-list").hidden = !frNotify().length;
     if(!frNotify().length && !frPending().length) dlgShow($("frinv"), false);   // 都處理完了：好友通知的視窗自己關掉
     // 收到的題目
@@ -5873,7 +5874,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     box.innerHTML = "";
     (notify ? frNotify() : fr.data.requests).forEach(function(f){
       var r = frPersonRow(f), bt = document.createElement("span"); bt.className = "frbtns frseg";
-      var ok = document.createElement("button"); ok.type = "button"; ok.className = "outbtn in"; ok.textContent = "接受";
+      var ok = document.createElement("button"); ok.type = "button"; ok.className = "outbtn in"; ok.textContent = "加好友";   // 原本是「接受」，使用者 2026-12-13 指定改
       ok.addEventListener("click", function(){ frApi({op:"accept", id:f.id}).then(function(d){ frSet(d); frMsg("已加入 " + f.name, true); }).catch(function(){ frMsg("沒有成功，請再試一次"); }); });
       var no = document.createElement("button"); no.type = "button"; no.className = "outbtn"; no.textContent = notify ? "再想想" : "拒絕";
       no.addEventListener("click", notify ? function(){
@@ -5925,7 +5926,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       if(d.added) frMsg("已加入 " + d.added.name, true);
       else if(d.already) frMsg(d.already.name + " 已經是朋友了", true);
       else frMsg("");   // 邀請送出：列表已顯示「邀請中」，不另外寫字（使用者 2026-12-13 指定）
-    }).catch(function(e){ frMsg(e === "no_such_user" ? "找不到這個帳號，請對方先登入一次" : e === "many" ? "有好幾個人用這個暱稱，請改輸入 Gmail" : e === "self" ? "這是你自己的帳號" : "沒有成功，請再試一次"); });
+    }).catch(function(e){ frMsg(e === "no_such_user" ? "找不到這個帳號，請對方先登入一次" : e === "many" ? "有好幾個人用這個暱稱，請改輸入 Gmail" : e === "self" ? "這是你自己的帳號" : e === "too_many" ? "好友或邀請太多了，暫時加不了" : "沒有成功，請再試一次"); });
   }
   function frAddState(){ $("fr-add").disabled = !$("fr-code").value.trim(); }   // 沒輸入時邀請鈕 disable
   frAddState();

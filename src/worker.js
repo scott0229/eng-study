@@ -344,8 +344,8 @@ async function friendsView(env, self) {
   ]);
   return {
     email: self.email, name: self.name,
-    friends: (f.results || []).map((r) => ({ id: r.id, name: r.name, email: r.email })),
-    requests: (rin.results || []).map((r) => ({ id: r.id, name: r.name, email: r.email })),   // 別人邀請我、我還沒接受的
+    friends: (f.results || []).map((r) => ({ id: r.id, name: r.name })),
+    requests: (rin.results || []).map((r) => ({ id: r.id, name: r.name })),   // 別人邀請我、我還沒接受的
     invites: (rout.results || []).map((r) => ({ id: r.id, name: r.name })),    // 我邀請別人、對方還沒接受的（不給 email：用暱稱邀請的人不該看到對方的 email）
     inbox: (inbox.results || []).map((r) => ({ id: r.id, from: r.from_uid, name: r.name || "朋友", item: parseItem(r.item), t: r.created_at })).filter((r) => r.item),
     sent: (sent.results || []).map((r) => ({
