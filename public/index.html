@@ -267,6 +267,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .frcnt,#acct.frdot .uname::after{background:var(--shu);color:#fff;border-radius:999px}
 .frcnt{display:inline-block;min-width:1.35em;padding:0 .4em;font-size:.78rem;font-weight:600;line-height:1.35em;text-align:center;font-variant-numeric:tabular-nums;margin-right:2px}
 .frcnt[hidden]{display:none}
+.frqpts{margin-top:10px;text-align:center;color:var(--matcha);font-weight:600;font-variant-numeric:tabular-nums}
+.frqpts[hidden]{display:none}
 #acct.frdot .uname{overflow:visible;position:relative;padding-right:10px}
 #acct.frdot .uname::after{content:"";position:absolute;top:1px;right:0;width:7px;height:7px}
 .frdlg{width:360px}
@@ -1137,6 +1139,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="rfsec"><div class="rfh fxdlg-h" id="frq-h"></div></div>
       <div class="frqcard notranslate" translate="no" id="frq-card"></div>
       <div class="choices notranslate" translate="no" id="frq-ch"></div>
+      <div class="frqpts" id="frq-pts" hidden></div>
       <div class="lvbtns"><button class="lvreset frgo" id="frq-next" type="button" hidden>下一題</button></div>
     </dialog>
     <!-- 所有特效（使用者 2026-12-09 指定）：帳號對話框「確定」左邊的「顯示所有特效」打開。十一種連對特效一列一個（不分模式；fire 煙火使用者說移除），
@@ -5960,7 +5963,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
 
   /* 朋友出的題：自己畫一張小字卡＋四個選項，不動主畫面的字卡 */
   function frqOpen(x){
-    fr.q = x; fr.qPick = null;
+    fr.q = x; fr.qPick = null; $("frq-pts").hidden = true;
     dlgShow($("frdlg"), false); dlgShow(el.acctDlg, false);   // 不要疊在朋友圈上面，答完直接回到字卡
     $("frq-h").textContent = x.name + " 出的題";
     frqRender();
@@ -6017,7 +6020,14 @@ catch(e){ document.documentElement.classList.add("locked"); }
     fr.qPick = w; fr.done[x.id] = 1;
     frqRender(); frRender();
     if(x.item.w && x.item.m !== "listen") speak(x.item.w, true);
-    frApi({op:"answer", id:x.id, pick:w, ok:w === right}).then(frSet).catch(function(){ delete fr.done[x.id]; frRender(); });
+    frApi({op:"answer", id:x.id, pick:w, ok:w === right}).then(function(d){
+      frSet(d);
+      var g = Math.max(0, Math.floor(num(d.scored)));        // 答對朋友的題：一題 100 分（使用者 2026-12-13 指定），伺服器說這次才算數才加
+      if(g){
+        state.ptsMine += g; state.ptsDirty = true; save(); scheduleSync(); renderTop();
+        if(fr.q === x){ $("frq-pts").textContent = "+" + g + " 分"; $("frq-pts").hidden = false; }
+      }
+    }).catch(function(){ delete fr.done[x.id]; frRender(); });
   }
   $("frq-next").addEventListener("click", function(){
     var nx = frPending()[0];
