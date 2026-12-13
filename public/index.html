@@ -5827,8 +5827,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var w = document.createElement("span"); w.className = "frsub"; w.textContent = frItemLabel(x.item); l.appendChild(w);
       var v = document.createElement("span");
       if(x.ok === null){ v.className = "frsub"; v.textContent = "還沒答"; }
-      else if(x.ok){ v.className = "frok"; v.textContent = "✓︎"; }
-      else{ v.className = "frbad"; v.textContent = "✗︎"; if(x.pick && !x.item.q){ v.title = "選了 " + x.pick; } }
+      else if(x.ok){ v.className = "frok"; v.textContent = "答對"; }   // 原本是 ✓／✗，使用者 2026-12-13 指定改成文字
+      else{ v.className = "frbad"; v.textContent = "答錯"; if(x.pick && !x.item.q){ v.title = "選了 " + x.pick; } }
       r.appendChild(l); r.appendChild(v); sent.appendChild(r);
     });
   }
