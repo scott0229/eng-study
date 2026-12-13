@@ -296,10 +296,11 @@ header{display:flex;flex-direction:column;gap:14px}
 .frrow.frsw .frdel{position:absolute;top:0;right:0;bottom:0;width:72px;display:flex;align-items:center;justify-content:center;background:var(--shu);color:#fff;font-size:.9rem;font-weight:600;cursor:pointer;transform:translateX(100%)}
 .frrow.frsw.open > :not(.frname):not(.frwho):not(.frdel){transform:translateX(-80px)}   /* 名字留在原地，只有右邊讓位 */
 .frrow.frsw.open .frdel{transform:none}
+.frsay{appearance:none;background:none;border:0;padding:4px 6px;margin-left:2px;color:var(--ink-faint);cursor:pointer;vertical-align:-4px;line-height:0}.frsay:hover{color:var(--ink)}   /* 標題「一緒に勉強」旁的喇叭：點了用日文唸（使用者 2026-12-13） */
 .frrow.frsoff{cursor:default}.frrow.frsoff .frname{opacity:.45}   /* 出題給朋友：邀請中的人不能選 */
 .frrow .frhov{display:none}                                        /* 好友列的「刪除」、邀請中的「收回」：手機不顯示（用滑的），有滑鼠的裝置移上去才出現 */
-#fr-list .frrow{min-height:2.75em}                                 /* 沒按鈕的列和有按鈕的列一樣高 */
-@media (hover:hover) and (pointer:fine){ .frrow .frhov{display:inline-block;visibility:hidden} .frrow:hover .frhov{visibility:visible} }
+#fr-list .frrow{min-height:3.45em}                                 /* 沒按鈕的列和有按鈕的列一樣高 */
+@media (hover:hover) and (pointer:fine){ .frrow:hover .frhov{display:inline-block} #fr-list .frrow:hover .frwait{display:none} }   /* 電腦：平常「邀請中」靠右，滑鼠移上去才換成「收回」；好友列移上去才出現「刪除」（使用者 2026-12-13） */
 .frrow .frname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frrow .frsub{color:var(--ink-faint);font-size:.84rem;margin-left:.5em}
 .frtag{font-size:.8rem;color:var(--ai);background:var(--ai-wash);border-radius:6px;padding:.12em .45em;white-space:nowrap}
@@ -1137,7 +1138,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     <!-- 朋友圈（2026-12-13）：依序 別人邀請我、收到的題目（預設收起）、送出的題目（預設收起）、朋友名單、加朋友（使用者 2026-12-13 指定順序） -->
     <dialog class="lvstats rfdlg frdlg" id="frdlg" aria-label="一緒に勉強" tabindex="-1">
       <button class="lvx" id="frdlg-x" type="button" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="rfsec"><div class="rfh fxdlg-h">一緒に勉強</div></div>
+      <div class="rfsec"><div class="rfh fxdlg-h">一緒に勉強<button class="frsay" id="fr-say" type="button" title="發音" aria-label="發音"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button></div></div>
       <div class="frsec" id="fr-req-sec" hidden><div class="setrows" id="fr-req"></div></div>
       <div class="frsec" id="fr-inbox-sec" hidden><button class="frh frfold" id="fr-inbox-h" type="button" aria-expanded="false">收到的題目 <span class="frcnt" id="fr-inbox-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-inbox" hidden></div></div>
       <div class="frsec" id="fr-sent-sec" hidden><button class="frh frfold" id="fr-sent-h" type="button" aria-expanded="false">送出的題目 <span class="frcnt frcnt-q" id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-sent" hidden></div></div>
@@ -5991,6 +5992,33 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var open = this.getAttribute("aria-expanded") !== "true";
       this.setAttribute("aria-expanded", open ? "true" : "false"); $(id).hidden = !open;
     });
+  });
+  $("fr-say").addEventListener("click", function(){   // 唸標題：播 Google 錄的音檔 public/audio/x/issho.mp3，載不到才退回瀏覽器內建的日文語音
+    function voice(){
+      if(!synth) return;
+      try{
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance("一緒に勉強"); u.lang = "ja-JP";
+        var v = (synth.getVoices() || []).filter(function(x){ return /^ja/i.test(x.lang); })[0];
+        if(v) u.voice = v;
+        synth.speak(u);
+      }catch(e){}
+    }
+    var my = ++speakSeq;
+    try{ if(synth) synth.cancel(); }catch(e){}
+    if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
+    if(actx && (actx.state === "interrupted" || actx.state === "closed")) dropAudio();
+    var ctx = ensureAudio();
+    if(!ctx){ voice(); return; }
+    if(ctx.state !== "running" && ctx.resume){ var r = ctx.resume(); if(r && r.catch) r.catch(function(){}); }
+    loadBuffer("/audio/x/issho.mp3", ctx).then(function(a){
+      if(my !== speakSeq || ctx !== actx) return;
+      var src = ctx.createBufferSource(); src.buffer = a.buf; src.connect(outNode);
+      var now = ctx.currentTime, when = now - lastEnd > 1 ? now + 0.25 : 0;
+      src.start(when, a.lead);
+      lastEnd = Math.max(when, now) + a.buf.duration - a.lead;
+      playing = src;
+    }, function(){ if(my === speakSeq && ctx === actx) voice(); });
   });
   $("fr-add").addEventListener("click", frAdd);
   $("fr-code").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); frAdd(); } });
