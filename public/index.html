@@ -489,7 +489,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* ---- 字卡 ---- */
 .stage{display:flex;flex-direction:column;align-items:center;gap:8px}
 .playov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:var(--ink);opacity:.09;z-index:1}
-.playov svg{width:min(150px,46%);height:auto}
+.playov svg{width:min(150px,46%);height:auto;pointer-events:auto;cursor:pointer}
 .playov.pop{animation:playov-pop .45s ease-out}
 @keyframes playov-pop{0%{opacity:.4;transform:scale(1.3)}100%{opacity:.09;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.playov.pop{animation:none}}
@@ -1327,7 +1327,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     <div class="card" id="card" tabindex="0" role="button" aria-live="polite" aria-label="字卡，按一下顯示答案">
       <canvas class="fxcanvas" id="fx" aria-hidden="true"></canvas>
       <div class="fxtxt" id="fx-txt" aria-hidden="true"></div>
-      <div class="playov" id="playov" aria-hidden="true" hidden></div>   <!-- 複習的播放：暫停中字卡上有淡淡的大 ▶，點字卡＝暫停／繼續 -->
+      <div class="playov" id="playov" aria-hidden="true" hidden></div>   <!-- 複習：字卡上淡淡的大 ▶，按它＝開始播放複習／繼續；播放中不顯示，點字卡＝暫停 -->
       <div class="card-tag" id="cardtag" hidden></div>
       <button class="card-zh" id="card-zh" type="button" aria-pressed="false" title="顯示中文翻譯" aria-label="顯示中文翻譯" hidden>中</button>
       <button class="card-skip" id="card-skip" type="button" aria-pressed="false" hidden>
@@ -4501,14 +4501,16 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }
     el.mPlay.setAttribute("aria-label", !playOn ? "播放" : playPaused ? "繼續" : "暫停");
     // 字卡上疊一層淡淡的大圖示（使用者 2026-12-13 指定），跟鈕上的圖示一樣
-    var pov = playOn && playPaused ? "play" : "";      // 只有暫停中才放 ▶；播放中的 ❚❚ 不放（使用者 2026-12-13 指定）
+    // 複習時字卡上淡淡的大 ▶＝開始播放複習（使用者 2026-12-13 指定）：還沒播、暫停中都有，按它就播；播放中不放圖示
+    var pov = rvOn && !(playOn && !playPaused) ? "play" : "";
     if(el.playov.dataset.icon !== pov){
       el.playov.dataset.icon = pov; el.playov.hidden = !pov;
       el.playov.innerHTML = !pov ? "" : pov === "pause"
         ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4" width="4.5" height="16" rx="1"/><rect x="14" y="4" width="4.5" height="16" rx="1"/></svg>'
         : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
       // 換圖示時亮一下、放大再縮回去（使用者 2026-12-13 問點下去有沒有視覺效果）
-      if(pov){ el.playov.classList.remove("pop"); void el.playov.offsetWidth; el.playov.classList.add("pop"); }
+      el.playov.classList.remove("pop");
+      if(pov && playOn){ void el.playov.offsetWidth; el.playov.classList.add("pop"); }   // 剛暫停才亮一下；切到複習時靜靜出現
     }
     if(playOn){ el.mCard.setAttribute("aria-pressed", "false"); el.mZh.setAttribute("aria-pressed", "false"); }
     // 混合鈕固定英→中＋中→英，不再標選了幾種（使用者 2026-12-12 指定）
@@ -4859,6 +4861,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     else keyNext();
   }
   el.card.addEventListener("click", tapCard);
+  // 字卡上的大 ▶：按它＝開始播放複習／繼續（跟按「▶ 播放」鈕一樣）；字卡其他地方照舊
+  el.playov.addEventListener("click", function(e){ e.stopPropagation(); el.mPlay.click(); });
   // 右邊的 >：直接換下一題（答錯後用它繼續；還沒作答時＝跳過，不計分）
   el.cardNext.addEventListener("click", function(e){
     e.stopPropagation();
