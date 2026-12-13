@@ -295,7 +295,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frdel{appearance:none;border:0;background:none;cursor:pointer;color:var(--ink-icon);padding:2px 4px;font:inherit;font-size:.8rem;display:grid;place-items:center}
 .frdel.sure{color:var(--shu);font-weight:600}
 .fradd{display:flex;gap:0;margin-top:10px}
-#fr-req,#fr-inbox-sec{border-bottom:1px solid var(--rule)}   /* 收到的題目、別人邀請我 和下面的朋友名單之間畫分隔線（使用者 2026-12-13） */
+#fr-req,#fr-inbox-sec,#fr-sent-sec{border-bottom:1px solid var(--rule)}   /* 收到的題目、別人邀請我 和下面的朋友名單之間畫分隔線（使用者 2026-12-13） */
 #fr-list{border-top:0}   /* 標題「朋友圈」和第一個朋友中間不畫線（使用者 2026-12-13 指定） */
 #fr-list:not(:empty){border-bottom:1px solid var(--rule)}   /* 朋友名單和下面的 Gmail 輸入框中間一條分隔線（使用者 2026-12-13 指定） */
 .fradd{margin-top:12px}
@@ -1115,17 +1115,17 @@ catch(e){ document.documentElement.classList.add("locked"); }
         <div class="setrow static" title="用 ↑↓ 選好選項後按這個鍵作答，答完再按一次換下一題。可以兩個都開"><span>答題</span><span class="fxopts" id="kb-ans" role="group" aria-label="答題用哪個鍵"><button type="button" data-a="enter">ENTER</button><button type="button" data-a="right">&gt;</button></span></div>
       </div>
     </dialog>
-    <!-- 朋友圈（2026-12-13）：收到的題目、朋友名單、加朋友（好友碼）、送出的題目和朋友答得怎樣 -->
+    <!-- 朋友圈（2026-12-13）：依序 別人邀請我、收到的題目（預設收起）、送出的題目（預設收起）、朋友名單、加朋友（使用者 2026-12-13 指定順序） -->
     <dialog class="lvstats rfdlg frdlg" id="frdlg" aria-label="朋友圈" tabindex="-1">
       <button class="lvx" id="frdlg-x" type="button" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="rfsec"><div class="rfh fxdlg-h">朋友圈</div></div>
       <div class="frsec" id="fr-req-sec" hidden><div class="frh">別人邀請我</div><div class="setrows" id="fr-req"></div></div>
       <div class="frsec" id="fr-inbox-sec" hidden><button class="frh frfold" id="fr-inbox-h" type="button" aria-expanded="false">收到的題目 <span id="fr-inbox-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-inbox" hidden></div></div>
+      <div class="frsec" id="fr-sent-sec" hidden><button class="frh frfold" id="fr-sent-h" type="button" aria-expanded="false">送出的題目 <span id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-sent" hidden></div></div>
       <div class="frsec"><div class="setrows" id="fr-list"></div>
         <div class="fradd"><input id="fr-code" type="text" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="朋友的 Gmail 或暱稱" aria-label="朋友的 Gmail 或暱稱"><button class="outbtn in" id="fr-add" type="button">邀請</button></div>
         <div class="frmsg" id="fr-msg" hidden></div>
       </div>
-      <div class="frsec" id="fr-sent-sec" hidden><button class="frh frfold" id="fr-sent-h" type="button" aria-expanded="false">送出的題目 <span id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="setrows" id="fr-sent" hidden></div></div>
     </dialog>
     <!-- 邀請通知：最上面分數左邊的「邀請通知 N」打開，只列出誰邀請我，接受或拒絕 -->
     <dialog class="lvstats rfdlg frdlg" id="frinv" aria-label="好友通知" tabindex="-1">
