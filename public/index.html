@@ -5845,12 +5845,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var r = document.createElement("div"); r.className = "setrow static frrow";
       var l = document.createElement("span"); l.className = "frname";
       l.textContent = x.name;
-      var w = document.createElement("span"); w.className = "frsub"; w.textContent = frItemLabel(x.item); l.appendChild(w);
+      var rt = document.createElement("span");   // 單字靠右、放在結果前面（使用者 2026-12-13 指定）
+      var w = document.createElement("span"); w.className = "frhint"; w.textContent = frItemLabel(x.item); rt.appendChild(w);
       var v = document.createElement("span");
       if(x.ok === null){ v.className = "frsub"; v.textContent = "還沒答"; }
       else if(x.ok){ v.className = "frok"; v.textContent = "答對"; }   // 原本是 ✓／✗，使用者 2026-12-13 指定改成文字
       else{ v.className = "frbad"; v.textContent = "答錯"; if(x.pick && !x.item.q){ v.title = "選了 " + x.pick; } }
-      r.appendChild(l); r.appendChild(v); sent.appendChild(r);
+      rt.appendChild(v); r.appendChild(l); r.appendChild(rt); sent.appendChild(r);
     });
   }
   /* 別人邀請我：名字、email，右邊「接受｜再想想」接成一整條（使用者 2026-12-13 指定）。
