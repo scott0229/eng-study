@@ -290,6 +290,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .frrow .frmail{color:var(--ink-faint);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frbtns{display:flex;align-items:center;gap:6px;flex:none}
 .frbtns .outbtn{margin:0}
+.frrow .outbtn{margin:0;flex:none}
+.outbtn.sure{border-color:var(--shu);color:var(--shu)}
 .frbtns.frseg{gap:0}
 .frseg .outbtn{border-radius:0}
 .frseg .outbtn:first-child{border-radius:6px 0 0 6px;position:relative;z-index:1}
@@ -5781,7 +5783,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var list = $("fr-list"); list.innerHTML = "";
     fr.data.friends.forEach(function(f){
       var r = frPersonRow(f);
-      r.appendChild(frDelBtn("移除", function(){ return frApi({op:"remove", id:f.id}); }));
+      var del = document.createElement("button"); del.type = "button"; del.className = "outbtn"; del.textContent = "刪除";   // 原本是 ✕，使用者 2026-12-13 指定改成「刪除」
+      del.addEventListener("click", function(){            // 點一下變成紅字「確定刪除」，再點一次才真的刪
+        if(!del.classList.contains("sure")){ del.classList.add("sure"); del.textContent = "確定刪除"; return; }
+        frApi({op:"remove", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); });
+      });
+      r.appendChild(del);
       list.appendChild(r);
     });
     fr.data.invites.forEach(function(f){                  // 我邀請了、對方還沒接受的：灰字「邀請中」和「收回」
