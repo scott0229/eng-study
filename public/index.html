@@ -316,6 +316,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .frseg .outbtn:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
 #frinv-list .frbtns .outbtn,#fr-req .frbtns .outbtn{padding:.38em .9em;font-size:.9rem}
 #frinv-list{border-top:0;margin-top:0}   /* 好友通知標題下面不畫線（使用者 2026-12-13） */
+#frinv-list[hidden]{display:none}
+#frinv-q{margin-top:0}
+#frinv-list[hidden]+#frinv-q{border-top:0}   /* 只有題目時，標題下面一樣不畫線 */
 .fradd input:focus{border-color:var(--ai)}
 .frnone{color:var(--ink-faint)}
 .frmsg{font-size:.82rem;color:var(--shu);margin-top:4px}
@@ -1132,6 +1135,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <button class="lvx" id="frinv-x" type="button" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="rfsec"><div class="rfh fxdlg-h">好友通知</div></div>
       <div class="setrows" id="frinv-list"></div>
+      <div class="setrows" id="frinv-q"></div>   <!-- 朋友出給我的題目也列在這裡（使用者 2026-12-13 指定） -->
     </dialog>
     <!-- 發給朋友：字卡左上角的紙飛機打開。勾選朋友後按「發送」 -->
     <dialog class="lvstats rfdlg" id="frsend" aria-label="出題給朋友" tabindex="-1">
@@ -5779,27 +5783,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(it.q){ var q = CLOZE.filter(function(x){ return x.id === it.q; })[0]; return "考題 " + (q ? q.no : ""); }
     return it.w;
   }
-  function frRender(){
-    var on = !!account.user, n = on ? frPending().length + frNotify().length : 0;
-    $("fr-open").hidden = !on;
-    var reqs = on ? frNotify().length : 0;
-    $("fr-inv").hidden = $("fr-inv-sep").hidden = !reqs;
-    $("fr-inv").textContent = "好友通知 " + reqs;   // 後面接幾個邀請（使用者 2026-12-13 指定）
-    $("fr-cnt").hidden = !n; $("fr-cnt").textContent = n;
-    el.acct.classList.toggle("frdot", n > 0);
-    renderSend();
-    if(!fr.data) return;
-    // 朋友邀請：接受／拒絕
-    frReqRows($("fr-req"));
-    $("fr-req-sec").hidden = !fr.data.requests.length;
-    frReqRows($("frinv-list"), true);
-    if(!frNotify().length) dlgShow($("frinv"), false);   // 都回覆完了：邀請通知的視窗自己關掉
-    // 收到的題目
-    var inbox = frPending(), box = $("fr-inbox");
-    $("fr-inbox-sec").hidden = !inbox.length;
-    $("fr-inbox-n").textContent = inbox.length;
+  function frInboxRows(box){   // 收到的題目一列一列：朋友圈和好友通知共用
     box.innerHTML = "";
-    inbox.forEach(function(x){
+    frPending().forEach(function(x){
       var b = document.createElement("button"); b.type = "button"; b.className = "setrow frrow";
       var nm = document.createElement("span"); nm.className = "frname"; nm.textContent = x.name;
       var tg = document.createElement("span"); tg.className = "setval";
@@ -5813,6 +5799,29 @@ catch(e){ document.documentElement.classList.add("locked"); }
       b.addEventListener("click", function(){ frqOpen(x); });
       box.appendChild(b);
     });
+  }
+  function frRender(){
+    var on = !!account.user, n = on ? frPending().length + frNotify().length : 0;
+    $("fr-open").hidden = !on;
+    var reqs = n;   // 邀請＋朋友出給我還沒答的題目（使用者 2026-12-13 指定題目也算進來）
+    $("fr-inv").hidden = $("fr-inv-sep").hidden = !reqs;
+    $("fr-inv").textContent = "好友通知 " + reqs;
+    $("fr-cnt").hidden = !n; $("fr-cnt").textContent = n;
+    el.acct.classList.toggle("frdot", n > 0);
+    renderSend();
+    if(!fr.data) return;
+    // 朋友邀請：接受／拒絕
+    frReqRows($("fr-req"));
+    $("fr-req-sec").hidden = !fr.data.requests.length;
+    frReqRows($("frinv-list"), true);
+    frInboxRows($("frinv-q"));
+    $("frinv-list").hidden = !frNotify().length;
+    if(!frNotify().length && !frPending().length) dlgShow($("frinv"), false);   // 都處理完了：好友通知的視窗自己關掉
+    // 收到的題目
+    var inbox = frPending(), box = $("fr-inbox");
+    $("fr-inbox-sec").hidden = !inbox.length;
+    $("fr-inbox-n").textContent = inbox.length;
+    frInboxRows(box);
     // 朋友
     var list = $("fr-list"); list.innerHTML = "";
     fr.data.friends.forEach(function(f){
