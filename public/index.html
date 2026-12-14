@@ -6491,8 +6491,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
       box.appendChild(b);
     });
   }
-  var frSeen = {};
-  try{ frSeen = JSON.parse(localStorage.getItem("eng-frseen") || "{}") || {}; }catch(e){}
   function frRender(){
     var on = !!account.user, n = on ? frPending().length + frNotify().length : 0;
     $("fr-open").hidden = !on;
@@ -6564,13 +6562,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var sent = $("fr-sent"); sent.innerHTML = "";
     $("fr-sent-sec").hidden = !fr.data.sent.length;
     if($("frqs").open && $(fr.list === "fr-sent" ? "fr-sent-sec" : "fr-inbox-sec").hidden) dlgShow($("frqs"), false);   // 清單刪到空了：視窗自己關掉
-    /* 送出的題目右邊的數字（使用者 2026-12-14：打開看過了還是紅的 6，看不懂）：
-       紅底＝朋友答了、我還沒看過結果的題數，打開清單就算看過、變回灰底的總題數。看過哪些記在這台裝置（eng-frseen）。 */
-    var answered = fr.data.sent.filter(function(x){ return x.ok !== null; });
-    if($("frqs").open && fr.list === "fr-sent") frSeenMark(answered);
-    var fresh = answered.filter(function(x){ return !frSeen[x.id]; }).length;
-    $("fr-sent-n").textContent = fresh || fr.data.sent.length;
-    $("fr-sent-n").classList.toggle("frcnt-q", !fresh);
+    /* 送出的題目右邊的數字（使用者 2026-12-14）：還有人沒答＝紅底的未答題數；全都答了＝灰底的總題數。 */
+    var pend = fr.data.sent.filter(function(x){ return x.ok === null; }).length;
+    $("fr-sent-n").textContent = pend || fr.data.sent.length;
+    $("fr-sent-n").classList.toggle("frcnt-q", !pend);
     fr.data.sent.forEach(function(x){
       var r = document.createElement("div"); r.className = "setrow static frrow";
       var l = document.createElement("span"); l.className = "frname";
@@ -6649,14 +6644,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
   frAddState();
   $("fr-code").addEventListener("input", frAddState);
   /* 收到的題目、送出的題目：帳號選單各一列，點了開清單（使用者 2026-12-13 指定從「一緒に勉強」裡拉出來） */
-  function frSeenMark(list){   // 只留現在還在清單裡的，免得越記越多
-    var keep = {}, ch = false;
-    (fr.data ? fr.data.sent : []).forEach(function(x){ if(frSeen[x.id]) keep[x.id] = 1; });
-    list.forEach(function(x){ if(!keep[x.id]){ keep[x.id] = 1; ch = true; } });
-    if(!ch && Object.keys(keep).length === Object.keys(frSeen).length) return;
-    frSeen = keep;
-    try{ localStorage.setItem("eng-frseen", JSON.stringify(frSeen)); }catch(e){}
-  }
   function showFrqs(which){
     if(which){
       fr.list = which;
