@@ -758,6 +758,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .choices.ps{gap:8px}
 .choices.ps .choice{min-height:0;padding-top:.26em;padding-bottom:.26em}
 .choices.ps .choice .cw{font-size:calc(1.1rem - 1px)}
+.choices.p1 .choice .cw{font-size:calc(1.1rem - 3px)}   /* 照片描述的敘述比較長：字小 3px（使用者 2026-12-14 指定） */
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
 /* 作答後（滑鼠、手指、鍵盤都一樣；一開始只有鍵盤作答才有，會被重畫洗掉，使用者 2026-12-10 反映沒看到）：選的那個選項右邊出現一個印章（直接出現，沒有動畫；使用者同一天看過預覽把蓋下去的動作拿掉）（使用者 2026-12-10 看過預覽選的；一開始試過鐵鎚）。
    答對是綠色的「對」，答錯是紅色的「錯」。蓋完留著，到選項重畫（換題）才不見。
