@@ -87,10 +87,15 @@ def spell_parts(token):
     if len(token) < 7 or not token.isalpha() or not token.isascii():
         return [token]
     if _HYPH is None:
-        import pyphen
-        _HYPH = pyphen.Pyphen(lang="en_US")
+        f = ROOT / "scripts" / "spell_syl.json"   # 先算好的音節（這樣錄音的電腦不用裝 pyphen）；沒有這個檔才用 pyphen
+        if f.exists():
+            _HYPH = json.loads(f.read_text(encoding="utf-8"))
+        else:
+            import pyphen
+            d = pyphen.Pyphen(lang="en_US")
+            _HYPH = type("H", (dict,), {"__missing__": lambda self, k: d.inserted(k)})()
     out = []
-    for part in _HYPH.inserted(token.lower()).split("-"):
+    for part in _HYPH.get(token.lower(), token.lower()).split("-") if isinstance(_HYPH, dict) and type(_HYPH) is dict else _HYPH[token.lower()].split("-"):
         if out and (len(part) < 2 or len(out[-1]) < 2):
             out[-1] += part
         else:
