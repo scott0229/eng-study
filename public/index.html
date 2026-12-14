@@ -4856,6 +4856,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       el.allQN.textContent = fmt(ws.length) + " 個";
       el.allQEmpty.hidden = ws.length > 0;
     }else{ el.allQN.textContent = ""; el.allQEmpty.hidden = true; }
+    el.allQ.style.paddingRight = el.allQN.textContent ? (el.allQN.offsetWidth + 18) + "px" : "";   // 輸入框右邊只留剛好放得下「N 個」的空間，清除鈕緊貼在它左邊
     var later = window.requestAnimationFrame || function(f){ return setTimeout(f, 16); };
     allFrame = later(function(){ allFrame = 0; allTimer = setTimeout(function(){ allTimer = null; buildWordList(ws, nums); }, 0); });
   }
