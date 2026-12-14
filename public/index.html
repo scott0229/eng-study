@@ -673,6 +673,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .rqs{margin-top:.3em;font-style:italic}
 .card.is-cloze{min-height:240px}                 /* 克漏字只有一句題目，卡片矮一點 */
 .card.is-cloze .card-main{min-height:0}
+.p1w{display:flex;flex-direction:column;align-items:center;gap:.6em;width:100%;margin-top:1.1em}   /* P1 照片描述：照片＋「聽敘述」鈕 */
+.p1img{display:block;max-width:100%;max-height:46vh;border-radius:6px;object-fit:contain}
+.p1play{display:inline-flex;align-items:center;gap:.35em;font:inherit;font-family:var(--f-ui);font-size:.85rem;color:var(--ai);background:var(--ai-wash);border:0;border-radius:999px;padding:.35em .95em;cursor:pointer}
+.card.is-p1 .exz{white-space:pre-line}   /* 四個敘述的翻譯一行一個 */
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
 .explain .ez{color:var(--ink);margin-bottom:4px}
 .explain .ep{display:inline-block;margin-bottom:6px;padding:.1em .55em;border-radius:4px;background:var(--ai-wash)}   /* 第一行「考點：……」，一般字色、不加粗，淡底色 */
@@ -1410,6 +1414,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   <!-- 閱讀測驗：多益閱讀的三個部分。目前只有句子填空（Part 5）有題目 -->
   <section class="filters" id="parts" hidden>
     <div class="presets">
+      <button data-part="p1" aria-pressed="false" title="多益 Part 1 照片描述：看一張照片、聽四個英文敘述，選最符合照片的一個">P1-照片描述</button>
       <button data-part="p5" aria-pressed="true" title="多益 Part 5 句子填空：一句挖一個空，從四個選項選一個">P5-句子填空</button>
       <button data-part="p6" aria-pressed="false" title="多益 Part 6 段落填空：一篇短文挖四個空，從四個選項選一個（有一題是選一整句放進文章）">P6-段落填空</button>
       <button data-part="p7" aria-pressed="false" title="多益 Part 7 閱讀理解：讀一篇（或兩、三篇）文章，回答幾個問題">P7-閱讀理解</button>
@@ -1818,7 +1823,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
           });
         }
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
-        if(d.part === "p6" || d.part === "p7") state.part = d.part;
+        if(d.part === "p1" || d.part === "p6" || d.part === "p7") state.part = d.part;
         if(d.clozeOrder === "seq") state.clozeOrder = "seq";
         if(Array.isArray(d.clozeTests) && d.clozeTests.length) state.clozeTests = d.clozeTests.map(String);
         if(d.skip && typeof d.skip === "object") state.skip = d.skip;
@@ -2119,11 +2124,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(document.documentElement.classList.contains("locked")) return;   // 還沒登入：登入畫面後面不唸
     var entry = BY_WORD[word];
     var zhm = ex === "zh";                         // 唸中文意思（複習的播放、中→英的題目）：播 audio/z/ 錄好的音檔，載不到退回內建的中文語音
+    var p1m = ex === "p1";                         // 照片描述（P1）：word 是題號、xi 是四個敘述（音檔載不到時給內建語音唸），音檔 audio/p1/<題號>.mp3
     var spm = ex === "sp";                         // 唸拼法（複習播放的「唸單詞的字母」）：播 audio/sp/ 整段錄好的，載不到才用 26 個字母接起來
-    var x2 = !zhm && !spm && ex && xi && EX2[word] && EX2[word][xi - 1] ? xi : 0;
-    var text = zhm ? "" : x2 ? EX2[word][x2 - 1][0] : ex ? (entry && entry.ex) : word;
+    var x2 = !zhm && !spm && !p1m && ex && xi && EX2[word] && EX2[word][xi - 1] ? xi : 0;
+    var text = p1m ? xi : zhm ? "" : x2 ? EX2[word][x2 - 1][0] : ex ? (entry && entry.ex) : word;
     if(text) text = text.replace(/\bsb\./g, "somebody").replace(/\bsth\./g, "something");   // 片語裡的 sb.／sth.：內建語音唸成完整的字
-    var path = "/audio/" + (zhm ? "z/" : spm ? "sp/" : x2 ? "s" + (x2 + 1) + "/" : ex ? "s/" : "w/") + audioName(word);
+    var path = p1m ? "/audio/p1/" + word + ".mp3" : "/audio/" + (zhm ? "z/" : spm ? "sp/" : x2 ? "s" + (x2 + 1) + "/" : ex ? "s/" : "w/") + audioName(word);
     var voice = function(){ if(spm){ speakSpell(word); return; } fbPlay(path, function(){ if(zhm) speakZh(entry && entry.zh); else speakWithVoice(text); }); };
     var my = ++speakSeq;
     fbStop();
@@ -2298,7 +2304,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       qs = (qs.length ? qs : all).slice();
       if(state.clozeOrder === "seq"){ state.queue = qs; return; }   // 順序出題：照題號，不洗牌（P6、P7 的資料本來就是一篇一篇照題號排）
       qs = shuffle(qs);
-      if(state.part !== "p5"){                  // 段落填空、閱讀理解：文章的順序隨機，同一篇的題目照題號順序出（131、132、133、134）
+      if(state.part === "p6" || state.part === "p7"){   // 段落填空、閱讀理解：文章的順序隨機，同一篇的題目照題號順序出（131、132、133、134）
         var order = [];
         qs.forEach(function(q){ if(order.indexOf(q.ps) === -1) order.push(q.ps); });
         qs.sort(function(a, b){ return (order.indexOf(a.ps) - order.indexOf(b.ps)) || (a.n - b.n); });
@@ -4290,7 +4296,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       partCnt(b, state.weak ? bigCount(CLOZE.filter(function(q){ return inReview(state.clozeMarks[q.id]); })) : -1);
     });
     /* 這一排同時只亮一顆（使用者 2026-12-09 指定）：選了「複習」，「句子填空」就不亮；亮著的那顆後面寫題數（跟第一排的考試寫字數一樣） */
-    ["p5", "p6", "p7"].forEach(function(id){
+    ["p1", "p5", "p6", "p7"].forEach(function(id){
       var b = document.querySelector('[data-part="' + id + '"]'); if(!b) return;
       var n = CLOZE.filter(function(q){ return q.part === id; }).length, on = !state.weak && state.part === id;
       b.disabled = !n && CLOZE.length > 0;
@@ -4317,6 +4323,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cardNo.hidden = true;
     el.cardSlow.hidden = true;   // 「不確定」不顯示了（使用者 2026-12-10：看了會緊張）。state.slow 照樣記、照樣同步，要再顯示把這行改回 !(c && !c.cloze && state.slow && state.slow[c.w])
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
+    if(!(c && c.cloze)){ el.card.classList.remove("is-p1"); el.choices.classList.remove("p1"); if(p1Said){ p1Said = null; stopSpeak(); } }
     if(!(c && c.cloze && c.ps)){ el.card.classList.remove("is-p6", "is-p7"); el.cq.classList.remove("p6", "p7"); el.choices.classList.remove("ps"); }
     if(c && c.cloze){ renderCloze(c); return; }
     if(!c){
@@ -4327,7 +4334,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       el.answer.innerHTML = "";
       var p = document.createElement("div"); p.className = "placeholder";
       p.textContent = !LISTS.ngsl.length ? "載入單字中…"
-        : state.mode === "cloze" && !partQs().length ? ({p6:"段落填空", p7:"閱讀理解"}[state.part] || "句子填空") + "還沒有題目"
+        : state.mode === "cloze" && !partQs().length ? ({p1:"照片描述", p6:"段落填空", p7:"閱讀理解"}[state.part] || "句子填空") + "還沒有題目"
         : state.weak ? (Object.keys(reviewAll()).some(function(w){ return BY_WORD[w]; })
             ? "加強複習裡的字都設成不用考了（X）。點上面的考試回到一般練習"
             : "還沒有加強複習。練習時選錯的字會加進來")
@@ -4543,6 +4550,24 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cq.appendChild(q);
   }
 
+  /* P1 照片描述（2026-12-14 使用者拍了 TEST 01 Part 1 的照片和解答頁）：卡片放照片和「聽敘述」鈕，
+     題目出來時自動唸一次 (A)～(D) 四個敘述（看「發音」開關），作答前選項只寫 (A)～(D)，作答後才寫出敘述。
+     音檔是 audio/p1/<題號>.mp3（make_audio.py --p1），載不到就用瀏覽器內建的英文語音唸 */
+  var p1Said = null;                      // 已經自動唸過的那一題（同一題重畫不再唸）
+  function p1Text(c){ return c.opts.map(function(o, i){ return "ABCD".charAt(i) + ". " + o; }).join(" "); }
+  function speakP1(c, force){ speak(c.id, force, "p1", p1Text(c)); }
+  function renderPhoto(c){
+    var w = document.createElement("div"); w.className = "p1w";
+    var im = document.createElement("img"); im.className = "p1img"; im.src = "/img/" + c.img; im.alt = "第 " + c.n + " 題的照片";
+    w.appendChild(im);
+    var b = document.createElement("button"); b.type = "button"; b.className = "p1play"; b.title = "聽四個敘述";
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>聽敘述';
+    b.addEventListener("click", function(e){ e.stopPropagation(); speakP1(c, true); });
+    w.appendChild(b);
+    el.cq.appendChild(w);
+    if(p1Said !== c && !state.revealed){ p1Said = c; speakP1(c); }
+  }
+
   // 克漏字：卡片中間放題目，空格作答後填入正確答案；選項下面顯示翻譯和解析
   function renderCloze(c){
     el.card.setAttribute("aria-label", "選出空格的答案");
@@ -4571,9 +4596,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cq.classList.toggle("p6", !!c.ps && !p7);
     el.card.classList.toggle("is-p7", p7);
     el.cq.classList.toggle("p7", p7);
+    el.card.classList.toggle("is-p1", c.part === "p1");
+    el.choices.classList.toggle("p1", c.part === "p1");
+    if(c.part !== "p1" && p1Said){ p1Said = null; stopSpeak(); }   // 從照片題換到別的題目：還沒唸完的敘述停掉
     el.choices.classList.toggle("ps", !!c.ps);   // P6／P7 的選項：字小 1px、鈕矮一點（使用者 2026-12-11 指定）
     if(p7) renderReading(c);
     else if(c.ps) renderPassage(c);
+    else if(c.part === "p1") renderPhoto(c);
     else{
     var parts = c.q.split("-------");
     el.cq.appendChild(document.createTextNode(parts[0]));
@@ -4626,7 +4655,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
         }
       }
       var z = document.createElement("span");
-      if(qMode() === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh));
+      if(state.current.cloze && state.current.part === "p1"){   // 照片描述：作答前只寫 (A)～(D)，作答後才寫出敘述
+        z.className = "cw"; z.textContent = "(" + "ABCD".charAt(state.choices.indexOf(c)) + ")" + (state.revealed ? " " + c.w : "");
+      }
+      else if(qMode() === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh));
       // 中→英：正確答案那一格，單字後面寫音標（答完才有；使用者 2026-12-13 指定）
       if(qMode() === "zh" && state.revealed && c.w === state.current.w && !state.current.cloze && c.ipa){
         var ip = document.createElement("span"); ip.className = "cipa"; ip.textContent = c.ipa; z.appendChild(ip);
@@ -6054,7 +6086,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       save(); refill(); nextCard();
     });
   });
-  ["p5", "p6", "p7"].forEach(function(id){       // 換句子填空／段落填空，或從「複習」回到全部題目
+  ["p1", "p5", "p6", "p7"].forEach(function(id){       // 換照片描述／句子填空／段落填空，或從「複習」回到全部題目
     document.querySelector('[data-part="' + id + '"]').addEventListener("click", function(){
       if(state.mode !== "cloze" || (!state.weak && state.part === id)) return;
       clearHistory();
@@ -7370,7 +7402,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
       var ps = q.ps && PASSAGES[q.ps];
       return {cloze:true, id:q.id, no:q.no || (i + 1) + ".", q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:ps ? ps.zh : q.zh, why:q.why, point:q.point || "",
-        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || ""};
+        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || "", img:q.img || ""};
     });
   }).catch(function(){ CLOZE = []; });
   fetch("/words.json").then(function(res){
