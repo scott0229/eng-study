@@ -782,8 +782,7 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 /* 滑過變色只給有滑鼠的裝置：手機點完後 hover 會黏在最後點的位置 */
 /* P6／P7 的選項：字小 1px、鈕矮一點（使用者 2026-12-11 指定） */
-.choices.ps{gap:8px}
-.choices.ps .choice{min-height:0;padding-top:.26em;padding-bottom:.26em}
+/* P6／P7 的答案鈕原本比較矮（gap 8px、上下留白 .26em）；使用者 2026-12-14 指定調高，跟其他部分一樣，只留字小 1px */
 .choices.ps .choice .cw{font-size:calc(1.1rem - 1px)}
 .choices.p1 .choice .cw{font-size:calc(1.1rem - 3px)}   /* 照片描述的敘述比較長：字小 3px（使用者 2026-12-14 指定） */
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
@@ -4816,7 +4815,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.card.classList.toggle("is-p1", p1 || p2);
     el.choices.classList.toggle("p1", p1 || p2);
     if(!p1 && !p2 && !talk && p1Said){ p1Said = null; p1Stop(); }   // 從照片題、聽力題換到別的題目：還沒唸完的停掉
-    el.choices.classList.toggle("ps", !!c.ps);   // P6／P7 的選項：字小 1px、鈕矮一點（使用者 2026-12-11 指定）
+    el.choices.classList.toggle("ps", !!c.ps && !talk);   // P3／P4 不算：答案鈕跟照片描述一樣高（使用者 2026-12-14 指定）   // P6／P7 的選項：字小 1px、鈕矮一點（使用者 2026-12-11 指定）
     if(talk) renderTalk(c);
     else if(p7) renderReading(c);
     else if(c.ps) renderPassage(c);
