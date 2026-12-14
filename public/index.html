@@ -419,8 +419,8 @@ header{display:flex;flex-direction:column;gap:14px}
 #mode-cloze .mset,#mode-play .mset{display:inline-flex;align-items:center;align-self:stretch;margin-left:.6em;padding:0 .7em 0 .6em;border-left:1px solid currentColor;border-left-color:color-mix(in srgb,currentColor 35%,transparent);cursor:pointer}
 #mode-cloze .mset svg,#mode-play .mset svg{transition:transform .25s ease}
 @media (hover:hover){#mode-cloze .mset:hover svg,#mode-play .mset:hover svg{transform:rotate(60deg)}}   /* 滑過設定圖示：齒輪轉一下，不加底色（使用者 2026-12-11 指定） */
-#mode-play .mset{padding:0 1.15em 0 1em;min-width:48px;justify-content:center;box-sizing:border-box}   /* 播放的設定圖示加寬（使用者 2026-12-14：太窄容易按成播放） */
-#mode-play .mset svg{width:17px;height:17px}
+#mode-play .mset,#mode-cloze .mset{padding:0 1.15em 0 1em;min-width:48px;justify-content:center;box-sizing:border-box}   /* 播放的設定圖示加寬（使用者 2026-12-14：太窄容易按成播放） */
+#mode-play .mset svg,#mode-cloze .mset svg{width:17px;height:17px}   /* 考題的設定圖示也一樣加寬（使用者 2026-12-14） */
 #mode-cloze.rand .mcl::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
 #mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg,#playdlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
@@ -5703,7 +5703,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
   document.addEventListener("selectionchange", function(){ if(ordDlg.open && Date.now() - ordOpenAt < 1500) clearPickSelection(); });
   el.mCloze.addEventListener("click", function(e){
     if(ordLong){ ordLong = false; e.stopImmediatePropagation(); return; }
-    if(e.target.closest && e.target.closest(".mset")){ e.stopImmediatePropagation(); openOrdPicker(); }   // 點設定圖示＝開出題設定
+    // 點設定圖示＝開出題設定。分隔線右邊整塊（含圖示上下的留白）都算，跟播放的一樣（使用者 2026-12-14）
+    var g = el.mCloze.querySelector(".mset"), gr = g && g.getBoundingClientRect();
+    if((e.target.closest && e.target.closest(".mset")) || (gr && e.clientX && e.clientX >= gr.left)){ e.stopImmediatePropagation(); openOrdPicker(); }
   }, true);
   el.mCloze.addEventListener("pointerdown", function(e){
     if(e.button) return;
