@@ -1347,6 +1347,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         </div>
       </div>
       <div class="setrows">
+        <button class="setrow" id="play-sp" type="button" role="switch" aria-checked="false"><span>唸單詞的字母</span><span class="tgl" aria-hidden="true"></span></button>
         <button class="setrow" id="play-zh" type="button" role="switch" aria-checked="true"><span>唸中文</span><span class="tgl" aria-hidden="true"></span></button>
         <button class="setrow" id="play-ex" type="button" role="switch" aria-checked="true"><span>唸例句</span><span class="tgl" aria-hidden="true"></span></button>
       </div>
@@ -1673,7 +1674,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
        2026-12-08 使用者指定「升級一版，把大家的這個數值改設為 5」：本機改存在 fxEvery2、同步改用 prefs.fx2，
        舊的 fxEvery／prefs.fx（預設 10，或各人選過的值）一律不讀，所以每台裝置、每個帳號都從 5 開始，之後再改的才算數 */
     fxEvery:5,
-    playN:2, playZh:true, playEx:true,   // 複習的播放：單字唸幾次（1–3）、唸不唸中文、唸不唸例句（使用者 2026-12-14 指定）
+    playN:2, playSp:false, playZh:true, playEx:true,   // 複習的播放：單字唸幾次（1–3）、唸不唸中文、唸不唸例句（使用者 2026-12-14 指定）
     ansKeys:["enter", "right"],                    // 鍵盤設定的「答題」（2026-12-12）：Enter、→ 哪幾個可以作答／換下一題，預設兩個都開；跟著帳號同步
     keys:{heart:"esc", zh:"ctrl", say:"space"},   // 鍵盤設定（2026-12-12）：標為複習／例句翻譯／發音各用哪個鍵；跟著帳號同步
     auto:0,                                        // 答題後幾秒自動換下一題：0＝關（預設）、1.5、2、2.5；跟著帳號同步
@@ -1752,6 +1753,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         // 加強複習、單字表：每次進來都是收起來的，不記上次有沒有打開（使用者 2026-12-09 要的；之前會照上次的狀態）
         if(typeof d.hard === "boolean") state.hard = d.hard;
         if([1, 2, 3].indexOf(d.playN) !== -1) state.playN = d.playN;
+        if(typeof d.playSp === "boolean") state.playSp = d.playSp;
         if(typeof d.playZh === "boolean") state.playZh = d.playZh;
         if(typeof d.playEx === "boolean") state.playEx = d.playEx;
         if(FX_OPTS.indexOf(d.fxEvery2) !== -1) state.fxEvery = d.fxEvery2;   // 舊的 d.fxEvery 不讀（見上面 fxEvery 的說明）
@@ -1868,7 +1870,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
         phrOn:2,
-        sound:state.sound, examples:state.examples, syl:state.syl, rtFsrs:state.rtFsrs, auto:state.auto, keys:state.keys, ansKeys:state.ansKeys, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, playN:state.playN, playZh:state.playZh, playEx:state.playEx, again:state.again, retention2:state.retention, weak:state.weak,
+        sound:state.sound, examples:state.examples, syl:state.syl, rtFsrs:state.rtFsrs, auto:state.auto, keys:state.keys, ansKeys:state.ansKeys, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, playN:state.playN, playSp:state.playSp, playZh:state.playZh, playEx:state.playEx, again:state.again, retention2:state.retention, weak:state.weak,
         rt:state.rt, slow:state.slow,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, part:state.part, clozeOrder:state.clozeOrder, clozeTests:state.clozeTests, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
@@ -2113,6 +2115,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var x2 = !zhm && ex && xi && EX2[word] && EX2[word][xi - 1] ? xi : 0;
     var text = zhm ? "" : x2 ? EX2[word][x2 - 1][0] : ex ? (entry && entry.ex) : word;
     if(text) text = text.replace(/\bsb\./g, "somebody").replace(/\bsth\./g, "something");   // 片語裡的 sb.／sth.：內建語音唸成完整的字
+    if(ex === "sp"){ speakSpell(word); return; }   // 一個字母一個字母唸（複習播放的「唸字母」）
     var path = "/audio/" + (zhm ? "z/" : x2 ? "s" + (x2 + 1) + "/" : ex ? "s/" : "w/") + audioName(word);
     var voice = function(){ fbPlay(path, function(){ if(zhm) speakZh(entry && entry.zh); else speakWithVoice(text); }); };
     var my = ++speakSeq;
@@ -2144,6 +2147,61 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }, function(){
       if(my === speakLoading) speakLoading = 0;
       if(my === speakSeq && ctx === actx) voice();   // 檔案不存在、網路斷：退回內建語音
+    });
+  }
+  /* 把單字的字母一個一個唸出來（使用者 2026-12-14 指定）：26 個字母各一個錄音檔（public/audio/l/，make_audio.py --letters），
+     照順序接成一段再播，字母之間停 0.12 秒、片語的空白停 0.45 秒。字母檔另外放，不佔單字音檔的 60 段。載不到就用內建語音一個一個唸 */
+  var letterBuf = {ctx:null, map:{}};
+  function speakSpell(word){
+    var chars = String(word || "").toLowerCase().split("").filter(function(ch){ return /[a-z ]/.test(ch); });
+    var letters = chars.filter(function(ch){ return ch !== " "; });
+    if(!letters.length) return;
+    var voice = function(){ speakWithVoice(chars.map(function(ch){ return ch === " " ? "," : ch.toUpperCase(); }).join(", ").replace(/, ,,/g, ";")); };
+    var my = ++speakSeq;
+    fbStop();
+    try{ if(synth) synth.cancel(); }catch(e){}
+    if(playing){ try{ playing.stop(); }catch(e){} playing = null; }
+    if(actx && (actx.state === "interrupted" || actx.state === "closed")) dropAudio();
+    var ctx = ensureAudio();
+    if(!ctx){ voice(); return; }
+    if(ctx.state !== "running" && ctx.resume){ var r = ctx.resume(); if(r && r.catch) r.catch(function(){}); }
+    if(letterBuf.ctx !== ctx) letterBuf = {ctx:ctx, map:{}};
+    var get = function(ch){
+      var m = letterBuf.map;
+      if(!m[ch]){
+        m[ch] = fetch("/audio/l/" + audioName(ch)).then(function(res){ if(!res.ok) throw new Error("HTTP " + res.status); return res.arrayBuffer(); })
+          .then(function(data){ return new Promise(function(resolve, reject){ ctx.decodeAudioData(data, resolve, reject); }); });
+        m[ch].catch(function(){ delete m[ch]; });
+      }
+      return m[ch];
+    };
+    speakLoading = my;
+    Promise.all(letters.map(get)).then(function(){
+      return Promise.all(chars.map(function(ch){ return ch === " " ? null : get(ch); }));
+    }).then(function(bufs){
+      if(my === speakLoading) speakLoading = 0;
+      if(my !== speakSeq || ctx !== actx) return;
+      var sr = bufs.filter(Boolean)[0].sampleRate, parts = [], total = 0;
+      bufs.forEach(function(b){
+        if(!b){ total += Math.floor(sr * 0.33); return; }               // 空白：多停一下（加上前後的 0.12 秒）
+        var d = b.getChannelData(0), a = 0, z = d.length;
+        while(a < z && Math.abs(d[a]) < 0.02) a++;                       // 去掉頭尾的空白，字母之間的間隔才會一樣
+        while(z > a && Math.abs(d[z - 1]) < 0.02) z--;
+        a = Math.max(0, a - Math.floor(sr * 0.02)); z = Math.min(d.length, z + Math.floor(sr * 0.04));
+        parts.push({d:d, a:a, z:z, at:total});
+        total += (z - a) + Math.floor(sr * 0.12);
+      });
+      var out = ctx.createBuffer(1, Math.max(1, total), sr), od = out.getChannelData(0);
+      parts.forEach(function(p){ od.set(p.d.subarray(p.a, p.z), p.at); });
+      var src = ctx.createBufferSource();
+      src.buffer = out; src.connect(outNode);
+      var now = ctx.currentTime, when = now - lastEnd > 1 ? now + 0.25 : 0;
+      src.start(when);
+      lastEnd = Math.max(when, now) + out.duration;
+      playing = src;
+    }, function(){
+      if(my === speakLoading) speakLoading = 0;
+      if(my === speakSeq && ctx === actx) voice();
     });
   }
   /* 現在還有發音在下載或在唸嗎？「單字自動播下一題」要等唸完才開始倒數（使用者 2026-12-13 反映：還沒唸完就翻下一張）。
@@ -5711,10 +5769,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
        同一個字兩次發音之間停 PLAY_GAP，中文、例句前面停 PLAY_ZH_GAP，全部唸完停 PLAY_HOLD 換下一個 */
     var steps = [], n = [1, 2, 3].indexOf(state.playN) !== -1 ? state.playN : 2, i;
     for(i = 0; i < n; i++) steps.push("w");
+    if(state.playSp) steps.push("sp");                                   // 單字唸完，把字母一個一個唸出來（使用者 2026-12-14 指定，預設關）
     if(state.playZh) steps.push("zh");                                   // Google 錄的中文音檔（public/audio/z/）；載不到才用內建語音
     if(state.playEx && exOf(c).ex) steps.push("ex");                     // 唸字卡上顯示的那一句（一個字最多三句，隨機出一句；使用者 2026-12-14 指定）
     var say = function(k){
-      if(steps[k] === "w") speak(c.w, true); else if(steps[k] === "zh") speak(c.w, true, "zh"); else speak(c.w, true, true, c.xi || 0);
+      if(steps[k] === "w") speak(c.w, true); else if(steps[k] === "zh" || steps[k] === "sp") speak(c.w, true, steps[k]); else speak(c.w, true, true, c.xi || 0);
       playWait(c, function(){ step(k + 1); });
     };
     var step = function(k){
@@ -5785,9 +5844,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
      手機回來後要再點一下畫面才准出聲。所以離開時先停住；回來時試著接著播（電腦可以），
      聲音起不來（手機）就變成暫停，鈕上寫「繼續」，點畫面任何地方就從這個字接著播。Wake Lock 也會被收掉，接著播時再要一次 */
   // 播放設定的對話框
-  var playDlg = $("playdlg"), playNEl = $("play-n"), playZhEl = $("play-zh"), playExEl = $("play-ex");
+  var playDlg = $("playdlg"), playNEl = $("play-n"), playSpEl = $("play-sp"), playZhEl = $("play-zh"), playExEl = $("play-ex");
   function renderPlaySet(){
     Array.prototype.forEach.call(playNEl.querySelectorAll(".rfopt"), function(b){ b.setAttribute("aria-pressed", Number(b.dataset.v) === state.playN ? "true" : "false"); });
+    playSpEl.setAttribute("aria-checked", state.playSp ? "true" : "false");
     playZhEl.setAttribute("aria-checked", state.playZh ? "true" : "false");
     playExEl.setAttribute("aria-checked", state.playEx ? "true" : "false");
   }
@@ -5807,6 +5867,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(!b) return;
     state.playN = Number(b.dataset.v) || 2; prefsChanged(); save(); renderPlaySet();
   });
+  playSpEl.addEventListener("click", function(){ state.playSp = !state.playSp; prefsChanged(); save(); renderPlaySet(); });
   playZhEl.addEventListener("click", function(){ state.playZh = !state.playZh; prefsChanged(); save(); renderPlaySet(); });
   playExEl.addEventListener("click", function(){ state.playEx = !state.playEx; prefsChanged(); save(); renderPlaySet(); });
   $("play-x").addEventListener("click", function(){ showPlaySet(false); });
@@ -7110,6 +7171,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       // 只讀 fx2：帳號裡舊的 fx（升級前的值）不拿來用，沒有 fx2 就不動這台的
       if(FX_OPTS.indexOf(rp.fx2) !== -1 && rp.fx2 !== state.fxEvery){ state.fxEvery = rp.fx2; sync.redraw = true; }
       if([1, 2, 3].indexOf(rp.pn) !== -1 && rp.pn !== state.playN){ state.playN = rp.pn; changed = true; }
+      if((rp.ps === 0 || rp.ps === 1) && !!rp.ps !== state.playSp){ state.playSp = !!rp.ps; changed = true; }
       if((rp.pz === 0 || rp.pz === 1) && !!rp.pz !== state.playZh){ state.playZh = !!rp.pz; changed = true; }
       if((rp.pe === 0 || rp.pe === 1) && !!rp.pe !== state.playEx){ state.playEx = !!rp.pe; changed = true; }
       state.prefsT = rt; state.prefsDirty = false;
@@ -7140,7 +7202,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         if(state.fsrs[w]) body.fsrs[w] = state.fsrs[w];
       });
     }
-    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, syl:state.syl ? 1 : 0, rt:state.rtFsrs ? 1 : 0, an:state.auto, ky:state.keys, ak:state.ansKeys, hard:state.hard ? 1 : 0, fx2:state.fxEvery, pn:state.playN, pz:state.playZh ? 1 : 0, pe:state.playEx ? 1 : 0, t:state.prefsT};
+    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, syl:state.syl ? 1 : 0, rt:state.rtFsrs ? 1 : 0, an:state.auto, ky:state.keys, ak:state.ansKeys, hard:state.hard ? 1 : 0, fx2:state.fxEvery, pn:state.playN, ps:state.playSp ? 1 : 0, pz:state.playZh ? 1 : 0, pe:state.playEx ? 1 : 0, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, rv:rvTab() ? 1 : 0, t:state.selT};   // rv：第一排選著「複習」
     if(sentPts >= 0){ body.dev = state.deviceId; body.pts = sentPts; body.ptsE = sentPtsE; }   // 這台拿到的分數，和這台上次歸零的時間
