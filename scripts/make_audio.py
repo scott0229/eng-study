@@ -6,6 +6,7 @@
     python scripts/make_audio.py --only invoice budget   # 只做這幾個字（試聽用）
     python scripts/make_audio.py --force             # 全部重做
     python scripts/make_audio.py --force --words-only   # 只重做單字（改單字語速時）
+    python scripts/make_audio.py --p1                # 只做歷屆考題 P1 照片描述的敘述（public/audio/p1/<題號>.mp3）
 
 檔案位置：
     public/audio/w/<碼位>.mp3   單字
@@ -162,6 +163,7 @@ def main():
     ap.add_argument("--letters", action="store_true", help="只做 26 個字母（public/audio/l/，複習播放的「唸字母」用）")
     ap.add_argument("--spell", action="store_true", help="只做每個單字的拼法（public/audio/sp/，整段唸，比一個一個字母接起來自然）")
     ap.add_argument("--spell-rate", type=float, default=1.0)
+    ap.add_argument("--p1", action="store_true", help="只做歷屆考題 P1 照片描述的四個敘述（public/audio/p1/<題號>.mp3，讀 public/cloze.json）")
     ap.add_argument("--words-only", action="store_true", help="只做單字，不做例句（例如只改單字語速時配 --force）")
     # 帳號是 Workers Paid（一個網站最多 100,000 個檔案），所以預設全部都錄。
     # 檔案數要省的時候可以用 --no-ex-if-only c1,c2：只出現在這些字表的字不錄例句（網頁會退回瀏覽器語音）
@@ -191,6 +193,17 @@ def main():
         for ch in "abcdefghijklmnopqrstuvwxyz":
             jobs.append((OUT / "l" / audio_name(ch), f'<speak><say-as interpret-as="characters">{ch.upper()}</say-as></speak>', args.word_rate))
         (OUT / "l").mkdir(parents=True, exist_ok=True)
+    if args.p1:
+        # P1 照片描述：一題一個檔，照考試唸 (A)～(D) 四個敘述，中間停一下
+        from xml.sax.saxutils import escape
+        cloze = json.loads((ROOT / "public/cloze.json").read_text(encoding="utf-8"))
+        for q in cloze["items"]:
+            if q.get("part") != "p1":
+                continue
+            body = '<break time="1500ms"/>'.join(f'{"ABCD"[i]}. <break time="400ms"/>{escape(o)}' for i, o in enumerate(q["opts"]))
+            jobs.append((OUT / "p1" / f'{q["id"]}.mp3', f"<speak>{body}</speak>", args.ex_rate))
+        (OUT / "p1").mkdir(parents=True, exist_ok=True)
+        entries = {}
     if args.spell:
         for w in entries:
             sp = spell_ssml(w)
