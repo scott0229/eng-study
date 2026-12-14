@@ -713,6 +713,7 @@ function cleanUser(body) {
     if ([0, 3, 5, 10, 20].includes(p.fx)) out.prefs.fx = p.fx;
     if ([0, 3, 5, 10, 20].includes(p.fx2)) out.prefs.fx2 = p.fx2;
     if ([1, 2, 3].includes(p.pn)) out.prefs.pn = p.pn;           // 複習的播放：單字唸幾次（2026-12-14）
+    if (p.ps === 0 || p.ps === 1) out.prefs.ps = p.ps;           // 複習的播放：唸字母（1＝唸）
     if (p.pz === 0 || p.pz === 1) out.prefs.pz = p.pz;           // 複習的播放：唸中文（1＝唸）
     if (p.pe === 0 || p.pe === 1) out.prefs.pe = p.pe;           // 複習的播放：唸例句（1＝唸）
   }

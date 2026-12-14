@@ -52,7 +52,7 @@ def read_key():
 
 def synthesize(key, text, voice, rate):
     body = json.dumps({
-        "input": {"text": text},
+        "input": {"ssml": text} if text.startswith("<speak>") else {"text": text},
         "voice": {"languageCode": "-".join(voice.split("-")[:2]), "name": voice},   # en-US-Neural2-F → en-US；cmn-TW-Wavenet-A → cmn-TW
         "audioConfig": {"audioEncoding": "MP3", "speakingRate": rate},
     }).encode("utf-8")
@@ -119,6 +119,7 @@ def main():
     ap.add_argument("--zh-voice", default="cmn-TW-Wavenet-A")
     ap.add_argument("--zh-rate", type=float, default=1.0)
     ap.add_argument("--zh-redo-dups", action="store_true", help="只重錄去掉重複意思後唸法有變的中文（配 --zh-only）")
+    ap.add_argument("--letters", action="store_true", help="只做 26 個字母（public/audio/l/，複習播放的「唸字母」用）")
     ap.add_argument("--words-only", action="store_true", help="只做單字，不做例句（例如只改單字語速時配 --force）")
     # 帳號是 Workers Paid（一個網站最多 100,000 個檔案），所以預設全部都錄。
     # 檔案數要省的時候可以用 --no-ex-if-only c1,c2：只出現在這些字表的字不錄例句（網頁會退回瀏覽器語音）
@@ -142,6 +143,12 @@ def main():
     ex2_path = ROOT / "public/ex2.json"
     ex2 = {} if args.words_only or not ex2_path.exists() else json.loads(ex2_path.read_text(encoding="utf-8"))
     jobs = []
+    if args.letters:
+        # 字母 a–z：一個字母一個檔（檔名規則一樣，a → 61.mp3），用 SSML 指定唸字母的名字（不然 a 會唸成「ㄜ」）
+        entries = {}
+        for ch in "abcdefghijklmnopqrstuvwxyz":
+            jobs.append((OUT / "l" / audio_name(ch), f'<speak><say-as interpret-as="characters">{ch.upper()}</say-as></speak>', args.word_rate))
+        (OUT / "l").mkdir(parents=True, exist_ok=True)
     for w, e in entries.items():
         z = zh_say(e[2])
         if args.zh_redo_dups and z == zh_say_old(e[2]):
