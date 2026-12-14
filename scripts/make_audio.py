@@ -77,16 +77,39 @@ def synthesize(key, text, voice, rate):
             raise
 
 
+_HYPH = None
+
+
+def spell_parts(token):
+    """一個詞的拼法分段（使用者 2026-12-14 指定「太長可以分段唸」）：7 個字母以上照音節分（measurement → mea / sure / ment），
+    單獨一個字母的音節併到前一段（elaborate → elabo / rate 之外的 o 不單獨唸）；短的字、有數字的不分。要 pip install pyphen"""
+    global _HYPH
+    if len(token) < 7 or not token.isalpha() or not token.isascii():
+        return [token]
+    if _HYPH is None:
+        import pyphen
+        _HYPH = pyphen.Pyphen(lang="en_US")
+    out = []
+    for part in _HYPH.inserted(token.lower()).split("-"):
+        if out and (len(part) < 2 or len(out[-1]) < 2):
+            out[-1] += part
+        else:
+            out.append(part)
+    return out
+
+
 def spell_ssml(word):
-    """把單字的拼法整段唸出來的 SSML（複習播放的「唸單詞的字母」）：一個詞一個 say-as characters，
-    片語的空白、連字號換成短停頓；重音符號拿掉（é → e），句點、撇號不唸。沒有可以唸的字母回空字串"""
+    """把單字的拼法整段唸出來的 SSML（複習播放的「唸單詞的字母」）：一段一個 say-as characters，
+    長的字照音節分段、段跟段之間短停；片語的空白、連字號停久一點；重音符號拿掉（é → e），句點、撇號不唸。
+    沒有可以唸的字母回空字串"""
     import unicodedata
     plain = "".join(c for c in unicodedata.normalize("NFD", word) if not unicodedata.combining(c))
-    chunks = ["".join(c for c in part if c.isalnum()) for part in re.split(r"[\s\-]+", plain)]
-    chunks = [c for c in chunks if c]
-    if not chunks:
+    tokens = ["".join(c for c in part if c.isalnum()) for part in re.split(r"[\s\-]+", plain)]
+    tokens = [t for t in tokens if t]
+    if not tokens:
         return ""
-    return "<speak>" + '<break time="300ms"/>'.join(f'<say-as interpret-as="characters">{c}</say-as>' for c in chunks) + "</speak>"
+    say = lambda t: '<break time="200ms"/>'.join(f'<say-as interpret-as="characters">{p}</say-as>' for p in spell_parts(t))
+    return "<speak>" + '<break time="350ms"/>'.join(say(t) for t in tokens) + "</speak>"
 
 
 def zh_say(zh):
