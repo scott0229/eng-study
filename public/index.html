@@ -681,16 +681,13 @@ header{display:flex;flex-direction:column;gap:14px}
 .p1track{position:relative}
 .p1track>.p1fill{height:4px;border-radius:2px;background:var(--ai);width:0;position:relative;z-index:1}
 .p1track::after{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:var(--rule-strong);opacity:.6}
-.p1fill::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--ai)}
 .p1time{flex:none;font-variant-numeric:tabular-nums}
 .p1img{display:block;max-width:100%;max-height:46vh;border-radius:6px;object-fit:contain}
 .p1pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:999px;border:0;padding:0;display:grid;place-items:center;
   background:rgba(20,24,40,.35);color:#fff;cursor:pointer;touch-action:manipulation;
   box-shadow:0 1px 4px rgba(0,0,0,.18);transition:background .12s,transform .12s}   /* 照片右下角的播放／暫停（使用者 2026-12-14 指定；同一天說要更透明：35% 不透明、不模糊） */
 .p1pp svg{filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}   /* 底色變淡後，白色圖示在淺色照片上也看得到 */
-@media (hover:hover){.p1pp:hover{background:rgba(20,24,40,.62);transform:scale(1.08);box-shadow:0 0 0 2px rgba(255,255,255,.55),0 2px 8px rgba(0,0,0,.3)}   /* 滑過：變深、放大一點、白色外圈（使用者 2026-12-14 要 hover 效果） */
-  .p1track:hover .p1fill::after{transform:scale(1.25)}}
-.p1fill::after{transition:transform .12s}
+@media (hover:hover){.p1pp:hover{background:rgba(20,24,40,.62);transform:scale(1.08);box-shadow:0 0 0 2px rgba(255,255,255,.55),0 2px 8px rgba(0,0,0,.3)}   /* 滑過：變深、放大一點、白色外圈（使用者 2026-12-14 要 hover 效果） */}
 .p1pp:active{transform:scale(.94) !important}
 .card.is-p1 .exz{white-space:pre-line}   /* 四個敘述的翻譯一行一個 */
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
