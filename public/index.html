@@ -2034,14 +2034,15 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
 
   // word：要唸的單字；ex：true＝唸這個字的例句。force：聽音的題目、自己點的一定要唸，不看「發音」開關
-  function speak(word, force, ex){
+  function speak(word, force, ex, xi){   // xi：唸第幾句例句（1、2＝ex2.json 的第二、三句，音檔在 audio/s2/、s3/；沒給＝原本那句）
     if((!state.sound && !force) || !word) return;
     if(document.documentElement.classList.contains("locked")) return;   // 還沒登入：登入畫面後面不唸
     var entry = BY_WORD[word];
     var zhm = ex === "zh";                         // 唸中文意思（複習的播放、中→英的題目）：播 audio/z/ 錄好的音檔，載不到退回內建的中文語音
-    var text = zhm ? "" : ex ? (entry && entry.ex) : word;
+    var x2 = !zhm && ex && xi && EX2[word] && EX2[word][xi - 1] ? xi : 0;
+    var text = zhm ? "" : x2 ? EX2[word][x2 - 1][0] : ex ? (entry && entry.ex) : word;
     if(text) text = text.replace(/\bsb\./g, "somebody").replace(/\bsth\./g, "something");   // 片語裡的 sb.／sth.：內建語音唸成完整的字
-    var path = "/audio/" + (zhm ? "z/" : ex ? "s/" : "w/") + audioName(word);
+    var path = "/audio/" + (zhm ? "z/" : x2 ? "s" + (x2 + 1) + "/" : ex ? "s/" : "w/") + audioName(word);
     var voice = function(){ fbPlay(path, function(){ if(zhm) speakZh(entry && entry.zh); else speakWithVoice(text); }); };
     var my = ++speakSeq;
     fbStop();
@@ -5517,9 +5518,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var steps = [], n = [1, 2, 3].indexOf(state.playN) !== -1 ? state.playN : 2, i;
     for(i = 0; i < n; i++) steps.push("w");
     if(state.playZh) steps.push("zh");                                   // Google 錄的中文音檔（public/audio/z/）；載不到才用內建語音
-    if(state.playEx && (BY_WORD[c.w] || c).ex) steps.push("ex");
+    if(state.playEx && exOf(c).ex) steps.push("ex");                     // 唸字卡上顯示的那一句（一個字最多三句，隨機出一句；使用者 2026-12-14 指定）
     var say = function(k){
-      if(steps[k] === "w") speak(c.w, true); else speak(c.w, true, steps[k] === "zh" ? "zh" : true);
+      if(steps[k] === "w") speak(c.w, true); else if(steps[k] === "zh") speak(c.w, true, "zh"); else speak(c.w, true, true, c.xi || 0);
       playWait(c, function(){ step(k + 1); });
     };
     var step = function(k){
