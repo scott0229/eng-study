@@ -683,7 +683,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .p1track>.p1fill{height:4px;border-radius:2px;background:var(--ai);width:0;position:relative;z-index:1}
 .p1track::after{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:var(--rule-strong);opacity:.6}
 .p1time{flex:none;font-variant-numeric:tabular-nums}
-.p1img{display:block;max-width:100%;max-height:46vh;border-radius:6px;object-fit:contain}
+.p1img{cursor:pointer;display:block;max-width:100%;max-height:46vh;border-radius:6px;object-fit:contain}
 .p1pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:999px;border:0;padding:0;display:grid;place-items:center;
   background:rgba(20,24,40,.35);color:#fff;cursor:pointer;touch-action:manipulation;
   box-shadow:0 1px 4px rgba(0,0,0,.18);transition:background .12s,transform .12s}   /* 照片右下角的播放／暫停（使用者 2026-12-14 指定；同一天說要更透明：35% 不透明、不模糊） */
@@ -4664,6 +4664,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var w = document.createElement("div"); w.className = "p1w";
     var f = document.createElement("div"); f.className = "p1f";
     var im = document.createElement("img"); im.className = "p1img"; im.src = "/img/" + c.img; im.alt = "第 " + c.n + " 題的照片";
+    im.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });   // 點照片等同按播放／暫停（使用者 2026-12-14 指定）
     f.appendChild(im);
     var b = document.createElement("button"); b.type = "button"; b.className = "p1pp";
     b.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });
