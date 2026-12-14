@@ -4664,7 +4664,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     w.appendChild(f);
     w.appendChild(p1MakeBar(c));
     el.cq.appendChild(w);
-    if(p1Said !== c.id && !state.revealed){ p1Said = c.id; if(state.sound) p1Play(c); }
+    if(p1Id && p1Id !== c.id) p1Stop();               // 換到另一題：上一題還在播就停掉
+    p1Said = c.id;                                    // 不自動播，按播放鈕才播（使用者 2026-12-14 指定）
     p1Icon();
   }
   function p1MakeBar(c){                  // 播放列：點或拖曳跳到那個位置
@@ -4698,7 +4699,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     row.appendChild(p1MakeBar(c));
     el.cq.appendChild(row);
     if(state.revealed){ var q = document.createElement("div"); q.className = "askq"; q.textContent = c.q; el.cq.appendChild(q); }
-    if(p1Said !== c.id && !state.revealed){ p1Said = c.id; if(state.sound) p1Play(c); }
+    if(p1Id && p1Id !== c.id) p1Stop();               // 換到另一題：上一題還在播就停掉
+    p1Said = c.id;                                    // 不自動播，按播放鈕才播（使用者 2026-12-14 指定）
     p1Icon();
   }
 
@@ -4754,7 +4756,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var qs = document.createElement("span"); qs.textContent = c.q; q.appendChild(qs);
     el.cq.appendChild(q);
     if(p1Id && p1Id !== p1Key(c)) p1Stop();            // 換到另一組：上一段還在播就停掉
-    if(p1Said !== p1Key(c) && !state.revealed){ p1Said = p1Key(c); if(state.sound) p1Play(c); }
+    p1Said = p1Key(c);                                // 不自動播，按播放鈕才播（使用者 2026-12-14 指定）
     p1Icon();
   }
 
