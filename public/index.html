@@ -870,7 +870,13 @@ header{display:flex;flex-direction:column;gap:14px}
 .asearch-btn svg{display:block}
 @media (hover:hover){.asearch-btn:hover{color:var(--gold)}}
 .asearch-btn[aria-expanded="true"]{color:var(--gold);border-color:var(--gold)}
-.asearch-btn + .weak-clear,.asearch-btn + .weak-clear[hidden] + .weak-clear{margin-left:0}
+.asearch-btn ~ .weak-clear{margin-left:0}
+/* 「愛心 N」「✕ N」：圖示跟單字表每列的愛心（金色）、X（紅色）同色 */
+.markbtn{display:inline-flex;align-items:center;gap:.35em;font-variant-numeric:tabular-nums}
+.markbtn[hidden]{display:none}
+.markbtn .mk{color:var(--shu);font-weight:700}
+.markbtn.heartn .mk{color:var(--gold);display:inline-flex}
+.markbtn.heartn .mk svg{display:block;fill:currentColor}
 .asearch{display:flex;align-items:center;position:relative}   /* 找到幾個放在輸入框裡面右邊、清除鈕的左邊（使用者 2026-12-14 指定） */
 .asearch[hidden]{display:none}
 .asearch input{flex:1;min-width:0;font-family:inherit;font-size:1rem;color:var(--ink);background:var(--card);
@@ -1481,7 +1487,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <!-- 搜尋單字（使用者 2026-12-14 要的）：點放大鏡打開下面的搜尋框，打英文或中文都能找 -->
       <button class="asearch-btn" id="all-search-btn" type="button" title="搜尋單字" aria-label="搜尋單字" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
       <button class="weak-clear" id="all-reset" type="button" hidden title="把題目表每一題的答對、答錯次數全部歸零">重新統計</button>
-      <button class="weak-clear" id="all-unskip" type="button" hidden title="把所有打了 X 的字都取消，這些字又會出題">清除標記</button>
+      <!-- 「愛心 N」「✕ N」（使用者 2026-12-14 指定，取代原本的「清除標記 N」）：N＝單字表裡按了愛心／打了 X 的字數，點一下確認後全部取消 -->
+      <button class="weak-clear markbtn heartn" id="all-unheart" type="button" hidden title="把單字表裡按了愛心的字全部移出加強複習"></button>
+      <button class="weak-clear markbtn" id="all-unskip" type="button" hidden title="把所有打了 X 的字都取消，這些字又會出題"></button>
     </div>
     <div class="asearch" id="all-search" hidden>
       <input type="search" id="all-q" placeholder="搜尋單字（英文或中文）" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -4085,7 +4093,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     rfDlg:$("rfdlg"), rfX:$("rf-x"), rfClose:$("rf-close"), rfWipe:$("rf-wipe"), rfAgain:$("rf-again"), rfRet:$("rf-ret"), rfAgainDesc:$("rf-again-desc"), rfTbody:$("rf-tbody"),
     acct:$("acct"), acctTitle:$("acct-title"), acctNote:$("acct-note"), acctDlg:$("acctdlg"), acctX:$("acct-x"), acctNick:$("acct-nick"), acctEmail:$("acct-email"), acctOut:$("acct-out"), fxAll:$("fx-all"), fxDlg:$("fxdlg"), fxDlgX:$("fxdlg-x"), fxDlgList:$("fxdlg-list"), kbOpen:$("kb-open"), kbDlg:$("kbdlg"), kbDlgX:$("kbdlg-x"), kbRows:$("kb-rows"), kbAns:$("kb-ans"),
     weakTitle:$("weak-title"), weakList:$("weak-list"), weakClear:$("weak-clear"), weakEmpty:$("weak-empty"), weakHint:$("weak-hint"),
-    allTitle:$("all-title"), weakFold:$("weak-fold"), allFold:$("all-fold"), examReview:$("exam-review"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"), allSearchBtn:$("all-search-btn"), allSearch:$("all-search"), allQ:$("all-q"), allQN:$("all-q-n"), allQEmpty:$("all-q-empty"),
+    allTitle:$("all-title"), weakFold:$("weak-fold"), allFold:$("all-fold"), examReview:$("exam-review"), allList:$("all-list"), allReset:$("all-reset"), allUnskip:$("all-unskip"), allUnheart:$("all-unheart"), allSearchBtn:$("all-search-btn"), allSearch:$("all-search"), allQ:$("all-q"), allQN:$("all-q-n"), allQEmpty:$("all-q-empty"),
     resetCount:$("reset-count"), countWrong:$("count-wrong"), countRight:$("count-right"), countRate:$("count-rate"), countUniq:$("count-uniq"), countUniqPre:$("count-uniq-pre"), countUniqPost:$("count-uniq-post"), countRateVal:$("count-rate-val"), lvStats:$("lvstats"), lvRows:$("lvrows"), lvReset:$("lvreset"), lvClose:$("lvclose"), lvX:$("lvx"), lvTotal:$("lvtotal"), lvEst:$("lvest")
   };
 
@@ -4803,7 +4811,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.allList.classList.add("qlist");   // （renderAll 已經拿掉單字表的 chunked）
     var QS = partQs();                    // 題目表只列目前選的部分（P5 或 P6）
     el.allReset.hidden = !QS.length;
-    el.allUnskip.hidden = true;           // 「清除標記」只給單字表用
+    el.allUnskip.hidden = el.allUnheart.hidden = true;   // 「愛心 N」「✕ N」只給單字表用
     el.allSearchBtn.hidden = true; el.allSearch.hidden = true; el.allQEmpty.hidden = true; el.allSearchBtn.setAttribute("aria-expanded", "false");   // 搜尋也只給單字表用
     var sig = "cloze|" + state.part + "|" + QS.map(function(q){
       var m = state.clozeMarks[q.id] || {};
@@ -4842,9 +4850,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.allList.classList.remove("qlist");
     el.allSearchBtn.hidden = false;
     el.allReset.hidden = true;                  // 「重新統計」只給閱讀測驗的題目表用
-    var nSkip = Object.keys(state.skip).length;
-    el.allUnskip.hidden = !nSkip;   // 有打 X 的字才顯示「清除標記 N」（N＝打了 X 的字數，也就是按下去會清掉幾個；使用者 2026-12-09 要的）
-    el.allUnskip.textContent = "清除標記 " + nSkip;
+    renderMarkBtns();   // 有打 X／按愛心的字才顯示（N＝按下去會清掉幾個；使用者 2026-12-09 要的）
     var ws = listWords();
     var q = allQuery();
     var sig = state.exam + "|" + setsKey() + "|" + ws.length + "|" + q;
@@ -4923,7 +4929,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   // 單字表那一列和字卡右上角的 X 照目前的狀態重畫
   function refreshSkipBtns(w){
-    if(state.mode !== "cloze"){ var nSkip = Object.keys(state.skip).length; el.allUnskip.hidden = !nSkip; el.allUnskip.textContent = "清除標記 " + nSkip; }
+    if(state.mode !== "cloze") renderMarkBtns();
     var row = el.allList.querySelector('.all-item[data-word="' + CSS.escape(w) + '"] .askip');
     if(row) setSkipBtn(row, w);
     if(state.current && !state.current.cloze && state.current.w === w) setSkipBtn(el.cardSkip, w);
@@ -4948,10 +4954,19 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var rvs = reviewAll(), sig = reviewSig(rvs);
     if(sig === heartSig) return;
     heartSig = sig;
+    renderMarkBtns();
     Array.prototype.forEach.call(el.allList.querySelectorAll(".aheart"), function(h){
       var w = h.parentNode.dataset.word, on = !!rvs[w];
       if((h.getAttribute("aria-pressed") === "true") !== on) setHeartBtn(h, w, on);
     });
+  }
+  // 單字表標題列的「愛心 N」「✕ N」
+  function renderMarkBtns(){
+    var nSkip = Object.keys(state.skip).length, nHeart = weakWords().length;
+    el.allUnskip.hidden = !nSkip;
+    el.allUnskip.innerHTML = '<span class="mk">✕</span>' + fmt(nSkip);
+    el.allUnheart.hidden = !nHeart;
+    el.allUnheart.innerHTML = '<span class="mk">' + HEART_SVG.replace(/width="16" height="16"/, 'width="14" height="14"') + '</span>' + fmt(nHeart);
   }
   function setSkipBtn(x, w){
     var on = !!state.skip[w];
@@ -5232,6 +5247,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   });
 
   // 單字表右上角的「清除標記」：所有打了 X 的字一次取消（先確認）。登入時會同步到其他裝置
+  el.allUnheart.addEventListener("click", function(){ el.weakClear.click(); });   // 跟加強複習的「刪除全部」一樣：確認後把列出來的字全部移出
   el.allUnskip.addEventListener("click", function(){
     var ws = Object.keys(state.skip);
     if(!ws.length) return;
