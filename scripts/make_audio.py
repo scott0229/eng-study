@@ -77,6 +77,18 @@ def synthesize(key, text, voice, rate):
             raise
 
 
+def spell_ssml(word):
+    """把單字的拼法整段唸出來的 SSML（複習播放的「唸單詞的字母」）：一個詞一個 say-as characters，
+    片語的空白、連字號換成短停頓；重音符號拿掉（é → e），句點、撇號不唸。沒有可以唸的字母回空字串"""
+    import unicodedata
+    plain = "".join(c for c in unicodedata.normalize("NFD", word) if not unicodedata.combining(c))
+    chunks = ["".join(c for c in part if c.isalnum()) for part in re.split(r"[\s\-]+", plain)]
+    chunks = [c for c in chunks if c]
+    if not chunks:
+        return ""
+    return "<speak>" + '<break time="300ms"/>'.join(f'<say-as interpret-as="characters">{c}</say-as>' for c in chunks) + "</speak>"
+
+
 def zh_say(zh):
     """中文意思要唸的字（複習的播放用，2026-12-13）：詞性（adj.、v.）和括號裡的補充不唸，「；」當停頓。
     不同詞性裡一樣的意思只唸一次（使用者 2026-12-13 指定）：「n. 挑戰 v. 挑戰；質疑」→「挑戰。質疑」。
@@ -120,6 +132,8 @@ def main():
     ap.add_argument("--zh-rate", type=float, default=1.0)
     ap.add_argument("--zh-redo-dups", action="store_true", help="只重錄去掉重複意思後唸法有變的中文（配 --zh-only）")
     ap.add_argument("--letters", action="store_true", help="只做 26 個字母（public/audio/l/，複習播放的「唸字母」用）")
+    ap.add_argument("--spell", action="store_true", help="只做每個單字的拼法（public/audio/sp/，整段唸，比一個一個字母接起來自然）")
+    ap.add_argument("--spell-rate", type=float, default=1.0)
     ap.add_argument("--words-only", action="store_true", help="只做單字，不做例句（例如只改單字語速時配 --force）")
     # 帳號是 Workers Paid（一個網站最多 100,000 個檔案），所以預設全部都錄。
     # 檔案數要省的時候可以用 --no-ex-if-only c1,c2：只出現在這些字表的字不錄例句（網頁會退回瀏覽器語音）
@@ -149,6 +163,13 @@ def main():
         for ch in "abcdefghijklmnopqrstuvwxyz":
             jobs.append((OUT / "l" / audio_name(ch), f'<speak><say-as interpret-as="characters">{ch.upper()}</say-as></speak>', args.word_rate))
         (OUT / "l").mkdir(parents=True, exist_ok=True)
+    if args.spell:
+        for w in entries:
+            sp = spell_ssml(w)
+            if sp:
+                jobs.append((OUT / "sp" / audio_name(w), sp, args.spell_rate))
+        (OUT / "sp").mkdir(parents=True, exist_ok=True)
+        entries = {}
     for w, e in entries.items():
         z = zh_say(e[2])
         if args.zh_redo_dups and z == zh_say_old(e[2]):
