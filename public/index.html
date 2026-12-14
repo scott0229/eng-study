@@ -699,6 +699,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .tkp.ask{width:300px;max-width:100%;margin:1.4em auto 0}
 .card.is-talk .tkp{width:420px;max-width:100%;margin-left:auto;margin-right:auto}
 .card.is-talk .cq.p7:not(:has(.tkg,.tks)){margin-top:0}
+.card.is-talk .cq.p7:has(.tkg,.tks){margin-top:2.6em}   /* 有圖表或原文時播放列排在最上面：跟左上角的愛心拉開一點，卡片跟著變高（使用者 2026-12-14 指定） */
+.card.is-talk .cq.p7 .tkg{margin-top:1em}
 .card.is-talk .cq.p7:not(:has(.tkg,.tks))::before{content:"";display:block;height:calc(6.1rem - 10px)}   /* 播放列上面墊跟下面題目一樣高的空白：播放列落在卡片的上下正中間（使用者 2026-12-14 指定）；有圖表或作答後出現原文時不墊 */   /* P3／P4 的播放列左右置中（寬 420px），題目接在下面（使用者 2026-12-14 指定） */
 .askq{margin-top:.9em;text-align:left}
 .cq.p7 .rd:empty{display:none}
