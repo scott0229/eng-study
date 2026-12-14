@@ -880,7 +880,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .markbtn .mk.h svg{display:block;fill:currentColor}
 .asearch{display:flex;align-items:center;position:relative}   /* 找到幾個放在輸入框裡面右邊、清除鈕的左邊（使用者 2026-12-14 指定） */
 .asearch[hidden]{display:none}
-.asearch input{flex:1;min-width:0;font-family:inherit;font-size:.88rem;color:var(--ink);background:var(--card);
+.asearch input{flex:1;min-width:0;font-family:inherit;font-size:calc(.88rem - 1px);color:var(--ink);background:var(--card);
   border:1px solid var(--rule-strong);border-radius:6px;padding:.28em .6em;outline:none}   /* 字和框都小一點（使用者 2026-12-14 嫌太高） */
 .asearch input:focus{border-color:var(--gold)}
 .asearch-n{position:absolute;right:.9em;top:50%;transform:translateY(-50%);pointer-events:none;font-size:.8rem;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -4845,8 +4845,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
      表分成每段 240 列，只有捲到附近的段才排版（見 CSS 的 .all-chunk）。 */
   var ALL_CHUNK = 240, allTimer = null, allFrame = 0;
   function renderAll(){
-    cancelWordList();
-    if(state.mode === "cloze"){ el.allList.classList.remove("chunked"); renderAllCloze(); return; }
+    if(state.mode === "cloze"){ cancelWordList(); el.allList.classList.remove("chunked"); renderAllCloze(); return; }
     el.allList.classList.remove("qlist");
     el.allSearchBtn.hidden = false;
     el.allReset.hidden = true;                  // 「重新統計」只給閱讀測驗的題目表用
@@ -4854,7 +4853,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var ws = listWords();
     var q = allQuery();
     var sig = state.exam + "|" + setsKey() + "|" + ws.length + "|" + q;
-    if(el.allList.dataset.sig === sig) return;
+    if(el.allList.dataset.sig === sig) return;   // 一樣的表：已經畫好、或正排著要畫，都不用動（不能在這之前取消：排著還沒畫的會被取消掉，表就一直是空的；2026-12-14 修）
+    cancelWordList();
     el.allList.dataset.sig = sig;
     el.allTitle.textContent = "單字表" + (ws.length ? "（" + fmt(ws.length) + " 字）" : "");   // 只寫總字數
     // 搜尋：英文包含打的字，或中文意思包含打的字；編號照原本單字表的編號。英文開頭就對上的排前面
