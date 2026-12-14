@@ -5241,6 +5241,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }else el.allQ.value = "";
     renderAll();
   });
+  // 單字表收起來：搜尋也一起關掉（「搜尋」鈕不再亮著；使用者 2026-12-14 指定）。這個要排在上面收合鈕的處理後面
+  el.allFold.addEventListener("click", function(){ if(state.fold.all && !el.allSearch.hidden) el.allSearchBtn.click(); });
   var allQTimer = null;
   el.allQ.addEventListener("input", function(){
     clearTimeout(allQTimer);
