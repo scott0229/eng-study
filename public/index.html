@@ -421,6 +421,12 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){#mode-cloze .mset:hover svg,#mode-play .mset:hover svg{transform:rotate(60deg)}}   /* 滑過設定圖示：齒輪轉一下，不加底色（使用者 2026-12-11 指定） */
 #mode-play .mset,#mode-cloze .mset{padding:0 1.15em 0 1em;min-width:48px;justify-content:center;box-sizing:border-box}   /* 播放的設定圖示加寬（使用者 2026-12-14：太窄容易按成播放） */
 #mode-play .mset svg,#mode-cloze .mset svg{width:17px;height:17px}   /* 考題的設定圖示也一樣加寬（使用者 2026-12-14） */
+/* 滑過播放鈕：底色變一點（使用者 2026-12-14「要有 HOVER 效果」）；滑到右邊的設定圖示時不變，那邊是齒輪轉 */
+#mode-play{transition:background-color .15s ease,color .15s ease}
+@media (hover:hover){
+  #mode-play:hover:not(:has(.mset:hover)){color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
+  #mode-play[aria-pressed="true"]:hover:not(:has(.mset:hover)){color:var(--paper);background:color-mix(in srgb,var(--ink) 78%,var(--paper))}
+}
 #mode-cloze.rand .mcl::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
 #mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg,#playdlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
