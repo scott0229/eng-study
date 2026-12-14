@@ -4611,11 +4611,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
     return !!(p1Audio && !p1Audio.paused && !p1Audio.ended);
   }
   function p1Fmt(t){ t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
-  var p1Raf = 0;
+  var p1Raf = 0, DUR = {};
   function p1Bar(){                       // 照片下方的播放列：進度和時間（使用者 2026-12-14 指定）
     var bar = document.querySelector(".p1bar"); if(!bar) return;
     var a = p1Audio && p1Id === bar.dataset.id ? p1Audio : null;
-    var d = a && isFinite(a.duration) ? a.duration : 0, t = a ? (a.ended ? d : a.currentTime) : 0;
+    var d = a && isFinite(a.duration) && a.duration ? a.duration : DUR[bar.dataset.id] || 0, t = a ? (a.ended ? d : a.currentTime) : 0;   // 音檔還沒讀到長度：先用 cloze.json 的 dur（使用者 2026-12-14「語音沒顯示長度」）
     bar.querySelector(".p1fill").style.width = (d ? Math.min(100, t / d * 100) : 0) + "%";
     bar.querySelector(".p1time").textContent = p1Fmt(t) + " / " + (d ? p1Fmt(d) : "0:00");
   }
@@ -4643,7 +4643,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(p1Syn || p1Audio) return;
     var a = p1Audio = new Audio(); a.preload = "metadata"; a.src = p1Src(c);
     ["play", "playing", "pause", "ended", "loadedmetadata", "durationchange", "seeked"].forEach(function(ev){ a.addEventListener(ev, p1Icon); });
-    a.addEventListener("error", function(){ if(p1Audio !== a) return; p1Audio = null; p1Syn = true; if(a.want) speakWithVoice(p1Text(c)); p1Icon(); });
+    a.addEventListener("error", function(){
+      if(p1Audio !== a) return;
+      p1Audio = null;
+      if(a.want){ p1Syn = true; speakWithVoice(p1Text(c)); }   // 只是預讀長度時失敗：不換成內建語音，按播放時再載一次
+      p1Icon();
+    });
   }
   function p1Play(c){
     if(document.documentElement.classList.contains("locked")) return;
@@ -7610,6 +7615,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   fetch("/points.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ POINTS = d || {}; if(state.current) render(); }).catch(function(){});   // 考點說明：載不到就不顯示
   fetch("/roots.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ ROOTS = d || {}; if(state.current) render(); }).catch(function(){});   // 字根拆解：載不到就不顯示
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
+    DUR = d && d.dur || {};              // 聽力音檔的長度（秒）：音檔還沒讀到（或讀不到）時播放列也能先顯示總長度
     PASSAGES = d && d.passages || {};    // P6 段落填空的文章：文章代號 -> {title, text（{131} 是空格）, zh}；P7 閱讀理解用 docs:[{k, text}] 不用 text
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
       var ps = q.ps && PASSAGES[q.ps];
