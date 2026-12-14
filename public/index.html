@@ -691,8 +691,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .p1pp:active{transform:scale(.94) !important}
 /* P3／P4：播放鈕和播放列排一列（鈕不疊在照片上），下面是圖表、作答後的原文 */
 .tkp{display:flex;align-items:center;gap:.8em;margin:.2em 0 .2em}
-.tkp .p1pp{position:static;flex:none;width:40px;height:40px;background:var(--ai);box-shadow:none}
-.tkp .p1pp svg{filter:none}
+.tkp .p1pp{position:static;flex:none;width:32px;height:32px;background:var(--ai);box-shadow:none}
+.tkp .p1pp svg{filter:none;width:17px;height:17px}   /* 播放鈕 40px 太大，縮成 32px（使用者 2026-12-14 指定） */
 @media (hover:hover){.tkp .p1pp:hover{background:var(--ai);filter:brightness(1.1);box-shadow:none}}
 .tkp .p1bar{flex:1;width:auto;min-width:0}
 .tkp.ask{width:300px;max-width:100%;margin:1.4em auto 0}
@@ -708,6 +708,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .tks p{margin:0 0 .5em;display:flex;gap:.5em}
 .cq.p7 .tkw{flex:none;width:1.7em;color:var(--ink-soft);font-size:.82em;line-height:2.07}
 .card.is-talk .exz{white-space:pre-line;text-align:left}
+.card.is-talk .cq.p7 .rq{border-top:0;padding-top:0}   /* 聽力題的播放列跟題目中間不要分隔線（使用者 2026-12-14 指定） */
+.card.is-talk .card-main{justify-content:flex-start}   /* 題目一行變兩行時播放列不要跟著上下移（使用者 2026-12-14 指定） */
 .card.is-p1 .exz{white-space:pre-line}   /* 四個敘述的翻譯一行一個 */
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
 .explain .ez{color:var(--ink);margin-bottom:4px}
@@ -4632,17 +4634,19 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(p1Syn){ p1Syn = false; try{ synth.cancel(); }catch(e){} }
     p1Icon();
   }
+  function p1Load(c){                     // 先把音檔的長度讀進來（不播）：播放列一開始就顯示總長度（使用者 2026-12-14 指定）
+    if(p1Id !== p1Key(c)){ p1Stop(); p1Id = p1Key(c); }
+    if(p1Syn || p1Audio) return;
+    var a = p1Audio = new Audio(); a.preload = "metadata"; a.src = p1Src(c);
+    ["play", "playing", "pause", "ended", "loadedmetadata", "durationchange", "seeked"].forEach(function(ev){ a.addEventListener(ev, p1Icon); });
+    a.addEventListener("error", function(){ if(p1Audio !== a) return; p1Audio = null; p1Syn = true; if(a.want) speakWithVoice(p1Text(c)); p1Icon(); });
+  }
   function p1Play(c){
     if(document.documentElement.classList.contains("locked")) return;
     stopSpeak();                                  // 單字的發音還在唸：停掉
-    if(p1Id !== p1Key(c)){ p1Stop(); p1Id = p1Key(c); }
+    p1Load(c);
     if(p1Syn){ speakWithVoice(p1Text(c)); p1Icon(); return; }
-    if(!p1Audio){
-      p1Audio = new Audio(p1Src(c));
-      var a = p1Audio;
-      ["play", "playing", "pause", "ended", "loadedmetadata", "seeked"].forEach(function(ev){ a.addEventListener(ev, p1Icon); });
-      a.addEventListener("error", function(){ if(p1Audio !== a) return; p1Audio = null; p1Syn = true; speakWithVoice(p1Text(c)); p1Icon(); });
-    }
+    p1Audio.want = true;
     var r = p1Audio.play(); if(r && r.catch) r.catch(function(){ p1Icon(); });
     p1Icon();
   }
@@ -4666,6 +4670,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cq.appendChild(w);
     if(p1Id && p1Id !== c.id) p1Stop();               // 換到另一題：上一題還在播就停掉
     p1Said = c.id;                                    // 不自動播，按播放鈕才播（使用者 2026-12-14 指定）
+    p1Load(c);
     p1Icon();
   }
   function p1MakeBar(c){                  // 播放列：點或拖曳跳到那個位置
@@ -4674,7 +4679,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var tr = bar.querySelector(".p1track");
     var seek = function(e){
       var r = tr.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-      if(p1Id !== p1Key(c) || !p1Audio){ p1Play(c); }
+      if(p1Id !== p1Key(c) || !p1Audio || !p1Audio.want){ p1Play(c); }   // 還沒按過播放（只預讀了長度）：點播放列也開始播
       var a = p1Audio; if(!a) return;
       var go = function(){ if(isFinite(a.duration)){ a.currentTime = Math.max(0, Math.min(1, x / r.width)) * a.duration; p1Bar(); } };
       if(isFinite(a.duration)) go(); else a.addEventListener("loadedmetadata", go, {once:true});
@@ -4701,6 +4706,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(state.revealed){ var q = document.createElement("div"); q.className = "askq"; q.textContent = c.q; el.cq.appendChild(q); }
     if(p1Id && p1Id !== c.id) p1Stop();               // 換到另一題：上一題還在播就停掉
     p1Said = c.id;                                    // 不自動播，按播放鈕才播（使用者 2026-12-14 指定）
+    p1Load(c);
     p1Icon();
   }
 
@@ -4757,6 +4763,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cq.appendChild(q);
     if(p1Id && p1Id !== p1Key(c)) p1Stop();            // 換到另一組：上一段還在播就停掉
     p1Said = p1Key(c);                                // 不自動播，按播放鈕才播（使用者 2026-12-14 指定）
+    p1Load(c);
     p1Icon();
   }
 
