@@ -893,6 +893,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .asearch input{flex:1;min-width:0;font-family:inherit;font-size:calc(.88rem - 1px);color:var(--ink);background:var(--card);
   border:1px solid var(--rule-strong);border-radius:6px;padding:.28em .6em;outline:none}   /* 字和框都小一點（使用者 2026-12-14 嫌太高） */
 .asearch input:focus{border-color:var(--gold)}
+/* 手機：輸入框的字小於 16px，iPhone 點進去會自動把整個畫面放大（使用者 2026-12-14 回報）。觸控螢幕上用 16px 就不會放大 */
+@media (hover:none) and (pointer:coarse){.asearch input{font-size:16px;padding:.2em .6em}}
 .asearch-n{position:absolute;right:.9em;top:50%;transform:translateY(-50%);pointer-events:none;font-size:.8rem;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* ---- 單字表：目前字表的全部單字，點一下發音 ---- */
