@@ -557,6 +557,7 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 @media (hover:hover){.card-zh:hover{color:var(--ink)}}
 .card-zh[aria-pressed="true"]{color:var(--ai)}
+.card-say{top:4px;right:12px;width:2.2rem;height:2.2rem;color:var(--ink-icon)}   /* 照片描述的喇叭：跟左上角的愛心一樣大、同一條水平線、同一個顏色；右邊對齊字卡右邊的 >（使用者 2026-12-14 指定；原本貼著邊框太近） */
 /* 字卡右上角的 X：跟單字表每列的 X 同一件事，按下＝這個字不用考（變紅），再點一次取消。閱讀測驗那裡放的是「中」 */
 .card-skip{
   appearance:none;position:absolute;top:4px;right:8px;z-index:1;   /* 跟左上角的愛心同高 */
@@ -1430,7 +1431,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="fxtxt" id="fx-txt" aria-hidden="true"></div>
       <div class="playov" id="playov" aria-hidden="true" hidden></div>   <!-- 複習的播放：暫停時字卡上有淡淡的大 ▶，點字卡＝暫停／繼續 -->
       <div class="card-tag" id="cardtag" hidden></div>
-      <button class="card-zh card-say" id="card-say" type="button" title="聽四個敘述" aria-label="聽四個敘述" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>   <!-- 照片描述：右上角放喇叭（「中」的位置，使用者 2026-12-14 指定） -->
+      <button class="card-zh card-say" id="card-say" type="button" title="聽四個敘述" aria-label="聽四個敘述" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>   <!-- 照片描述：右上角放喇叭（「中」的位置，使用者 2026-12-14 指定） -->
       <button class="card-zh" id="card-zh" type="button" aria-pressed="false" title="顯示中文翻譯" aria-label="顯示中文翻譯" hidden>中</button>
       <button class="card-skip" id="card-skip" type="button" aria-pressed="false" hidden>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
