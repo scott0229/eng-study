@@ -5241,6 +5241,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }else el.allQ.value = "";
     renderAll();
   });
+  // 單字表收起來：搜尋也一起關掉（「搜尋」鈕不再亮著；使用者 2026-12-14 指定）。這個要排在上面收合鈕的處理後面
+  el.allFold.addEventListener("click", function(){ if(state.fold.all && !el.allSearch.hidden) el.allSearchBtn.click(); });
   var allQTimer = null;
   el.allQ.addEventListener("input", function(){
     clearTimeout(allQTimer);
@@ -5966,6 +5968,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var tag = (e.target && e.target.tagName) || "";
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
     if(document.querySelector("#frdlg[open],#frqs[open],#frsend[open],#frq[open],#frinv[open]")) return true;   // 朋友圈的對話框
+    if(document.querySelector("dialog[open]")) return true;   // 任何對話框（含推播提醒 #pushask）
     return el.rfDlg.open || el.acctDlg.open || el.mixDlg.open || el.lvStats.open || el.kbDlg.open || ordDlg.open || $("playdlg").open;   // 對話框開著：按鍵留給對話框（Esc 關掉、空白鍵按按鈕），不要動到後面的字卡
   }
   function runKeyAct(act){
@@ -5989,7 +5992,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName) || "";
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    if(el.rfDlg.open || el.acctDlg.open || el.mixDlg.open) return;
+    if(el.rfDlg.open || el.acctDlg.open || el.mixDlg.open || document.querySelector("dialog[open]")) return;   // 任何對話框開著（推播提醒、播放設定…）：按鍵留給對話框，不要動到後面的字卡（2026-12-14 修：推播提醒開著按 Esc 會把字卡標成複習）
     var k = keyName(e), act = k === "esc" || k === "space" ? keyAct(k) : "";
     if(act){
       if(keyBlocked(e)) return;
