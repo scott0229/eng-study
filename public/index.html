@@ -557,7 +557,6 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 @media (hover:hover){.card-zh:hover{color:var(--ink)}}
 .card-zh[aria-pressed="true"]{color:var(--ai)}
-.card-say{top:4px;right:12px;width:2.2rem;height:2.2rem;color:var(--ink-icon)}   /* 照片描述的喇叭：跟左上角的愛心一樣大、同一條水平線、同一個顏色；右邊對齊字卡右邊的 >（使用者 2026-12-14 指定；原本貼著邊框太近） */
 /* 字卡右上角的 X：跟單字表每列的 X 同一件事，按下＝這個字不用考（變紅），再點一次取消。閱讀測驗那裡放的是「中」 */
 .card-skip{
   appearance:none;position:absolute;top:4px;right:8px;z-index:1;   /* 跟左上角的愛心同高 */
@@ -674,8 +673,22 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .rqs{margin-top:.3em;font-style:italic}
 .card.is-cloze{min-height:240px}                 /* 克漏字只有一句題目，卡片矮一點 */
 .card.is-cloze .card-main{min-height:0}
-.p1w{display:flex;flex-direction:column;align-items:center;gap:.6em;width:100%;margin-top:1.1em}   /* P1 照片描述：照片＋「聽敘述」鈕 */
+.p1w{display:flex;flex-direction:column;align-items:stretch;gap:.5em;width:fit-content;max-width:100%;margin:1.1em auto 0}   /* P1 照片描述：照片＋「聽敘述」鈕 */
+.p1f{position:relative;max-width:100%}
+.p1bar{display:flex;align-items:center;gap:.7em;width:100%;max-width:100%;font-family:var(--f-ui);font-size:.78rem;color:var(--ink-faint)}
+.p1track{flex:1;height:18px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.p1track::before{content:"";position:absolute}
+.p1track{position:relative}
+.p1track>.p1fill{height:4px;border-radius:2px;background:var(--ai);width:0;position:relative;z-index:1}
+.p1track::after{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:var(--rule-strong);opacity:.6}
+.p1fill::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--ai)}
+.p1time{flex:none;font-variant-numeric:tabular-nums}
 .p1img{display:block;max-width:100%;max-height:46vh;border-radius:6px;object-fit:contain}
+.p1pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:999px;border:0;padding:0;display:grid;place-items:center;
+  background:rgba(20,24,40,.6);color:#fff;cursor:pointer;touch-action:manipulation;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  box-shadow:0 1px 4px rgba(0,0,0,.25);transition:background .12s,transform .12s}   /* 照片右下角的播放／暫停（使用者 2026-12-14 指定） */
+@media (hover:hover){.p1pp:hover{background:rgba(20,24,40,.78)}}
+.p1pp:active{transform:scale(.94)}
 .card.is-p1 .exz{white-space:pre-line}   /* 四個敘述的翻譯一行一個 */
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
 .explain .ez{color:var(--ink);margin-bottom:4px}
@@ -1431,7 +1444,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="fxtxt" id="fx-txt" aria-hidden="true"></div>
       <div class="playov" id="playov" aria-hidden="true" hidden></div>   <!-- 複習的播放：暫停時字卡上有淡淡的大 ▶，點字卡＝暫停／繼續 -->
       <div class="card-tag" id="cardtag" hidden></div>
-      <button class="card-zh card-say" id="card-say" type="button" title="聽四個敘述" aria-label="聽四個敘述" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>   <!-- 照片描述：右上角放喇叭（「中」的位置，使用者 2026-12-14 指定） -->
       <button class="card-zh" id="card-zh" type="button" aria-pressed="false" title="顯示中文翻譯" aria-label="顯示中文翻譯" hidden>中</button>
       <button class="card-skip" id="card-skip" type="button" aria-pressed="false" hidden>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -4319,13 +4331,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cq.hidden = true;
     el.explain.hidden = true;
     el.cardZh.hidden = true;
-    $("card-say").hidden = true;
     el.cardSkip.hidden = true;
     el.cardLevel.hidden = true;
     el.cardNo.hidden = true;
     el.cardSlow.hidden = true;   // 「不確定」不顯示了（使用者 2026-12-10：看了會緊張）。state.slow 照樣記、照樣同步，要再顯示把這行改回 !(c && !c.cloze && state.slow && state.slow[c.w])
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
-    if(!(c && c.cloze)){ el.card.classList.remove("is-p1"); el.choices.classList.remove("p1"); if(p1Said){ p1Said = null; stopSpeak(); } }
+    if(!(c && c.cloze)){ el.card.classList.remove("is-p1"); el.choices.classList.remove("p1"); if(p1Said){ p1Said = null; p1Stop(); } }
     if(!(c && c.cloze && c.ps)){ el.card.classList.remove("is-p6", "is-p7"); el.cq.classList.remove("p6", "p7"); el.choices.classList.remove("ps"); }
     if(c && c.cloze){ renderCloze(c); return; }
     if(!c){
@@ -4555,15 +4566,94 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* P1 照片描述（2026-12-14 使用者拍了 TEST 01 Part 1 的照片和解答頁）：卡片放照片和「聽敘述」鈕，
      題目出來時自動唸一次 (A)～(D) 四個敘述（看「發音」開關），作答前選項只寫 (A)～(D)，作答後才寫出敘述。
      音檔是 audio/p1/<題號>.mp3（make_audio.py --p1），載不到就用瀏覽器內建的英文語音唸 */
+  /* 播放／暫停（使用者 2026-12-14 指定，原本是右上角的喇叭）：照片右下角一顆圓鈕，播放中是 ❚❚、停著是 ▶。
+     用 <audio> 播，暫停後再按從停的地方接著唸；唸完再按從頭唸。音檔載不到時用內建語音，暫停＝從頭再唸 */
   var p1Said = null;                      // 已經自動唸過的那一題（同一題重畫不再唸）
+  var p1Audio = null, p1Id = null, p1Syn = false;
   function p1Text(c){ return c.opts.map(function(o, i){ return "ABCD".charAt(i) + ". " + o; }).join(" "); }
-  function speakP1(c, force){ speak(c.id, force, "p1", p1Text(c)); }
+  function p1Playing(){
+    if(p1Syn){ try{ return !!(synth && (synth.speaking || synth.pending)); }catch(e){ return false; } }
+    return !!(p1Audio && !p1Audio.paused && !p1Audio.ended);
+  }
+  function p1Fmt(t){ t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
+  var p1Raf = 0;
+  function p1Bar(){                       // 照片下方的播放列：進度和時間（使用者 2026-12-14 指定）
+    var bar = document.querySelector(".p1bar"); if(!bar) return;
+    var a = p1Audio && p1Id === bar.dataset.id ? p1Audio : null;
+    var d = a && isFinite(a.duration) ? a.duration : 0, t = a ? (a.ended ? d : a.currentTime) : 0;
+    bar.querySelector(".p1fill").style.width = (d ? Math.min(100, t / d * 100) : 0) + "%";
+    bar.querySelector(".p1time").textContent = p1Fmt(t) + " / " + (d ? p1Fmt(d) : "0:00");
+  }
+  function p1Loop(){ p1Bar(); cancelAnimationFrame(p1Raf); if(p1Playing() && !p1Syn) p1Raf = requestAnimationFrame(p1Loop); }
+  function p1Icon(){
+    p1Loop();
+    var b = document.querySelector(".p1pp"); if(!b) return;
+    var on = p1Playing();
+    if(b.dataset.on === String(on)) return;
+    b.dataset.on = String(on);
+    b.setAttribute("aria-label", on ? "暫停" : "播放四個敘述"); b.title = b.getAttribute("aria-label");
+    b.innerHTML = on
+      ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8.5 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L10 4.64A1 1 0 0 0 8.5 5.5z"/></svg>';
+  }
+  var p1Tick = setInterval(function(){ if(p1Syn) p1Icon(); }, 300);   // 內建語音沒有事件可以等，用輪詢更新圖示
+  function p1Stop(){
+    if(p1Audio){ try{ p1Audio.pause(); }catch(e){} }
+    p1Audio = null; p1Id = null;
+    if(p1Syn){ p1Syn = false; try{ synth.cancel(); }catch(e){} }
+    p1Icon();
+  }
+  function p1Play(c){
+    if(document.documentElement.classList.contains("locked")) return;
+    stopSpeak();                                  // 單字的發音還在唸：停掉
+    if(p1Id !== c.id){ p1Stop(); p1Id = c.id; }
+    if(p1Syn){ speakWithVoice(p1Text(c)); p1Icon(); return; }
+    if(!p1Audio){
+      p1Audio = new Audio("/audio/p1/" + c.id + ".mp3");
+      var a = p1Audio;
+      ["play", "playing", "pause", "ended", "loadedmetadata", "seeked"].forEach(function(ev){ a.addEventListener(ev, p1Icon); });
+      a.addEventListener("error", function(){ if(p1Audio !== a) return; p1Audio = null; p1Syn = true; speakWithVoice(p1Text(c)); p1Icon(); });
+    }
+    var r = p1Audio.play(); if(r && r.catch) r.catch(function(){ p1Icon(); });
+    p1Icon();
+  }
+  function p1Toggle(c){
+    if(p1Id === c.id && p1Playing()){
+      if(p1Syn){ try{ synth.cancel(); }catch(e){} } else p1Audio.pause();
+      p1Icon(); return;
+    }
+    p1Play(c);
+  }
   function renderPhoto(c){
     var w = document.createElement("div"); w.className = "p1w";
+    var f = document.createElement("div"); f.className = "p1f";
     var im = document.createElement("img"); im.className = "p1img"; im.src = "/img/" + c.img; im.alt = "第 " + c.n + " 題的照片";
-    w.appendChild(im);
+    f.appendChild(im);
+    var b = document.createElement("button"); b.type = "button"; b.className = "p1pp";
+    b.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });
+    f.appendChild(b);
+    w.appendChild(f);
+    // 播放列：點或拖曳跳到那個位置
+    var bar = document.createElement("div"); bar.className = "p1bar"; bar.dataset.id = c.id;
+    bar.innerHTML = '<div class="p1track"><div class="p1fill"></div></div><span class="p1time">0:00 / 0:00</span>';
+    var tr = bar.querySelector(".p1track");
+    var seek = function(e){
+      var r = tr.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      if(p1Id !== c.id || !p1Audio){ p1Play(c); }
+      var a = p1Audio; if(!a) return;
+      var go = function(){ if(isFinite(a.duration)){ a.currentTime = Math.max(0, Math.min(1, x / r.width)) * a.duration; p1Bar(); } };
+      if(isFinite(a.duration)) go(); else a.addEventListener("loadedmetadata", go, {once:true});
+    };
+    tr.addEventListener("pointerdown", function(e){
+      e.stopPropagation(); e.preventDefault(); seek(e);
+      var mv = function(ev){ seek(ev); }, up = function(){ window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); };
+      window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
+    });
+    tr.addEventListener("click", function(e){ e.stopPropagation(); });
+    w.appendChild(bar);
     el.cq.appendChild(w);
-    if(p1Said !== c && !state.revealed){ p1Said = c; speakP1(c); }
+    if(p1Said !== c && !state.revealed){ p1Said = c; if(state.sound) p1Play(c); }
+    p1Icon();
   }
 
   // 克漏字：卡片中間放題目，空格作答後填入正確答案；選項下面顯示翻譯和解析
@@ -4580,7 +4670,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var p1 = c.part === "p1";                 // 照片描述不放「中」（使用者 2026-12-14 指定）
     el.cardex.hidden = !state.showZh || p1;   // 按右上角的「中」才在卡片下方顯示整句翻譯
     el.cardZh.hidden = p1;
-    $("card-say").hidden = !p1;   // 照片描述：右上角改放喇叭，點了再唸一次四個敘述
     el.cardZh.setAttribute("aria-pressed", state.showZh ? "true" : "false");
     el.cardZh.title = state.showZh ? "收起中文翻譯" : "顯示中文翻譯";
     el.cardZh.setAttribute("aria-label", el.cardZh.title);
@@ -4598,7 +4687,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cq.classList.toggle("p7", p7);
     el.card.classList.toggle("is-p1", c.part === "p1");
     el.choices.classList.toggle("p1", c.part === "p1");
-    if(c.part !== "p1" && p1Said){ p1Said = null; stopSpeak(); }   // 從照片題換到別的題目：還沒唸完的敘述停掉
+    if(c.part !== "p1" && p1Said){ p1Said = null; p1Stop(); }   // 從照片題換到別的題目：還沒唸完的敘述停掉
     el.choices.classList.toggle("ps", !!c.ps);   // P6／P7 的選項：字小 1px、鈕矮一點（使用者 2026-12-11 指定）
     if(p7) renderReading(c);
     else if(c.ps) renderPassage(c);
@@ -5151,10 +5240,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
   el.cardNext.addEventListener("click", function(e){
     e.stopPropagation();
     if(state.current) goNext();
-  });
-  $("card-say").addEventListener("click", function(e){
-    e.stopPropagation();
-    if(state.current && state.current.part === "p1") speakP1(state.current, true);
   });
   el.cardZh.addEventListener("click", function(e){
     e.stopPropagation();
