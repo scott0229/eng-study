@@ -2337,11 +2337,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
         state.queue = state.clozeOrder === "seq" ? wq : shuffle(wq);   // 順序出題：照 cloze.json 裡的順序（測驗、題號）
         return;
       }
-      // 克漏字：先出還沒答對過的題目，全部答對才拿出來複習
-      var all = partQs();
-      var qs = all.filter(function(q){ var m = state.clozeMarks[q.id] || {}; return !((m.r || 0) > weakCount(m)); });
-      state.reviewing = !qs.length && all.length > 0;
-      qs = (qs.length ? qs : all).slice();
+      // 考題：這個部分的題目全部輪流出，不管有沒有答對過（使用者 2026-12-14 指定；以前是先出還沒答對過的，全部答對才拿出來複習）
+      var qs = partQs().slice();
+      state.reviewing = false;
       if(state.clozeOrder === "seq"){ state.queue = qs; return; }   // 順序出題：照題號，不洗牌（P6、P7 的資料本來就是一篇一篇照題號排）
       qs = shuffle(qs);
       if(["p3", "p4", "p6", "p7"].indexOf(state.part) !== -1){   // 簡短對話、簡短獨白、段落填空、閱讀理解：文章的順序隨機，同一篇的題目照題號順序出（131、132、133、134）
