@@ -423,10 +423,10 @@ header{display:flex;flex-direction:column;gap:14px}
 #mode-play .mset svg,#mode-cloze .mset svg{width:17px;height:17px}   /* 考題的設定圖示也一樣加寬（使用者 2026-12-14） */
 #mode-play .mset,#mode-cloze .mset{margin-left:1.1em;padding:0 1.15em 0 1.1em}   /* 分隔線放在字跟齒輪的正中間（使用者 2026-12-14「分隔線沒置中」） */
 /* 滑過播放鈕：底色變一點（使用者 2026-12-14「要有 HOVER 效果」）；滑到右邊的設定圖示時不變，那邊是齒輪轉 */
-#mode-play{transition:background-color .15s ease,color .15s ease}
+#mode-play,#mode-cloze{transition:background-color .15s ease,color .15s ease}
 @media (hover:hover){
-  #mode-play:hover:not(:has(.mset:hover)){color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
-  #mode-play[aria-pressed="true"]:hover:not(:has(.mset:hover)){color:var(--paper);background:color-mix(in srgb,var(--ink) 78%,var(--paper))}
+  #mode-play:hover:not(:has(.mset:hover)),#mode-cloze:hover:not(:has(.mset:hover)){color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
+  #mode-play[aria-pressed="true"]:hover:not(:has(.mset:hover)),#mode-cloze[aria-pressed="true"]:hover:not(:has(.mset:hover)){   /* 考題鈕也要有一樣的 hover 效果（使用者 2026-12-14 指定） */color:var(--paper);background:color-mix(in srgb,var(--ink) 78%,var(--paper))}
 }
 #mode-cloze.rand .mcl::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
 #mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg,#playdlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -539,6 +539,7 @@ header{display:flex;flex-direction:column;gap:14px}
   font-family:var(--f-ui);font-size:calc(.85rem + 1px);font-weight:500;line-height:1;   /* 跟右上角的「中」同一種字 */
   color:var(--ink-faint);font-variant-numeric:tabular-nums;white-space:nowrap;
 }
+.card-part{padding-left:2px;margin-right:0}
 .card-heart{
   appearance:none;flex:none;
   width:2.2rem;height:2.2rem;padding:0;border:0;border-radius:6px;background:none;
@@ -709,7 +710,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .tkw{flex:none;width:1.7em;color:var(--ink-soft);font-size:.82em;line-height:2.07}
 .card.is-talk .exz{white-space:pre-line;text-align:left}
 .card.is-talk .cq.p7 .rq{border-top:0;padding-top:0}   /* 聽力題的播放列跟題目中間不要分隔線（使用者 2026-12-14 指定） */
-.card.is-talk .card-main{justify-content:flex-start}   /* 題目一行變兩行時播放列不要跟著上下移（使用者 2026-12-14 指定） */
+.card.is-talk .cq.p7 .rq{min-height:4.75em;margin-top:1em}   /* 內容照樣上下置中；題目固定留兩行的高度，一行變兩行時播放列不會跟著移（使用者 2026-12-14：靠上排「整個排列怪怪的」） */
 .card.is-p1 .exz{white-space:pre-line}   /* 四個敘述的翻譯一行一個 */
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
 .explain .ez{color:var(--ink);margin-bottom:4px}
@@ -1483,6 +1484,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
             <path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.3 4.3 6.7C19.5 15.9 12 20.5 12 20.5z"/>
           </svg>
         </button>
+        <span class="card-no card-part" id="card-part" hidden></span>
         <span class="card-level" id="card-level" hidden></span>
       </div>
       <!-- 發給朋友（2026-12-13）：放在右上角 X 的左邊（使用者 2026-12-13 指定）：登入後、單字卡和句子填空才有 -->
@@ -4225,7 +4227,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   var el = {
     card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), roots:$("roots"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
-    choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardSlow:$("card-slow"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
+    choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardPart:$("card-part"), cardSlow:$("card-slow"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mPlay:$("mode-play"), playov:$("playov"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     examples:$("examples"), sylsw:$("sylsw"), rfRt:$("rf-rt"), autoOpts:$("auto-opts"), hard:$("hard"), badge:$("badge"), badgeNote:$("badge-note"), hardQuick:$("hard-quick"), score:$("score"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
@@ -4358,7 +4360,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cardZh.hidden = true;
     el.cardSkip.hidden = true;
     el.cardLevel.hidden = true;
-    el.cardNo.hidden = true;
+    el.cardNo.hidden = true; el.cardPart.hidden = true;
     el.cardSlow.hidden = true;   // 「不確定」不顯示了（使用者 2026-12-10：看了會緊張）。state.slow 照樣記、照樣同步，要再顯示把這行改回 !(c && !c.cloze && state.slow && state.slow[c.w])
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
     if(!(c && c.cloze)){ el.card.classList.remove("is-p1", "is-talk"); el.choices.classList.remove("p1"); if(p1Said){ p1Said = null; p1Stop(); } }
@@ -4596,6 +4598,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   var p1Said = null;                      // 已經自動唸過的那一題（同一題重畫不再唸）
   var p1Audio = null, p1Id = null, p1Syn = false;
   function isTalk(c){ return !!(c && c.cloze && c.ps && c.ps.script); }   // P3 簡短對話、P4 簡短獨白：一段聲音配三題
+  var PART_NAME = {p1:"P1-照片描述", p2:"P2-應答問題", p3:"P3-簡短對話", p4:"P4-簡短獨白", p5:"P5-句子填空", p6:"P6-段落填空", p7:"P7-閱讀理解"};
   function p1Key(c){ return isTalk(c) ? c.ps.audio : c.id; }              // 同一段對話的三題共用一個播放器：換小題不會從頭播
   function p1Src(c){ return isTalk(c) ? "/audio/" + c.ps.audio + ".mp3" : "/audio/" + (c.part === "p2" ? "p2" : "p1") + "/" + c.id + ".mp3"; }
   function p1Text(c){
@@ -4773,6 +4776,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.word.hidden = el.ipa.hidden = el.roots.hidden = el.zh.hidden = el.cardtag.hidden = el.listen.hidden = true;
     var onQ = inReview(state.clozeMarks[c.id]);
     el.cardNo.hidden = false;
+    el.cardPart.hidden = false;                        // 愛心右邊寫這題是哪個部分，例如「P2-應答問題」（使用者 2026-12-14 指定）
+    el.cardPart.textContent = PART_NAME[c.part] || "";
     el.cardNo.textContent = c.ps ? bigNo(c) : c.no;   // 題目編號，在愛心左邊：P5 是 test-題號（例如 6-22）；P6、P7 是 test-大題編號（例如 2-1＝TEST 2 這個部分的第一大題，使用者 2026-12-11 指定）
     el.cardHeart.hidden = false;
     el.cardHeart.setAttribute("aria-pressed", onQ ? "true" : "false");
