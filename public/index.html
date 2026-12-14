@@ -421,6 +421,7 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){#mode-cloze .mset:hover svg,#mode-play .mset:hover svg{transform:rotate(60deg)}}   /* 滑過設定圖示：齒輪轉一下，不加底色（使用者 2026-12-11 指定） */
 #mode-play .mset,#mode-cloze .mset{padding:0 1.15em 0 1em;min-width:48px;justify-content:center;box-sizing:border-box}   /* 播放的設定圖示加寬（使用者 2026-12-14：太窄容易按成播放） */
 #mode-play .mset svg,#mode-cloze .mset svg{width:17px;height:17px}   /* 考題的設定圖示也一樣加寬（使用者 2026-12-14） */
+#mode-play .mset,#mode-cloze .mset{margin-left:1.1em;padding:0 1.15em 0 1.1em}   /* 分隔線放在字跟齒輪的正中間（使用者 2026-12-14「分隔線沒置中」） */
 /* 滑過播放鈕：底色變一點（使用者 2026-12-14「要有 HOVER 效果」）；滑到右邊的設定圖示時不變，那邊是齒輪轉 */
 #mode-play{transition:background-color .15s ease,color .15s ease}
 @media (hover:hover){
