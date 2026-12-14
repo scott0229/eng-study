@@ -784,6 +784,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* P6／P7 的選項：字小 1px、鈕矮一點（使用者 2026-12-11 指定） */
 /* P6／P7 的答案鈕原本比較矮（gap 8px、上下留白 .26em）；使用者 2026-12-14 指定調高，跟其他部分一樣，只留字小 1px */
 .choices.ps .choice .cw{font-size:calc(1.1rem - 1px)}
+.choices.p1.p2 .choice .cw{font-size:calc(1.1rem - 2px)}   /* P2 應答問題的回應：比照片描述大 1px（使用者 2026-12-14 指定「字+1PX」） */
 .choices.p1 .choice .cw{font-size:calc(1.1rem - 3px)}   /* 照片描述的敘述比較長：字小 3px（使用者 2026-12-14 指定） */
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
 /* 作答後（滑鼠、手指、鍵盤都一樣；一開始只有鍵盤作答才有，會被重畫洗掉，使用者 2026-12-10 反映沒看到）：選的那個選項右邊出現一個印章（直接出現，沒有動畫；使用者同一天看過預覽把蓋下去的動作拿掉）（使用者 2026-12-10 看過預覽選的；一開始試過鐵鎚）。
@@ -4365,7 +4366,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cardNo.hidden = true; el.cardPart.hidden = true;
     el.cardSlow.hidden = true;   // 「不確定」不顯示了（使用者 2026-12-10：看了會緊張）。state.slow 照樣記、照樣同步，要再顯示把這行改回 !(c && !c.cloze && state.slow && state.slow[c.w])
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
-    if(!(c && c.cloze)){ el.card.classList.remove("is-p1", "is-talk"); el.choices.classList.remove("p1"); if(p1Said){ p1Said = null; p1Stop(); } }
+    if(!(c && c.cloze)){ el.card.classList.remove("is-p1", "is-talk"); el.choices.classList.remove("p1", "p2"); if(p1Said){ p1Said = null; p1Stop(); } }
     if(!(c && c.cloze && c.ps)){ el.card.classList.remove("is-p6", "is-p7"); el.cq.classList.remove("p6", "p7"); el.choices.classList.remove("ps"); }
     if(c && c.cloze){ renderCloze(c); return; }
     if(!c){
@@ -4814,6 +4815,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cq.classList.toggle("p7", p7);
     el.card.classList.toggle("is-p1", p1 || p2);
     el.choices.classList.toggle("p1", p1 || p2);
+    el.choices.classList.toggle("p2", p2);
     if(!p1 && !p2 && !talk && p1Said){ p1Said = null; p1Stop(); }   // 從照片題、聽力題換到別的題目：還沒唸完的停掉
     el.choices.classList.toggle("ps", !!c.ps && !talk);   // P3／P4 不算：答案鈕跟照片描述一樣高（使用者 2026-12-14 指定）   // P6／P7 的選項：字小 1px、鈕矮一點（使用者 2026-12-11 指定）
     if(talk) renderTalk(c);
