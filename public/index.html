@@ -5491,7 +5491,15 @@ catch(e){ document.documentElement.classList.add("locked"); }
           // 英文唸完兩次，停一下再唸中文意思（使用者 2026-12-13 指定）
           playTimer = setTimeout(function(){
             if(!playOn || playPaused || state.current !== c) return;
-            speak(c.w, true, "zh"); playWait(c, next);   // Google 錄的中文音檔（public/audio/z/）；載不到才用內建語音
+            speak(c.w, true, "zh");                      // Google 錄的中文音檔（public/audio/z/）；載不到才用內建語音
+            // 中文唸完，停一下再唸英文例句（使用者 2026-12-14 指定）；沒有例句的字直接換下一個
+            playWait(c, function(){
+              if(!(BY_WORD[c.w] || c).ex){ next(); return; }
+              playTimer = setTimeout(function(){
+                if(!playOn || playPaused || state.current !== c) return;
+                speak(c.w, true, true); playWait(c, next);
+              }, PLAY_ZH_GAP);
+            });
           }, PLAY_ZH_GAP);
         });
       }, PLAY_GAP);
