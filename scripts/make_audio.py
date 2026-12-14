@@ -77,6 +77,46 @@ def synthesize(key, text, voice, rate):
             raise
 
 
+_HYPH = None
+
+
+def spell_parts(token):
+    """一個詞的拼法分段（使用者 2026-12-14 指定「太長可以分段唸」）：7 個字母以上照音節分（measurement → mea / sure / ment），
+    單獨一個字母的音節併到前一段（elaborate → elabo / rate 之外的 o 不單獨唸）；短的字、有數字的不分。要 pip install pyphen"""
+    global _HYPH
+    if len(token) < 7 or not token.isalpha() or not token.isascii():
+        return [token]
+    if _HYPH is None:
+        f = ROOT / "scripts" / "spell_syl.json"   # 先算好的音節（這樣錄音的電腦不用裝 pyphen）；沒有這個檔才用 pyphen
+        if f.exists():
+            _HYPH = json.loads(f.read_text(encoding="utf-8"))
+        else:
+            import pyphen
+            d = pyphen.Pyphen(lang="en_US")
+            _HYPH = type("H", (dict,), {"__missing__": lambda self, k: d.inserted(k)})()
+    out = []
+    for part in _HYPH.get(token.lower(), token.lower()).split("-") if isinstance(_HYPH, dict) and type(_HYPH) is dict else _HYPH[token.lower()].split("-"):
+        if out and (len(part) < 2 or len(out[-1]) < 2):
+            out[-1] += part
+        else:
+            out.append(part)
+    return out
+
+
+def spell_ssml(word):
+    """把單字的拼法整段唸出來的 SSML（複習播放的「唸單詞的字母」）：一段一個 say-as characters，
+    長的字照音節分段、段跟段之間短停；片語的空白、連字號停久一點；重音符號拿掉（é → e），句點、撇號不唸。
+    沒有可以唸的字母回空字串"""
+    import unicodedata
+    plain = "".join(c for c in unicodedata.normalize("NFD", word) if not unicodedata.combining(c))
+    tokens = ["".join(c for c in part if c.isalnum()) for part in re.split(r"[\s\-]+", plain)]
+    tokens = [t for t in tokens if t]
+    if not tokens:
+        return ""
+    say = lambda t: '<break time="200ms"/>'.join(f'<say-as interpret-as="characters">{p}</say-as>' for p in spell_parts(t))
+    return "<speak>" + '<break time="350ms"/>'.join(say(t) for t in tokens) + "</speak>"
+
+
 def zh_say(zh):
     """中文意思要唸的字（複習的播放用，2026-12-13）：詞性（adj.、v.）和括號裡的補充不唸，「；」當停頓。
     不同詞性裡一樣的意思只唸一次（使用者 2026-12-13 指定）：「n. 挑戰 v. 挑戰；質疑」→「挑戰。質疑」。
@@ -120,6 +160,8 @@ def main():
     ap.add_argument("--zh-rate", type=float, default=1.0)
     ap.add_argument("--zh-redo-dups", action="store_true", help="只重錄去掉重複意思後唸法有變的中文（配 --zh-only）")
     ap.add_argument("--letters", action="store_true", help="只做 26 個字母（public/audio/l/，複習播放的「唸字母」用）")
+    ap.add_argument("--spell", action="store_true", help="只做每個單字的拼法（public/audio/sp/，整段唸，比一個一個字母接起來自然）")
+    ap.add_argument("--spell-rate", type=float, default=1.0)
     ap.add_argument("--words-only", action="store_true", help="只做單字，不做例句（例如只改單字語速時配 --force）")
     # 帳號是 Workers Paid（一個網站最多 100,000 個檔案），所以預設全部都錄。
     # 檔案數要省的時候可以用 --no-ex-if-only c1,c2：只出現在這些字表的字不錄例句（網頁會退回瀏覽器語音）
@@ -149,6 +191,13 @@ def main():
         for ch in "abcdefghijklmnopqrstuvwxyz":
             jobs.append((OUT / "l" / audio_name(ch), f'<speak><say-as interpret-as="characters">{ch.upper()}</say-as></speak>', args.word_rate))
         (OUT / "l").mkdir(parents=True, exist_ok=True)
+    if args.spell:
+        for w in entries:
+            sp = spell_ssml(w)
+            if sp:
+                jobs.append((OUT / "sp" / audio_name(w), sp, args.spell_rate))
+        (OUT / "sp").mkdir(parents=True, exist_ok=True)
+        entries = {}
     for w, e in entries.items():
         z = zh_say(e[2])
         if args.zh_redo_dups and z == zh_say_old(e[2]):

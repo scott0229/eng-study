@@ -2112,12 +2112,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(document.documentElement.classList.contains("locked")) return;   // 還沒登入：登入畫面後面不唸
     var entry = BY_WORD[word];
     var zhm = ex === "zh";                         // 唸中文意思（複習的播放、中→英的題目）：播 audio/z/ 錄好的音檔，載不到退回內建的中文語音
-    var x2 = !zhm && ex && xi && EX2[word] && EX2[word][xi - 1] ? xi : 0;
+    var spm = ex === "sp";                         // 唸拼法（複習播放的「唸單詞的字母」）：播 audio/sp/ 整段錄好的，載不到才用 26 個字母接起來
+    var x2 = !zhm && !spm && ex && xi && EX2[word] && EX2[word][xi - 1] ? xi : 0;
     var text = zhm ? "" : x2 ? EX2[word][x2 - 1][0] : ex ? (entry && entry.ex) : word;
     if(text) text = text.replace(/\bsb\./g, "somebody").replace(/\bsth\./g, "something");   // 片語裡的 sb.／sth.：內建語音唸成完整的字
-    if(ex === "sp"){ speakSpell(word); return; }   // 一個字母一個字母唸（複習播放的「唸字母」）
-    var path = "/audio/" + (zhm ? "z/" : x2 ? "s" + (x2 + 1) + "/" : ex ? "s/" : "w/") + audioName(word);
-    var voice = function(){ fbPlay(path, function(){ if(zhm) speakZh(entry && entry.zh); else speakWithVoice(text); }); };
+    var path = "/audio/" + (zhm ? "z/" : spm ? "sp/" : x2 ? "s" + (x2 + 1) + "/" : ex ? "s/" : "w/") + audioName(word);
+    var voice = function(){ if(spm){ speakSpell(word); return; } fbPlay(path, function(){ if(zhm) speakZh(entry && entry.zh); else speakWithVoice(text); }); };
     var my = ++speakSeq;
     fbStop();
     try{ if(synth) synth.cancel(); }catch(e){}
@@ -2150,7 +2150,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     });
   }
   /* 把單字的字母一個一個唸出來（使用者 2026-12-14 指定）：26 個字母各一個錄音檔（public/audio/l/，make_audio.py --letters），
-     照順序接成一段再播，字母之間停 0.12 秒、片語的空白停 0.45 秒。字母檔另外放，不佔單字音檔的 60 段。載不到就用內建語音一個一個唸 */
+     照順序接成一段再播，字母之間停 0.04 秒、片語的空白多停 0.25 秒，每個字母頭尾淡入淡出（硬切會有喀喀聲）。
+     這是備用的：平常播 audio/sp/ 整段錄好的拼法（使用者 2026-12-14 反映接起來的又慢又卡）。字母檔另外放，不佔單字音檔的 60 段。載不到就用內建語音一個一個唸 */
   var letterBuf = {ctx:null, map:{}};
   function speakSpell(word){
     var chars = String(word || "").toLowerCase().split("").filter(function(ch){ return /[a-z ]/.test(ch); });
@@ -2183,16 +2184,21 @@ catch(e){ document.documentElement.classList.add("locked"); }
       if(my !== speakSeq || ctx !== actx) return;
       var sr = bufs.filter(Boolean)[0].sampleRate, parts = [], total = 0;
       bufs.forEach(function(b){
-        if(!b){ total += Math.floor(sr * 0.33); return; }               // 空白：多停一下（加上前後的 0.12 秒）
+        if(!b){ total += Math.floor(sr * 0.25); return; }               // 空白：多停一下
         var d = b.getChannelData(0), a = 0, z = d.length;
         while(a < z && Math.abs(d[a]) < 0.02) a++;                       // 去掉頭尾的空白，字母之間的間隔才會一樣
         while(z > a && Math.abs(d[z - 1]) < 0.02) z--;
-        a = Math.max(0, a - Math.floor(sr * 0.02)); z = Math.min(d.length, z + Math.floor(sr * 0.04));
+        a = Math.max(0, a - Math.floor(sr * 0.015)); z = Math.min(d.length, z + Math.floor(sr * 0.03));
         parts.push({d:d, a:a, z:z, at:total});
-        total += (z - a) + Math.floor(sr * 0.12);
+        total += (z - a) + Math.floor(sr * 0.04);
       });
       var out = ctx.createBuffer(1, Math.max(1, total), sr), od = out.getChannelData(0);
-      parts.forEach(function(p){ od.set(p.d.subarray(p.a, p.z), p.at); });
+      var fade = Math.floor(sr * 0.008);
+      parts.forEach(function(p){
+        od.set(p.d.subarray(p.a, p.z), p.at);
+        var n = p.z - p.a, f = Math.min(fade, Math.floor(n / 2)), i;
+        for(i = 0; i < f; i++){ od[p.at + i] *= i / f; od[p.at + n - 1 - i] *= i / f; }
+      });
       var src = ctx.createBufferSource();
       src.buffer = out; src.connect(outNode);
       var now = ctx.currentTime, when = now - lastEnd > 1 ? now + 0.25 : 0;
