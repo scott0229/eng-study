@@ -782,8 +782,7 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 /* 滑過變色只給有滑鼠的裝置：手機點完後 hover 會黏在最後點的位置 */
 /* P6／P7 的選項：字小 1px、鈕矮一點（使用者 2026-12-11 指定） */
-.choices.ps{gap:8px}
-.choices.ps .choice{min-height:0;padding-top:.26em;padding-bottom:.26em}
+/* P6／P7 的答案鈕原本比較矮（gap 8px、上下留白 .26em）；使用者 2026-12-14 指定調高，跟其他部分一樣，只留字小 1px */
 .choices.ps .choice .cw{font-size:calc(1.1rem - 1px)}
 .choices.p1 .choice .cw{font-size:calc(1.1rem - 3px)}   /* 照片描述的敘述比較長：字小 3px（使用者 2026-12-14 指定） */
 @media (hover:hover){.choice:hover{border-color:var(--ink-faint)}}
