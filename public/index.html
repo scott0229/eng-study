@@ -688,8 +688,10 @@ header{display:flex;flex-direction:column;gap:14px}
   background:rgba(20,24,40,.35);color:#fff;cursor:pointer;touch-action:manipulation;
   box-shadow:0 1px 4px rgba(0,0,0,.18);transition:background .12s,transform .12s}   /* 照片右下角的播放／暫停（使用者 2026-12-14 指定；同一天說要更透明：35% 不透明、不模糊） */
 .p1pp svg{filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}   /* 底色變淡後，白色圖示在淺色照片上也看得到 */
-@media (hover:hover){.p1pp:hover{background:rgba(20,24,40,.5)}}
-.p1pp:active{transform:scale(.94)}
+@media (hover:hover){.p1pp:hover{background:rgba(20,24,40,.62);transform:scale(1.08);box-shadow:0 0 0 2px rgba(255,255,255,.55),0 2px 8px rgba(0,0,0,.3)}   /* 滑過：變深、放大一點、白色外圈（使用者 2026-12-14 要 hover 效果） */
+  .p1track:hover .p1fill::after{transform:scale(1.25)}}
+.p1fill::after{transition:transform .12s}
+.p1pp:active{transform:scale(.94) !important}
 .card.is-p1 .exz{white-space:pre-line}   /* 四個敘述的翻譯一行一個 */
 .explain{width:100%;max-width:440px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 解析跟翻譯同色 */
 .explain .ez{color:var(--ink);margin-bottom:4px}
