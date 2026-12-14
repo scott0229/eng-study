@@ -712,6 +712,9 @@ function cleanUser(body) {
     // 連續答對幾題放一次特效（0＝關）。2026-12-08 升級：新版網頁改用 fx2（大家都從 5 開始），fx 是升級前的舊值，只有還沒更新的網頁在用
     if ([0, 3, 5, 10, 20].includes(p.fx)) out.prefs.fx = p.fx;
     if ([0, 3, 5, 10, 20].includes(p.fx2)) out.prefs.fx2 = p.fx2;
+    if ([1, 2, 3].includes(p.pn)) out.prefs.pn = p.pn;           // 複習的播放：單字唸幾次（2026-12-14）
+    if (p.pz === 0 || p.pz === 1) out.prefs.pz = p.pz;           // 複習的播放：唸中文（1＝唸）
+    if (p.pe === 0 || p.pe === 1) out.prefs.pe = p.pe;           // 複習的播放：唸例句（1＝唸）
   }
   // 分數：網頁送「這台裝置」的總分，裝置代號在 body.dev
   if (typeof body.dev === "string" && DEV_ID.test(body.dev) && Number.isInteger(body.pts) && body.pts >= 0) {
