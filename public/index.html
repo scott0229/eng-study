@@ -4805,7 +4805,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       wrap.appendChild(gb);
     }
     if(state.revealed && histPos !== -1 && tkOpen !== p1Key(c)){   // 回溯（按 < 往回看）時不直接攤開原文，先放「文字內容」鈕，點了才顯示（使用者 2026-12-15 指定）
-      var ob = document.createElement("button"); ob.type = "button"; ob.className = "tkopen"; ob.textContent = "文字內容";
+      var ob = document.createElement("button"); ob.type = "button"; ob.className = "tkopen"; ob.textContent = "顯示文字內容";
       ob.addEventListener("click", function(e){ e.stopPropagation(); tkOpen = p1Key(c); render(); });
       wrap.appendChild(ob);
     }
