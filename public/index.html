@@ -581,6 +581,16 @@ header{display:flex;flex-direction:column;gap:14px}
   font-size:calc(.85rem + 1px);line-height:1;color:var(--ink-icon);white-space:nowrap;   /* 星星大小跟著字級：1em；顏色跟旁邊的愛心外框一樣 */
 }
 .card-level svg{display:block;flex:none}
+/* 聽力題的難度（2026-12-15 使用者同意）：照書上解答頁每題標的 低｜中｜高，三格一排、這題的那格填色，跟書上一樣 */
+.card-diff{
+  display:inline-flex;margin-left:6px;border:1px solid var(--ink-faint);border-radius:4px;overflow:hidden;
+  font-family:var(--f-ui);font-size:.72rem;font-weight:500;line-height:1;color:var(--ink-faint);white-space:nowrap;
+}
+.card-diff[hidden]{display:none}
+.card-diff i{font-style:normal;padding:3px 4px}
+.card-diff i+i{border-left:1px solid var(--ink-faint)}
+.card-diff i.on{color:var(--card);background:var(--ink-soft)}
+.card-diff i.on.lv3{background:var(--shu)}
 .card-next:disabled{opacity:.25;cursor:default}
 @media (hover:hover){.card-next:disabled:hover{color:var(--ink-faint)}}
 .card-tag{
@@ -1508,6 +1518,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         </button>
         <span class="card-no card-part" id="card-part" hidden></span>
         <span class="card-level" id="card-level" hidden></span>
+        <span class="card-diff" id="card-diff" hidden></span>
       </div>
       <!-- 發給朋友（2026-12-13）：放在右上角 X 的左邊（使用者 2026-12-13 指定）：登入後、單字卡和句子填空才有 -->
       <button class="card-heart card-send" id="card-send" type="button" title="出題給朋友" aria-label="出題給朋友" hidden>出題</button>
@@ -4248,7 +4259,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   var el = {
     card:$("card"), cardtag:$("cardtag"), word:$("word"), listen:$("listen"),
     ipa:$("ipa"), roots:$("roots"), zh:$("zh"), cardex:$("cardex"), ex:$("ex"), exz:$("exz"),
-    choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardPart:$("card-part"), cardSlow:$("card-slow"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), answer:$("answer"),
+    choices:$("choices"), cardNext:$("card-next"), cardPrev:$("card-prev"), cardHeart:$("card-heart"), cardNo:$("card-no"), cardPart:$("card-part"), cardSlow:$("card-slow"), cardZh:$("card-zh"), cardSkip:$("card-skip"), cardLevel:$("card-level"), cardDiff:$("card-diff"), answer:$("answer"),
     mCard:$("mode-card"), mZh:$("mode-zh"), mListen:$("mode-listen"), mMix:$("mode-mix"), mPlay:$("mode-play"), playov:$("playov"), mixHint:$("mixhint"), mixDlg:$("mixdlg"), mixX:$("mix-x"), mixClose:$("mix-close"), mixRows:document.querySelectorAll("#mixdlg [data-mm]"), mCloze:$("mode-cloze"),
     filters:$("filters"), parts:$("parts"), sets:$("sets"), weakSection:$("weak-section"), allSection:$("all-section"), cq:$("cq"), explain:$("explain"),
     examples:$("examples"), sylsw:$("sylsw"), rfRt:$("rf-rt"), autoOpts:$("auto-opts"), hard:$("hard"), badge:$("badge"), badgeNote:$("badge-note"), hardQuick:$("hard-quick"), score:$("score"), scoreN:$("score-n"), scoreIcons:$("score-icons"), fx:$("fx"), fxTxt:$("fx-txt"), fxOpts:$("fx-opts"), acctLabel:$("acct-label"), sound:$("sound"), soundLabel:$("sound-label"), freq:$("freq"), againVal:$("again-val"),
@@ -4381,7 +4392,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cardZh.hidden = true;
     el.cardSkip.hidden = true;
     el.cardLevel.hidden = true;
-    el.cardNo.hidden = true; el.cardPart.hidden = true;
+    el.cardNo.hidden = true; el.cardPart.hidden = true; el.cardDiff.hidden = true;
     el.cardSlow.hidden = true;   // 「不確定」不顯示了（使用者 2026-12-10：看了會緊張）。state.slow 照樣記、照樣同步，要再顯示把這行改回 !(c && !c.cloze && state.slow && state.slow[c.w])
     el.card.classList.toggle("is-cloze", !!(c && c.cloze));
     if(!(c && c.cloze)){ el.card.classList.remove("is-p1", "is-talk"); el.choices.classList.remove("p1", "p2"); if(p1Said){ p1Said = null; p1Stop(); } }
@@ -4863,6 +4874,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cardNo.hidden = false;
     el.cardPart.hidden = false;                        // 愛心右邊寫這題是哪個部分，例如「P2-應答問題」（使用者 2026-12-14 指定）
     el.cardPart.textContent = PART_NAME[c.part] || "";
+    var lvI = ["低", "中", "高"].indexOf(c.lv);         // 聽力題的難度，照書上解答頁標的（cloze.json 的 lv；2026-12-15 使用者同意加的）
+    el.cardDiff.hidden = lvI < 0;
+    if(lvI >= 0){
+      el.cardDiff.innerHTML = ["低", "中", "高"].map(function(t, i){ return '<i class="' + (i === lvI ? "on lv" + (i + 1) : "") + '">' + t + "</i>"; }).join("");
+      el.cardDiff.title = "難度：" + c.lv + "（書上解答頁標的）";
+      el.cardDiff.setAttribute("aria-label", el.cardDiff.title);
+    }
     el.cardNo.textContent = c.ps ? bigNo(c) : c.no;   // 題目編號，在愛心左邊：P5 是 test-題號（例如 6-22）；P6、P7 是 test-大題編號（例如 2-1＝TEST 2 這個部分的第一大題，使用者 2026-12-11 指定）
     el.cardHeart.hidden = false;
     el.cardHeart.setAttribute("aria-pressed", onQ ? "true" : "false");
@@ -7714,7 +7732,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
       var ps = q.ps && PASSAGES[q.ps];
       return {cloze:true, id:q.id, no:q.no || (i + 1) + ".", q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:ps ? ps.zh : q.zh, why:q.why, point:q.point || "",
-        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || "", img:q.img || "", iw:q.iw || 0, ih:q.ih || 0};
+        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || "", img:q.img || "", iw:q.iw || 0, ih:q.ih || 0, lv:q.lv || ""};   // lv：聽力題的難度（低／中／高，照書上解答頁）
     });
   }).catch(function(){ CLOZE = []; });
   fetch("/words.json").then(function(res){
