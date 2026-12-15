@@ -585,7 +585,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .card-diff{
   position:absolute;top:10px;right:12px;z-index:1;   /* 靠右上角放（使用者 2026-12-15 指定）；作答後右上角有「中」時往左讓開 */
   display:inline-flex;border:1px solid var(--ink-soft);border-radius:4px;overflow:hidden;
-  font-family:var(--f-ui);font-size:.88rem;font-weight:600;line-height:1;color:var(--ink-soft);white-space:nowrap;   /* 字放大加深：使用者 2026-12-15 說字不夠清楚 */
+  font-family:var(--f-ui);font-size:.88rem;font-weight:400;line-height:1;color:var(--ink-soft);white-space:nowrap;   /* 字放大加深：使用者 2026-12-15 說字不夠清楚；不要粗體（同日） */
 }
 .card-diff[hidden]{display:none}
 .card-zh:not([hidden]) + .card-diff{right:calc(10px + 1.9rem + 6px)}
