@@ -381,6 +381,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .frqcard .tkp.ask{margin:30px auto 0}
 .frqcard .cq.p7 .rq{margin-top:.6em}
 #frq-ch .cw{font-family:var(--f-word);font-size:1.1rem}
+#frq-ch.cz .cw{font-size:calc(1.1rem - 2px)}   /* 朋友出的考題：選項字小一點（使用者 2026-12-15 指定） */
+#frq-ch.cz.p1:not(.p2) .cw{font-size:calc(1.1rem - 3px)}   /* 照片描述的敘述比較長，跟字卡一樣再小 1px */
 #kb-rows .kbopts button{min-width:0;padding-left:.45em;padding-right:.45em}   /* 手機上四顆鍵放得下 */   /* 手機上「標為複習」不要斷成兩行 */
 #acctdlg{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
 #acctdlg.lvstats.rfdlg{padding-top:18px;padding-bottom:12px}   /* 設定對話框的留白縮小（使用者 2026-12-12），手機上比較放得下 */
@@ -7274,6 +7276,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(it.q){
       var q = CLOZE.filter(function(c){ return c.id === it.q; })[0];
       if(!q){ add("div", "fz", "這一題載入不到"); return; }
+      ch.classList.add("cz");
       add("div", "fpart", (PART_NAME[q.part] || "") + "　" + (q.ps ? bigNo(q) : q.no));   // 哪個部分、題號（2026-12-15 開放 P1–P7 都能出題）
       opts = q.opts.map(function(o){ return {w:o}; }); right = q.w;
       if(q.part !== "p5"){ frqCloze(q, done, add, card, ch); opts.ab = q.part === "p1" || q.part === "p2"; }
