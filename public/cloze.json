@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。 TEST 04 的 P6、P7（131–200，id p4131～p4200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 4-1～4-30。題目照書上印的謄打，書上前後不一致的地方也照留（149 的網址 www.frirus.com 和信箱 customers@fvirus.com；196 的電子郵件寫 khttampa.net、網頁網址卻是 khtstorage.com）。178 書上答案是 B（Cindy Rendowns，售後顧客關懷），D（Robert James，購買）也說得通，照書。 TEST 05 的 P6、P7（131–200，id p5131～p5200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 5-1～5-30（q121～q150）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following advertisement…；164 的 Mayor, Winston Bull 多一個逗號）。149 的漢堡插圖是從書上照片裁下來的（img/t5-149-burger.png）。198 Claude 原本選 C（參加活動），書上答案是 B（至少捐 30 美元：獎牌給參賽者，而參賽要先捐 30 美元），已照書改。185 書上答案是 A（50 公克），但她的特殊茶罐需求寫 None，D（客製茶罐）也說得通，照書。 TEST 06 的 P6、P7（131–200，id p6131～p6200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 6-1～6-30。題目照書上印的謄打，書上的錯字也照留。 TEST 07 的 P6、P7（131–200，id p7131～p7200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 7-1～7-30（q181～q210）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following notice…；191–195 網頁網址 www.carpathianhotels/vouchers 沒有網域結尾）。176 會員方案表在網頁上改成一個方案一列（原本是方案當欄、福利當列的勾選表）；196 意見表的評分照書上解答頁的表格（版面規劃 5、展示品 4、清潔 3、食物 2、員工專業 5）。194 書上答案 60% 是 50% 加 10% 直接相加。 TEST 08 的 P6、P7（131–200，id p8131～p8200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，題庫裡的答案 70 題都跟書上一致。P5（101–130）就是原本的 8-1～8-30，同一天也跟書上解答頁對過，30 題一致。題目照書上印的謄打，書上的錯字也照留（168–171 的信箱 intouchtechology.com、145 的選項沒有 avoided）。190 和 196 我自己作答原本選 B 和 D，書上答案是 D 和 B，照書，解析裡有說明。 TEST 09 的 P6、P7（131–200，id p9131～p9200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁（第 119–128 頁）逐題對過，70 題全部一致。P5（101–130）就是原本的 9-1～9-30（q241～q270）；書上 101–129 那幾頁解答（第 117–118 頁）使用者沒有拍到，只對到 130（D considerably，一致）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following advertisement…；164 信件署名 Dimitri Klashnov、信箱卻是 d.klasnovklimov@…；161 的題目寫 send the mail）。176 書上答案 D 寫「more than 3 windows」，表格其實從 3 扇起就有折扣，照書。 TEST 10 的 P6、P7（131–200，id p10131～p10200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁（第 132–141 頁）逐題對過，70 題全部一致。P5（101–130）就是原本的 10-1～10-30（q271～q300），同一天也跟書上解答頁（第 129–131 頁）對過，30 題全部一致。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following list…；149 的郵遞區號 MD 2120 只有四碼；146 的選項 D 寫 City Planner、文章裡是 City Chief）。196 書上答案 D（可以線上下載），C（可以購買）也說得通，照書；199 書上答案 access ≈ approach，照書。 P1（照片描述，part:\"p1\"）：一題一張照片，img＝public/img/ 裡的檔名；opts 是 (A)～(D) 四個敘述（網頁作答前不顯示，只唸），zh 是四個敘述的翻譯、一行一個；q 是題目表、加強複習清單顯示用的照片簡述。id 是 p＋test＋三位數題號（p1001＝test 1 第 1 題），no 是 test-題號（1-1）。音檔 public/audio/p1/<id>.mp3。TEST 01 的 P1（1–6）2026-12-14 新增，答案照書上的解答頁。 P3（簡短對話，part:\"p3\"）、P4（簡短獨白，part:\"p4\"）：一段對話／獨白配三題，放在 passages（key 是 p＋test＋-l＋第一題題號，p1-l32）：k＝種類（中文）、script＝英文原文（一行一個說話者，M:／W:／W1:／W2: 開頭）、zh＝原文翻譯、audio＝音檔 public/audio/<audio>.mp3（p3/p1032，書附錄音切出來的；載不到時網頁用瀏覽器內建語音唸 script）、g＝圖表題的表格（P7 的寫法，每行 | 開頭）或 img＝public/img/ 裡的圖（alt 是文字說明）。每題 q＝題目、opts＝四個選項（書上有印，網頁作答前就顯示）。id、no 照 P6 的寫法（p1032＝test 1 第 32 題，no 1-32）。TEST 01 的 P3、P4（32–100）2026-12-14 新增：題目、選項、答案、原文照使用者拍的書頁和解答頁（017–033 頁），69 題答案都照書；翻譯、考點、解析是 Claude 照書上的重點寫的。書上的筆誤照留（53–55 原文 changes to the entire；90 題目 why do some people are concerned；83 one of the people who delivers）。 P2（應答問題，part:\"p2\"）：一題一句問句（或直述句）配三個回應，書上都沒有印、只用聽的。q＝問句、opts＝(A)～(C) 三個回應（網頁作答前都不顯示，只播聲音），zh＝問句和三個回應的翻譯（一行一個）。id、no 照 P1 的寫法（p1007＝test 1 第 7 題，no 1-7）。音檔 public/audio/p2/<id>.mp3（書附錄音切出來的；載不到時網頁用瀏覽器內建語音唸）。TEST 01 的 P2（7–31）2026-12-14 新增：問句、回應、答案照使用者拍的書上解答頁（013–017 頁），25 題答案都照書；翻譯、考點、解析是 Claude 照書上的重點寫的。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。 TEST 04 的 P6、P7（131–200，id p4131～p4200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 4-1～4-30。題目照書上印的謄打，書上前後不一致的地方也照留（149 的網址 www.frirus.com 和信箱 customers@fvirus.com；196 的電子郵件寫 khttampa.net、網頁網址卻是 khtstorage.com）。178 書上答案是 B（Cindy Rendowns，售後顧客關懷），D（Robert James，購買）也說得通，照書。 TEST 05 的 P6、P7（131–200，id p5131～p5200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 5-1～5-30（q121～q150）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following advertisement…；164 的 Mayor, Winston Bull 多一個逗號）。149 的漢堡插圖是從書上照片裁下來的（img/t5-149-burger.png）。198 Claude 原本選 C（參加活動），書上答案是 B（至少捐 30 美元：獎牌給參賽者，而參賽要先捐 30 美元），已照書改。185 書上答案是 A（50 公克），但她的特殊茶罐需求寫 None，D（客製茶罐）也說得通，照書。 TEST 06 的 P6、P7（131–200，id p6131～p6200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 6-1～6-30。題目照書上印的謄打，書上的錯字也照留。 TEST 07 的 P6、P7（131–200，id p7131～p7200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 7-1～7-30（q181～q210）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following notice…；191–195 網頁網址 www.carpathianhotels/vouchers 沒有網域結尾）。176 會員方案表在網頁上改成一個方案一列（原本是方案當欄、福利當列的勾選表）；196 意見表的評分照書上解答頁的表格（版面規劃 5、展示品 4、清潔 3、食物 2、員工專業 5）。194 書上答案 60% 是 50% 加 10% 直接相加。 TEST 08 的 P6、P7（131–200，id p8131～p8200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，題庫裡的答案 70 題都跟書上一致。P5（101–130）就是原本的 8-1～8-30，同一天也跟書上解答頁對過，30 題一致。題目照書上印的謄打，書上的錯字也照留（168–171 的信箱 intouchtechology.com、145 的選項沒有 avoided）。190 和 196 我自己作答原本選 B 和 D，書上答案是 D 和 B，照書，解析裡有說明。 TEST 09 的 P6、P7（131–200，id p9131～p9200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁（第 119–128 頁）逐題對過，70 題全部一致。P5（101–130）就是原本的 9-1～9-30（q241～q270）；書上 101–129 那幾頁解答（第 117–118 頁）使用者沒有拍到，只對到 130（D considerably，一致）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following advertisement…；164 信件署名 Dimitri Klashnov、信箱卻是 d.klasnovklimov@…；161 的題目寫 send the mail）。176 書上答案 D 寫「more than 3 windows」，表格其實從 3 扇起就有折扣，照書。 TEST 10 的 P6、P7（131–200，id p10131～p10200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁（第 132–141 頁）逐題對過，70 題全部一致。P5（101–130）就是原本的 10-1～10-30（q271～q300），同一天也跟書上解答頁（第 129–131 頁）對過，30 題全部一致。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following list…；149 的郵遞區號 MD 2120 只有四碼；146 的選項 D 寫 City Planner、文章裡是 City Chief）。196 書上答案 D（可以線上下載），C（可以購買）也說得通，照書；199 書上答案 access ≈ approach，照書。 P1（照片描述，part:\"p1\"）：一題一張照片，img＝public/img/ 裡的檔名；opts 是 (A)～(D) 四個敘述（網頁作答前不顯示，只唸），zh 是四個敘述的翻譯、一行一個；q 是題目表、加強複習清單顯示用的照片簡述。id 是 p＋test＋三位數題號（p1001＝test 1 第 1 題），no 是 test-題號（1-1）。音檔 public/audio/p1/<id>.mp3。TEST 01 的 P1（1–6）2026-12-14 新增，答案照書上的解答頁。 P3（簡短對話，part:\"p3\"）、P4（簡短獨白，part:\"p4\"）：一段對話／獨白配三題，放在 passages（key 是 p＋test＋-l＋第一題題號，p1-l32）：k＝種類（中文）、script＝英文原文（一行一個說話者，M:／W:／W1:／W2: 開頭）、zh＝原文翻譯、audio＝音檔 public/audio/<audio>.mp3（p3/p1032，書附錄音切出來的；載不到時網頁用瀏覽器內建語音唸 script）、g＝圖表題的表格（P7 的寫法，每行 | 開頭）或 img＝public/img/ 裡的圖（alt 是文字說明）。每題 q＝題目、opts＝四個選項（書上有印，網頁作答前就顯示）。id、no 照 P6 的寫法（p1032＝test 1 第 32 題，no 1-32）。TEST 01 的 P3、P4（32–100）2026-12-14 新增：題目、選項、答案、原文照使用者拍的書頁和解答頁（017–033 頁），69 題答案都照書；翻譯、考點、解析是 Claude 照書上的重點寫的。書上的筆誤照留（53–55 原文 changes to the entire；90 題目 why do some people are concerned；83 one of the people who delivers）。 P2（應答問題，part:\"p2\"）：一題一句問句（或直述句）配三個回應，書上都沒有印、只用聽的。q＝問句、opts＝(A)～(C) 三個回應（網頁作答前都不顯示，只播聲音），zh＝問句和三個回應的翻譯（一行一個）。id、no 照 P1 的寫法（p1007＝test 1 第 7 題，no 1-7）。音檔 public/audio/p2/<id>.mp3（書附錄音切出來的；載不到時網頁用瀏覽器內建語音唸）。TEST 01 的 P2（7–31）2026-12-14 新增：問句、回應、答案照使用者拍的書上解答頁（013–017 頁），25 題答案都照書；翻譯、考點、解析是 Claude 照書上的重點寫的。 TEST 02 的聽力（P1–P4，1–100，id p2001～p2100，文章 p2-l32～p2-l98）2026-12-15 新增：P1 的敘述、P2 的問句和回應、P3／P4 的原文和答案照使用者拍的書上解答頁（034–056 頁），P3／P4 的題目和選項照題本（25–31 頁），100 題答案都照書；翻譯照書、考點和解析是 Claude 照書上的重點寫的。音檔是使用者錄的書附整回錄音（♪019-01）照靜音位置切開，每個檔都轉成文字對過。P1 照片、95 題檢查報告、98 題長條圖是從題本照片裁下來的。",
   "items": [
     {
       "id": "s001",
@@ -16531,6 +16531,114 @@
       "why": "多人照片要抓共同的動作：一群揹著背包的人正在過吊橋，cross（橫越）描述正確，選 B。大家都穿短袖，A 錯；沒有搭帳篷，C 錯；他們在橋上，不是走在樹林裡，D 錯。語彙：long-sleeved shirt 長袖襯衫、cross 橫越、bridge 橋、woods 樹林。"
     },
     {
+      "id": "p2001",
+      "no": "2-1",
+      "part": "p1",
+      "n": 1,
+      "img": "t2-p1-1.jpg",
+      "q": "照片：廚房裡兩名女子，一人在備料",
+      "opts": [
+        "One of the women is preparing some food.",
+        "The women are cleaning the counter.",
+        "The women are doing dishes in the kitchen.",
+        "One of the women is putting some food into an oven."
+      ],
+      "a": 0,
+      "zh": "(A) 其中一名女子正在準備食物。\n(B) 一群女子正在清理流理台。\n(C) 一群女子正在廚房裡洗碗。\n(D) 其中一名女子正在把食物放進烤箱。",
+      "point": "兩人照片——分清楚誰在做什麼",
+      "why": "一名女子正在準備食物，另一名女子坐著看她準備，(A) 描述準備食物的女子，選 A。她們沒有在清理流理台或洗碗（B、C），也沒有把食物放進烤箱（D）。語彙：do the dishes 洗碗。"
+    },
+    {
+      "id": "p2002",
+      "no": "2-2",
+      "part": "p1",
+      "n": 2,
+      "img": "t2-p1-2.jpg",
+      "q": "照片：拖地的男子",
+      "opts": [
+        "He's dusting some furniture.",
+        "He's vacuuming the floor.",
+        "He's setting up some tables.",
+        "He's mopping the floor."
+      ],
+      "a": 3,
+      "zh": "(A) 他正在清理家具的灰塵。\n(B) 他正在吸地。\n(C) 他正在佈置餐桌。\n(D) 他正在拖地。",
+      "point": "單人照片——打掃相關的動詞",
+      "why": "男子拿著拖把在拖地，mop（拖地）描述正確，選 D。打掃的動詞常一起考：dust 撢灰塵、sweep 掃地、mop 拖地、vacuum 用吸塵器吸、wipe 擦拭。語彙：dust 打掃灰塵、vacuum 用吸塵器打掃、set up 設置、mop 拖地。"
+    },
+    {
+      "id": "p2003",
+      "no": "2-3",
+      "part": "p1",
+      "n": 3,
+      "img": "t2-p1-3.jpg",
+      "q": "照片：天橋上的人群",
+      "opts": [
+        "Some people are riding bikes.",
+        "Some people are diving into a river.",
+        "Some people are enjoying a boat ride.",
+        "Some people are standing on an overpass."
+      ],
+      "a": 3,
+      "zh": "(A) 有一些人在騎腳踏車。\n(B) 有一些人正在跳水。\n(C) 有一些人在享受搭船。\n(D) 有一些人站在天橋上。",
+      "point": "多人照片——人物和地點的位置關係",
+      "why": "照片裡許多人在天橋上，人物的動作和站在天橋上的位置關係是重點，(D) 正確。語彙：overpass 天橋、高架橋。"
+    },
+    {
+      "id": "p2004",
+      "no": "2-4",
+      "part": "p1",
+      "n": 4,
+      "img": "t2-p1-4.jpg",
+      "q": "照片：圍坐在會議桌旁的人和發表的男子",
+      "opts": [
+        "Some people are looking at a large monitor.",
+        "Some people are seated around a table.",
+        "A man is speaking into a microphone.",
+        "A man is distributing some handouts."
+      ],
+      "a": 1,
+      "zh": "(A) 有一群人正緊盯著大螢幕。\n(B) 有一群人圍著桌子坐著。\n(C) 一名男子正對著麥克風說話。\n(D) 一名男子正在發傳單。",
+      "point": "辦公室開會照片——坐著的人 be seated",
+      "why": "一個男人在其他人面前發表，其他人圍坐在桌子旁看著他，(B) 正確。照片裡沒有監視器（大螢幕），也看不到麥克風，A、C 錯。語彙：be seated 坐下、坐著、distribute 分配、分發、handout 印刷物、講義。"
+    },
+    {
+      "id": "p2005",
+      "no": "2-5",
+      "part": "p1",
+      "n": 5,
+      "img": "t2-p1-5.jpg",
+      "q": "照片：坐在長椅上休息的男子和腳踏車",
+      "opts": [
+        "A man is resting on a bench.",
+        "A man is unpacking a backpack.",
+        "Some bicycles are chained to the rack.",
+        "Some helmets are being placed on a shelf."
+      ],
+      "a": 0,
+      "zh": "(A) 一名男子正在長椅上休息。\n(B) 一名男子正打開後背包。\n(C) 有一些腳踏車鎖在車架上。\n(D) 有一些頭盔放在櫃子上。",
+      "point": "人物照片——先看動作",
+      "why": "這是出現人的照片，先掌握動作；腳踏車的位置（lean 靠著）也是常考重點。用 rest 描述男子休息的 (A) 正確。描述休息常用 rest、take a break、relax。語彙：unpack 打開行李、chain（用鏈條）捆、鎖、rack 置物架。"
+    },
+    {
+      "id": "p2006",
+      "no": "2-6",
+      "part": "p1",
+      "n": 6,
+      "img": "t2-p1-6.jpg",
+      "q": "照片：兩旁種著樹的道路",
+      "opts": [
+        "A bicycle is stopped at the traffic light.",
+        "A road is being repaved.",
+        "Trees are planted on both sides of a road.",
+        "Cars are parked in a multilevel structure."
+      ],
+      "a": 2,
+      "zh": "(A) 一台腳踏車停在紅綠燈前。\n(B) 道路正在重新鋪路。\n(C) 馬路兩旁種滿了樹。\n(D) 立體停車場內停著車子。",
+      "point": "風景照片——路樹、停在路邊的車",
+      "why": "照片有人，但重點不是騎腳踏車，而是車停在路邊和路樹，說明道路兩旁種著樹的 (C) 正確。道路已經鋪好，不是正在鋪（B）；雖然有車停在路邊，但沒有停車的建築物（D）。語彙：traffic light 紅綠燈、pave 鋪設（道路）、plant 種植、multilevel structure 立體停車場。"
+    },
+    {
       "id": "p1007",
       "no": "1-7",
       "part": "p2",
@@ -16929,6 +17037,406 @@
       "zh": "我們為什麼要搬到另一棟大樓？\n(A) 房租負擔不起。\n(B) 我以為你已經打給搬家公司了。\n(C) 對，先把所有箱子搬走。",
       "point": "Why 問句——答原因",
       "why": "Why 問原因，A 說房租付不起，選 A。B 的 moving company 只是讓人聯想到 moving；C 用 Yes 回答疑問詞問句，不對。"
+    },
+    {
+      "id": "p2007",
+      "no": "2-7",
+      "part": "p2",
+      "n": 7,
+      "q": "Where do you want me to put this package?",
+      "opts": [
+        "I want some bread from PJ Bakery.",
+        "About a week from now.",
+        "Just leave it by the door."
+      ],
+      "a": 2,
+      "zh": "你希望我把行李放在哪裡？\n(A) 我想從 PJ Bakery 買一些麵包。\n(B) 大概一個星期後。\n(C) 放在門邊就好。",
+      "point": "Where 問句——答位置",
+      "why": "Where 問東西要放哪裡，C 回答 by the door（門邊），選 C。A 講的是買麵包的店，跟放東西的位置無關；B 是時間，回答的是 When。"
+    },
+    {
+      "id": "p2008",
+      "no": "2-8",
+      "part": "p2",
+      "n": 8,
+      "q": "Why are you returning this sweatshirt?",
+      "opts": [
+        "I have to attend a meeting.",
+        "It's a little too tight.",
+        "I believe it is her turn."
+      ],
+      "a": 1,
+      "zh": "你為什麼要退回這件運動衣？\n(A) 我必須參加一場會議。\n(B) 因為它有點太緊了。\n(C) 我相信輪到她了。",
+      "point": "Why 問句——答理由",
+      "why": "Why 問退衣服的理由，B 說衣服有點太緊，選 B。A 的 attend a meeting 容易讓人聯想到 returning（回去）；C 用 turn 跟 returning 的發音相似來混淆。"
+    },
+    {
+      "id": "p2009",
+      "no": "2-9",
+      "part": "p2",
+      "n": 9,
+      "q": "When is the orientation scheduled to begin?",
+      "opts": [
+        "It will be held in room 301.",
+        "She'll be here soon.",
+        "It starts in an hour."
+      ],
+      "a": 2,
+      "zh": "導覽預計什麼時候開始？\n(A) 將在 301 房舉行。\n(B) 她馬上就到了。\n(C) 一個小時後開始。",
+      "point": "When 問句——答時間",
+      "why": "When 問什麼時候開始，C 用 in an hour（一小時後）回答未來的時間，選 C。A 回答地點，適合 Where 問句；B 的 She 不知道指誰。"
+    },
+    {
+      "id": "p2010",
+      "no": "2-10",
+      "part": "p2",
+      "n": 10,
+      "q": "What time are you getting off today?",
+      "opts": [
+        "My shift will be over soon.",
+        "He came by my office this morning.",
+        "Give me a week or so."
+      ],
+      "a": 0,
+      "zh": "你今天幾點下班？\n(A) 我快下班了。\n(B) 他今天早上來過我的辦公室。\n(C) 給我一周左右。",
+      "point": "What time 問句——答時間",
+      "why": "What time 問下班時間，A 說 My shift will be over soon（班快結束了），選 A。B 的 He 不知道指誰；C 的 a week 會讓人聯想到 time，但不是下班的時間。"
+    },
+    {
+      "id": "p2011",
+      "no": "2-11",
+      "part": "p2",
+      "n": 11,
+      "q": "Can I fix you something to drink?",
+      "opts": [
+        "Yes, black tea with some sugar, please.",
+        "It will be about ten dollars each.",
+        "Sure, I can fix it myself."
+      ],
+      "a": 0,
+      "zh": "需要為您準備喝的嗎？\n(A) 好，麻煩一杯紅茶微糖。\n(B) 每份大約是 10 元。\n(C) 當然，我可以自己修好。",
+      "point": "Can I 提議——fix 是「準備（食物）」",
+      "why": "Can I 開頭是提議要準備飲料，A 說出想喝的飲料，選 A。fix 在這裡是「準備食物、飲料」；C 用了 fix 的另一個意思「修理」來混淆，B 講價格，回答的是 How much。"
+    },
+    {
+      "id": "p2012",
+      "no": "2-12",
+      "part": "p2",
+      "n": 12,
+      "q": "What should we do with this old desk?",
+      "opts": [
+        "I need to get a desktop computer.",
+        "I haven't finished my task.",
+        "Let's just throw it away."
+      ],
+      "a": 2,
+      "zh": "我們要怎樣處理這張舊桌子？\n(A) 我需要一台桌上型電腦。\n(B) 我還沒完成我的任務。\n(C) 我們丟掉它吧。",
+      "point": "What should we do 問句——答處理方法",
+      "why": "問舊桌子要怎麼處理，C 提議丟掉，選 C。A 的 desktop、B 的 task 都跟題目的 desk 發音相似，是陷阱。"
+    },
+    {
+      "id": "p2013",
+      "no": "2-13",
+      "part": "p2",
+      "n": 13,
+      "q": "Have you heard about Mr. Park's promotion?",
+      "opts": [
+        "No, the sale is already over.",
+        "Yes, he deserves it.",
+        "Yes, it'll get here soon."
+      ],
+      "a": 1,
+      "zh": "你已經聽說 Park 先生晉升的消息了嗎？\n(A) 不，折扣活動已經結束了。\n(B) 嗯，這是他應得的。\n(C) 嗯，它馬上就到了。",
+      "point": "Have you heard 問句——確認消息",
+      "why": "問有沒有聽說 Park 先生升遷，B 用 Yes 肯定，再說 he deserves it（他應得的），選 B。A 的 sale 跟升遷無關（promotion 也有「促銷」的意思，是陷阱）；C 講東西送達的時間。"
+    },
+    {
+      "id": "p2014",
+      "no": "2-14",
+      "part": "p2",
+      "n": 14,
+      "q": "I can give you a hand organizing the awards ceremony.",
+      "opts": [
+        "Thanks. I really need extra help.",
+        "Sorry. I have my hands full.",
+        "It was very helpful."
+      ],
+      "a": 0,
+      "zh": "我可以幫你籌辦頒獎典禮。\n(A) 謝謝。我真的需要幫忙。\n(B) 對不起。我忙得不可開交。\n(C) 非常有幫助。",
+      "point": "直述句——回應提議幫忙",
+      "why": "對方說要幫忙籌辦頒獎典禮，A 道謝並說真的需要幫忙，選 A。B 是接受幫忙的人不會說的話（have one's hands full＝很忙，不能幫別人）；C 是過去式（was），不適合回應未來的提議。"
+    },
+    {
+      "id": "p2015",
+      "no": "2-15",
+      "part": "p2",
+      "n": 15,
+      "q": "How did you like the food there?",
+      "opts": [
+        "I usually take the bus.",
+        "Yes, they look alike.",
+        "You were right. It was very spicy."
+      ],
+      "a": 2,
+      "zh": "你覺得那邊的食物如何？\n(A) 我通常都坐公車。\n(B) 對，它們看起來很像。\n(C) 你說得對，食物非常辣。",
+      "point": "How did you like 問句——答感想",
+      "why": "How did you like 問覺得怎麼樣，C 說出感想（很辣），選 C。A 回答交通方式（How 的另一種用法）；B 的 alike 跟 like 發音相似，而且 How 問句不能用 Yes 回答。"
+    },
+    {
+      "id": "p2016",
+      "no": "2-16",
+      "part": "p2",
+      "n": 16,
+      "q": "Should I send this by regular mail or express delivery?",
+      "opts": [
+        "I gave him my e-mail address.",
+        "Well, it doesn't really matter.",
+        "No, it doesn't cost much."
+      ],
+      "a": 1,
+      "zh": "我應該寄普通郵件還是快遞？\n(A) 我給他我的電子信箱。\n(B) 嗯，都可以。\n(C) 不，不會花很多錢。",
+      "point": "A or B 選擇問句——「都可以」",
+      "why": "問要用普通郵件還是快遞，B 說 it doesn't really matter（都可以），選 B。A 的 e-mail 跟 mail 相似、address 會讓人聯想到寄送；選擇問句不能用 No 回答，C 錯。"
+    },
+    {
+      "id": "p2017",
+      "no": "2-17",
+      "part": "p2",
+      "n": 17,
+      "q": "How much do I owe you then?",
+      "opts": [
+        "It's due on Monday.",
+        "I'll have a slice then.",
+        "Don't worry. It's on me."
+      ],
+      "a": 2,
+      "zh": "我還欠你多少錢？\n(A) 星期一截止。\n(B) 我就吃一小塊。\n(C) 沒關係，我請客就好。",
+      "point": "How much 問句——「我請客」",
+      "why": "問欠對方多少錢，C 說 It's on me（我請客），表示不用給錢，選 C。A 是期限，回答 When；B 講吃多少，跟金額無關。"
+    },
+    {
+      "id": "p2018",
+      "no": "2-18",
+      "part": "p2",
+      "n": 18,
+      "q": "You'll be attending the meeting, won't you?",
+      "opts": [
+        "Yes, but I'll be a little late.",
+        "Yes, it was very informative.",
+        "No, I haven't met him."
+      ],
+      "a": 0,
+      "zh": "你會參加那場會議，對嗎？\n(A) 對，不過我會晚一點到。\n(B) 對，它非常有用。\n(C) 不，我還沒見過他。",
+      "point": "附加問句——確認會不會參加",
+      "why": "確認會不會參加會議，A 用 Yes 肯定，再補充會晚到，選 A。題目是未來（You'll be），B（was）、C（haven't met）時態都不對。"
+    },
+    {
+      "id": "p2019",
+      "no": "2-19",
+      "part": "p2",
+      "n": 19,
+      "q": "Will all of the participants be wearing name tags?",
+      "opts": [
+        "He's working in the back.",
+        "You should sign and date it here.",
+        "I think so. Why?"
+      ],
+      "a": 2,
+      "zh": "所有參與者都要佩戴名牌嗎？\n(A) 他在後面工作。\n(B) 你應該在此處簽名並註記日期。\n(C) 我是這麼覺得。怎麼了？",
+      "point": "Will 問句——I think so 回答",
+      "why": "確認參與者會不會戴名牌，C 用 I think so（我想是）回答，再反問理由，選 C。A 的 He 不知道指誰；B 的 sign 會讓人聯想到 name 和 participants。"
+    },
+    {
+      "id": "p2020",
+      "no": "2-20",
+      "part": "p2",
+      "n": 20,
+      "q": "Was it Jimmy or Christina who made the hotel reservation?",
+      "opts": [
+        "I'll have to check.",
+        "Yes, the room had a nice view.",
+        "No, I haven't been served."
+      ],
+      "a": 0,
+      "zh": "預訂旅館的人是 Jimmy 還是 Christina？\n(A) 我得查一下。\n(B) 對，房間的視野很棒。\n(C) 不，我還沒被服務。",
+      "point": "A or B 選擇問句——「我得查一下」",
+      "why": "問是誰訂的旅館，A 說要查一下才知道，選 A。選擇問句不能用 Yes／No 回答，B、C 都錯。"
+    },
+    {
+      "id": "p2021",
+      "no": "2-21",
+      "part": "p2",
+      "n": 21,
+      "q": "Would you like to give a speech at the annual employee awards banquet?",
+      "opts": [
+        "Yes, the speech was great.",
+        "I'd like to open a bank account.",
+        "When will it be held?"
+      ],
+      "a": 2,
+      "zh": "你想在員工年度頒獎晚宴上致詞嗎？\n(A) 對，那場演講很棒。\n(B) 我想開一個銀行帳戶。\n(C) 什麼時候會舉辦？",
+      "point": "Would you like 邀請——反問細節",
+      "why": "邀請對方在晚宴上致詞，C 反問什麼時候舉辦，選 C。A 講過去的事（was），不能回應未來的邀請；B 只是重複 would like to，跟題目無關。"
+    },
+    {
+      "id": "p2022",
+      "no": "2-22",
+      "part": "p2",
+      "n": 22,
+      "q": "Which hotel is our client staying at?",
+      "opts": [
+        "The Palace Hotel was great.",
+        "Let's call his assistant.",
+        "For a business trip."
+      ],
+      "a": 1,
+      "zh": "我們的客戶住在哪家飯店？\n(A) Palace Hotel（宮殿飯店）很棒。\n(B) 我們打給他的助手吧。\n(C) 因為出差。",
+      "point": "Which 問句——提議怎麼查",
+      "why": "問客戶住哪家飯店，B 提議打給他的助理問，選 B。A 是自己住過的感想；C 回答目的，適合 Why 問句。"
+    },
+    {
+      "id": "p2023",
+      "no": "2-23",
+      "part": "p2",
+      "n": 23,
+      "q": "The new accounting software was installed yesterday, wasn't it?",
+      "opts": [
+        "No, it'll be done today.",
+        "Yes, I finished counting them.",
+        "I don't know how he got the job."
+      ],
+      "a": 0,
+      "zh": "昨天安裝了新的會計軟體，對嗎？\n(A) 不，今天才會做。\n(B) 對，我已經數完了。\n(C) 我不知道他是怎麼得到那份工作的。",
+      "point": "附加問句——No 加上正確資訊",
+      "why": "確認軟體是不是昨天裝的，A 用 No 否定，並說今天才會裝，選 A。B 的 counting 跟 accounting 發音相似；C 的 he 不知道指誰。"
+    },
+    {
+      "id": "p2024",
+      "no": "2-24",
+      "part": "p2",
+      "n": 24,
+      "q": "Who'll be leading the workshop this time?",
+      "opts": [
+        "Someone from the tech support team.",
+        "It'll be held on January 20.",
+        "I don't think he's working here."
+      ],
+      "a": 0,
+      "zh": "這次是由誰主持研討會？\n(A) 某個技術支援團隊的人。\n(B) 將會在一月二十日舉行。\n(C) 我不認為他在那裡工作。",
+      "point": "Who 問句——答部門的人",
+      "why": "Who 問誰主持，A 說是技術支援團隊的人，選 A。B 是時間，回答 When；C 的 he 不知道指誰。"
+    },
+    {
+      "id": "p2025",
+      "no": "2-25",
+      "part": "p2",
+      "n": 25,
+      "q": "There's no additional charge for a meal during the flight, right?",
+      "opts": [
+        "A window seat or an aisle seat?",
+        "Yes, he is in charge.",
+        "I think we should ask."
+      ],
+      "a": 2,
+      "zh": "航程中的餐點是不額外收費的，對嗎？\n(A) 靠窗還是靠走道？\n(B) 對，由他負責。\n(C) 我覺得我們需要問問看。",
+      "point": "附加問句——「要問問看」",
+      "why": "確認機上餐點是否另外收費，C 說要問問看，選 C。A 的 window seat、aisle seat 會讓人聯想到 flight；B 的 he 不知道指誰，charge 也是陷阱。"
+    },
+    {
+      "id": "p2026",
+      "no": "2-26",
+      "part": "p2",
+      "n": 26,
+      "q": "Who's going to make a presentation at the meeting?",
+      "opts": [
+        "I bought them on sale.",
+        "I thought you were working on it.",
+        "You should present some picture ID."
+      ],
+      "a": 1,
+      "zh": "誰要在會議中報告？\n(A) 我在特價時買的。\n(B) 我以為你在準備。\n(C) 你必須給出有照片的身分證。",
+      "point": "Who 問句——反過來指對方",
+      "why": "問誰要報告，B 用 it 代稱報告，說以為是對方在準備，選 B。A 的 them 不知道指什麼；C 的 present 跟 presentation 發音相似，是陷阱。"
+    },
+    {
+      "id": "p2027",
+      "no": "2-27",
+      "part": "p2",
+      "n": 27,
+      "q": "We need to schedule an interview with some applicants.",
+      "opts": [
+        "But who's going to interview them?",
+        "Please put your full name and contact number here.",
+        "You should apply it twice a day."
+      ],
+      "a": 0,
+      "zh": "我們需要安排一些申請者的面試。\n(A) 但誰要面試他們？\n(B) 請在這邊輸入你的全名跟聯絡電話。\n(C) 你應該每天申請兩次。",
+      "point": "直述句——反問",
+      "why": "說要安排申請者的面試，A 用 them 代稱 applicants，反問誰負責面試，選 A。B 的 full name、contact number 會讓人聯想到面試；C 的 apply 跟 applicants 發音相似。"
+    },
+    {
+      "id": "p2028",
+      "no": "2-28",
+      "part": "p2",
+      "n": 28,
+      "q": "Weren't the packages shipped last week?",
+      "opts": [
+        "I need to go shopping.",
+        "You haven't aged at all.",
+        "There are a few left."
+      ],
+      "a": 2,
+      "zh": "包裹不是上周就寄出了嗎？\n(A) 我需要去購物。\n(B) 你一點也沒變老。\n(C) 還剩下一些。",
+      "point": "否定疑問句——還沒做完",
+      "why": "確認包裹是不是上週寄了，C 說還剩幾個，表示還沒寄完，選 C。A 的 shopping、B 的 aged 跟 shipped、packages 發音相似，是陷阱。"
+    },
+    {
+      "id": "p2029",
+      "no": "2-29",
+      "part": "p2",
+      "n": 29,
+      "q": "Ms. Jackson requested the budget proposal be ready by Monday.",
+      "opts": [
+        "He's planning to propose tomorrow.",
+        "Have you read the job requirements?",
+        "I don't think we can meet the deadline."
+      ],
+      "a": 2,
+      "zh": "Jackson 女士要求星期一之前要完成預算提案。\n(A) 他打算明天提出建議。\n(B) 你已閱讀了工作要求嗎？\n(C) 我不認為我們可以在期限前完成。",
+      "point": "直述句——回應期限",
+      "why": "說星期一前要完成預算提案，C 用 the deadline 代稱這個時間，說可能趕不上，選 C。A 的 propose、B 的 requirements 跟題目的 proposal、requested 發音相似。"
+    },
+    {
+      "id": "p2030",
+      "no": "2-30",
+      "part": "p2",
+      "n": 30,
+      "q": "Can anyone help me finish the inventory this afternoon?",
+      "opts": [
+        "I'll give you a hand.",
+        "Right. It was fantastic.",
+        "It should be on the top shelf."
+      ],
+      "a": 0,
+      "zh": "有人這個下午能幫我清點庫存嗎？\n(A) 我會幫你。\n(B) 對，它很棒。\n(C) 它應該在架子的最上方。",
+      "point": "Can anyone help 請求——答應幫忙",
+      "why": "請人幫忙清點庫存，A 說 I'll give you a hand（我來幫你），選 A。B 講過去的事（was）；C 回答位置，適合 Where 問句。"
+    },
+    {
+      "id": "p2031",
+      "no": "2-31",
+      "part": "p2",
+      "n": 31,
+      "q": "Why don't I send you a copy of the agreement?",
+      "opts": [
+        "Can you just e-mail it to me?",
+        "There's a coffee maker in the kitchen.",
+        "Because it costs less."
+      ],
+      "a": 0,
+      "zh": "我何不把合約的副本寄給你？\n(A) 可以寄到我電子信箱嗎？\n(B) 廚房裡有台咖啡機。\n(C) 因為比較便宜。",
+      "point": "Why don't I 提議——不是問理由",
+      "why": "Why don't I 是提議（我來寄給你吧），A 提出另一種寄法（e-mail），選 A。B 的 coffee 跟 copy 發音相似；C 是回答理由，Why don't I／we／you 是提議，不是問理由。"
     },
     {
       "id": "p1032",
@@ -17594,6 +18102,669 @@
       "why": "女子說 it is not free, and you have to use the parking meters in the lot（不是免費的，要用停車場的計費器），選 C。"
     },
     {
+      "id": "p2032",
+      "no": "2-32",
+      "part": "p3",
+      "ps": "p2-l32",
+      "n": 32,
+      "q": "Where does the woman work?",
+      "opts": [
+        "At a travel agency",
+        "At an art gallery",
+        "At a restaurant",
+        "At a supermarket"
+      ],
+      "a": 2,
+      "point": "工作地點——聽 Our restaurant",
+      "why": "女子說 Our restaurant is renowned in this area for its exquisite cuisine（我們餐廳在這一區以出色的菜餚聞名），她在餐廳工作，選 C。男子才是在美術館工作（B）。"
+    },
+    {
+      "id": "p2033",
+      "no": "2-33",
+      "part": "p3",
+      "ps": "p2-l32",
+      "n": 33,
+      "q": "Why is the man calling?",
+      "opts": [
+        "To book a vacation package",
+        "To inquire about a service",
+        "To modify an order",
+        "To delay a performance"
+      ],
+      "a": 1,
+      "point": "來電目的——聽 We would like to",
+      "why": "男子說 We would like to use your catering service for our exhibit this weekend（想在週末的展覽用你們的外燴服務），是來詢問服務，選 B。"
+    },
+    {
+      "id": "p2034",
+      "no": "2-34",
+      "part": "p3",
+      "ps": "p2-l32",
+      "n": 34,
+      "q": "What will the man most likely do next?",
+      "opts": [
+        "Visit a business",
+        "Attend an exhibit",
+        "Browse a website",
+        "Contact a coworker"
+      ],
+      "a": 2,
+      "point": "接下來做什麼——聽最後的 I'll",
+      "why": "女子問 Have you checked our website?，男子回答 I'll take a look at the packages first（先看看套餐），也就是去瀏覽網站，選 C。"
+    },
+    {
+      "id": "p2035",
+      "no": "2-35",
+      "part": "p3",
+      "ps": "p2-l35",
+      "n": 35,
+      "q": "What product is being discussed?",
+      "opts": [
+        "A notebook computer",
+        "A television",
+        "A refrigerator",
+        "A portable speaker"
+      ],
+      "a": 0,
+      "point": "主題——聽開頭",
+      "why": "一開頭男子說 I think it's time for me to change my laptop computer（該換筆電了），接著都在談筆電，選 A。"
+    },
+    {
+      "id": "p2036",
+      "no": "2-36",
+      "part": "p3",
+      "ps": "p2-l35",
+      "n": 36,
+      "q": "What does the woman like about the product?",
+      "opts": [
+        "It has a long battery life.",
+        "It is fast.",
+        "It has a large hard drive.",
+        "It is lightweight."
+      ],
+      "a": 1,
+      "point": "細節——女子說的產品優點",
+      "why": "女子說 It's much faster than other laptops in a similar price range（比同價位的筆電快很多），選 B。"
+    },
+    {
+      "id": "p2037",
+      "no": "2-37",
+      "part": "p3",
+      "ps": "p2-l35",
+      "n": 37,
+      "q": "What does Justin agree to do?",
+      "opts": [
+        "Purchase an item",
+        "Contact a seller",
+        "Forward a message",
+        "Close a deal"
+      ],
+      "a": 2,
+      "point": "同意做什麼——Do you mind…? / Not at all",
+      "why": "男子問 Do you mind forwarding that e-mail to me, Justin?（可以把那封信轉寄給我嗎），Justin 回答 Not at all（當然可以），同意轉寄訊息，選 C。"
+    },
+    {
+      "id": "p2038",
+      "no": "2-38",
+      "part": "p3",
+      "ps": "p2-l38",
+      "n": 38,
+      "q": "Where do the speakers most likely work?",
+      "opts": [
+        "At an art gallery",
+        "At a restaurant",
+        "At a record shop",
+        "At a magazine"
+      ],
+      "a": 1,
+      "point": "工作地點——聽 our bistro",
+      "why": "男子一開口說 at our bistro（在我們的餐酒館），bistro 是小餐館，選 B。對話裡有 paint、canvases 等跟藝術有關的字，但那是活動內容，不是工作地點（A）。"
+    },
+    {
+      "id": "p2039",
+      "no": "2-39",
+      "part": "p3",
+      "ps": "p2-l38",
+      "n": 39,
+      "q": "What does the woman say she dislikes doing?",
+      "opts": [
+        "Setting up some equipment",
+        "Ordering some ingredients",
+        "Planning an event",
+        "Addressing a complaint"
+      ],
+      "a": 0,
+      "point": "不喜歡什麼——聽 I don't particularly like",
+      "why": "女子說 I don't particularly like setting up the canvases and painting supplies（不太喜歡擺放畫布和繪畫用具），選 A。"
+    },
+    {
+      "id": "p2040",
+      "no": "2-40",
+      "part": "p3",
+      "ps": "p2-l38",
+      "n": 40,
+      "q": "What does the man say he will do later today?",
+      "opts": [
+        "Complete a report",
+        "Display a magazine article",
+        "Design some pottery",
+        "Purchase some painting supplies"
+      ],
+      "a": 1,
+      "point": "之後要做的事——聽最後",
+      "why": "女子提議 we should post that article at the bistro's entrance（把文章貼在入口），男子說 Okay, I'll do that after lunch today，要把雜誌文章貼出來，選 B。"
+    },
+    {
+      "id": "p2041",
+      "no": "2-41",
+      "part": "p3",
+      "ps": "p2-l41",
+      "n": 41,
+      "q": "Why does the man congratulate the woman?",
+      "opts": [
+        "She was recently promoted.",
+        "She increased company sales.",
+        "She was responsible for finalizing a merger.",
+        "She completed a project ahead of schedule."
+      ],
+      "a": 0,
+      "point": "恭喜的理由——聽 Congratulations 後面",
+      "why": "男子說 you'll be in charge of managing our first overseas branch（妳要負責管理第一家海外分公司），也就是升官了，選 A。"
+    },
+    {
+      "id": "p2042",
+      "no": "2-42",
+      "part": "p3",
+      "ps": "p2-l41",
+      "n": 42,
+      "q": "Where do the speakers most likely work?",
+      "opts": [
+        "At a tourism agency",
+        "At a hotel",
+        "At a publisher",
+        "At an architectural firm"
+      ],
+      "a": 1,
+      "point": "工作地點——聽 running the hotel",
+      "why": "女子說 running the hotel in Hong Kong（經營香港的飯店），他們在飯店業工作，選 B。"
+    },
+    {
+      "id": "p2043",
+      "no": "2-43",
+      "part": "p3",
+      "ps": "p2-l41",
+      "n": 43,
+      "q": "What will take place next Friday?",
+      "opts": [
+        "A luncheon",
+        "An awards ceremony",
+        "A shareholders' meeting",
+        "An interview"
+      ],
+      "a": 0,
+      "point": "時間點——聽 next Friday",
+      "why": "女子說 a luncheon will be held to celebrate my relocation next Friday（下週五會辦午餐會慶祝我調職），選 A。"
+    },
+    {
+      "id": "p2044",
+      "no": "2-44",
+      "part": "p3",
+      "ps": "p2-l44",
+      "n": 44,
+      "q": "What does the man request the woman do?",
+      "opts": [
+        "Retrieve some documents for an event",
+        "Delay a product demonstration",
+        "Modify a marketing campaign",
+        "Design some posters for a presentation"
+      ],
+      "a": 0,
+      "point": "男子的要求——聽 Do you mind…?",
+      "why": "男子說手冊還沒到，Do you mind picking them up directly from the printer?（可以直接去印刷廠拿嗎），要女子去拿活動要用的文件，選 A。"
+    },
+    {
+      "id": "p2045",
+      "no": "2-45",
+      "part": "p3",
+      "ps": "p2-l44",
+      "n": 45,
+      "q": "What does the woman imply when she says, “I just sent Jane to get them”?",
+      "opts": [
+        "Jane will escort clients to an event.",
+        "The man does not need to worry.",
+        "She has contacted the restaurant.",
+        "The speech will be delivered on time."
+      ],
+      "a": 1,
+      "point": "說話者的意圖——前後文",
+      "why": "男子要她去拿手冊，她說 I just sent Jane to get them（剛派 Jane 去拿了），而且半小時內會回來，意思是已經處理好了，男子不用擔心，選 B。"
+    },
+    {
+      "id": "p2046",
+      "no": "2-46",
+      "part": "p3",
+      "ps": "p2-l44",
+      "n": 46,
+      "q": "What will the man most likely do next?",
+      "opts": [
+        "Place an order for baked goods",
+        "Contact a print shop",
+        "Give a presentation",
+        "Assist Jane with a project proposal"
+      ],
+      "a": 0,
+      "point": "接下來做什麼——聽最後的建議",
+      "why": "女子說附近有家很棒的麵包店，If you place an order right now（現在訂的話）展示會前就會好，男子說 Sounds perfect，所以他會去訂烘焙點心，選 A。"
+    },
+    {
+      "id": "p2047",
+      "no": "2-47",
+      "part": "p3",
+      "ps": "p2-l47",
+      "n": 47,
+      "q": "Where does the man work?",
+      "opts": [
+        "At a newspaper publisher",
+        "At an advertising firm",
+        "At an entrepreneurship agency",
+        "At a marketing company"
+      ],
+      "a": 2,
+      "point": "工作地點——聽自我介紹",
+      "why": "男子自我介紹是 the events coordinator at the Seoul Startup Center（首爾新創中心的活動協調員），新創中心就是幫助創業的機構，選 C。"
+    },
+    {
+      "id": "p2048",
+      "no": "2-48",
+      "part": "p3",
+      "ps": "p2-l47",
+      "n": 48,
+      "q": "What does the man want to do?",
+      "opts": [
+        "Advertise a product",
+        "Purchase a building",
+        "Publish an article",
+        "Organize a workshop"
+      ],
+      "a": 3,
+      "point": "想做的事——聽 I would like to",
+      "why": "男子說 I would like to schedule your workshop on company branding at our center（想在中心安排你的品牌工作坊），選 D。"
+    },
+    {
+      "id": "p2049",
+      "no": "2-49",
+      "part": "p3",
+      "ps": "p2-l47",
+      "n": 49,
+      "q": "What does the woman ask the man to do?",
+      "opts": [
+        "Give a presentation",
+        "Sign a contract",
+        "Design a brochure",
+        "Pay a deposit"
+      ],
+      "a": 1,
+      "point": "女子的要求——聽 Please",
+      "why": "女子最後說會寄合約過去，Please read it thoroughly and send me back a signed copy（詳讀後回傳簽好的副本），也就是要他簽約，選 B。"
+    },
+    {
+      "id": "p2050",
+      "no": "2-50",
+      "part": "p3",
+      "ps": "p2-l50",
+      "n": 50,
+      "q": "What problem does the woman mention?",
+      "opts": [
+        "She did not get an identification badge.",
+        "She cannot see some information.",
+        "Her computer is missing some software.",
+        "Her clients are unsatisfied with a service."
+      ],
+      "a": 1,
+      "point": "問題——聽 but 後面",
+      "why": "女子說 but I am having trouble viewing all of the required information（看不到所有需要的資料），選 B。"
+    },
+    {
+      "id": "p2051",
+      "no": "2-51",
+      "part": "p3",
+      "ps": "p2-l50",
+      "n": 51,
+      "q": "What will the man ask Joonsung to do?",
+      "opts": [
+        "Change a password",
+        "Repair a computer",
+        "Grant access to some data",
+        "Send documents to some clients"
+      ],
+      "a": 2,
+      "point": "人名題——聽 Joonsung 出現的地方",
+      "why": "男子說 I'll tell our security administrator, Joonsung, to give you access（請 Joonsung 給妳權限），選 C。"
+    },
+    {
+      "id": "p2052",
+      "no": "2-52",
+      "part": "p3",
+      "ps": "p2-l50",
+      "n": 52,
+      "q": "What does the man suggest the woman do?",
+      "opts": [
+        "Visit the IT Department",
+        "Call a customer",
+        "Attend a social gathering",
+        "Submit a report"
+      ],
+      "a": 2,
+      "point": "建議——聽 I think it would be great…",
+      "why": "男子說工程師們下班要去打保齡球，it would be a great opportunity for you to meet more of the team members（認識更多同事的好機會），是建議她參加社交活動，選 C。"
+    },
+    {
+      "id": "p2053",
+      "no": "2-53",
+      "part": "p3",
+      "ps": "p2-l53",
+      "n": 53,
+      "q": "What are the speakers mainly discussing?",
+      "opts": [
+        "A building renovation",
+        "A construction project",
+        "A local election",
+        "A sporting event"
+      ],
+      "a": 1,
+      "point": "主題——聽開頭",
+      "why": "女子一開始就問 the construction of the new baseball stadium. How much progress have we made?（新球場的工程進度），談的是建設計畫，選 B。棒球賽只是球場的用途，不是主題（D）。"
+    },
+    {
+      "id": "p2054",
+      "no": "2-54",
+      "part": "p3",
+      "ps": "p2-l53",
+      "n": 54,
+      "q": "What does the woman imply when she says, “Oh! That's a surprise”?",
+      "opts": [
+        "She is pleased with a present.",
+        "She is happy to hear some news.",
+        "She wants to delay an event.",
+        "She has not completed a proposal."
+      ],
+      "a": 1,
+      "point": "說話者的意圖——前後文",
+      "why": "男子說球場二月就會完工，女子說 Oh! That's a surprise，接著說能在球季開始前完工很好，表示她聽到這個消息很高興，選 B。"
+    },
+    {
+      "id": "p2055",
+      "no": "2-55",
+      "part": "p3",
+      "ps": "p2-l53",
+      "n": 55,
+      "q": "What will the woman most likely do next?",
+      "opts": [
+        "Submit a progress report",
+        "Sign a contract",
+        "Make a telephone call",
+        "Purchase a ticket"
+      ],
+      "a": 2,
+      "point": "接下來做什麼——聽 I'll",
+      "why": "女子最後說 I'll call him and get back to you with the details（我會打給他再回報詳情），選 C。"
+    },
+    {
+      "id": "p2056",
+      "no": "2-56",
+      "part": "p3",
+      "ps": "p2-l56",
+      "n": 56,
+      "q": "Why is the woman surprised?",
+      "opts": [
+        "A proposal has been rejected.",
+        "An office space is large.",
+        "A meeting has been delayed.",
+        "A business is closed."
+      ],
+      "a": 1,
+      "point": "驚訝的理由——聽 Oh, wow!",
+      "why": "女子說 Oh, wow! Your advertising company is huge!（你們公司好大），驚訝的是辦公空間很大，選 B。"
+    },
+    {
+      "id": "p2057",
+      "no": "2-57",
+      "part": "p3",
+      "ps": "p2-l56",
+      "n": 57,
+      "q": "Why does the woman meet with the man?",
+      "opts": [
+        "She wants to purchase a marketing package.",
+        "She wants to interview him.",
+        "She is interested in renovating an office space.",
+        "She is finalizing a merger."
+      ],
+      "a": 0,
+      "point": "見面的目的——聽 so that…",
+      "why": "男子說要提供諮詢和服務介紹，so that you can select the marketing package that is ideal for your business（讓妳挑選最適合的行銷方案），她是來買行銷方案的，選 A。"
+    },
+    {
+      "id": "p2058",
+      "no": "2-58",
+      "part": "p3",
+      "ps": "p2-l56",
+      "n": 58,
+      "q": "What does the man say about some clients?",
+      "opts": [
+        "They regularly visit his business.",
+        "They are in the mobile education industry.",
+        "They are experts in the tech industry.",
+        "They design mobile phones."
+      ],
+      "a": 1,
+      "point": "細節——聽 clients",
+      "why": "男子最後說 he has over 50 clients in mobile education（他在行動教育界有 50 多個客戶），這些客戶屬於行動教育產業，選 B。專家是那位行銷人員，不是客戶（C）。"
+    },
+    {
+      "id": "p2059",
+      "no": "2-59",
+      "part": "p3",
+      "ps": "p2-l59",
+      "n": 59,
+      "q": "What does the man say is a problem?",
+      "opts": [
+        "Some customers are dissatisfied.",
+        "A schedule has been changed.",
+        "A delivery has been delayed.",
+        "Some products are unavailable."
+      ],
+      "a": 0,
+      "point": "問題——聽 complaints",
+      "why": "男子一開始就說 I want to discuss the sudden increase in customer complaints（客訴突然增加），也就是有些顧客不滿意，選 A。"
+    },
+    {
+      "id": "p2060",
+      "no": "2-60",
+      "part": "p3",
+      "ps": "p2-l59",
+      "n": 60,
+      "q": "How does the woman propose to solve the problem?",
+      "opts": [
+        "By giving a refund to customers",
+        "By posting a link on a website",
+        "By training the employees",
+        "By extending the business hours"
+      ],
+      "a": 1,
+      "point": "解決方法——聽 How about if…?",
+      "why": "女子提議 How about if we post a link to download the appropriate driver on our website?（在網站放下載驅動程式的連結），選 B。"
+    },
+    {
+      "id": "p2061",
+      "no": "2-61",
+      "part": "p3",
+      "ps": "p2-l59",
+      "n": 61,
+      "q": "What does the woman ask the man to do?",
+      "opts": [
+        "Conduct an interview",
+        "Repair a machine",
+        "Sign a contract",
+        "Send her an e-mail"
+      ],
+      "a": 3,
+      "point": "女子的要求——聽 If you could…",
+      "why": "女子最後說 If you could e-mail me the serial numbers of the defective machines（把有問題機台的序號寄給我），選 D。"
+    },
+    {
+      "id": "p2062",
+      "no": "2-62",
+      "part": "p3",
+      "ps": "p2-l62",
+      "n": 62,
+      "q": "What do the speakers plan to tour?",
+      "opts": [
+        "Some botanical gardens",
+        "Some historic palaces",
+        "Some upscale hotels",
+        "Some modern parks"
+      ],
+      "a": 1,
+      "point": "參觀對象——聽 tours of…",
+      "why": "女子說 there are walking tours of Seoul's royal palaces（有首爾皇宮的徒步導覽），選 B。"
+    },
+    {
+      "id": "p2063",
+      "no": "2-63",
+      "part": "p3",
+      "ps": "p2-l62",
+      "n": 63,
+      "q": "What does the woman remind the man about?",
+      "opts": [
+        "Booking a shuttle bus",
+        "Extending a stay at a hotel",
+        "Eating dinner with colleagues",
+        "Rescheduling a workshop"
+      ],
+      "a": 2,
+      "point": "提醒——聽 Just remember that…",
+      "why": "女子說 Just remember that we should return to the hotel in time for dinner with our colleagues（記得要趕回飯店跟同事吃晚餐），選 C。"
+    },
+    {
+      "id": "p2064",
+      "no": "2-64",
+      "part": "p3",
+      "ps": "p2-l62",
+      "n": 64,
+      "q": "Look at the graphic. Which tour will the speakers buy tickets for?",
+      "opts": [
+        "11:00 A.M.",
+        "1:00 P.M.",
+        "2:00 P.M.",
+        "3:00 P.M."
+      ],
+      "a": 3,
+      "point": "圖表題——時間＋語言兩個條件",
+      "why": "會議下午才結束，所以是下午的場次；男子又說 The tour is conducted in English（英語導覽）。下午的英語場只有 3:00 P.M.，選 D。"
+    },
+    {
+      "id": "p2065",
+      "no": "2-65",
+      "part": "p3",
+      "ps": "p2-l65",
+      "n": 65,
+      "q": "Who most likely is the woman?",
+      "opts": [
+        "A delivery person",
+        "A financial consultant",
+        "A customer service representative",
+        "A web designer"
+      ],
+      "a": 2,
+      "point": "身分——聽對方找她做什麼",
+      "why": "男子打來說想從網路商店買登山靴，問能不能及時送到，女子回答運送方式，她是處理顧客詢問的客服人員，選 C。"
+    },
+    {
+      "id": "p2066",
+      "no": "2-66",
+      "part": "p3",
+      "ps": "p2-l65",
+      "n": 66,
+      "q": "Look at the graphic. What shipping rate will the man pay?",
+      "opts": [
+        "$5.00",
+        "$10.00",
+        "$15.00",
+        "$50.00"
+      ],
+      "a": 2,
+      "point": "圖表題——聽運送方式",
+      "why": "女子推薦 48-hour priority shipping service（48 小時優先運送），男子說 Wonderful!，表格上 Priority (48 hours) 是 $15.00，選 C。"
+    },
+    {
+      "id": "p2067",
+      "no": "2-67",
+      "part": "p3",
+      "ps": "p2-l65",
+      "n": 67,
+      "q": "What will the man most likely do next?",
+      "opts": [
+        "Select a clothing style",
+        "Reschedule his backpacking trip",
+        "Submit an online application",
+        "Provide his credit card information"
+      ],
+      "a": 3,
+      "point": "接下來做什麼——聽最後的 I'll",
+      "why": "男子最後說 I'll give you my credit card number now（現在給妳信用卡號），選 D。"
+    },
+    {
+      "id": "p2068",
+      "no": "2-68",
+      "part": "p3",
+      "ps": "p2-l68",
+      "n": 68,
+      "q": "What does the woman thank the man for?",
+      "opts": [
+        "Meeting a client",
+        "Working overtime",
+        "Giving a presentation",
+        "Increasing sales"
+      ],
+      "a": 1,
+      "point": "感謝的理由——聽 thank you for",
+      "why": "女子說 I want to thank you for working late yesterday（謝謝你昨天加班），選 B。報告裡銷售增加是結果，她感謝的是加班（D 不對）。"
+    },
+    {
+      "id": "p2069",
+      "no": "2-69",
+      "part": "p3",
+      "ps": "p2-l68",
+      "n": 69,
+      "q": "What happened earlier this morning?",
+      "opts": [
+        "There was heavy traffic.",
+        "There was a promotional sale.",
+        "There was an employee orientation.",
+        "There was inclement weather."
+      ],
+      "a": 3,
+      "point": "時間點——聽 this morning",
+      "why": "男子說 It started to rain when I arrived this morning（早上到的時候下起雨），也就是天氣不好，選 D。inclement weather＝惡劣天氣。"
+    },
+    {
+      "id": "p2070",
+      "no": "2-70",
+      "part": "p3",
+      "ps": "p2-l68",
+      "n": 70,
+      "q": "Look at the graphic. Which rule are the speakers discussing?",
+      "opts": [
+        "Rule 1",
+        "Rule 2",
+        "Rule 3",
+        "Rule 4"
+      ],
+      "a": 2,
+      "point": "圖表題——規則內容換句話說",
+      "why": "女子說 Our regulations prohibit placing personal items in the lobby（規定不能把私人物品放在大廳），對應表格的 3. No storage of personal items，選 C。"
+    },
+    {
       "id": "p1071",
       "no": "1-71",
       "part": "p4",
@@ -18102,6 +19273,516 @@
       "a": 3,
       "point": "要求——聽最後的 You can…",
       "why": "說話者說 You can give me a call at 555-3465, or send me an e-mail（可以打電話或寄電子郵件給我），是請對方聯絡他，選 D。"
+    },
+    {
+      "id": "p2071",
+      "no": "2-71",
+      "part": "p4",
+      "ps": "p2-l71",
+      "n": 71,
+      "q": "What business is being advertised?",
+      "opts": [
+        "An art gallery",
+        "A publishing firm",
+        "A music streaming service",
+        "An entertainment company"
+      ],
+      "a": 2,
+      "point": "廣告的業務——聽開頭",
+      "why": "開頭問想不想要 a more diverse music playlist，接著說 MusicMe 會 recommend music personalized for each listener（替每個人推薦音樂），還要下載 App，是音樂串流服務，選 C。"
+    },
+    {
+      "id": "p2072",
+      "no": "2-72",
+      "part": "p4",
+      "ps": "p2-l71",
+      "n": 72,
+      "q": "What has the business received an award for?",
+      "opts": [
+        "Its low price",
+        "Its diverse selection",
+        "Its customer service",
+        "Its convenient hours"
+      ],
+      "a": 1,
+      "point": "得獎的理由——聽 award",
+      "why": "廣告說 Our application has music from so many artists, ranging from local musicians to world-renowned stars, that it has been given an award（收錄從在地到國際的大量音樂人，所以得獎），也就是選擇多樣，選 B。"
+    },
+    {
+      "id": "p2073",
+      "no": "2-73",
+      "part": "p4",
+      "ps": "p2-l71",
+      "n": 73,
+      "q": "What offer does the speaker mention?",
+      "opts": [
+        "A free concert ticket",
+        "A free music CD",
+        "A complimentary service",
+        "A complimentary consultation"
+      ],
+      "a": 2,
+      "point": "優惠——聽最後",
+      "why": "最後說 enjoy one free month of unlimited music recommendations（免費一個月無限音樂推薦），是免費的服務，選 C。complimentary＝免費的。"
+    },
+    {
+      "id": "p2074",
+      "no": "2-74",
+      "part": "p4",
+      "ps": "p2-l74",
+      "n": 74,
+      "q": "What is the purpose of the session?",
+      "opts": [
+        "To assign some tasks",
+        "To discuss a new policy",
+        "To recruit new employees",
+        "To recognize colleagues"
+      ],
+      "a": 2,
+      "point": "目的——聽開頭",
+      "why": "開頭說 Thank you for attending today's recruitment session（謝謝參加今天的徵才說明會），而且正在找 10 個人，目的是招募新員工，選 C。"
+    },
+    {
+      "id": "p2075",
+      "no": "2-75",
+      "part": "p4",
+      "ps": "p2-l74",
+      "n": 75,
+      "q": "Who is Mr. Henderson?",
+      "opts": [
+        "A chemical engineer",
+        "A nutrition expert",
+        "A famous chef",
+        "A supermarket clerk"
+      ],
+      "a": 1,
+      "point": "人名題——聽 Henderson 前後",
+      "why": "說話者說 our senior nutritionist, Michael Henderson（資深營養師），nutritionist＝營養專家，選 B。"
+    },
+    {
+      "id": "p2076",
+      "no": "2-76",
+      "part": "p4",
+      "ps": "p2-l74",
+      "n": 76,
+      "q": "What will take place after Mr. Henderson's talk?",
+      "opts": [
+        "A consultation session",
+        "A health assessment",
+        "An employee evaluation",
+        "A lunch banquet"
+      ],
+      "a": 0,
+      "point": "之後的活動——聽 Then",
+      "why": "最後說 Then, we will proceed with a session where you may talk with our recruiters about the hiring process one on one（接著可以一對一跟招募人員談），也就是諮詢時間，選 A。"
+    },
+    {
+      "id": "p2077",
+      "no": "2-77",
+      "part": "p4",
+      "ps": "p2-l77",
+      "n": 77,
+      "q": "What is the broadcast mainly about?",
+      "opts": [
+        "Sports results",
+        "Business news",
+        "Upcoming community events",
+        "Popular local restaurants"
+      ],
+      "a": 2,
+      "point": "主題——聽開頭",
+      "why": "開頭說 we will introduce the upcoming weekend events in the Blue River community（介紹社區週末的活動），選 C。"
+    },
+    {
+      "id": "p2078",
+      "no": "2-78",
+      "part": "p4",
+      "ps": "p2-l77",
+      "n": 78,
+      "q": "What are listeners asked to do before Friday?",
+      "opts": [
+        "Call a business",
+        "Make a donation",
+        "Submit a registration",
+        "Purchase an item"
+      ],
+      "a": 1,
+      "point": "時間點——聽 before Friday",
+      "why": "廣播說 If you are interested in donating any books…please do so by visiting the school's office before Friday（想捐書的人星期五前拿到學校辦公室），選 B。"
+    },
+    {
+      "id": "p2079",
+      "no": "2-79",
+      "part": "p4",
+      "ps": "p2-l77",
+      "n": 79,
+      "q": "What does the speaker imply when he says, “showers are expected to visit us this weekend”?",
+      "opts": [
+        "There may be heavy traffic on the road.",
+        "The season is changing to spring.",
+        "The listeners should stay indoors.",
+        "There may be a change in the schedule."
+      ],
+      "a": 3,
+      "point": "說話者的意圖——前後文",
+      "why": "前面說鐵人三項的細節這週會繼續更新，原因是 showers are expected to visit us this weekend（週末可能下雨），意思是活動可能因天氣改期，選 D。"
+    },
+    {
+      "id": "p2080",
+      "no": "2-80",
+      "part": "p4",
+      "ps": "p2-l80",
+      "n": 80,
+      "q": "What department does the speaker work in?",
+      "opts": [
+        "Engineering",
+        "Finance",
+        "Human Resources",
+        "Global Marketing"
+      ],
+      "a": 2,
+      "point": "部門——聽 hosted by",
+      "why": "開頭說 this month's Brown Bag Seminar hosted by the Human Resources Department（人資部主辦的研討會），她在人資部，選 C。"
+    },
+    {
+      "id": "p2081",
+      "no": "2-81",
+      "part": "p4",
+      "ps": "p2-l80",
+      "n": 81,
+      "q": "What is the topic of the workshop?",
+      "opts": [
+        "Designing effective advertisements",
+        "Developing healthy eating habits",
+        "Writing powerful proposals",
+        "Improving public speaking skills"
+      ],
+      "a": 1,
+      "point": "主題——聽 Today, we will be discussing",
+      "why": "說話者說 Today, we will be discussing how to incorporate healthy eating habits into our daily lives（如何把健康飲食習慣融入生活），選 B。"
+    },
+    {
+      "id": "p2082",
+      "no": "2-82",
+      "part": "p4",
+      "ps": "p2-l80",
+      "n": 82,
+      "q": "What will the listeners do next?",
+      "opts": [
+        "Complete an application",
+        "Attend a meeting",
+        "Learn some tips",
+        "Sample some beverages"
+      ],
+      "a": 2,
+      "point": "接下來——聽 Now, I will",
+      "why": "最後說 Now, I will introduce some tips and easy-to-make recipes（介紹一些訣竅和簡單的食譜），聽眾接下來會學到訣竅，選 C。"
+    },
+    {
+      "id": "p2083",
+      "no": "2-83",
+      "part": "p4",
+      "ps": "p2-l83",
+      "n": 83,
+      "q": "What is the purpose of the speech?",
+      "opts": [
+        "To announce job openings",
+        "To celebrate a company merger",
+        "To gain sponsorships from investors",
+        "To introduce an award winner"
+      ],
+      "a": 3,
+      "point": "目的——聽開頭",
+      "why": "開頭說 Today, it is my pleasure to award Brian Simson（很榮幸頒獎給 Brian Simson），接著介紹他的事業，目的是介紹得獎人，選 D。"
+    },
+    {
+      "id": "p2084",
+      "no": "2-84",
+      "part": "p4",
+      "ps": "p2-l83",
+      "n": 84,
+      "q": "What industry does Brian Simson work in?",
+      "opts": [
+        "Skincare",
+        "Finance",
+        "Nutrition",
+        "Architecture"
+      ],
+      "a": 0,
+      "point": "產業——聽 Skincare",
+      "why": "Brian 是 Brian's Bees Skincare 的創辦人，his skincare line has expanded to include…creams, cleansers, and lotions（護膚產品線擴大到面霜、洗面乳、乳液），選 A。"
+    },
+    {
+      "id": "p2085",
+      "no": "2-85",
+      "part": "p4",
+      "ps": "p2-l83",
+      "n": 85,
+      "q": "According to the speaker, what does Brian Simson plan to do?",
+      "opts": [
+        "Sell his business",
+        "Open overseas branches",
+        "Expand his product line",
+        "Increase product advertising"
+      ],
+      "a": 1,
+      "point": "計畫——聽 plans to",
+      "why": "說話者說 Brian now plans to open branches in South Korea（打算在南韓開分店），也就是海外分店，選 B。"
+    },
+    {
+      "id": "p2086",
+      "no": "2-86",
+      "part": "p4",
+      "ps": "p2-l86",
+      "n": 86,
+      "q": "What does the speaker mean when she says, “Earlier today, you all received a copy of the sales report”?",
+      "opts": [
+        "The contents of the report are not accurate.",
+        "The listeners are not required to be informed about a product.",
+        "The wrong report was sent to the listeners by mistake.",
+        "The listeners understand that the product is not selling well."
+      ],
+      "a": 3,
+      "point": "說話者的意圖——後面那句",
+      "why": "說完大家都拿到銷售報告後，她馬上說 It is crucial for us to improve our advertising（一定要改善廣告），可見報告顯示賣得不好，大家都知道，選 D。"
+    },
+    {
+      "id": "p2087",
+      "no": "2-87",
+      "part": "p4",
+      "ps": "p2-l86",
+      "n": 87,
+      "q": "What did Amanda tell the speaker?",
+      "opts": [
+        "Customers are confused about the product's features.",
+        "Competitors have a more effective marketing campaign.",
+        "The product is too expensive.",
+        "The quality of the product is low."
+      ],
+      "a": 0,
+      "point": "人名題——聽 Amanda 後面",
+      "why": "Amanda 讀了顧客評論，She told me that more than half of the customers are uncertain as to whether our product is a basic watch or a specialized swimming watch（一半以上的顧客搞不清楚是一般錶還是游泳錶），也就是對產品特色感到困惑，選 A。"
+    },
+    {
+      "id": "p2088",
+      "no": "2-88",
+      "part": "p4",
+      "ps": "p2-l86",
+      "n": 88,
+      "q": "What does the speaker ask the listeners to do?",
+      "opts": [
+        "Watch a video",
+        "Read a document",
+        "Attend a conference",
+        "Write a report"
+      ],
+      "a": 1,
+      "point": "要求——聽 Please",
+      "why": "最後說 Please take five minutes to review it（花五分鐘看一下講義），也就是閱讀文件，選 B。"
+    },
+    {
+      "id": "p2089",
+      "no": "2-89",
+      "part": "p4",
+      "ps": "p2-l89",
+      "n": 89,
+      "q": "Why is the speaker canceling tomorrow's meeting?",
+      "opts": [
+        "Some employees are unavailable.",
+        "She has to solve an urgent problem.",
+        "Her travel plans have changed.",
+        "Some market research is incomplete."
+      ],
+      "a": 2,
+      "point": "取消的理由——聽 My flight…",
+      "why": "她說明天的會議去不了，My flight back to San Jose has been delayed due to the snowstorm（班機因暴風雪延誤），也就是行程有變，選 C。"
+    },
+    {
+      "id": "p2090",
+      "no": "2-90",
+      "part": "p4",
+      "ps": "p2-l89",
+      "n": 90,
+      "q": "According to the speaker, what was the listener's report about?",
+      "opts": [
+        "Customer satisfaction with a product",
+        "Ways to increase revenue",
+        "Improving employee productivity",
+        "How to enter international markets"
+      ],
+      "a": 3,
+      "point": "細節——聽 proposal",
+      "why": "她說看了 the proposal you e-mailed me regarding entry strategies into international markets（打入國際市場的策略提案），選 D。"
+    },
+    {
+      "id": "p2091",
+      "no": "2-91",
+      "part": "p4",
+      "ps": "p2-l89",
+      "n": 91,
+      "q": "What does the speaker imply when she says, “Let's discuss this further”?",
+      "opts": [
+        "She doesn't think the proposal will work.",
+        "She wants to proceed with a contract.",
+        "She is surprised by the sales figures.",
+        "She is worried about market competition."
+      ],
+      "a": 0,
+      "point": "說話者的意圖——前一句",
+      "why": "前面說提案聽起來不錯，but what about the immediate entry barriers?（但馬上會碰到的進入障礙怎麼辦），再說要進一步討論，表示她覺得提案還有問題、不一定行得通，選 A。"
+    },
+    {
+      "id": "p2092",
+      "no": "2-92",
+      "part": "p4",
+      "ps": "p2-l92",
+      "n": 92,
+      "q": "What does the speaker mention about herself?",
+      "opts": [
+        "She is a historian.",
+        "She grew up in the area.",
+        "She designed a website.",
+        "She used to be a photographer."
+      ],
+      "a": 1,
+      "point": "自我介紹——聽 I…",
+      "why": "她說 I was born and raised here in Berlin（我在柏林出生長大），選 B。"
+    },
+    {
+      "id": "p2093",
+      "no": "2-93",
+      "part": "p4",
+      "ps": "p2-l92",
+      "n": 93,
+      "q": "According to the speaker, why will the group stop at each site?",
+      "opts": [
+        "To have a chance to take photographs",
+        "To listen to some historical information",
+        "To ask some questions",
+        "To enjoy refreshments"
+      ],
+      "a": 0,
+      "point": "理由——聽 so that",
+      "why": "她說 At each site, we will stop for a few minutes so that you may all take photographs（每站停幾分鐘讓大家拍照），選 A。"
+    },
+    {
+      "id": "p2094",
+      "no": "2-94",
+      "part": "p4",
+      "ps": "p2-l92",
+      "n": 94,
+      "q": "According to the speaker, what can the listeners do on a website?",
+      "opts": [
+        "Complete a questionnaire",
+        "Register for another tour",
+        "Purchase photos",
+        "Write a review"
+      ],
+      "a": 2,
+      "point": "細節——聽 website",
+      "why": "她說 you may purchase a photo package from our website after the tour（導覽後可以在網站買照片），選 C。"
+    },
+    {
+      "id": "p2095",
+      "no": "2-95",
+      "part": "p4",
+      "ps": "p2-l95",
+      "n": 95,
+      "q": "Where does the speaker work?",
+      "opts": [
+        "At a bakery",
+        "At a supermarket",
+        "At a restaurant",
+        "At a coffee shop"
+      ],
+      "a": 2,
+      "point": "工作地點——聽開頭",
+      "why": "他說 This is Luigi from Luigi's Little Italy, the restaurant，又說 my restaurant，選 C。"
+    },
+    {
+      "id": "p2096",
+      "no": "2-96",
+      "part": "p4",
+      "ps": "p2-l95",
+      "n": 96,
+      "q": "Look at the graphic. Which section of the report does the speaker ask about?",
+      "opts": [
+        "Business Name",
+        "Safety Checklist",
+        "Inspector",
+        "Comments"
+      ],
+      "a": 3,
+      "point": "圖表題——聽 right half",
+      "why": "他說左半邊看起來都沒問題，However, on the right half, it is written that we failed the inspection（右半邊寫沒通過）。表格右半邊寫 Inspection failed 的是 Comments 那一格，選 D。"
+    },
+    {
+      "id": "p2097",
+      "no": "2-97",
+      "part": "p4",
+      "ps": "p2-l95",
+      "n": 97,
+      "q": "What does the speaker say he is worried about?",
+      "opts": [
+        "Decorating the interior",
+        "Resuming business in time for an event",
+        "Having enough ingredients to prepare a dish",
+        "Being short of staff members"
+      ],
+      "a": 1,
+      "point": "擔心的事——聽 I am worried because",
+      "why": "他說 I am worried because a client has reserved the entire restaurant for a wedding celebration this weekend. So I'd like to resume business promptly（週末有人包場辦婚宴，想趕快恢復營業），選 B。"
+    },
+    {
+      "id": "p2098",
+      "no": "2-98",
+      "part": "p4",
+      "ps": "p2-l98",
+      "n": 98,
+      "q": "Who most likely are the listeners?",
+      "opts": [
+        "Sales representatives",
+        "Software engineers",
+        "Graphic designers",
+        "Product researchers"
+      ],
+      "a": 0,
+      "point": "聽眾身分——聽開頭",
+      "why": "開頭說 let's end today's meeting by looking at our second-quarter sales results（看第二季的銷售成績），會議談的都是銷售，聽眾最可能是業務人員，選 A。"
+    },
+    {
+      "id": "p2099",
+      "no": "2-99",
+      "part": "p4",
+      "ps": "p2-l98",
+      "n": 99,
+      "q": "Look at the graphic. Which model is the speaker concerned about?",
+      "opts": [
+        "WinterCrisp",
+        "WinterFresh",
+        "WinterCool",
+        "WinterFreeze"
+      ],
+      "a": 1,
+      "point": "圖表題——聽 three-percent",
+      "why": "他說 But, take a look at this figure here. This three-percent increase in sales is simply unacceptable（只成長 3% 不能接受）。圖上成長最少、大約 3% 的是 WinterFresh，選 B。WinterCool 是已經停產、本來就賣不好的那款。"
+    },
+    {
+      "id": "p2100",
+      "no": "2-100",
+      "part": "p4",
+      "ps": "p2-l98",
+      "n": 100,
+      "q": "What has the company decided to do?",
+      "opts": [
+        "Create a new advertisement",
+        "Reduce some prices",
+        "Launch some new products",
+        "Redesign its website"
+      ],
+      "a": 1,
+      "point": "決定——聽 we have decided to",
+      "why": "他說 to boost sales, we have decided to decrease the price of this item（決定降價），選 B。"
     }
   ],
   "passages": {
@@ -20269,7 +21950,261 @@
       "zh": "男：嗨，我是 Natural 製藥的 Jay Kwon。您上週在科學研討會的演講讓我很感興趣。我想談談投資您的草本療法事業。看得出來您對自己的工作非常有熱情，這引起了我的注意。如果您對我的提議有興趣，我想安排一次會面，當面進一步談談。希望未來我們兩家公司能合作，在醫藥領域找到更好的解決方案。您可以打 555-3465 給我，或寄電子郵件到 jayk@npham.com。期待很快收到您的回覆。謝謝，再見。",
       "audio": "p4/p1098",
       "g": "# Science Seminar Feb. 3\n|2:00 P.M.|Nature vs. Nurture, Abel Fernandez\n|3:00 P.M.|Health, Sam Park\n|4:00 P.M.|New-Age Remedies, Lisa Kim\n|5:00 P.M.|Marine Life, Reo Asami\n|6:00 P.M.|Dinner"
+    },
+    "p2-l32": {
+      "k": "對話",
+      "script": "W: Thank you for calling Mediterranean Delights. How may I be of service today?\nM: Hello. I'm the events coordinator at the Gallery of Modern Art located down the street. We would like to use your catering service for our exhibit this weekend.\nW: I'm glad to hear that. Our restaurant is renowned in this area for its exquisite cuisine. Have you checked our website? All of our catering packages are listed there.\nM: Is that so? Then I'll take a look at the packages first and contact you again later this afternoon.",
+      "zh": "女：感謝您致電 Mediterranean Delights。有什麼需要為您服務的嗎？\n男：您好。我是這條街上 Gallery of Modern Art（現代藝術畫廊）的活動負責人。我們希望在這週末的展覽使用你們的外燴服務。\n女：我很高興聽到這個消息。我們餐廳在這一區以出色的菜餚聞名。你看過我們的網站了嗎？那裡面有羅列所有的外燴套餐。\n男：真的嗎？那我先看看有什麼套餐，下午晚點再與妳聯繫。",
+      "audio": "p3/p2032"
+    },
+    "p2-l35": {
+      "k": "三人對話",
+      "script": "M1: I think it's time for me to change my laptop computer. My current one is way too slow. Lucy and Justin, are there any models that you recommend?\nW: Hmm... I suggest the CloudBook 2000 by Sky Technologies. I just bought one last month, and it's perfect. It's much faster than other laptops in a similar price range.\nM2: I agree with Lucy's recommendation. Actually, I received an e-mail the other day mentioning a free wireless mouse and two-year warranty with any CloudBook purchase.\nM1: Oh, wow. That's a great deal. Do you mind forwarding that e-mail to me, Justin?\nM2: Not at all.",
+      "zh": "男1：我想我是時候要更換我的筆電了。我現在這台運轉太慢了。Lucy 和 Justin，你們有什麼推薦的型號嗎？\n女：嗯……我推薦 Sky Technologies 的 CloudBook 2000。我上個月才買了一台，它很棒。在相同價格區間內的筆電中，它比其他台都還要快。\n男2：我同意 Lucy 的推薦。其實，我前幾天收到一封電子郵件，裡面提到購買任一 CloudBook 型號就會送無線滑鼠和兩年保固。\n男1：喔，哇。好划算。Justin，你可以把信件轉寄到我電子信箱嗎？\n男2：沒問題。",
+      "audio": "p3/p2035"
+    },
+    "p2-l38": {
+      "k": "對話",
+      "script": "M: Offering paint-and-dine night at our bistro on Thursday nights was a great suggestion. Our revenues have increased considerably since we introduced it last month.\nW: Indeed. Though I don't particularly like setting up the canvases and painting supplies for the event, our patrons' satisfaction has made it worthwhile.\nM: Yeah... And the media seems to find it noteworthy as well. We were just mentioned in an article in the San Diego Weekly as a must-visit restaurant for San Diego tourists.\nW: Really? Then, we should post that article at the bistro's entrance.\nM: Okay, I'll do that after lunch today.",
+      "zh": "男：在星期四晚上於我們餐酒館提供繪畫與用餐之夜真的是很棒的建議。自從上個月我們推出以來，我們的收入已大幅地增加。\n女：真的。雖然我沒有很喜歡為了活動而擺置畫布和繪畫用具，但只要我們的顧客喜歡就值得了。\n男：是的……而且媒體似乎也注意到這活動了。剛剛在 San Diego Weekly 的一篇文章有提到我們是來往聖地牙哥的遊客必訪的餐廳。\n女：真假？那，我們應該把那篇文章貼在餐酒館入口。\n男：好啊，我今天吃完中餐後就會去做。",
+      "audio": "p3/p2038"
+    },
+    "p2-l41": {
+      "k": "對話",
+      "script": "M: Congratulations, Ms. Zhou. I just got the memo stating that you'll be in charge of managing our first overseas branch in Hong Kong. How do you feel?\nW: Thank you, Gordon. Well... I'm actually quite excited because running the hotel in Hong Kong will also allow me to be closer to my relatives.\nM: How wonderful. This opportunity seems to be perfect for you! Is there going to be a company gathering before you leave?\nW: Yes. Actually, a luncheon will be held to celebrate my relocation next Friday. I'd love to see you there.",
+      "zh": "男：恭喜，Zhou 女士。我剛剛收到一份備忘錄，說妳即將負責管理我們在香港的首家海外分部。感覺怎樣？\n女：謝謝你，Gordon。嗯……我其實有點興奮，因為在香港經營這家飯店可以使我離家人近一點。\n男：太好了。這個機會對妳來說似乎是完美的！在妳離開前會舉辦歡送聚餐嗎？\n女：會啊。事實上，下週五會舉辦一場午餐聚會來慶祝我的調職。期待到時與你相見。",
+      "audio": "p3/p2041"
+    },
+    "p2-l44": {
+      "k": "對話",
+      "script": "W: This is Rosa speaking.\nM: Hi, Rosa. It's Andrew from Marketing. The brochures for our product demonstration this afternoon haven't arrived yet. Do you mind picking them up directly from the printer?\nW: Oh... I just sent Jane to get them. She should be back here in half an hour. Is there anything else left to prepare?\nM: Let me see... We just need some refreshments for our attendees.\nW: All right. Well... I know an excellent bakery around the block. If you place an order right now, it should be ready before the demonstration begins.\nM: Sounds perfect. Thanks, Rosa.",
+      "zh": "女：我是 Rosa。\n男：嗨，Rosa。我是行銷部的 Andrew。這邊還沒收到這個下午要展示產品的手冊。你介意直接去印刷廠拿嗎？\n女：喔……我剛請 Jane 去拿。她應該半小時內會回來。還有什麼其他要準備的嗎？\n男：我看看……我們只需要為與會者準備一些點心。\n女：好吧。嗯……我知道街口有家很棒的麵包店。如果你現在預訂，應該可以在展示會前準備好。\n男：聽起來不錯。感謝，Rosa。",
+      "audio": "p3/p2044"
+    },
+    "p2-l47": {
+      "k": "對話",
+      "script": "M: Hello. I'm Samuel Wagner, the events coordinator at the Seoul Startup Center. I would like to schedule your workshop on company branding at our center this month.\nW: Sure, our brand-building workshop is perfect for beginning entrepreneurs struggling to differentiate themselves in the market. Which dates do you have in mind?\nM: Would February 7 and 10 work? I'd like to hold the workshop once on a weekday and once on a weekend so that more people will have the opportunity to participate.\nW: Of course. I'll go ahead and e-mail you the agreement right now. Please read it thoroughly and send me back a signed copy so that I can finalize the event.",
+      "zh": "男：哈囉。我是 Samuel Wagner，首爾新創中心的活動協調員。我想安排您本月在我們中心舉辦公司品牌工作坊。\n女：好喔，我們的品牌建立工作坊很適合那些試著想做出市場差異化的新創企業。你想安排什麼時候？\n男：二月七號跟十號方便嗎？我想將工作坊分別安排在週間和週末好讓更多人有機會參加。\n女：當然。我會繼續準備並馬上寄同意書到你電子信箱。麻煩詳閱並回傳簽名後的副本，以便讓我定案此活動。",
+      "audio": "p3/p2047"
+    },
+    "p2-l50": {
+      "k": "對話",
+      "script": "M: Hello, Joyce. How is your first day of work so far? Is there anything you need help with?\nW: Well... I've been trying to analyze our clients' data, but I am having trouble viewing all of the required information.\nM: Oh, your account probably has not been granted full access to our database yet. I'll tell our security administrator, Joonsung, to give you access.\nW: I'd appreciate that.\nM: By the way, are you free after work tonight? Some of the engineers are going bowling, and I think it would be a great opportunity for you to meet more of the team members.",
+      "zh": "男：哈囉，Joyce。妳第一天工作至目前為止還好嗎？有什麼需要幫忙的嗎？\n女：嗯……雖然我一直在嘗試分析我們客戶的數據，但在我要查看必要資訊時遇到了點麻煩。\n男：喔，妳的帳號恐怕還沒開通至我們的資料庫。我會通知我們的資安管理者 Joonsung 幫妳開通。\n女：感謝。\n男：順便問一下，妳今晚下班後有空嗎？有些工程師下班後會去打保齡球，我覺得這是妳認識更多團隊成員的絕佳機會。",
+      "audio": "p3/p2050"
+    },
+    "p2-l53": {
+      "k": "對話",
+      "script": "M: Good morning, Ms. Yamada.\nW: Hi, Mr. Jenkins. The Department of Recreation recently asked about the construction of the new baseball stadium. How much progress have we made?\nM: Well... I have wonderful news. The stadium will be completed by February.\nW: Oh! That's a surprise. It will be nice to finish it before baseball season starts.\nM: I agree. The baseball team might be able to play this year's season at our newly built stadium.\nW: Hmm... I'm not sure about that. The league manager may have already signed a contract with another stadium. I'll call him and get back to you with the details.",
+      "zh": "男：早安，Yamada 女士。\n女：嗨，Jenkins 先生。康樂部門最近問了新棒球場的建設進度。我們現在進展到哪？\n男：嗯……我有好消息。球場將在二月完工。\n女：喔！真令人吃驚。如果可以在棒球賽季開賽前完工那就太好了。\n男：我也覺得。棒球隊也許可以在我們新建的球場打完這個賽季。\n女：嗯……這我就不確定了。聯盟經理可能已經和其他球場簽約了。我會聯絡他，再跟你回報詳情。",
+      "audio": "p3/p2053"
+    },
+    "p2-l56": {
+      "k": "對話",
+      "script": "M: Hello, Ms. Graham. Welcome to Trident Advertising.\nW: Oh, wow! Your advertising company is huge! I thought you were the only one running it.\nM: Our company is actually comprised of 30 marketers, and each is an expert in a specific industry. Today, I'll provide you with a consultation and an overview of our services so that you can select the marketing package that is ideal for your business.\nW: I appreciate that. By the way, does your company have experience working with mobile education companies? Although users are all highly satisfied with my newly released application, Logix, I am having difficulty marketing it.\nM: Well, we at Trident can definitely solve that problem. We have a marketing expert in the tech industry, and he has over 50 clients in mobile education.",
+      "zh": "男：哈囉，Graham 女士。歡迎蒞臨 Trident 廣告。\n女：喔，你的廣告公司好大！我以為只有你自己一個人在經營。\n男：其實我們公司是由 30 位行銷人員所組成，而且每位都是在某個產業的專家。今天我將為您提供諮詢並介紹我們的服務，好讓您可以選擇最適合您業務的行銷組合。\n女：感謝。順便問一下，你的公司有跟行動學習公司合作過的經驗嗎？儘管我的使用者對於我們最新釋出的應用程式 Logix 感到高度滿意，但我仍難以推廣。\n男：嗯……我們 Trident 公司肯定可以解決您的問題。我們有位科技產業的行銷專家，他在行動教育界已經有超過 50 位客戶。",
+      "audio": "p3/p2056"
+    },
+    "p2-l59": {
+      "k": "對話",
+      "script": "M: Hello, Ms. Wilson. I want to discuss the sudden increase in customer complaints here in the Quality Assurance Department.\nW: Oh... I heard many customers are experiencing problems with the latest model of our laptop computer.\nM: Yes, and the majority are experiencing the same problem. The laptop's touchpad is not working.\nW: Hmm... Well, I believe those machines must have been shipped out without the required driver installed on them. How about if we post a link to download the appropriate driver on our website?\nM: That's a good idea. Is there any additional information that you need?\nW: If you could e-mail me the serial numbers of the defective machines, that would be great.",
+      "zh": "男：哈囉，Wilson 女士。我代表品管部門與你討論一下最近突然增加的客訴。\n女：喔……我聽說許多客戶在使用我們最新型號的筆記型電腦時遇到一些問題。\n男：是的，大多數人都遇到同樣的問題。就是筆記型電腦上的觸控版失靈。\n女：嗯……我想那些出貨的機台漏了必要的驅動程式。要不要在我們的網站上放可以下載合適驅動程式的連結？\n男：這是個好提議。妳還需要什麼額外的資訊嗎？\n女：如果你可以將問題機台的序號寄到我的電子郵件，那就再好不過了。",
+      "audio": "p3/p2059"
+    },
+    "p2-l62": {
+      "k": "對話和時間表",
+      "script": "W: I'm happy the conference ends early this afternoon. This morning, the hotel receptionist mentioned that there are walking tours of Seoul's royal palaces. It would be nice to experience history in such a modern city.\nM: I agree. Let's see if there are any tours available today.\nW: Okay. Just remember that we should return to the hotel in time for dinner with our colleagues.\nM: Right. Take a look at the tour schedule here. Hmm... This time should be perfect for us. The tour is conducted in English.\nW: Perfect. Let's book it right now.",
+      "zh": "女：我很開心會議在今天下午稍早結束。今天早上，飯店接待員提到今天有個到首爾皇宮散步的導覽。能在一個現代化的城市裡體驗到歷史感覺很棒。\n男：我同意。讓我們看看今天是否還有導覽。\n女：好喔。只是要記得我們應該及時回到飯店和同事共進晚餐。\n男：對。妳看一下這個導覽時間表。嗯……這時間很適合我們。這是場英語導覽。\n女：太棒了。現在馬上預訂吧。",
+      "audio": "p3/p2062",
+      "g": "|Tour (1 hour long)|Language of Tour\n|11:00 A.M.|English\n|1:00 P.M.|Chinese\n|2:00 P.M.|Korean\n|3:00 P.M.|English"
+    },
+    "p2-l65": {
+      "k": "對話和運費表",
+      "script": "W: Barefoot Shoe Company. Nadia speaking.\nM: Hello. I'm interested in purchasing some hiking boots from your online store. But I need them to arrive in time for my backpacking trip this weekend. Is that possible?\nW: Hmm... Well, we do offer a 48-hour priority shipping service. If you place your order today, you will receive it by Friday.\nM: Wonderful! Then, I'd like the Extreme Terrain XI boots in size 10, please.\nW: Okay. With the extra charge for priority shipping, your total comes to $73.00.\nM: Thank you. I'll give you my credit card number now to complete the transaction.",
+      "zh": "女：這是 Barefoot 鞋業，我是 Nadia。\n男：哈囉。我有興趣從你們線上商店購買一些登山靴。但是我需要它們在這週末的背包旅行前送達。這有可能嗎？\n女：嗯……我們有提供 48 小時優先到貨服務。如果你今天下單，週五就可以收到它。\n男：太棒了！那我想要 10 號尺寸的 Extreme Terrain XI 靴。\n女：好的。加上你額外加購的優先服務，總共收您 73 元。\n男：謝謝。我現在給你我信用卡的卡號以完成交易。",
+      "audio": "p3/p2065",
+      "g": "# Shipping Rates (free standard shipping for orders over $50.00)\n|Standard (10-14 business days)|$5.00\n|Expedited (3-4 business days)|$10.00\n|Priority (48 hours)|$15.00"
+    },
+    "p2-l68": {
+      "k": "對話和告示",
+      "script": "W: Good morning, Joshua. I want to thank you for working late yesterday to finalize the sales report. I just met with the CEO, and he was pleased to hear about our steady increase in sales.\nM: Don't mention it. I know the meeting got pulled forward at the last minute.\nW: Yeah... I appreciate your understanding. By the way, is the bicycle parked in the lobby yours?\nM: Yeah. It started to rain when I arrived this morning, so I didn't want my bike to get wet.\nW: I see. Do you mind parking it in the parking garage instead? Our regulations prohibit placing personal items in the lobby.\nM: Right... It must have slipped my mind. I'll move it right now.",
+      "zh": "女：早安，Joshua。我要感謝您昨晚加班以完成銷售報告。我剛見過我們總裁，他很高興聽到我們銷售量穩定地提升。\n男：不客氣。我知道會議在最後一刻突然提前。\n女：嗯……感謝你的諒解。順便問一下，停在大廳的腳踏車是你的嗎？\n男：對啊。我早上到的時候有下雨，但我又不希望我的腳踏車淋濕。\n女：了解。你介意把你的腳踏車移到立體停車場嗎？我們規定禁止把私人物品放在大廳。\n男：對……我完全忘記了。我馬上把它移走。",
+      "audio": "p3/p2068",
+      "g": "# Lobby Rules\n|1. Public access from 9 A.M. - 6 P.M.\n|2. Public computer use is limited to 20 minutes.\n|3. No storage of personal items.\n|4. No drinking or eating."
+    },
+    "p2-l71": {
+      "k": "廣告",
+      "script": "M: Have you ever wanted to have a more diverse music playlist? MusicMe makes this possible by integrating advanced technology to recommend music personalized for each listener. Thus, you will be introduced to new artists whose works you might have never had a chance to enjoy. All you have to do to get started is download the mobile application from our website and answer a short questionnaire. MusicMe will then begin recommending songs. Our application has music from so many artists, ranging from local musicians to world-renowned stars, that it has been given an award by the World Music Society. So, what are you waiting for? Get started with MusicMe today and enjoy one free month of unlimited music recommendations.",
+      "zh": "男：你是否曾想過想要更多樣化的音樂播放清單？MusicMe 整合先進技術，可以針對收聽者喜好推薦專屬音樂。因此，你會收到你可能未曾有機會收聽到的音樂人推薦。你只要到我們網站下載應用程式並填寫簡短的問卷就可以開始。MusicMe 便會開始推薦音樂。我們的應用程式曾獲得 World Music Society 得獎肯定，並收錄許多音樂家的音樂，包含在地音樂家到全球知名的音樂家。那麼，你還在等什麼呢？立即使用 MusicMe 並享有一個月免費的音樂推薦。",
+      "audio": "p4/p2071"
+    },
+    "p2-l74": {
+      "k": "介紹",
+      "script": "W: Good morning, everyone. Thank you for attending today's recruitment session. I am thrilled that you have all shown interest in joining Whole Nutrition, Inc. Currently, we are seeking 10 individuals to join our team, and we hope to receive applications from all of you. Now, I'll hand the microphone over to our senior nutritionist, Michael Henderson. Michael has been working with us for over six years and will talk about the work culture here at Whole Nutrition, Inc. Then, we will proceed with a session where you may talk with our recruiters about the hiring process one on one.",
+      "zh": "女：大家早安。感謝各位參加今天的徵才活動。我很高興看到大家都對加入 Whole Nutrition 公司有興趣。目前，我們正在尋找 10 個人來加入我們團隊。我們希望能收到在場各位的申請。現在讓我將麥克風交給 我們資深營養師 Michael Henderson。Michael 在我們這已工作六年以上，他會分享在 Whole Nutrition 公司的工作文化。接著，我們會召開一個會議，好讓各位可以一對一與我們的招募人員討論招聘流程。",
+      "audio": "p4/p2074"
+    },
+    "p2-l77": {
+      "k": "廣播",
+      "script": "M: Now, we will introduce the upcoming weekend events in the Blue River community. The first event is the used book sale that will be held on Saturday by students at Blue River Middle School. To prepare for the event, they are happily accepting donations of used books from the community. If you are interested in donating any books to the books sale, please do so by visiting the school's office before Friday. The second event, which takes place on Sunday, is the amateur triathlon. Details about the triathlon will continue to be updated throughout this week since showers are expected to visit us this weekend. Now, stay tuned for the weather forecast after a short break.",
+      "zh": "男：現在我們將介紹 Blue River 社區即將舉辦的週末活動。第一個活動是二手書出售，該活動將於週六由 Blue River 中學的學生所舉辦。為了準備這次活動，他們很樂意接受社區捐贈的二手書。如果你對將二手書捐給販售會感到興趣，麻煩在星期五之前，前往學校辦公室捐贈。第二個活動是星期天的業餘鐵人三項競賽。因為這週末預期會有一場暴雨，有關鐵人三項競賽的詳細資訊將會在本週持續更新。現在，短暫休息過後，讓我們關注天氣預報。",
+      "audio": "p4/p2077"
+    },
+    "p2-l80": {
+      "k": "工作坊摘要",
+      "script": "W: Hello, everyone, and thank you for attending this month's Brown Bag Seminar hosted by the Human Resources Department. Today, we will be discussing how to incorporate healthy eating habits into our daily lives. With so much work to take care of every day, many of you may find that you lack the time for a proper meal. However, research has proven that eating a proper meal without work interruptions can both improve health and increase your focus. Now, I will introduce some tips and easy-to-make recipes to add to your diet.",
+      "zh": "女：嗨，各位好，感謝各位參加由人力資源部舉辦的本月 Brown Bag 研討會。今天，我們將討論如何將健康的飲食習慣納入我們的日常作息。由於我們每天要做的事情非常多，許多人可能發現自己沒有時間好好吃一頓飯。但是，研究證明，有一個不被打擾的吃飯時間，不僅可以提升健康還可提高各位的專注力。現在，我將介紹一些訣竅和簡易的食譜以加入到你們的飲食中。",
+      "audio": "p4/p2080"
+    },
+    "p2-l83": {
+      "k": "演講",
+      "script": "M: Good afternoon, everyone, and welcome to today's entrepreneur of the year banquet. Today, it is my pleasure to award Brian Simson, the founder of Brian's Bees Skincare and the owner of Brian's Bees Farm. Just seven years ago, Brian began his business by selling lip balm made from the honey and beeswax of his bees locally. Now, his brand is recognized nationwide, and his skincare line has expanded to include a variety of products such as creams, cleansers, and lotions. With over 50 branches nationwide, Brian now plans to open branches in South Korea by the beginning of next year. Everyone, please give Brian Simson a large round of applause as we welcome him to the stage.",
+      "zh": "男：各位午安，歡迎參加今天的年度企業家宴會。今天，我很榮幸頒獎給 Brian's Bees Skincare 和 Brain's Bees Farm 的創辦人 Brian Simson。就在七年前，Brian 以在當地銷售由他蜜蜂的蜂蜜和蜂蠟製成的護唇膏開始他的事業。今天，他已是國內知名品牌，而且他的護膚產品線已經擴展至其他各類產品，例如面霜、洗面乳和乳液。Brain 在國內有 50 多家分店，現在他計畫在明年初在南韓啟用新的分店。各位，讓我們以最熱烈的掌聲歡迎 Brian Simson 上台。",
+      "audio": "p4/p2083"
+    },
+    "p2-l86": {
+      "k": "會議摘要",
+      "script": "W: Before we end today's meeting, I'd like to discuss the Swimometer, our fitness watch specialized for swimming. Earlier today, you all received a copy of the sales report. It is crucial for us to improve our advertising. Upon seeing the report, Amanda took the initiative to read through the customer reviews. She told me that more than half of the customers are uncertain as to whether our product is a basic watch or a specialized swimming watch. I've summarized the changes we need to make in our advertisements on this handout in front of you. Please take five minutes to review it and share any additional comments.",
+      "zh": "女：在今天的會議結束前，我想討論一下我們針對游泳而設計的運動錶，Swimometer。在今天稍早，你們手上都有拿到銷售報告的副本。改善我們的廣告至關重要。在看到報告後，Amanda 主動讀過所有客戶評論。她告訴我，超過一半的顧客都反應不確定我們的手錶是一般錶還是特製游泳錶。我已經總結了廣告需要改進的地方並放在你們手上的講義內。請花五分鐘審閱，並分享你們的看法。",
+      "audio": "p4/p2086"
+    },
+    "p2-l89": {
+      "k": "電話留言",
+      "script": "W: Hello, Daniel. It's Michelle. I'm calling to let you know that I won't be able to make it to our meeting tomorrow morning. My flight back to San Jose has been delayed due to the snowstorm here in Toronto. So I won't be back until tomorrow night. However, I did take a look at the proposal you e-mailed me regarding entry strategies into international markets. It sounds promising, but what about the immediate entry barriers? Let's discuss this further.",
+      "zh": "女：哈囉，Daniel。我是 Michelle。我打給你是要通知，我明天早上無法參加我們的會議。由於多倫多這邊的暴風雪導致我回聖荷西的航班延誤了。所以我要到明晚才會到。但是，我確實有看到你透過電子郵件寄給我打入國際市場的提案。聽起來雖然有希望，但是 這個方案馬上會遇到什麼障礙？讓我們更近一步討論。",
+      "audio": "p4/p2089"
+    },
+    "p2-l92": {
+      "k": "導覽",
+      "script": "W: Good morning, everyone, and welcome to Berlin. My name is Amanda. I was born and raised here in Berlin and am pleased to be your guide on today's walking tour throughout this historical city. Today's tour will last approximately four hours, including a thirty-minute lunch break. We will be visiting several sites, from historical monuments to modern attractions. At each site, we will stop for a few minutes so that you may all take photographs. We also have a professional photographer with us today, so you may purchase a photo package from our website after the tour. Now, let us begin with the first site, the Berlin Wall.",
+      "zh": "女：大家早安，歡迎來到柏林。我是 Amanda。我在柏林出生和長大，很高興能成為你們今天在這座歷史名城中徒步導覽的嚮導。今天的導覽大約會花四小時，其中包括三十分鐘的午餐時間。我們將參觀幾個景點，從歷史古蹟到現代景點。在每個景點，我們會停留幾分鐘，讓大家可以拍照。我們今天也有一位專業的攝影師陪同，因此你可以在導覽後從我們網站購買照片組。現在，讓我們從第一站柏林圍牆開始。",
+      "audio": "p4/p2092"
+    },
+    "p2-l95": {
+      "k": "電話留言和檢查報告",
+      "script": "M: Hello. This is Luigi from Luigi's Little Italy, the restaurant. I'm calling regarding the inspection that took place at my restaurant this morning. I am now looking over the report that you left us, but I require some additional details. When I look at the left half of the report, it seems as if everything is fine. However, on the right half, it is written that we failed the inspection. Would you please let me know the exact reason for this? I am worried because a client has reserved the entire restaurant for a wedding celebration this weekend. So I'd like to resume business promptly. Thank you.",
+      "zh": "男：哈囉。我是 Luigi's Little Italy 餐廳的 Luigi。我打給你是要談論今天早上在 我餐廳進行的檢查。我現在正在閱讀你留下的報告，但是我想要一些額外的資訊。當我看報告的左半部分時，似乎一切都很正常。然而，在右半部分則記載我們沒有通過檢查。可以麻煩您告訴我確切的原因嗎？我感到很擔心，因為這週末已經有客戶預約整個餐廳要舉行結婚典禮。因此我想盡快恢復營業。感謝。",
+      "audio": "p4/p2095",
+      "img": "t2-p4-95-report.png",
+      "alt": "安全檢查報告：左半 Business Name: Luigi's Little Italy、Safety Checklist（Storage Areas、Food Preparation Area、Dining and Restroom Areas 都打勾）；右半 Comments: Inspection failed、Inspector: Peter Nelson"
+    },
+    "p2-l98": {
+      "k": "會議摘要和圖表",
+      "script": "M: Now, let's end today's meeting by looking at our second-quarter sales results. As you already know, we recently discontinued the WinterCool model of our refrigerators since it is no longer as energy-efficient as our newer models. So, it's no surprise that sales are low for this model. But, take a look at this figure here. This three-percent increase in sales is simply unacceptable. Therefore, to boost sales, we have decided to decrease the price of this item. The new price will be effective tomorrow in both our online and offline stores.",
+      "zh": "男：現在，會議結束前讓我們看看我們第二季的銷售吧。如各位所知，我們最近停用型號 WinterCool，因為它不再像我們較新的型號一樣節能。因此，該型號的銷售量很低也就不足為奇了。但是，注意看一下圖上這個數字。銷售量增長百分之三是完全不能接受的。因此，為了提高銷售量，我們決定降低這項產品的價格。新價格將於明天在我們的線上和實體店面生效。",
+      "audio": "p4/p2098",
+      "img": "t2-p4-98-chart.png",
+      "alt": "長條圖 Second-Quarter Growth：WinterCrisp 約 27、WinterFresh 約 3、WinterCool 約 13、WinterFreeze 約 21"
     }
   },
-  "dur": {"p1001": 20.8, "p1002": 19.6, "p1003": 21.0, "p1004": 21.5, "p1005": 20.5, "p1006": 21.3, "p1007": 16.5, "p1008": 15.6, "p1009": 14.2, "p1010": 16.7, "p1011": 17.2, "p1012": 14.7, "p1013": 14.2, "p1014": 16.0, "p1015": 16.0, "p1016": 16.1, "p1017": 18.2, "p1018": 15.9, "p1019": 16.0, "p1020": 15.5, "p1021": 16.5, "p1022": 16.6, "p1023": 14.8, "p1024": 15.2, "p1025": 14.4, "p1026": 15.4, "p1027": 15.6, "p1028": 14.9, "p1029": 16.9, "p1030": 14.1, "p1031": 15.6, "p3/p1032": 48.6, "p3/p1035": 33.3, "p3/p1038": 42.8, "p3/p1041": 35.0, "p3/p1044": 41.4, "p3/p1047": 46.6, "p3/p1050": 38.8, "p3/p1053": 53.0, "p3/p1056": 46.5, "p3/p1059": 45.3, "p3/p1062": 42.0, "p3/p1065": 40.5, "p3/p1068": 46.2, "p4/p1071": 30.5, "p4/p1074": 34.6, "p4/p1077": 41.2, "p4/p1080": 30.9, "p4/p1083": 32.8, "p4/p1086": 39.5, "p4/p1089": 39.3, "p4/p1092": 29.2, "p4/p1095": 42.6, "p4/p1098": 44.9}
+  "dur": {
+    "p1001": 20.8,
+    "p1002": 19.6,
+    "p1003": 21.0,
+    "p1004": 21.5,
+    "p1005": 20.5,
+    "p1006": 21.3,
+    "p1007": 16.5,
+    "p1008": 15.6,
+    "p1009": 14.2,
+    "p1010": 16.7,
+    "p1011": 17.2,
+    "p1012": 14.7,
+    "p1013": 14.2,
+    "p1014": 16.0,
+    "p1015": 16.0,
+    "p1016": 16.1,
+    "p1017": 18.2,
+    "p1018": 15.9,
+    "p1019": 16.0,
+    "p1020": 15.5,
+    "p1021": 16.5,
+    "p1022": 16.6,
+    "p1023": 14.8,
+    "p1024": 15.2,
+    "p1025": 14.4,
+    "p1026": 15.4,
+    "p1027": 15.6,
+    "p1028": 14.9,
+    "p1029": 16.9,
+    "p1030": 14.1,
+    "p1031": 15.6,
+    "p3/p1032": 48.6,
+    "p3/p1035": 33.3,
+    "p3/p1038": 42.8,
+    "p3/p1041": 35.0,
+    "p3/p1044": 41.4,
+    "p3/p1047": 46.6,
+    "p3/p1050": 38.8,
+    "p3/p1053": 53.0,
+    "p3/p1056": 46.5,
+    "p3/p1059": 45.3,
+    "p3/p1062": 42.0,
+    "p3/p1065": 40.5,
+    "p3/p1068": 46.2,
+    "p4/p1071": 30.5,
+    "p4/p1074": 34.6,
+    "p4/p1077": 41.2,
+    "p4/p1080": 30.9,
+    "p4/p1083": 32.8,
+    "p4/p1086": 39.5,
+    "p4/p1089": 39.3,
+    "p4/p1092": 29.2,
+    "p4/p1095": 42.6,
+    "p4/p1098": 44.9,
+    "p2001": 22.0,
+    "p2002": 18.3,
+    "p2003": 22.0,
+    "p2004": 22.3,
+    "p2005": 21.6,
+    "p2006": 21.0,
+    "p2007": 15.0,
+    "p2008": 14.4,
+    "p2009": 15.1,
+    "p2010": 14.9,
+    "p2011": 16.1,
+    "p2012": 15.1,
+    "p2013": 15.5,
+    "p2014": 17.0,
+    "p2015": 14.6,
+    "p2016": 16.5,
+    "p2017": 14.4,
+    "p2018": 16.5,
+    "p2019": 16.0,
+    "p2020": 15.2,
+    "p2021": 16.5,
+    "p2022": 14.4,
+    "p2023": 16.4,
+    "p2024": 15.9,
+    "p2025": 16.0,
+    "p2026": 15.5,
+    "p2027": 17.3,
+    "p2028": 14.1,
+    "p2029": 18.2,
+    "p2030": 15.5,
+    "p2031": 15.4,
+    "p3/p2032": 35.8,
+    "p3/p2035": 42.0,
+    "p3/p2038": 41.7,
+    "p3/p2041": 35.5,
+    "p3/p2044": 38.9,
+    "p3/p2047": 42.3,
+    "p3/p2050": 34.3,
+    "p3/p2053": 41.7,
+    "p3/p2056": 50.5,
+    "p3/p2059": 48.5,
+    "p3/p2062": 38.5,
+    "p3/p2065": 42.4,
+    "p3/p2068": 44.2,
+    "p4/p2071": 47.3,
+    "p4/p2074": 39.4,
+    "p4/p2077": 42.1,
+    "p4/p2080": 37.9,
+    "p4/p2083": 47.0,
+    "p4/p2086": 44.5,
+    "p4/p2089": 33.1,
+    "p4/p2092": 45.2,
+    "p4/p2095": 41.9,
+    "p4/p2098": 37.2
+  }
 }
