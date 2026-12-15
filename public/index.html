@@ -4505,6 +4505,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     function upd(){ box.classList.toggle("more", box.scrollTop + box.clientHeight < box.scrollHeight - 4); }
     box.addEventListener("scroll", function(){
       upd();
+      if(box._auto > Date.now()) return;               // 播放時自動捲（tkFollow）：不當成使用者在捲
       box.classList.add("scrolling");
       clearTimeout(t); t = setTimeout(function(){ box.classList.remove("scrolling"); }, 800);
     }, {passive:true});
@@ -4650,6 +4651,18 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var ws = sb.querySelectorAll(".tkx");
     for(var i = 0; i < ws.length; i++) ws[i].classList.toggle("said", i < n);
     sb._n = n;
+    tkFollow(sb, n ? ws[n - 1] : null);
+  }
+  /* 原文比框高、要捲才看得到時：唸到框的下面四分之一（或拖回上面看不到的地方），就把正在唸的那行捲到框的上方三分之一（使用者 2026-12-15 指定）。
+     自己正在捲（scrolling，停手 0.8 秒內）就不動，免得跟手指搶 */
+  function tkFollow(sb, w){
+    var box = sb.closest(".rd");
+    if(!w || !box || box.scrollHeight <= box.clientHeight + 4 || box.classList.contains("scrolling") || box._auto > Date.now()) return;
+    var br = box.getBoundingClientRect(), wr = w.getBoundingClientRect();
+    if(wr.top >= br.top && wr.bottom <= br.top + box.clientHeight * 0.75) return;
+    var top = Math.max(0, box.scrollTop + (wr.top - br.top) - box.clientHeight / 3);
+    box._auto = Date.now() + 700;                     // 自動捲的這段時間不算使用者在捲
+    try{ box.scrollTo({top:top, behavior:"smooth"}); }catch(e){ box.scrollTop = top; }
   }
   function p1Loop(){ p1Bar(); cancelAnimationFrame(p1Raf); if(p1Playing() && !p1Syn) p1Raf = requestAnimationFrame(p1Loop); }
   function p1Icon(){
