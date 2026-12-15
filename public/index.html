@@ -721,7 +721,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .tks p{margin:0 0 .5em;display:flex;gap:.5em}
 .cq.p7 .tkx{font-style:normal;text-decoration:underline 2px transparent;text-underline-offset:.28em;transition:text-decoration-color .15s}
 .cq.p7 .tkx.said{text-decoration-color:#E8C33A}   /* 播放時唸過的字畫黃色底線，字的顏色不變（使用者 2026-12-15 指定；原本是把字改成金色） */
-.cq.p7 .tkw{flex:none;width:1.7em;color:var(--ink-soft);font-size:.82em;line-height:2.07}
+.cq.p7 .tkw{flex:none;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:0 .3em;margin-top:.33em;display:flex;align-items:center;justify-content:center;
+  border:1.5px solid currentColor;border-radius:1em;font-size:.82em;font-weight:700;line-height:1;color:var(--ai)}   /* 說話者 M／W 加圓框、男女不同顏色（使用者 2026-12-15 指定）：M 藍、W 粉紅 */
+.cq.p7 .tkw.w{color:#C2477A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cq.p7 .tkw.w{color:#F08DB4}}
 .card.is-talk .exz{white-space:pre-line;text-align:left}
 .card.is-p6 .card-ex,.card.is-p7 .card-ex{margin-left:0;margin-right:0}   /* 長文的卡片很高，< > 會落在中文翻譯那一段：翻譯不往外伸，留在兩個箭頭中間（使用者 2026-12-14 要求檢查手機重疊） */
 .card.is-talk .cq.p7 .rq{border-top:0;padding-top:0}   /* 聽力題的播放列跟題目中間不要分隔線（使用者 2026-12-14 指定） */
@@ -4801,7 +4804,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       sb.dataset.id = p1Key(c); sb._wt = ps.wt;
       ps.script.split("\n").forEach(function(l){
         var m = /^([MW]\d?):\s*(.*)$/.exec(l), p = document.createElement("p"), tx = document.createElement("span");
-        if(m){ var who = document.createElement("b"); who.className = "tkw"; who.textContent = m[1]; p.appendChild(who); }
+        if(m){ var who = document.createElement("b"); who.className = m[1].charAt(0) === "W" ? "tkw w" : "tkw"; who.textContent = m[1]; p.appendChild(who); }
         (m ? m[2] : l).trim().split(/\s+/).forEach(function(w, i, all){   // 一個字一個 <i>（後面的空白也包進去，底線才會連成一條）：播放時把唸過的字畫底線（tkSaid）
           var e = document.createElement("i"); e.className = "tkx"; e.textContent = i < all.length - 1 ? w + " " : w; tx.appendChild(e);
         });
