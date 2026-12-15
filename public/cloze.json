@@ -33969,61 +33969,71 @@
       "k": "對話",
       "script": "W: Clifford, have you realized the significant amount of help needed by our department lately?\nM: Right. The employees seem to be having many problems with the computers. However, because we're the only two IT workers here, it is tough to manage all the technical issues that occur at this company.\nW: Yeah, especially considering the number of computers we have here. We should ask if we can hire some new employees to divide the work so that we can solve problems more efficiently.\nM: That would be really helpful. I'll talk with the president about this suggestion.\nW: Do you want me to go with you?\nM: No, that's okay. While I do that, you can aid the employees who need help with their computers.",
       "zh": "女：Clifford，你不覺得我們部門最近需要很大的協助嗎？\n男：對，員工們似乎都在使用電腦上有很大的問題。然而，這裡只有我們兩位是 IT 工程師，所以實在很難處理公司發生的所有技術問題。\n女：也是，特別是考量到我們的電腦數量。我們應該詢問是否可以雇用一些新員工來分擔工作，這樣我們才能更有效率地解決問題。\n男：那會大有幫助。我會和總裁談談看這個建議。\n女：你希望我和你一起去談嗎？\n男：不，沒關係。我去和總裁談時，妳可以協助那些電腦需要幫助的員工們。",
-      "audio": "p3/p9032"
+      "audio": "p3/p9032",
+      "wt": [5.04, 5.84, 6.04, 6.24, 6.76, 6.92, 7.56, 7.88, 8.0, 8.28, 8.64, 8.8, 9.04, 9.64, 10.56, 11.16, 11.52, 12.16, 12.4, 12.52, 12.72, 13.0, 13.36, 13.96, 14.12, 14.24, 15.4, 15.92, 16.32, 16.6, 16.76, 17.04, 17.38, 17.72, 18.28, 18.72, 18.96, 19.16, 19.48, 19.64, 20.04, 20.2, 20.32, 20.88, 21.28, 21.44, 21.84, 22.0, 22.2, 22.92, 23.64, 24.44, 24.96, 25.12, 25.44, 25.6, 26.24, 26.44, 26.72, 27.44, 27.76, 27.96, 28.24, 28.4, 28.52, 28.72, 29.04, 29.28, 29.44, 30.04, 30.2, 30.6, 30.8, 31.12, 31.36, 31.52, 31.68, 31.84, 32.2, 32.76, 32.96, 34.08, 34.4, 34.6, 34.8, 35.28, 36.04, 36.4, 36.68, 36.84, 36.96, 37.56, 37.84, 38.04, 38.96, 39.2, 39.4, 39.6, 39.76, 39.92, 40.16, 40.4, 41.0, 41.44, 41.9, 42.36, 42.76, 43.0, 43.28, 43.56, 43.8, 44.0, 44.24, 44.64, 45.04, 45.2, 45.44, 45.72, 45.84, 46.04]
     },
     "p9-l35": {
       "k": "對話",
       "script": "W: Good morning. I purchased a computer from your store last month. Unfortunately, I'm not satisfied with my new computer.\nM: What seems to be the problem?\nW: I'm having problems with my Internet connection as well as repeated crashes when I try to run my word processing software.\nM: Did you read the instructions that came with the computer?\nW: Well, yes. But the troubleshooting section was no help. I'd like to bring it in for a maintenance check.\nM: All right, ma'am. We're sorry that you have a problem with this computer. We'll do our best to get your computer working as soon as possible.",
       "zh": "女：早安，我上個月從貴店買了一台電腦。不幸地，我並不滿意我的新電腦。\n男：請問有什麼問題嗎？\n女：不只網路連線有問題，我開文字處理軟體時也一直故障。\n男：妳已經讀過電腦附的說明書了嗎？\n女：當然，但是無助於故障排除。我想帶電腦過來檢查。\n男：我了解了，女士。很抱歉您的電腦出了問題。我們會盡快讓您的電腦可以順利運作。",
-      "audio": "p3/p9035"
+      "audio": "p3/p9035",
+      "wt": [4.84, 5.6, 6.24, 6.52, 7.12, 7.24, 7.76, 7.96, 8.16, 8.56, 8.88, 9.44, 10.48, 10.8, 11.0, 11.6, 11.76, 11.96, 12.24, 13.08, 13.44, 13.8, 13.96, 14.16, 14.36, 15.2, 15.76, 16.08, 16.68, 16.8, 17.16, 17.52, 18.16, 18.4, 18.64, 18.8, 19.36, 19.88, 20.04, 20.24, 20.44, 20.56, 20.8, 21.0, 21.28, 22.04, 22.8, 23.08, 23.36, 23.68, 23.84, 24.68, 24.88, 25.08, 25.24, 25.36, 26.28, 26.88, 27.76, 28.08, 28.58, 29.08, 29.48, 29.68, 30.0, 30.56, 31.04, 31.2, 31.36, 31.56, 31.72, 31.84, 31.96, 32.12, 32.72, 33.44, 33.92, 34.24, 34.76, 35.08, 35.48, 35.64, 35.8, 35.96, 36.08, 36.48, 36.64, 36.88, 37.6, 37.92, 38.16, 38.32, 38.64, 38.72, 38.92, 39.24, 39.56, 39.84, 40.0, 40.24, 40.4]
     },
     "p9-l38": {
       "k": "對話",
       "script": "W: Josh, I'm really hungry now. Do you know a good restaurant I can go to?\nM: Yes, I work at a really great noodle restaurant near my house. It's really nice and pretty small. But there are usually not a lot people there.\nW: Hmm, noodles. You know, I'm actually on a diet right now and am worried that I might exceed my daily calorie intake. Is there any type of dish that is low in carbohydrates at your place?\nM: We also have lots of salads. There are fresh salads like coleslaw. And they are very cheap.\nW: Great, that's perfect! Then, I'll head over there right now.\nM: Okay, sounds good. I'll go with you so you can get a discount.",
       "zh": "女：Josh，我現在真的很餓。你知道有什麼不錯的餐廳可以用餐嗎？\n男：我知道，我在離我家很近的一家不錯的麵店工作，那家店很小但很好吃。不過店裡通常不會太多人。\n女：嗯，麵喔，你知道的，我其實現在在節食，我很擔心吃麵會超過每天的卡路里攝取量。你那邊有任何低醣餐點嗎？\n男：我們也有很多像高麗菜沙拉那樣新鮮的沙拉，而且都很便宜。\n女：太好了，非常好！那我現在就過去那裡。\n男：好，太好了。我會跟妳一起去，這樣妳就能拿到折扣。",
-      "audio": "p3/p9038"
+      "audio": "p3/p9038",
+      "wt": [4.88, 5.56, 5.92, 6.32, 6.84, 7.24, 7.48, 7.68, 7.92, 8.08, 8.28, 8.88, 9.04, 9.24, 9.44, 9.92, 10.68, 11.04, 11.28, 11.44, 11.56, 12.0, 12.24, 12.68, 13.16, 13.4, 13.68, 14.28, 14.8, 15.24, 15.56, 15.8, 16.16, 16.56, 16.8, 17.04, 17.2, 17.64, 17.84, 17.96, 18.28, 18.68, 19.1, 19.52, 21.16, 21.44, 21.68, 22.08, 22.56, 22.72, 22.88, 23.36, 23.68, 23.92, 24.16, 24.44, 24.88, 25.08, 25.28, 25.52, 26.0, 26.2, 26.76, 27.32, 27.88, 28.24, 28.48, 28.72, 29.04, 29.2, 29.52, 29.72, 29.88, 30.16, 30.72, 31.28, 31.48, 31.76, 32.36, 32.68, 33.12, 33.36, 33.8, 33.96, 34.84, 35.12, 35.4, 35.76, 36.28, 36.72, 37.16, 37.4, 37.6, 37.84, 38.16, 38.88, 39.44, 39.92, 40.72, 41.04, 41.4, 41.64, 41.88, 42.16, 42.52, 43.08, 43.64, 44.28, 44.64, 45.04, 45.28, 45.44, 45.68, 45.88, 46.04, 46.24, 46.44, 46.56]
     },
     "p9-l41": {
       "k": "對話",
       "script": "W: Good afternoon. This is Jameson Publications. How may I help you?\nM: Hello. I work at the library here in Cornell City, California. We ordered some books from your company. However, they do not seem to have arrived yet. The delivery date was last week, and I'm concerned our order has not gone through or has been forgotten.\nW: Actually, those books are only available as e-books. We sent the activation code through e-mail. You should have received it by now.\nM: Oh, I checked my e-mail for the past few days, but I did not get anything related to that in my inbox.\nW: I see. I'm sorry about that. I'll go ahead and send another copy of the e-mail along with the activation key for each book your library ordered.",
       "zh": "女：午安，我這裡是 Jameson Publications。有什麼需要幫忙的嗎？\n男：嗨，我在加州的 Cornell 市圖書館工作。我們從貴公司訂了一些書。但是似乎還沒送到。原本的送達日期是上星期，我很擔心我們沒有完成訂購，或是被遺忘了。\n女：其實，那些書只能作為電子書使用。我們已經透過電子郵件寄送使用碼。你現在應該已經收到了。\n男：喔，我這幾天確認了我的電子郵件，但我的收件匣裡沒有任何相關的郵件。\n女：我知道了，很抱歉處理不周。我會盡快再寄送另一封電子郵件以及貴圖書館訂購之圖書所需的使用碼。",
-      "audio": "p3/p9041"
+      "audio": "p3/p9041",
+      "wt": [5.12, 5.6, 5.97, 6.35, 6.72, 7.24, 8.16, 8.4, 8.56, 8.76, 9.12, 9.72, 10.32, 10.68, 10.92, 11.04, 11.2, 11.84, 12.08, 12.42, 12.76, 13.12, 14.08, 14.36, 14.72, 14.96, 15.36, 15.52, 15.76, 16.4, 16.88, 17.2, 17.44, 17.68, 18.0, 18.2, 18.4, 18.96, 19.44, 19.68, 20.24, 20.52, 20.72, 21.0, 21.32, 21.52, 21.88, 22.52, 22.8, 23.16, 23.4, 23.64, 24.0, 24.4, 24.68, 24.96, 25.2, 26.28, 27.04, 27.4, 27.76, 27.92, 28.16, 28.8, 29.4, 30.0, 30.28, 30.56, 30.72, 31.2, 31.68, 32.16, 32.64, 32.88, 33.12, 33.28, 33.76, 33.96, 34.24, 34.96, 35.36, 35.68, 36.04, 36.34, 36.64, 36.8, 36.96, 37.24, 37.52, 37.84, 38.04, 38.2, 38.36, 38.56, 38.76, 39.12, 39.56, 39.68, 39.92, 40.04, 40.76, 41.48, 42.0, 42.48, 43.2, 43.72, 44.08, 44.48, 44.92, 45.08, 45.44, 45.56, 45.84, 46.16, 46.6, 46.68, 47.02, 47.36, 47.8, 47.92, 48.08, 48.8, 49.16, 49.4, 49.72, 50.0, 50.24, 50.84]
     },
     "p9-l44": {
       "k": "對話",
       "script": "M: Hi, Vivienne. I'd like to hire a few summer interns who'll develop a marketing strategy for our new merchandise.\nW: That's a great idea, Leonardo. We need to point out to the interns that the merchandise is only available online. So with that in mind, we should look for people who are experts in using the Internet and various programs.\nM: Right. I recommend posting job openings on social media sites that young college students often visit daily.",
       "zh": "男：嗨，Vivienne。我想聘用幾個暑期實習生來開發我們新產品的行銷策略。\n女：這是個好主意，Leonardo。我們必須告訴實習生那些產品只能線上購買。因此，我們必須找專精上網和各種軟體的人。\n男：沒錯，我建議在大學生每天都會拜訪的社群媒體刊登徵才公告。",
-      "audio": "p3/p9044"
+      "audio": "p3/p9044",
+      "wt": [5.2, 5.8, 6.4, 6.8, 7.0, 7.16, 7.44, 7.6, 7.84, 8.32, 8.8, 9.04, 9.44, 9.56, 10.0, 10.56, 10.72, 10.88, 11.12, 12.52, 13.04, 13.2, 13.52, 14.0, 14.96, 15.2, 15.48, 15.64, 15.92, 16.12, 16.24, 16.64, 17.04, 17.2, 17.36, 18.12, 18.36, 18.64, 19.4, 20.16, 20.52, 20.8, 21.04, 21.2, 21.72, 21.92, 22.2, 22.4, 22.6, 22.96, 23.2, 23.4, 24.08, 24.28, 24.64, 25.14, 25.64, 25.92, 26.7, 27.48, 28.12, 28.48, 29.16, 29.68, 30.0, 30.4, 30.6, 30.99, 31.37, 31.76, 32.0, 32.4, 32.8, 33.32, 33.68, 34.08]
     },
     "p9-l47": {
       "k": "對話",
       "script": "M: Good morning. Can I help you?\nW: Yes, my company is planning an event for a client's wedding. However, there seems to be a mistake.\nM: Oh, and what's the problem, ma'am?\nW: We ordered 300 sets of tableware, and we just received the goods. But 350 sets seem to have arrived.\nM: I apologize. It seems like our employee made a mistake.\nW: Yes. On top of that, we were charged 500 dollars extra.\nM: All right, don't worry about that, ma'am. I'll cancel the extra charge and refund the money right away. However, it'll take 3 to 5 business days for the money to be returned to your card. In addition, one of our employees will visit you to pick up the goods tonight.\nW: Thanks. I'd appreciate that.",
       "zh": "男：早安，有什麼可以幫忙的嗎？\n女：嗨，我的公司預定要承辦客戶的婚宴，但似乎有錯誤。\n男：喔，那您的問題是？\n女：我們訂購了 300 組餐具，剛剛也收到了這些產品。但是似乎來了 350 組。\n男：非常抱歉，應該是員工弄錯了。\n女：對，除此之外我們被多收了五百美元。\n男：我知道了，女士，這部分請不用擔心。我會馬上取消多收的費用並退款。然而，這需要三到五個工作天才能退回您的信用卡。此外，我們其中一名員工今晚將會拜訪您並取回產品。\n女：謝謝，感謝您的協助。",
-      "audio": "p3/p9047"
+      "audio": "p3/p9047",
+      "wt": [4.64, 5.44, 6.08, 6.36, 6.56, 6.92, 7.52, 8.2, 8.48, 9.0, 9.2, 9.56, 9.68, 10.0, 10.16, 10.24, 10.72, 11.48, 12.0, 12.28, 12.64, 12.8, 12.96, 13.12, 14.08, 14.52, 14.96, 15.32, 15.52, 16.0, 16.6, 17.04, 17.62, 18.2, 18.56, 19.02, 19.48, 19.68, 19.84, 20.04, 20.56, 20.72, 21.48, 22.26, 23.04, 23.36, 23.6, 23.76, 23.92, 24.64, 24.96, 25.92, 26.24, 26.64, 26.88, 27.16, 27.84, 28.04, 28.16, 28.96, 29.76, 30.04, 30.4, 30.6, 30.92, 31.16, 31.36, 31.94, 32.52, 33.08, 33.84, 34.32, 34.64, 35.04, 35.36, 35.68, 35.92, 36.28, 36.6, 37.0, 37.16, 37.52, 37.84, 38.04, 38.44, 38.56, 38.96, 39.24, 39.76, 40.28, 40.72, 41.0, 41.28, 41.52, 41.76, 42.24, 42.52, 42.68, 42.8, 43.04, 43.2, 43.36, 43.8, 43.92, 44.16, 44.72, 44.96, 45.68, 45.96, 46.08, 46.24, 46.8, 47.04, 47.36, 47.52, 47.72, 47.96, 48.12, 48.24, 48.8, 49.36, 49.96, 50.24, 51.0]
     },
     "p9-l50": {
       "k": "對話",
       "script": "W: Brandon, I want to thank you for catching the error in our financial report. I know it's been hard with our accounting software not working since last month.\nM: Right. It took an extremely long time to look over those documents.\nW: Don't worry. I have good news for you. We're going to be updating our software next week, which will fix the problem.\nM: That's great news. I also want to ask if it would be possible to have my own office to work in.\nW: I think that can be arranged. Let me just check with the head of the department about your request.",
       "zh": "女：Brandon，我想感謝你幫忙抓出財務報告的錯誤。我知道自上個月以來因為我們的會計軟體無法運作，所以大家都很辛苦。\n男：對啊，我花了超久的時間看那些文件。\n女：別擔心，我有個好消息。我們下星期將更新我們的軟體，這將可以解決軟體問題。\n男：這真是個好消息。我也想問我是否有可能擁有自己的辦公室。\n女：這應該可以安排。讓我和部門主管確認看看你的要求。",
-      "audio": "p3/p9050"
+      "audio": "p3/p9050",
+      "wt": [4.96, 5.84, 6.2, 6.44, 6.64, 7.04, 7.2, 7.48, 7.92, 8.2, 8.48, 8.64, 8.8, 9.48, 10.12, 10.48, 10.72, 11.0, 11.28, 11.6, 11.76, 11.96, 12.56, 13.16, 13.4, 13.84, 14.2, 14.52, 15.12, 15.84, 16.16, 16.44, 16.64, 17.28, 17.56, 17.76, 17.92, 18.12, 18.36, 18.64, 19.48, 19.88, 20.4, 20.64, 20.92, 21.16, 21.52, 21.76, 22.16, 22.52, 22.76, 22.92, 23.28, 23.64, 24.02, 24.4, 24.72, 25.16, 25.4, 25.68, 26.0, 26.16, 26.8, 27.28, 27.68, 28.32, 28.64, 28.96, 29.2, 29.36, 29.68, 29.84, 29.98, 30.12, 30.28, 30.72, 30.88, 31.04, 31.16, 31.36, 31.72, 31.88, 32.12, 32.48, 32.96, 33.4, 33.68, 33.88, 34.08, 34.84, 35.04, 35.24, 35.44, 35.8, 35.92, 36.08, 36.28, 36.4, 36.52, 37.16, 37.48, 37.72]
     },
     "p9-l53": {
       "k": "三人對話",
       "script": "M1: Niko and Jacqueline. That was a great performance by the musicians, right?\nW: It truly was, Mr. Hasegawa. The performance was remarkably outstanding and moved me to tears.\nM1: Well, I just came back from talking to the conductor, Nathan Benson.\nM2: Oh, he used to conduct at our school, and we'd perform together.\nM1: That's right. I mentioned you two, and he remembers you both. He said that he would love to have dinner together and to talk to you.\nW: It'd be a great joy for us. I'll talk to him about the date. Which day would be good for you two?",
       "zh": "男1：Niko 和 Jacqueline，音樂家們的這場演奏真的很精采，對吧？\n女：沒錯，Hasegawa 先生。演出真的非常出色，讓我都感動得流淚了。\n男1：我才剛和指揮 Nathan Benson 聊天。\n男2：嗯，他曾經在我們學校指揮，我們還一起表演。\n男1：對啊，我有提到你們，他還記得你們。他說他很希望和你們一起吃晚餐和聊天。\n女：這對我們來說真是個大驚喜。我再和他約日期。你們哪一天比較方便？",
-      "audio": "p3/p9053"
+      "audio": "p3/p9053",
+      "wt": [6.32, 6.84, 7.36, 7.88, 8.16, 8.4, 8.6, 8.88, 9.44, 9.6, 9.76, 10.48, 11.12, 11.48, 11.96, 12.51, 13.05, 13.6, 13.88, 14.52, 14.72, 15.44, 16.2, 16.44, 16.84, 17.04, 17.28, 18.48, 19.04, 19.4, 19.84, 20.16, 20.4, 20.64, 21.0, 21.16, 21.32, 21.96, 22.52, 23.4, 23.88, 24.16, 24.4, 24.56, 24.96, 25.12, 25.28, 25.72, 25.96, 26.36, 26.76, 27.72, 28.36, 28.8, 29.12, 29.6, 29.86, 30.12, 30.32, 30.52, 31.12, 31.36, 31.84, 32.08, 32.36, 32.56, 32.72, 32.96, 33.16, 33.36, 33.56, 33.92, 34.4, 34.56, 34.76, 35.0, 35.16, 35.62, 36.08, 36.24, 36.4, 36.76, 37.16, 37.4, 37.8, 38.28, 38.52, 38.68, 38.88, 39.12, 39.32, 39.92, 40.32, 40.56, 40.72, 40.92, 41.12, 41.32, 41.6]
     },
     "p9-l56": {
       "k": "對話",
       "script": "M: Hi, Isabella. I just received the copy of the book we published for the new author.\nW: Great. Did everything turn out to be okay?\nM: Yes, but one of the pages was printed incorrectly. There are two pages that have the same page number.\nW: Oh, that's not good. We'll need to fix that blunder before we distribute it to bookstores.\nM: Right. We still have time before the release date. But let's fix it so that we don't forget.",
       "zh": "男：嗨，Isabella。我剛才收到幫新作家出版的書籍。\n女：太好了，一切都還好嗎？\n男：是的，但有一頁印刷錯誤。有兩頁有相同的頁碼。\n女：喔，這真是太糟了。我們需要在送到書店前修正這個錯誤。\n男：沒錯，上市前我們還有一些時間。但是我們必須馬上修正以免忘記。",
-      "audio": "p3/p9056"
+      "audio": "p3/p9056",
+      "wt": [5.08, 5.44, 6.16, 6.44, 6.72, 7.24, 7.4, 7.8, 7.88, 8.0, 8.28, 8.44, 9.0, 9.12, 9.28, 9.44, 10.28, 10.88, 11.24, 11.76, 12.0, 12.2, 12.32, 12.64, 12.96, 13.72, 14.08, 14.32, 14.4, 14.56, 15.04, 15.28, 15.76, 16.88, 17.12, 17.36, 17.6, 18.08, 18.24, 18.44, 18.56, 18.88, 19.2, 19.88, 20.48, 20.88, 21.2, 21.68, 22.0, 22.24, 22.4, 22.72, 22.92, 23.48, 23.76, 23.92, 24.52, 24.64, 25.24, 25.84, 26.48, 26.8, 27.12, 27.36, 27.6, 27.92, 28.08, 28.52, 28.92, 29.2, 29.6, 29.88, 30.04, 30.24, 30.4, 30.64, 31.04]
     },
     "p9-l59": {
       "k": "三人對話",
       "script": "M: Thanks for joining us, Anastasia and Isabella. We have the report of the analyzed financial data.\nW1: Great, Christopher. Let me see it. Oh, there seems to be an error on the bar graph.\nW2: I think so, too. This year, our output total was twice our input total.\nW1: We need to make sure all the information is accurate so that we do not make any wrong decisions because of false data.\nM: You're right, Anastasia. That would be a total disaster and cause damage to the company. I'll go ahead and fix that error and reprint the new report tomorrow.\nW2: That would be great.",
       "zh": "男：謝謝妳們的加入，Anastasia 和 Isabella。我們的報告裡有已經分析的財務數據。\n女1：很好，Christopher。讓我看看。喔，條狀圖似乎有個錯誤。\n女2：我也這麼覺得。今年，我們的總產值是總投入額的兩倍。\n女1：我必須確認所有的資訊都是正確的，這樣我們才不會因為錯誤的數據做出任何錯誤的決定。\n男：當然，Anastasia。那樣的話會是個天大的災難，而且會為公司帶來巨大的損失。我會盡快處理並修正這個錯誤，明天再印出新的報告。\n女2：這樣就太棒了。",
-      "audio": "p3/p9059"
+      "audio": "p3/p9059",
+      "wt": [6.08, 6.56, 6.76, 7.16, 7.4, 8.32, 8.56, 9.4, 9.64, 9.8, 9.92, 10.32, 10.44, 10.6, 11.2, 11.8, 12.48, 12.88, 13.76, 14.0, 14.24, 14.52, 15.2, 15.84, 16.16, 16.56, 16.68, 16.84, 17.04, 17.44, 17.6, 17.95, 18.29, 18.64, 19.08, 19.36, 19.72, 20.48, 20.88, 21.28, 21.65, 22.03, 22.4, 22.64, 23.08, 23.46, 23.84, 24.72, 25.04, 25.32, 25.48, 25.68, 26.04, 26.24, 26.4, 27.04, 27.28, 28.0, 28.28, 28.48, 28.72, 28.88, 29.12, 29.32, 29.6, 29.84, 30.56, 30.88, 31.04, 31.48, 32.24, 32.68, 33.08, 34.08, 34.32, 34.48, 34.64, 34.76, 35.2, 35.8, 35.96, 36.32, 36.8, 36.92, 37.04, 37.76, 38.08, 38.24, 38.52, 38.68, 38.96, 39.16, 39.52, 39.76, 40.32, 40.48, 40.72, 41.4, 42.08, 42.4, 42.6, 42.88]
     },
     "p9-l62": {
       "k": "對話和產品目錄",
@@ -34031,76 +34041,88 @@
       "zh": "女：嗨，需要幫忙嗎？\n男：是的，我想買件外套，但我不知道該買哪種款式。\n女：請問您的需求是什麼呢？\n男：其實我將要去俄羅斯，那裡會非常冷，風也很大。\n女：那麼，我們的羽絨外套現在正在打折。這是用鵝毛做的，很防風。\n男：太好了。我可以試穿看看合不合身嗎？\n女：當然。我拿到試衣間給您。",
       "audio": "p3/p9062",
       "img": "t9-p3-62-jackets.png",
-      "alt": "產品目錄：左上 Leather Jacket（皮夾克）Brand: Fadidas、右上 Down Jacket（羽絨外套，有帽子和拉鍊）Brand: Drake、左下 Coat（大衣）Brand: German Duck、右下 Bomber Jacket（飛行員外套）Brand: West Nose"
+      "alt": "產品目錄：左上 Leather Jacket（皮夾克）Brand: Fadidas、右上 Down Jacket（羽絨外套，有帽子和拉鍊）Brand: Drake、左下 Coat（大衣）Brand: German Duck、右下 Bomber Jacket（飛行員外套）Brand: West Nose",
+      "wt": [6.28, 6.76, 7.04, 7.2, 7.4, 7.62, 7.84, 8.68, 9.14, 9.6, 9.92, 10.04, 10.48, 10.6, 11.04, 11.16, 11.32, 11.6, 11.76, 11.96, 12.32, 12.48, 12.72, 13.12, 13.44, 13.6, 13.8, 13.92, 14.2, 14.56, 14.88, 15.4, 15.84, 16.12, 16.28, 16.84, 17.08, 17.36, 17.6, 17.87, 18.13, 18.4, 18.8, 19.04, 19.56, 19.96, 20.16, 20.36, 20.6, 20.72, 21.16, 21.44, 21.6, 21.8, 22.08, 22.68, 22.88, 23.04, 23.2, 23.36, 23.64, 24.04, 24.2, 24.36, 24.64, 24.8, 25.04, 25.2, 25.64, 26.08, 26.36, 26.84, 27.44, 27.64, 27.84, 28.12, 28.28, 28.44, 28.64, 28.8, 28.96, 29.12, 29.72, 29.96, 30.64, 30.88, 31.04, 31.24, 31.36, 31.48, 31.6, 31.92, 32.2, 32.44]
     },
     "p9-l65": {
       "k": "對話和時刻表",
       "script": "W: This is an announcement for all passengers on the train. I will now go around to check your tickets.\nM: Here's my ticket, ma'am. I'm heading to La Jolla.\nW: Excuse me, sir. I'm afraid you're on the wrong train.\nM: Wait. What? Are you serious?\nW: Yes, this ticket is for a different train. This train does not stop at La Jolla. However, you can switch trains after Gaslamp Station.\nM: Oh, okay. Will the train come right away? I am in a hurry because I have a meeting with a client at 1 o'clock today, and I can't miss it.\nW: You don't have to worry. The train comes every 15 minutes. You should have plenty of time.",
       "zh": "女：所有搭乘列車的乘客請注意。我現在將開始查票。\n男：這是我的票，女士。我要前往 La Jolla。\n女：不好意思，先生。您恐怕搭錯火車了。\n男：等一下，什麼？妳說的是真的嗎？\n女：是的，這是另一班火車的票。這列火車不會停 La Jolla。然而，你可以在 Gaslamp 站之後換車。\n男：喔，我知道了。火車會馬上接上嗎？我有點急，因為我今天 1 點要和客戶開會，我不希望錯過會議。\n女：你不需要擔心。那班火車每 15 分鐘一班。時間應該很夠。",
       "audio": "p3/p9065",
-      "g": "# Train Schedule\n||Tijuana|Gaslamp|Mesa Palms|La Jolla\n|Train 33|7:00|8:15|9:20|\n|Train 44|7:15|8:30|9:35|10:55"
+      "g": "# Train Schedule\n||Tijuana|Gaslamp|Mesa Palms|La Jolla\n|Train 33|7:00|8:15|9:20|\n|Train 44|7:15|8:30|9:35|10:55",
+      "wt": [5.92, 6.48, 6.72, 6.92, 7.72, 7.92, 8.2, 8.84, 8.96, 9.16, 9.76, 10.0, 10.28, 10.56, 10.8, 11.16, 11.32, 11.6, 11.76, 12.52, 12.88, 13.08, 13.48, 13.84, 14.16, 14.44, 14.64, 14.8, 15.6, 16.32, 16.52, 16.88, 17.24, 17.68, 17.92, 18.04, 18.2, 18.48, 19.24, 19.8, 20.24, 20.48, 20.68, 21.52, 22.08, 22.36, 22.8, 23.0, 23.2, 23.32, 23.8, 24.28, 24.6, 24.92, 25.16, 25.4, 25.68, 25.84, 26.0, 26.64, 27.28, 27.52, 27.8, 28.2, 28.6, 29.0, 29.4, 30.16, 30.72, 31.28, 31.68, 31.88, 32.24, 32.52, 32.8, 33.16, 33.4, 33.56, 33.68, 33.84, 34.24, 34.48, 34.64, 34.76, 34.84, 35.16, 35.28, 35.4, 35.76, 35.9, 36.04, 36.42, 36.8, 36.96, 37.2, 37.56, 37.92, 38.36, 38.72, 39.04, 39.2, 39.36, 39.88, 40.12, 40.44, 40.76, 41.1, 41.44, 42.0, 42.24, 42.48, 42.68, 43.08, 43.28]
     },
     "p9-l68": {
       "k": "對話和指示圖",
       "script": "W: Excuse me. Are you lost, sir?\nM: Hi. Yes, I need to attend a conference here today. Could you give me some directions?\nW: The conference meeting room is up on the second floor. There'll be a directory when you get off the elevator.\nM: Awesome, thank you. I am in a hurry because the conference has already started.\nW: Oh, right, there was one person on the attendee list missing. How come you're late?\nM: There was a huge accident on the freeway, and traffic didn't move at all for a while.\nW: All right, I understand. Please just sign in before you go.",
       "zh": "女：不好意思，請問你迷路了嗎？\n男：嗨，對，我今天要參加在這裡舉辦的會議。妳可以告訴我該怎麼去嗎？\n女：會議室要上二樓。出電梯時您會看到指示圖。\n男：太好了，謝謝妳。我真的很急，因為會議已經開始了。\n女：啊，對了，參與者名單上有個人還沒來。您為何會遲到呢？\n男：因為高速公路上發生了嚴重的車禍，車輛好一陣子都無法前進。\n女：我知道了。進會議室前請您在這裡簽名。",
       "audio": "p3/p9068",
-      "g": "# Directory: Second Floor\n|Office 2203|JR Property Co.\n|Office 2204|Conference Room\n|Office 2205|The Saytman Group\n|Office 2206|Homeowner Services"
+      "g": "# Directory: Second Floor\n|Office 2203|JR Property Co.\n|Office 2204|Conference Room\n|Office 2205|The Saytman Group\n|Office 2206|Homeowner Services",
+      "wt": [6.24, 6.92, 7.28, 7.52, 7.76, 8.16, 8.68, 9.2, 9.76, 10.04, 10.32, 10.44, 10.84, 10.96, 11.52, 11.94, 12.36, 12.56, 12.8, 13.0, 13.16, 13.4, 14.32, 14.56, 15.04, 15.4, 15.6, 15.76, 15.88, 16.0, 16.12, 16.52, 17.12, 17.52, 17.64, 17.76, 18.24, 18.36, 18.48, 18.64, 18.8, 18.88, 19.76, 20.4, 20.84, 21.16, 21.44, 21.6, 21.72, 21.88, 22.32, 22.56, 22.72, 23.24, 23.44, 23.92, 24.76, 25.12, 25.68, 25.84, 26.08, 26.32, 26.72, 26.8, 27.13, 27.47, 27.8, 28.4, 28.72, 28.96, 29.2, 29.76, 29.96, 30.12, 30.28, 30.6, 31.16, 31.28, 31.4, 32.0, 32.24, 32.68, 32.96, 33.16, 33.28, 33.48, 33.64, 33.8, 34.48, 34.88, 35.28, 35.52, 36.2, 36.64, 36.88, 37.16, 37.32, 37.6, 37.88]
     },
     "p9-l71": {
       "k": "發表",
       "script": "M: Just a quick note before we finish this meeting up. Our company will be hosting a community event for the public next month. It'll be a marathon to raise funds for charity, and there are still a few available spots for people to sign up. I'd like some members from our department to volunteer at this event. Employees that participate will get free movie tickets for the upcoming movie Birdman. If you'd like to participate in this event, please visit the main branch and sign up.",
       "zh": "男：開會結束前我簡單告知一些事情。我們公司下個月將為一般大眾舉辦社區活動。這場活動將會是以慈善為目的的募款馬拉松，目前還有幾個名額可以申請。我希望部門的有些人可以報名參加。參加的員工將會得到即將上映的 Birdman 的免費電影票。想參加此活動的人請到總店登記。",
-      "audio": "p4/p9071"
+      "audio": "p4/p9071",
+      "wt": [4.48, 4.84, 5.04, 5.32, 5.56, 5.8, 6.0, 6.32, 6.56, 6.92, 7.28, 7.52, 8.0, 8.16, 8.44, 8.72, 8.88, 9.44, 9.84, 10.0, 10.16, 10.6, 10.92, 11.44, 11.8, 11.92, 12.08, 12.56, 12.72, 13.0, 13.4, 13.56, 14.16, 14.44, 14.64, 14.84, 15.08, 15.2, 15.36, 16.0, 16.44, 16.68, 16.96, 17.16, 17.52, 17.96, 18.4, 18.64, 18.88, 19.24, 19.4, 19.52, 20.08, 20.28, 20.88, 21.0, 21.24, 21.92, 22.6, 22.8, 23.38, 23.96, 24.16, 24.48, 24.84, 25.24, 25.36, 25.48, 25.96, 26.62, 27.28, 27.52, 27.76, 28.0, 28.16, 28.76, 28.88, 29.08, 29.52, 29.88, 30.2, 30.32, 30.56, 30.96, 31.12, 31.52]
     },
     "p9-l74": {
       "k": "電話錄音",
       "script": "W: You've reached the Education Department of Tamu City. However, due to the high number of calls, we're unable to speak with you now. If you're calling about the online registration of your child's school in Laguna Niguel, there has been a system crash of the servers at the moment. We are trying to fix this issue right now. So please try accessing the website again later tonight or call us back again. Thank you.",
       "zh": "女：這裡是 Tamu 市教育部。由於目前通話量太大，我們無法與您交談。如果您打電話來是為了替您的孩子上網註冊在 Laguna Niguel（尼古湖）的學校，目前伺服器系統故障了。我們現在正在嘗試解決這個問題。因此，請今晚稍後再嘗試連上網站，或再打電話過來，謝謝。",
-      "audio": "p4/p9074"
+      "audio": "p4/p9074",
+      "wt": [5.28, 5.76, 6.12, 6.28, 6.84, 7.48, 7.82, 8.16, 8.8, 9.48, 9.76, 9.92, 10.0, 10.24, 10.56, 10.72, 11.16, 11.44, 11.8, 12.0, 12.24, 12.44, 12.64, 13.2, 13.44, 13.72, 14.12, 14.28, 14.44, 14.84, 15.48, 15.64, 15.84, 16.24, 16.52, 16.96, 17.4, 17.84, 18.12, 18.28, 18.44, 18.56, 19.0, 19.28, 19.36, 19.52, 20.0, 20.12, 20.28, 21.12, 21.44, 21.6, 21.92, 22.04, 22.32, 22.48, 22.92, 23.2, 23.68, 23.92, 24.32, 24.56, 25.04, 25.34, 25.64, 25.84, 26.2, 26.56, 26.76, 27.0, 27.2, 27.52, 28.08, 28.6]
     },
     "p9-l77": {
       "k": "會議摘要",
       "script": "M: Okay, let's get started. We're here today to discuss ways to improve sales in rural market areas. First, let's briefly go over the report from the meeting which was held last week. We began the meeting by approving the changes in our sales reporting system. You'll find a copy of the main ideas developed and discussed at the session in front of you. Now, let's move on to today's agenda. We need to develop new methods to reach out to our rural customers. We've been focusing too much on urban customers and their needs. I suggest we break up into groups and discuss potential ideas.",
       "zh": "男：好，我們開始吧。我們今天要討論如何改善鄉村市場的銷售。首先，讓我們簡單回顧一下上周舉行的會議報告。我們透過批准銷售報告系統中的更改開始了會議。在各位面前的影本中，你可以找到該會議開發並討論的主要點子。現在，我們開始今天的議程。我們必須開發新的方法來觸及我們的鄉村顧客。我們把太多焦點放在城市顧客以及他們的要求上。我建議我們分成幾個小組來討論潛在的點子。",
-      "audio": "p4/p9077"
+      "audio": "p4/p9077",
+      "wt": [5.38, 5.68, 5.96, 6.16, 6.8, 7.12, 7.46, 7.8, 8.04, 8.44, 8.84, 8.96, 9.36, 9.8, 10.0, 10.4, 11.08, 11.76, 12.08, 12.4, 12.84, 13.0, 13.16, 13.28, 13.68, 13.84, 13.96, 14.36, 14.52, 14.72, 15.08, 15.4, 16.12, 16.44, 16.72, 16.88, 17.24, 17.44, 17.92, 18.08, 18.48, 18.64, 18.84, 19.2, 19.68, 20.2, 20.72, 20.96, 21.12, 21.48, 21.52, 21.68, 21.92, 22.4, 22.88, 23.04, 23.52, 23.64, 23.76, 24.16, 24.32, 24.56, 24.72, 25.28, 25.92, 26.36, 26.64, 26.96, 27.16, 27.36, 28.16, 28.48, 28.72, 28.88, 29.32, 29.52, 29.92, 30.04, 30.32, 30.52, 30.68, 30.88, 31.28, 32.32, 32.76, 33.0, 33.56, 33.8, 34.0, 34.16, 34.56, 35.08, 35.24, 35.44, 36.0, 36.32, 36.8, 37.04, 37.32, 37.44, 37.68, 38.04, 38.16, 38.56, 39.08]
     },
     "p9-l80": {
       "k": "談話",
       "script": "W: Welcome to the first day of class. I'll begin with an introduction of this course. English has become an international language, and you all might be able to get better employment and make more friends if you learn to speak it fluently. Learning to speak English well requires a great amount of effort, patience, and practice. Too often, students speak English in their classes, but they go back to using their native language after school ends. In fact, if you want to adjust to a new culture, you should make it a point to study, review, and practice everything you are learning.",
       "zh": "女：歡迎來到課程第一天。我將會開始介紹這門課。英文已經是國際化的語言，如果你能說流利的英文，也許可以得到更好的就業機會，並交到更多朋友。學習如何說流利的英文需要非常大的努力、耐性和練習。學生們往往在課堂上說英文，但離開學校後就會再次使用母語。如果你想適應新文化，請務必閱讀、複習並練習所有你學到的東西。",
-      "audio": "p4/p9080"
+      "audio": "p4/p9080",
+      "wt": [4.0, 4.76, 4.92, 5.04, 5.4, 5.6, 5.8, 6.48, 6.88, 7.28, 7.52, 7.68, 8.4, 8.6, 8.92, 9.6, 10.24, 10.48, 10.8, 11.0, 11.68, 12.28, 12.56, 12.76, 13.0, 13.2, 13.4, 13.72, 13.88, 14.12, 14.44, 15.2, 15.4, 15.68, 15.92, 16.4, 16.6, 16.8, 17.08, 17.24, 17.52, 17.68, 18.8, 19.32, 19.52, 19.8, 20.24, 20.64, 21.24, 21.4, 21.68, 22.12, 22.32, 22.8, 23.44, 23.68, 24.6, 25.04, 25.64, 26.32, 26.56, 26.92, 27.08, 27.28, 27.88, 28.12, 28.32, 28.56, 28.72, 28.92, 29.28, 29.52, 29.96, 30.4, 30.72, 31.2, 31.88, 32.16, 32.72, 33.0, 33.24, 33.52, 33.68, 34.16, 34.32, 34.44, 34.68, 35.36, 35.64, 35.96, 36.2, 36.36, 36.52, 36.88, 37.08, 37.64, 38.24, 38.48, 39.2, 39.76, 39.96, 40.16]
     },
     "p9-l83": {
       "k": "會議摘要",
       "script": "M: At tonight's sales team conference, I'd like to discuss the ideas for our marketing pitch for the rerelease of an old popular speaker system. As you know, the product was a big hit. But when we updated the design on the second-generation release, sales took a huge hit. So to respond to that, we plan to sell the original design of the speakers again to our customers. I'd like all of you to get into small groups and start exchanging ideas to see how we can get positive feedback for the action we're about to take. I'll be coming by each group to discuss this topic.",
       "zh": "男：在今晚的銷售團隊會議上，我想討論舊式熱門喇叭再問世的行銷廣告點子。如大家所知，該產品很受歡迎。但我們在第二代更新了設計，所以銷售大受打擊。因此，為了做調整，我們計畫再次銷售第一代設計的喇叭給我們的顧客。我會將各位分成小組針對我們即將採取的行動讓大家交換意見，看看該如何得到正面的回應。我將會來回聽取各小組的意見。",
-      "audio": "p4/p9083"
+      "audio": "p4/p9083",
+      "wt": [4.8, 5.15, 5.5, 5.85, 6.2, 6.64, 6.92, 7.04, 7.2, 7.64, 7.84, 8.28, 8.44, 8.6, 9.12, 9.44, 9.56, 9.94, 10.32, 10.48, 10.64, 10.96, 11.6, 12.04, 12.8, 13.08, 13.28, 13.52, 13.68, 14.16, 14.32, 14.48, 14.84, 15.36, 15.68, 15.96, 16.16, 16.68, 16.8, 17.28, 17.36, 17.88, 18.4, 19.08, 19.6, 19.8, 19.96, 20.32, 20.88, 21.24, 21.52, 22.08, 22.28, 22.64, 22.94, 23.24, 23.36, 23.6, 23.76, 24.32, 24.72, 24.8, 24.96, 25.48, 25.76, 25.92, 26.12, 27.04, 27.4, 27.56, 27.76, 27.88, 28.04, 28.24, 28.4, 28.6, 28.88, 29.28, 29.44, 29.76, 30.32, 30.72, 30.88, 31.08, 31.28, 31.44, 31.64, 31.84, 32.4, 32.96, 33.08, 33.28, 33.6, 33.88, 34.16, 34.32, 34.76, 35.16, 35.36, 35.64, 35.84, 36.08, 36.4, 36.6, 37.08, 37.28]
     },
     "p9-l86": {
       "k": "介紹",
       "script": "W: Welcome, everyone. Please be seated. I sincerely apologize for the delay. We were facing some technical difficulties. But everything is fine now. The main reason for this conference is to discuss our company's sales and growth. After going over last quarter's sales figures, I noticed a drop compared to our previous quarterly sales figures. So to counter that, I'd like to introduce you to Laura Jenson, the chief sales officer at our company's main branch. She is going to make some suggestions for improving the profits. She has keen insights and will outline some new sales strategies.",
       "zh": "女：歡迎各位，請坐。我要鄭重為延遲道歉。我們之前面臨了一些技術困難。不過目前一切都很好。這個會議主要是想討論我們公司的銷售和成長。檢討上一季的銷售數字後，我發現與前幾季相比下滑了。因此，為了因應這個情況，我想向各位介紹來自總公司的銷售主管 Laura Jenson。她將會針對改善收益給我們一些建議。她有敏銳的洞察力，且會概述一些新的銷售策略。",
-      "audio": "p4/p9086"
+      "audio": "p4/p9086",
+      "wt": [4.4, 5.32, 5.92, 6.28, 6.52, 7.12, 7.48, 8.04, 8.72, 8.88, 9.04, 9.72, 9.96, 10.2, 10.6, 10.8, 11.32, 12.08, 12.32, 12.76, 12.96, 13.4, 13.76, 14.08, 14.4, 14.8, 14.92, 15.12, 15.68, 15.8, 15.96, 16.4, 16.6, 17.12, 17.48, 17.68, 18.4, 18.84, 19.2, 19.44, 19.76, 20.08, 20.4, 20.88, 21.08, 21.48, 21.6, 21.92, 22.28, 22.44, 22.64, 23.12, 23.6, 23.96, 24.8, 25.16, 25.44, 25.88, 26.16, 26.52, 26.68, 26.84, 27.36, 27.52, 27.72, 28.08, 28.64, 28.84, 29.16, 29.48, 29.92, 30.04, 30.24, 30.76, 31.04, 31.84, 32.2, 32.48, 32.72, 32.88, 33.04, 33.28, 33.84, 34.0, 34.48, 34.64, 35.52, 35.84, 36.08, 36.48, 37.16, 37.36, 37.56, 38.0, 38.24, 38.5, 38.76]
     },
     "p9-l89": {
       "k": "電話留言",
       "script": "W: Hi, Lawrence. This is Alexandria. I'm really grateful for the deposit you made to my account last week. I was in urgent need of some cash. My dog got extremely sick all of sudden and had to undergo surgery. The bill came out to be exceedingly high. Just to let you know, I'm going to pay you back right away. I'm supposed to get my paycheck this afternoon so I can transfer the amount to your bank account. Once again, thank you so much.",
       "zh": "女：嗨，Lawrence。我是 Alexandria。我真的很感謝你上星期匯錢到我的帳戶。我那時急須現金。我的狗突然很不舒服，需要做手術。手術費用很高。我想告訴你，我會馬上還錢給你。我今天下午會收到我的薪水，所以我可以把錢轉到你的銀行帳戶。再次感謝你。",
-      "audio": "p4/p9089"
+      "audio": "p4/p9089",
+      "wt": [5.1, 5.4, 6.16, 6.44, 6.6, 7.72, 8.16, 8.6, 9.16, 9.28, 9.44, 10.04, 10.24, 10.48, 10.64, 10.8, 11.32, 11.64, 12.24, 12.48, 12.76, 13.0, 13.48, 13.76, 13.92, 14.16, 14.72, 15.04, 15.4, 15.68, 16.32, 16.72, 16.92, 17.2, 17.6, 17.88, 18.04, 18.24, 18.76, 19.72, 20.08, 20.48, 20.72, 20.92, 21.04, 21.28, 22.16, 22.76, 23.12, 23.32, 23.52, 23.72, 24.0, 24.4, 24.64, 24.8, 25.0, 25.2, 25.52, 25.8, 26.4, 26.88, 27.32, 27.44, 27.64, 27.98, 28.32, 28.52, 29.16, 29.44, 29.6, 29.84, 30.4, 30.56, 30.88, 31.0, 31.16, 31.48, 32.16, 32.6, 33.0, 33.4, 33.68, 34.04]
     },
     "p9-l92": {
       "k": "談話",
       "script": "M: It is an honor to be invited to your hardware store and to have the chance to discuss our company with you. We all know that everyone wants to minimize costs and maximize profits. So by forming a business partnership with us, you'll be able to save money by cutting your expenses on purchasing materials and supplies for your store. We offer great bargains and low prices for bulk orders. To show you the differences between suppliers, I'll now present several charts and graphs.",
       "zh": "男：很榮幸受邀到您的五金行，並有機會與您討論我們的公司。我們都知道，每個人都想將支出最小化，收益最大化。藉由與我們成為商業夥伴，您將可以藉由刪減為您的店購買材料和備品的支出來省下更多錢。我們用便宜的價格販售產品，並針對大量訂購提供便宜的價格。為了讓您知道我們與其他供應商的不同之處，我現在將會給您看幾個圖表。",
-      "audio": "p4/p9092"
+      "audio": "p4/p9092",
+      "wt": [4.08, 4.52, 4.76, 4.96, 5.24, 5.36, 5.52, 6.0, 6.12, 6.36, 6.96, 7.44, 7.68, 7.84, 8.0, 8.12, 8.44, 8.6, 9.12, 9.36, 9.92, 10.16, 10.45, 10.75, 11.04, 11.24, 11.4, 11.84, 12.08, 12.24, 12.8, 13.28, 13.52, 14.32, 15.12, 15.44, 15.68, 16.12, 16.24, 16.64, 17.36, 17.6, 17.96, 18.32, 18.48, 18.72, 18.88, 19.12, 19.44, 19.64, 19.96, 20.16, 20.72, 20.88, 21.4, 21.96, 22.16, 22.68, 22.88, 23.12, 23.76, 24.04, 24.52, 24.8, 25.36, 25.52, 25.76, 26.28, 26.48, 26.88, 27.52, 27.76, 28.0, 28.12, 28.28, 28.88, 29.28, 30.0, 30.36, 30.56, 30.96, 31.44, 31.96, 32.26]
     },
     "p9-l95": {
       "k": "電話留言和行程",
       "script": "M: Hello. This is John Harrison, the chief software engineer at Digital Innovation. My friend told me about the mobile application you've been working on, and I'm quite interested in it. If possible, I'd like to work on this project together as a partner. If you could call me back to arrange a meeting, I'd appreciate it. My 5 o'clock appointment got canceled next Wednesday, so it'd be great if we can meet then. It'd also be awesome if you could bring the source code along with you so we can analyze it. Thanks.",
       "zh": "男：哈囉，我是 John Harrison，Digital Innovation 的首席軟體工程師。我的朋友告訴我您從事行動應用程式相關的工作，我對此非常感興趣。方便的話，我想加入這個計畫成為您的夥伴。如果您能回電給我安排會議，我會非常感激。我下星期三五點的約取消了，如果能在那時見面就太好了。如果您能帶原始碼來讓我們一起分析那就太棒了。謝謝。",
       "audio": "p4/p9095",
-      "g": "# John Harrison's Schedule for Wednesday\n|3:00 P.M.|Weekly Senior Team Planning\n|4:00 P.M.|Functional Team Meeting\n|5:00 P.M.|Customer Dinner with Mr. Jordan\n|6:00 P.M.|Management Team Meeting"
+      "g": "# John Harrison's Schedule for Wednesday\n|3:00 P.M.|Weekly Senior Team Planning\n|4:00 P.M.|Functional Team Meeting\n|5:00 P.M.|Customer Dinner with Mr. Jordan\n|6:00 P.M.|Management Team Meeting",
+      "wt": [5.9, 6.2, 6.44, 6.64, 6.88, 7.44, 7.6, 8.02, 8.44, 8.92, 9.2, 9.48, 10.4, 10.72, 11.04, 11.28, 11.48, 11.68, 11.84, 12.32, 12.92, 13.16, 13.4, 13.76, 14.04, 14.28, 14.6, 14.88, 15.44, 15.68, 16.08, 16.32, 17.08, 17.48, 17.64, 17.84, 18.08, 18.2, 18.4, 18.92, 19.36, 19.56, 19.68, 20.48, 20.8, 21.0, 21.2, 21.4, 21.56, 21.72, 21.88, 22.24, 22.36, 22.72, 23.0, 23.64, 24.16, 24.48, 24.8, 25.2, 25.72, 26.04, 26.36, 26.64, 27.32, 27.64, 27.96, 28.12, 28.36, 28.52, 28.64, 28.84, 29.12, 29.66, 30.2, 30.48, 30.72, 31.24, 31.4, 31.56, 31.76, 32.0, 32.24, 32.48, 32.72, 33.0, 33.12, 33.28, 33.52, 33.64, 33.8, 34.36, 34.64]
     },
     "p9-l98": {
       "k": "會議摘要和圖表",
@@ -34108,7 +34130,8 @@
       "zh": "男：早安，既然大家都在，那我們就開始了。我召開這個會議是為了檢討近幾個月的銷售量。請看我們面前的這張圖，我們可以看到我們智慧型手機的新產品線在一個月內銷售超過八百萬台！我們銷售量最低的手機只賣了四百萬台。我認為，隨著需求的提升，我們應該聚焦在為我們賣得最好的手機提供更多陳列空間。為了滿足這個需求，我會和我們的製造工廠討論增加產品的供給量。",
       "audio": "p4/p9098",
       "img": "t9-p4-98-chart.png",
-      "alt": "長條圖 Monthly Sales in Units (Millions)：Jamsung Universe 約 6.3、ePhone 約 8.6（最高）、Tixel 3 約 5.7、Mokia 9 約 4（最低）"
+      "alt": "長條圖 Monthly Sales in Units (Millions)：Jamsung Universe 約 6.3、ePhone 約 8.6（最高）、Tixel 3 約 5.7、Mokia 9 約 4（最低）",
+      "wt": [5.36, 6.04, 6.56, 6.92, 7.28, 7.4, 7.64, 7.8, 8.0, 8.6, 8.9, 9.2, 9.44, 9.84, 10.0, 10.12, 10.28, 10.64, 10.8, 11.24, 11.8, 12.72, 13.12, 13.28, 13.6, 13.92, 14.16, 14.32, 14.48, 14.72, 14.88, 15.28, 15.48, 15.68, 15.92, 16.08, 16.28, 16.52, 16.8, 16.92, 17.3, 17.68, 17.84, 18.2, 18.5, 18.8, 19.24, 19.68, 19.92, 20.2, 20.52, 21.2, 21.52, 22.08, 22.64, 23.12, 23.44, 23.78, 24.12, 24.56, 25.2, 25.4, 25.56, 25.92, 26.12, 26.36, 26.6, 26.76, 26.92, 27.12, 27.52, 27.68, 28.12, 28.32, 28.64, 29.04, 29.2, 29.68, 30.16, 30.52, 30.72, 31.2, 31.4, 31.92, 32.24, 32.48, 32.72, 32.92, 33.44, 33.72, 33.96, 34.12, 34.28, 35.0, 35.6, 35.76, 36.28, 36.62, 36.96]
     }
   },
   "dur": {
@@ -34466,6 +34489,37 @@
     "p4/p7089": 37.3,
     "p4/p7092": 38.3,
     "p4/p7095": 41.9,
-    "p4/p7098": 39.3
+    "p4/p7098": 39.3,
+    "p9001": 19.8,
+    "p9002": 18.9,
+    "p9003": 20.5,
+    "p9004": 20.6,
+    "p9005": 20.6,
+    "p9006": 25.0,
+    "p9007": 14.5,
+    "p9008": 16.5,
+    "p9009": 15.8,
+    "p9010": 14.9,
+    "p9011": 14.2,
+    "p9012": 14.3,
+    "p9013": 14.0,
+    "p9014": 16.4,
+    "p9015": 16.0,
+    "p9016": 16.2,
+    "p9017": 17.9,
+    "p9018": 17.1,
+    "p9019": 20.7,
+    "p9020": 15.0,
+    "p9021": 18.3,
+    "p9022": 17.6,
+    "p9023": 18.0,
+    "p9024": 15.3,
+    "p9025": 16.6,
+    "p9026": 16.3,
+    "p9027": 18.3,
+    "p9028": 15.3,
+    "p9029": 17.2,
+    "p9030": 17.8,
+    "p9031": 18.1
   }
 }
