@@ -413,6 +413,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .tsec .rfh{display:flex;align-items:center;justify-content:space-between;padding-right:0 !important}
 .tall{appearance:none;border:0;background:none;color:var(--ai);font:inherit;font-size:.86rem;font-weight:400;cursor:pointer;padding:0 2px}
 .tall:disabled{color:var(--ink-faint);cursor:default}
+.talls{display:inline-flex;gap:14px}   /* 全選左邊的「清除」（使用者 2026-12-15 指定） */
 .tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
 .tgrid button{appearance:none;font:inherit;font-size:.68rem;white-space:nowrap;padding:.5em 0;border:1px solid var(--rule-strong);border-radius:8px;background:none;color:var(--ink-soft);cursor:pointer}
 .tgrid button[aria-checked="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai);font-weight:500}
@@ -1381,7 +1382,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         </button>
       </div>
       <div class="rfsec tsec">
-        <div class="rfh">測驗範圍<button class="tall" id="ord-all" type="button">全選</button></div>
+        <div class="rfh">測驗範圍<span class="talls"><button class="tall" id="ord-none" type="button">清除</button><button class="tall" id="ord-all" type="button">全選</button></span></div>
         <div class="tgrid" id="ord-tests" role="group" aria-label="測驗範圍"></div>
       </div>
       <div class="lvbtns">
@@ -6263,7 +6264,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function renderOrd(){
     ordSw.setAttribute("aria-checked", state.clozeOrder !== "seq" ? "true" : "false");
   }
-  var ordTests = $("ord-tests"), ordAll = $("ord-all");
+  var ordTests = $("ord-tests"), ordAll = $("ord-all"), ordNone = $("ord-none");
   function allTests(){ var ts = []; CLOZE.forEach(function(q){ var t = testOf(q); if(ts.indexOf(t) === -1) ts.push(t); }); return ts.sort(function(a, b){ return a - b; }); }
   function renderTests(){
     var ts = allTests();
@@ -6274,20 +6275,23 @@ catch(e){ document.documentElement.classList.add("locked"); }
       b.textContent = "TEST " + t;
       b.addEventListener("click", function(){
         var cur = (state.clozeTests || ts).filter(function(x){ return ts.indexOf(x) !== -1; }), on = cur.indexOf(t) !== -1;
-        if(on && cur.length <= 1) return;                       // 至少留一回
+        if(on && cur.length <= 1) return;                       // 至少留一回（按「清除」之後的全空不算，那時是在重選）
         setTests(ts.filter(function(x){ return x === t ? !on : cur.indexOf(x) !== -1; }), ts);
       });
       ordTests.appendChild(b);
     });
     ordAll.disabled = !state.clozeTests;
+    ordNone.disabled = !!state.clozeTests && !state.clozeTests.length;
   }
   function setTests(list, ts){
+    if(!list.length){ state.clozeTests = []; renderTests(); return; }   // 「清除」＝全部取消，等使用者重新勾；空的時候不存、不換題
     state.clozeTests = list.length >= ts.length ? null : list;   // 全部勾選就存成 null：以後新增的測驗也自動算進來
     renderTests();
     if(state.mode === "cloze"){ clearHistory(); state.weak = false; save(); refill(); nextCard(); }   // 馬上照新的範圍重新排、換題
     else save();
   }
   ordAll.addEventListener("click", function(){ if(state.clozeTests) setTests(allTests(), allTests()); });
+  ordNone.addEventListener("click", function(){ setTests([], allTests()); });
   function showOrd(open){
     if(open){
       renderOrd(); renderTests();
@@ -6325,7 +6329,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(state.mode === "cloze"){ clearHistory(); save(); refill(); nextCard(); }   // 馬上照新的順序重新排、換題
     else save();
   });
-  ordDlg.addEventListener("close", function(){ ordLong = false; });
+  ordDlg.addEventListener("close", function(){
+    ordLong = false;
+    if(state.clozeTests && !state.clozeTests.length) setTests(allTests(), allTests());   // 清除後一回都沒勾就關掉：當作全選
+  });
   $("ord-x").addEventListener("click", function(){ showOrd(false); });
   $("ord-close").addEventListener("click", function(){ showOrd(false); });
   ordDlg.addEventListener("click", function(e){
