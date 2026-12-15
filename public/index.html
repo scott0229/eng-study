@@ -522,15 +522,21 @@ header{display:flex;flex-direction:column;gap:14px}
   touch-action:pan-y;              /* 只讓瀏覽器處理上下捲動：左右滑留給換題（下面 swipe），也不會觸發瀏覽器的上一頁手勢 */
 }
 /* 字卡右邊的 >：換下一題（還沒作答時＝跳過，不計分） */
+/* 整條左右邊（卡片內距那 40px，從上到下）都是按鈕：點邊上任何地方＝按 < >（使用者 2026-12-15 指定），滑過整條時箭頭變亮 */
 .card-next{
-  appearance:none;position:absolute;right:0;top:50%;transform:translateY(-50%);   /* 貼近卡片邊緣 */
-  width:2.5rem;height:4.2rem;padding:0;border:0;border-radius:6px;background:none;   /* 寬度不超過卡片左右留的 40px */
+  appearance:none;position:absolute;right:0;top:0;bottom:0;   /* 貼近卡片邊緣，上下拉滿 */
+  width:40px;padding:0;border:0;border-radius:0 2px 2px 0;background:none;   /* 寬度＝卡片左右留的 40px */
   display:grid;place-items:center;color:var(--ink-faint);cursor:pointer;
   touch-action:manipulation;transition:color .12s;
 }
-@media (hover:hover){.card-next:hover{color:var(--ink)}}   /* 滑過只變深，不加底色 */
+.card-next svg{transition:transform .12s}
+@media (hover:hover){
+  .card-next:not(:disabled):hover{color:var(--ink)}   /* 滑過整條：只有箭頭變亮、往外推一點，不加底色（使用者 2026-12-15 指定） */
+  .card-next:not(:disabled):hover svg{transform:translateX(3px)}
+  .card-next.prev:not(:disabled):hover svg{transform:translateX(-3px)}
+}
 /* 字卡左邊的 <：回到上一題，看當時的作答結果（只能看，不能重答） */
-.card-next.prev{right:auto;left:0}
+.card-next.prev{right:auto;left:0;border-radius:2px 0 0 2px}
 /* 左上角的愛心：空心＝不在加強複習，實心＝在加強複習；點一下切換 */
 /* 左上角一排：閱讀測驗的題目編號（6-22）在最左邊，愛心接在它右邊；其他模式只有愛心 */
 .card-tl{position:absolute;top:4px;left:8px;z-index:1;display:flex;align-items:center}
@@ -575,7 +581,6 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 .card-level svg{display:block;flex:none}
 .card-next:disabled{opacity:.25;cursor:default}
-@media (hover:hover){.card-next:disabled:hover{color:var(--ink-faint)}}
 .card-tag{
   position:absolute;top:11px;left:14px;
   font-size:.75rem;font-weight:500;letter-spacing:.03em;color:var(--ink-faint);
@@ -741,16 +746,17 @@ header{display:flex;flex-direction:column;gap:14px}
 
 /* 例句：出題時就顯示英文（幫你從上下文猜意思），翻牌後才出現中文 */
 .card-ex{
+  position:relative;z-index:1;pointer-events:none;   /* 例句往外伸進左右兩條 < > 裡：字疊在上面，點字還是唸例句；字旁邊的空白照樣算點到 < > */
   margin:14px -26px 0;padding-top:10px;border-top:1px dashed var(--rule);   /* 左右往外 26px：虛線和例句的兩邊對齊 < > 箭號的尖端（卡片內距 40px，箭號尖端離卡片邊 14px；使用者 2026-12-09 要的） */
   display:flex;flex-direction:column;gap:2px;text-align:left;
 }
-.ex{font-family:var(--f-word);font-size:1.02rem;line-height:1.45;color:var(--ink);cursor:pointer;transition:color .4s ease-out}
+.ex{pointer-events:auto;font-family:var(--f-word);font-size:1.02rem;line-height:1.45;color:var(--ink);cursor:pointer;transition:color .4s ease-out}
 /* 例句裡的這個單字：金色、加粗（使用者 2026-12-08 從六種標法裡選的）。原本是藍字（--ai），在深色底上比旁邊的白字暗，反而不顯眼。
    深色模式用跟「連對 N 題」一樣的金色；淺色模式的白底上那個金色太淡，換成深一點的琥珀色 */
 .ex b{font-weight:700;color:#8A5A00}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ex b{color:#E8C56B}}
 .ex.lit{color:var(--shu);transition:none}
-.exz{font-size:.85rem;color:color-mix(in srgb, var(--ink-soft) 35%, var(--ink))}   /* 例句的中文翻譯：比原本亮，接近英文例句的顏色 */
+.exz{pointer-events:auto;font-size:.85rem;color:color-mix(in srgb, var(--ink-soft) 35%, var(--ink))}   /* 例句的中文翻譯：比原本亮，接近英文例句的顏色 */
 .card:not(.is-cloze) .card-ex{display:block}   /* 字卡：例句和中文翻譯連在同一段，不換行 */
 .card:not(.is-cloze) .ex,.card:not(.is-cloze) .exz{display:inline}
 .card:not(.is-cloze) .exz{cursor:pointer;margin-left:.5em}   /* 點英文例句才出現的中文翻譯，接在英文後面 */
