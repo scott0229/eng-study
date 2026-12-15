@@ -4670,10 +4670,32 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }
     p1Play(c);
   }
+  var p1Pre = null;                       // 預讀所有 P1 照片（第一次顯示 P1 題目時開始，一張接一張），換題時照片已經在快取裡
+  function p1Preload(){
+    if(p1Pre) return;
+    p1Pre = {};
+    var list = CLOZE.filter(function(q){ return q.part === "p1" && q.img; }), i = 0;
+    var next = function(){
+      if(i >= list.length) return;
+      var q = list[i++], im = new Image();
+      p1Pre[q.id] = im;                               // 留著不放掉，瀏覽器才會把解碼好的照片留在記憶體
+      im.onload = im.onerror = next;
+      im.src = "/img/" + q.img;
+      if(im.decode) im.decode().catch(function(){});
+    };
+    next(); next();
+  }
   function renderPhoto(c){
     var w = document.createElement("div"); w.className = "p1w";
     var f = document.createElement("div"); f.className = "p1f";
-    var im = document.createElement("img"); im.className = "p1img"; im.src = "/img/" + c.img; im.alt = "第 " + c.n + " 題的照片";
+    var im = document.createElement("img"); im.className = "p1img"; im.alt = "第 " + c.n + " 題的照片";
+    if(c.iw && c.ih){                                 // 照片還沒讀進來就先照寬高把位置留好，換題時卡片不會先縮再撐開（使用者 2026-12-15 回報換題時照片卡卡的）
+      im.style.aspectRatio = c.iw + " / " + c.ih;
+      im.style.width = "min(" + c.iw + "px, " + (46 * c.iw / c.ih).toFixed(2) + "vh)";   // 再寬也不超過卡片（CSS 的 max-width:100%）
+    }
+    im.decoding = "sync";                             // 已經預讀好的照片跟卡片同一格畫出來，不會先空一下
+    im.src = "/img/" + c.img;
+    p1Preload();
     im.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });   // 點照片等同按播放／暫停（使用者 2026-12-14 指定）
     f.appendChild(im);
     var b = document.createElement("button"); b.type = "button"; b.className = "p1pp";
@@ -7625,7 +7647,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
       var ps = q.ps && PASSAGES[q.ps];
       return {cloze:true, id:q.id, no:q.no || (i + 1) + ".", q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:ps ? ps.zh : q.zh, why:q.why, point:q.point || "",
-        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || "", img:q.img || ""};
+        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || "", img:q.img || "", iw:q.iw || 0, ih:q.ih || 0};
     });
   }).catch(function(){ CLOZE = []; });
   fetch("/words.json").then(function(res){
