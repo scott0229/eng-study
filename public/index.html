@@ -584,15 +584,15 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 聽力題的難度（2026-12-15 使用者同意）：照書上解答頁每題標的 低｜中｜高，三格一排、這題的那格填色，跟書上一樣；放在字卡右上角 */
 .card-diff{
   position:absolute;top:10px;right:12px;z-index:1;   /* 靠右上角放（使用者 2026-12-15 指定）；作答後右上角有「中」時往左讓開 */
-  display:inline-flex;border:1px solid var(--ink-faint);border-radius:4px;overflow:hidden;
-  font-family:var(--f-ui);font-size:.72rem;font-weight:500;line-height:1;color:var(--ink-faint);white-space:nowrap;
+  display:inline-flex;border:1px solid var(--ink-soft);border-radius:4px;overflow:hidden;
+  font-family:var(--f-ui);font-size:.88rem;font-weight:600;line-height:1;color:var(--ink-soft);white-space:nowrap;   /* 字放大加深：使用者 2026-12-15 說字不夠清楚 */
 }
 .card-diff[hidden]{display:none}
 .card-zh:not([hidden]) + .card-diff{right:calc(10px + 1.9rem + 6px)}
 .card.fxon .card-diff{opacity:0}
-.card-diff i{font-style:normal;padding:3px 4px}
-.card-diff i+i{border-left:1px solid var(--ink-faint)}
-.card-diff i.on{color:var(--card);background:var(--ink-soft)}
+.card-diff i{font-style:normal;padding:4px 6px}
+.card-diff i+i{border-left:1px solid var(--ink-soft)}
+.card-diff i.on{color:var(--card);background:var(--ink)}
 .card-diff i.on.lv3{background:var(--shu)}
 .card-next:disabled{opacity:.25;cursor:default}
 @media (hover:hover){.card-next:disabled:hover{color:var(--ink-faint)}}
