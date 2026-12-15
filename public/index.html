@@ -435,7 +435,7 @@ header{display:flex;flex-direction:column;gap:14px}
   #mode-play:hover:not(:has(.mset:hover)),#mode-cloze:hover:not(:has(.mset:hover)){color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
   #mode-play[aria-pressed="true"]:hover:not(:has(.mset:hover)),#mode-cloze[aria-pressed="true"]:hover:not(:has(.mset:hover)){   /* 考題鈕也要有一樣的 hover 效果（使用者 2026-12-14 指定） */color:var(--paper);background:color-mix(in srgb,var(--ink) 78%,var(--paper))}
 }
-#mode-cloze.rand .mcl::after{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-left:.4em;vertical-align:.12em}
+#mode-cloze.rand .mcl::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-right:.4em;vertical-align:.12em}   /* 紅點放在字的左邊（使用者 2026-12-15 指定） */
 #mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg,#playdlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
 .chk{flex:none;width:20px;height:20px;border:1.5px solid var(--rule-strong);border-radius:5px;display:grid;place-items:center;color:transparent;transition:background .12s,border-color .12s}
