@@ -433,7 +433,7 @@ header{display:flex;flex-direction:column;gap:14px}
 #mode-play .mset svg,#mode-cloze .mset svg{width:17px;height:17px}   /* 考題的設定圖示也一樣加寬（使用者 2026-12-14） */
 #mode-play .mset,#mode-cloze .mset{margin-left:1.1em;padding:0 1.15em 0 1.1em}   /* 分隔線放在字跟齒輪的正中間（使用者 2026-12-14「分隔線沒置中」） */
 /* 滑過播放鈕：底色變一點（使用者 2026-12-14「要有 HOVER 效果」）；滑到右邊的設定圖示時不變，那邊是齒輪轉 */
-#mode-play,#mode-cloze{transition:background-color .15s ease,color .15s ease}
+#mode-play,#mode-cloze{transition:background-color .15s ease}   /* 字色不做漸變：切到英→中時頁面要忙一下，Chrome 的底色漸變在背景跑完了，字色卻卡在選著時的深色，看起來整顆暗掉一段時間（使用者 2026-12-15 回報） */
 @media (hover:hover){
   #mode-play:hover:not(:has(.mset:hover)),#mode-cloze:hover:not(:has(.mset:hover)){color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
   #mode-play[aria-pressed="true"]:hover:not(:has(.mset:hover)),#mode-cloze[aria-pressed="true"]:hover:not(:has(.mset:hover)){   /* 考題鈕也要有一樣的 hover 效果（使用者 2026-12-14 指定） */color:var(--paper);background:color-mix(in srgb,var(--ink) 78%,var(--paper))}
