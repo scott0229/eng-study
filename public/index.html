@@ -716,6 +716,11 @@ header{display:flex;flex-direction:column;gap:14px}
 .p1pp:active{transform:scale(.94) !important}
 /* P3／P4：播放鈕和播放列排一列（鈕不疊在照片上），下面是圖表、作答後的原文 */
 .tkp{display:flex;align-items:center;gap:.8em;margin:.2em 0 .2em}
+/* 英文語速不是 1 時，播放鈕左邊寫速度（使用者 2026-12-15 指定） */
+.p1rate{flex:none;font-size:.85rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ai);white-space:nowrap}
+.p1rate[hidden]{display:none}
+.tkp .p1rate{margin-right:-.4em}
+.p1f .p1rate{position:absolute;right:62px;bottom:21px;color:#fff;line-height:22px;padding:0 .45em;border-radius:999px;background:rgba(20,24,40,.35);text-shadow:0 0 2px rgba(0,0,0,.45)}
 .tkp .p1pp{position:static;flex:none;width:32px;height:32px;background:var(--ai);box-shadow:none}
 .tkp .p1pp svg{filter:none;width:17px;height:17px}   /* 播放鈕 40px 太大，縮成 32px（使用者 2026-12-14 指定） */
 @media (hover:hover){.tkp .p1pp:hover{background:var(--ai);filter:brightness(1.1);box-shadow:none}}
@@ -4712,6 +4717,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
       : '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8.5 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L10 4.64A1 1 0 0 0 8.5 5.5z"/></svg>';
   }
   var p1Tick = setInterval(function(){ if(p1Syn) p1Icon(); }, 300);   // 內建語音沒有事件可以等，用輪詢更新圖示
+  function rateTag(){                     // 播放鈕左邊的速度標籤
+    var t = document.createElement("span"); t.className = "p1rate";
+    rateTagSet(t); return t;
+  }
+  function rateTagSet(t){ t.hidden = state.clozeRate === 1; t.textContent = state.clozeRate + "x"; }
   function p1Stop(){
     if(p1Audio){ try{ p1Audio.pause(); }catch(e){} }
     p1Audio = null; p1Id = null;
@@ -4777,6 +4787,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     f.appendChild(im);
     var b = document.createElement("button"); b.type = "button"; b.className = "p1pp";
     b.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });
+    f.appendChild(rateTag());
     f.appendChild(b);
     w.appendChild(f);
     w.appendChild(p1MakeBar(c));
@@ -4813,6 +4824,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var row = document.createElement("div"); row.className = "tkp ask";
     var b = document.createElement("button"); b.type = "button"; b.className = "p1pp"; b.dataset.say = "播放問句和回應";
     b.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });
+    row.appendChild(rateTag());
     row.appendChild(b);
     row.appendChild(p1MakeBar(c));
     el.cq.appendChild(row);
@@ -4834,6 +4846,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var row = document.createElement("div"); row.className = "tkp";
     var b = document.createElement("button"); b.type = "button"; b.className = "p1pp"; b.dataset.say = c.part === "p3" ? "播放對話" : "播放這段話";
     b.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });
+    row.appendChild(rateTag());
     row.appendChild(b);
     row.appendChild(p1MakeBar(c));
     el.cq.appendChild(row);
@@ -6314,6 +6327,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(RATES.indexOf(v) === -1) return;
     state.clozeRate = v; save(); renderOrd();
     if(p1Audio){ try{ p1Audio.defaultPlaybackRate = p1Audio.playbackRate = v; }catch(err){} }   // 正在播的馬上變速
+    Array.prototype.forEach.call(document.querySelectorAll(".p1rate"), rateTagSet);
   });
   var ordTests = $("ord-tests"), ordAll = $("ord-all"), ordNone = $("ord-none");
   function allTests(){ var ts = []; CLOZE.forEach(function(q){ var t = testOf(q); if(ts.indexOf(t) === -1) ts.push(t); }); return ts.sort(function(a, b){ return a - b; }); }
