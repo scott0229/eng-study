@@ -410,10 +410,9 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 出題設定裡的測驗範圍：一格一回測驗，可以多選（使用者 2026-12-11 指定） */
 .ordsw{border-top:0;margin-top:14px}
 .tsec{border-top:1px solid var(--rule);padding-top:14px;margin-top:0}
-.rsec{border-top:1px solid var(--rule);padding-top:14px;padding-bottom:14px}   /* 英文語速：標題一行，下面六格接成一整條、平分寬度 */
-.rsec .rfh{font-weight:400}
-.rsec .rfopts{display:flex;align-self:stretch;margin:0}
-.rsec .rfopt{flex:1 1 0;min-width:0;padding:.45em 0}
+.rsec{border-top:1px solid var(--rule);padding-top:10px;padding-bottom:10px;flex-direction:row;align-items:center;justify-content:space-between}   /* 英文語速：標題在左，右邊 − 數字 +，跟播放列上面的一樣操作（使用者 2026-12-15 指定；原本是六格選項） */
+.rsec .rfh{font-weight:400;padding-right:0 !important}
+.rsec .p1spd{position:static;transform:none;padding-bottom:0}
 .tsec .rfh{display:flex;align-items:center;justify-content:space-between;padding-right:0 !important}
 .tall{appearance:none;border:0;background:none;color:var(--ai);font:inherit;font-size:.86rem;font-weight:400;cursor:pointer;padding:0 2px}
 .tall:disabled{color:var(--ink-faint);cursor:default}
@@ -718,9 +717,15 @@ header{display:flex;flex-direction:column;gap:14px}
 .tkp{display:flex;align-items:center;gap:.72rem;margin:.2em 0 .2em}   /* 間距用 rem：P2（字大）和 P3／P4 的播放鈕到播放列一樣寬 */
 /* 播放鈕改成方形（圓角），英文語速不是 1 時速度寫在鈕裡的下面（使用者 2026-12-15 指定） */
 .p1pp{border-radius:8px !important}
-.p1pp .p1rate{position:absolute;left:0;right:0;bottom:2px;font-size:10px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;color:inherit;pointer-events:none}
-.p1pp .p1rate[hidden]{display:none}
-.p1pp:has(.p1rate:not([hidden])) svg{transform:translateY(-4px)}
+/* 英文語速放在播放列的正上方，左右有 −／+ 可以直接調（使用者 2026-12-15 指定；原本寫在播放鈕裡） */
+.p1spd{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:8px;padding-bottom:4px;cursor:default;color:var(--ai);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.p1spd .p1rate{min-width:2.4em;text-align:center}
+.p1spd button{appearance:none;border:0;background:var(--ai-wash);color:inherit;font:inherit;font-size:1.2em;width:30px;height:24px;padding:0 0 2px;border-radius:6px;position:relative;cursor:pointer;touch-action:manipulation;display:grid;place-items:center}
+.p1spd button::after{content:"";position:absolute;inset:-10px -10px -5px}   /* 手機上好點：可以點的範圍比看到的大一圈（使用者 2026-12-15 指定） */
+.p1spd button:disabled{opacity:.3;cursor:default}
+@media (hover:hover){.p1spd button:not(:disabled):hover{filter:brightness(.95)}}   /* 不要外框（使用者 2026-12-15 指定） */
+.p1spd button:not(:disabled):active{transform:scale(.94)}
+.p1w .p1bar{margin-top:28px}   /* P1：播放列在照片下面，上面留位置給語速 */
 .tkp .p1pp{position:relative;right:auto;bottom:auto;flex:none;width:32px;height:32px;background:var(--ai-wash);color:var(--ai);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ai) 35%,transparent)}   /* 底色不用深（使用者 2026-12-15 指定）：淡藍底、藍色圖示 */
 .tkp .p1pp svg{filter:none;width:17px;height:17px}   /* 播放鈕 40px 太大，縮成 32px（使用者 2026-12-14 指定） */
 @media (hover:hover){.tkp .p1pp:hover{background:var(--ai-wash);box-shadow:inset 0 0 0 1px var(--ai)}}
@@ -1407,14 +1412,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <!-- 英文語速（使用者 2026-12-15 指定，放第二行）：聽力題（P1–P4）的音檔播放速度，點了馬上生效（正在播的也跟著變）。只記在這台裝置 -->
       <div class="rfsec rsec">
         <div class="rfh">英文語速</div>
-        <div class="rfopts" id="ord-rate" role="group" aria-label="英文語速">
-          <button class="rfopt" type="button" data-v="0.85">0.85</button>
-          <button class="rfopt" type="button" data-v="0.9">0.9</button>
-          <button class="rfopt" type="button" data-v="0.95">0.95</button>
-          <button class="rfopt" type="button" data-v="1">1</button>
-          <button class="rfopt" type="button" data-v="1.05">1.05</button>
-          <button class="rfopt" type="button" data-v="1.1">1.1</button>
-        </div>
+        <div class="p1spd" id="ord-rate" role="group" aria-label="英文語速"><button type="button" class="p1sm" aria-label="語速慢一點" title="語速慢一點">−</button><span class="p1rate"></span><button type="button" class="p1sp" aria-label="語速快一點" title="語速快一點">+</button></div>
       </div>
       <div class="rfsec tsec">
         <div class="rfh">測驗範圍<span class="talls"><button class="tall" id="ord-none" type="button">清除</button><button class="tall" id="ord-all" type="button">全選</button></span></div>
@@ -4716,14 +4714,21 @@ catch(e){ document.documentElement.classList.add("locked"); }
     b.innerHTML = on
       ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
       : '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8.5 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L10 4.64A1 1 0 0 0 8.5 5.5z"/></svg>';
-    b.appendChild(rateTag());                     // 英文語速不是 1：寫在鈕裡的下面
   }
   var p1Tick = setInterval(function(){ if(p1Syn) p1Icon(); }, 300);   // 內建語音沒有事件可以等，用輪詢更新圖示
-  function rateTag(){                     // 播放鈕裡下面的速度（使用者 2026-12-15 指定，原本寫在鈕的左邊）
-    var t = document.createElement("span"); t.className = "p1rate";
-    rateTagSet(t); return t;
+  function rateSync(){                    // 播放列上面的語速：數字和 −／+ 能不能按
+    var i = RATES.indexOf(state.clozeRate);
+    Array.prototype.forEach.call(document.querySelectorAll(".p1spd"), function(w){
+      w.querySelector(".p1rate").textContent = String(state.clozeRate);
+      w.querySelector(".p1sm").disabled = i <= 0;
+      w.querySelector(".p1sp").disabled = i >= RATES.length - 1;
+    });
   }
-  function rateTagSet(t){ t.hidden = state.clozeRate === 1; t.textContent = String(state.clozeRate); }
+  function setRate(v){
+    if(RATES.indexOf(v) === -1) return;
+    state.clozeRate = v; save(); renderOrd(); rateSync();
+    if(p1Audio){ try{ p1Audio.defaultPlaybackRate = p1Audio.playbackRate = v; }catch(err){} }   // 正在播的馬上變速
+  }
   function p1Stop(){
     if(p1Audio){ try{ p1Audio.pause(); }catch(e){} }
     p1Audio = null; p1Id = null;
@@ -4802,6 +4807,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var bar = document.createElement("div"); bar.className = "p1bar"; bar.dataset.id = p1Key(c);
     bar.innerHTML = '<div class="p1track"><div class="p1fill"></div></div><span class="p1time">0:00 / 0:00</span>';
     var tr = bar.querySelector(".p1track");
+    var sp = document.createElement("div"); sp.className = "p1spd";
+    sp.innerHTML = '<button type="button" class="p1sm" aria-label="語速慢一點" title="語速慢一點">−</button><span class="p1rate" aria-label="英文語速"></span><button type="button" class="p1sp" aria-label="語速快一點" title="語速快一點">+</button>';
+    ["pointerdown", "click"].forEach(function(ev){ sp.addEventListener(ev, function(e){ e.stopPropagation(); }); });   // 不要當成點播放列、點卡片
+    sp.querySelector(".p1sm").addEventListener("click", function(){ setRate(RATES[RATES.indexOf(state.clozeRate) - 1]); });
+    sp.querySelector(".p1sp").addEventListener("click", function(){ setRate(RATES[RATES.indexOf(state.clozeRate) + 1]); });
+    tr.appendChild(sp);
+    setTimeout(rateSync, 0);
     var seek = function(e){
       var r = tr.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
       if(p1Id !== p1Key(c) || !p1Audio || !p1Audio.want){ p1Play(c); }   // 還沒按過播放（只預讀了長度）：點播放列也開始播
@@ -6320,17 +6332,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
   var ordRate = $("ord-rate");
   function renderOrd(){
     ordSw.setAttribute("aria-checked", state.clozeOrder !== "seq" ? "true" : "false");
-    Array.prototype.forEach.call(ordRate.querySelectorAll(".rfopt"), function(b){ b.setAttribute("aria-pressed", Number(b.dataset.v) === state.clozeRate ? "true" : "false"); });
+    rateSync();
   }
-  ordRate.addEventListener("click", function(e){
-    var b = e.target.closest && e.target.closest(".rfopt");
-    if(!b) return;
-    var v = Number(b.dataset.v);
-    if(RATES.indexOf(v) === -1) return;
-    state.clozeRate = v; save(); renderOrd();
-    if(p1Audio){ try{ p1Audio.defaultPlaybackRate = p1Audio.playbackRate = v; }catch(err){} }   // 正在播的馬上變速
-    Array.prototype.forEach.call(document.querySelectorAll(".p1rate"), rateTagSet);
-  });
+  ordRate.querySelector(".p1sm").addEventListener("click", function(){ setRate(RATES[RATES.indexOf(state.clozeRate) - 1]); });
+  ordRate.querySelector(".p1sp").addEventListener("click", function(){ setRate(RATES[RATES.indexOf(state.clozeRate) + 1]); });
   var ordTests = $("ord-tests"), ordAll = $("ord-all"), ordNone = $("ord-none");
   function allTests(){ var ts = []; CLOZE.forEach(function(q){ var t = testOf(q); if(ts.indexOf(t) === -1) ts.push(t); }); return ts.sort(function(a, b){ return a - b; }); }
   function renderTests(){
