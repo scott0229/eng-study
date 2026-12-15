@@ -1777,7 +1777,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     sound:true, examples:true,
     fold:{weak:true, all:true},                    // 加強複習、單字表收起來了沒（true＝收起來）；每次進來都收起來，不記上次的狀態
     clozeTests:null,                               // 考題要練哪幾回測驗：null＝全部，不然是 ["1","3"] 這樣的清單（長按考題鈕勾選；只記在這台裝置）
-    clozeRate:1,                                   // 考題的英文語速（聽力音檔的播放速度）：0.85～1.1（出題設定裡選；只記在這台裝置）
+    clozeRate:1,                                   // 考題的英文語速（聽力音檔的播放速度）：0.85～1.1（出題設定、播放列上面都可以調；跟著帳號同步）
     clozeOrder:"rand",                             // 考題的出題順序："rand" 隨機、"seq" 照題號（長按考題鈕選；只記在這台裝置）
     mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
     /* 連續答對幾題放一次特效（0＝關），預設 5；跟著帳號同步。
@@ -4726,7 +4726,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   function setRate(v){
     if(RATES.indexOf(v) === -1) return;
-    state.clozeRate = v; save(); renderOrd(); rateSync();
+    state.clozeRate = v; prefsChanged(); save(); renderOrd(); rateSync();   // 跟著帳號同步：在播放列上調的也存回設定，別台裝置也會跟著（使用者 2026-12-15 指定）
     if(p1Audio){ try{ p1Audio.defaultPlaybackRate = p1Audio.playbackRate = v; }catch(err){} }   // 正在播的馬上變速
   }
   function p1Stop(){
@@ -7604,6 +7604,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
       if((rp.ps === 0 || rp.ps === 1) && !!rp.ps !== state.playSp){ state.playSp = !!rp.ps; changed = true; }
       if((rp.pz === 0 || rp.pz === 1) && !!rp.pz !== state.playZh){ state.playZh = !!rp.pz; changed = true; }
       if((rp.pe === 0 || rp.pe === 1) && !!rp.pe !== state.playEx){ state.playEx = !!rp.pe; changed = true; }
+      if(RATES.indexOf(rp.cr) !== -1 && rp.cr !== state.clozeRate){   // 考題的英文語速：別台裝置改了，這台跟著（正在播的也變速）
+        state.clozeRate = rp.cr; changed = true;
+        try{ rateSync(); if(p1Audio) p1Audio.defaultPlaybackRate = p1Audio.playbackRate = rp.cr; }catch(e){}
+      }
       state.prefsT = rt; state.prefsDirty = false;
     }else if(state.prefsT > rt) state.prefsDirty = true;
     var rn = remote && remote.nick, rnt = rn && typeof rn === "object" ? num(rn.t) : 0;   // 名字：後改的贏
@@ -7632,7 +7636,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         if(state.fsrs[w]) body.fsrs[w] = state.fsrs[w];
       });
     }
-    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, syl:state.syl ? 1 : 0, rt:state.rtFsrs ? 1 : 0, an:state.auto, ky:state.keys, ak:state.ansKeys, hard:state.hard ? 1 : 0, fx2:state.fxEvery, pn:state.playN, ps:state.playSp ? 1 : 0, pz:state.playZh ? 1 : 0, pe:state.playEx ? 1 : 0, t:state.prefsT};
+    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, syl:state.syl ? 1 : 0, rt:state.rtFsrs ? 1 : 0, an:state.auto, ky:state.keys, ak:state.ansKeys, hard:state.hard ? 1 : 0, fx2:state.fxEvery, pn:state.playN, ps:state.playSp ? 1 : 0, pz:state.playZh ? 1 : 0, pe:state.playEx ? 1 : 0, cr:state.clozeRate, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, rv:rvTab() ? 1 : 0, t:state.selT};   // rv：第一排選著「複習」
     if(sentPts >= 0){ body.dev = state.deviceId; body.pts = sentPts; body.ptsE = sentPtsE; }   // 這台拿到的分數，和這台上次歸零的時間

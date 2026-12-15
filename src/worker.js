@@ -31,7 +31,7 @@
 // 每個帳號的紀錄：
 //   marks：單字 -> {r: 答對次數}。
 //   fsrs ：單字 -> [S, D, 上次作答時間（秒）]，起始狀態多一格到期日（見 public/index.html 的 seedFsrs）。
-//   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, mix: 混合要混哪幾種, ex: 字卡顯示例句（1／0）, hard: 選項難度（1＝困難）, fx2: 連對幾題放特效（0＝關；fx 是 2026-12-08 升級前的舊欄位）, ky: 鍵盤設定 {heart, zh, say}（esc／ctrl／space／shift）, ak: 答題用的鍵（["enter","right"] 的子集）, t: 改的時間（毫秒）}
+//   prefs：{again: 剛答錯的字隔幾題, retention: 目標記憶保留率, mix: 混合要混哪幾種, ex: 字卡顯示例句（1／0）, hard: 選項難度（1＝困難）, fx2: 連對幾題放特效（0＝關；fx 是 2026-12-08 升級前的舊欄位）, ky: 鍵盤設定 {heart, zh, say}（esc／ctrl／space／shift）, ak: 答題用的鍵（["enter","right"] 的子集）, cr: 考題的英文語速（0.85～1.1）, t: 改的時間（毫秒）}
 //   pts：分數（每答對一題加分，算法在網頁的 scoreFor）。裝置代號 -> 那台裝置拿到的總分；畫面上顯示全部加起來。只會變多，合併時每台取較大值
 //   ptsE：上次「分數歸零」的時間（點分數可以歸零）。比這個時間舊的分數不收，歸零時 pts 整個清掉
 //   （2026-12-08 一開始是 eggs＝連對特效放過幾次，同一天改成分數；舊的 eggs 不再讀寫）
@@ -716,6 +716,7 @@ function cleanUser(body) {
     if (p.ps === 0 || p.ps === 1) out.prefs.ps = p.ps;           // 複習的播放：唸字母（1＝唸）
     if (p.pz === 0 || p.pz === 1) out.prefs.pz = p.pz;           // 複習的播放：唸中文（1＝唸）
     if (p.pe === 0 || p.pe === 1) out.prefs.pe = p.pe;           // 複習的播放：唸例句（1＝唸）
+    if ([0.85, 0.9, 0.95, 1, 1.05, 1.1].includes(p.cr)) out.prefs.cr = p.cr;   // 考題的英文語速（2026-12-15）
   }
   // 分數：網頁送「這台裝置」的總分，裝置代號在 body.dev
   if (typeof body.dev === "string" && DEV_ID.test(body.dev) && Number.isInteger(body.pts) && body.pts >= 0) {
@@ -830,6 +831,7 @@ function mergeInto(merged, incoming) {
     if (merged.prefs.hard === undefined && (old.hard === 0 || old.hard === 1)) merged.prefs.hard = old.hard;
     if (merged.prefs.fx === undefined && [0, 3, 5, 10, 20].includes(old.fx)) merged.prefs.fx = old.fx;
     if (merged.prefs.fx2 === undefined && [0, 3, 5, 10, 20].includes(old.fx2)) merged.prefs.fx2 = old.fx2;   // 還沒更新的網頁不會送 fx2：留著
+    if (merged.prefs.cr === undefined && [0.85, 0.9, 0.95, 1, 1.05, 1.1].includes(old.cr)) merged.prefs.cr = old.cr;   // 還沒更新的網頁不會送 cr（考題的英文語速）：留著
     changed = true;
   }
   if (incoming.nick && (!merged.nick || incoming.nick.t > merged.nick.t)) { merged.nick = incoming.nick; changed = true; }
