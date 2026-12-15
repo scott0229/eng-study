@@ -410,10 +410,9 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 出題設定裡的測驗範圍：一格一回測驗，可以多選（使用者 2026-12-11 指定） */
 .ordsw{border-top:0;margin-top:14px}
 .tsec{border-top:1px solid var(--rule);padding-top:14px;margin-top:0}
-.rsec{border-top:1px solid var(--rule);padding-top:14px;padding-bottom:14px}   /* 英文語速：標題一行，下面六格接成一整條、平分寬度 */
-.rsec .rfh{font-weight:400}
-.rsec .rfopts{display:flex;align-self:stretch;margin:0}
-.rsec .rfopt{flex:1 1 0;min-width:0;padding:.45em 0}
+.rsec{border-top:1px solid var(--rule);padding-top:10px;padding-bottom:10px;flex-direction:row;align-items:center;justify-content:space-between}   /* 英文語速：標題在左，右邊 − 數字 +，跟播放列上面的一樣操作（使用者 2026-12-15 指定；原本是六格選項） */
+.rsec .rfh{font-weight:400;padding-right:0 !important}
+.rsec .p1spd{position:static;transform:none;padding-bottom:0}
 .tsec .rfh{display:flex;align-items:center;justify-content:space-between;padding-right:0 !important}
 .tall{appearance:none;border:0;background:none;color:var(--ai);font:inherit;font-size:.86rem;font-weight:400;cursor:pointer;padding:0 2px}
 .tall:disabled{color:var(--ink-faint);cursor:default}
@@ -1413,14 +1412,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <!-- 英文語速（使用者 2026-12-15 指定，放第二行）：聽力題（P1–P4）的音檔播放速度，點了馬上生效（正在播的也跟著變）。只記在這台裝置 -->
       <div class="rfsec rsec">
         <div class="rfh">英文語速</div>
-        <div class="rfopts" id="ord-rate" role="group" aria-label="英文語速">
-          <button class="rfopt" type="button" data-v="0.85">0.85</button>
-          <button class="rfopt" type="button" data-v="0.9">0.9</button>
-          <button class="rfopt" type="button" data-v="0.95">0.95</button>
-          <button class="rfopt" type="button" data-v="1">1</button>
-          <button class="rfopt" type="button" data-v="1.05">1.05</button>
-          <button class="rfopt" type="button" data-v="1.1">1.1</button>
-        </div>
+        <div class="p1spd" id="ord-rate" role="group" aria-label="英文語速"><button type="button" class="p1sm" aria-label="語速慢一點" title="語速慢一點">−</button><span class="p1rate"></span><button type="button" class="p1sp" aria-label="語速快一點" title="語速快一點">+</button></div>
       </div>
       <div class="rfsec tsec">
         <div class="rfh">測驗範圍<span class="talls"><button class="tall" id="ord-none" type="button">清除</button><button class="tall" id="ord-all" type="button">全選</button></span></div>
@@ -6340,12 +6332,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
   var ordRate = $("ord-rate");
   function renderOrd(){
     ordSw.setAttribute("aria-checked", state.clozeOrder !== "seq" ? "true" : "false");
-    Array.prototype.forEach.call(ordRate.querySelectorAll(".rfopt"), function(b){ b.setAttribute("aria-pressed", Number(b.dataset.v) === state.clozeRate ? "true" : "false"); });
+    rateSync();
   }
-  ordRate.addEventListener("click", function(e){
-    var b = e.target.closest && e.target.closest(".rfopt");
-    if(b) setRate(Number(b.dataset.v));
-  });
+  ordRate.querySelector(".p1sm").addEventListener("click", function(){ setRate(RATES[RATES.indexOf(state.clozeRate) - 1]); });
+  ordRate.querySelector(".p1sp").addEventListener("click", function(){ setRate(RATES[RATES.indexOf(state.clozeRate) + 1]); });
   var ordTests = $("ord-tests"), ordAll = $("ord-all"), ordNone = $("ord-none");
   function allTests(){ var ts = []; CLOZE.forEach(function(q){ var t = testOf(q); if(ts.indexOf(t) === -1) ts.push(t); }); return ts.sort(function(a, b){ return a - b; }); }
   function renderTests(){
