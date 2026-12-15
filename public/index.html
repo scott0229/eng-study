@@ -451,6 +451,13 @@ header{display:flex;flex-direction:column;gap:14px}
   #mode-play:hover:not(:has(.mset:hover)),#mode-cloze:hover:not(:has(.mset:hover)){color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
   #mode-play[aria-pressed="true"]:hover:not(:has(.mset:hover)),#mode-cloze[aria-pressed="true"]:hover:not(:has(.mset:hover)){   /* 考題鈕也要有一樣的 hover 效果（使用者 2026-12-14 指定） */color:var(--paper);background:color-mix(in srgb,var(--ink) 78%,var(--paper))}
 }
+/* 英→中／中→英／混合也要有一樣的 hover 效果（使用者 2026-12-15「要有HOVER效果」）：跟播放、考題鈕同一套；滑過的那顆左右的分隔線收起來，跟選著時一樣 */
+#mode-card,#mode-zh,#mode-listen,#mode-mix{transition:background-color .15s ease}
+@media (hover:hover){
+  #mode-card:hover,#mode-zh:hover,#mode-listen:hover,#mode-mix:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
+  #mode-card[aria-pressed="true"]:hover,#mode-zh[aria-pressed="true"]:hover,#mode-listen[aria-pressed="true"]:hover,#mode-mix[aria-pressed="true"]:hover{color:var(--paper);background:color-mix(in srgb,var(--ink) 78%,var(--paper))}
+  .seg.sepd button:hover::before,.seg.sepd button:hover + button::before,.seg.sepd button:hover + button[hidden] + button::before{display:none}
+}
 #mode-cloze.rand .mcl::before{content:"";display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#E5352B;margin-right:.4em;vertical-align:.12em}   /* 紅點放在字的左邊（使用者 2026-12-15 指定） */
 #mode-mix,#mode-cloze,.seg,.mixhint,#mixdlg,#orddlg,#playdlg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* 混合的類型：一列一個，右邊是勾選框（使用者 2026-12-08 指定打勾的樣式，可以多選） */
@@ -1433,6 +1440,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
         <button class="setrow" id="ord-rand" type="button" role="switch" aria-checked="true" title="開：題目隨機出。關：照題號順序出">
           <span>隨機出題</span><span class="tgl" aria-hidden="true"></span>
         </button>
+        <!-- 題目難度提示（使用者 2026-12-15 指定，預設關）：開了才在卡片右上角顯示「低｜中｜高」，跟著帳號同步 -->
+        <button class="setrow" id="ord-lv" type="button" role="switch" aria-checked="false" title="開：卡片右上角顯示這題的難度（低／中／高）">
+          <span>題目難度提示</span><span class="tgl" aria-hidden="true"></span>
+        </button>
       </div>
       <!-- 英文語速（使用者 2026-12-15 指定，放第二行）：聽力題（P1–P4）的音檔播放速度，點了馬上生效（正在播的也跟著變）。只記在這台裝置 -->
       <div class="rfsec rsec">
@@ -1803,6 +1814,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     fold:{weak:true, all:true},                    // 加強複習、單字表收起來了沒（true＝收起來）；每次進來都收起來，不記上次的狀態
     clozeTests:null,                               // 考題要練哪幾回測驗：null＝全部，不然是 ["1","3"] 這樣的清單（長按考題鈕勾選；只記在這台裝置）
     clozeRate:1,                                   // 考題的英文語速（聽力音檔的播放速度）：0.85～1.1（出題設定、播放列上面都可以調；跟著帳號同步）
+    clozeLv:false,                                 // 題目難度提示：卡片右上角的「低｜中｜高」要不要顯示（出題設定裡的開關，預設關；使用者 2026-12-15 指定；跟著帳號同步）
     clozeOrder:"rand",                             // 考題的出題順序："rand" 隨機、"seq" 照題號（長按考題鈕選；只記在這台裝置）
     mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
     /* 連續答對幾題放一次特效（0＝關），預設 5；跟著帳號同步。
@@ -1948,6 +1960,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
         if(["p1", "p2", "p3", "p4", "p6", "p7"].indexOf(d.part) !== -1) state.part = d.part;
         if(d.clozeOrder === "seq") state.clozeOrder = "seq";
+        if(d.clozeLv === true) state.clozeLv = true;
         if(RATES.indexOf(d.clozeRate) !== -1) state.clozeRate = d.clozeRate;
         if(Array.isArray(d.clozeTests) && d.clozeTests.length) state.clozeTests = d.clozeTests.map(String);
         if(d.skip && typeof d.skip === "object") state.skip = d.skip;
@@ -2008,7 +2021,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         phrOn:2,
         sound:state.sound, examples:state.examples, syl:state.syl, rtFsrs:state.rtFsrs, auto:state.auto, keys:state.keys, ansKeys:state.ansKeys, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, playN:state.playN, playSp:state.playSp, playZh:state.playZh, playEx:state.playEx, again:state.again, retention2:state.retention, weak:state.weak,
         rt:state.rt, slow:state.slow,
-        marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, part:state.part, clozeOrder:state.clozeOrder, clozeRate:state.clozeRate, clozeTests:state.clozeTests, review:state.review, skip:state.skip,
+        marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, part:state.part, clozeOrder:state.clozeOrder, clozeLv:state.clozeLv, clozeRate:state.clozeRate, clozeTests:state.clozeTests, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
         nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty, lrAdopt:state.lrAdopt, selT:state.selT, selDirty:state.selDirty,
@@ -4984,7 +4997,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cardPart.hidden = false;                        // 愛心右邊寫這題是哪個部分，例如「P2-應答問題」（使用者 2026-12-14 指定）
     el.cardPart.textContent = PART_NAME[c.part] || "";
     var lvI = ["低", "中", "高"].indexOf(c.lv);         // 難度（聽力 P1–P4、閱讀 P5–P6），照書上解答頁標的（cloze.json 的 lv；2026-12-15 使用者同意加的；P7 書上沒有）
-    el.cardDiff.hidden = lvI < 0;
+    el.cardDiff.hidden = lvI < 0 || !state.clozeLv;     // 出題設定的「題目難度提示」關著就不顯示（預設關）
     if(lvI >= 0){
       el.cardDiff.innerHTML = ["低", "中", "高"].map(function(t, i){ return '<i class="' + (i === lvI ? "on lv" + (i + 1) : "") + '">' + t + "</i>"; }).join("");
       el.cardDiff.setAttribute("aria-label", "難度：" + c.lv);   // 不放 title：滑過跳出的說明使用者 2026-12-15 說不需要
@@ -6396,9 +6409,15 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   /* 考題鈕：點一下照舊（選考題／收合那一排）；長按（0.5 秒）或按右鍵＝打開「出題順序」。做法跟混合鈕一樣 */
   var ordDlg = $("orddlg"), ordSw = $("ord-rand"), ordPress = null, ordLong = false, ordPtr = "", ordOpenAt = 0;
-  var ordRate = $("ord-rate");
+  var ordRate = $("ord-rate"), ordLv = $("ord-lv");
+  // 題目難度提示：卡片右上角的「低｜中｜高」，點了馬上生效
+  function lvSync(){
+    var c = state.current;
+    el.cardDiff.hidden = !(state.clozeLv && c && c.cloze && ["低", "中", "高"].indexOf(c.lv) !== -1);
+  }
   function renderOrd(){
     ordSw.setAttribute("aria-checked", state.clozeOrder !== "seq" ? "true" : "false");
+    ordLv.setAttribute("aria-checked", state.clozeLv ? "true" : "false");
     rateSync();
   }
   ordRate.querySelector(".p1sm").addEventListener("click", function(){ setRate(RATES[RATES.indexOf(state.clozeRate) - 1]); });
@@ -6461,6 +6480,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
     e.preventDefault();
     clearTimeout(ordPress);
     if(!ordDlg.open){ if(ordPtr && ordPtr !== "mouse") ordLong = true; openOrdPicker(); }
+  });
+  ordLv.addEventListener("click", function(){
+    state.clozeLv = !state.clozeLv;
+    prefsChanged(); save(); renderOrd(); lvSync();
   });
   ordSw.addEventListener("click", function(){
     state.clozeOrder = state.clozeOrder === "seq" ? "rand" : "seq";   // 隨機出題 ON／OFF 開關（使用者 2026-12-11 指定，原本是順序／隨機兩個選項）
@@ -7724,6 +7747,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         state.clozeRate = rp.cr; changed = true;
         try{ rateSync(); if(p1Audio) p1Audio.defaultPlaybackRate = p1Audio.playbackRate = rp.cr; }catch(e){}
       }
+      if((rp.lv === 0 || rp.lv === 1) && !!rp.lv !== state.clozeLv){ state.clozeLv = !!rp.lv; changed = true; try{ renderOrd(); lvSync(); }catch(e){} }   // 題目難度提示
       state.prefsT = rt; state.prefsDirty = false;
     }else if(state.prefsT > rt) state.prefsDirty = true;
     var rn = remote && remote.nick, rnt = rn && typeof rn === "object" ? num(rn.t) : 0;   // 名字：後改的贏
@@ -7752,7 +7776,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         if(state.fsrs[w]) body.fsrs[w] = state.fsrs[w];
       });
     }
-    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, syl:state.syl ? 1 : 0, rt:state.rtFsrs ? 1 : 0, an:state.auto, ky:state.keys, ak:state.ansKeys, hard:state.hard ? 1 : 0, fx2:state.fxEvery, pn:state.playN, ps:state.playSp ? 1 : 0, pz:state.playZh ? 1 : 0, pe:state.playEx ? 1 : 0, cr:state.clozeRate, t:state.prefsT};
+    if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, syl:state.syl ? 1 : 0, rt:state.rtFsrs ? 1 : 0, an:state.auto, ky:state.keys, ak:state.ansKeys, hard:state.hard ? 1 : 0, fx2:state.fxEvery, pn:state.playN, ps:state.playSp ? 1 : 0, pz:state.playZh ? 1 : 0, pe:state.playEx ? 1 : 0, cr:state.clozeRate, lv:state.clozeLv ? 1 : 0, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
     if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, rv:rvTab() ? 1 : 0, t:state.selT};   // rv：第一排選著「複習」
     if(sentPts >= 0){ body.dev = state.deviceId; body.pts = sentPts; body.ptsE = sentPtsE; }   // 這台拿到的分數，和這台上次歸零的時間
