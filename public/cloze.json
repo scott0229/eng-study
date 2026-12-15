@@ -1,5 +1,5 @@
 {
-  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。 TEST 04 的 P6、P7（131–200，id p4131～p4200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 4-1～4-30。題目照書上印的謄打，書上前後不一致的地方也照留（149 的網址 www.frirus.com 和信箱 customers@fvirus.com；196 的電子郵件寫 khttampa.net、網頁網址卻是 khtstorage.com）。178 書上答案是 B（Cindy Rendowns，售後顧客關懷），D（Robert James，購買）也說得通，照書。 TEST 05 的 P6、P7（131–200，id p5131～p5200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 5-1～5-30（q121～q150）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following advertisement…；164 的 Mayor, Winston Bull 多一個逗號）。149 的漢堡插圖是從書上照片裁下來的（img/t5-149-burger.png）。198 Claude 原本選 C（參加活動），書上答案是 B（至少捐 30 美元：獎牌給參賽者，而參賽要先捐 30 美元），已照書改。185 書上答案是 A（50 公克），但她的特殊茶罐需求寫 None，D（客製茶罐）也說得通，照書。 TEST 06 的 P6、P7（131–200，id p6131～p6200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 6-1～6-30。題目照書上印的謄打，書上的錯字也照留。 TEST 07 的 P6、P7（131–200，id p7131～p7200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 7-1～7-30（q181～q210）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following notice…；191–195 網頁網址 www.carpathianhotels/vouchers 沒有網域結尾）。176 會員方案表在網頁上改成一個方案一列（原本是方案當欄、福利當列的勾選表）；196 意見表的評分照書上解答頁的表格（版面規劃 5、展示品 4、清潔 3、食物 2、員工專業 5）。194 書上答案 60% 是 50% 加 10% 直接相加。 TEST 08 的 P6、P7（131–200，id p8131～p8200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，題庫裡的答案 70 題都跟書上一致。P5（101–130）就是原本的 8-1～8-30，同一天也跟書上解答頁對過，30 題一致。題目照書上印的謄打，書上的錯字也照留（168–171 的信箱 intouchtechology.com、145 的選項沒有 avoided）。190 和 196 我自己作答原本選 B 和 D，書上答案是 D 和 B，照書，解析裡有說明。 TEST 09 的 P6、P7（131–200，id p9131～p9200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁（第 119–128 頁）逐題對過，70 題全部一致。P5（101–130）就是原本的 9-1～9-30（q241～q270）；書上 101–129 那幾頁解答（第 117–118 頁）使用者沒有拍到，只對到 130（D considerably，一致）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following advertisement…；164 信件署名 Dimitri Klashnov、信箱卻是 d.klasnovklimov@…；161 的題目寫 send the mail）。176 書上答案 D 寫「more than 3 windows」，表格其實從 3 扇起就有折扣，照書。 TEST 10 的 P6、P7（131–200，id p10131～p10200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁（第 132–141 頁）逐題對過，70 題全部一致。P5（101–130）就是原本的 10-1～10-30（q271～q300），同一天也跟書上解答頁（第 129–131 頁）對過，30 題全部一致。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following list…；149 的郵遞區號 MD 2120 只有四碼；146 的選項 D 寫 City Planner、文章裡是 City Chief）。196 書上答案 D（可以線上下載），C（可以購買）也說得通，照書；199 書上答案 access ≈ approach，照書。 P1（照片描述，part:\"p1\"）：一題一張照片，img＝public/img/ 裡的檔名；opts 是 (A)～(D) 四個敘述（網頁作答前不顯示，只唸），zh 是四個敘述的翻譯、一行一個；q 是題目表、加強複習清單顯示用的照片簡述。id 是 p＋test＋三位數題號（p1001＝test 1 第 1 題），no 是 test-題號（1-1）。音檔 public/audio/p1/<id>.mp3。TEST 01 的 P1（1–6）2026-12-14 新增，答案照書上的解答頁。 P3（簡短對話，part:\"p3\"）、P4（簡短獨白，part:\"p4\"）：一段對話／獨白配三題，放在 passages（key 是 p＋test＋-l＋第一題題號，p1-l32）：k＝種類（中文）、script＝英文原文（一行一個說話者，M:／W:／W1:／W2: 開頭）、zh＝原文翻譯、audio＝音檔 public/audio/<audio>.mp3（p3/p1032，書附錄音切出來的；載不到時網頁用瀏覽器內建語音唸 script）、g＝圖表題的表格（P7 的寫法，每行 | 開頭）或 img＝public/img/ 裡的圖（alt 是文字說明）。每題 q＝題目、opts＝四個選項（書上有印，網頁作答前就顯示）。id、no 照 P6 的寫法（p1032＝test 1 第 32 題，no 1-32）。TEST 01 的 P3、P4（32–100）2026-12-14 新增：題目、選項、答案、原文照使用者拍的書頁和解答頁（017–033 頁），69 題答案都照書；翻譯、考點、解析是 Claude 照書上的重點寫的。書上的筆誤照留（53–55 原文 changes to the entire；90 題目 why do some people are concerned；83 one of the people who delivers）。 P2（應答問題，part:\"p2\"）：一題一句問句（或直述句）配三個回應，書上都沒有印、只用聽的。q＝問句、opts＝(A)～(C) 三個回應（網頁作答前都不顯示，只播聲音），zh＝問句和三個回應的翻譯（一行一個）。id、no 照 P1 的寫法（p1007＝test 1 第 7 題，no 1-7）。音檔 public/audio/p2/<id>.mp3（書附錄音切出來的；載不到時網頁用瀏覽器內建語音唸）。TEST 01 的 P2（7–31）2026-12-14 新增：問句、回應、答案照使用者拍的書上解答頁（013–017 頁），25 題答案都照書；翻譯、考點、解析是 Claude 照書上的重點寫的。 TEST 02 的聽力（P1–P4，1–100，id p2001～p2100，文章 p2-l32～p2-l98）2026-12-15 新增：P1 的敘述、P2 的問句和回應、P3／P4 的原文和答案照使用者拍的書上解答頁（034–056 頁），P3／P4 的題目和選項照題本（25–31 頁），100 題答案都照書；翻譯照書、考點和解析是 Claude 照書上的重點寫的。音檔是使用者錄的書附整回錄音（♪019-01）照靜音位置切開，每個檔都轉成文字對過。P1 照片、95 題檢查報告、98 題長條圖是從題本照片裁下來的。 P1 的 iw、ih 是照片的寬高（像素），網頁用來在照片讀進來之前先把位置留好；加新照片時要一起填。 TEST 02 的 P1 照片 2026-12-15 放大 1.5 倍並銳化（使用者覺得糊，看過對照圖選的；來源是 LINE 壓過的題本照片，解析度有限）。 TEST 04 的聽力（P1–P4，1–100，id p4001～p4100，文章 p4-l32～p4-l98）2026-12-15 新增：P1 的敘述、P2 的問句和回應、P3／P4 的原文、翻譯和答案照使用者拍的書上解答頁（078–099 頁），P3／P4 的問句照錄音唸的句子、選項是 Claude 照解答頁的中文翻回英文（使用者沒拍到題本，之後拍到要換成書上的字句），62、65、68、95、98 題的圖表用英文表格打，100 題答案都照書；考點和解析是 Claude 照書上的重點寫的。音檔是使用者錄的書附整回錄音照靜音位置切開，每個檔都轉成文字對過。P1 照片是從題本照片裁下來拉正的。",
+  "note": "多益 Part 5 風格的句子填空題，照使用者的 test 分組，每個 test 30 題。每題：id＝內部題號（各裝置的作答紀錄記在這個底下），no＝網頁上顯示的編號「test-題號」（1-1 是 test 1 第 1 題，5-30 是 test 5 第 30 題；使用者原本貼的題號 101–130 對應 1–30），q＝題目（------- 是空格），opts＝四個選項，a＝正確答案的位置（0＝A），zh＝中文翻譯，point＝考點，why＝解析（網頁上先顯示考點，再接解析）。題目和選項是使用者提供的，答案、翻譯、考點、解析是 Claude 寫的。id：第 1–100 題是 s001–s100，第 101 題起用 q 開頭（q101、q102……，照清單順序往下編）；Claude 寫的原創題用 c 開頭，從 c009 開始。id 不要重複使用也不要改：s101–s108、c001–c008 是 2026-12-06 清空的舊題用過的，已經作廢，各裝置的瀏覽器還留著那些 id 的作答紀錄。q111（4-21）跟 s081（3-21）是同一題：使用者的來源裡 test 3 和 test 4 的第 121 題本來就是同一題（2026-12-06 跟解答頁對過），照樣保留。 P6（段落填空，part:\"p6\"）：一篇文章挖四個空，文章放在最上層的 passages（key＝文章代號），每題用 ps 指到它的文章；文章裡 {131} 這種記號是第 131 題的空格。q＝空格所在的那一句（題目表、加強複習清單顯示用），zh＝整篇文章的翻譯放在 passages 的 zh。P6 的 id 是 p＋test＋原本的題號（p1131＝test 1 第 131 題），no 照 P5 的寫法（131 → 1-31）。 P7（閱讀理解，part:\"p7\"）：一組文章配好幾題，文章一樣放在 passages，但用 docs（一篇或好幾篇，每篇 {k:種類（中文，例如「電子郵件」）, text}）不用 text；text 裡空一行分段，「# 」開頭的一行是標題（粗體），每行都以 | 開頭的段落是表格（| 分欄），[1]～[4] 是句子插入題的位置。q＝題目本身（沒有空格），ins＝句子插入題要放進去的那一句（作答後填進正確的位置）。P7 的 id、no 照 P6 的寫法（p1147＝test 1 第 147 題，no 1-47）。 TEST 01 的 P6、P7（131–200）答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，全部一致（155、196 原本 Claude 解的跟書不同，已照書改）。 TEST 02 的 P6、P7（131–200，id p2131～p2200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致。表格第一格可以是空的（|| 開頭）。 TEST 03 的 P6、P7（131–200，id p3131～p3200）2026-12-11 新增，答案在 2026-12-11 跟使用者拍的書上解答頁逐題對過，70 題全部一致；P5（101–130）就是原本的 3-1～3-30（s061～s090），同一天跟書上解答頁對了 101–114、125–130 共 20 題，全部一致；115–124 那一頁解答（書的第 038 頁）使用者沒有拍到，還沒對。題目照書上印的謄打，書上的筆誤也照留（147 的網址 casawillimams、159 選項裡的 Mr. Guy、168 信件抬頭的收件人寫成 Dr. Susan J. Lloyd）。 TEST 04 的 P6、P7（131–200，id p4131～p4200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 4-1～4-30。題目照書上印的謄打，書上前後不一致的地方也照留（149 的網址 www.frirus.com 和信箱 customers@fvirus.com；196 的電子郵件寫 khttampa.net、網頁網址卻是 khtstorage.com）。178 書上答案是 B（Cindy Rendowns，售後顧客關懷），D（Robert James，購買）也說得通，照書。 TEST 05 的 P6、P7（131–200，id p5131～p5200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 5-1～5-30（q121～q150）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following advertisement…；164 的 Mayor, Winston Bull 多一個逗號）。149 的漢堡插圖是從書上照片裁下來的（img/t5-149-burger.png）。198 Claude 原本選 C（參加活動），書上答案是 B（至少捐 30 美元：獎牌給參賽者，而參賽要先捐 30 美元），已照書改。185 書上答案是 A（50 公克），但她的特殊茶罐需求寫 None，D（客製茶罐）也說得通，照書。 TEST 06 的 P6、P7（131–200，id p6131～p6200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 6-1～6-30。題目照書上印的謄打，書上的錯字也照留。 TEST 07 的 P6、P7（131–200，id p7131～p7200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，70 題全部一致。P5（101–130）就是原本的 7-1～7-30（q181～q210）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following notice…；191–195 網頁網址 www.carpathianhotels/vouchers 沒有網域結尾）。176 會員方案表在網頁上改成一個方案一列（原本是方案當欄、福利當列的勾選表）；196 意見表的評分照書上解答頁的表格（版面規劃 5、展示品 4、清潔 3、食物 2、員工專業 5）。194 書上答案 60% 是 50% 加 10% 直接相加。 TEST 08 的 P6、P7（131–200，id p8131～p8200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁逐題對過，題庫裡的答案 70 題都跟書上一致。P5（101–130）就是原本的 8-1～8-30，同一天也跟書上解答頁對過，30 題一致。題目照書上印的謄打，書上的錯字也照留（168–171 的信箱 intouchtechology.com、145 的選項沒有 avoided）。190 和 196 我自己作答原本選 B 和 D，書上答案是 D 和 B，照書，解析裡有說明。 TEST 09 的 P6、P7（131–200，id p9131～p9200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁（第 119–128 頁）逐題對過，70 題全部一致。P5（101–130）就是原本的 9-1～9-30（q241～q270）；書上 101–129 那幾頁解答（第 117–118 頁）使用者沒有拍到，只對到 130（D considerably，一致）。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following advertisement…；164 信件署名 Dimitri Klashnov、信箱卻是 d.klasnovklimov@…；161 的題目寫 send the mail）。176 書上答案 D 寫「more than 3 windows」，表格其實從 3 扇起就有折扣，照書。 TEST 10 的 P6、P7（131–200，id p10131～p10200）2026-12-11 新增，答案在同一天跟使用者拍的書上解答頁（第 132–141 頁）逐題對過，70 題全部一致。P5（101–130）就是原本的 10-1～10-30（q271～q300），同一天也跟書上解答頁（第 129–131 頁）對過，30 題全部一致。題目照書上印的謄打，書上的筆誤也照留（196–200 的題目說明少了 the：refer to following list…；149 的郵遞區號 MD 2120 只有四碼；146 的選項 D 寫 City Planner、文章裡是 City Chief）。196 書上答案 D（可以線上下載），C（可以購買）也說得通，照書；199 書上答案 access ≈ approach，照書。 P1（照片描述，part:\"p1\"）：一題一張照片，img＝public/img/ 裡的檔名；opts 是 (A)～(D) 四個敘述（網頁作答前不顯示，只唸），zh 是四個敘述的翻譯、一行一個；q 是題目表、加強複習清單顯示用的照片簡述。id 是 p＋test＋三位數題號（p1001＝test 1 第 1 題），no 是 test-題號（1-1）。音檔 public/audio/p1/<id>.mp3。TEST 01 的 P1（1–6）2026-12-14 新增，答案照書上的解答頁。 P3（簡短對話，part:\"p3\"）、P4（簡短獨白，part:\"p4\"）：一段對話／獨白配三題，放在 passages（key 是 p＋test＋-l＋第一題題號，p1-l32）：k＝種類（中文）、script＝英文原文（一行一個說話者，M:／W:／W1:／W2: 開頭）、zh＝原文翻譯、audio＝音檔 public/audio/<audio>.mp3（p3/p1032，書附錄音切出來的；載不到時網頁用瀏覽器內建語音唸 script）、g＝圖表題的表格（P7 的寫法，每行 | 開頭）或 img＝public/img/ 裡的圖（alt 是文字說明）。每題 q＝題目、opts＝四個選項（書上有印，網頁作答前就顯示）。id、no 照 P6 的寫法（p1032＝test 1 第 32 題，no 1-32）。TEST 01 的 P3、P4（32–100）2026-12-14 新增：題目、選項、答案、原文照使用者拍的書頁和解答頁（017–033 頁），69 題答案都照書；翻譯、考點、解析是 Claude 照書上的重點寫的。書上的筆誤照留（53–55 原文 changes to the entire；90 題目 why do some people are concerned；83 one of the people who delivers）。 P2（應答問題，part:\"p2\"）：一題一句問句（或直述句）配三個回應，書上都沒有印、只用聽的。q＝問句、opts＝(A)～(C) 三個回應（網頁作答前都不顯示，只播聲音），zh＝問句和三個回應的翻譯（一行一個）。id、no 照 P1 的寫法（p1007＝test 1 第 7 題，no 1-7）。音檔 public/audio/p2/<id>.mp3（書附錄音切出來的；載不到時網頁用瀏覽器內建語音唸）。TEST 01 的 P2（7–31）2026-12-14 新增：問句、回應、答案照使用者拍的書上解答頁（013–017 頁），25 題答案都照書；翻譯、考點、解析是 Claude 照書上的重點寫的。 TEST 02 的聽力（P1–P4，1–100，id p2001～p2100，文章 p2-l32～p2-l98）2026-12-15 新增：P1 的敘述、P2 的問句和回應、P3／P4 的原文和答案照使用者拍的書上解答頁（034–056 頁），P3／P4 的題目和選項照題本（25–31 頁），100 題答案都照書；翻譯照書、考點和解析是 Claude 照書上的重點寫的。音檔是使用者錄的書附整回錄音（♪019-01）照靜音位置切開，每個檔都轉成文字對過。P1 照片、95 題檢查報告、98 題長條圖是從題本照片裁下來的。 P1 的 iw、ih 是照片的寬高（像素），網頁用來在照片讀進來之前先把位置留好；加新照片時要一起填。 TEST 02 的 P1 照片 2026-12-15 放大 1.5 倍並銳化（使用者覺得糊，看過對照圖選的；來源是 LINE 壓過的題本照片，解析度有限）。 TEST 04 的聽力（P1–P4，1–100，id p4001～p4100，文章 p4-l32～p4-l98）2026-12-15 新增：P1 的敘述、P2 的問句和回應、P3／P4 的原文、翻譯和答案照使用者拍的書上解答頁（078–099 頁），P3／P4 的題目和選項照題本（53–59 頁），100 題答案都照書；考點和解析是 Claude 照書上的重點寫的。音檔是使用者錄的書附整回錄音照靜音位置切開，每個檔都轉成文字對過。P1 照片、65 題平面圖、98 題折線圖是從題本照片裁下來拉正的；62、68、95 題的表格用文字打。",
   "items": [
     {
       "id": "s001",
@@ -21521,8 +21521,8 @@
       "opts": [
         "At a subway station",
         "At a bus stop",
-        "In a store",
-        "In a hotel"
+        "At a shop",
+        "At a hotel"
       ],
       "a": 2,
       "point": "對話地點——聽 on sale、the item",
@@ -21536,10 +21536,10 @@
       "n": 33,
       "q": "What is the problem?",
       "opts": [
-        "A clerk is not working today.",
-        "An item is sold out.",
-        "A product is broken.",
-        "A service is unsatisfactory."
+        "A clerk is absent today.",
+        "An item is unavailable.",
+        "A product is not working.",
+        "A service is not satisfactory."
       ],
       "a": 1,
       "point": "問題點——聽 I'm sorry, but",
@@ -21554,9 +21554,9 @@
       "q": "What does the woman say she wants to do?",
       "opts": [
         "Talk to a representative",
-        "Go to other stores",
+        "Visit other stores",
         "Receive a refund",
-        "Cancel an order"
+        "Return the ordered item"
       ],
       "a": 1,
       "point": "女子想做什麼——聽最後的 I think I should",
@@ -21571,9 +21571,9 @@
       "q": "Why is the man calling?",
       "opts": [
         "To register for an event",
-        "To book a room",
+        "To make a reservation",
         "To update some information",
-        "To request a delivery"
+        "To ask for some delivery"
       ],
       "a": 1,
       "point": "來電目的——聽 I'm calling to",
@@ -21587,7 +21587,7 @@
       "n": 36,
       "q": "What event does the man mention?",
       "opts": [
-        "A professional conference",
+        "A professional seminar",
         "A hotel opening",
         "An outdoor activity",
         "A product launch"
@@ -21605,9 +21605,9 @@
       "q": "What additional information does the woman ask for?",
       "opts": [
         "The man's phone number",
-        "A refund account",
+        "A bank account for a refund",
         "The man's registration information",
-        "A description of a defective item"
+        "A description of a faulty item"
       ],
       "a": 2,
       "point": "女子要什麼資訊——聽 if you let me know",
@@ -21624,7 +21624,7 @@
         "At an electronics company",
         "At a gardening supply store",
         "At a convention center",
-        "At a manufacturing plant"
+        "At a manufacturing factory"
       ],
       "a": 0,
       "point": "工作地點——聽開頭的 microwave design",
@@ -21638,7 +21638,7 @@
       "n": 39,
       "q": "What have the men been working on?",
       "opts": [
-        "Hiring new employees",
+        "Recruiting new staff members",
         "Arranging a meeting with clients",
         "Organizing a seminar",
         "Coming up with ideas"
@@ -21656,8 +21656,8 @@
       "q": "What does the woman mention?",
       "opts": [
         "Holding a demonstration",
-        "Giving a speech",
-        "Working overtime",
+        "Giving a presentation",
+        "Working late",
         "Canceling an appointment"
       ],
       "a": 2,
@@ -21672,9 +21672,9 @@
       "n": 41,
       "q": "What is the conversation mainly about?",
       "opts": [
-        "An annual event",
+        "An yearly event",
         "Some printing errors",
-        "A change of location",
+        "A change in locations",
         "Some new participants"
       ],
       "a": 0,
@@ -21689,10 +21689,10 @@
       "n": 42,
       "q": "What is mentioned about the printing shop?",
       "opts": [
-        "It has moved to a larger store.",
-        "It will close next month.",
-        "It is very busy now.",
-        "It will lower its prices."
+        "It has moved to a larger building.",
+        "It will go out of business next month.",
+        "It is currently very busy.",
+        "It will reduce its usual rates."
       ],
       "a": 3,
       "point": "影印店——聽 has promised to provide us with some discounts",
@@ -21706,8 +21706,8 @@
       "n": 43,
       "q": "What is Michael asked to do?",
       "opts": [
-        "Prepare a meeting room",
-        "Reserve a venue",
+        "Set up a meeting room",
+        "Book a place",
         "Design a flyer",
         "Write a budget report"
       ],
@@ -21724,8 +21724,8 @@
       "q": "What did the woman recently do?",
       "opts": [
         "She complained about the cafeteria.",
-        "She completed an employee survey.",
-        "She hired new employees.",
+        "She went over staff surveys.",
+        "She recruited new employees.",
         "She collected some application forms."
       ],
       "a": 1,
@@ -21740,10 +21740,10 @@
       "n": 45,
       "q": "Why does the man say, \"Ah, that makes sense\"?",
       "opts": [
-        "He understands why a renovation is needed.",
-        "He knows that the woman needs help.",
-        "He thinks he has to talk to his department manager.",
-        "He wants to eat at the cafeteria."
+        "He understands why the renovations are needed.",
+        "He knows the woman needs assistance.",
+        "He thinks he should talk to his department manager.",
+        "He wants to have lunch in the cafeteria."
       ],
       "a": 0,
       "point": "說話意圖——Ah, that makes sense 前面在說什麼",
@@ -21757,10 +21757,10 @@
       "n": 46,
       "q": "What does the woman mention about a report?",
       "opts": [
-        "It will be submitted after lunch.",
-        "It will include complaints from new employees.",
-        "It should help improve a facility.",
-        "It must be written by department heads."
+        "It won't be submitted until after lunchtime.",
+        "It will contain complaints from new employees.",
+        "It should help to improve a facility.",
+        "It needs to be written by a department head."
       ],
       "a": 2,
       "point": "報告——聽 I should include it in my report",
@@ -21774,10 +21774,10 @@
       "n": 47,
       "q": "What suggestion does the man make?",
       "opts": [
-        "Hiring skilled employees",
+        "Recruiting skilled workers",
         "Introducing better incentives",
-        "Presenting specific strategies",
-        "Organizing various events"
+        "Coming up with specific strategies",
+        "Organizing a variety of events"
       ],
       "a": 0,
       "point": "男子的建議——聽 it is important to",
@@ -21791,9 +21791,9 @@
       "n": 48,
       "q": "What is the man planning to do?",
       "opts": [
-        "Hold professional events",
-        "Expand into a new business",
-        "Display some products",
+        "Hold a professional event",
+        "Start a new business",
+        "Demonstrate a product",
         "Submit a report"
       ],
       "a": 0,
@@ -21808,10 +21808,10 @@
       "n": 49,
       "q": "What does the man imply when he says, \"It will be a new experience for me\"?",
       "opts": [
-        "He does not think the event will be successful.",
-        "He hopes to hire better staff.",
-        "He is looking forward to the events he will hold.",
-        "He will travel to many places soon."
+        "He doesn't think an event will be successful.",
+        "He hopes to recruit better staff members.",
+        "He is looking forward to hosting his own events.",
+        "He wants to travel to many different areas soon."
       ],
       "a": 2,
       "point": "說話意圖——new experience 後面接期待",
@@ -21826,8 +21826,8 @@
       "q": "What is the woman unable to do?",
       "opts": [
         "Use her credit card",
-        "Contact a client",
-        "Enter a room",
+        "Get in touch with a client",
+        "Access a room",
         "Open her e-mail"
       ],
       "a": 2,
@@ -21842,10 +21842,10 @@
       "n": 51,
       "q": "According to the man, what is happening now?",
       "opts": [
-        "A workshop is being held.",
-        "A new security desk is being installed.",
-        "A company trip is being planned.",
-        "New equipment is being installed."
+        "A training workshop is being held.",
+        "New security desks are being installed.",
+        "A company outing is being planned.",
+        "New devices are being set up."
       ],
       "a": 3,
       "point": "現在發生什麼——聽 currently",
@@ -21860,7 +21860,7 @@
       "q": "What does the man suggest the woman do?",
       "opts": [
         "Talk to a supervisor",
-        "Change some personal information",
+        "Change her personal information",
         "Go on a business trip",
         "Look for her lost item"
       ],
@@ -21877,7 +21877,7 @@
       "q": "What did the man do on his business trip?",
       "opts": [
         "He signed a business contract.",
-        "He attended some events.",
+        "He went to some events.",
         "He gave a speech.",
         "He met with clients."
       ],
@@ -21893,10 +21893,10 @@
       "n": 54,
       "q": "What problem does the man mention?",
       "opts": [
-        "He received fewer applications than expected.",
-        "His company is at a disadvantage in recruiting.",
-        "The job fairs were unsuccessful.",
-        "Competitors released many new products."
+        "He received fewer application forms than expected.",
+        "His company is less competitive in the field.",
+        "A job fair wasn't successful at all.",
+        "Rival companies have released many new items."
       ],
       "a": 1,
       "point": "男子提到的問題——聽 But the thing is",
@@ -21910,10 +21910,10 @@
       "n": 55,
       "q": "What does the woman suggest?",
       "opts": [
-        "Having a meeting",
-        "Hiring more people",
-        "Using online advertisements",
-        "Making a list"
+        "Holding a meeting",
+        "Recruiting more people",
+        "Using an online advertisement",
+        "Drawing up a list"
       ],
       "a": 0,
       "point": "女子的提議——聽 Why don't we",
@@ -21928,9 +21928,9 @@
       "q": "Why is the man calling?",
       "opts": [
         "To rent a vehicle",
-        "To book a hotel room",
+        "To book a room at a hotel",
         "To cancel an appointment",
-        "To make a complaint"
+        "To complain about a service"
       ],
       "a": 0,
       "point": "來電目的——聽 I'm calling to",
@@ -21944,9 +21944,9 @@
       "n": 57,
       "q": "What information does the woman request?",
       "opts": [
-        "Credit card details",
+        "Credit card information",
         "An expiration date",
-        "A shipping method",
+        "The delivery options",
         "The number of people"
       ],
       "a": 3,
@@ -21961,9 +21961,9 @@
       "n": 58,
       "q": "What does the woman suggest the man do?",
       "opts": [
-        "Return to his office first",
+        "Go back to his office first",
         "Receive a repair service",
-        "Send some necessary documents",
+        "Send necessary documents",
         "Visit an office in person"
       ],
       "a": 3,
@@ -21981,7 +21981,7 @@
         "A business trip",
         "A training session",
         "A reimbursement",
-        "A payment method"
+        "A method of payment"
       ],
       "a": 2,
       "point": "對話主題——聽開頭的 reimbursement check",
@@ -22012,10 +22012,10 @@
       "n": 61,
       "q": "According to the man, what probably caused the delay?",
       "opts": [
-        "Some documents have not been submitted.",
+        "Some paperwork hasn't been submitted.",
         "A system has been changed.",
-        "The woman lost some receipts.",
-        "A manager has not approved it yet."
+        "The woman lost some of the receipts.",
+        "The person in charge hasn't given his approval."
       ],
       "a": 1,
       "point": "延誤的原因——聽最後的 because",
@@ -22029,10 +22029,10 @@
       "n": 62,
       "q": "What is the purpose of the man's visit?",
       "opts": [
-        "To visit a former supervisor",
-        "To sign a business contract",
-        "To repair some broken equipment",
-        "To attend a workshop"
+        "He is visiting a former supervisor.",
+        "He is signing a business contract.",
+        "He is fixing some faulty equipment.",
+        "He is attending a training workshop."
       ],
       "a": 2,
       "point": "來訪目的——聽 I'm here to",
@@ -22046,10 +22046,10 @@
       "n": 63,
       "q": "What does the woman say about a visitor's pass?",
       "opts": [
-        "All visitors must have one.",
-        "Visitors can get one in advance.",
-        "A copy of an ID must be submitted.",
-        "Department heads can issue one."
+        "All visitors must obtain one.",
+        "Visitors can get one well in advance.",
+        "A copy of an ID card must be submitted.",
+        "A department head can issue one."
       ],
       "a": 0,
       "point": "訪客證——聽 anyone who accesses our building",
@@ -22080,7 +22080,7 @@
       "n": 65,
       "q": "According to the man, what is the woman about to do?",
       "opts": [
-        "Display her work",
+        "Display her exhibits",
         "Make a phone call",
         "Meet with some artists",
         "Hold an exhibition"
@@ -22114,10 +22114,10 @@
       "n": 67,
       "q": "What does the woman say will happen this afternoon?",
       "opts": [
-        "An exhibition hall will be renovated.",
-        "A meeting with artists will be held.",
-        "A beginner's painting class will be offered.",
-        "A photo will be taken with a famous sculptor."
+        "An exhibition room renovation",
+        "A meeting with other artists",
+        "An introductory painting class",
+        "A photo session with famous sculptors"
       ],
       "a": 1,
       "point": "今天下午——聽 this afternoon's meeting",
@@ -22132,8 +22132,8 @@
       "q": "What are the speakers talking about?",
       "opts": [
         "A product launch",
-        "A defective item",
-        "A business partner",
+        "A faulty product",
+        "A partner company",
         "A recruiting event"
       ],
       "a": 3,
@@ -22150,8 +22150,8 @@
       "opts": [
         "The size of a venue",
         "An application process",
-        "An equipment rental",
-        "A marketing strategy"
+        "The availability of equipment",
+        "Marketing strategies"
       ],
       "a": 0,
       "point": "女子擔心什麼——聽 I'm kind of worried about",
@@ -22692,7 +22692,7 @@
       "n": 71,
       "q": "Where most likely are the listeners?",
       "opts": [
-        "On an airplane",
+        "On a plane",
         "On a bus",
         "On a train",
         "On a subway"
@@ -22710,8 +22710,8 @@
       "q": "What is the cause of the delay?",
       "opts": [
         "Unexpected weather",
-        "A staff shortage",
-        "Faulty equipment",
+        "A lack of staff members",
+        "An equipment malfunction",
         "A mechanical problem"
       ],
       "a": 0,
@@ -22726,10 +22726,10 @@
       "n": 73,
       "q": "What does the speaker say will happen?",
       "opts": [
-        "Passengers will receive souvenirs.",
-        "A route will no longer be in service.",
+        "Passengers will get a souvenir.",
+        "A route will not be available anymore.",
         "Passengers will receive a discount.",
-        "Staff members will handle complaints."
+        "A staff member will deal with complaints."
       ],
       "a": 2,
       "point": "會發生什麼——聽 you will be entitled to",
@@ -22743,9 +22743,9 @@
       "n": 74,
       "q": "Why did the speaker meet with Mr. Jeong?",
       "opts": [
-        "To conduct an interview",
+        "To have an interview",
         "To discuss a contract",
-        "To show him an office",
+        "To show him around an office",
         "To provide some supplies"
       ],
       "a": 1,
@@ -22760,7 +22760,7 @@
       "n": 75,
       "q": "What did Mr. Jeong say he wants to do?",
       "opts": [
-        "Give a speech",
+        "Give a presentation",
         "Transfer overseas",
         "Tour a facility",
         "Arrange an event"
@@ -22779,8 +22779,8 @@
       "opts": [
         "Talk to his manager",
         "Confirm his availability",
-        "Ship some equipment",
-        "Review some documents"
+        "Deliver some equipment",
+        "Review a document"
       ],
       "a": 1,
       "point": "Jeong 先生該做什麼——聽最後的 I'd appreciate it if",
@@ -22795,7 +22795,7 @@
       "q": "What event is being introduced?",
       "opts": [
         "A company banquet",
-        "A workshop",
+        "A training workshop",
         "An awards ceremony",
         "A product launch"
       ],
@@ -22811,9 +22811,9 @@
       "n": 78,
       "q": "What did Ray Anderson recently do?",
       "opts": [
-        "He gave a speech.",
+        "He gave a presentation.",
         "He negotiated a contract.",
-        "He supervised a project.",
+        "He oversaw a project.",
         "He hired new employees."
       ],
       "a": 2,
@@ -22828,10 +22828,10 @@
       "n": 79,
       "q": "According to the speaker, what will happen after the event?",
       "opts": [
-        "There will be a tour of a facility.",
-        "Attendees will test sample models.",
-        "Some beverages will be served.",
-        "Participants will receive vouchers."
+        "A tour of some facilities will be conducted.",
+        "The attendees will test a sample model.",
+        "Some beverages will be provided.",
+        "The attendees will receive a coupon."
       ],
       "a": 3,
       "point": "活動結束後——聽 after the event",
@@ -22845,10 +22845,10 @@
       "n": 80,
       "q": "According to the speaker, what is the company trying to do?",
       "opts": [
-        "Revise a company policy",
+        "Change some company policies",
         "Analyze customer complaints",
-        "Improve employees' knowledge",
-        "Expand its overseas business"
+        "Improve the knowledge of the staff",
+        "Expand its business overseas"
       ],
       "a": 2,
       "point": "公司想做什麼——聽 we'd like all staff members to be aware of",
@@ -22862,10 +22862,10 @@
       "n": 81,
       "q": "What does the speaker mean when she says, \"I think you can guess what they are\"?",
       "opts": [
-        "The listeners probably know what the compensation will be.",
-        "The listeners will be able to handle difficult situations.",
-        "The listeners have already met with other managers.",
-        "The listeners will attend different seminars."
+        "The listeners may already know about the compensation.",
+        "The listeners will be able to deal with tough situations.",
+        "The listeners have already met with some supervisors.",
+        "The listeners will be attending many different seminars."
       ],
       "a": 0,
       "point": "說話意圖——they 指前面的 perks",
@@ -22879,10 +22879,10 @@
       "n": 82,
       "q": "What will listeners receive for performing well?",
       "opts": [
-        "A promotion to manager",
-        "Extra days off",
-        "A plaque with their names",
-        "State-of-the-art electronic devices"
+        "Promotion to manager",
+        "Additional vacation days",
+        "Plaque with their names on them",
+        "State-of-the-art electronics"
       ],
       "a": 1,
       "point": "表現好會得到什麼——聽 perform well",
@@ -22898,7 +22898,7 @@
       "opts": [
         "A tenant",
         "A salesperson",
-        "A subscriber",
+        "A service user",
         "A customer service representative"
       ],
       "a": 2,
@@ -22913,10 +22913,10 @@
       "n": 84,
       "q": "What does the woman imply when she says, \"I don't get how this could happen\"?",
       "opts": [
-        "She thinks her delivery has been lost.",
+        "She thinks her delivery is missing in transit.",
         "She is satisfied with the customer service.",
         "She thinks the amount on a bill is wrong.",
-        "She is surprised by a friendly employee."
+        "She is surprised by the friendly employees."
       ],
       "a": 2,
       "point": "說話意圖——前面說帳單金額不對",
@@ -22930,10 +22930,10 @@
       "n": 85,
       "q": "What does the woman want to do?",
       "opts": [
-        "Subscribe to another package",
+        "Sign up for another package",
         "Switch to another provider",
-        "Visit a branch in person",
-        "Discuss a problem with a manager"
+        "Visit a branch office in person",
+        "Discuss an issue with a supervisor"
       ],
       "a": 3,
       "point": "女子想做什麼——聽 I'd like to",
@@ -22947,10 +22947,10 @@
       "n": 86,
       "q": "What type of business is being discussed?",
       "opts": [
-        "A newspaper",
+        "A newspaper company",
         "An electronics business",
-        "A grocery chain",
-        "A recruiting agency"
+        "A grocery store chain",
+        "A job recruiting agency"
       ],
       "a": 1,
       "point": "什麼樣的公司——聽 home appliances",
@@ -22964,10 +22964,10 @@
       "n": 87,
       "q": "What will some customers receive?",
       "opts": [
-        "Gift certificates",
-        "Free food",
-        "Free products",
-        "Catalogues"
+        "A gift certificate",
+        "Complimentary food",
+        "A free product",
+        "A catalog"
       ],
       "a": 2,
       "point": "顧客會得到什麼——聽 complimentary item",
@@ -22979,12 +22979,12 @@
       "part": "p4",
       "ps": "p4-l86",
       "n": 88,
-      "q": "Why does the speaker say, \"So, take advantage of this marvelous offer now\"?",
+      "q": "Why does the speaker say \"So, take advantage of this marvelous offer now\"?",
       "opts": [
-        "To recommend signing a contract immediately",
-        "To prove that a product is selling well",
-        "To announce that a company will close soon",
-        "To indicate that listeners should act right away"
+        "To suggest that a contract be made now",
+        "To show that a product is selling well",
+        "To announce that a company is closing down",
+        "To point out that the listeners should hurry"
       ],
       "a": 3,
       "point": "說話意圖——take advantage of ... now",
@@ -23001,7 +23001,7 @@
         "Potential entrepreneurs",
         "Business owners",
         "Professional retailers",
-        "City commuters"
+        "Commuters to a city"
       ],
       "a": 0,
       "point": "誰會有興趣——聽開頭的問句",
@@ -23015,8 +23015,8 @@
       "n": 90,
       "q": "What is mentioned about Indie Work?",
       "opts": [
-        "It provides start-up funds.",
-        "It searches for new clients.",
+        "It provides startup funds.",
+        "It searches for new customers.",
         "It offers vocational education and training.",
         "It advertises businesses for a small fee."
       ],
@@ -23030,12 +23030,12 @@
       "part": "p4",
       "ps": "p4-l89",
       "n": 91,
-      "q": "How can listeners get a free catalogue?",
+      "q": "How can listeners get a free catalog?",
       "opts": [
-        "By visiting a website",
-        "By proving they have a new company",
+        "By going to a website",
+        "By proving they have new businesses",
         "By calling Indie Work immediately",
-        "By visiting Indie Work's headquarters"
+        "By visiting Indie Work's main office"
       ],
       "a": 2,
       "point": "免費型錄——聽 If you call us right now",
@@ -23049,10 +23049,10 @@
       "n": 92,
       "q": "What is the most important element to the hotel's success?",
       "opts": [
-        "Different types of food services",
-        "The ability to serve diverse clients",
-        "State-of-the-art facilities",
-        "Worldwide fame"
+        "Its different types of catering services",
+        "Its ability to serve diverse clients",
+        "Its state-of-the-art facilities",
+        "Its worldwide recognition"
       ],
       "a": 1,
       "point": "成功的關鍵——聽開頭的 the key point",
@@ -23083,10 +23083,10 @@
       "n": 94,
       "q": "What does the speaker mention about the information center?",
       "opts": [
-        "Its business hours have been reduced.",
-        "It is known for its friendly service.",
-        "Its staff members speak many languages.",
-        "Customers have often praised its receptionists."
+        "Its business hours have been shortened.",
+        "It is known for its friendly services.",
+        "Its employees are good at foreign languages.",
+        "Guests have complemented its receptionists several times."
       ],
       "a": 2,
       "point": "服務中心——聽最後一句",
@@ -23100,10 +23100,10 @@
       "n": 95,
       "q": "Why is the speaker calling?",
       "opts": [
-        "A product is broken.",
+        "A product has been damaged.",
         "She was overcharged.",
-        "An order has not been delivered.",
-        "She does not know what to order."
+        "A delivery has not been made.",
+        "She doesn't know what to order."
       ],
       "a": 2,
       "point": "來電目的——聽 it seems like",
@@ -23118,9 +23118,9 @@
       "q": "Look at the graphic. Which item does the speaker talk about?",
       "opts": [
         "Copy paper",
-        "Ink cartridges",
-        "Monitors",
-        "Chairs"
+        "Ink Cartridge",
+        "Monitor",
+        "Chair"
       ],
       "a": 2,
       "point": "看訂購單——聽 July 26",
@@ -23135,7 +23135,7 @@
       "q": "What does the speaker say she may do?",
       "opts": [
         "Take follow-up action",
-        "Send a confirmation by e-mail",
+        "E-mail a confirmation",
         "Make a phone call",
         "Repair some equipment"
       ],
@@ -23154,7 +23154,7 @@
         "At an online shopping mall",
         "At a real estate agency",
         "At an electronics company",
-        "At a publishing company"
+        "At a publishing house"
       ],
       "a": 2,
       "point": "說話者在哪裡工作——聽 at Graham Home Appliances",
@@ -23185,9 +23185,9 @@
       "n": 100,
       "q": "According to the speaker, what does the business plan to do next quarter?",
       "opts": [
-        "Renovate its offices",
+        "Renovate some offices",
         "Relocate its headquarters",
-        "Hire more staff",
+        "Expand its workforce",
         "Promote some employees"
       ],
       "a": 2,
@@ -25716,21 +25716,22 @@
       "script": "M: Excuse me. I'm here to repair a copy machine in one of the departments. Should I sign in here at the security desk before I go up?\nW: Yes, anyone who accesses our building must sign in and get a visitor's pass. Please show me a photo ID and write down your name here on the list.\nM: Ah, thank you. By the way, I got a phone call from Mr. Jackson, but I didn't see his name on the directory at the entrance.\nW: Oh, I'm sorry. He just started working here yesterday, and we asked to change that information. But, we are still waiting. You will be able to see him in the Advertising Department.",
       "zh": "男：不好意思。我來這是要修理某個部門的印表機。我上去前應該在保全處登記嗎？\n女：是的，任何想進到我們大樓的人都必須登記並獲得訪客通行證。請提供有照片的證件並在這清單上簽名。\n男：嗯，謝謝。順帶一提，我接到 Jackson 先生的電話，但是我在入口的名單上並沒有找到他的名字。\n女：喔，抱歉。他昨天才剛開始在這工作，我們有要求更改資訊。不過，我們還在等。你可以到廣告部門找到他。",
       "audio": "p3/p4062",
-      "g": "# Directory\n|Jamie Min|Accounting\n|Gary Moore|Human Resources\n|Kelly Henderson|Advertising\n|Roy Oswalt|Product Design"
+      "g": "|Supervisor|Department\n|Jamie Min|Accounting\n|Gary Moore|Human Resources\n|Kelly Henderson|Advertising\n|Roy Oswalt|Product Designs"
     },
     "p4-l65": {
       "k": "對話和地圖",
       "script": "M: Jane, it seems like you're on your way out to meet with some painters for our new exhibition. But, before you go, can you just take a look at this floorplan to see where we should set up our exhibits?\nW: Sure. Oh, has the floorplan been finalized?\nM: That's right. Well, Exhibition Room 1 and 2 are going to be used for the exotic sculptures. And, your paintings will be displayed in the room next to the Information Kiosk, so there will be a lot of people visiting that room.\nW: That sounds great. I guess you have been assigned the room right next to mine, right?\nM: Yes, we have totally different painting styles, so people can compare our work.\nW: Okay. But I think we should tell the other painters and sculptors about it at this afternoon's meeting. Then, they can consider the room for their exhibits.",
       "zh": "男：Jane，看起來妳似乎要去見要參加我們展覽的畫家。不過在妳出發之前，妳可以看看這個平面圖，看一下午我們應該在哪裡設置我們的展覽嗎？\n女：好喔。喔，平面圖已經定案了嗎？\n男：是的。嗯，展覽廳 1 和 2 將用來展示外國雕塑。而且，妳的畫作將會在櫃檯旁的展覽廳內展示，因此會有很多人參觀那個廳。\n女：聽起來不錯。我猜你被分配到我旁邊的廳，對嗎？\n男：對，我們完全不一樣的繪畫風格，因此大家可以比較我們的作品。\n女：好的。但我想我們應該在今天下午的會議，告訴其他畫家和雕塑家這件事。然後他們就可以考慮在哪一個廳展示他們的作品。",
       "audio": "p3/p4065",
-      "g": "# Floor Plan\n|Exhibition Room 1|Exhibition Room 2|Gift Shop\n| | |Information Kiosk\n|Exhibition Room 3|Exhibition Room 4|"
+      "img": "t4-p3-65-map.png",
+      "alt": "平面圖：上排 Exhibition Room1、Exhibition Room2、Gift Shop；Gift Shop 下面是 Information；下排 Exhibition Room3、Exhibition Room4（Room4 在 Information 正下方）"
     },
     "p4-l68": {
       "k": "對話和目錄",
       "script": "M: Hailey, the job fair we are hosting soon is being advertised everywhere, including on TV and newspapers and in magazines. I'm pretty sure there will be so many participants.\nW: I think so. But, I'm kind of worried about the capacity of the hall we already reserved. I really don't think it can accommodate many people.\nM: Hmm, that makes sense. I think we should contact some other places to figure out if their schedules are okay.\nW: Well, I heard that the convention hall on Bamboo Road is one of the biggest venues. Why don't we give them a call and check?",
       "zh": "男：Hailey，我們即將舉辦的徵才活動，已經在各處投放廣告，包括電視，報紙跟雜誌上。我敢肯定當天會有很多參與者。\n女：我也是這麼認為。不過我有點擔心我們已預約的場地可以容納的人數。我真的不認為那裡可以容許多人。\n男：嗯，有道理。我想我們應該聯絡其他會場，確定一下是否還有可以預訂的廳。\n女：好，我聽說有一個會場位在 Bamboo 路上，是最大的會場之一。我們何不打給他們確認看看？",
       "audio": "p3/p4068",
-      "g": "# Convention Halls\n|Crystal Hall|1101 Millstream Road\n|Mcpherson Hall|405 Bamboo Road\n|Oak Hill Hall|332 Oak Hill Street\n|Granderson Hall|227 45th Avenue"
+      "g": "|Convention Halls|Address\n|Crystal Hall|1101 Millstream Way\n|Mcpherson Hall|405 Bamboo Road\n|Oak Hill Hall|332 Oak Hill Street\n|Granderson Hall|227 45 Avenue"
     },
     "p4-l71": {
       "k": "廣播",
@@ -25785,14 +25786,15 @@
       "script": "W: Hello, Mr. Gibson. This is Irene calling from Quantum Co. I checked our order form for this month, and it seems like some of the items on the list have not yet been delivered. We ordered them on July 26 and were supposed to receive them on 28, but I don't think you've sent them to us yet. So, could you please get them to us as soon as possible? We need them to get ready for our event. If you have any problems, please let me know so we can try to look for another option immediately. You can give me a call whenever you need to contact me. Thank you.",
       "zh": "女：哈囉，Gibson 先生。我是 Quantum 公司的 Irene。我檢查了本月的訂購單，發現清單上的某些品項仍尚未送達。我們在 7 月 26 日訂購，並預期在 7 月 28 日收到，但我認為你們根本還沒寄出。因此，你有辦法盡快把東西送過來嗎？我們要在活動中使用它們。如果你有任何問題，請聯絡我們，以便讓我們立即去尋找其他方案。你有空的時候可以隨時打給我。謝謝。",
       "audio": "p4/p4095",
-      "g": "# Order Form (July)\n|Order Date|Item|Quantity|Price\n|7/15|Copy paper|10|$100\n|7/20|Ink cartridges|7|$280\n|7/26|Monitors|3|$450\n|7/28|Chairs|5|$750"
+      "g": "# Order Form (July)\n|Order Date|Item|Amount|Price\n|July 15|Copy paper|10|$100\n|July 20|Ink Cartridge|7|$280\n|July 26|Monitor|3|$450\n|July 28|Chair|5|$750"
     },
     "p4-l98": {
       "k": "會議摘要和圖表",
       "script": "M: Good afternoon, everybody. I'm going to start this meeting by talking about how we are able to open more branches nationwide. Basically, at Graham Home Appliances, we need to open at least twenty more new branch offices in the next quarter. As you can see, the sales figures in September were the most disappointing ever. The reason that we didn't have any new products on the market in the first half of the month while we focused more on some research and development projects. The second lowest month was when some of the departments were understaffed, so many of our employees had a hard time. Next quarter, we have to increase our sales by hiring more staff members and releasing new kitchen appliances.",
       "zh": "男：各位午安。我今天在會議開始，要談談我們要如何在國內設立更多分公司。基本上，我們 Graham 家電必須在下一季啟用至少 20 家分公司。如各位所見，我們在九月的銷售額是史上最低。原因是雖然我們重點放在更多研發的專案上，但是我們在該前半個月並沒有推出任何新產品到市面上。第二低的月份是因為某些部門人力不足，所以許多員工都心力憔悴。在下一季，我們必須透過聘僱更多工作人員並發佈新的廚房電器以增加我們銷售額。",
       "audio": "p4/p4098",
-      "g": "# Sales\n|June|70\n|July|50\n|August|60\n|September|38"
+      "img": "t4-p4-98-chart.png",
+      "alt": "折線圖 Sales：June 70、July 約 50、August 約 60、September 約 40"
     }
   },
   "dur": {
