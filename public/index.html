@@ -598,6 +598,7 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 .card-diff[hidden]{display:none}
 .card-zh:not([hidden]) + .card-diff{right:calc(10px + 1.9rem + 6px)}
+.card:has(> .card-send:not([hidden])) .card-diff{right:calc(8px + 2.2rem + 2px + 2 * (.85rem + 1px) + .7rem + 2px)}   /* 登入有好友時 P5 右上角還有「出題」：難度框再往左讓到「出題」左邊，不然「高」會被蓋住（使用者 2026-12-15 回報重疊） */
 .card.fxon .card-diff{opacity:0}
 .card-diff i{font-style:normal;padding:3px 5px}
 .card-diff i+i{border-left:1px solid var(--ink-faint)}
