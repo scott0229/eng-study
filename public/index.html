@@ -5078,8 +5078,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var z = document.createElement("span");
       if(state.current.cloze && (state.current.part === "p1" || state.current.part === "p2")){   // 照片描述、應答問題：作答前只寫 (A)～(D)，作答後才寫出敘述
         z.className = "cw"; z.textContent = "(" + "ABCD".charAt(state.choices.indexOf(c)) + ")" + (state.revealed ? " " + c.w : "");
-        // 照片描述：作答後敘述下面寫中文翻譯（使用者 2026-12-15 指定「答題之後，4個答案鈕要顯示中文」）；翻譯取 zh 裡 (A)～(D) 開頭那一行
-        if(state.revealed && state.current.part === "p1" && state.current.zh){
+        // 照片描述、應答問題：作答後敘述／回應下面寫中文翻譯（使用者 2026-12-15 指定「答題之後，4個答案鈕要顯示中文」，P2 同一天也要）；翻譯取 zh 裡 (A)～(D) 開頭那一行
+        if(state.revealed && state.current.zh){
           var lt = "(" + "ABCD".charAt(state.choices.indexOf(c)) + ")", zl = state.current.zh.split("\n").filter(function(t){ return t.indexOf(lt) === 0; })[0];
           if(zl){ var zz = document.createElement("span"); zz.className = "czh"; zz.textContent = zl.slice(lt.length).trim(); z.appendChild(zz); }
         }
