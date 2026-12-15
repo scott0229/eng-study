@@ -367,6 +367,16 @@ header{display:flex;flex-direction:column;gap:14px}
 .frqcard .fq{font-family:var(--f-word);font-size:1.08rem;line-height:1.6;text-align:left}
 .frqcard .fspk{appearance:none;border:0;background:none;color:var(--ai);cursor:pointer;padding:6px;display:grid;place-items:center}
 #frq-ch{margin-top:6px;max-width:none}
+/* 朋友出的 P1–P4、P6、P7（2026-12-15）：沿用字卡的 .cq.p6／.cq.p7／.p1w 樣式，文章框矮一點，對話框裡還放得下選項 */
+.frq.frqw{width:560px}
+.frqcard .fpart{align-self:flex-start;font-size:calc(.78rem + 1px);color:var(--ink-soft);font-family:var(--f-ui)}
+.frqcard .cq{width:100%;max-width:none;margin-top:0;text-align:left}
+.frqcard .cq.p6 .psb,.frqcard .cq.p7 .rd{max-height:34vh;max-height:34dvh}
+.frqcard .p1w{margin-top:0}
+.frqcard .p1img{max-height:30vh;max-height:30dvh}
+.frqcard .tkp{margin-top:30px}
+.frqcard .tkp.ask{margin:30px auto 0}
+.frqcard .cq.p7 .rq{margin-top:.6em}
 #frq-ch .cw{font-family:var(--f-word);font-size:1.1rem}
 #kb-rows .kbopts button{min-width:0;padding-left:.45em;padding-right:.45em}   /* 手機上四顆鍵放得下 */   /* 手機上「標為複習」不要斷成兩行 */
 #acctdlg{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
@@ -4562,6 +4572,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
     upd();
   }
   function renderPassage(c){
+    var box = psBox(c, state.revealed, function(q){ return subDone[q.id]; }, switchSub);
+    el.cq.appendChild(box);
+    psScroll(box);
+  }
+  /* P6 的文章：c 那一格作答前是橘框、作答後填上答案；其他空格 filled(q) 為真就填上答案。onGo 有給的話點別的空格切過去。
+     字卡和朋友出的題共用（2026-12-15） */
+  function psBox(c, revealed, filled, onGo){
     var ps = c.ps;
     /* 空格寫的是這篇裡的第幾個（1、2、3、4），不寫原本的題號 131–134（使用者 2026-12-11 指定）；標題的題號範圍也跟著換 */
     var nums = [];
@@ -4577,17 +4594,19 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var n = +seg, q = CLOZE.filter(function(x){ return x.ps === ps && x.n === n; })[0];
       var b = document.createElement("span");
       if(n === c.n){
-        if(state.revealed){ b.className = "fill"; b.textContent = c.w; }
+        if(revealed){ b.className = "fill"; b.textContent = c.w; }
         else{ b.className = "blank cur"; b.textContent = lab(n); }
-      }else if(q && subDone[q.id]){ b.className = "fill done"; b.textContent = q.w; }
+      }else if(q && filled(q)){ b.className = "fill done"; b.textContent = q.w; }
       else{ b.className = "blank"; b.textContent = lab(n); }
-      if(q && q !== c){ b.classList.add("go"); b.setAttribute("role", "button"); b.title = "切到第 " + lab(n) + " 小題"; b.addEventListener("click", function(e){ e.stopPropagation(); switchSub(q); }); }
+      if(onGo && q && q !== c){ b.classList.add("go"); b.setAttribute("role", "button"); b.title = "切到第 " + lab(n) + " 小題"; b.addEventListener("click", function(e){ e.stopPropagation(); onGo(q); }); }
       body.appendChild(b);
     });
     box.appendChild(body);
     });
     wrapHead(box);
-    el.cq.appendChild(box);
+    return box;
+  }
+  function psScroll(box){
     /* 文章在框裡捲動時：現在這一題的空格（或剛填上的答案）不在看得到的範圍，就捲到框的中間 */
     var curB = box.querySelector(".blank.cur") || box.querySelector(".fill:not(.done)");
     if(curB && box.scrollHeight > box.clientHeight){
@@ -4603,14 +4622,34 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function renderReading(c){
     var ps = c.ps;
     var set = CLOZE.filter(function(x){ return x.ps === ps; }).sort(function(a, b){ return a.n - b.n; });
+    var wrap = rdDocs(c, state.revealed);
+    el.cq.appendChild(wrap);
+    watchScroll(wrap);
+    var q = document.createElement("div"); q.className = "rq";
+    var nos = document.createElement("div"); nos.className = "rqns";   // 這一大題的小題編號一排：橘框＝現在這一題，點別的數字切過去
+    set.forEach(function(x, i){
+      var no = document.createElement("button"); no.type = "button"; no.className = x === c ? "rqn cur" : "rqn"; no.textContent = i + 1;
+      if(x !== c){ no.title = "切到第 " + (i + 1) + " 小題"; no.addEventListener("click", function(e){ e.stopPropagation(); switchSub(x); }); }
+      else no.setAttribute("aria-current", "true");
+      nos.appendChild(no);
+    });
+    q.appendChild(nos);
+    c.q.split("\n").forEach(function(l, i){
+      var s = document.createElement(i ? "div" : "span"); if(i) s.className = "rqs"; s.textContent = l; q.appendChild(s);
+    });
+    el.cq.appendChild(q);
+  }
+  /* P7 的文章（一篇或兩、三篇）：字卡和朋友出的題共用（2026-12-15） */
+  function rdDocs(c, revealed){
+    var ps = c.ps;
     var insQ = !!c.ins, right = insQ ? c.w : "";
     var wrap = document.createElement("div"); wrap.className = "rd";
     function inline(node, line){                   // 一行文字：[1]～[4] 變成小方框
       line.split(/(\[[1-4]\])/).forEach(function(seg){
         if(!/^\[[1-4]\]$/.test(seg)){ if(seg) node.appendChild(document.createTextNode(seg)); return; }
         var m = document.createElement("span");
-        if(insQ && state.revealed && seg === right){ m.className = "fill"; m.textContent = c.ins; }
-        else{ m.className = "mk" + (insQ && !state.revealed ? " cur" : ""); m.textContent = seg.slice(1, 2); }
+        if(insQ && revealed && seg === right){ m.className = "fill"; m.textContent = c.ins; }
+        else{ m.className = "mk" + (insQ && !revealed ? " cur" : ""); m.textContent = seg.slice(1, 2); }
         node.appendChild(m);
       });
     }
@@ -4644,21 +4683,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       wrapHead(box);
       wrap.appendChild(box);
     });
-    el.cq.appendChild(wrap);
-    watchScroll(wrap);
-    var q = document.createElement("div"); q.className = "rq";
-    var nos = document.createElement("div"); nos.className = "rqns";   // 這一大題的小題編號一排：橘框＝現在這一題，點別的數字切過去
-    set.forEach(function(x, i){
-      var no = document.createElement("button"); no.type = "button"; no.className = x === c ? "rqn cur" : "rqn"; no.textContent = i + 1;
-      if(x !== c){ no.title = "切到第 " + (i + 1) + " 小題"; no.addEventListener("click", function(e){ e.stopPropagation(); switchSub(x); }); }
-      else no.setAttribute("aria-current", "true");
-      nos.appendChild(no);
-    });
-    q.appendChild(nos);
-    c.q.split("\n").forEach(function(l, i){
-      var s = document.createElement(i ? "div" : "span"); if(i) s.className = "rqs"; s.textContent = l; q.appendChild(s);
-    });
-    el.cq.appendChild(q);
+    return wrap;
   }
 
   /* P1 照片描述（2026-12-14 使用者拍了 TEST 01 Part 1 的照片和解答頁）：卡片放照片和「聽敘述」鈕，
@@ -4683,18 +4708,22 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function p1Fmt(t){ t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
   var p1Raf = 0, DUR = {};
   function p1Bar(){                       // 照片下方的播放列：進度和時間（使用者 2026-12-14 指定）
-    var bar = document.querySelector(".p1bar"); if(!bar) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".p1bar"), p1BarOne);   // 字卡和朋友出的題可能各有一條（2026-12-15）
+  }
+  function p1BarOne(bar){
     var a = p1Audio && p1Id === bar.dataset.id ? p1Audio : null;
     var d = a && isFinite(a.duration) && a.duration ? a.duration : DUR[bar.dataset.id] || 0, t = a ? (a.ended ? d : a.currentTime) : 0;   // 音檔還沒讀到長度：先用 cloze.json 的 dur（使用者 2026-12-14「語音沒顯示長度」）
     bar.querySelector(".p1fill").style.width = (d ? Math.min(100, t / d * 100) : 0) + "%";
     bar.querySelector(".p1time").textContent = p1Fmt(t) + " / " + (d ? p1Fmt(d) : "0:00");
-    tkSaid(a, t);
+    tkSaid(a, t, bar.dataset.id);
   }
   /* P3／P4 作答後的原文：播放時把已經唸過的字畫黃色底線（使用者 2026-12-15 指定；一開始是把字改成金色）。
      每個字從第幾秒開始唸記在 cloze.json 的 passages[...].wt（scripts/word_times.py 用語音辨識算的），
      播放列走到哪、標到哪；拖曳播放列往回時也跟著退。還沒按過播放、或改用內建語音唸時不標 */
-  function tkSaid(a, t){
-    var sb = document.querySelector(".tks"); if(!sb) return;
+  function tkSaid(a, t, id){
+    Array.prototype.forEach.call(document.querySelectorAll(".tks"), function(sb){ if(sb.dataset.id === id) tkSaidOne(sb, a, t); });
+  }
+  function tkSaidOne(sb, a, t){
     var wt = sb._wt, n = 0;
     if(wt && a && a.want && sb.dataset.id === p1Id) while(n < wt.length && wt[n] <= t + 0.05) n++;
     if(sb._n === n) return;
@@ -4717,8 +4746,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function p1Loop(){ p1Bar(); cancelAnimationFrame(p1Raf); if(p1Playing() && !p1Syn) p1Raf = requestAnimationFrame(p1Loop); }
   function p1Icon(){
     p1Loop();
-    var b = document.querySelector(".p1pp"); if(!b) return;
-    var on = p1Playing();
+    Array.prototype.forEach.call(document.querySelectorAll(".p1pp"), p1IconOne);
+  }
+  function p1IconOne(b){
+    var on = p1Playing() && (!b.dataset.id || b.dataset.id === p1Id);   // 字卡和朋友出的題各有一顆：只有正在播的那一題顯示 ❚❚
     if(b.dataset.on === String(on)) return;
     b.dataset.on = String(on);
     b.setAttribute("aria-label", on ? "暫停" : b.dataset.say || "播放四個敘述"); b.title = b.getAttribute("aria-label");
@@ -4803,8 +4834,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     p1Preload();
     im.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });   // 點照片等同按播放／暫停（使用者 2026-12-14 指定）
     f.appendChild(im);
-    var b = document.createElement("button"); b.type = "button"; b.className = "p1pp";
-    b.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });
+    var b = p1Btn(c);
     w.appendChild(f);
     var row = document.createElement("div"); row.className = "tkp";   // 播放鈕放在播放列左邊，跟 P2～P4 一樣（使用者 2026-12-15 指定；原本疊在照片右下角）
     row.appendChild(b);
@@ -4815,6 +4845,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
     p1Said = c.id;                                    // 不自動播，按播放鈕才播（使用者 2026-12-14 指定）
     p1Load(c);
     p1Icon();
+  }
+  function p1Btn(c){                     // 播放／暫停鈕：字卡和朋友出的題共用（data-id 分辨是哪一題的）
+    var b = document.createElement("button"); b.type = "button"; b.className = "p1pp"; b.dataset.id = p1Key(c);
+    b.dataset.say = c.part === "p2" ? "播放問句和回應" : c.part === "p3" ? "播放對話" : c.part === "p4" ? "播放這段話" : "播放四個敘述";
+    b.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });
+    return b;
   }
   function p1MakeBar(c){                  // 播放列：點或拖曳跳到那個位置
     var bar = document.createElement("div"); bar.className = "p1bar"; bar.dataset.id = p1Key(c);
@@ -4848,9 +4884,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
      音檔 audio/p2/<題號>.mp3，載不到就用內建語音唸 */
   function renderAsk(c){
     var row = document.createElement("div"); row.className = "tkp ask";
-    var b = document.createElement("button"); b.type = "button"; b.className = "p1pp"; b.dataset.say = "播放問句和回應";
-    b.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });
-    row.appendChild(b);
+    row.appendChild(p1Btn(c));
     row.appendChild(p1MakeBar(c));
     el.cq.appendChild(row);
     if(state.revealed){
@@ -4872,45 +4906,18 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var ps = c.ps;
     var set = CLOZE.filter(function(x){ return x.ps === ps; }).sort(function(a, b){ return a.n - b.n; });
     var row = document.createElement("div"); row.className = "tkp";
-    var b = document.createElement("button"); b.type = "button"; b.className = "p1pp"; b.dataset.say = c.part === "p3" ? "播放對話" : "播放這段話";
-    b.addEventListener("click", function(e){ e.stopPropagation(); p1Toggle(c); });
-    row.appendChild(b);
+    row.appendChild(p1Btn(c));
     row.appendChild(p1MakeBar(c));
     el.cq.appendChild(row);
     var wrap = document.createElement("div"); wrap.className = "rd";
-    if(ps.img || ps.g){                                // 圖表題要看的圖表：三題都放著
-      var gb = document.createElement("div"); gb.className = "rdoc tkg";
-      if(ps.img){ var im = document.createElement("img"); im.className = "tkimg"; im.src = "/img/" + ps.img; im.alt = ps.alt || "圖表"; gb.appendChild(im); }
-      else ps.g.split(/\n\s*\n/).forEach(function(para){
-        var lines = para.split("\n"), t = null;
-        lines.forEach(function(l){
-          if(l.slice(0, 2) === "# "){ var h = document.createElement("b"); h.className = "rh tkh"; h.textContent = l.slice(2); gb.appendChild(h); return; }
-          if(!t){ t = document.createElement("table"); gb.appendChild(t); }
-          var tr = document.createElement("tr");
-          l.slice(1).split("|").forEach(function(cell){ var td = document.createElement("td"); td.textContent = cell.trim(); tr.appendChild(td); });
-          t.appendChild(tr);
-        });
-      });
-      wrap.appendChild(gb);
-    }
+    var gb = tkGraph(ps); if(gb) wrap.appendChild(gb);
     if(state.revealed && histPos !== -1 && tkOpen !== p1Key(c)){   // 回溯（按 < 往回看）時不直接攤開原文，先放「文字內容」鈕，點了才顯示（使用者 2026-12-15 指定）
       var ob = document.createElement("button"); ob.type = "button"; ob.className = "tkopen"; ob.textContent = "顯示文字內容";
       ob.addEventListener("click", function(e){ e.stopPropagation(); tkOpen = p1Key(c); render(); });
       wrap.appendChild(ob);
     }
     else if(state.revealed){                                // 作答後：原文，一行一個說話者
-      var sb = document.createElement("div"); sb.className = "rdoc tks";
-      sb.dataset.id = p1Key(c); sb._wt = ps.wt;
-      ps.script.split("\n").forEach(function(l){
-        var m = /^([MW]\d?):\s*(.*)$/.exec(l), p = document.createElement("p"), tx = document.createElement("span");
-        if(m){ var who = document.createElement("b"); who.className = m[1].charAt(0) === "W" ? "tkw w" : "tkw"; who.textContent = m[1]; p.appendChild(who); }
-        (m ? m[2] : l).trim().split(/\s+/).forEach(function(w, i, all){   // 一個字一個 <i>（後面的空白也包進去，底線才會連成一條）：播放時把唸過的字畫底線（tkSaid）
-          var e = document.createElement("i"); e.className = "tkx"; e.textContent = i < all.length - 1 ? w + " " : w; tx.appendChild(e);
-        });
-        p.appendChild(tx);
-        sb.appendChild(p);
-      });
-      wrap.appendChild(sb);
+      wrap.appendChild(tkScript(c));
     }
     if(wrap.firstChild){ el.cq.appendChild(wrap); watchScroll(wrap); }
     var q = document.createElement("div"); q.className = "rq";
@@ -4928,6 +4935,39 @@ catch(e){ document.documentElement.classList.add("locked"); }
     p1Said = p1Key(c);                                // 不自動播，按播放鈕才播（使用者 2026-12-14 指定）
     p1Load(c);
     p1Icon();
+  }
+
+  /* P3／P4 的圖表、作答後的原文：字卡和朋友出的題共用（2026-12-15） */
+  function tkGraph(ps){                   // 圖表題要看的圖表（表格或圖），沒有就回 null
+    if(!(ps.img || ps.g)) return null;
+    var gb = document.createElement("div"); gb.className = "rdoc tkg";
+    if(ps.img){ var im = document.createElement("img"); im.className = "tkimg"; im.src = "/img/" + ps.img; im.alt = ps.alt || "圖表"; gb.appendChild(im); }
+    else ps.g.split(/\n\s*\n/).forEach(function(para){
+      var lines = para.split("\n"), t = null;
+      lines.forEach(function(l){
+        if(l.slice(0, 2) === "# "){ var h = document.createElement("b"); h.className = "rh tkh"; h.textContent = l.slice(2); gb.appendChild(h); return; }
+        if(!t){ t = document.createElement("table"); gb.appendChild(t); }
+        var tr = document.createElement("tr");
+        l.slice(1).split("|").forEach(function(cell){ var td = document.createElement("td"); td.textContent = cell.trim(); tr.appendChild(td); });
+        t.appendChild(tr);
+      });
+    });
+    return gb;
+  }
+  function tkScript(c){                   // 原文，一行一個說話者
+    var ps = c.ps;
+    var sb = document.createElement("div"); sb.className = "rdoc tks";
+    sb.dataset.id = p1Key(c); sb._wt = ps.wt;
+    ps.script.split("\n").forEach(function(l){
+      var m = /^([MW]\d?):\s*(.*)$/.exec(l), p = document.createElement("p"), tx = document.createElement("span");
+      if(m){ var who = document.createElement("b"); who.className = m[1].charAt(0) === "W" ? "tkw w" : "tkw"; who.textContent = m[1]; p.appendChild(who); }
+      (m ? m[2] : l).trim().split(/\s+/).forEach(function(w, i, all){   // 一個字一個 <i>（後面的空白也包進去，底線才會連成一條）：播放時把唸過的字畫底線（tkSaid）
+        var e = document.createElement("i"); e.className = "tkx"; e.textContent = i < all.length - 1 ? w + " " : w; tx.appendChild(e);
+      });
+      p.appendChild(tx);
+      sb.appendChild(p);
+    });
+    return sb;
   }
 
   // 克漏字：卡片中間放題目，空格作答後填入正確答案；選項下面顯示翻譯和解析
@@ -7124,7 +7164,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function sendItem(){
     var c = state.current;
     if(!c || !account.user) return null;
-    if(c.cloze) return c.part === "p5" ? {q:c.id} : null;          // 段落填空、閱讀理解要整篇文章，不發
+    if(c.cloze) return {q:c.id};          // 考題：只發題號，朋友那邊從 cloze.json 拿題目、文章、照片、音檔（2026-12-15 起 P1–P7 都能發，原本只有 P5）
     var m = qMode();
     if(!FR_MODE[m] || state.choices.length !== 4) return null;
     return {w:c.w, m:m, x:c.xi || 0, ch:state.choices.map(function(x){ return x.w; })};
@@ -7142,7 +7182,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var it = sendItem(); if(!it) return;
       var friends = fr.data ? fr.data.friends : [];
       if(!friends.length){ showFr(true); return; }               // 還沒有朋友：直接開朋友圈去加
-      $("frsend-what").textContent = (it.q ? "考題 " + (state.current.no || "") : it.w) + "・" + (it.q ? "句子填空" : FR_MODE[it.m]);
+      $("frsend-what").textContent = (it.q ? "考題 " + (state.current.no || "") : it.w) + "・" + (it.q ? (PART_NAME[state.current.part] || "").replace(/^P\d-/, "") : FR_MODE[it.m]);
       var list = $("frsend-list"); list.innerHTML = "";
       var one = friends.length === 1;
       friends.forEach(function(f){
@@ -7187,24 +7227,32 @@ catch(e){ document.documentElement.classList.add("locked"); }
     fr.q = x; fr.qPick = null; $("frq-pts").hidden = true;
     dlgShow($("frdlg"), false); dlgShow($("frqs"), false); dlgShow($("frinv"), false); dlgShow(el.acctDlg, false);   // 不要疊在朋友圈上面，答完直接回到字卡
     $("frq-h").textContent = x.name + " 出的題";
+    if(p1Id) p1Stop();                                       // 字卡上的聽力題還在播：停掉
     frqRender();
     dlgShow($("frq"), true);
     if(x.item.m === "listen" || x.item.m === "card") setTimeout(function(){ speak(x.item.w, true); }, 120);
   }
   function frqRender(){
     var x = fr.q, it = x.item, done = fr.qPick !== null, card = $("frq-card"), ch = $("frq-ch");
-    card.innerHTML = ""; ch.innerHTML = "";
     var add = function(tag, cls, text){ var n = document.createElement(tag); n.className = cls; if(text !== undefined) n.textContent = text; card.appendChild(n); return n; };
     var opts, right;
+    var keep = card.querySelector(".psb,.rd"), top = keep ? keep.scrollTop : 0;   // 作答後重畫：文章捲到哪留在哪
+    $("frq").classList.remove("frqw");
+    card.innerHTML = ""; ch.innerHTML = ""; ch.className = "choices notranslate";
     if(it.q){
       var q = CLOZE.filter(function(c){ return c.id === it.q; })[0];
       if(!q){ add("div", "fz", "這一題載入不到"); return; }
+      add("div", "fpart", (PART_NAME[q.part] || "") + "　" + (q.ps ? bigNo(q) : q.no));   // 哪個部分、題號（2026-12-15 開放 P1–P7 都能出題）
+      opts = q.opts.map(function(o){ return {w:o}; }); right = q.w;
+      if(q.part !== "p5"){ frqCloze(q, done, add, card, ch); opts.ab = q.part === "p1" || q.part === "p2"; }
+      else{
       var fq = add("div", "fq");
       String(q.q).split(/-{3,}/).forEach(function(part, i){
         if(i){ var bl = document.createElement(done ? "b" : "span"); bl.className = done ? "" : "blank"; if(done) bl.textContent = q.w; fq.appendChild(bl); }
         fq.appendChild(document.createTextNode(part));
       });
-      opts = q.opts.map(function(o){ return {w:o}; }); right = q.w;
+      }
+      if(keep){ var nb = card.querySelector(".psb,.rd"); if(nb) nb.scrollTop = top; }
     }else{
       var e = BY_WORD[it.w];
       if(!e){ add("div", "fz", "這一題載入不到"); return; }
@@ -7222,11 +7270,17 @@ catch(e){ document.documentElement.classList.add("locked"); }
       if(it.m !== "listen" && cx.ex){ var fx = add("div", "fx"); if(!fillExample(fx, cx.ex, e.w, it.m === "zh" && !done)) card.removeChild(fx); }
       opts = it.ch.map(function(w){ return BY_WORD[w] || {w:w, zh:w}; }); right = it.w;
     }
-    opts.forEach(function(o){
+    opts.forEach(function(o, i){
       var b = document.createElement("button"); b.type = "button"; b.className = "choice";
       if(done) b.dataset.state = o.w === right ? "right" : o.w === fr.qPick ? "wrong" : "done";
       var z = document.createElement("span");
-      if(it.q || it.m === "zh"){ z.className = "cw"; z.textContent = o.w; } else fillZh(z, done ? o.zh : quizZh(o.zh));
+      if(opts.ab){                                         // 照片描述、應答問題：作答前只寫 (A)～(D)，作答後才寫出敘述（跟字卡一樣）
+        var lt = "(" + "ABCD".charAt(i) + ")";
+        z.className = "cw"; z.textContent = lt + (done ? " " + o.w : "");
+        var zl = done && q.part === "p1" && q.zh && q.zh.split("\n").filter(function(t){ return t.indexOf(lt) === 0; })[0];
+        if(zl){ var zz = document.createElement("span"); zz.className = "czh"; zz.textContent = zl.slice(lt.length).trim(); z.appendChild(zz); }
+      }
+      else if(it.q || it.m === "zh"){ z.className = "cw"; z.textContent = o.w; } else fillZh(z, done ? o.zh : quizZh(o.zh));
       b.appendChild(z);
       b.addEventListener("click", function(){ frqPick(o.w, right); });
       ch.appendChild(b);
@@ -7234,6 +7288,42 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var more = frPending().filter(function(y){ return y.id !== x.id; }).length;
     $("frq-next").hidden = !done;
     $("frq-next").textContent = more ? "下一題（還有 " + more + " 題）" : "完成";
+  }
+  /* 朋友出的 P1–P4、P6、P7（2026-12-15 使用者要的）：用跟字卡一樣的樣式畫一題。
+     聽力題有播放鈕和播放列（跟字卡共用同一個播放器，不自動播）；P3／P4 作答後才出現原文；P6、P7 放整篇文章，只考這一小題，
+     P6 其他空格直接填上答案（朋友只答這一格）。 */
+  function frqCloze(q, done, add, card, ch){
+    if(q.ps) $("frq").classList.add("frqw");               // 有文章的題目：對話框寬一點
+    if(q.part === "p1" || q.part === "p2") ch.classList.add("p1");
+    if(q.part === "p2") ch.classList.add("p2");
+    if(q.ps && !isTalk(q)) ch.classList.add("ps");
+    var row = function(){ var r = document.createElement("div"); r.className = "tkp"; r.appendChild(p1Btn(q)); r.appendChild(p1MakeBar(q)); return r; };
+    if(q.part === "p1"){
+      var w = add("div", "p1w"), im = document.createElement("img");
+      im.className = "p1img"; im.alt = "照片"; im.src = "/img/" + q.img;
+      im.addEventListener("click", function(){ p1Toggle(q); });
+      w.appendChild(im); w.appendChild(row());
+    }else if(q.part === "p2"){
+      var a = add("div", "cq"); a.appendChild(row()).classList.add("ask");
+      if(done){ var aq = document.createElement("div"); aq.className = "askq"; aq.textContent = q.q; a.appendChild(aq); }
+    }else if(isTalk(q)){
+      var t = add("div", "cq p7"); t.appendChild(row());
+      var rd = document.createElement("div"); rd.className = "rd";
+      var gb = tkGraph(q.ps); if(gb) rd.appendChild(gb);
+      if(done) rd.appendChild(tkScript(q));
+      if(rd.firstChild){ t.appendChild(rd); watchScroll(rd); }
+      var tq = document.createElement("div"); tq.className = "rq"; tq.textContent = q.q; t.appendChild(tq);
+    }else if(q.ps.docs){
+      var r7 = add("div", "cq p7"), docs = rdDocs(q, done);
+      r7.appendChild(docs); watchScroll(docs);
+      var q7 = document.createElement("div"); q7.className = "rq";
+      q.q.split("\n").forEach(function(l, i){ var s = document.createElement(i ? "div" : "span"); if(i) s.className = "rqs"; s.textContent = l; q7.appendChild(s); });
+      r7.appendChild(q7);
+    }else{
+      var box = psBox(q, done, function(){ return true; }, null);
+      add("div", "cq p6").appendChild(box); psScroll(box);
+    }
+    if(q.part !== "p5" && q.part !== "p6" && q.part !== "p7"){ p1Load(q); p1Icon(); }
   }
   function frqPick(w, right){
     if(fr.qPick !== null) return;
@@ -7252,9 +7342,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   $("frq-next").addEventListener("click", function(){
     var nx = frPending()[0];
-    if(nx) frqOpen(nx); else dlgShow($("frq"), false);
+    if(nx) frqOpen(nx); else dlgShow($("frq"), false);   // frqOpen 會先停掉上一題的音檔
   });
   $("frq-x").addEventListener("click", function(){ dlgShow($("frq"), false); });
+  $("frq").addEventListener("close", function(){ if(p1Id && fr.q && fr.q.item.q){ var q = CLOZE.filter(function(c){ return c.id === fr.q.item.q; })[0]; if(q && p1Key(q) === p1Id) p1Stop(); } });   // 關掉朋友出的聽力題：音檔停掉
   dlgOutside($("frq"), function(){ dlgShow($("frq"), false); });
   setInterval(function(){ if(!document.hidden) frLoad(); }, 120000);   // 兩分鐘問一次有沒有新的題目、朋友答了沒
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) frLoad(); });
