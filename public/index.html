@@ -705,7 +705,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .p1track{position:relative}
 .p1track>.p1fill{height:4px;border-radius:2px;background:var(--ai);width:0;position:relative;z-index:1}
 .p1track::after{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:var(--rule-strong);opacity:.6}
-.p1time{flex:none;font-variant-numeric:tabular-nums}
+.p1bar{position:relative}
+.p1time{position:absolute;right:0;bottom:calc(100% + 9px);line-height:1;font-variant-numeric:tabular-nums;pointer-events:none}   /* 長度放在播放列上方靠右，播放列拉到最右邊（使用者 2026-12-15 指定）；語速 −／+ 因此改靠左，手機上才不會跟長度疊在一起 */
 .p1img{cursor:pointer;display:block;max-width:100%;max-height:46vh;border-radius:6px;object-fit:contain}
 .p1pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:999px;border:0;padding:0;display:grid;place-items:center;
   background:rgba(20,24,40,.35);color:#fff;cursor:pointer;touch-action:manipulation;
@@ -718,7 +719,7 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 播放鈕改成方形（圓角），英文語速不是 1 時速度寫在鈕裡的下面（使用者 2026-12-15 指定） */
 .p1pp{border-radius:8px !important}
 /* 英文語速放在播放列的正上方，左右有 −／+ 可以直接調（使用者 2026-12-15 指定；原本寫在播放鈕裡） */
-.p1spd{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:8px;padding-bottom:4px;cursor:default;color:var(--ai);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.p1spd{position:absolute;left:0;bottom:100%;z-index:2;display:flex;align-items:center;gap:8px;padding-bottom:4px;cursor:default;color:var(--ai);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
 .p1spd .p1rate{min-width:2.4em;text-align:center}
 .p1spd button{appearance:none;border:0;background:var(--ai-wash);color:inherit;font:inherit;font-size:1.2em;width:30px;height:24px;padding:0 0 2px;border-radius:6px;position:relative;cursor:pointer;touch-action:manipulation;display:grid;place-items:center;transition:background .12s,color .12s,transform .12s}
 .p1spd button::after{content:"";position:absolute;inset:-10px -10px -5px}   /* 手機上好點：可以點的範圍比看到的大一圈（使用者 2026-12-15 指定） */
