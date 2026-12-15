@@ -4929,7 +4929,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cardNo.hidden = false;
     el.cardPart.hidden = false;                        // 愛心右邊寫這題是哪個部分，例如「P2-應答問題」（使用者 2026-12-14 指定）
     el.cardPart.textContent = PART_NAME[c.part] || "";
-    var lvI = ["低", "中", "高"].indexOf(c.lv);         // 聽力題的難度，照書上解答頁標的（cloze.json 的 lv；2026-12-15 使用者同意加的）
+    var lvI = ["低", "中", "高"].indexOf(c.lv);         // 難度（聽力 P1–P4、閱讀 P5–P6），照書上解答頁標的（cloze.json 的 lv；2026-12-15 使用者同意加的；P7 書上沒有）
     el.cardDiff.hidden = lvI < 0;
     if(lvI >= 0){
       el.cardDiff.innerHTML = ["低", "中", "高"].map(function(t, i){ return '<i class="' + (i === lvI ? "on lv" + (i + 1) : "") + '">' + t + "</i>"; }).join("");
