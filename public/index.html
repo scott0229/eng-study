@@ -737,7 +737,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .card.is-talk .cq.p7:has(.tkg,.tks){margin-top:2.6em}   /* 有圖表或原文時播放列排在最上面：跟左上角的愛心拉開一點，卡片跟著變高（使用者 2026-12-14 指定） */
 .card.is-talk .cq.p7 .tkg{margin-top:1em}
 .card.is-talk .cq.p7:not(:has(.tkg,.tks))::before{content:"";display:block;height:calc(6.1rem - 10px)}   /* 播放列上面墊跟下面題目一樣高的空白：播放列落在卡片的上下正中間（使用者 2026-12-14 指定）；有圖表或作答後出現原文時不墊 */   /* P3／P4 的播放列左右置中（寬 420px），題目接在下面（使用者 2026-12-14 指定） */
-.card.is-talk:has(.tkopen):not(:has(.tkg,.tks)) .card-next{top:131px}   /* 回溯時播放列下面多了「顯示文字內容」鈕：播放列不動（上面不再多墊空白，使用者 2026-12-15 嫌空太多），改把左右的 < > 移到播放列的高度 */
+.card.is-talk .cq.p7:has(.tkopen):not(:has(.tkg,.tks))::before{height:3.2rem}
+.card.is-talk:has(.tkopen):not(:has(.tkg,.tks)) .card-next{top:94px}   /* 回溯時播放列下面多了「顯示文字內容」鈕：播放列不動（上面不再多墊空白，使用者 2026-12-15 嫌空太多），改把左右的 < > 移到播放列的高度 */
 .askq{margin-top:.9em;text-align:left}
 .askq.ghost{visibility:hidden;margin:0 0 .9em}   /* 作答後問句出現在播放列下面：上面墊一份看不見的同樣高度，播放列不會往上跑，還是跟 < > 對齊 */
 .cq.p7 .rd:empty{display:none}
