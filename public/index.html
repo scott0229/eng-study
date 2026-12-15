@@ -4881,8 +4881,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cardDiff.hidden = lvI < 0;
     if(lvI >= 0){
       el.cardDiff.innerHTML = ["低", "中", "高"].map(function(t, i){ return '<i class="' + (i === lvI ? "on lv" + (i + 1) : "") + '">' + t + "</i>"; }).join("");
-      el.cardDiff.title = "難度：" + c.lv + "（書上解答頁標的）";
-      el.cardDiff.setAttribute("aria-label", el.cardDiff.title);
+      el.cardDiff.setAttribute("aria-label", "難度：" + c.lv);   // 不放 title：滑過跳出的說明使用者 2026-12-15 說不需要
     }
     el.cardNo.textContent = c.ps ? bigNo(c) : c.no;   // 題目編號，在愛心左邊：P5 是 test-題號（例如 6-22）；P6、P7 是 test-大題編號（例如 2-1＝TEST 2 這個部分的第一大題，使用者 2026-12-11 指定）
     el.cardHeart.hidden = false;
