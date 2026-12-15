@@ -5086,6 +5086,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
         }
       }
       else if(qMode() === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh));
+      // 簡短對話、簡短獨白：作答後選項下面寫中文翻譯（使用者 2026-12-15 指定；cloze.json 的 oz，跟 opts 一一對應，人名、數字、代號那幾題沒有）
+      var ozs = state.revealed && state.current.cloze && state.current.oz && state.current.oz[state.choices.indexOf(c)];
+      if(ozs){ var oz = document.createElement("span"); oz.className = "czh"; oz.textContent = ozs; z.appendChild(oz); }
       // 中→英：正確答案那一格，單字後面寫音標（答完才有；使用者 2026-12-13 指定）
       if(qMode() === "zh" && state.revealed && c.w === state.current.w && !state.current.cloze && c.ipa){
         var ip = document.createElement("span"); ip.className = "cipa"; ip.textContent = c.ipa; z.appendChild(ip);
@@ -7906,7 +7909,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
       var ps = q.ps && PASSAGES[q.ps];
       return {cloze:true, id:q.id, no:q.no || (i + 1) + ".", q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:ps ? ps.zh : q.zh, why:q.why, point:q.point || "",
-        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || "", img:q.img || "", iw:q.iw || 0, ih:q.ih || 0, lv:q.lv || ""};   // lv：聽力題的難度（低／中／高，照書上解答頁）
+        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || "", img:q.img || "", iw:q.iw || 0, ih:q.ih || 0, lv:q.lv || "", oz:q.oz || null};   // lv：聽力題的難度（低／中／高，照書上解答頁）；oz：P3／P4 選項的中文翻譯
     });
   }).catch(function(){ CLOZE = []; });
   fetch("/words.json").then(function(res){
