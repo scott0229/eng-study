@@ -5003,7 +5003,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.cardZh.setAttribute("aria-label", el.cardZh.title);
     el.ex.hidden = true;
     el.exz.hidden = false;
-    el.exz.textContent = c.zh;
+    // 應答問題：回應的翻譯已經寫在答案鈕上，卡片上按「中」只顯示問句的翻譯（使用者 2026-12-15 指定）
+    el.exz.textContent = p2 ? c.zh.split("\n").filter(function(t){ return !/^\([A-D]\)/.test(t); }).join("\n") : c.zh;
     el.cardNext.hidden = el.cardPrev.hidden = false;
     el.cardPrev.disabled = !past.length || histPos === 0;
     el.cq.hidden = false;
