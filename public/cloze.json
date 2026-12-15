@@ -27310,6 +27310,7 @@
       "id": "p8007",
       "no": "8-7",
       "part": "p2",
+      "lv": "低",
       "n": 7,
       "q": "Did you hire a new gardener?",
       "opts": [
@@ -27318,14 +27319,15 @@
         "Some flowers and trees would be fine."
       ],
       "a": 1,
-      "zh": "你雇了新的園丁嗎？\n(A) 請掛高一點。\n(B) 對，他今天會來。\n(C) 種些花和樹應該不錯。",
+      "zh": "你雇用了新的園丁嗎？\n(A) 請掛高一點。\n(B) 對，今天他會來這裡。\n(C) 如果有些花和樹會很不錯。",
       "point": "Yes/No 問句——Did you hire…? 回答 Yes＋補充",
-      "why": "Did you hire…? 問有沒有雇新園丁，B 用 Yes 肯定，再說園丁今天會來，選 B。A 的 higher 跟題目的 hire 音近；C 的 flowers and trees 會讓人聯想到 gardener，都是陷阱。語彙：hire 雇用、gardener 園丁、hang 掛、a little 一點點。"
+      "why": "以 Did you hire 開頭的疑問句，確認是否聘用了園丁，用 Yes 表達肯定後，再用 he 代稱園丁、告知園丁今天會來的 B 正確。A 的 higher 發音與題目的 hire 相似，C 的 flowers and trees 會讓人聯想到題目的 gardener，都是容易混淆的錯誤答案。語彙：gardener 園丁、園藝師、hang 掛著、懸掛、a little 一點點。"
     },
     {
       "id": "p8008",
       "no": "8-8",
       "part": "p2",
+      "lv": "中",
       "n": 8,
       "q": "Where do you want me to put these boxes?",
       "opts": [
@@ -27334,14 +27336,15 @@
         "Just leave them on the desk by the door."
       ],
       "a": 2,
-      "zh": "你要我把這些箱子放哪裡？\n(A) 早上 9 點到 11 點之間都可以。\n(B) 你可以在轉角搭公車。\n(C) 放在門邊的桌上就好。",
+      "zh": "你想要我把這些箱子放在哪裡？\n(A) 早上 9 點到 11 點都可以。\n(B) 你可以搭乘轉角的公車。\n(C) 放在門旁邊的桌上就可以了。",
       "point": "Where 問句——問位置，回答 on the desk by the door",
-      "why": "Where 問箱子要放哪裡，C 回答「放在門邊的桌上」，選 C。A 回答的是時間，適合 When 問句；B 雖然有地點 around the corner，但講的是搭公車，跟放箱子無關。語彙：put 放、between A and B 在 A 和 B 之間、around the corner 在轉角、leave 留下、放著。"
+      "why": "以 Where 疑問句詢問放箱子的地方，所以用位置用法回答的 C 正確。A 是時間用法，適合回答 When 疑問句；B 雖然是位置用法，但描述的是搭公車的位置，是離題的回應。語彙：put 放置、between A and B 在 A 與 B 之間、take 搭乘（移動方式）、around the corner 在轉角、leave A on B 把 A 放在 B 上、by 在…旁邊。"
     },
     {
       "id": "p8009",
       "no": "8-9",
       "part": "p2",
+      "lv": "低",
       "n": 9,
       "q": "When is Mr. Tyrell coming back?",
       "opts": [
@@ -27350,14 +27353,15 @@
         "We met in Seoul last year."
       ],
       "a": 1,
-      "zh": "Tyrell 先生什麼時候回來？\n(A) 我明天會很忙。\n(B) 大概中午左右。\n(C) 我們去年在首爾見過面。",
+      "zh": "Tyrell 先生何時回來？\n(A) 我明天會很忙。\n(B) 大概中午左右。\n(C) 我們去年在首爾見面。",
       "point": "When 問句——問時間，回答 around noon",
-      "why": "When 問 Tyrell 先生什麼時候回來，B 回答時間「大概中午」，選 B。A 講的是自己明天很忙，主詞不對；C 雖然有時間 last year，但講的是過去見面的事。語彙：come back 回來、probably 大概、around noon 中午左右。"
+      "why": "以 When 疑問句詢問 Tyrell 回來的時間，用表達大概時間點的用法回答的 B 正確。A 描述的不是 Tyrell，而是回答者本身的狀況；C 描述的不是題目的未來時態，而是過去的事（met），所以錯。語彙：probably 也許、around 大概、左右、noon 中午。"
     },
     {
       "id": "p8010",
       "no": "8-10",
       "part": "p2",
+      "lv": "中",
       "n": 10,
       "q": "What made you decide on a career as a vet?",
       "opts": [
@@ -27366,41 +27370,43 @@
         "He is a mail carrier."
       ],
       "a": 1,
-      "zh": "你為什麼決定當獸醫？\n(A) 你應該做個決定。\n(B) 我就是喜歡動物。\n(C) 他是郵差。",
+      "zh": "是什麼讓你決定從事獸醫這個職業？\n(A) 你應該下決定。\n(B) 我就是很愛動物。\n(C) 他是郵差。",
       "point": "問原因——What made you decide…? 回答理由",
-      "why": "What made you decide…? 是問「什麼讓你決定」，也就是問原因，B「我就是喜歡動物」說出了當獸醫的理由，選 B。A 的 decision 是重複題目 decide 的陷阱；C 的 He 不知道指誰，mail carrier 也跟獸醫無關。語彙：decide on 決定、career 職業、vet 獸醫（veterinarian）、mail carrier 郵差。"
+      "why": "以 What made you 開頭的疑問句，詢問為何決定成為獸醫，告知喜愛動物的 B 正確。What made you 疑問句可以當成跟 Why 疑問句一樣，是在問原因。A 的 decision 發音與題目的 decide 相似，是容易混淆的錯誤答案；C 使用無法得知確切對象的 He，所以錯。語彙：What made you…? 是什麼讓你…？、decide on 決定、vet 獸醫、make a decision 做出決定、mail carrier 郵差。"
     },
     {
       "id": "p8011",
       "no": "8-11",
       "part": "p2",
+      "lv": "中",
       "n": 11,
-      "q": "Who's the new manager of the sales department?",
+      "q": "Who's the new manager of the Sales Department?",
       "opts": [
         "I heard he is from the New York branch.",
         "Yes, I've met him.",
         "Mr. Lee is working on the sales report."
       ],
       "a": 0,
-      "zh": "業務部的新經理是誰？\n(A) 我聽說他是從紐約分公司來的。\n(B) 對，我見過他。\n(C) Lee 先生正在寫業務報告。",
+      "zh": "誰是業務部門的新主管？\n(A) 我聽說他來自紐約分公司。\n(B) 對，我見過他。\n(C) Lee 先生正在寫銷售報告。",
       "point": "Who 問句——間接回答人物的來歷",
-      "why": "Who 問新經理是誰，A 雖然沒說出名字，但說了「聽說是從紐約分公司來的」，是回答人物的間接說法，選 A。Who 問句不能用 Yes 回答， B 錯；C 出現人名 Mr. Lee，但說的是他在寫報告，又重複 sales 當陷阱。語彙：department 部門、branch 分公司、work on 進行（工作）、report 報告。"
+      "why": "以 Who 疑問句詢問新來的經理是誰，用 he 代稱部長、提到他來歷的 A 正確。Yes 不能回答疑問詞疑問句，所以 B 錯；C 雖然提到人名，但說的是在寫銷售報告的人，是離題的回應。語彙：sales 販售、營業、銷售（量）、branch 分公司、分店、work on 從事。"
     },
     {
       "id": "p8012",
       "no": "8-12",
       "part": "p2",
+      "lv": "低",
       "n": 12,
       "q": "Do you need some help finding your size?",
       "opts": [
         "Yes, I found it very useful.",
         "I can get you something smaller.",
-        "No thanks, I'm just browsing."
+        "No, thanks. I'm just browsing."
       ],
       "a": 2,
-      "zh": "需要我幫你找尺寸嗎？\n(A) 對，我覺得它很有用。\n(B) 我可以拿小一點的給你。\n(C) 不用了，謝謝，我只是看看。",
+      "zh": "需要幫您找想要的尺寸嗎？\n(A) 對，我發現這很有用。\n(B) 我可以給你更小的。\n(C) 不，沒關係。我只是看看。",
       "point": "提供幫忙——Do you need some help? 禮貌拒絕",
-      "why": "Do you need some help…? 是店員主動提供幫忙，C「不用了，我只是隨便看看」是禮貌的拒絕，選 C。A 的 found 重複題目 finding 的 find；B 是店員才會說的話，smaller 會讓人聯想到 size，都是陷阱。語彙：need help -ing 需要幫忙做…、find A adj. 覺得 A…、useful 有用的、browse 隨便看看。"
+      "why": "以 Do you need 開頭的疑問句，確認是否需要幫忙，鄭重拒絕的 C 正確。A 使用的是 find 的另一個意思（發現），是錯誤答案；B 的 smaller 會讓人聯想到題目的 size，是容易混淆的錯誤答案。語彙：need help -ing 在…需要幫助、find 尋找、find A adj. 發現 A…、useful 有用的、browse 瀏覽、隨便看看、get A B 把 B 給 A。"
     },
     {
       "id": "p8013",
