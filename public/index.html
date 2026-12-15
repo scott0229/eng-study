@@ -719,6 +719,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .tkimg{display:block;max-width:100%;max-height:34vh;margin:0 auto;border-radius:6px;background:#fff}
 .cq.p7 .tks{margin-top:.7em}
 .cq.p7 .tks p{margin:0 0 .5em;display:flex;gap:.5em}
+.cq.p7 .tkopen{display:block;margin:.9em auto .2em;padding:.45em 1.3em;border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);
+  color:var(--ink);font:inherit;font-family:var(--f-ui);font-size:.92rem;cursor:pointer}   /* 回溯時的「文字內容」鈕（使用者 2026-12-15 指定） */
+@media (hover:hover){.cq.p7 .tkopen:hover{border-color:var(--ai);color:var(--ai)}}
 .cq.p7 .tkx{font-style:normal;text-decoration:underline 2px transparent;text-underline-offset:.28em;transition:text-decoration-color .15s}
 .cq.p7 .tkx.said{text-decoration-color:#E8C33A}   /* 播放時唸過的字畫黃色底線，字的顏色不變（使用者 2026-12-15 指定；原本是把字改成金色） */
 .cq.p7 .tkw{flex:none;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:0 .3em;margin-top:.33em;display:flex;align-items:center;justify-content:center;
@@ -2480,6 +2483,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(!sn.current.cloze){ sn.current.xi = sn.xi || 0; sn.current.xiLate = false; }   // 回到當時那一句例句
     stampCard = sn.deco === "s" ? sn.current : stampCard === sn.current ? null : stampCard;
     if(sn.deco && sn.deco !== "s"){ faceCard = sn.current; faceKind = sn.deco; } else if(faceCard === sn.current) faceCard = null;
+    tkOpen = null;                       // P3／P4 的原文：回溯時每換一題都先收起來
     state.showZh = histPos !== -1 && !sn.current.cloze;   // 往回看答過的單字：例句的中文翻譯直接打開（使用者 2026-12-10 指定）；回到目前這一題照舊收起來
     kbIdx = -1;
     render();
@@ -4774,6 +4778,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
      卡片最上面是播放／暫停鈕和播放列（跟 P1 同一套，三題共用、換小題不會從頭播），圖表題在下面放表格或圖，再下面是題目（跟 P7 一樣有小題編號）。
      這一組第一次出來時自動播一次；作答後才顯示原文，「中」是原文的翻譯（作答前不給看，不然等於先看到內容）。
      音檔是 audio/<passages 的 audio>.mp3，載不到就用瀏覽器內建的英文語音唸原文 */
+  var tkOpen = null;                      // 回溯時點了「文字內容」的那一段（p1Key）
   function renderTalk(c){
     var ps = c.ps;
     var set = CLOZE.filter(function(x){ return x.ps === ps; }).sort(function(a, b){ return a.n - b.n; });
@@ -4799,7 +4804,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
       });
       wrap.appendChild(gb);
     }
-    if(state.revealed){                                // 作答後：原文，一行一個說話者
+    if(state.revealed && histPos !== -1 && tkOpen !== p1Key(c)){   // 回溯（按 < 往回看）時不直接攤開原文，先放「文字內容」鈕，點了才顯示（使用者 2026-12-15 指定）
+      var ob = document.createElement("button"); ob.type = "button"; ob.className = "tkopen"; ob.textContent = "文字內容";
+      ob.addEventListener("click", function(e){ e.stopPropagation(); tkOpen = p1Key(c); render(); });
+      wrap.appendChild(ob);
+    }
+    else if(state.revealed){                                // 作答後：原文，一行一個說話者
       var sb = document.createElement("div"); sb.className = "rdoc tks";
       sb.dataset.id = p1Key(c); sb._wt = ps.wt;
       ps.script.split("\n").forEach(function(l){
