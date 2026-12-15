@@ -410,6 +410,10 @@ header{display:flex;flex-direction:column;gap:14px}
 /* 出題設定裡的測驗範圍：一格一回測驗，可以多選（使用者 2026-12-11 指定） */
 .ordsw{border-top:0;margin-top:14px}
 .tsec{border-top:1px solid var(--rule);padding-top:14px;margin-top:0}
+.rsec{border-top:1px solid var(--rule);padding-top:14px;padding-bottom:14px}   /* 英文語速：標題一行，下面六格接成一整條、平分寬度 */
+.rsec .rfh{font-weight:400}
+.rsec .rfopts{display:flex;align-self:stretch;margin:0}
+.rsec .rfopt{flex:1 1 0;min-width:0;padding:.45em 0}
 .tsec .rfh{display:flex;align-items:center;justify-content:space-between;padding-right:0 !important}
 .tall{appearance:none;border:0;background:none;color:var(--ai);font:inherit;font-size:.86rem;font-weight:400;cursor:pointer;padding:0 2px}
 .tall:disabled{color:var(--ink-faint);cursor:default}
@@ -1394,6 +1398,18 @@ catch(e){ document.documentElement.classList.add("locked"); }
           <span>隨機出題</span><span class="tgl" aria-hidden="true"></span>
         </button>
       </div>
+      <!-- 英文語速（使用者 2026-12-15 指定，放第二行）：聽力題（P1–P4）的音檔播放速度，點了馬上生效（正在播的也跟著變）。只記在這台裝置 -->
+      <div class="rfsec rsec">
+        <div class="rfh">英文語速</div>
+        <div class="rfopts" id="ord-rate" role="group" aria-label="英文語速">
+          <button class="rfopt" type="button" data-v="0.85">0.85</button>
+          <button class="rfopt" type="button" data-v="0.9">0.9</button>
+          <button class="rfopt" type="button" data-v="0.95">0.95</button>
+          <button class="rfopt" type="button" data-v="1">1</button>
+          <button class="rfopt" type="button" data-v="1.05">1.05</button>
+          <button class="rfopt" type="button" data-v="1.1">1.1</button>
+        </div>
+      </div>
       <div class="rfsec tsec">
         <div class="rfh">測驗範圍<span class="talls"><button class="tall" id="ord-none" type="button">清除</button><button class="tall" id="ord-all" type="button">全選</button></span></div>
         <div class="tgrid" id="ord-tests" role="group" aria-label="測驗範圍"></div>
@@ -1746,6 +1762,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   var SCORE_PER_ICON = 10000, SCORE_ICONS_MAX = 6;   // 分數旁邊的圖示：每 10,000 分（2026-12-13 使用者從 2,000 改成 10,000）依序多一個（拉炮、煙火、星星、獎牌、獎盃、皇冠），最多六個
   var MODE_NAME = {card:"英→中", zh:"中→英", listen:"聽音", mix:"混合", cloze:"模擬考題"};   // 閱讀測驗 → 考題（2026-12-07）→ 模擬考題（2026-12-15，使用者指定）
 
+  var RATES = [0.85, 0.9, 0.95, 1, 1.05, 1.1];   // 考題的英文語速可以選的值（使用者 2026-12-15 指定）
   var state = {
     exam:"toeic",                                 // toeic | toefl | ielts | cefr；記在本機，重新整理後保留
     sets:EXAMS.toeic.slice(),                     // 選了哪些單字集（可以多選），練習範圍＝這些單字集合起來、重複的只算一次
@@ -1756,6 +1773,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     sound:true, examples:true,
     fold:{weak:true, all:true},                    // 加強複習、單字表收起來了沒（true＝收起來）；每次進來都收起來，不記上次的狀態
     clozeTests:null,                               // 考題要練哪幾回測驗：null＝全部，不然是 ["1","3"] 這樣的清單（長按考題鈕勾選；只記在這台裝置）
+    clozeRate:1,                                   // 考題的英文語速（聽力音檔的播放速度）：0.85～1.1（出題設定裡選；只記在這台裝置）
     clozeOrder:"rand",                             // 考題的出題順序："rand" 隨機、"seq" 照題號（長按考題鈕選；只記在這台裝置）
     mixModes:["card", "zh", "listen"],             // 混合要混哪幾種（長按混合鈕挑）；跟著帳號同步
     /* 連續答對幾題放一次特效（0＝關），預設 5；跟著帳號同步。
@@ -1901,6 +1919,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         if(d.clozeMarks && typeof d.clozeMarks === "object") state.clozeMarks = d.clozeMarks;
         if(["p1", "p2", "p3", "p4", "p6", "p7"].indexOf(d.part) !== -1) state.part = d.part;
         if(d.clozeOrder === "seq") state.clozeOrder = "seq";
+        if(RATES.indexOf(d.clozeRate) !== -1) state.clozeRate = d.clozeRate;
         if(Array.isArray(d.clozeTests) && d.clozeTests.length) state.clozeTests = d.clozeTests.map(String);
         if(d.skip && typeof d.skip === "object") state.skip = d.skip;
         if(d.review && typeof d.review === "object"){
@@ -1960,7 +1979,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         phrOn:2,
         sound:state.sound, examples:state.examples, syl:state.syl, rtFsrs:state.rtFsrs, auto:state.auto, keys:state.keys, ansKeys:state.ansKeys, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, playN:state.playN, playSp:state.playSp, playZh:state.playZh, playEx:state.playEx, again:state.again, retention2:state.retention, weak:state.weak,
         rt:state.rt, slow:state.slow,
-        marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, part:state.part, clozeOrder:state.clozeOrder, clozeTests:state.clozeTests, review:state.review, skip:state.skip,
+        marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, part:state.part, clozeOrder:state.clozeOrder, clozeRate:state.clozeRate, clozeTests:state.clozeTests, review:state.review, skip:state.skip,
         modeStats:state.modeStats,
         owner:state.owner, account:state.account, dirty:dirtyWords(), prefsT:state.prefsT, prefsDirty:state.prefsDirty,
         nick:state.nick, nickDirty:state.nickDirty, learnReset:state.learnReset, learnResetDirty:state.learnResetDirty, lrAdopt:state.lrAdopt, selT:state.selT, selDirty:state.selDirty,
@@ -2184,12 +2203,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   // 備用二：音檔載不到時，用瀏覽器內建的英文語音
   var synth = window.speechSynthesis || null;
-  function speakWithVoice(text){
+  function speakWithVoice(text, rate){
     if(!synth || !text) return;
     try{
       synth.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = "en-US";
+      if(rate) u.rate = rate;                      // 聽力題的英文語速
       synth.speak(u);
     }catch(e){}
   }
@@ -4702,11 +4722,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(p1Id !== p1Key(c)){ p1Stop(); p1Id = p1Key(c); }
     if(p1Syn || p1Audio) return;
     var a = p1Audio = new Audio(); a.preload = "metadata"; a.src = p1Src(c);
+    a.defaultPlaybackRate = a.playbackRate = state.clozeRate;   // 英文語速（出題設定），音高不變
     ["play", "playing", "pause", "ended", "loadedmetadata", "durationchange", "seeked"].forEach(function(ev){ a.addEventListener(ev, p1Icon); });
     a.addEventListener("error", function(){
       if(p1Audio !== a) return;
       p1Audio = null;
-      if(a.want){ p1Syn = true; speakWithVoice(p1Text(c)); }   // 只是預讀長度時失敗：不換成內建語音，按播放時再載一次
+      if(a.want){ p1Syn = true; speakWithVoice(p1Text(c), state.clozeRate); }   // 只是預讀長度時失敗：不換成內建語音，按播放時再載一次
       p1Icon();
     });
   }
@@ -4714,7 +4735,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(document.documentElement.classList.contains("locked")) return;
     stopSpeak();                                  // 單字的發音還在唸：停掉
     p1Load(c);
-    if(p1Syn){ speakWithVoice(p1Text(c)); p1Icon(); return; }
+    if(p1Syn){ speakWithVoice(p1Text(c), state.clozeRate); p1Icon(); return; }
     p1Audio.want = true;
     var r = p1Audio.play(); if(r && r.catch) r.catch(function(){ p1Icon(); });
     p1Icon();
@@ -6281,9 +6302,19 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   /* 考題鈕：點一下照舊（選考題／收合那一排）；長按（0.5 秒）或按右鍵＝打開「出題順序」。做法跟混合鈕一樣 */
   var ordDlg = $("orddlg"), ordSw = $("ord-rand"), ordPress = null, ordLong = false, ordPtr = "", ordOpenAt = 0;
+  var ordRate = $("ord-rate");
   function renderOrd(){
     ordSw.setAttribute("aria-checked", state.clozeOrder !== "seq" ? "true" : "false");
+    Array.prototype.forEach.call(ordRate.querySelectorAll(".rfopt"), function(b){ b.setAttribute("aria-pressed", Number(b.dataset.v) === state.clozeRate ? "true" : "false"); });
   }
+  ordRate.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest(".rfopt");
+    if(!b) return;
+    var v = Number(b.dataset.v);
+    if(RATES.indexOf(v) === -1) return;
+    state.clozeRate = v; save(); renderOrd();
+    if(p1Audio){ try{ p1Audio.defaultPlaybackRate = p1Audio.playbackRate = v; }catch(err){} }   // 正在播的馬上變速
+  });
   var ordTests = $("ord-tests"), ordAll = $("ord-all"), ordNone = $("ord-none");
   function allTests(){ var ts = []; CLOZE.forEach(function(q){ var t = testOf(q); if(ts.indexOf(t) === -1) ts.push(t); }); return ts.sort(function(a, b){ return a - b; }); }
   function renderTests(){
