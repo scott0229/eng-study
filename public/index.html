@@ -7887,6 +7887,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   render();
   renderAccount();                        // 先照上次記得的帳號顯示；單字載入後 checkAccount 再跟伺服器確認
+  if(location.hash === "#acct"){          // 從「使用者統計」按「返回」回來：直接打開帳號對話框（上一層），網址的 #acct 拿掉（使用者 2026-12-15 指定）
+    try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+    showAcct(true);
+  }
   fetch("/syl.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ SYL = d || {}; if(state.current && state.revealed) render(); }).catch(function(){});   // 音節斷點：載不到就不標
   fetch("/ex2.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){
     EX2 = d || {}; ex2Ready = true;
