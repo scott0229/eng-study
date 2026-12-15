@@ -720,7 +720,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .tks{margin-top:.7em}
 .cq.p7 .tks p{margin:0 0 .5em;display:flex;gap:.5em}
 .cq.p7 .tkopen{display:block;margin:.9em auto .2em;padding:.45em 1.3em;border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);
-  color:var(--ink);font:inherit;font-family:var(--f-ui);font-size:.92rem;cursor:pointer}   /* 回溯時的「文字內容」鈕（使用者 2026-12-15 指定） */
+  color:var(--ink);font:inherit;font-family:var(--f-ui);font-size:calc(.92rem - 1px);cursor:pointer}   /* 回溯時的「顯示文字內容」鈕（使用者 2026-12-15 指定；同一天再指定字小 1px） */
 @media (hover:hover){.cq.p7 .tkopen:hover{border-color:var(--ai);color:var(--ai)}}
 .cq.p7 .tkx{font-style:normal;text-decoration:underline 2px transparent;text-underline-offset:.28em;transition:text-decoration-color .15s}
 .cq.p7 .tkx.said{text-decoration-color:#E8C33A}   /* 播放時唸過的字畫黃色底線，字的顏色不變（使用者 2026-12-15 指定；原本是把字改成金色） */
