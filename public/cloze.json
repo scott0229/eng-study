@@ -17179,7 +17179,7 @@
       "no": "2-14",
       "part": "p2",
       "n": 14,
-      "q": "I can give you a hand organizing the awards ceremony.",
+      "q": "I can give you a hand organizing the award ceremony.",
       "opts": [
         "Thanks. I really need extra help.",
         "Sorry. I have my hands full.",
@@ -17339,7 +17339,7 @@
       "no": "2-24",
       "part": "p2",
       "n": 24,
-      "q": "Who'll be leading the workshop this time?",
+      "q": "Who will be leading the workshop this time?",
       "opts": [
         "Someone from the tech support team.",
         "It'll be held on January 20.",
@@ -21862,7 +21862,7 @@
     },
     "p1-l47": {
       "k": "三人對話",
-      "script": "M: Okay, let's begin the conference. Are piano sales doing well this month?\nW1: Yes, sales have increased by five percent since March. However, our huge five-year anniversary sale was not much of a success.\nM: Hmm... I was expecting the figures to be higher—close to around seven percent. Why do you think they didn't go up as much as we had hoped, Caroline?\nW2: I feel the lack of members on the marketing team was the cause as we let some workers go last month. How about searching for new recruits to help us devise a better strategy?\nM: All right, let's wait until next month's sales report comes out. If sales still don't increase, we might have to hire more people, but only after we see the results.",
+      "script": "M: Okay, let's begin the conference. Are piano sales doing well this month?\nW1: Yes, sales have increased by five percent since March. However, our huge five-year anniversary sale was not much of a success.\nM: Hmm... I was expecting the figure to be higher—close to around seven percent. Why do you think they didn't go up as much as we had hoped, Caroline?\nW2: I feel the lack of members on the marketing team was the cause as we let some workers go last month. How about searching for new recruits to help us devise a better strategy?\nM: All right, let's wait until next month's sales report comes out. If sales still don't increase, we might have to hire more people, but only after we see the results.",
       "zh": "男：好，開始開會吧。這個月鋼琴的銷售還好嗎？\n女1：還不錯，銷售量從三月以來成長了百分之五。不過我們盛大的五週年特賣不太成功。\n男：嗯……我原本預期數字會更高，接近百分之七左右。Caroline，妳覺得為什麼沒有像我們期望的漲那麼多？\n女2：我覺得是行銷團隊人手不足，因為我們上個月讓幾位員工離開了。要不要招募新人，幫我們想出更好的策略？\n男：好，等下個月的銷售報告出來吧。如果銷售還是沒有成長，我們也許得多請人，但要等看到結果再說。",
       "audio": "p3/p1047"
     },
@@ -22007,13 +22007,13 @@
     },
     "p2-l47": {
       "k": "對話",
-      "script": "M: Hello. I'm Samuel Wagner, the events coordinator at the Seoul Startup Center. I would like to schedule your workshop on company branding at our center this month.\nW: Sure, our brand-building workshop is perfect for beginning entrepreneurs struggling to differentiate themselves in the market. Which dates do you have in mind?\nM: Would February 7 and 10 work? I'd like to hold the workshop once on a weekday and once on a weekend so that more people will have the opportunity to participate.\nW: Of course. I'll go ahead and e-mail you the agreement right now. Please read it thoroughly and send me back a signed copy so that I can finalize the event.",
+      "script": "M: Hello. I'm Samuel Wagner, the events coordinator at the Seoul Startup Center. I would like to schedule your workshop on company branding at our center this month.\nW: Sure, our brand-building workshop is perfect for beginning entrepreneurs struggling to differentiate themselves in the market. Which days do you have in mind?\nM: Would February 7 and 10 work? I'd like to hold the workshop once on a weekday and once on a weekend so that more people will have the opportunity to participate.\nW: Of course. I'll go ahead and e-mail you the agreement right now. Please read it thoroughly and send me back a signed copy so that I can finalize the event.",
       "zh": "男：哈囉。我是 Samuel Wagner，首爾新創中心的活動協調員。我想安排您本月在我們中心舉辦公司品牌工作坊。\n女：好喔，我們的品牌建立工作坊很適合那些試著想做出市場差異化的新創企業。你想安排什麼時候？\n男：二月七號跟十號方便嗎？我想將工作坊分別安排在週間和週末好讓更多人有機會參加。\n女：當然。我會繼續準備並馬上寄同意書到你電子信箱。麻煩詳閱並回傳簽名後的副本，以便讓我定案此活動。",
       "audio": "p3/p2047"
     },
     "p2-l50": {
       "k": "對話",
-      "script": "M: Hello, Joyce. How is your first day of work so far? Is there anything you need help with?\nW: Well... I've been trying to analyze our clients' data, but I am having trouble viewing all of the required information.\nM: Oh, your account probably has not been granted full access to our database yet. I'll tell our security administrator, Joonsung, to give you access.\nW: I'd appreciate that.\nM: By the way, are you free after work tonight? Some of the engineers are going bowling, and I think it would be a great opportunity for you to meet more of the team members.",
+      "script": "M: Hello, Joyce. How was your first day of work so far? Is there anything you need help with?\nW: Well... I've been trying to analyze our clients' data, but I am having trouble viewing all of the required information.\nM: Oh, your account probably has not been granted full access to our database yet. I'll tell our security administrator, Joonsung, to give you access.\nW: I'd appreciate that.\nM: By the way, are you free after work tonight? Some of the engineers are going bowling, and I think it would be a great opportunity for you to meet more of the team members.",
       "zh": "男：哈囉，Joyce。妳第一天工作至目前為止還好嗎？有什麼需要幫忙的嗎？\n女：嗯……雖然我一直在嘗試分析我們客戶的數據，但在我要查看必要資訊時遇到了點麻煩。\n男：喔，妳的帳號恐怕還沒開通至我們的資料庫。我會通知我們的資安管理者 Joonsung 幫妳開通。\n女：感謝。\n男：順便問一下，妳今晚下班後有空嗎？有些工程師下班後會去打保齡球，我覺得這是妳認識更多團隊成員的絕佳機會。",
       "audio": "p3/p2050"
     },
