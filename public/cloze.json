@@ -4,6 +4,7 @@
     {
       "id": "s001",
       "no": "1-1",
+      "lv": "低",
       "q": "Mr. June consistently offers an ------- view during the team's weekly meetings.",
       "opts": [
         "analysis",
@@ -19,6 +20,7 @@
     {
       "id": "s002",
       "no": "1-2",
+      "lv": "低",
       "q": "Our accounting software can track invoices, payments, ------- debt in multiple currencies.",
       "opts": [
         "and",
@@ -34,6 +36,7 @@
     {
       "id": "s003",
       "no": "1-3",
+      "lv": "低",
       "q": "The Nikko Hotel is ------- located within five minutes' walk of the subway station.",
       "opts": [
         "convenient",
@@ -49,6 +52,7 @@
     {
       "id": "s004",
       "no": "1-4",
+      "lv": "低",
       "q": "When it comes to Colin's ability to finish the project on time, his manager has no -------.",
       "opts": [
         "doubts",
@@ -64,6 +68,7 @@
     {
       "id": "s005",
       "no": "1-5",
+      "lv": "低",
       "q": "All employee timesheets must be submitted ------- the 3rd working day of the month at the latest.",
       "opts": [
         "by",
@@ -79,6 +84,7 @@
     {
       "id": "s006",
       "no": "1-6",
+      "lv": "中",
       "q": "Guests, including children, must have a ------- ticket with them at all times and show it upon request.",
       "opts": [
         "validate",
@@ -94,6 +100,7 @@
     {
       "id": "s007",
       "no": "1-7",
+      "lv": "中",
       "q": "Please do not contact me over the weekend unless it is absolutely -------.",
       "opts": [
         "necessary",
@@ -109,6 +116,7 @@
     {
       "id": "s008",
       "no": "1-8",
+      "lv": "中",
       "q": "Our latest product offerings ------- either on our website or at local retail stores.",
       "opts": [
         "can find",
@@ -124,6 +132,7 @@
     {
       "id": "s009",
       "no": "1-9",
+      "lv": "中",
       "q": "If you are the last person in the office at night, please ------- that the copier is turned off before you leave.",
       "opts": [
         "address",
@@ -139,6 +148,7 @@
     {
       "id": "s010",
       "no": "1-10",
+      "lv": "中",
       "q": "In the ------- the sales teams do not achieve their objectives, no bonuses will be awarded.",
       "opts": [
         "case",
@@ -154,6 +164,7 @@
     {
       "id": "s011",
       "no": "1-11",
+      "lv": "中",
       "q": "If you have questions regarding your purchase, please feel free to contact us at ------- time.",
       "opts": [
         "any",
@@ -169,6 +180,7 @@
     {
       "id": "s012",
       "no": "1-12",
+      "lv": "中",
       "q": "The roses that were planted in the front garden last summer are ------- than those in the back garden.",
       "opts": [
         "fragrant",
@@ -184,6 +196,7 @@
     {
       "id": "s013",
       "no": "1-13",
+      "lv": "中",
       "q": "Our team has designed several delicious food and beverage ------- to make your experience at Mosaic Stadium a memorable one.",
       "opts": [
         "tasks",
@@ -199,6 +212,7 @@
     {
       "id": "s014",
       "no": "1-14",
+      "lv": "高",
       "q": "Due to the ------- demand for our services, we will no longer be able to accept new orders.",
       "opts": [
         "authentic",
@@ -214,6 +228,7 @@
     {
       "id": "s015",
       "no": "1-15",
+      "lv": "高",
       "q": "We make every effort to fill orders ------- and get them shipped to our customers as soon as possible.",
       "opts": [
         "prompt",
@@ -229,6 +244,7 @@
     {
       "id": "s016",
       "no": "1-16",
+      "lv": "高",
       "q": "Monthly wages are paid on the first day of each month ------- travel expenses are reimbursed on a weekly basis.",
       "opts": [
         "whereas",
@@ -244,6 +260,7 @@
     {
       "id": "s017",
       "no": "1-17",
+      "lv": "高",
       "q": "Shipments that ------- in Australia are always held up at customs.",
       "opts": [
         "original",
@@ -259,6 +276,7 @@
     {
       "id": "s018",
       "no": "1-18",
+      "lv": "高",
       "q": "Please be aware that China Grill will be closed ------- a private function on Sunday, October 29.",
       "opts": [
         "among",
@@ -274,6 +292,7 @@
     {
       "id": "s019",
       "no": "1-19",
+      "lv": "中",
       "q": "------- of a reservation must be made at least 72 hours before your scheduled arrival date; otherwise, a charge will be incurred.",
       "opts": [
         "Cancel",
@@ -289,6 +308,7 @@
     {
       "id": "s020",
       "no": "1-20",
+      "lv": "高",
       "q": "Mrs. Davies is an ------- skilled copywriter and fantastic addition to the team.",
       "opts": [
         "inclusively",
@@ -304,6 +324,7 @@
     {
       "id": "s021",
       "no": "1-21",
+      "lv": "高",
       "q": "Ms. Roma established a reputation for ------- when her products were featured in Vogue magazine.",
       "opts": [
         "herself",
@@ -319,6 +340,7 @@
     {
       "id": "s022",
       "no": "1-22",
+      "lv": "中",
       "q": "Mary Aspen has ------- to Busan to take an administrative position after working in China for six years.",
       "opts": [
         "considered",
@@ -334,6 +356,7 @@
     {
       "id": "s023",
       "no": "1-23",
+      "lv": "中",
       "q": "Renewal of the membership card at Top Sports Club can be done at the reception desk ------- its expiration date.",
       "opts": [
         "still",
@@ -349,6 +372,7 @@
     {
       "id": "s024",
       "no": "1-24",
+      "lv": "中",
       "q": "After a three-month probationary period, hotel employees are eligible to ------- paid vacations.",
       "opts": [
         "take",
@@ -364,6 +388,7 @@
     {
       "id": "s025",
       "no": "1-25",
+      "lv": "高",
       "q": "The office was relocated to a place ------- visitors would benefit from good transportation connections.",
       "opts": [
         "its",
@@ -379,6 +404,7 @@
     {
       "id": "s026",
       "no": "1-26",
+      "lv": "高",
       "q": "The superiority of Orange Ltd.'s product has earned it an ------- position among its competitors.",
       "opts": [
         "insurable",
@@ -394,6 +420,7 @@
     {
       "id": "s027",
       "no": "1-27",
+      "lv": "高",
       "q": "The team has developed into a ------- experienced group of individuals who deliver exceptional customer service.",
       "opts": [
         "loyally",
@@ -409,6 +436,7 @@
     {
       "id": "s028",
       "no": "1-28",
+      "lv": "高",
       "q": "Sometimes customers are impressed with how ------- our staff members are regarding the products we sell.",
       "opts": [
         "knowledge",
@@ -424,6 +452,7 @@
     {
       "id": "s029",
       "no": "1-29",
+      "lv": "中",
       "q": "The customer ------- complained through a variety of channels before leaving a negative review on the website.",
       "opts": [
         "had",
@@ -439,6 +468,7 @@
     {
       "id": "s030",
       "no": "1-30",
+      "lv": "中",
       "q": "An immediate ------- to a customer inquiry is essential unless it needs to be forwarded to a technical representative.",
       "opts": [
         "management",
@@ -454,6 +484,7 @@
     {
       "id": "s031",
       "no": "2-1",
+      "lv": "低",
       "q": "Under the ------- of the new CEO Hiro Takashi, Toy & Joy Ltd. tripled its revenues.",
       "opts": [
         "direct",
@@ -469,6 +500,7 @@
     {
       "id": "s032",
       "no": "2-2",
+      "lv": "中",
       "q": "It is crucial that all customer orders be fulfilled in a ------- manner.",
       "opts": [
         "time",
@@ -484,6 +516,7 @@
     {
       "id": "s033",
       "no": "2-3",
+      "lv": "低",
       "q": "The shop is open ------- twenty-four hours a day, seven days a week.",
       "opts": [
         "as",
@@ -499,6 +532,7 @@
     {
       "id": "s034",
       "no": "2-4",
+      "lv": "低",
       "q": "The ------- benefit of the new machinery is that it reduces production time by seven hours per week.",
       "opts": [
         "relative",
@@ -514,6 +548,7 @@
     {
       "id": "s035",
       "no": "2-5",
+      "lv": "低",
       "q": "By protecting tropical forests, we can ------- reduce greenhouse gas emissions.",
       "opts": [
         "significant",
@@ -529,6 +564,7 @@
     {
       "id": "s036",
       "no": "2-6",
+      "lv": "中",
       "q": "You may purchase a daily ticket ------- a weekend pass at the Minneapolis Convention Center.",
       "opts": [
         "so",
@@ -544,6 +580,7 @@
     {
       "id": "s037",
       "no": "2-7",
+      "lv": "高",
       "q": "All ------- for the job posting must be submitted online before the end of September.",
       "opts": [
         "applying",
@@ -559,6 +596,7 @@
     {
       "id": "s038",
       "no": "2-8",
+      "lv": "中",
       "q": "You should always ------- your flour somewhere cool and dry.",
       "opts": [
         "manage",
@@ -574,6 +612,7 @@
     {
       "id": "s039",
       "no": "2-9",
+      "lv": "中",
       "q": "The ------- of tigers that are found in the area has fallen a lot in the last few years.",
       "opts": [
         "launch",
@@ -589,6 +628,7 @@
     {
       "id": "s040",
       "no": "2-10",
+      "lv": "低",
       "q": "All complaints concerning defective products must be reviewed ------- according to written procedures.",
       "opts": [
         "careful",
@@ -604,6 +644,7 @@
     {
       "id": "s041",
       "no": "2-11",
+      "lv": "中",
       "q": "SP Treatments is a ------- health services company which has developed a range of innovative products.",
       "opts": [
         "lasting",
@@ -619,6 +660,7 @@
     {
       "id": "s042",
       "no": "2-12",
+      "lv": "中",
       "q": "Mobile Me, ------- was established in 2010, is now the biggest mobile phone provider in the area.",
       "opts": [
         "who",
@@ -634,6 +676,7 @@
     {
       "id": "s043",
       "no": "2-13",
+      "lv": "中",
       "q": "The Level Corporation continually ------- its strong reputation due to its focus on meeting customer requirements.",
       "opts": [
         "sustenance",
@@ -649,6 +692,7 @@
     {
       "id": "s044",
       "no": "2-14",
+      "lv": "中",
       "q": "Despite looking ------- to other models, the Super Clear monitor is made of a brand-new lightweight material.",
       "opts": [
         "similarity",
@@ -664,6 +708,7 @@
     {
       "id": "s045",
       "no": "2-15",
+      "lv": "中",
       "q": "Tom's ------- to listen to his manager's instructions caused him to make a serious mistake with the paperwork.",
       "opts": [
         "failed",
@@ -679,6 +724,7 @@
     {
       "id": "s046",
       "no": "2-16",
+      "lv": "中",
       "q": "This document aims to outline the measures by which employee ------- can be increased.",
       "opts": [
         "product",
@@ -694,6 +740,7 @@
     {
       "id": "s047",
       "no": "2-17",
+      "lv": "中",
       "q": "Our company is an industry leader offering a ------- range of services in the Edmonton area.",
       "opts": [
         "diverse",
@@ -709,6 +756,7 @@
     {
       "id": "s048",
       "no": "2-18",
+      "lv": "高",
       "q": "In order for the interviewer to get to know the candidates better, they are asked to ------- themselves before taking the aptitude test.",
       "opts": [
         "let",
@@ -724,6 +772,7 @@
     {
       "id": "s049",
       "no": "2-19",
+      "lv": "中",
       "q": "Harry's performance award ------- as recognition for the significant contribution he had made to the achievements of the organization.",
       "opts": [
         "will see",
@@ -739,6 +788,7 @@
     {
       "id": "s050",
       "no": "2-20",
+      "lv": "高",
       "q": "The turnout for last week's music festival was much larger than expected, ------- the unfavorable weather conditions.",
       "opts": [
         "even",
@@ -754,6 +804,7 @@
     {
       "id": "s051",
       "no": "2-21",
+      "lv": "高",
       "q": "The new product caused a great ------- among the customers, and sales exceeded our expectations.",
       "opts": [
         "sensation",
@@ -769,6 +820,7 @@
     {
       "id": "s052",
       "no": "2-22",
+      "lv": "中",
       "q": "Since the new sugar-free foods were introduced, overall sales ------- at a steady rate.",
       "opts": [
         "increase",
@@ -784,6 +836,7 @@
     {
       "id": "s053",
       "no": "2-23",
+      "lv": "高",
       "q": "Ms. June decided to recruit a freelancer ------- add an additional permanent employee to her team.",
       "opts": [
         "nor",
@@ -799,6 +852,7 @@
     {
       "id": "s054",
       "no": "2-24",
+      "lv": "中",
       "q": "According to the HR representative, employee turnover reduced -------.",
       "opts": [
         "comfortably",
@@ -814,6 +868,7 @@
     {
       "id": "s055",
       "no": "2-25",
+      "lv": "高",
       "q": "Make sure you lock away all personal belongings in the lockers provided to ensure they are kept -------.",
       "opts": [
         "safely",
@@ -829,6 +884,7 @@
     {
       "id": "s056",
       "no": "2-26",
+      "lv": "中",
       "q": "Kenyard Tea ------- that it will pay all employees a 20% bonus following the merger.",
       "opts": [
         "confirmed",
@@ -844,6 +900,7 @@
     {
       "id": "s057",
       "no": "2-27",
+      "lv": "中",
       "q": "As anticipated, when Flowers, Inc. reduced its prices, the Hawes Garden Center did -------.",
       "opts": [
         "likewise",
@@ -859,6 +916,7 @@
     {
       "id": "s058",
       "no": "2-28",
+      "lv": "高",
       "q": "------- by poor weather conditions, the sailing team missed out on setting a world record.",
       "opts": [
         "To hamper",
@@ -874,6 +932,7 @@
     {
       "id": "s059",
       "no": "2-29",
+      "lv": "中",
       "q": "The manager has decided to postpone the team meeting ------- most of the team members are currently away from the office on business.",
       "opts": [
         "because",
@@ -889,6 +948,7 @@
     {
       "id": "s060",
       "no": "2-30",
+      "lv": "高",
       "q": "Our mission is to advance the health of Koreans ------- the development of safe and effective new drugs.",
       "opts": [
         "through",
@@ -904,6 +964,7 @@
     {
       "id": "s061",
       "no": "3-1",
+      "lv": "中",
       "q": "Ms. Moore noted that the company ------- valued every team member's contribution to the project.",
       "opts": [
         "equal",
@@ -919,6 +980,7 @@
     {
       "id": "s062",
       "no": "3-2",
+      "lv": "低",
       "q": "The results of the survey revealed that ------- were not happy with the level of service they had received from Hum Bug Deliveries.",
       "opts": [
         "consume",
@@ -934,6 +996,7 @@
     {
       "id": "s063",
       "no": "3-3",
+      "lv": "低",
       "q": "------- a dozen people reported feeling sick from a strong odor at the House Depot outlet, and three of them were taken to the hospital.",
       "opts": [
         "Nearing",
@@ -949,6 +1012,7 @@
     {
       "id": "s064",
       "no": "3-4",
+      "lv": "低",
       "q": "The developer was very confident that the new software would be much more effective than the ------- version.",
       "opts": [
         "alternative",
@@ -964,6 +1028,7 @@
     {
       "id": "s065",
       "no": "3-5",
+      "lv": "低",
       "q": "The widely popular café, Babe's Coffee, announced it will soon open a new ------- downtown on Green Avenue.",
       "opts": [
         "budget",
@@ -979,6 +1044,7 @@
     {
       "id": "s066",
       "no": "3-6",
+      "lv": "中",
       "q": "The Hazel Garden Center launched a new marketing campaign that was designed ------- revenues.",
       "opts": [
         "increases",
@@ -994,6 +1060,7 @@
     {
       "id": "s067",
       "no": "3-7",
+      "lv": "中",
       "q": "As an acknowledgment for the successful completion of the internship, Mr. Phillips wrote letters of ------- for the interns.",
       "opts": [
         "recommends",
@@ -1009,6 +1076,7 @@
     {
       "id": "s068",
       "no": "3-8",
+      "lv": "中",
       "q": "The construction of 50 houses by a private investor in the West Vancouver region has been halted ------- a lack of funding.",
       "opts": [
         "as many as",
@@ -1024,6 +1092,7 @@
     {
       "id": "s069",
       "no": "3-9",
+      "lv": "中",
       "q": "Teahouse International is proud to have been serving the community for ------- fifteen years.",
       "opts": [
         "over",
@@ -1039,6 +1108,7 @@
     {
       "id": "s070",
       "no": "3-10",
+      "lv": "中",
       "q": "The new CEO introduced demanding new sales targets, but the majority of the team believed they were -------.",
       "opts": [
         "attains",
@@ -1054,6 +1124,7 @@
     {
       "id": "s071",
       "no": "3-11",
+      "lv": "中",
       "q": "The newly revised employee rules and regulations will be ------- display throughout the facility.",
       "opts": [
         "in",
@@ -1069,6 +1140,7 @@
     {
       "id": "s072",
       "no": "3-12",
+      "lv": "中",
       "q": "------- employee at NLC plays an important role in achieving our business objectives.",
       "opts": [
         "Just",
@@ -1084,6 +1156,7 @@
     {
       "id": "s073",
       "no": "3-13",
+      "lv": "中",
       "q": "To ensure your personal well-being, you should take short breaks from your desk -------.",
       "opts": [
         "alphabetically",
@@ -1099,6 +1172,7 @@
     {
       "id": "s074",
       "no": "3-14",
+      "lv": "低",
       "q": "The plant quarantine team at Narita Airport will ------- additional measures to curb the spread of the new crop disease.",
       "opts": [
         "implement",
@@ -1114,6 +1188,7 @@
     {
       "id": "s075",
       "no": "3-15",
+      "lv": "中",
       "q": "During times of economic downturns, India is ------- many tech companies locate their customer support centers.",
       "opts": [
         "how",
@@ -1129,6 +1204,7 @@
     {
       "id": "s076",
       "no": "3-16",
+      "lv": "中",
       "q": "The overall achievements of the social media marketing team ------- by the number of people following the organization on social channels.",
       "opts": [
         "could determine",
@@ -1144,6 +1220,7 @@
     {
       "id": "s077",
       "no": "3-17",
+      "lv": "高",
       "q": "If you would like to apply for the position, it is ------- that you submit your application before the end of the month.",
       "opts": [
         "exclusive",
@@ -1159,6 +1236,7 @@
     {
       "id": "s078",
       "no": "3-18",
+      "lv": "高",
       "q": "Although not all of the board members approved the business expansion plan, ------- went ahead on the basis of a majority vote.",
       "opts": [
         "he",
@@ -1174,6 +1252,7 @@
     {
       "id": "s079",
       "no": "3-19",
+      "lv": "高",
       "q": "Mr. Hoon, the managing director of PHM, Inc., was pleased to hear that the project would be completed much ------- than he had expected.",
       "opts": [
         "sooner",
@@ -1189,6 +1268,7 @@
     {
       "id": "s080",
       "no": "3-20",
+      "lv": "中",
       "q": "For every one hundred dollars ------- in our store this weekend, Woolsmith, Inc. will donate five cents to local charities.",
       "opts": [
         "credited",
@@ -1204,6 +1284,7 @@
     {
       "id": "s081",
       "no": "3-21",
+      "lv": "高",
       "q": "IPM, Inc. will be working in collaboration with H&M Limited, which has considerable ------- in this field.",
       "opts": [
         "expert",
@@ -1219,6 +1300,7 @@
     {
       "id": "s082",
       "no": "3-22",
+      "lv": "高",
       "q": "Members of Ms. Darlington's team appreciated her ------- and honest management approach.",
       "opts": [
         "opening",
@@ -1234,6 +1316,7 @@
     {
       "id": "s083",
       "no": "3-23",
+      "lv": "高",
       "q": "Unless the division needs to ------- the vacancy immediately, a replacement will not be hired until January next year.",
       "opts": [
         "fill",
@@ -1249,6 +1332,7 @@
     {
       "id": "s084",
       "no": "3-24",
+      "lv": "中",
       "q": "According to the Asia Real Estate report, Fukuoka is ------- the most attractive Asian cities for real estate investment and development.",
       "opts": [
         "among",
@@ -1264,6 +1348,7 @@
     {
       "id": "s085",
       "no": "3-25",
+      "lv": "高",
       "q": "Tim Anderson will no longer be a member of the board, ------- immediately.",
       "opts": [
         "reliant",
@@ -1279,6 +1364,7 @@
     {
       "id": "s086",
       "no": "3-26",
+      "lv": "中",
       "q": "Only applicants who ------- their application forms can now proceed to the interview process.",
       "opts": [
         "completes",
@@ -1294,6 +1380,7 @@
     {
       "id": "s087",
       "no": "3-27",
+      "lv": "中",
       "q": "Kim Legend, ------- performance in the musical Shadow Eyes attracted critical acclaim, is planning to retire next month.",
       "opts": [
         "whose",
@@ -1309,6 +1396,7 @@
     {
       "id": "s088",
       "no": "3-28",
+      "lv": "中",
       "q": "The seminar room's seating capacity is ------- forty, so Professor Lim's presentation should be delivered in the auditorium.",
       "opts": [
         "much",
@@ -1324,6 +1412,7 @@
     {
       "id": "s089",
       "no": "3-29",
+      "lv": "高",
       "q": "Job Network kindly requests that all registered users add their full contact details to their profiles ------- they can be provided with timely updates.",
       "opts": [
         "besides",
@@ -1339,6 +1428,7 @@
     {
       "id": "s090",
       "no": "3-30",
+      "lv": "高",
       "q": "Following weeks of -------, James Enterprises formally announced that it was going to acquire TSR, Inc. for $4.9 million.",
       "opts": [
         "education",
@@ -1354,6 +1444,7 @@
     {
       "id": "s091",
       "no": "4-1",
+      "lv": "低",
       "q": "The company's success has had a lot to do with the ------- between staff members and clients.",
       "opts": [
         "related",
@@ -1369,6 +1460,7 @@
     {
       "id": "s092",
       "no": "4-2",
+      "lv": "低",
       "q": "As shown by a national survey, the most ------- destination for vacationers this year is Canada.",
       "opts": [
         "popular",
@@ -1384,6 +1476,7 @@
     {
       "id": "s093",
       "no": "4-3",
+      "lv": "中",
       "q": "Orlistat is a medicine which can help ------- to lose weight if you are overweight.",
       "opts": [
         "you",
@@ -1399,6 +1492,7 @@
     {
       "id": "s094",
       "no": "4-4",
+      "lv": "低",
       "q": "Karen has not visited the Manchester site since she moved to New York two years -------.",
       "opts": [
         "else",
@@ -1414,6 +1508,7 @@
     {
       "id": "s095",
       "no": "4-5",
+      "lv": "中",
       "q": "I am writing to apply for the position of sales manager that was recently ------- in the Daily Herald.",
       "opts": [
         "advertise",
@@ -1429,6 +1524,7 @@
     {
       "id": "s096",
       "no": "4-6",
+      "lv": "中",
       "q": "Juniper, Inc. offers competitive salaries and attracts some of the best talent ------- the industry.",
       "opts": [
         "in",
@@ -1444,6 +1540,7 @@
     {
       "id": "s097",
       "no": "4-7",
+      "lv": "中",
       "q": "Please ------- to our monthly newsletter if you would like to learn about all the latest deals.",
       "opts": [
         "browse",
@@ -1459,6 +1556,7 @@
     {
       "id": "s098",
       "no": "4-8",
+      "lv": "中",
       "q": "Consumers have started to ------- whether TFM will ever deliver on its quality promise.",
       "opts": [
         "doubt",
@@ -1474,6 +1572,7 @@
     {
       "id": "s099",
       "no": "4-9",
+      "lv": "中",
       "q": "The ------- building will be closed for renovation work throughout December.",
       "opts": [
         "ultimate",
@@ -1489,6 +1588,7 @@
     {
       "id": "s100",
       "no": "4-10",
+      "lv": "中",
       "q": "The racehorse has been ------- faster since the new horse trainer joined the club.",
       "opts": [
         "much",
@@ -1504,6 +1604,7 @@
     {
       "id": "q101",
       "no": "4-11",
+      "lv": "中",
       "q": "Maintaining quality products and services along with a high level of customer satisfaction is ------- for business success.",
       "opts": [
         "criticize",
@@ -1519,6 +1620,7 @@
     {
       "id": "q102",
       "no": "4-12",
+      "lv": "中",
       "q": "The layout of the retail stores will be rearranged so that the shopping experience can be ------- aligned with consumers' shopping behavior.",
       "opts": [
         "strategize",
@@ -1534,6 +1636,7 @@
     {
       "id": "q103",
       "no": "4-13",
+      "lv": "中",
       "q": "Extended ------- to sunlight here in Barrosa can damage your skin, so always make sure to put on sunscreen before going out.",
       "opts": [
         "expose",
@@ -1549,6 +1652,7 @@
     {
       "id": "q104",
       "no": "4-14",
+      "lv": "高",
       "q": "Ms. Duncalf is currently in ------- of the firm's Osaka branch and manages all activities in the area.",
       "opts": [
         "responsibility",
@@ -1564,6 +1668,7 @@
     {
       "id": "q105",
       "no": "4-15",
+      "lv": "中",
       "q": "The friendly staff members at the Hotel Milo Surrey pride ------- on the excellent customer service and expertise they offer clients.",
       "opts": [
         "they",
@@ -1579,6 +1684,7 @@
     {
       "id": "q106",
       "no": "4-16",
+      "lv": "中",
       "q": "The Airport Trust Fund is the ------- funding source for federal aviation programs.",
       "opts": [
         "most",
@@ -1594,6 +1700,7 @@
     {
       "id": "q107",
       "no": "4-17",
+      "lv": "中",
       "q": "Faraday Jones was employed at the London branch of Katsin, Inc. ------- she went on maternity leave.",
       "opts": [
         "unless",
@@ -1609,6 +1716,7 @@
     {
       "id": "q108",
       "no": "4-18",
+      "lv": "高",
       "q": "The processing of admission applications can be done ------- receiving all the documents.",
       "opts": [
         "first",
@@ -1624,6 +1732,7 @@
     {
       "id": "q109",
       "no": "4-19",
+      "lv": "高",
       "q": "The research and development team that John ------- is now performing extremely well.",
       "opts": [
         "built",
@@ -1639,6 +1748,7 @@
     {
       "id": "q110",
       "no": "4-20",
+      "lv": "高",
       "q": "The government ------- all businesses to ensure their tax returns are completed on time.",
       "opts": [
         "urges",
@@ -1654,6 +1764,7 @@
     {
       "id": "q111",
       "no": "4-21",
+      "lv": "中",
       "q": "IPM, Inc. will be working in collaboration with H&M Limited, which has considerable ------- in this field.",
       "opts": [
         "expert",
@@ -1669,6 +1780,7 @@
     {
       "id": "q112",
       "no": "4-22",
+      "lv": "中",
       "q": "Unless another ------- applicant is found, Mr. Johns will be transferred to the office in China.",
       "opts": [
         "suitable",
@@ -1684,6 +1796,7 @@
     {
       "id": "q113",
       "no": "4-23",
+      "lv": "中",
       "q": "The purchasing manager did not buy the supplier's goods because they were ------- cost-effective nor of sufficient quality.",
       "opts": [
         "either",
@@ -1699,6 +1812,7 @@
     {
       "id": "q114",
       "no": "4-24",
+      "lv": "高",
       "q": "The shipment was ------- on time every week, and it was for this reason that the procurement team continually awarded contracts to the same company.",
       "opts": [
         "invariable",
@@ -1714,6 +1828,7 @@
     {
       "id": "q115",
       "no": "4-25",
+      "lv": "高",
       "q": "You cannot access the building unless you have been ------- by a member of the security team.",
       "opts": [
         "admired",
@@ -1729,6 +1844,7 @@
     {
       "id": "q116",
       "no": "4-26",
+      "lv": "中",
       "q": "Hotel guests may be offered a luxury room if ------- standard rooms are available.",
       "opts": [
         "no",
@@ -1744,6 +1860,7 @@
     {
       "id": "q117",
       "no": "4-27",
+      "lv": "高",
       "q": "Employees ------- on business purposes must ensure they submit their expense report before the required date.",
       "opts": [
         "travel",
@@ -1759,6 +1876,7 @@
     {
       "id": "q118",
       "no": "4-28",
+      "lv": "高",
       "q": "The store's annual sale event was a huge success as a result of the advertisements that were placed with local -------.",
       "opts": [
         "data",
@@ -1774,6 +1892,7 @@
     {
       "id": "q119",
       "no": "4-29",
+      "lv": "高",
       "q": "Tasty Coffee, Asia's largest coffee shop chain, today announced plans to expand its ------- into Vietnam.",
       "opts": [
         "audience",
@@ -1789,6 +1908,7 @@
     {
       "id": "q120",
       "no": "4-30",
+      "lv": "高",
       "q": "Even though your vehicle information may be on file with the Parking Services office, a valid permit must be ------- displayed in your vehicle.",
       "opts": [
         "nearly",
@@ -1804,6 +1924,7 @@
     {
       "id": "q121",
       "no": "5-1",
+      "lv": "低",
       "q": "When the apprentice attempted the task for the first time, he was ------- by Mrs. White.",
       "opts": [
         "guided",
@@ -1819,6 +1940,7 @@
     {
       "id": "q122",
       "no": "5-2",
+      "lv": "低",
       "q": "Once a repair is completed, the customer is ------- notified by e-mail.",
       "opts": [
         "automatic",
@@ -1834,6 +1956,7 @@
     {
       "id": "q123",
       "no": "5-3",
+      "lv": "低",
       "q": "All rental ------- must be paid 30 days prior to the event, or the event is subject to cancellation.",
       "opts": [
         "recommendations",
@@ -1849,6 +1972,7 @@
     {
       "id": "q124",
       "no": "5-4",
+      "lv": "低",
       "q": "The increase in revenues was attributed to the ------- of the pricing structure.",
       "opts": [
         "simply",
@@ -1864,6 +1988,7 @@
     {
       "id": "q125",
       "no": "5-5",
+      "lv": "中",
       "q": "Traditional marketing techniques do not always achieve the ------- results.",
       "opts": [
         "desire",
@@ -1879,6 +2004,7 @@
     {
       "id": "q126",
       "no": "5-6",
+      "lv": "中",
       "q": "John repeatedly tells his team members that ------- is the most effective way to resolve any issues.",
       "opts": [
         "talking",
@@ -1894,6 +2020,7 @@
     {
       "id": "q127",
       "no": "5-7",
+      "lv": "中",
       "q": "Once a seasonal item is sold out, it will not be available for purchase ------- the following year.",
       "opts": [
         "then",
@@ -1909,6 +2036,7 @@
     {
       "id": "q128",
       "no": "5-8",
+      "lv": "中",
       "q": "Following the fundraising event that was held last summer, the organization was able to ------- the construction of a new library in the area.",
       "opts": [
         "fund",
@@ -1924,6 +2052,7 @@
     {
       "id": "q129",
       "no": "5-9",
+      "lv": "中",
       "q": "Any customers ------- in buying the new X-10 series phone need to wait until next month.",
       "opts": [
         "interests",
@@ -1939,6 +2068,7 @@
     {
       "id": "q130",
       "no": "5-10",
+      "lv": "中",
       "q": "Upon the completion of the merger, HGB, Inc. will have to ------- all outstanding debts as well.",
       "opts": [
         "issue",
@@ -1954,6 +2084,7 @@
     {
       "id": "q131",
       "no": "5-11",
+      "lv": "中",
       "q": "------- quite a buzz among youths, the Bingo Lingo game became very popular in Singapore.",
       "opts": [
         "Creates",
@@ -1969,6 +2100,7 @@
     {
       "id": "q132",
       "no": "5-12",
+      "lv": "低",
       "q": "Management has approved additional funds for the budget, which means we can ------- the expense for placing a new advertisement.",
       "opts": [
         "affordability",
@@ -1984,6 +2116,7 @@
     {
       "id": "q133",
       "no": "5-13",
+      "lv": "中",
       "q": "Should we need to contact you, we will make several ------- to reach you directly.",
       "opts": [
         "aims",
@@ -1999,6 +2132,7 @@
     {
       "id": "q134",
       "no": "5-14",
+      "lv": "中",
       "q": "The new landscaping in the front of the building makes a much more positive ------- on visitors.",
       "opts": [
         "impress",
@@ -2014,6 +2148,7 @@
     {
       "id": "q135",
       "no": "5-15",
+      "lv": "高",
       "q": "Due to the ------- snowfall in December, the mountain routes have been shut down this winter.",
       "opts": [
         "extreme",
@@ -2029,6 +2164,7 @@
     {
       "id": "q136",
       "no": "5-16",
+      "lv": "中",
       "q": "In terms of customer base, Eversure Ltd. is ------- the leading firm in the film industry.",
       "opts": [
         "responsibly",
@@ -2044,6 +2180,7 @@
     {
       "id": "q137",
       "no": "5-17",
+      "lv": "高",
       "q": "Ms. Kelly has been working in the same position for 8 ------- years.",
       "opts": [
         "straight",
@@ -2059,6 +2196,7 @@
     {
       "id": "q138",
       "no": "5-18",
+      "lv": "中",
       "q": "The employees were encouraged to ------- give their feedback on the training course they had attended.",
       "opts": [
         "candid",
@@ -2074,6 +2212,7 @@
     {
       "id": "q139",
       "no": "5-19",
+      "lv": "中",
       "q": "The meeting is open to any employees ------- are interested in the development project underway.",
       "opts": [
         "who",
@@ -2089,6 +2228,7 @@
     {
       "id": "q140",
       "no": "5-20",
+      "lv": "中",
       "q": "Due to the strike at the World Library in Cleveland, the conference that was to be held there has been -------.",
       "opts": [
         "postponed",
@@ -2104,6 +2244,7 @@
     {
       "id": "q141",
       "no": "5-21",
+      "lv": "高",
       "q": "------- the current state of the economy, it is easy to understand why so many consumers are retaining their cars longer.",
       "opts": [
         "If",
@@ -2119,6 +2260,7 @@
     {
       "id": "q142",
       "no": "5-22",
+      "lv": "中",
       "q": "Our website includes a voice-over function that ------- people with reading difficulties to place online orders.",
       "opts": [
         "conducts",
@@ -2134,6 +2276,7 @@
     {
       "id": "q143",
       "no": "5-23",
+      "lv": "高",
       "q": "We provide not only home security systems but also commercial security, ------- security cameras, access control, and fire monitoring.",
       "opts": [
         "pertaining",
@@ -2149,6 +2292,7 @@
     {
       "id": "q144",
       "no": "5-24",
+      "lv": "中",
       "q": "Although employee turnover has significantly increased following the negative news coverage, the HR manager is confident ------- will return to previous levels.",
       "opts": [
         "it",
@@ -2164,6 +2308,7 @@
     {
       "id": "q145",
       "no": "5-25",
+      "lv": "高",
       "q": "You can conduct the interviews in Room C ------- you ensure the room is empty by 4 P.M.",
       "opts": [
         "despite",
@@ -2179,6 +2324,7 @@
     {
       "id": "q146",
       "no": "5-26",
+      "lv": "高",
       "q": "Easy Networks offers its customers a ------- range of affordable IT support services.",
       "opts": [
         "far",
@@ -2194,6 +2340,7 @@
     {
       "id": "q147",
       "no": "5-27",
+      "lv": "高",
       "q": "It is crucial that the employees understand ------- it is important to follow health and safety precautions at all times.",
       "opts": [
         "they",
@@ -2209,6 +2356,7 @@
     {
       "id": "q148",
       "no": "5-28",
+      "lv": "中",
       "q": "The marketing director recommended that the new smartphone be released ------- of schedule.",
       "opts": [
         "as",
@@ -2224,6 +2372,7 @@
     {
       "id": "q149",
       "no": "5-29",
+      "lv": "高",
       "q": "If the product is not under ------- but is repairable, a repair quote will be proposed before repairs begin.",
       "opts": [
         "guarantee",
@@ -2239,6 +2388,7 @@
     {
       "id": "q150",
       "no": "5-30",
+      "lv": "高",
       "q": "The phone survey overcomes some of the ------- of the mail survey but remains somewhat costly.",
       "opts": [
         "shortcomings",
@@ -2254,6 +2404,7 @@
     {
       "id": "q151",
       "no": "6-1",
+      "lv": "低",
       "q": "The ------- of a new CEO at Perillon Industrial will be announced before the investor meeting.",
       "opts": [
         "appoints",
@@ -2269,6 +2420,7 @@
     {
       "id": "q152",
       "no": "6-2",
+      "lv": "低",
       "q": "Commercial real estate is mostly purchased ------- real estate investors.",
       "opts": [
         "as",
@@ -2284,6 +2436,7 @@
     {
       "id": "q153",
       "no": "6-3",
+      "lv": "中",
       "q": "This guidebook offers helpful ------- for women planning to travel abroad.",
       "opts": [
         "advisor",
@@ -2299,6 +2452,7 @@
     {
       "id": "q154",
       "no": "6-4",
+      "lv": "中",
       "q": "Sarah and her colleagues enjoyed a ------- day together at the city park.",
       "opts": [
         "relaxing",
@@ -2314,6 +2468,7 @@
     {
       "id": "q155",
       "no": "6-5",
+      "lv": "低",
       "q": "Many visitors to the town are ------- surprised to learn about its fascinating history.",
       "opts": [
         "great",
@@ -2329,6 +2484,7 @@
     {
       "id": "q156",
       "no": "6-6",
+      "lv": "中",
       "q": "You can pay for the car in full now ------- in monthly installments.",
       "opts": [
         "and",
@@ -2344,6 +2500,7 @@
     {
       "id": "q157",
       "no": "6-7",
+      "lv": "中",
       "q": "As of next year, Autocross Industries will have Dr. Ferguson as its new company -------.",
       "opts": [
         "physical",
@@ -2359,6 +2516,7 @@
     {
       "id": "q158",
       "no": "6-8",
+      "lv": "中",
       "q": "The first thing managers need to do is learn how they can ------- with employees.",
       "opts": [
         "attend",
@@ -2374,6 +2532,7 @@
     {
       "id": "q159",
       "no": "6-9",
+      "lv": "中",
       "q": "To ensure easier ------- of large bags of garbage, the new bins have a lid that flips up.",
       "opts": [
         "allowance",
@@ -2389,6 +2548,7 @@
     {
       "id": "q160",
       "no": "6-10",
+      "lv": "中",
       "q": "The Vertex Hotel provides a choice of pillows to ensure guests' ------- at night.",
       "opts": [
         "comfortably",
@@ -2404,6 +2564,7 @@
     {
       "id": "q161",
       "no": "6-11",
+      "lv": "中",
       "q": "Paper copies of information on the company's website are ------- at all of our branches.",
       "opts": [
         "additional",
@@ -2419,6 +2580,7 @@
     {
       "id": "q162",
       "no": "6-12",
+      "lv": "低",
       "q": "Simon ------- informed the employee that his behavior would not be tolerated any longer.",
       "opts": [
         "assertion",
@@ -2434,6 +2596,7 @@
     {
       "id": "q163",
       "no": "6-13",
+      "lv": "中",
       "q": "Passengers ------- to take all their personal belongings with them when they leave the plane.",
       "opts": [
         "to remind",
@@ -2449,6 +2612,7 @@
     {
       "id": "q164",
       "no": "6-14",
+      "lv": "中",
       "q": "The instructions ------- above each washing machine serve as references to customers.",
       "opts": [
         "posted",
@@ -2464,6 +2628,7 @@
     {
       "id": "q165",
       "no": "6-15",
+      "lv": "低",
       "q": "Maya's job application was unsuccessful because she did not have the right ------- for the position.",
       "opts": [
         "qualify",
@@ -2479,6 +2644,7 @@
     {
       "id": "q166",
       "no": "6-16",
+      "lv": "高",
       "q": "------- on Monday, May 4, the Coquitlam Public Library will be closed for renovations.",
       "opts": [
         "Begins",
@@ -2494,6 +2660,7 @@
     {
       "id": "q167",
       "no": "6-17",
+      "lv": "中",
       "q": "------- the mayor's office, the opening of the new bridge has been postponed until next Monday.",
       "opts": [
         "Except for",
@@ -2509,6 +2676,7 @@
     {
       "id": "q168",
       "no": "6-18",
+      "lv": "高",
       "q": "Mr. Palmer has been assigned to ------- the reason for the equipment malfunction at the plant.",
       "opts": [
         "inform",
@@ -2524,6 +2692,7 @@
     {
       "id": "q169",
       "no": "6-19",
+      "lv": "高",
       "q": "The annual event would not have been a success if we ------- the support of local residents.",
       "opts": [
         "do not have",
@@ -2539,6 +2708,7 @@
     {
       "id": "q170",
       "no": "6-20",
+      "lv": "中",
       "q": "The device is not guaranteed against any damage that is caused by the customer's -------.",
       "opts": [
         "warranty",
@@ -2554,6 +2724,7 @@
     {
       "id": "q171",
       "no": "6-21",
+      "lv": "中",
       "q": "Although a few team members are unable to attend the Christmas party, ------- are expected to be present.",
       "opts": [
         "little",
@@ -2569,6 +2740,7 @@
     {
       "id": "q172",
       "no": "6-22",
+      "lv": "高",
       "q": "Products ------- by Link Industries have a reputation for the highest quality in form and function.",
       "opts": [
         "to manufacture",
@@ -2584,6 +2756,7 @@
     {
       "id": "q173",
       "no": "6-23",
+      "lv": "中",
       "q": "HRT has made a significant effort to improve quality control ------- the recent increase in customer complaints.",
       "opts": [
         "while",
@@ -2599,6 +2772,7 @@
     {
       "id": "q174",
       "no": "6-24",
+      "lv": "中",
       "q": "The research work, ------- is scheduled to begin in April, will receive ERC funding totaling two million euros.",
       "opts": [
         "which",
@@ -2614,6 +2788,7 @@
     {
       "id": "q175",
       "no": "6-25",
+      "lv": "中",
       "q": "At Kaplan Optics, employees are ------- to learn from one another by sharing their experiences from previous design projects.",
       "opts": [
         "responded",
@@ -2629,6 +2804,7 @@
     {
       "id": "q176",
       "no": "6-26",
+      "lv": "高",
       "q": "------- in time for winter vacation, this brand-new hotel adjacent to the airport is offering Travelzoo members a Park-and-Fly deal.",
       "opts": [
         "As",
@@ -2644,6 +2820,7 @@
     {
       "id": "q177",
       "no": "6-27",
+      "lv": "高",
       "q": "Mr. Hiroshi was not required to attend the computer training ------- he had extensive previous experience in software programming.",
       "opts": [
         "afterward",
@@ -2659,6 +2836,7 @@
     {
       "id": "q178",
       "no": "6-28",
+      "lv": "高",
       "q": "According to the management team, the employees have offered some ------- ideas about the proposed reorganization.",
       "opts": [
         "construction",
@@ -2674,6 +2852,7 @@
     {
       "id": "q179",
       "no": "6-29",
+      "lv": "中",
       "q": "Mr. Fox was so ------- of everything his team had achieved that he decided to give a bonus to everyone on the team.",
       "opts": [
         "aware",
@@ -2689,6 +2868,7 @@
     {
       "id": "q180",
       "no": "6-30",
+      "lv": "高",
       "q": "Various herbs have been ------- helpful in reducing allergy symptoms and can also improve the body's immune reaction to allergies.",
       "opts": [
         "enough",
@@ -2704,6 +2884,7 @@
     {
       "id": "q181",
       "no": "7-1",
+      "lv": "低",
       "q": "Based on recent deals, Athena Footwear's marketing effort has been clearly -------.",
       "opts": [
         "success",
@@ -2719,6 +2900,7 @@
     {
       "id": "q182",
       "no": "7-2",
+      "lv": "中",
       "q": "The warranty for all Buddy passenger cars is ------- for two years from the date of purchase.",
       "opts": [
         "comparable",
@@ -2734,6 +2916,7 @@
     {
       "id": "q183",
       "no": "7-3",
+      "lv": "低",
       "q": "Market analysts forecast a ------- in profitability in the industry during the next financial year.",
       "opts": [
         "deteriorate",
@@ -2749,6 +2932,7 @@
     {
       "id": "q184",
       "no": "7-4",
+      "lv": "中",
       "q": "The seller of the car is only willing to consider offers ------- $35,000.",
       "opts": [
         "after",
@@ -2764,6 +2948,7 @@
     {
       "id": "q185",
       "no": "7-5",
+      "lv": "低",
       "q": "Customers can log into ------- membership accounts online at any time.",
       "opts": [
         "them",
@@ -2779,6 +2964,7 @@
     {
       "id": "q186",
       "no": "7-6",
+      "lv": "低",
       "q": "Although we expect Global Airline will ------- be merging with Air Euro, no official confirmation has been released.",
       "opts": [
         "already",
@@ -2794,6 +2980,7 @@
     {
       "id": "q187",
       "no": "7-7",
+      "lv": "高",
       "q": "An extension on the deadline has been granted, meaning that the new ------- date is January 18.",
       "opts": [
         "completion",
@@ -2809,6 +2996,7 @@
     {
       "id": "q188",
       "no": "7-8",
+      "lv": "中",
       "q": "Discounts are available ------- a range of items, including shoes and clothing.",
       "opts": [
         "beyond",
@@ -2824,6 +3012,7 @@
     {
       "id": "q189",
       "no": "7-9",
+      "lv": "中",
       "q": "Once the plant is ------- operational, it will become the largest car manufacturing facility in North America.",
       "opts": [
         "adversely",
@@ -2839,6 +3028,7 @@
     {
       "id": "q190",
       "no": "7-10",
+      "lv": "低",
       "q": "If you would like leather seats in your new car, you will be required to make an ------- payment.",
       "opts": [
         "additionally",
@@ -2854,6 +3044,7 @@
     {
       "id": "q191",
       "no": "7-11",
+      "lv": "低",
       "q": "Employees who have exceeded expectations ------- at a special dinner at the end of the month.",
       "opts": [
         "will recognize",
@@ -2869,6 +3060,7 @@
     {
       "id": "q192",
       "no": "7-12",
+      "lv": "高",
       "q": "In response to student demand, online educational opportunities have increased ------- in the past decade.",
       "opts": [
         "substantially",
@@ -2884,6 +3076,7 @@
     {
       "id": "q193",
       "no": "7-13",
+      "lv": "中",
       "q": "Mr. Sato has been ------- a new job; however, it is in a different city.",
       "opts": [
         "enjoyed",
@@ -2899,6 +3092,7 @@
     {
       "id": "q194",
       "no": "7-14",
+      "lv": "中",
       "q": "After manufacturing 30,000 units last year, the Canadian subsidiary was able ------- on its own as a producer.",
       "opts": [
         "had stood",
@@ -2914,6 +3108,7 @@
     {
       "id": "q195",
       "no": "7-15",
+      "lv": "高",
       "q": "The Welcome Committee always strives to extend ------- to new members.",
       "opts": [
         "absence",
@@ -2929,6 +3124,7 @@
     {
       "id": "q196",
       "no": "7-16",
+      "lv": "中",
       "q": "Employees are encouraged to attend a training session ------- to their jobs at least every three months.",
       "opts": [
         "relevant",
@@ -2944,6 +3140,7 @@
     {
       "id": "q197",
       "no": "7-17",
+      "lv": "中",
       "q": "Employee relations are being ------- strained following the announcement that holiday entitlements will be reduced.",
       "opts": [
         "increasing",
@@ -2959,6 +3156,7 @@
     {
       "id": "q198",
       "no": "7-18",
+      "lv": "高",
       "q": "Never leave work early ------- you have permission from your manager to do so.",
       "opts": [
         "provided",
@@ -2974,6 +3172,7 @@
     {
       "id": "q199",
       "no": "7-19",
+      "lv": "低",
       "q": "According to corporate guidelines, all customer calls should ------- within two minutes.",
       "opts": [
         "be answering",
@@ -2989,6 +3188,7 @@
     {
       "id": "q200",
       "no": "7-20",
+      "lv": "高",
       "q": "Please be assured that ------- employees affected by the schedule changes will be assisted in every way possible.",
       "opts": [
         "each",
@@ -3004,6 +3204,7 @@
     {
       "id": "q201",
       "no": "7-21",
+      "lv": "高",
       "q": "The manager was pleased that his team had made a significant ------- to the fundraising event.",
       "opts": [
         "contribution",
@@ -3019,6 +3220,7 @@
     {
       "id": "q202",
       "no": "7-22",
+      "lv": "中",
       "q": "All employees ------- security passwords have not been changed for over a month are urged to change them immediately.",
       "opts": [
         "why",
@@ -3034,6 +3236,7 @@
     {
       "id": "q203",
       "no": "7-23",
+      "lv": "高",
       "q": "The new software was released on the market after extensive ------- over a 12-month period.",
       "opts": [
         "distribution",
@@ -3049,6 +3252,7 @@
     {
       "id": "q204",
       "no": "7-24",
+      "lv": "中",
       "q": "The shipment is ------- to arrive on Wednesday; however, if it is late, customer delivery times will be delayed.",
       "opts": [
         "expect",
@@ -3064,6 +3268,7 @@
     {
       "id": "q205",
       "no": "7-25",
+      "lv": "中",
       "q": "Sarah wished there were more people ------- to work weekends because she was suffering from a severe manpower shortage.",
       "opts": [
         "regarding",
@@ -3079,6 +3284,7 @@
     {
       "id": "q206",
       "no": "7-26",
+      "lv": "中",
       "q": "------- are employees' medical expenses covered by the corporate medical insurance, but so are those of their spouses and children.",
       "opts": [
         "Up to",
@@ -3094,6 +3300,7 @@
     {
       "id": "q207",
       "no": "7-27",
+      "lv": "高",
       "q": "We will be changing the store layout with the ------- of encouraging shoppers to spend more time browsing the products.",
       "opts": [
         "trial",
@@ -3109,6 +3316,7 @@
     {
       "id": "q208",
       "no": "7-28",
+      "lv": "高",
       "q": "------- parking attendants on duty, all employees will gather to hear the announcement from the general manager.",
       "opts": [
         "Rather than",
@@ -3124,6 +3332,7 @@
     {
       "id": "q209",
       "no": "7-29",
+      "lv": "高",
       "q": "Thanks to its ------- experience in the sector, the Turanti Group is now an innovative leader in developing automated systems for food processing.",
       "opts": [
         "extensive",
@@ -3139,6 +3348,7 @@
     {
       "id": "q210",
       "no": "7-30",
+      "lv": "中",
       "q": "In accordance with the Data Protection Act, all identifying information has been ------- from client testimonials on our website.",
       "opts": [
         "extended",
@@ -3154,6 +3364,7 @@
     {
       "id": "q211",
       "no": "8-1",
+      "lv": "低",
       "q": "According to the latest news, HRT, Inc. is preparing for the ------- of a major new product.",
       "opts": [
         "enforcement",
@@ -3169,6 +3380,7 @@
     {
       "id": "q212",
       "no": "8-2",
+      "lv": "低",
       "q": "All donations to the charity will be gratefully -------.",
       "opts": [
         "accepted",
@@ -3184,6 +3396,7 @@
     {
       "id": "q213",
       "no": "8-3",
+      "lv": "低",
       "q": "Beginning on August 9, travelers who visit the Banff Visitor Center will be charged a fee ------- parking their cars.",
       "opts": [
         "to",
@@ -3199,6 +3412,7 @@
     {
       "id": "q214",
       "no": "8-4",
+      "lv": "中",
       "q": "The new mayor, Evan Woolley, gave a ------- speech to thank everyone who had voted for him.",
       "opts": [
         "briefly",
@@ -3214,6 +3428,7 @@
     {
       "id": "q215",
       "no": "8-5",
+      "lv": "低",
       "q": "The expedition ------- by a qualified instructor who had a lot of experience climbing mountains.",
       "opts": [
         "leads",
@@ -3229,6 +3444,7 @@
     {
       "id": "q216",
       "no": "8-6",
+      "lv": "低",
       "q": "Sarah ------- stands behind every team member and will support you if you encounter any difficulties.",
       "opts": [
         "activation",
@@ -3244,6 +3460,7 @@
     {
       "id": "q217",
       "no": "8-7",
+      "lv": "中",
       "q": "Employees are provided ------- performance-related bonuses on a monthly basis.",
       "opts": [
         "of",
@@ -3259,6 +3476,7 @@
     {
       "id": "q218",
       "no": "8-8",
+      "lv": "低",
       "q": "Oia Cruises will make all the ------- for you to have a private sailing experience in Santorini.",
       "opts": [
         "arrangements",
@@ -3274,6 +3492,7 @@
     {
       "id": "q219",
       "no": "8-9",
+      "lv": "中",
       "q": "The store manager is responsible for ensuring all products are always in -------.",
       "opts": [
         "level",
@@ -3289,6 +3508,7 @@
     {
       "id": "q220",
       "no": "8-10",
+      "lv": "高",
       "q": "The farewell party for employees ------- the company this month is scheduled for this Friday.",
       "opts": [
         "leaves",
@@ -3304,6 +3524,7 @@
     {
       "id": "q221",
       "no": "8-11",
+      "lv": "中",
       "q": "During your one-week induction, we will explain the complaint management ------- to you in full.",
       "opts": [
         "evidence",
@@ -3319,6 +3540,7 @@
     {
       "id": "q222",
       "no": "8-12",
+      "lv": "中",
       "q": "Please note that the swimming pool will be closed for the rest of the week ------- extensive renovation work.",
       "opts": [
         "as to",
@@ -3334,6 +3556,7 @@
     {
       "id": "q223",
       "no": "8-13",
+      "lv": "高",
       "q": "In fact, there are many people who would ------- shop for groceries on weekdays than on weekends.",
       "opts": [
         "otherwise",
@@ -3349,6 +3572,7 @@
     {
       "id": "q224",
       "no": "8-14",
+      "lv": "中",
       "q": "Neil Gordon was awarded the Nature Farm Award in appreciation of ------- hard work and dedication to the Animal Care campaign.",
       "opts": [
         "he",
@@ -3364,6 +3588,7 @@
     {
       "id": "q225",
       "no": "8-15",
+      "lv": "中",
       "q": "If you do not bring your library card, you will be asked to ------- a form of identification before entering the library.",
       "opts": [
         "meet",
@@ -3379,6 +3604,7 @@
     {
       "id": "q226",
       "no": "8-16",
+      "lv": "高",
       "q": "Health Canada concluded that it had no ------- to the sale of food derived from our innate biotech potatoes.",
       "opts": [
         "objecting",
@@ -3394,6 +3620,7 @@
     {
       "id": "q227",
       "no": "8-17",
+      "lv": "高",
       "q": "The role of the account manager is to ------- communication between the client and the development team.",
       "opts": [
         "facilitate",
@@ -3409,6 +3636,7 @@
     {
       "id": "q228",
       "no": "8-18",
+      "lv": "中",
       "q": "The new product was launched on the ------- that there was going to be a significant demand for it by the existing customer base.",
       "opts": [
         "understands",
@@ -3424,6 +3652,7 @@
     {
       "id": "q229",
       "no": "8-19",
+      "lv": "高",
       "q": "Canada Telecom secured a contract to construct a new telecommunication network in Brazil, ------- in a significant increase in revenue.",
       "opts": [
         "result",
@@ -3439,6 +3668,7 @@
     {
       "id": "q230",
       "no": "8-20",
+      "lv": "中",
       "q": "All employees, including part-time workers, are ------- for gym membership at Fitness First.",
       "opts": [
         "renowned",
@@ -3454,6 +3684,7 @@
     {
       "id": "q231",
       "no": "8-21",
+      "lv": "高",
       "q": "The new medication is currently in the testing ------- and won't be released for general sale until next year.",
       "opts": [
         "phase",
@@ -3469,6 +3700,7 @@
     {
       "id": "q232",
       "no": "8-22",
+      "lv": "中",
       "q": "------- concerns about its side effects, it was acknowledged that Bupropion could help smokers to stop smoking.",
       "opts": [
         "But",
@@ -3484,6 +3716,7 @@
     {
       "id": "q233",
       "no": "8-23",
+      "lv": "高",
       "q": "The buyer and seller reached a ------- agreement on the price of the property, subject to a further inspection.",
       "opts": [
         "constructive",
@@ -3499,6 +3732,7 @@
     {
       "id": "q234",
       "no": "8-24",
+      "lv": "中",
       "q": "Ms. Kimberley was asked to find out which gallery displays the works ------- are shown in the book of paintings.",
       "opts": [
         "such",
@@ -3514,6 +3748,7 @@
     {
       "id": "q235",
       "no": "8-25",
+      "lv": "高",
       "q": "------- Wi-Fi connectivity is inexpensive, the cost per byte transmitted over a cellular connection can be quite costly.",
       "opts": [
         "Yet",
@@ -3529,6 +3764,7 @@
     {
       "id": "q236",
       "no": "8-26",
+      "lv": "高",
       "q": "Recent advances in cancer treatments have ------- improved the overall survival rate.",
       "opts": [
         "previously",
@@ -3544,6 +3780,7 @@
     {
       "id": "q237",
       "no": "8-27",
+      "lv": "中",
       "q": "When employers offered flexible work hours, employees were ------- to take advantage of them.",
       "opts": [
         "mandatory",
@@ -3559,6 +3796,7 @@
     {
       "id": "q238",
       "no": "8-28",
+      "lv": "高",
       "q": "In compliance with the Smoke-Free Ontario Act, smoking is not permitted in ------- area in the building.",
       "opts": [
         "any",
@@ -3574,6 +3812,7 @@
     {
       "id": "q239",
       "no": "8-29",
+      "lv": "中",
       "q": "The board of directors ------- has not formed a project team; however, an announcement is expected by the end of the month.",
       "opts": [
         "soon",
@@ -3589,6 +3828,7 @@
     {
       "id": "q240",
       "no": "8-30",
+      "lv": "中",
       "q": "Security guards at the Seasons Hotel must do ------- they can to guarantee the wellbeing of the staff and guests.",
       "opts": [
         "whatever",
@@ -3604,6 +3844,7 @@
     {
       "id": "q241",
       "no": "9-1",
+      "lv": "低",
       "q": "The football club's ------- news took its fans by surprise.",
       "opts": [
         "latest",
@@ -3619,6 +3860,7 @@
     {
       "id": "q242",
       "no": "9-2",
+      "lv": "中",
       "q": "Mr. Son had studied ------- for six years before he created his first website.",
       "opts": [
         "will program",
@@ -3634,6 +3876,7 @@
     {
       "id": "q243",
       "no": "9-3",
+      "lv": "低",
       "q": "Please be advised that construction work is scheduled to begin ------- early November, weather permitting.",
       "opts": [
         "in",
@@ -3649,6 +3892,7 @@
     {
       "id": "q244",
       "no": "9-4",
+      "lv": "中",
       "q": "To ------- your safety, please keep your hands inside the carriage throughout the ride.",
       "opts": [
         "state",
@@ -3664,6 +3908,7 @@
     {
       "id": "q245",
       "no": "9-5",
+      "lv": "中",
       "q": "Howard Electronic Gallery visitors are ------- to download copyrighted resources for personal use.",
       "opts": [
         "permit",
@@ -3679,6 +3924,7 @@
     {
       "id": "q246",
       "no": "9-6",
+      "lv": "中",
       "q": "Almost ------- in our showroom will be on sale this weekend.",
       "opts": [
         "anyone",
@@ -3694,6 +3940,7 @@
     {
       "id": "q247",
       "no": "9-7",
+      "lv": "中",
       "q": "Applications for our service must be made by visiting one of our office locations ------- regular business hours.",
       "opts": [
         "during",
@@ -3709,6 +3956,7 @@
     {
       "id": "q248",
       "no": "9-8",
+      "lv": "低",
       "q": "The Tiffany Corporation celebrated the ------- of the brand's first store in Auckland, New Zealand, last week.",
       "opts": [
         "opens",
@@ -3724,6 +3972,7 @@
     {
       "id": "q249",
       "no": "9-9",
+      "lv": "中",
       "q": "The corporate restructure resulted in several different ------- merging together to form a single team.",
       "opts": [
         "boxes",
@@ -3739,6 +3988,7 @@
     {
       "id": "q250",
       "no": "9-10",
+      "lv": "中",
       "q": "------- the poor weather, the annual staff picnic will be postponed until next Friday.",
       "opts": [
         "Despite",
@@ -3754,6 +4004,7 @@
     {
       "id": "q251",
       "no": "9-11",
+      "lv": "中",
       "q": "Signs that provide directions to the taxi stand ------- throughout the airport terminal.",
       "opts": [
         "have located",
@@ -3769,6 +4020,7 @@
     {
       "id": "q252",
       "no": "9-12",
+      "lv": "中",
       "q": "As the owner of an Opal card, you can enjoy ------- use of public buses and many leisure facilities.",
       "opts": [
         "free",
@@ -3784,6 +4036,7 @@
     {
       "id": "q253",
       "no": "9-13",
+      "lv": "高",
       "q": "Mr. Moore would like his team members ------- committed to achieving their objectives.",
       "opts": [
         "remains",
@@ -3799,6 +4052,7 @@
     {
       "id": "q254",
       "no": "9-14",
+      "lv": "高",
       "q": "Please submit your job application ------- with a copy of your résumé by the end of the month.",
       "opts": [
         "instead",
@@ -3814,6 +4068,7 @@
     {
       "id": "q255",
       "no": "9-15",
+      "lv": "中",
       "q": "Employees who have worked for the same employer for a full year are entitled to two weeks of ------- vacation.",
       "opts": [
         "paid",
@@ -3829,6 +4084,7 @@
     {
       "id": "q256",
       "no": "9-16",
+      "lv": "高",
       "q": "King Pin's customers ------- to paying for services on a monthly basis, so they were disappointed when they were told to pay upfront.",
       "opts": [
         "accustomed",
@@ -3844,6 +4100,7 @@
     {
       "id": "q257",
       "no": "9-17",
+      "lv": "中",
       "q": "------- the new shop has only been open a week, it has already started to outperform the old one.",
       "opts": [
         "Although",
@@ -3859,6 +4116,7 @@
     {
       "id": "q258",
       "no": "9-18",
+      "lv": "高",
       "q": "The security personnel ------- employees' use of company assets.",
       "opts": [
         "monitors",
@@ -3874,6 +4132,7 @@
     {
       "id": "q259",
       "no": "9-19",
+      "lv": "高",
       "q": "Our International Package Service is an ------- way to send small packages to more than 180 countries.",
       "opts": [
         "economic",
@@ -3889,6 +4148,7 @@
     {
       "id": "q260",
       "no": "9-20",
+      "lv": "高",
       "q": "When a legal document is translated into another language, the meaning must remain ------- the same.",
       "opts": [
         "exact",
@@ -3904,6 +4164,7 @@
     {
       "id": "q261",
       "no": "9-21",
+      "lv": "中",
       "q": "We are specifically seeking those ------- have extensive experience in home repairs.",
       "opts": [
         "whose",
@@ -3919,6 +4180,7 @@
     {
       "id": "q262",
       "no": "9-22",
+      "lv": "低",
       "q": "While Lion Gate Enterprises has suffered some setbacks in recent years, it is still ------- than its competitors.",
       "opts": [
         "establishing",
@@ -3934,6 +4196,7 @@
     {
       "id": "q263",
       "no": "9-23",
+      "lv": "中",
       "q": "One of the biggest strengths of the Finance Department is ------- low employee turnover rate.",
       "opts": [
         "it",
@@ -3949,6 +4212,7 @@
     {
       "id": "q264",
       "no": "9-24",
+      "lv": "中",
       "q": "According to the LTP employee manual, staff members cannot progress to senior management roles until they have ------- three years of experience.",
       "opts": [
         "at least",
@@ -3964,6 +4228,7 @@
     {
       "id": "q265",
       "no": "9-25",
+      "lv": "中",
       "q": "Mr. Brown has sent applications to city authorities to obtain the permits ------- to construct a new restaurant.",
       "opts": [
         "required",
@@ -3979,6 +4244,7 @@
     {
       "id": "q266",
       "no": "9-26",
+      "lv": "高",
       "q": "Opening the state-of-the-art production facility in Perth is part of an ------- expansion plan by the Lorraine Bakery Group.",
       "opts": [
         "ambitious",
@@ -3994,6 +4260,7 @@
     {
       "id": "q267",
       "no": "9-27",
+      "lv": "高",
       "q": "The diagram on this page shows an ------- of the anticipated electricity usage at the new facility.",
       "opts": [
         "association",
@@ -4009,6 +4276,7 @@
     {
       "id": "q268",
       "no": "9-28",
+      "lv": "高",
       "q": "The quick response by our engineering team made the impact of the system failure -------.",
       "opts": [
         "minimized",
@@ -4024,6 +4292,7 @@
     {
       "id": "q269",
       "no": "9-29",
+      "lv": "中",
       "q": "------- a national holiday falls on a Sunday, the following Monday will also be a holiday.",
       "opts": [
         "To",
@@ -4039,6 +4308,7 @@
     {
       "id": "q270",
       "no": "9-30",
+      "lv": "高",
       "q": "General living costs in cities like Milan and Rome are ------- higher than those in rural areas, according to the federal Bureau of Labor Statistics.",
       "opts": [
         "very",
@@ -4054,6 +4324,7 @@
     {
       "id": "q271",
       "no": "10-1",
+      "lv": "低",
       "q": "Other businesses offered neither free delivery ------- an unlimited guarantee.",
       "opts": [
         "or",
@@ -4069,6 +4340,7 @@
     {
       "id": "q272",
       "no": "10-2",
+      "lv": "低",
       "q": "Whole Foods no longer allows customers to use more than ------- coupon at a time.",
       "opts": [
         "along",
@@ -4084,6 +4356,7 @@
     {
       "id": "q273",
       "no": "10-3",
+      "lv": "低",
       "q": "Erowa Technology guarantees the performance of ------- machines and tests them under strict quality standards.",
       "opts": [
         "it",
@@ -4099,6 +4372,7 @@
     {
       "id": "q274",
       "no": "10-4",
+      "lv": "中",
       "q": "The members of the sales team and the marketing department were recognized for their ------- effort on the project.",
       "opts": [
         "collaborate",
@@ -4114,6 +4388,7 @@
     {
       "id": "q275",
       "no": "10-5",
+      "lv": "中",
       "q": "Ms. Kim will ------- a 10% pay increase in recognition of her long service to the company.",
       "opts": [
         "entitle",
@@ -4129,6 +4404,7 @@
     {
       "id": "q276",
       "no": "10-6",
+      "lv": "中",
       "q": "The Salem Literary Festival takes place each November and ------- a number of prominent authors.",
       "opts": [
         "has been attracted",
@@ -4144,6 +4420,7 @@
     {
       "id": "q277",
       "no": "10-7",
+      "lv": "中",
       "q": "All managers are asked to explain the ------- of the reduction in sales last quarter.",
       "opts": [
         "processes",
@@ -4159,6 +4436,7 @@
     {
       "id": "q278",
       "no": "10-8",
+      "lv": "中",
       "q": "Any payments that are ------- at the end of the month will incur a late fee.",
       "opts": [
         "outstanding",
@@ -4174,6 +4452,7 @@
     {
       "id": "q279",
       "no": "10-9",
+      "lv": "中",
       "q": "The event coordinator will need to change the venue ------- there are more attendees than expected.",
       "opts": [
         "although",
@@ -4189,6 +4468,7 @@
     {
       "id": "q280",
       "no": "10-10",
+      "lv": "高",
       "q": "Our new product line is available in a range of color and size -------.",
       "opts": [
         "vary",
@@ -4204,6 +4484,7 @@
     {
       "id": "q281",
       "no": "10-11",
+      "lv": "中",
       "q": "Jillian Huffington was ------- to beat last year's sales performance or at least match it.",
       "opts": [
         "determine",
@@ -4219,6 +4500,7 @@
     {
       "id": "q282",
       "no": "10-12",
+      "lv": "高",
       "q": "Sales have dramatically increased ------- the new sales director was appointed to the role.",
       "opts": [
         "and",
@@ -4234,6 +4516,7 @@
     {
       "id": "q283",
       "no": "10-13",
+      "lv": "中",
       "q": "All employees are required to ------- the annual training session that is taking place next Friday.",
       "opts": [
         "give",
@@ -4249,6 +4532,7 @@
     {
       "id": "q284",
       "no": "10-14",
+      "lv": "低",
       "q": "In order to improve customer satisfaction levels, we need to introduce a new system through which orders can be -------.",
       "opts": [
         "expedite",
@@ -4264,6 +4548,7 @@
     {
       "id": "q285",
       "no": "10-15",
+      "lv": "中",
       "q": "Dealers are allowed ------- customer and sales information via the recently installed database system.",
       "opts": [
         "share",
@@ -4279,6 +4564,7 @@
     {
       "id": "q286",
       "no": "10-16",
+      "lv": "中",
       "q": "The purpose of this section is to provide all the information that you need ------- repairs.",
       "opts": [
         "among",
@@ -4294,6 +4580,7 @@
     {
       "id": "q287",
       "no": "10-17",
+      "lv": "中",
       "q": "The creative team, led by our remarkable director John Duval, has produced a show ------- for the Lyric Theater.",
       "opts": [
         "specify",
@@ -4309,6 +4596,7 @@
     {
       "id": "q288",
       "no": "10-18",
+      "lv": "中",
       "q": "Visitors are asked to sign their names at the reception desk and to put on visitors' badges ------- entering the factory.",
       "opts": [
         "though",
@@ -4324,6 +4612,7 @@
     {
       "id": "q289",
       "no": "10-19",
+      "lv": "高",
       "q": "The property has floor-to-ceiling windows and ------- amazing views of the lake.",
       "opts": [
         "cuts",
@@ -4339,6 +4628,7 @@
     {
       "id": "q290",
       "no": "10-20",
+      "lv": "中",
       "q": "The team leader reacted ------- to the suggestion that employees would perform better if they were provided with flexible working hours.",
       "opts": [
         "positively",
@@ -4354,6 +4644,7 @@
     {
       "id": "q291",
       "no": "10-21",
+      "lv": "中",
       "q": "Employees should be aware of hazards that exist in the workplace and follow the ------- safety standards.",
       "opts": [
         "establish",
@@ -4369,6 +4660,7 @@
     {
       "id": "q292",
       "no": "10-22",
+      "lv": "中",
       "q": "The upgraded printing system by Western Solutions features improved maintenance efficiency ------- to previous models.",
       "opts": [
         "dedicated",
@@ -4384,6 +4676,7 @@
     {
       "id": "q293",
       "no": "10-23",
+      "lv": "高",
       "q": "Technique Ltd. would like to thank ------- employees for their hard work, and a special dinner is scheduled to be held next Friday.",
       "opts": [
         "every",
@@ -4399,6 +4692,7 @@
     {
       "id": "q294",
       "no": "10-24",
+      "lv": "高",
       "q": "Delivery times will vary ------- the location of the shipping address.",
       "opts": [
         "as for",
@@ -4414,6 +4708,7 @@
     {
       "id": "q295",
       "no": "10-25",
+      "lv": "高",
       "q": "The County Hotel is located on Elm Street, directly ------- the world-renowned Shakespeare Theater.",
       "opts": [
         "opposite",
@@ -4429,6 +4724,7 @@
     {
       "id": "q296",
       "no": "10-26",
+      "lv": "高",
       "q": "Since the local mines are closing down, miners at the Iron Materials Company will soon have to ------- other job opportunities.",
       "opts": [
         "pursue",
@@ -4444,6 +4740,7 @@
     {
       "id": "q297",
       "no": "10-27",
+      "lv": "高",
       "q": "After conducting ------- research, we are convinced that Icy System is the best insulation product on the market.",
       "opts": [
         "exhausted",
@@ -4459,6 +4756,7 @@
     {
       "id": "q298",
       "no": "10-28",
+      "lv": "中",
       "q": "The introduction of an online support function indicated that customers had a ------- variety of methods by which they could contact customer services.",
       "opts": [
         "long",
@@ -4474,6 +4772,7 @@
     {
       "id": "q299",
       "no": "10-29",
+      "lv": "中",
       "q": "All employees must display the security IDs ------- were issued to them before entering the company premises.",
       "opts": [
         "what",
@@ -4489,6 +4788,7 @@
     {
       "id": "q300",
       "no": "10-30",
+      "lv": "高",
       "q": "The Qualified Franchise Certification is a widely recognized qualification made ------- for those in the franchising industry.",
       "opts": [
         "exclusively",
@@ -4505,6 +4805,7 @@
       "id": "p1131",
       "no": "1-31",
       "part": "p6",
+      "lv": "低",
       "ps": "p1-131",
       "n": 131,
       "q": "I am writing in response to your ------- about one of our products.",
@@ -4522,6 +4823,7 @@
       "id": "p1132",
       "no": "1-32",
       "part": "p6",
+      "lv": "中",
       "ps": "p1-131",
       "n": 132,
       "q": "We ------- it with the upgraded HYT-986 model.",
@@ -4539,6 +4841,7 @@
       "id": "p1133",
       "no": "1-33",
       "part": "p6",
+      "lv": "低",
       "ps": "p1-131",
       "n": 133,
       "q": "This updated hairdryer not only offers the same power and drying performance as the previous product, ------- it also includes a cooling function.",
@@ -4556,6 +4859,7 @@
       "id": "p1134",
       "no": "1-34",
       "part": "p6",
+      "lv": "低",
       "ps": "p1-131",
       "n": 134,
       "q": "...it also includes a cooling function. -------",
@@ -4573,6 +4877,7 @@
       "id": "p1135",
       "no": "1-35",
       "part": "p6",
+      "lv": "低",
       "ps": "p1-135",
       "n": 135,
       "q": "-------. Although it is not as large as some of the islands in the region, such as Bok and Lobod, it has plenty to offer visitors...",
@@ -4590,6 +4895,7 @@
       "id": "p1136",
       "no": "1-36",
       "part": "p6",
+      "lv": "低",
       "ps": "p1-135",
       "n": 136,
       "q": "...it has plenty to offer visitors in terms of -------.",
@@ -4607,6 +4913,7 @@
       "id": "p1137",
       "no": "1-37",
       "part": "p6",
+      "lv": "中",
       "ps": "p1-135",
       "n": 137,
       "q": "In addition, there are ------- biking and hiking trails and some of the country's most stunning beaches...",
@@ -4624,6 +4931,7 @@
       "id": "p1138",
       "no": "1-38",
       "part": "p6",
+      "lv": "中",
       "ps": "p1-135",
       "n": 138,
       "q": "------- its more popular neighbors, Jupiter Island does not have a direct ferry connection with the mainland.",
@@ -4641,6 +4949,7 @@
       "id": "p1139",
       "no": "1-39",
       "part": "p6",
+      "lv": "中",
       "ps": "p1-139",
       "n": 139,
       "q": "I am sorry to do this after we had difficulty ------- schedules...",
@@ -4658,6 +4967,7 @@
       "id": "p1140",
       "no": "1-40",
       "part": "p6",
+      "lv": "高",
       "ps": "p1-139",
       "n": 140,
       "q": "I can visit your office as opposed to you coming here as we had originally planned. -------.",
@@ -4675,6 +4985,7 @@
       "id": "p1141",
       "no": "1-41",
       "part": "p6",
+      "lv": "中",
       "ps": "p1-139",
       "n": 141,
       "q": "She ... is keen to observe ------- meetings with clients go.",
@@ -4692,6 +5003,7 @@
       "id": "p1142",
       "no": "1-42",
       "part": "p6",
+      "lv": "中",
       "ps": "p1-139",
       "n": 142,
       "q": "Please let me ------- as soon as possible if you will be available next Wednesday.",
@@ -4709,6 +5021,7 @@
       "id": "p1143",
       "no": "1-43",
       "part": "p6",
+      "lv": "中",
       "ps": "p1-143",
       "n": 143,
       "q": "Every item ------- extensive quality checks before it is shipped.",
@@ -4726,6 +5039,7 @@
       "id": "p1144",
       "no": "1-44",
       "part": "p6",
+      "lv": "中",
       "ps": "p1-143",
       "n": 144,
       "q": "During the final ------- of the process, a team of experts verifies the overall quality of the piece.",
@@ -4743,6 +5057,7 @@
       "id": "p1145",
       "no": "1-45",
       "part": "p6",
+      "lv": "高",
       "ps": "p1-143",
       "n": 145,
       "q": "-------. All our products come with a two-year guarantee...",
@@ -4760,6 +5075,7 @@
       "id": "p1146",
       "no": "1-46",
       "part": "p6",
+      "lv": "高",
       "ps": "p1-143",
       "n": 146,
       "q": "...and we ------- confident that all customers will be fully satisfied with their purchases.",
@@ -5697,6 +6013,7 @@
       "id": "p2131",
       "no": "2-31",
       "part": "p6",
+      "lv": "中",
       "ps": "p2-131",
       "n": 131,
       "q": "------- the business was first founded, it employed just two people.",
@@ -5714,6 +6031,7 @@
       "id": "p2132",
       "no": "2-32",
       "part": "p6",
+      "lv": "中",
       "ps": "p2-131",
       "n": 132,
       "q": "...now has over 10 branches, employing ------- 250 people.",
@@ -5731,6 +6049,7 @@
       "id": "p2133",
       "no": "2-33",
       "part": "p6",
+      "lv": "低",
       "ps": "p2-131",
       "n": 133,
       "q": "To mark its anniversary, Jet Tours ------- a 15-percent discount on all vacations.",
@@ -5748,6 +6067,7 @@
       "id": "p2134",
       "no": "2-34",
       "part": "p6",
+      "lv": "高",
       "ps": "p2-131",
       "n": 134,
       "q": "CEO Mark Peters commented, \"-------. It is our way of thanking them for their loyal business.\"",
@@ -5765,6 +6085,7 @@
       "id": "p2135",
       "no": "2-35",
       "part": "p6",
+      "lv": "低",
       "ps": "p2-135",
       "n": 135,
       "q": "I have had an opportunity to get to know Rachel as her supervisor at Keys Electronics, ------- during this time, she has consistently impressed me...",
@@ -5782,6 +6103,7 @@
       "id": "p2136",
       "no": "2-36",
       "part": "p6",
+      "lv": "中",
       "ps": "p2-135",
       "n": 136,
       "q": "...she has consistently impressed me with her ------- to achieving her objectives.",
@@ -5799,6 +6121,7 @@
       "id": "p2137",
       "no": "2-37",
       "part": "p6",
+      "lv": "中",
       "ps": "p2-135",
       "n": 137,
       "q": "In fact, she was ------- two times within just three years of starting to work at Keys Electronics.",
@@ -5816,6 +6139,7 @@
       "id": "p2138",
       "no": "2-38",
       "part": "p6",
+      "lv": "高",
       "ps": "p2-135",
       "n": 138,
       "q": "This is a testament to her potential. -------",
@@ -5833,6 +6157,7 @@
       "id": "p2139",
       "no": "2-39",
       "part": "p6",
+      "lv": "中",
       "ps": "p2-139",
       "n": 139,
       "q": "It operates completely -------.",
@@ -5850,6 +6175,7 @@
       "id": "p2140",
       "no": "2-40",
       "part": "p6",
+      "lv": "高",
       "ps": "p2-139",
       "n": 140,
       "q": "...it consumes less than half the electricity used by the previous model. -------",
@@ -5867,6 +6193,7 @@
       "id": "p2141",
       "no": "2-41",
       "part": "p6",
+      "lv": "低",
       "ps": "p2-139",
       "n": 141,
       "q": "We are so confident that you will be satisfied with this new -------.",
@@ -5884,6 +6211,7 @@
       "id": "p2142",
       "no": "2-42",
       "part": "p6",
+      "lv": "中",
       "ps": "p2-139",
       "n": 142,
       "q": "If you are not completely happy with the RT540, you can return ------- any time within three months...",
@@ -5901,6 +6229,7 @@
       "id": "p2143",
       "no": "2-43",
       "part": "p6",
+      "lv": "中",
       "ps": "p2-143",
       "n": 143,
       "q": "...it can significantly reduce our time and help us ensure we ------- appropriate levels of stock.",
@@ -5918,6 +6247,7 @@
       "id": "p2144",
       "no": "2-44",
       "part": "p6",
+      "lv": "低",
       "ps": "p2-143",
       "n": 144,
       "q": "The account representatives ------- a software demonstration at the Jupiter Hotel here in New York on Thursday.",
@@ -5935,6 +6265,7 @@
       "id": "p2145",
       "no": "2-45",
       "part": "p6",
+      "lv": "高",
       "ps": "p2-143",
       "n": 145,
       "q": "I think it would be really useful for me to see the software in action before we make a purchase. ------- I would really appreciate it if you could fill in for me here...",
@@ -5952,6 +6283,7 @@
       "id": "p2146",
       "no": "2-46",
       "part": "p6",
+      "lv": "中",
       "ps": "p2-143",
       "n": 146,
       "q": "------- you are unable to do so, please let me know so that I can find an alternative solution.",
@@ -6890,6 +7222,7 @@
       "id": "p3131",
       "no": "3-31",
       "part": "p6",
+      "lv": "高",
       "ps": "p3-131",
       "n": 131,
       "q": "The performance of Oliver was the first stage ------- at the venue after it closed for refurbishment six months ago.",
@@ -6907,6 +7240,7 @@
       "id": "p3132",
       "no": "3-32",
       "part": "p6",
+      "lv": "中",
       "ps": "p3-131",
       "n": 132,
       "q": "The renovation included the installation of a high-tech lighting system ------- new seating to update the theater's appearance and to enhance audience comfort.",
@@ -6924,6 +7258,7 @@
       "id": "p3133",
       "no": "3-33",
       "part": "p6",
+      "lv": "中",
       "ps": "p3-131",
       "n": 133,
       "q": "The first guests at the theater applauded for the appearance and feel of the newly ------- venue.",
@@ -6941,6 +7276,7 @@
       "id": "p3134",
       "no": "3-34",
       "part": "p6",
+      "lv": "高",
       "ps": "p3-131",
       "n": 134,
       "q": "（選一個句子放進空格）The first guests at the theater applauded for the appearance and feel of the newly refurbished venue. -------",
@@ -6958,6 +7294,7 @@
       "id": "p3135",
       "no": "3-35",
       "part": "p6",
+      "lv": "低",
       "ps": "p3-135",
       "n": 135,
       "q": "This manual contains ------- that will help you install your Bransla device.",
@@ -6975,6 +7312,7 @@
       "id": "p3136",
       "no": "3-36",
       "part": "p6",
+      "lv": "中",
       "ps": "p3-135",
       "n": 136,
       "q": "Please seek the services of a ------- electrician.",
@@ -6992,6 +7330,7 @@
       "id": "p3137",
       "no": "3-37",
       "part": "p6",
+      "lv": "中",
       "ps": "p3-135",
       "n": 137,
       "q": "------- the installation instructions are not properly followed, the Bransla system may not work as intended.",
@@ -7009,6 +7348,7 @@
       "id": "p3138",
       "no": "3-38",
       "part": "p6",
+      "lv": "高",
       "ps": "p3-135",
       "n": 138,
       "q": "（選一個句子放進空格）Furthermore, improper installation may void the warranty. -------",
@@ -7026,6 +7366,7 @@
       "id": "p3139",
       "no": "3-39",
       "part": "p6",
+      "lv": "高",
       "ps": "p3-139",
       "n": 139,
       "q": "Please accept this letter of acknowledgment to confirm we ------- the Samsway 87HY scanner you recently returned to us.",
@@ -7043,6 +7384,7 @@
       "id": "p3140",
       "no": "3-40",
       "part": "p6",
+      "lv": "中",
       "ps": "p3-139",
       "n": 140,
       "q": "We have shipped a replacement scanner to you, and it is ------- to reach its destination within two working days.",
@@ -7060,6 +7402,7 @@
       "id": "p3141",
       "no": "3-41",
       "part": "p6",
+      "lv": "中",
       "ps": "p3-139",
       "n": 141,
       "q": "-------, we would like to offer you a voucher for 15% off any items you purchase from us in the future.",
@@ -7077,6 +7420,7 @@
       "id": "p3142",
       "no": "3-42",
       "part": "p6",
+      "lv": "高",
       "ps": "p3-139",
       "n": 142,
       "q": "（選一個句子放進空格）Thank you for your understanding. -------",
@@ -7094,6 +7438,7 @@
       "id": "p3143",
       "no": "3-43",
       "part": "p6",
+      "lv": "低",
       "ps": "p3-143",
       "n": 143,
       "q": "Recently, there ------- a lot of trash left on the grass in Worden Park.",
@@ -7111,6 +7456,7 @@
       "id": "p3144",
       "no": "3-44",
       "part": "p6",
+      "lv": "中",
       "ps": "p3-143",
       "n": 144,
       "q": "I would like to remind you that no individuals, ------- the cleaning staff, are permitted to walk on the grass as per our house rules.",
@@ -7128,6 +7474,7 @@
       "id": "p3145",
       "no": "3-45",
       "part": "p6",
+      "lv": "低",
       "ps": "p3-143",
       "n": 145,
       "q": "-------, children are required to adhere to the same rules, and it is the responsibility of their parents or guardians to ensure that they do so.",
@@ -7145,6 +7492,7 @@
       "id": "p3146",
       "no": "3-46",
       "part": "p6",
+      "lv": "高",
       "ps": "p3-143",
       "n": 146,
       "q": "（選一個句子放進空格）（公告的最後一段，在「先謝謝各位的諒解」前面）-------",
@@ -8082,6 +8430,7 @@
       "id": "p4131",
       "no": "4-31",
       "part": "p6",
+      "lv": "中",
       "ps": "p4-131",
       "n": 131,
       "q": "Thai Square, ------- on the corner of Canberra and Jamestown streets, is a new restaurant and great place to experience the tastes of Thailand.",
@@ -8099,6 +8448,7 @@
       "id": "p4132",
       "no": "4-32",
       "part": "p6",
+      "lv": "低",
       "ps": "p4-131",
       "n": 132,
       "q": "------- it is by no means the best place to sample Thai food in New York, Thai Square offers a fantastic menu and delicious Thai dishes.",
@@ -8116,6 +8466,7 @@
       "id": "p4133",
       "no": "4-33",
       "part": "p6",
+      "lv": "高",
       "ps": "p4-131",
       "n": 133,
       "q": "（選一個句子放進空格）The curry there is certainly worth sampling, and the Thai salads and noodles are also very good. -------",
@@ -8133,6 +8484,7 @@
       "id": "p4134",
       "no": "4-34",
       "part": "p6",
+      "lv": "中",
       "ps": "p4-131",
       "n": 134,
       "q": "If ------- do not have the time or energy to go downtown to eat at Blue Elephant, Thai Square is undoubtedly the next best choice.",
@@ -8150,6 +8502,7 @@
       "id": "p4135",
       "no": "4-35",
       "part": "p6",
+      "lv": "低",
       "ps": "p4-135",
       "n": 135,
       "q": "The first meeting will be held at the Kew Library on June 1. ------- meetings will take place on the first and third Monday of every month at 6:30 P.M.",
@@ -8167,6 +8520,7 @@
       "id": "p4136",
       "no": "4-36",
       "part": "p6",
+      "lv": "低",
       "ps": "p4-135",
       "n": 136,
       "q": "（選一個句子放進空格）The first film we will discuss will be Fight Club. ------- The film is currently available for streaming and downloading through many sites.",
@@ -8184,6 +8538,7 @@
       "id": "p4137",
       "no": "4-37",
       "part": "p6",
+      "lv": "中",
       "ps": "p4-135",
       "n": 137,
       "q": "------- you would like to join the Kew Library film club, please e-mail Clayton Jones at cjones@kewlibrary.org to confirm your attendance.",
@@ -8201,6 +8556,7 @@
       "id": "p4138",
       "no": "4-38",
       "part": "p6",
+      "lv": "中",
       "ps": "p4-135",
       "n": 138,
       "q": "Please e-mail Clayton Jones to confirm your attendance so that we ------- a sufficient number of chairs are available for all attendees.",
@@ -8218,6 +8574,7 @@
       "id": "p4139",
       "no": "4-39",
       "part": "p6",
+      "lv": "高",
       "ps": "p4-139",
       "n": 139,
       "q": "（選一個句子放進空格）A recent study indicates that more and more people are experiencing workplace stress. -------",
@@ -8235,6 +8592,7 @@
       "id": "p4140",
       "no": "4-40",
       "part": "p6",
+      "lv": "高",
       "ps": "p4-139",
       "n": 140,
       "q": "In one study, 62% of staff members ------- as being under a large amount of pressure exhibited a lack of concentration.",
@@ -8252,6 +8610,7 @@
       "id": "p4141",
       "no": "4-41",
       "part": "p6",
+      "lv": "中",
       "ps": "p4-139",
       "n": 141,
       "q": "Organizations that operate in highly competitive industries tend to ask employees to work long hours ------- recruiting additional workers.",
@@ -8269,6 +8628,7 @@
       "id": "p4142",
       "no": "4-42",
       "part": "p6",
+      "lv": "低",
       "ps": "p4-139",
       "n": 142,
       "q": "Women who were combining motherhood with their professional working lives were revealed to be the most at risk of experiencing stress; -------, statistics indicate that working mothers frequently feel exhausted.",
@@ -8286,6 +8646,7 @@
       "id": "p4143",
       "no": "4-43",
       "part": "p6",
+      "lv": "中",
       "ps": "p4-143",
       "n": 143,
       "q": "------- my passion for serving customers, I can offer advanced written communication skills, a confident attitude, and the ability to encourage colleagues to work cooperatively on a team.",
@@ -8303,6 +8664,7 @@
       "id": "p4144",
       "no": "4-44",
       "part": "p6",
+      "lv": "中",
       "ps": "p4-143",
       "n": 144,
       "q": "I can offer the ability to encourage colleagues to work ------- on a team.",
@@ -8320,6 +8682,7 @@
       "id": "p4145",
       "no": "4-45",
       "part": "p6",
+      "lv": "高",
       "ps": "p4-143",
       "n": 145,
       "q": "（選一個句子放進空格）During the interview, I did not have the opportunity to mention that I previously did an internship as a customer service representative at Lim Industries. -------",
@@ -8337,6 +8700,7 @@
       "id": "p4146",
       "no": "4-46",
       "part": "p6",
+      "lv": "中",
       "ps": "p4-143",
       "n": 146,
       "q": "I ------- the interview opportunity. I would very much like a chance to work for you.",
@@ -9274,6 +9638,7 @@
       "id": "p5131",
       "no": "5-31",
       "part": "p6",
+      "lv": "低",
       "ps": "p5-131",
       "n": 131,
       "q": "Your July invoice was for $89, but we have ------- to receive any form of payment for it.",
@@ -9291,6 +9656,7 @@
       "id": "p5132",
       "no": "5-32",
       "part": "p6",
+      "lv": "高",
       "ps": "p5-131",
       "n": 132,
       "q": "（選一個句子放進空格）------- If you have already sent the payment, please ignore this letter.",
@@ -9308,6 +9674,7 @@
       "id": "p5133",
       "no": "5-33",
       "part": "p6",
+      "lv": "中",
       "ps": "p5-131",
       "n": 133,
       "q": "If you have already sent the payment, please ignore this letter. -------, your action is required.",
@@ -9325,6 +9692,7 @@
       "id": "p5134",
       "no": "5-34",
       "part": "p6",
+      "lv": "低",
       "ps": "p5-131",
       "n": 134,
       "q": "Thank you in advance for your -------.",
@@ -9342,6 +9710,7 @@
       "id": "p5135",
       "no": "5-35",
       "part": "p6",
+      "lv": "中",
       "ps": "p5-135",
       "n": 135,
       "q": "With appropriate use and upkeep, your appliance will offer you years of use and -------.",
@@ -9359,6 +9728,7 @@
       "id": "p5136",
       "no": "5-36",
       "part": "p6",
+      "lv": "中",
       "ps": "p5-135",
       "n": 136,
       "q": "（選一個句子放進空格）To ensure your mop operates at an optimal level, you need to clean the filter on a regular basis. -------",
@@ -9376,6 +9746,7 @@
       "id": "p5137",
       "no": "5-37",
       "part": "p6",
+      "lv": "低",
       "ps": "p5-135",
       "n": 137,
       "q": "A ------- from Electro Appliances will reply as quickly as possible.",
@@ -9393,6 +9764,7 @@
       "id": "p5138",
       "no": "5-38",
       "part": "p6",
+      "lv": "高",
       "ps": "p5-135",
       "n": 138,
       "q": "-------, customers who purchase goods from Electro Appliances are advised to register their purchase on the EA website.",
@@ -9410,6 +9782,7 @@
       "id": "p5139",
       "no": "5-39",
       "part": "p6",
+      "lv": "中",
       "ps": "p5-139",
       "n": 139,
       "q": "Further to your application ------- the winter office exhibition in Chicago, your request to travel has been approved.",
@@ -9427,6 +9800,7 @@
       "id": "p5140",
       "no": "5-40",
       "part": "p6",
+      "lv": "高",
       "ps": "p5-139",
       "n": 140,
       "q": "（選一個句子放進空格）At present, the company policy restricts business-class travel to those who are traveling exclusively for business reasons. -------",
@@ -9444,6 +9818,7 @@
       "id": "p5141",
       "no": "5-41",
       "part": "p6",
+      "lv": "中",
       "ps": "p5-139",
       "n": 141,
       "q": "Please inform the Travel Department before August 20 if any ------- to the itinerary are required.",
@@ -9461,6 +9836,7 @@
       "id": "p5142",
       "no": "5-42",
       "part": "p6",
+      "lv": "低",
       "ps": "p5-139",
       "n": 142,
       "q": "Your ------- is being handled by Jim Prendergast.",
@@ -9478,6 +9854,7 @@
       "id": "p5143",
       "no": "5-43",
       "part": "p6",
+      "lv": "中",
       "ps": "p5-143",
       "n": 143,
       "q": "------- the weather forecast that there will be heavy snow, management would like to request that all employees who are based at the Johnston location exit the building before 1:00 P.M.",
@@ -9495,6 +9872,7 @@
       "id": "p5144",
       "no": "5-44",
       "part": "p6",
+      "lv": "高",
       "ps": "p5-143",
       "n": 144,
       "q": "（選一個句子放進空格）…management would like to request that all employees who are based at the Johnston location exit the building before 1:00 P.M. -------",
@@ -9512,6 +9890,7 @@
       "id": "p5145",
       "no": "5-45",
       "part": "p6",
+      "lv": "中",
       "ps": "p5-143",
       "n": 145,
       "q": "All members of the staff will be paid for the full day despite the early -------.",
@@ -9529,6 +9908,7 @@
       "id": "p5146",
       "no": "5-46",
       "part": "p6",
+      "lv": "低",
       "ps": "p5-143",
       "n": 146,
       "q": "…however, the authorities have issued a formal weather warning ------- that all businesses in the area cease activities before the storm hits.",
@@ -10466,6 +10846,7 @@
       "id": "p6131",
       "no": "6-31",
       "part": "p6",
+      "lv": "低",
       "ps": "p6-131",
       "n": 131,
       "q": "We ------- to inform you that we are not able to fulfill your order at this time.",
@@ -10483,6 +10864,7 @@
       "id": "p6132",
       "no": "6-32",
       "part": "p6",
+      "lv": "高",
       "ps": "p6-131",
       "n": 132,
       "q": "（選一個句子放進空格）We regret to inform you that we are not able to fulfill your order at this time. ------- However, the supplier has guaranteed us that they will be able to deliver red oak cabinets in approximately four weeks' time.",
@@ -10500,6 +10882,7 @@
       "id": "p6133",
       "no": "6-33",
       "part": "p6",
+      "lv": "中",
       "ps": "p6-131",
       "n": 133,
       "q": "Please let me know ------- you would like to cancel the order or would prefer to wait until the item becomes available.",
@@ -10517,6 +10900,7 @@
       "id": "p6134",
       "no": "6-34",
       "part": "p6",
+      "lv": "低",
       "ps": "p6-131",
       "n": 134,
       "q": "I can assure you that the wait will be worth it for this beautiful piece of -------.",
@@ -10534,6 +10918,7 @@
       "id": "p6135",
       "no": "6-35",
       "part": "p6",
+      "lv": "中",
       "ps": "p6-135",
       "n": 135,
       "q": "I am writing to inform you that your subscription to Great Recipes magazine will shortly -------.",
@@ -10551,6 +10936,7 @@
       "id": "p6136",
       "no": "6-36",
       "part": "p6",
+      "lv": "中",
       "ps": "p6-135",
       "n": 136,
       "q": "If you decide to renew your subscription within the next ten days, we will offer you a full 12-month subscription for the price of just 10 months. -------, you will be provided with a complimentary copy of our popular Home and Garden magazine.",
@@ -10568,6 +10954,7 @@
       "id": "p6137",
       "no": "6-37",
       "part": "p6",
+      "lv": "低",
       "ps": "p6-135",
       "n": 137,
       "q": "However, you ------- able to continue to view a large amount of our content online as subscribers can view premium content for an additional 12 months following the end of their subscription.",
@@ -10585,6 +10972,7 @@
       "id": "p6138",
       "no": "6-38",
       "part": "p6",
+      "lv": "高",
       "ps": "p6-135",
       "n": 138,
       "q": "（選一個句子放進空格）However, you will be able to continue to view a large amount of our content online as subscribers can view premium content for an additional 12 months following the end of their subscription. -------",
@@ -10602,6 +10990,7 @@
       "id": "p6139",
       "no": "6-39",
       "part": "p6",
+      "lv": "低",
       "ps": "p6-139",
       "n": 139,
       "q": "The awards board has been sent a number of e-mails ------- the details of the nominees for the Herald Award, which were announced at the end of last month.",
@@ -10619,6 +11008,7 @@
       "id": "p6140",
       "no": "6-40",
       "part": "p6",
+      "lv": "中",
       "ps": "p6-139",
       "n": 140,
       "q": "After ------- the matter, we realized that June's name did not appear on the list of nominees due to an editing error.",
@@ -10636,6 +11026,7 @@
       "id": "p6141",
       "no": "6-41",
       "part": "p6",
+      "lv": "高",
       "ps": "p6-139",
       "n": 141,
       "q": "（選一個句子放進空格）After investigating the matter, we realized that June's name did not appear on the list of nominees due to an editing error. -------",
@@ -10653,6 +11044,7 @@
       "id": "p6142",
       "no": "6-42",
       "part": "p6",
+      "lv": "高",
       "ps": "p6-139",
       "n": 142,
       "q": "The Herald Award ------- at the Christmas party. We look forward to announcing the results next Friday.",
@@ -10670,6 +11062,7 @@
       "id": "p6143",
       "no": "6-43",
       "part": "p6",
+      "lv": "低",
       "ps": "p6-143",
       "n": 143,
       "q": "The latest InnoNews indicates that some prominent ------- will be leaving the tech firm RedNote over the course of the next month.",
@@ -10687,6 +11080,7 @@
       "id": "p6144",
       "no": "6-44",
       "part": "p6",
+      "lv": "低",
       "ps": "p6-143",
       "n": 144,
       "q": "Last January, the firm ------- long-serving Chief Executive Officer Chuck Lewis with Mayot Sengupta, a former Keystone executive.",
@@ -10704,6 +11098,7 @@
       "id": "p6145",
       "no": "6-45",
       "part": "p6",
+      "lv": "中",
       "ps": "p6-143",
       "n": 145,
       "q": "-------, as InnoNews highlights, the departure of these prominent names does not necessarily imply that RedNote is facing troubles.",
@@ -10721,6 +11116,7 @@
       "id": "p6146",
       "no": "6-46",
       "part": "p6",
+      "lv": "高",
       "ps": "p6-143",
       "n": 146,
       "q": "（選一個句子放進空格）However, as InnoNews highlights, the departure of these prominent names does not necessarily imply that RedNote is facing troubles. ------- Based on the closing price of RedNote's stock on the day the news was announced, investors are very confident that suitable replacements for these positions will be named.",
@@ -11658,6 +12054,7 @@
       "id": "p7131",
       "no": "7-31",
       "part": "p6",
+      "lv": "中",
       "ps": "p7-131",
       "n": 131,
       "q": "The club provides a great chance for you to make new friends ------- share your passion for reading.",
@@ -11675,6 +12072,7 @@
       "id": "p7132",
       "no": "7-32",
       "part": "p6",
+      "lv": "中",
       "ps": "p7-131",
       "n": 132,
       "q": "Discussing your thoughts and opinions on a book helps ------- your understanding and helps you retain information more readily.",
@@ -11692,6 +12090,7 @@
       "id": "p7133",
       "no": "7-33",
       "part": "p6",
+      "lv": "中",
       "ps": "p7-131",
       "n": 133,
       "q": "Don't miss this chance to broaden your horizons and gain exposure to new books that you may ------- miss out on.",
@@ -11709,6 +12108,7 @@
       "id": "p7134",
       "no": "7-34",
       "part": "p6",
+      "lv": "高",
       "ps": "p7-131",
       "n": 134,
       "q": "（選一個句子放進空格）Maintain your motivation to read various books. -------",
@@ -11726,6 +12126,7 @@
       "id": "p7135",
       "no": "7-35",
       "part": "p6",
+      "lv": "低",
       "ps": "p7-135",
       "n": 135,
       "q": "Starting on July 9, Sun Foods will commence producing a selection of -------.",
@@ -11743,6 +12144,7 @@
       "id": "p7136",
       "no": "7-36",
       "part": "p6",
+      "lv": "低",
       "ps": "p7-135",
       "n": 136,
       "q": "The initial offerings will consist of butter, eggs, milk, bread, and additional everyday -------.",
@@ -11760,6 +12162,7 @@
       "id": "p7137",
       "no": "7-37",
       "part": "p6",
+      "lv": "中",
       "ps": "p7-135",
       "n": 137,
       "q": "We recognize that you know our regular customers well. -------, we would appreciate your input.",
@@ -11777,6 +12180,7 @@
       "id": "p7138",
       "no": "7-38",
       "part": "p6",
+      "lv": "高",
       "ps": "p7-135",
       "n": 138,
       "q": "（選一個句子放進空格）Simply complete and return a suggestion form. -------",
@@ -11794,6 +12198,7 @@
       "id": "p7139",
       "no": "7-39",
       "part": "p6",
+      "lv": "高",
       "ps": "p7-139",
       "n": 139,
       "q": "（選一個句子放進空格）…Dress the Part has been helping men and women throughout New York maintain a professional appearance. -------",
@@ -11811,6 +12216,7 @@
       "id": "p7140",
       "no": "7-40",
       "part": "p6",
+      "lv": "高",
       "ps": "p7-139",
       "n": 140,
       "q": "You can rely on Dress the Part to ensure you are always dressed suitably for the occasion, ------- you work in an informal or formal workplace.",
@@ -11828,6 +12234,7 @@
       "id": "p7141",
       "no": "7-41",
       "part": "p6",
+      "lv": "中",
       "ps": "p7-139",
       "n": 141,
       "q": "This October, when you shop at Dress the Part, you can take ------- of our generous discounts on dresses, suits, work shirts, ties, and other accessories…",
@@ -11845,6 +12252,7 @@
       "id": "p7142",
       "no": "7-42",
       "part": "p6",
+      "lv": "中",
       "ps": "p7-139",
       "n": 142,
       "q": "-------, simply mention this advertisement when you make a purchase, and you will receive a free notebook and pen.",
@@ -11862,6 +12270,7 @@
       "id": "p7143",
       "no": "7-43",
       "part": "p6",
+      "lv": "中",
       "ps": "p7-143",
       "n": 143,
       "q": "I acknowledge ------- there are some gems of this nature on the market at a lower price than those we offer.",
@@ -11879,6 +12288,7 @@
       "id": "p7144",
       "no": "7-44",
       "part": "p6",
+      "lv": "中",
       "ps": "p7-143",
       "n": 144,
       "q": "Also, some of the ------- in the gemstone industry sometimes offer bulk discounts to customers who buy gems in the large volumes you have requested.",
@@ -11896,6 +12306,7 @@
       "id": "p7145",
       "no": "7-45",
       "part": "p6",
+      "lv": "高",
       "ps": "p7-143",
       "n": 145,
       "q": "（選一個句子放進空格）Lush Gems has developed a strong reputation for providing gems that are of a premium quality, as evidenced by the various awards we have won in recent years. -------",
@@ -11913,6 +12324,7 @@
       "id": "p7146",
       "no": "7-46",
       "part": "p6",
+      "lv": "低",
       "ps": "p7-143",
       "n": 146,
       "q": "Please accept my apologies, but I am unable to ------- your request at this time.",
@@ -12850,6 +13262,7 @@
       "id": "p8131",
       "no": "8-31",
       "part": "p6",
+      "lv": "低",
       "ps": "p8-131",
       "n": 131,
       "q": "Thank you for getting in touch to ------- the product. Customer feedback of this nature helps us continually improve our products.",
@@ -12867,6 +13280,7 @@
       "id": "p8132",
       "no": "8-32",
       "part": "p6",
+      "lv": "低",
       "ps": "p8-131",
       "n": 132,
       "q": "To show our -------, we would like to offer you a voucher.",
@@ -12884,6 +13298,7 @@
       "id": "p8133",
       "no": "8-33",
       "part": "p6",
+      "lv": "高",
       "ps": "p8-131",
       "n": 133,
       "q": "（選一個句子放進空格）To show our appreciation, we would like to offer you a voucher. ------- Simply print the coupon and give it to a service staff member the next time you visit one of our stores.",
@@ -12901,6 +13316,7 @@
       "id": "p8134",
       "no": "8-34",
       "part": "p6",
+      "lv": "中",
       "ps": "p8-131",
       "n": 134,
       "q": "Simply print the coupon and give it to a service staff member the next time you visit one of our -------.",
@@ -12918,6 +13334,7 @@
       "id": "p8135",
       "no": "8-35",
       "part": "p6",
+      "lv": "中",
       "ps": "p8-135",
       "n": 135,
       "q": "King Giant Tech Corp. today named James O'Keefe as ------- new COO.",
@@ -12935,6 +13352,7 @@
       "id": "p8136",
       "no": "8-36",
       "part": "p6",
+      "lv": "低",
       "ps": "p8-135",
       "n": 136,
       "q": "Mr. O'Keefe signed a three-year contract with King Giant Tech Corp. that is valued at an ------- $10 million in remuneration and benefits.",
@@ -12952,6 +13370,7 @@
       "id": "p8137",
       "no": "8-37",
       "part": "p6",
+      "lv": "低",
       "ps": "p8-135",
       "n": 137,
       "q": "The ------- was designed to address King Giant Tech's most urgent need: to increase profitability from existing revenues.",
@@ -12969,6 +13388,7 @@
       "id": "p8138",
       "no": "8-38",
       "part": "p6",
+      "lv": "高",
       "ps": "p8-135",
       "n": 138,
       "q": "（選一個句子放進空格）The appointment was designed to address King Giant Tech's most urgent need: to increase profitability from existing revenues. ------- James O'Keefe will commence his new job in January next year.",
@@ -12986,6 +13406,7 @@
       "id": "p8139",
       "no": "8-39",
       "part": "p6",
+      "lv": "高",
       "ps": "p8-139",
       "n": 139,
       "q": "（選一個句子放進空格）We have now finalized the plans for the elimination of desktop computers from the desks of all staff members. -------",
@@ -13003,6 +13424,7 @@
       "id": "p8140",
       "no": "8-40",
       "part": "p6",
+      "lv": "中",
       "ps": "p8-139",
       "n": 140,
       "q": "As an alternative to desktop computers, laptops ------- to all employees.",
@@ -13020,6 +13442,7 @@
       "id": "p8141",
       "no": "8-41",
       "part": "p6",
+      "lv": "低",
       "ps": "p8-139",
       "n": 141,
       "q": "These are ------- powerful devices that are lighter, smaller, and significantly faster than the computers that are currently in use.",
@@ -13037,6 +13460,7 @@
       "id": "p8142",
       "no": "8-42",
       "part": "p6",
+      "lv": "低",
       "ps": "p8-139",
       "n": 142,
       "q": "Staff members can use their laptops for work ------- in both home and office environments.",
@@ -13054,6 +13478,7 @@
       "id": "p8143",
       "no": "8-43",
       "part": "p6",
+      "lv": "低",
       "ps": "p8-143",
       "n": 143,
       "q": "I was a passenger on Flight 907 from New York to Hong Kong on October 10 and was dismayed by the ------- the passengers and I received.",
@@ -13071,6 +13496,7 @@
       "id": "p8144",
       "no": "8-44",
       "part": "p6",
+      "lv": "高",
       "ps": "p8-143",
       "n": 144,
       "q": "（選一個句子放進空格）In addition to being made to wait in excess of 30 minutes before boarding, we then waited a further 15 minutes for the plane to push back from the gate. ------- While I acknowledge that these kinds of delays cannot be avoidable, it would have been nice for an airline representative to have offered some form of apology.",
@@ -13088,6 +13514,7 @@
       "id": "p8145",
       "no": "8-45",
       "part": "p6",
+      "lv": "中",
       "ps": "p8-143",
       "n": 145,
       "q": "While I acknowledge that these kinds of delays cannot be -------, it would have been nice for an airline representative to have offered some form of apology.",
@@ -13105,6 +13532,7 @@
       "id": "p8146",
       "no": "8-46",
       "part": "p6",
+      "lv": "中",
       "ps": "p8-143",
       "n": 146,
       "q": "I have many different airlines to choose from for my trips, and I will certainly be evaluating other options ------- booking a flight with FlyRight again in the future.",
@@ -14042,6 +14470,7 @@
       "id": "p9131",
       "no": "9-31",
       "part": "p6",
+      "lv": "中",
       "ps": "p9-131",
       "n": 131,
       "q": "Wearable devices that monitor your ------- levels are certainly not new.",
@@ -14059,6 +14488,7 @@
       "id": "p9132",
       "no": "9-32",
       "part": "p6",
+      "lv": "低",
       "ps": "p9-131",
       "n": 132,
       "q": "ActiVent is the most precise activity tracker available, and it does much more than ------- tracking the number of calories you burn.",
@@ -14076,6 +14506,7 @@
       "id": "p9133",
       "no": "9-33",
       "part": "p6",
+      "lv": "高",
       "ps": "p9-131",
       "n": 133,
       "q": "（選一個句子放進空格）It acts as your own private virtual coach by issuing tailored recommendations as to the steps you can take to achieve your fitness goals. -------",
@@ -14093,6 +14524,7 @@
       "id": "p9134",
       "no": "9-34",
       "part": "p6",
+      "lv": "中",
       "ps": "p9-131",
       "n": 134,
       "q": "The ActiVent digital watch ------- at just $89 plus $7.99 per month subscription fees for access to the online ActiVent training program.",
@@ -14110,6 +14542,7 @@
       "id": "p9135",
       "no": "9-35",
       "part": "p6",
+      "lv": "中",
       "ps": "p9-135",
       "n": 135,
       "q": "I am writing to let you know that I have yet to receive order #78514, ------- on July 14.",
@@ -14127,6 +14560,7 @@
       "id": "p9136",
       "no": "9-36",
       "part": "p6",
+      "lv": "中",
       "ps": "p9-135",
       "n": 136,
       "q": "I consulted your shipping policy, which states ------- every shipment will be dispatched within three working days of the confirmation of the order.",
@@ -14144,6 +14578,7 @@
       "id": "p9137",
       "no": "9-37",
       "part": "p6",
+      "lv": "低",
       "ps": "p9-135",
       "n": 137,
       "q": "I am a very loyal customer and have ------- in the quality of your products.",
@@ -14161,6 +14596,7 @@
       "id": "p9138",
       "no": "9-38",
       "part": "p6",
+      "lv": "中",
       "ps": "p9-135",
       "n": 138,
       "q": "（選一個句子放進空格）Next month, I plan on opening a second restaurant. -------",
@@ -14178,6 +14614,7 @@
       "id": "p9139",
       "no": "9-39",
       "part": "p6",
+      "lv": "低",
       "ps": "p9-139",
       "n": 139,
       "q": "The Taylor city government recently revealed a ------- of updates to the existing laws related to the operating hours of the city's retail stores.",
@@ -14195,6 +14632,7 @@
       "id": "p9140",
       "no": "9-40",
       "part": "p6",
+      "lv": "低",
       "ps": "p9-139",
       "n": 140,
       "q": "-------, the weekend opening hours will also be increased, allowing traders to remain open until 6:00 P.M.",
@@ -14212,6 +14650,7 @@
       "id": "p9141",
       "no": "9-41",
       "part": "p6",
+      "lv": "高",
       "ps": "p9-139",
       "n": 141,
       "q": "（選一個句子放進空格）\"This is very positive news for retail store operators in the city. -------\"",
@@ -14229,6 +14668,7 @@
       "id": "p9142",
       "no": "9-42",
       "part": "p6",
+      "lv": "中",
       "ps": "p9-139",
       "n": 142,
       "q": "In addition, their restrictive nature ------- small business owners' profit margins.",
@@ -14246,6 +14686,7 @@
       "id": "p9143",
       "no": "9-43",
       "part": "p6",
+      "lv": "低",
       "ps": "p9-143",
       "n": 143,
       "q": "This year, you'll be pleased to learn that our three recent software releases ------- in the deals.",
@@ -14263,6 +14704,7 @@
       "id": "p9144",
       "no": "9-44",
       "part": "p6",
+      "lv": "中",
       "ps": "p9-143",
       "n": 144,
       "q": "We offer a flat 15% off all software while the discount ------- to hardware varies according to the device.",
@@ -14280,6 +14722,7 @@
       "id": "p9145",
       "no": "9-45",
       "part": "p6",
+      "lv": "低",
       "ps": "p9-143",
       "n": 145,
       "q": "Please note that while we have a lot of items currently in stock, ------- we run out of any items, no additional products will be made available at these prices.",
@@ -14297,6 +14740,7 @@
       "id": "p9146",
       "no": "9-46",
       "part": "p6",
+      "lv": "高",
       "ps": "p9-143",
       "n": 146,
       "q": "（選一個句子放進空格）…no additional products will be made available at these prices. -------",
@@ -15234,6 +15678,7 @@
       "id": "p10131",
       "no": "10-31",
       "part": "p6",
+      "lv": "低",
       "ps": "p10-131",
       "n": 131,
       "q": "We will be formally opening a new sales branch in Singapore next May. -------, the office will provide sales support to existing clients located in the Asia-Pacific region.",
@@ -15251,6 +15696,7 @@
       "id": "p10132",
       "no": "10-32",
       "part": "p6",
+      "lv": "低",
       "ps": "p10-131",
       "n": 132,
       "q": "We will later expand operations at the branch to ------- customers in China.",
@@ -15268,6 +15714,7 @@
       "id": "p10133",
       "no": "10-33",
       "part": "p6",
+      "lv": "高",
       "ps": "p10-131",
       "n": 133,
       "q": "（選一個句子放進空格）------- In addition, we will recruit twelve employees, ten of whom will be locally employed.",
@@ -15285,6 +15732,7 @@
       "id": "p10134",
       "no": "10-34",
       "part": "p6",
+      "lv": "中",
       "ps": "p10-131",
       "n": 134,
       "q": "------- who currently works in sales and is interested in living and working in Singapore can apply for the positions.",
@@ -15302,6 +15750,7 @@
       "id": "p10135",
       "no": "10-35",
       "part": "p6",
+      "lv": "中",
       "ps": "p10-135",
       "n": 135,
       "q": "------- all tenants with a pleasant living environment, Kilmer Residential has secured the services of an interior design company to renovate the entrance area.",
@@ -15319,6 +15768,7 @@
       "id": "p10136",
       "no": "10-36",
       "part": "p6",
+      "lv": "低",
       "ps": "p10-135",
       "n": 136,
       "q": "During the renovation -------, tenants will be unable to enter the lobby via the main entrance.",
@@ -15336,6 +15786,7 @@
       "id": "p10137",
       "no": "10-37",
       "part": "p6",
+      "lv": "中",
       "ps": "p10-135",
       "n": 137,
       "q": "-------, please use the back entrance to enter and exit the tower.",
@@ -15353,6 +15804,7 @@
       "id": "p10138",
       "no": "10-38",
       "part": "p6",
+      "lv": "高",
       "ps": "p10-135",
       "n": 138,
       "q": "（選一個句子放進空格）The contractors have assured us that they will take the utmost care to minimize any disruptions. -------",
@@ -15370,6 +15822,7 @@
       "id": "p10139",
       "no": "10-39",
       "part": "p6",
+      "lv": "低",
       "ps": "p10-139",
       "n": 139,
       "q": "While the order was delivered on time, after ------- the contents of the shipment against the original order, it became apparent that there were two issues with our delivery.",
@@ -15387,6 +15840,7 @@
       "id": "p10140",
       "no": "10-40",
       "part": "p6",
+      "lv": "高",
       "ps": "p10-139",
       "n": 140,
       "q": "（選一個句子放進空格）First, we received 20 boxes of calendars, not 10. ------- Second, the printer ink that we received was not the ink we requested.",
@@ -15404,6 +15858,7 @@
       "id": "p10141",
       "no": "10-41",
       "part": "p6",
+      "lv": "中",
       "ps": "p10-139",
       "n": 141,
       "q": "The ink cartridges that were shipped do not ------- in our printers, so we need to return them.",
@@ -15421,6 +15876,7 @@
       "id": "p10142",
       "no": "10-42",
       "part": "p6",
+      "lv": "中",
       "ps": "p10-139",
       "n": 142,
       "q": "I would appreciate it if you would credit our account for the ------- of $25, which is the cost of returning the ink cartridges to your shipment facility in Colorado.",
@@ -15438,6 +15894,7 @@
       "id": "p10143",
       "no": "10-43",
       "part": "p6",
+      "lv": "中",
       "ps": "p10-143",
       "n": 143,
       "q": "New York-based AIRobo is currently in ------- with the City Chief about relocating their research facilities to St. Louis.",
@@ -15455,6 +15912,7 @@
       "id": "p10144",
       "no": "10-44",
       "part": "p6",
+      "lv": "低",
       "ps": "p10-143",
       "n": 144,
       "q": "The high-tech enterprise ------- to construct a building in the city center.",
@@ -15472,6 +15930,7 @@
       "id": "p10145",
       "no": "10-45",
       "part": "p6",
+      "lv": "中",
       "ps": "p10-143",
       "n": 145,
       "q": "However, constructing the office building at the proposed location will necessitate the ------- of two existing buildings.",
@@ -15489,6 +15948,7 @@
       "id": "p10146",
       "no": "10-46",
       "part": "p6",
+      "lv": "高",
       "ps": "p10-143",
       "n": 146,
       "q": "（選一個句子放進空格）However, those in support of the plan highlight the significant benefits the city will stand to gain if AIRobo opens facilities in the area. -------",
