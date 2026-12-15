@@ -112,7 +112,13 @@ header{display:flex;flex-direction:column;gap:14px}
   white-space:nowrap;
 }
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:500}
-#mode-play > svg{vertical-align:-3px;margin-right:.25em}   /* 播放鈕的 ▶／❚❚ 圖示跟後面的字對齊 */
+#mode-play > svg{vertical-align:-3px;margin-right:.25em}
+/* 單字模式之間的分隔線（使用者 2026-12-15「中間也要加分隔，參考考題」）：跟考題｜齒輪那條一樣細、一樣淡。
+   選著的那顆是實心底，它左右兩邊的線不畫 */
+.seg.sepd button{position:relative}
+.seg.sepd button + button::before{content:"";position:absolute;left:0;top:.45em;bottom:.45em;width:1px;background:color-mix(in srgb,var(--ink-soft) 35%,transparent)}
+.seg.sepd button[aria-pressed="true"]::before,.seg.sepd button[aria-pressed="true"] + button::before,.seg.sepd button[aria-pressed="true"] + button[hidden] + button::before{display:none}
+   /* 播放鈕的 ▶／❚❚ 圖示跟後面的字對齊 */
 /* 字表按鈕上的單字數：比字表名稱小一點、淡一點 */
 .cnt{margin-left:.4em;font-size:.95em;font-weight:500;font-variant-numeric:tabular-nums}   /* 跟名稱同色，不再調淡 */
 
@@ -1151,7 +1157,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
 
   <header>
     <div class="modebar">
-      <div class="seg" role="group" aria-label="單字的練習方式">
+      <div class="seg sepd" role="group" aria-label="單字的練習方式">
         <button id="mode-card" aria-pressed="true" title="看英文，從四個中文意思選一個">英→中</button>
         <button id="mode-zh" aria-pressed="false" title="看中文，從四個英文單字選一個">中→英</button>
         <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個" hidden>聽音</button>   <!-- 聽音先隱藏（使用者 2026-12-12 指定） -->
