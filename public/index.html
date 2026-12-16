@@ -5782,14 +5782,21 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(playOn){ el.mPlay.click(); return; }        // 複習的播放中：點音標跟點字卡其他地方一樣＝暫停／繼續（使用者 2026-12-13 指定不要例外）
     if(state.current) speak(state.current.w, true);
   });
-  // 點英文例句（或下面的中文）：顯示／收起這句的中文翻譯。換到下一題會自動收起來
+  // 點英文例句（或下面的中文）：顯示／收起這句的中文翻譯，點英文那句還會唸出來。換到下一題會自動收起來
   function toggleExZh(e){
     e.stopPropagation();
     if(!state.current || state.current.cloze) return;
     state.showZh = !state.showZh;
     render();
   }
-  el.ex.addEventListener("click", toggleExZh);
+  el.ex.addEventListener("click", function(e){
+    toggleExZh(e);
+    // 點英文例句也順便唸出這一句（使用者 2026-12-16 指定）。中→英還沒作答時例句挖空了（唸出來等於給答案），播放中不插話
+    var c = state.current;
+    if(!c || c.cloze || playOn) return;
+    if(qMode() === "zh" && !state.revealed) return;
+    speak(c.w, true, true, c.xi || 0);
+  });
   el.exz.addEventListener("click", toggleExZh);
 
   /* ---- 加強複習：點一列＝發音（閱讀測驗＝跳到那一題）；長按一列＝確認後把那個字（那一題）從清單刪除，之後再答錯會重新出現 ---- */
