@@ -952,7 +952,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .choice[data-state]{cursor:default}
 .cnote{padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card);text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 單字說明（易混字、可數不可數），答完寫在四個答案的下面，樣式跟考點說明一樣（2026-12-16 使用者指定，public/notes.json） */
 .choice .czh{display:block;font-family:var(--f-ui);font-size:.88rem;line-height:1.4;color:var(--ink-soft);margin-top:.2em}   /* 照片描述作答後，敘述下面的中文翻譯（2026-12-15） */
-.choice .ospk{display:inline-flex;vertical-align:-.12em;margin-left:.4em;padding:.15em;border-radius:4px;color:var(--ink-soft);cursor:pointer}   /* 聽力題作答後，每個答案英文後面的發音鈕（2026-12-16 使用者指定） */
+.choice .oline{display:flex;align-items:center;gap:.3em}
+.choice .ospk{display:inline-flex;flex:none;margin-left:-.2em;padding:.15em;border-radius:4px;color:var(--ink-soft);cursor:pointer}   /* 聽力題作答後，每個答案英文後面的發音鈕（2026-12-16 使用者指定） */
 @media (hover:hover){.choice .ospk:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}}
 .choice .ospk.on{color:var(--ai)}
 .choice .cpos{margin:0 0 0 .5em;font-style:italic}   /* 中→英答完，英文單字後面的詞性（2026-12-16） */
@@ -4913,6 +4914,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var r = a.play(); if(r && r.catch) r.catch(function(){ if(optAudio === a) optStop(); });
     optMark();
   }
+  function optLine(z, b){                // 喇叭放在英文的左邊、跟那一行字上下置中（使用者 2026-12-16 看過預覽指定，原本在字的右邊）
+    var ln = document.createElement("span"); ln.className = "oline";
+    ln.appendChild(b);
+    var t = document.createElement("span"); t.textContent = z.firstChild ? z.firstChild.nodeValue : ""; ln.appendChild(t);
+    if(z.firstChild) z.removeChild(z.firstChild);
+    z.insertBefore(ln, z.firstChild);
+  }
   function optSpk(c, i){
     var b = document.createElement("span"); b.className = "ospk"; b.setAttribute("role", "button"); b._key = c.id + ":" + i;
     b.setAttribute("aria-label", "唸 (" + "ABCD".charAt(i) + ")"); b.title = b.getAttribute("aria-label");
@@ -5228,7 +5236,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var z = document.createElement("span");
       if(state.current.cloze && (state.current.part === "p1" || state.current.part === "p2")){   // 照片描述、應答問題：作答前只寫 (A)～(D)，作答後才寫出敘述
         z.className = "cw"; z.textContent = "(" + "ABCD".charAt(state.choices.indexOf(c)) + ")" + (state.revealed ? " " + c.w : "");
-        if(state.revealed) z.appendChild(optSpk(state.current, state.choices.indexOf(c)));
+        if(state.revealed) optLine(z, optSpk(state.current, state.choices.indexOf(c)));
         // 照片描述、應答問題：作答後敘述／回應下面寫中文翻譯（使用者 2026-12-15 指定「答題之後，4個答案鈕要顯示中文」，P2 同一天也要）；翻譯取 zh 裡 (A)～(D) 開頭那一行
         if(state.revealed && state.current.zh){
           var lt = "(" + "ABCD".charAt(state.choices.indexOf(c)) + ")", zl = state.current.zh.split("\n").filter(function(t){ return t.indexOf(lt) === 0; })[0];
@@ -5238,7 +5246,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       else if(qMode() === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh));
       // 簡短對話、簡短獨白：作答後選項下面寫中文翻譯（使用者 2026-12-15 指定；cloze.json 的 oz，跟 opts 一一對應，人名、數字、代號那幾題沒有）
       var ozs = state.revealed && state.current.cloze && state.current.oz && state.current.oz[state.choices.indexOf(c)];
-      if(state.revealed && isTalk(state.current)) z.appendChild(optSpk(state.current, state.choices.indexOf(c)));   // 簡短對話、簡短獨白：英文後面也放發音鈕
+      if(state.revealed && isTalk(state.current)) optLine(z, optSpk(state.current, state.choices.indexOf(c)));   // 簡短對話、簡短獨白：英文前面也放發音鈕
       if(ozs){ var oz = document.createElement("span"); oz.className = "czh"; oz.textContent = ozs; z.appendChild(oz); }
       // 中→英：答完後每一格單字後面標詞性（從中文解釋取，例如 n.、v. adj.；使用者 2026-12-16 指定）
       if(qMode() === "zh" && state.revealed && !state.current.cloze && c.zh){
