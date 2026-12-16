@@ -6888,6 +6888,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     stashBlob(state.owner);
     switchBlob(user.id, user);
   }
+  var acctWait = false, acctOpened = false;
+  function acctOpenNow(){ if(acctOpened) return; acctOpened = true; acctWait = false; showAcct(true); }
   function checkAccount(){
     if(typeof fetch !== "function") return;
     fetch("/api/me", {cache:"no-store"}).then(function(res){
@@ -6897,7 +6899,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
       account.enabled = !!d.login; account.user = d.user && d.user.id ? d.user : null; account.ready = true;
       $("admin-link").hidden = !(d.admin && account.user);
       $("admin-n").textContent = d.admin && d.users ? d.users + " 位用戶" : "";   // 「使用者統計」右邊（使用者 2026-12-16 指定，樣式跟「N 位好友」一樣）
-      frLoad();
+      var frp = frLoad();
+      if(acctWait){ acctWait = false; frp.then(acctOpenNow, acctOpenNow); }   // 從「使用者統計」返回：朋友的資料也到了才打開，對話框一次就是完整的高度
       if(account.user && account.user.id !== state.owner){ adoptAccount(account.user); return; }
       if(account.user){ state.account = account.user; save(); }
       renderAccount();
@@ -8135,7 +8138,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
   renderAccount();                        // 先照上次記得的帳號顯示；單字載入後 checkAccount 再跟伺服器確認
   if(location.hash === "#acct"){          // 從「使用者統計」按「返回」回來：直接打開帳號對話框（上一層），網址的 #acct 拿掉（使用者 2026-12-15 指定）
     try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
-    showAcct(true);
+    // 先等 /api/me 和朋友的資料回來再打開（使用者 2026-12-16：本來先開，推播、一緒に勉強、收到／送出的題目、使用者統計那幾列晚一點才冒出來，視窗會先短再變長）。
+    // 最多等 2.5 秒，連不上就照現有的先開
+    acctWait = true; setTimeout(acctOpenNow, 2500);
   }
   fetch("/syl.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ SYL = d || {}; if(state.current && state.revealed) render(); }).catch(function(){});   // 音節斷點：載不到就不標
   fetch("/ex2.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){
