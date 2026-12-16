@@ -130,7 +130,10 @@ async function me(request, env) {
     await put(env, s.key, { sub: s.sub, uid: s.uid, name: s.name, email: s.email, exp: s.exp, dt });
     if (renew) headers["Set-Cookie"] = cookie("sid", s.sid, { maxAge: SESSION_SEC });
   }
-  return json({ login: !!env.GOOGLE_CLIENT_ID, user: s ? { id: s.uid, name: s.name, email: s.email } : null, admin: await isAdmin(env, s) }, 200, headers);
+  const admin = await isAdmin(env, s);
+  // 管理者：帳號對話框「使用者統計」右邊寫「N 位用戶」（使用者 2026-12-16 指定），跟 /admin.html 的總使用者算法一樣
+  const users = admin ? Number((await env.DB.prepare("SELECT COUNT(*) AS n FROM progress WHERE id LIKE 'u:%'").first())?.n) || 0 : undefined;
+  return json({ login: !!env.GOOGLE_CLIENT_ID, user: s ? { id: s.uid, name: s.name, email: s.email } : null, admin, users }, 200, headers);
 }
 
 /* ---------- 使用者統計（2026-12-13 使用者要的，只有管理者看得到） ----------
