@@ -1581,7 +1581,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       </div>
       <div class="lvbtns">
         <button class="lvreset" id="rf-wipe" type="button" title="答對次數和 FSRS 複習排程全部歸零，所有字從新字開始">清除學習紀錄</button>
-        <button class="lvreset lvclose" id="rf-close" type="button">離開</button>
+        <button class="lvreset lvclose" id="rf-close" type="button" hidden>離開</button>   <!-- 「離開」使用者 2026-12-16 說不需要（右上角有 ✕），先藏起來 -->
       </div>
     </dialog>
   </header>
