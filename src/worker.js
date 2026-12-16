@@ -70,7 +70,7 @@ const MAX_DEVICES = 64, MAX_QUESTIONS = 5000, MAX_LV = 40;
 const S_MIN = 0.001, S_MAX = 36500;
 
 const MAIN_HOST = "eng.scottlee.app";
-const ALIAS_HOSTS = { "toeic.scottlee.app": "toeic", "toefl.scottlee.app": "toefl" };
+const ALIAS_HOSTS = { "toeic.scottlee.app": "toeic", "toefl.scottlee.app": "toefl", "ielts.scottlee.app": "ielts" };
 
 const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_JWKS = "https://www.googleapis.com/oauth2/v3/certs";
@@ -83,7 +83,7 @@ const AUTH_SEC = 600;                                   // 按下登入到 Googl
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    // 其他網址 toeic／toefl.scottlee.app：整個轉到 eng.scottlee.app（路徑和 ?參數 保留），資料和登入都只有一份。
+    // 其他網址 toeic／toefl／ielts.scottlee.app：整個轉到 eng.scottlee.app（路徑和 ?參數 保留），資料和登入都只有一份。
     // 打開首頁時多帶 ?exam=，網頁把「備考項目」切到那個考試（2026-12-16 使用者要的）
     const aliasExam = ALIAS_HOSTS[url.hostname];
     if (aliasExam) {

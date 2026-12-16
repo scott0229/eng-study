@@ -4,7 +4,7 @@
 
 網址：https://eng.scottlee.app
 
-https://toeic.scottlee.app 和 https://toefl.scottlee.app 也能連：會自動轉到 eng.scottlee.app，備考項目分別切成多益、托福；登入和進度都是同一份（2026-12-16 使用者要的）。
+https://toeic.scottlee.app、https://toefl.scottlee.app、https://ielts.scottlee.app 也能連：會自動轉到 eng.scottlee.app，備考項目分別切成多益、托福、雅思；登入和進度都是同一份（2026-12-16 使用者要的）。
 
 （https://eng-study.scott-sh-lee.workers.dev 也能用，但熟練度以外的設定是分開存的，請固定用正式網址。）
 

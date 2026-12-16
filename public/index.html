@@ -8020,7 +8020,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   checkVersion(false);
   load();
   stripPhr();
-  /* 從 toefl.scottlee.app／toeic.scottlee.app 進來（2026-12-16 使用者要的）：worker 轉到 eng.scottlee.app/?exam=toefl（或 toeic），
+  /* 從 toeic／toefl／ielts.scottlee.app 進來（2026-12-16 使用者要的）：worker 轉到 eng.scottlee.app/?exam=toefl（toeic、ielts），
      這裡把備考項目切過去，單字／片語照那個考試上次選的；算「剛改的選擇」，登入時也蓋過帳號裡的。網址的 ?exam= 拿掉 */
   (function(){
     var m = /[?&]exam=([a-z]+)/.exec(location.search), ex = m && m[1];
