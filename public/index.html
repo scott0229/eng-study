@@ -350,8 +350,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .frnone{color:var(--ink-faint)}
 .frmsg{font-size:.82rem;color:var(--shu);margin-top:4px}
 .frmsg.good{color:var(--matcha)}
-.frremind{display:flex;align-items:center;justify-content:space-between;gap:.6em;margin-top:10px;padding:.55em .7em;border:1px solid var(--rule-strong);border-radius:6px;font-size:.9rem;color:var(--ink-soft,var(--ink))}   /* 邀請送出後的「LINE 提醒」（使用者 2026-12-16） */
-.frremind .outbtn{margin:0;flex:none;padding:.38em .9em;font-size:.9rem}
 .frrow .frremb{margin-right:.5em}
 .frme{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.86rem}
 .frme b{font-size:1rem;letter-spacing:.14em;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -1414,8 +1412,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="frsec"><div class="setrows" id="fr-list"></div>
         <div class="fradd"><input id="fr-code" type="text" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="朋友的 Gmail 或暱稱" aria-label="朋友的 Gmail 或暱稱"><button class="outbtn in" id="fr-add" type="button">邀請</button></div>
         <div class="frmsg" id="fr-msg" hidden></div>
-        <!-- 邀請送出後：傳 LINE 提醒對方怎麼接受（2026-12-16 使用者要的，附 /img/add-friend-guide.png 說明圖） -->
-        <div class="frremind" id="fr-remind" hidden><span id="fr-remind-t"></span><button class="outbtn in" id="fr-remind-b" type="button">LINE 提醒</button></div>
       </div>
     </dialog>
     <!-- 邀請通知：最上面分數左邊的「邀請通知 N」打開，只列出誰邀請我，接受或拒絕 -->
@@ -7246,7 +7242,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     return del;
   }
   var CHEV_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-  /* LINE 提醒（2026-12-16 使用者要的）：邀請了朋友，把「怎麼接受」的說明圖傳到 LINE。
+  /* LINE 提醒（2026-12-16 使用者要的）：「邀請中」那一列的「LINE 提醒」，把「怎麼接受」的說明圖傳到 LINE。
      手機用系統分享選單（navigator.share 帶圖檔，選 LINE 就把圖傳過去）；電腦或不支援傳檔時，開 LINE 分享頁傳文字和說明圖的連結。
      圖檔先載好（打開朋友圈時），因為 iPhone 要在點擊當下就叫出分享選單，不能點了才去下載。 */
   var FR_GUIDE = "img/add-friend-guide.png", frGuideP = null;
@@ -7255,11 +7251,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
     frGuideP = fetch("/" + FR_GUIDE).then(function(r){ if(!r.ok) throw r.status; return r.blob(); })
       .then(function(b){ fr.guide = new File([b], "加好友說明.png", {type:"image/png"}); })
       .catch(function(){ frGuideP = null; });
-  }
-  function frRemindShow(name){
-    $("fr-remind").hidden = !name;
-    $("fr-remind-t").textContent = name ? "已邀請 " + name + "，提醒對方接受" : "";
-    if(name) frGuideLoad();
   }
   function frRemind(){
     var url = "https://eng.scottlee.app/";
@@ -7271,10 +7262,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }
     lineShare(text + "\n說明圖：" + url + FR_GUIDE, url);
   }
-  $("fr-remind-b").addEventListener("click", frRemind);
   function frMsg(t, good){ var m = $("fr-msg"); m.hidden = !t; m.textContent = t || ""; m.classList.toggle("good", !!good); }
   function showFr(open){
-    if(open){ frMsg(""); frRemindShow(""); frGuideLoad(); frRender(); frLoad(); }   // 每次打開「送出的題目」都先收起來
+    if(open){ frMsg(""); frGuideLoad(); frRender(); frLoad(); }   // 每次打開「送出的題目」都先收起來
     dlgShow($("frdlg"), open);
   }
   $("fr-open").addEventListener("click", function(){ commitNick(); showFr(true); });
@@ -7289,12 +7279,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var inp = $("fr-code"), email = inp.value.trim();
     if(!email) return;
     if(email.indexOf("@") >= 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ frMsg("請輸入完整的 Gmail，例如 name@gmail.com"); return; }
-    frRemindShow("");
     frApi({op:"add", email:email}).then(function(d){
       inp.value = ""; frAddState(); frSet(d);
       if(d.added) frMsg("已加入 " + d.added.name, true);
       else if(d.already) frMsg(d.already.name + " 已經是朋友了", true);
-      else{ frMsg(""); if(d.invited) frRemindShow(d.invited.name); }   // 邀請送出：跳出「LINE 提醒」（使用者 2026-12-16）。：列表已顯示「邀請中」，不另外寫字（使用者 2026-12-13 指定）
+      else frMsg("");   // 邀請送出：列表已顯示「邀請中」，不另外寫字（使用者 2026-12-13 指定）
     }).catch(function(e){ frMsg(e === "no_such_user" ? "找不到這個帳號，請對方先登入一次" : e === "many" ? "有好幾個人用這個暱稱，請改輸入 Gmail" : e === "self" ? "這是你自己的帳號" : e === "too_many" ? "好友或邀請太多了，暫時加不了" : "沒有成功，請再試一次"); });
   }
   function frAddState(){ $("fr-add").disabled = !$("fr-code").value.trim(); }   // 沒輸入時邀請鈕 disable
