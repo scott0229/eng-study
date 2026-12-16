@@ -475,6 +475,11 @@ header{display:flex;flex-direction:column;gap:14px}
 .utext{appearance:none;min-width:0;padding:.3em 0;border:0;background:none;cursor:pointer;font-family:inherit;font-size:.9rem;color:var(--ink-soft)}
 #acct.on{color:var(--ink)}
 .uname{display:block;max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 名字左邊的選單圖示（使用者 2026-12-16 指定）：提示名字可以點，圖示和名字在同一顆按鈕裡，點哪裡都一樣；滑鼠移上去圖示加淡底、變深色 */
+#acct{display:flex;align-items:center;gap:6px}
+.umenu{flex:none;width:1.6em;height:1.6em;padding:.25em;margin-left:-.25em;border-radius:6px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.75;transition:background-color .15s,opacity .15s,color .15s}
+@media (hover:hover){#acct:hover .umenu{opacity:1;color:var(--ink);background:var(--rule)}}
+#acct:focus-visible .umenu{opacity:1;background:var(--rule)}
 .usep{flex:none;width:1px;height:1.05em;background:var(--rule-strong)}
 .usep[hidden],.utext[hidden]{display:none}
 .utext.frinv{white-space:nowrap}   /* 「通知」用一般顏色，數字放橘色 pill（使用者 2026-12-13 指定；原本整個是橘紅粗體） */
@@ -1139,7 +1144,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     <!-- 最上面一排：純文字「名字｜模式」。名字點了跳出帳號對話框（改名字、登入／登出、例句和複習頻率這些設定，所以沒登入也一直顯示，寫「登入」）；
          右邊是目前的選項難度（點了直接切換，跟對話框裡「選項難度」那一列是同一個設定）。見 renderAccount、renderTop -->
     <div class="userbar">
-      <button class="utext" id="acct" type="button" aria-label="登入和設定"><span class="uname" id="acct-label">登入</span></button>
+      <button class="utext" id="acct" type="button" aria-label="登入和設定"><svg class="umenu" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h8"/></svg><span class="uname" id="acct-label">登入</span></button>
       <span class="usep" aria-hidden="true"></span>
       <!-- 「困難模式／簡單模式」2026-12-13 使用者說不用顯示：藏起來（程式還在用 el.hardQuick），設定改在帳號對話框「增加選答案的難度」 -->
       <button class="utext umode" id="hard-quick" type="button" role="switch" aria-checked="false" hidden>簡單模式</button>
