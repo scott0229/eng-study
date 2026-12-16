@@ -4881,18 +4881,19 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* 聽力題作答後，每個答案的英文後面一顆喇叭，點了只唸那一個答案（使用者 2026-12-16 指定）。
      P1／P2：從整題的錄音裡切那一段來播（cloze.json 的 ot＝每個選項從第幾秒唸到第幾秒，scripts/opt_times.py 算的），聲音跟考試一樣；
      P3／P4 的選項錄音裡沒唸，用瀏覽器內建的英文語音唸。語速跟著播放列上的英文語速。再點一次正在唸的那顆＝停 */
-  var optAudio = null, optOn = null, optRaf = 0;
+  var optAudio = null, optOn = null, optRaf = 0, optSrc = null, optSeq = 0, optLive = false;
   function optStop(){
-    cancelAnimationFrame(optRaf);
+    cancelAnimationFrame(optRaf); optSeq++; optLive = false;
+    if(optSrc){ try{ optSrc.onended = null; optSrc.stop(); }catch(e){} optSrc = null; }
     if(optAudio){ try{ optAudio.pause(); }catch(e){} optAudio = null; }
     if(optOn){ optOn = null; try{ if(synth) synth.cancel(); }catch(e){} }
     optMark();
   }
   function optMark(){
-    Array.prototype.forEach.call(document.querySelectorAll(".ospk"), function(b){ b.classList.toggle("on", !!optAudio && b._key === optOn); });
+    Array.prototype.forEach.call(document.querySelectorAll(".ospk"), function(b){ b.classList.toggle("on", optLive && b._key === optOn); });
   }
   function optSay(c, i){
-    var key = c.id + ":" + i, again = optOn === key && !!optAudio;
+    var key = c.id + ":" + i, again = optOn === key && optLive;
     optStop();
     if(again) return;
     if(p1Audio && !p1Audio.paused) p1Audio.pause();               // 整題的錄音正在播：先暫停（進度留著）
@@ -4901,11 +4902,33 @@ catch(e){ document.documentElement.classList.add("locked"); }
     stopSpeak();
     var t = c.ot && c.ot[i];
     if(!t){ speakWithVoice(c.opts[i], state.clozeRate); return; }
+    /* 先用 Web Audio：把整題錄音解碼好，只播 t[0]～t[1] 那一段，不用跳轉、也不用等播放器回報位置，iPhone 上停得最準
+       （使用者 2026-12-16 在 iPhone 上回報點 B 結果 B、C、D 都唸）。語速用 playbackRate（音高會跟著一點點變）。
+       Web Audio 起不來或解碼失敗才用下面的 <audio> */
+    optOn = key; optLive = true; optMark();
+    var ctx = ensureAudio(), my = optSeq;
+    if(ctx){
+      if(ctx.state !== "running" && ctx.resume){ var rs = ctx.resume(); if(rs && rs.catch) rs.catch(function(){}); }   // 一定要在點擊當下
+      loadBuffer(p1Src(c), ctx).then(function(ab){
+        if(my !== optSeq || ctx !== actx) return;
+        var src = ctx.createBufferSource();
+        src.buffer = ab.buf;
+        src.playbackRate.value = state.clozeRate;
+        src.connect(outNode);
+        src.onended = function(){ if(optSrc === src){ optSrc = null; optStop(); } };
+        src.start(0, Math.min(t[0], ab.buf.duration), Math.max(0, Math.min(t[1], ab.buf.duration) - t[0]));
+        optSrc = src;
+      }, function(){ if(my === optSeq) optEl(c, i, t, key); });
+      return;
+    }
+    optEl(c, i, t, key);
+  }
+  function optEl(c, i, t, key){
     /* 不用網址的 #t=：Chrome 有時候會把它當成跳到 0 秒，結果從頭唸下去（使用者 2026-12-16 回報點 B 結果 B、C、D 都唸）。
        改成先靜音播放，讀到長度後自己跳到 t[0]，位置對了才出聲；唸到 t[1] 就停。
        停的檢查放在 rAF、timeupdate、計時器三個地方，分頁在背景 rAF 不跑時也停得下來 */
     var a = optAudio = new Audio(p1Src(c));
-    optOn = key;
+    optOn = key; optLive = true;
     a.muted = true;
     a.defaultPlaybackRate = a.playbackRate = state.clozeRate;
     var check = function(){
