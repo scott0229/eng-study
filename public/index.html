@@ -1338,6 +1338,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
       </button>
       <div class="rfsec"><div class="rfh fxdlg-h">進階設定</div></div>
       <div class="setrows">
+        <!-- 鍵盤設定（使用者 2026-12-16 指定）：原本是帳號對話框最下面的一顆按鈕，搬進進階設定、改成一般的設定列，名字叫「電腦鍵盤設定」、放第一列 -->
+        <button class="setrow" id="kb-open" type="button" aria-haspopup="dialog">
+          <span>電腦鍵盤設定</span>
+          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
         <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
           <span>字卡顯示例句</span><span class="tgl" aria-hidden="true"></span>
         </button>
@@ -1367,11 +1372,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
             <button type="button" data-v="0">關</button><button type="button" data-v="1.5">1.5秒</button><button type="button" data-v="2">2秒</button><button type="button" data-v="2.5">2.5秒</button>
           </span>
         </div>
-        <!-- 鍵盤設定（使用者 2026-12-16 指定）：原本是帳號對話框最下面的一顆按鈕，搬進進階設定、改成一般的設定列 -->
-        <button class="setrow" id="kb-open" type="button" aria-haspopup="dialog">
-          <span>鍵盤設定</span>
-          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-        </button>
       </div>
     </dialog>
     <dialog class="lvstats rfdlg" id="kbdlg" aria-label="鍵盤設定" tabindex="-1">
