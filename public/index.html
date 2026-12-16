@@ -386,7 +386,7 @@ header{display:flex;flex-direction:column;gap:14px}
 #kb-rows .kbopts button{min-width:0;padding-left:.45em;padding-right:.45em}   /* 手機上四顆鍵放得下 */   /* 手機上「標為複習」不要斷成兩行 */
 #acctdlg{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
 #acctdlg.lvstats.rfdlg{padding-top:18px;padding-bottom:12px}   /* 設定對話框的留白縮小（使用者 2026-12-12），手機上比較放得下 */
-#acctdlg .setrow{padding:9px 0;line-height:1.3}   /* 2026-12-13 使用者要行高加高一點點（7px→9px）。行高縮小（使用者 2026-12-12）：換成兩行的「連對幾題放特效」不會撐太高 */
+#acctdlg .setrow,#advdlg .setrow{padding:9px 0;line-height:1.3}   /* 2026-12-13 使用者要行高加高一點點（7px→9px）。行高縮小（使用者 2026-12-12）：換成兩行的「連對幾題放特效」不會撐太高 */
 #acctdlg .lvbtns{margin-top:8px}
 #acctdlg .rfsec{gap:4px;padding-bottom:4px}   /* 設定對話框在手機上拉高到幾乎整個螢幕，下面的按鈕才看得到（使用者 2026-12-12；其他對話框還是最多三分之二） */
 .lvstats::backdrop{background:rgba(0,0,0,.55)}
@@ -1294,35 +1294,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
           <span>送出的題目</span>
           <span class="setval"><span class="frcnt frcnt-q" id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
-        <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
-          <span>字卡顯示例句</span><span class="tgl" aria-hidden="true"></span>
+        <!-- 進階設定（使用者 2026-12-16 指定）：字卡顯示例句、答完標示音節、提高答題難度、圖示顯示預估成績、連對幾題放特效、單字自動播下一題
+             這六列收進「進階設定」對話框（#advdlg），點這一列打開，關掉後回到帳號對話框 -->
+        <button class="setrow" id="adv-open" type="button" aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題">
+          <span>進階設定</span>
+          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
-        <!-- 音節（使用者 2026-12-09 指定做成開關，預設關）：答完後字卡的單字標出音節斷點和重音 -->
-        <button class="setrow" id="sylsw" type="button" role="switch" aria-checked="false" title="答完後在字卡的單字上標出音節斷點，重音那一節是金色">
-          <span>答完標示音節</span><span class="tgl" aria-hidden="true"></span>
-        </button>
-        <!-- 增加選答案的難度（2026-12-09 使用者改成開關、預設開；原本叫「選項難度」，顯示「簡單／困難」）：開＝困難（最上面那一排的「困難模式／簡單模式」也是同一個）。困難＝錯的選項挑長得像、同詞性、同等級的字（見 makeChoices） -->
-        <button class="setrow" id="hard" type="button" role="switch" aria-checked="false" title="困難：錯的選項會挑長得像的字，以及同詞性、同等級的字。點一下切換">
-          <span>提高答題難度</span><span class="tgl" aria-hidden="true"></span>
-        </button>
-        <!-- 主畫面圖示的數字顯示預估成績（2026-12-10）：只有加入主畫面、支援 setAppBadge 的裝置才出現這一列；預設關 -->
-        <button class="setrow" id="badge" type="button" role="switch" aria-checked="false" hidden title="把預估的多益成績顯示在主畫面圖示右上角的數字。需要允許通知">
-          <span>圖示顯示預估成績<small id="badge-note" hidden style="display:block;font-size:.8em;color:var(--ink-soft)">要先允許通知才會顯示（設定 → 通知 → 這個 App）</small></span><span class="tgl" aria-hidden="true"></span>
-        </button>
-        <!-- 連對特效（使用者 2026-12-08 指定）：連續答對幾題，在字卡裡放一次特效（煙火、彩帶、星星隨機一種）；預設 5，可以關掉 -->
-        <div class="setrow static" title="連續答對這麼多題，字卡裡會放一次特效（煙火、彩帶、星星隨機一種）">
-          <span>連對幾題放特效</span>
-          <span class="fxopts" id="fx-opts" role="group" aria-label="連續答對幾題放一次特效">
-            <button type="button" data-v="0">關</button><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button>
-          </span>
-        </div>
-        <!-- 答題後自動換下一題（使用者 2026-12-09 指定）：關＝按 > 才換（預設），或答完停 1.5／2／2.5 秒自動換（1 秒同一天拿掉；2026-12-13 拿掉 3 秒、加回 1.5 秒） -->
-        <div class="setrow static" title="答對之後要不要自動換下一題（答錯一律停著，按 > 才換）。關：按字卡右邊的 > 才換">
-          <span>單字自動播下一題</span>
-          <span class="fxopts" id="auto-opts" role="group" aria-label="答題後多久自動換下一題">
-            <button type="button" data-v="0">關</button><button type="button" data-v="1.5">1.5秒</button><button type="button" data-v="2">2秒</button><button type="button" data-v="2.5">2.5秒</button>
-          </span>
-        </div>
         <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡 -->
         <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
           <span>複習頻率</span>
@@ -1356,6 +1333,44 @@ catch(e){ document.documentElement.classList.add("locked"); }
     </dialog>
     <!-- 鍵盤設定（使用者 2026-12-12 指定）：標為複習、例句翻譯、發音各用哪個鍵，ESC／CTRL／SPACE／SHIFT 選一個；點了馬上生效，跟著帳號同步。
          選了別的動作正在用的鍵，兩個動作的鍵互換（一個鍵只做一件事）。CTRL、SHIFT 要單獨按一下（放開才算），組合鍵不會觸發 -->
+    <!-- 進階設定（使用者 2026-12-16 指定）：從帳號對話框的「進階設定」打開。裡面的設定原本直接列在帳號對話框，id 都沒變 -->
+    <dialog class="lvstats rfdlg" id="advdlg" aria-label="進階設定" tabindex="-1">
+      <button class="lvx" id="advdlg-x" type="button" title="關閉" aria-label="關閉">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="rfsec"><div class="rfh fxdlg-h">進階設定</div></div>
+      <div class="setrows">
+        <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
+          <span>字卡顯示例句</span><span class="tgl" aria-hidden="true"></span>
+        </button>
+        <!-- 音節（使用者 2026-12-09 指定做成開關，預設關）：答完後字卡的單字標出音節斷點和重音 -->
+        <button class="setrow" id="sylsw" type="button" role="switch" aria-checked="false" title="答完後在字卡的單字上標出音節斷點，重音那一節是金色">
+          <span>答完標示音節</span><span class="tgl" aria-hidden="true"></span>
+        </button>
+        <!-- 增加選答案的難度（2026-12-09 使用者改成開關、預設開；原本叫「選項難度」，顯示「簡單／困難」）：開＝困難（最上面那一排的「困難模式／簡單模式」也是同一個）。困難＝錯的選項挑長得像、同詞性、同等級的字（見 makeChoices） -->
+        <button class="setrow" id="hard" type="button" role="switch" aria-checked="false" title="困難：錯的選項會挑長得像的字，以及同詞性、同等級的字。點一下切換">
+          <span>提高答題難度</span><span class="tgl" aria-hidden="true"></span>
+        </button>
+        <!-- 主畫面圖示的數字顯示預估成績（2026-12-10）：只有加入主畫面、支援 setAppBadge 的裝置才出現這一列；預設關 -->
+        <button class="setrow" id="badge" type="button" role="switch" aria-checked="false" hidden title="把預估的多益成績顯示在主畫面圖示右上角的數字。需要允許通知">
+          <span>圖示顯示預估成績<small id="badge-note" hidden style="display:block;font-size:.8em;color:var(--ink-soft)">要先允許通知才會顯示（設定 → 通知 → 這個 App）</small></span><span class="tgl" aria-hidden="true"></span>
+        </button>
+        <!-- 連對特效（使用者 2026-12-08 指定）：連續答對幾題，在字卡裡放一次特效（煙火、彩帶、星星隨機一種）；預設 5，可以關掉 -->
+        <div class="setrow static" title="連續答對這麼多題，字卡裡會放一次特效（煙火、彩帶、星星隨機一種）">
+          <span>連對幾題放特效</span>
+          <span class="fxopts" id="fx-opts" role="group" aria-label="連續答對幾題放一次特效">
+            <button type="button" data-v="0">關</button><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button>
+          </span>
+        </div>
+        <!-- 答題後自動換下一題（使用者 2026-12-09 指定）：關＝按 > 才換（預設），或答完停 1.5／2／2.5 秒自動換（1 秒同一天拿掉；2026-12-13 拿掉 3 秒、加回 1.5 秒） -->
+        <div class="setrow static" title="答對之後要不要自動換下一題（答錯一律停著，按 > 才換）。關：按字卡右邊的 > 才換">
+          <span>單字自動播下一題</span>
+          <span class="fxopts" id="auto-opts" role="group" aria-label="答題後多久自動換下一題">
+            <button type="button" data-v="0">關</button><button type="button" data-v="1.5">1.5秒</button><button type="button" data-v="2">2秒</button><button type="button" data-v="2.5">2.5秒</button>
+          </span>
+        </div>
+      </div>
+    </dialog>
     <dialog class="lvstats rfdlg" id="kbdlg" aria-label="鍵盤設定" tabindex="-1">
       <button class="lvx" id="kbdlg-x" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -6660,7 +6675,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
     if(document.querySelector("#frdlg[open],#frqs[open],#frsend[open],#frq[open],#frinv[open]")) return true;   // 朋友圈的對話框
     if(document.querySelector("dialog[open]")) return true;   // 任何對話框（含推播提醒 #pushask）
-    return el.rfDlg.open || el.acctDlg.open || el.mixDlg.open || el.lvStats.open || el.kbDlg.open || ordDlg.open || $("playdlg").open;   // 對話框開著：按鍵留給對話框（Esc 關掉、空白鍵按按鈕），不要動到後面的字卡
+    return el.rfDlg.open || el.acctDlg.open || el.mixDlg.open || el.lvStats.open || el.kbDlg.open || ordDlg.open || $("playdlg").open || $("advdlg").open;   // 對話框開著：按鍵留給對話框（Esc 關掉、空白鍵按按鈕），不要動到後面的字卡
   }
   function runKeyAct(act){
     if(act === "heart"){ if(state.current) el.cardHeart.click(); }   // 跟點愛心一樣：加進／移出加強複習，還沒作答就公佈答案
@@ -6943,6 +6958,27 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }
   }
   el.kbOpen.addEventListener("click", function(){ commitNick(); showKbDlg(true); });
+  // 進階設定（使用者 2026-12-16 指定）：帳號對話框的「進階設定」打開，關掉後回到帳號對話框
+  var advDlg = $("advdlg");
+  function showAdvDlg(open){
+    if(open){
+      if(!advDlg.open){
+        if(advDlg.showModal) advDlg.showModal(); else advDlg.setAttribute("open", "");
+        advDlg.focus();
+      }
+    }else if(advDlg.open){
+      if(advDlg.close) advDlg.close(); else advDlg.removeAttribute("open");
+    }
+  }
+  $("adv-open").addEventListener("click", function(){ commitNick(); showAdvDlg(true); });
+  $("advdlg-x").addEventListener("click", function(){ showAdvDlg(false); });
+  advDlg.addEventListener("close", function(){ if(el.acctDlg.open) el.acctDlg.focus(); });
+  advDlg.addEventListener("click", function(e){          // 點對話框外面的暗色區域：關掉
+    if(e.target === advDlg){
+      var r = advDlg.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showAdvDlg(false);
+    }
+  });
   el.kbDlgX.addEventListener("click", function(){ showKbDlg(false); });
   el.kbDlg.addEventListener("close", function(){ if(el.acctDlg.open) el.acctDlg.focus(); });
   el.kbDlg.addEventListener("click", function(e){         // 點對話框外面的暗色區域：關掉
