@@ -386,7 +386,7 @@ header{display:flex;flex-direction:column;gap:14px}
 #kb-rows .kbopts button{min-width:0;padding-left:.45em;padding-right:.45em}   /* 手機上四顆鍵放得下 */   /* 手機上「標為複習」不要斷成兩行 */
 #acctdlg{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
 #acctdlg.lvstats.rfdlg{padding-top:18px;padding-bottom:12px}   /* 設定對話框的留白縮小（使用者 2026-12-12），手機上比較放得下 */
-#acctdlg .setrow{padding:9px 0;line-height:1.3}   /* 2026-12-13 使用者要行高加高一點點（7px→9px）。行高縮小（使用者 2026-12-12）：換成兩行的「連對幾題放特效」不會撐太高 */
+#acctdlg .setrow,#advdlg .setrow{padding:9px 0;line-height:1.3}   /* 2026-12-13 使用者要行高加高一點點（7px→9px）。行高縮小（使用者 2026-12-12）：換成兩行的「連對幾題放特效」不會撐太高 */
 #acctdlg .lvbtns{margin-top:8px}
 #acctdlg .rfsec{gap:4px;padding-bottom:4px}   /* 設定對話框在手機上拉高到幾乎整個螢幕，下面的按鈕才看得到（使用者 2026-12-12；其他對話框還是最多三分之二） */
 .lvstats::backdrop{background:rgba(0,0,0,.55)}
@@ -1294,6 +1294,55 @@ catch(e){ document.documentElement.classList.add("locked"); }
           <span>送出的題目</span>
           <span class="setval"><span class="frcnt frcnt-q" id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
+        <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡 -->
+        <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
+          <span>複習頻率</span>
+          <span class="setval"><span class="againval" id="again-val">10・90%</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </button>
+        <!-- 使用者統計（2026-12-13）：只有管理者看得到這一列（/api/me 的 admin），點了開 /admin.html -->
+        <a class="setrow" id="admin-link" href="/admin.html" hidden style="text-decoration:none">
+          <span>使用者統計</span>
+          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </a>
+        <!-- 進階設定（使用者 2026-12-16 指定）：字卡顯示例句、答完標示音節、提高答題難度、圖示顯示預估成績、連對幾題放特效、單字自動播下一題
+             這六列收進「進階設定」對話框（#advdlg），點這一列打開，關掉後回到帳號對話框。同一天指定放在最後一列 -->
+        <button class="setrow" id="adv-open" type="button" aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題">
+          <span>進階設定</span>
+          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
+        <!-- 發音／靜音的開關：使用者 2026-12-07 說隱藏。按鈕和程式都留著（hidden），發音固定是開的（見 load） -->
+        <button class="soundbtn" id="sound" type="button" aria-pressed="false" title="目前會發音，點一下改成靜音" hidden>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+            <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path class="slash" d="M22 9l-6 6M16 9l6 6"/>
+          </svg>
+          <span id="sound-label">發音</span>
+        </button>
+      </div>
+      <div class="lvbtns">
+        <!-- 「顯示所有特效」改叫「全部彩蛋」（使用者 2026-12-13 指定，跟日文那邊一樣） -->
+        <button class="lvreset" id="fx-all" type="button">全部彩蛋</button>
+        <!-- 「分享 APP」（使用者 2026-12-13 指定，跟日文那邊一樣）：開 LINE 的分享頁，選朋友／群組把網站連結傳出去 -->
+        <button class="lvreset" id="share-app" type="button">分享 APP</button>
+      </div>
+    </dialog>
+    <!-- 鍵盤設定（使用者 2026-12-12 指定）：標為複習、例句翻譯、發音各用哪個鍵，ESC／CTRL／SPACE／SHIFT 選一個；點了馬上生效，跟著帳號同步。
+         選了別的動作正在用的鍵，兩個動作的鍵互換（一個鍵只做一件事）。CTRL、SHIFT 要單獨按一下（放開才算），組合鍵不會觸發 -->
+    <!-- 進階設定（使用者 2026-12-16 指定）：從帳號對話框的「進階設定」打開。裡面的設定原本直接列在帳號對話框，id 都沒變 -->
+    <dialog class="lvstats rfdlg" id="advdlg" aria-label="進階設定" tabindex="-1">
+      <button class="lvx" id="advdlg-x" type="button" title="關閉" aria-label="關閉">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="rfsec"><div class="rfh fxdlg-h">進階設定</div></div>
+      <div class="setrows">
+        <!-- 鍵盤設定（使用者 2026-12-16 指定）：原本是帳號對話框最下面的一顆按鈕，搬進進階設定、改成一般的設定列，名字叫「電腦鍵盤設定」、放第一列 -->
+        <button class="setrow" id="kb-open" type="button" aria-haspopup="dialog">
+          <span>電腦鍵盤設定</span>
+          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
         <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
           <span>字卡顯示例句</span><span class="tgl" aria-hidden="true"></span>
         </button>
@@ -1323,39 +1372,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
             <button type="button" data-v="0">關</button><button type="button" data-v="1.5">1.5秒</button><button type="button" data-v="2">2秒</button><button type="button" data-v="2.5">2.5秒</button>
           </span>
         </div>
-        <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡 -->
-        <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
-          <span>複習頻率</span>
-          <span class="setval"><span class="againval" id="again-val">10・90%</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </span>
-        </button>
-        <!-- 使用者統計（2026-12-13）：只有管理者看得到這一列（/api/me 的 admin），點了開 /admin.html -->
-        <a class="setrow" id="admin-link" href="/admin.html" hidden style="text-decoration:none">
-          <span>使用者統計</span>
-          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-        </a>
-        <!-- 發音／靜音的開關：使用者 2026-12-07 說隱藏。按鈕和程式都留著（hidden），發音固定是開的（見 load） -->
-        <button class="soundbtn" id="sound" type="button" aria-pressed="false" title="目前會發音，點一下改成靜音" hidden>
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M11 5 6 9H2v6h4l5 4V5z"/>
-            <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/>
-            <path class="slash" d="M22 9l-6 6M16 9l6 6"/>
-          </svg>
-          <span id="sound-label">發音</span>
-        </button>
-      </div>
-      <div class="lvbtns">
-        <!-- 「顯示所有特效」改叫「全部彩蛋」（使用者 2026-12-13 指定，跟日文那邊一樣） -->
-        <button class="lvreset" id="fx-all" type="button">全部彩蛋</button>
-        <!-- 「確定」換成「鍵盤設定」（使用者 2026-12-12 指定）：關對話框用右上角的 ✕ 或點外面 -->
-        <button class="lvreset" id="kb-open" type="button" aria-haspopup="dialog">鍵盤設定</button>
-        <!-- 「分享 APP」（使用者 2026-12-13 指定，跟日文那邊一樣）：開 LINE 的分享頁，選朋友／群組把網站連結傳出去 -->
-        <button class="lvreset" id="share-app" type="button">分享 APP</button>
       </div>
     </dialog>
-    <!-- 鍵盤設定（使用者 2026-12-12 指定）：標為複習、例句翻譯、發音各用哪個鍵，ESC／CTRL／SPACE／SHIFT 選一個；點了馬上生效，跟著帳號同步。
-         選了別的動作正在用的鍵，兩個動作的鍵互換（一個鍵只做一件事）。CTRL、SHIFT 要單獨按一下（放開才算），組合鍵不會觸發 -->
     <dialog class="lvstats rfdlg" id="kbdlg" aria-label="鍵盤設定" tabindex="-1">
       <button class="lvx" id="kbdlg-x" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -6660,7 +6678,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
     if(document.querySelector("#frdlg[open],#frqs[open],#frsend[open],#frq[open],#frinv[open]")) return true;   // 朋友圈的對話框
     if(document.querySelector("dialog[open]")) return true;   // 任何對話框（含推播提醒 #pushask）
-    return el.rfDlg.open || el.acctDlg.open || el.mixDlg.open || el.lvStats.open || el.kbDlg.open || ordDlg.open || $("playdlg").open;   // 對話框開著：按鍵留給對話框（Esc 關掉、空白鍵按按鈕），不要動到後面的字卡
+    return el.rfDlg.open || el.acctDlg.open || el.mixDlg.open || el.lvStats.open || el.kbDlg.open || ordDlg.open || $("playdlg").open || $("advdlg").open;   // 對話框開著：按鍵留給對話框（Esc 關掉、空白鍵按按鈕），不要動到後面的字卡
   }
   function runKeyAct(act){
     if(act === "heart"){ if(state.current) el.cardHeart.click(); }   // 跟點愛心一樣：加進／移出加強複習，還沒作答就公佈答案
@@ -6943,8 +6961,29 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }
   }
   el.kbOpen.addEventListener("click", function(){ commitNick(); showKbDlg(true); });
+  // 進階設定（使用者 2026-12-16 指定）：帳號對話框的「進階設定」打開，關掉後回到帳號對話框
+  var advDlg = $("advdlg");
+  function showAdvDlg(open){
+    if(open){
+      if(!advDlg.open){
+        if(advDlg.showModal) advDlg.showModal(); else advDlg.setAttribute("open", "");
+        advDlg.focus();
+      }
+    }else if(advDlg.open){
+      if(advDlg.close) advDlg.close(); else advDlg.removeAttribute("open");
+    }
+  }
+  $("adv-open").addEventListener("click", function(){ commitNick(); showAdvDlg(true); });
+  $("advdlg-x").addEventListener("click", function(){ showAdvDlg(false); });
+  advDlg.addEventListener("close", function(){ if(el.acctDlg.open) el.acctDlg.focus(); });
+  advDlg.addEventListener("click", function(e){          // 點對話框外面的暗色區域：關掉
+    if(e.target === advDlg){
+      var r = advDlg.getBoundingClientRect();
+      if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) showAdvDlg(false);
+    }
+  });
   el.kbDlgX.addEventListener("click", function(){ showKbDlg(false); });
-  el.kbDlg.addEventListener("close", function(){ if(el.acctDlg.open) el.acctDlg.focus(); });
+  el.kbDlg.addEventListener("close", function(){ var a = $("advdlg"); if(a.open) a.focus(); else if(el.acctDlg.open) el.acctDlg.focus(); });
   el.kbDlg.addEventListener("click", function(e){         // 點對話框外面的暗色區域：關掉
     if(e.target === el.kbDlg){
       var r = el.kbDlg.getBoundingClientRect();
