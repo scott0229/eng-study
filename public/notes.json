@@ -10,5 +10,9 @@
   "persuasive": {
     "t": "persuade 詞族",
     "tip": "persuade v. 說服（persuade him to sign）\npersuasion n. 說服、說服力（the art of persuasion）\npersuasive adj. 有說服力的（a persuasive speech）\npersuasively adv. 有說服力地\n反義字 dissuade 勸阻（dissuade him from quitting）\n多益常考詞性：a ___ argument 填 persuasive，his ___ skills 填 persuasion。"
+  },
+  "triumph": {
+    "t": "victory 和 triumph 的差別",
+    "tip": "兩個都有「勝利」的意思，差在重點：\nvictory 單純指「贏了」這個結果，比賽、戰爭、選舉都能用（a victory over the rival team 擊敗對手）。\ntriumph 除了贏，還帶有大獲成功、得意的感覺，常用在克服困難後的重大成就（a triumph of science 科學的重大成就、return in triumph 凱旋而歸）。triumph 也能當動詞「獲勝、成功」，victory 只能當名詞。\n簡單記：victory 是「贏」，triumph 是「贏得很風光」。"
   }
 }
