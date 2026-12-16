@@ -4901,15 +4901,25 @@ catch(e){ document.documentElement.classList.add("locked"); }
     stopSpeak();
     var t = c.ot && c.ot[i];
     if(!t){ speakWithVoice(c.opts[i], state.clozeRate); return; }
-    var a = optAudio = new Audio(p1Src(c) + "#t=" + t[0]);       // #t＝從這一秒開始（iPhone 要在點的當下 play，等讀完長度再跳會被擋）
+    /* 不用網址的 #t=：Chrome 有時候會把它當成跳到 0 秒，結果從頭唸下去（使用者 2026-12-16 回報點 B 結果 B、C、D 都唸）。
+       改成先靜音播放，讀到長度後自己跳到 t[0]，位置對了才出聲；唸到 t[1] 就停。
+       停的檢查放在 rAF、timeupdate、計時器三個地方，分頁在背景 rAF 不跑時也停得下來 */
+    var a = optAudio = new Audio(p1Src(c));
     optOn = key;
+    a.muted = true;
     a.defaultPlaybackRate = a.playbackRate = state.clozeRate;
-    var watch = function(){
-      if(optAudio !== a) return;
-      if(a.currentTime >= t[1] || a.ended){ optStop(); return; }
-      optRaf = requestAnimationFrame(watch);
+    var check = function(){
+      if(optAudio !== a) return true;
+      if(a.ended){ optStop(); return true; }
+      if(a.readyState < 1 || a.seeking) return false;
+      if(!a.muted && a.currentTime >= t[1]){ optStop(); return true; }
+      if(a.currentTime < t[0] - 0.3 || a.currentTime > t[1]){ a.muted = true; a.currentTime = t[0]; return false; }
+      a.muted = false;
+      return false;
     };
-    a.addEventListener("loadedmetadata", function(){ if(a.currentTime < t[0] - 0.3) a.currentTime = t[0]; });
+    var watch = function(){ if(!check()) optRaf = requestAnimationFrame(watch); };
+    var tick = setInterval(function(){ if(check()) clearInterval(tick); }, 40);
+    ["loadedmetadata", "seeked", "timeupdate"].forEach(function(ev){ a.addEventListener(ev, check); });
     a.addEventListener("playing", watch);
     a.addEventListener("error", function(){ if(optAudio !== a) return; optStop(); speakWithVoice(c.opts[i], state.clozeRate); });
     var r = a.play(); if(r && r.catch) r.catch(function(){ if(optAudio === a) optStop(); });
