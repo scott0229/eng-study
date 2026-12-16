@@ -835,6 +835,7 @@ header{display:flex;flex-direction:column;gap:14px}
    一個框：標題「考點」＋解題技巧（句子拆解、為什麼選這個、同類句型，使用者看過預覽說不要） */
 .explain.wpt{margin-top:2px;padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card)}   /* 跟選項之間的距離和選項彼此一樣 10px（.stage 的 gap 8px＋這裡 2px；使用者 2026-12-11 指定） */
 .wpt .wph{display:flex;align-items:center;gap:.5em;margin-bottom:8px;font-weight:600}
+.cnote.wpt .wph{margin-bottom:4px}   /* 單字說明：標題跟內容之間小一點（使用者 2026-12-16 指定） */
 .wpt .wph .wtag{font-size:.78rem;font-weight:600;padding:.1em .55em;border-radius:4px;background:var(--ai-wash);color:var(--ai)}
 .wpt .wtip{padding:7px 10px;border-radius:6px;background:var(--gold-wash);color:var(--ink)}
 .wpt .wtip em{font-style:normal;font-weight:600;color:var(--gold);margin-right:.35em}
@@ -948,6 +949,7 @@ header{display:flex;flex-direction:column;gap:14px}
    答對的袋子變六格：四張圖、「對」印章、寫 ✓。 */
 .choices.yay4 .choice[data-state="right"]::after{width:30px;height:30px;right:.65em;background-image:url("right-face4.png")}
 .choice[data-state]{cursor:default}
+.cnote{padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card);text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 單字說明（易混字、可數不可數），答完寫在四個答案的下面，樣式跟考點說明一樣（2026-12-16 使用者指定，public/notes.json） */
 .choice .czh{display:block;font-family:var(--f-ui);font-size:.88rem;line-height:1.4;color:var(--ink-soft);margin-top:.2em}   /* 照片描述作答後，敘述下面的中文翻譯（2026-12-15） */
 .choice .cpos{margin:0 0 0 .5em;font-style:italic}   /* 中→英答完，英文單字後面的詞性（2026-12-16） */
 .choice .cipa{font-family:var(--f-ipa);font-size:.95rem;color:var(--ink-soft);margin-left:.6em}
@@ -1849,6 +1851,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* 單字例句的考點說明：{英文例句: {t:標題, tip:解題技巧}}，public/points.json（2026-12-11 使用者要的，先寫 largely 一句）。
      用例句當 key，所以同一個字三句例句裡只有寫了的那句才會出現 */
   var POINTS = {};
+  var NOTES = {};                         // 單字說明：{單字: 說明}，public/notes.json（手寫的，答完寫在四個答案下面）
   var ROOTS = {};                         // 字根拆解：{單字: [[片段, 意思], …]}，public/roots.json（scripts/build_roots.py 產生）
   /* 克漏字題目：public/cloze.json（原創題）。每題變成 {cloze:true, id, q, opts, a, w:正確選項, zh, why} */
   var CLOZE = [], PASSAGES = {};
@@ -5211,6 +5214,16 @@ catch(e){ document.documentElement.classList.add("locked"); }
       b.addEventListener("click", function(){ pick(c); });
       el.choices.appendChild(b);
     });
+    // 單字說明：答完寫在四個答案的下面（使用者 2026-12-16 指定，public/notes.json；沒有說明的字不寫）
+    var nt = state.revealed && !state.current.cloze && NOTES[state.current.w];
+    if(nt){
+      var nd = document.createElement("div"); nd.className = "cnote wpt";
+      var nh = document.createElement("div"); nh.className = "wph";
+      var ng = document.createElement("span"); ng.className = "wtag"; ng.textContent = "說明";
+      nh.appendChild(ng); nh.appendChild(document.createTextNode(nt.t)); nd.appendChild(nh);
+      if(nt.tip){ var np = document.createElement("div"); np.className = "wtip"; np.textContent = nt.tip; nd.appendChild(np); }
+      el.choices.appendChild(nd);
+    }
   }
 
   function renderTop(){
@@ -8175,6 +8188,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(c && c.xiLate && histPos === -1 && !state.revealed){ exDraw(c); render(); }
   }).catch(function(){});   // 第二、第三句例句：載不到就只用原本那句
   fetch("/points.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ POINTS = d || {}; if(state.current) render(); }).catch(function(){});   // 考點說明：載不到就不顯示
+  fetch("/notes.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ NOTES = d || {}; if(state.current && state.revealed) render(); }).catch(function(){});   // 單字說明：載不到就不顯示
   fetch("/roots.json").then(function(res){ return res.ok ? res.json() : {}; }).then(function(d){ ROOTS = d || {}; if(state.current) render(); }).catch(function(){});   // 字根拆解：載不到就不顯示
   var clozeLoad = fetch("/cloze.json").then(function(res){ return res.ok ? res.json() : null; }).then(function(d){
     DUR = d && d.dur || {};              // 聽力音檔的長度（秒）：音檔還沒讀到（或讀不到）時播放列也能先顯示總長度
