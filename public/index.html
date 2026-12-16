@@ -363,8 +363,6 @@ header{display:flex;flex-direction:column;gap:14px}
 .card.fxon .card-send{opacity:0;pointer-events:none}
 .card.is-cloze .card-send{top:calc(5px + .95rem - 1.1rem)}   /* 考題：上下中心跟右邊的「中」同高（使用者 2026-12-15 說高度沒對齊）；單字字卡右邊是 X，照舊 */
 .card.is-cloze:has(> .card-zh[hidden]) .card-send{right:8px}   /* 考題這題沒有「中」：「出題」靠到右上角，也不要分隔線（使用者 2026-12-15） */
-.card.is-cloze:has(> .card-zh[hidden]) .card-send::after{display:none}
-.card-send::after{content:"";position:absolute;right:-2px;top:50%;width:1px;height:.95rem;margin-top:-.45rem;background:var(--ink-faint);opacity:.45}   /* 「出題」和右邊 X／中 之間的分隔線（使用者 2026-12-13） */
 .frq{width:400px}
 .frqcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 4px;text-align:center;color:var(--ink)}
 .frqcard .fw{font-family:var(--f-word);font-size:2rem;line-height:1.15;cursor:pointer;overflow-wrap:anywhere}
