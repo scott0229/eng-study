@@ -715,6 +715,7 @@ function cleanUser(body) {
     if (mix.length) out.prefs.mix = mix;
     if (p.ex === 0 || p.ex === 1) out.prefs.ex = p.ex;
     if (p.syl === 0 || p.syl === 1) out.prefs.syl = p.syl;   // 答完標示音節（1＝開；2026-12-09）
+    if (p.zv === 0 || p.zv === 1) out.prefs.zv = p.zv;       // 唸誦單字中文（1＝唸；2026-12-16）
     if (p.rt === 0 || p.rt === 1) out.prefs.rt = p.rt;       // 作答時間算進 FSRS（1＝開；2026-12-10）
     if ([0, 1.5, 2, 2.5].includes(p.an)) out.prefs.an = p.an;   // 自動播下一題的秒數（0＝關）
     else if (p.an === 3) out.prefs.an = 2.5;                    // 3 秒 2026-12-13 拿掉，舊的值改成 2.5 秒
