@@ -4171,7 +4171,6 @@ interval|inter:之間|val:牆
 invest|in:向內|vest:衣服
 irritate|irrit:激怒|ate:動詞
 lightning|lightn=lighten:發光|ing:名詞
-liquid|liqu:流動|id:形容詞
 locate|loc:地方|ate:動詞
 luggage|lugg=lug:拖|age:名詞
 marine|mar:海|ine:形容詞
