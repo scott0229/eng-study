@@ -8020,6 +8020,25 @@ catch(e){ document.documentElement.classList.add("locked"); }
   checkVersion(false);
   load();
   stripPhr();
+  /* 從 toeic／toefl／ielts.scottlee.app 進來（2026-12-16 使用者要的）：worker 轉到 eng.scottlee.app/?exam=toefl（toeic、ielts），
+     這裡把備考項目切過去，單字／片語照那個考試上次選的；算「剛改的選擇」，登入時也蓋過帳號裡的。網址的 ?exam= 拿掉 */
+  (function(){
+    var m = /[?&]exam=([a-z]+)/.exec(location.search), ex = m && m[1];
+    if(!m) return;
+    try{
+      var q = location.search.replace(/([?&])exam=[a-z]+&?/, "$1").replace(/[?&]$/, "");
+      history.replaceState(null, "", location.pathname + q + location.hash);
+    }catch(e){}
+    if(!EXAMS[ex] || ex === state.exam) return;
+    if(state.mode === "cloze" && ex !== "toeic") state.mode = wordMode;   // 考題只有多益的
+    state.exam = ex;
+    var sv = savedSets(ex);
+    state.sets = PHR[ex] && sv.length === 1 && sv[0] === PHR[ex] ? sv : wordSets(ex);
+    state.examSets[ex] = state.sets.slice();
+    state.weak = false; listCache.key = null;
+    state.selT = Date.now(); state.selDirty = true;
+    save();
+  })();
   if(!state.deviceId){                    // 這一份紀錄的代號：亂數，只用來在帳號裡分辨「哪一台答的」
     state.deviceId = "";
     for(var di = 0; di < 16; di++) state.deviceId += Math.floor(Math.random() * 16).toString(16);
