@@ -1325,8 +1325,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="lvbtns">
         <!-- 「顯示所有特效」改叫「全部彩蛋」（使用者 2026-12-13 指定，跟日文那邊一樣） -->
         <button class="lvreset" id="fx-all" type="button">全部彩蛋</button>
-        <!-- 「確定」換成「鍵盤設定」（使用者 2026-12-12 指定）：關對話框用右上角的 ✕ 或點外面 -->
-        <button class="lvreset" id="kb-open" type="button" aria-haspopup="dialog">鍵盤設定</button>
         <!-- 「分享 APP」（使用者 2026-12-13 指定，跟日文那邊一樣）：開 LINE 的分享頁，選朋友／群組把網站連結傳出去 -->
         <button class="lvreset" id="share-app" type="button">分享 APP</button>
       </div>
@@ -1369,6 +1367,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
             <button type="button" data-v="0">關</button><button type="button" data-v="1.5">1.5秒</button><button type="button" data-v="2">2秒</button><button type="button" data-v="2.5">2.5秒</button>
           </span>
         </div>
+        <!-- 鍵盤設定（使用者 2026-12-16 指定）：原本是帳號對話框最下面的一顆按鈕，搬進進階設定、改成一般的設定列 -->
+        <button class="setrow" id="kb-open" type="button" aria-haspopup="dialog">
+          <span>鍵盤設定</span>
+          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
       </div>
     </dialog>
     <dialog class="lvstats rfdlg" id="kbdlg" aria-label="鍵盤設定" tabindex="-1">
@@ -6980,7 +6983,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }
   });
   el.kbDlgX.addEventListener("click", function(){ showKbDlg(false); });
-  el.kbDlg.addEventListener("close", function(){ if(el.acctDlg.open) el.acctDlg.focus(); });
+  el.kbDlg.addEventListener("close", function(){ var a = $("advdlg"); if(a.open) a.focus(); else if(el.acctDlg.open) el.acctDlg.focus(); });
   el.kbDlg.addEventListener("click", function(e){         // 點對話框外面的暗色區域：關掉
     if(e.target === el.kbDlg){
       var r = el.kbDlg.getBoundingClientRect();
