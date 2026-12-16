@@ -1313,7 +1313,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         </button>
         <!-- 偏好設定（使用者 2026-12-16 指定，一開始叫「進階設定」，同一天改名）：字卡顯示例句、答完標示音節、提高答題難度、圖示顯示預估成績、連對幾題放特效、單字自動播下一題
              這六列收進「進階設定」對話框（#advdlg），點這一列打開，關掉後回到帳號對話框。同一天指定放在最後一列 -->
-        <button class="setrow" id="adv-open" type="button" aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題">
+        <button class="setrow" id="adv-open" type="button" hidden aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題">   <!-- 2026-12-16 使用者說可以移除（練習方式右邊已經有「偏好設定」鈕），先藏起來 -->
           <span>偏好設定</span>
           <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
