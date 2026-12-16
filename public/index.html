@@ -949,6 +949,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .choices.yay4 .choice[data-state="right"]::after{width:30px;height:30px;right:.65em;background-image:url("right-face4.png")}
 .choice[data-state]{cursor:default}
 .choice .czh{display:block;font-family:var(--f-ui);font-size:.88rem;line-height:1.4;color:var(--ink-soft);margin-top:.2em}   /* 照片描述作答後，敘述下面的中文翻譯（2026-12-15） */
+.choice .cpos{margin:0 0 0 .5em;font-style:italic}   /* 中→英答完，英文單字後面的詞性（2026-12-16） */
 .choice .cipa{font-family:var(--f-ipa);font-size:.95rem;color:var(--ink-soft);margin-left:.6em}
 .choice .cwrap{display:flex;flex-direction:column;gap:2px;padding:.12em 0}
 .choice .croots{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .35em;font-size:calc(.82rem + 1px);line-height:1.4;color:var(--ink-soft)}
@@ -5183,6 +5184,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
       // 簡短對話、簡短獨白：作答後選項下面寫中文翻譯（使用者 2026-12-15 指定；cloze.json 的 oz，跟 opts 一一對應，人名、數字、代號那幾題沒有）
       var ozs = state.revealed && state.current.cloze && state.current.oz && state.current.oz[state.choices.indexOf(c)];
       if(ozs){ var oz = document.createElement("span"); oz.className = "czh"; oz.textContent = ozs; z.appendChild(oz); }
+      // 中→英：答完後每一格單字後面標詞性（從中文解釋取，例如 n.、v. adj.；使用者 2026-12-16 指定）
+      if(qMode() === "zh" && state.revealed && !state.current.cloze && c.zh){
+        var pl = [], pm; POS_RE.lastIndex = 0;
+        while((pm = POS_RE.exec(c.zh))){ if(pl.indexOf(pm[2] + ".") === -1) pl.push(pm[2] + "."); }
+        if(pl.length){ var ps = document.createElement("span"); ps.className = "pos cpos"; ps.textContent = pl.join(" "); z.appendChild(ps); }
+      }
       // 中→英：正確答案那一格，單字後面寫音標（答完才有；使用者 2026-12-13 指定）
       if(qMode() === "zh" && state.revealed && c.w === state.current.w && !state.current.cloze && c.ipa){
         var ip = document.createElement("span"); ip.className = "cipa"; ip.textContent = c.ipa; z.appendChild(ip);
