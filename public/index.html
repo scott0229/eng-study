@@ -2690,7 +2690,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(i > 0) state.queue.unshift(state.queue.splice(i, 1)[0]);
   }
 
+  var quietNext = false;           // 下一次換題不唸（在帳號視窗換「備考項目」時用：只是在設定，不是在練習；使用者 2026-12-16）
   function nextCard(){
+    var quiet = quietNext; quietNext = false;
     clearTimeout(quizTimer);
     if(playOn && !rvTab()) stopPlay();             // 播放中點了考試（離開複習）：先停，下一題照常四個選項（使用者 2026-12-13 回報選項不見）
     if(histPos === -1 && state.current && !histSkip) pushPast();   // 答過的、跳過的都存
@@ -2717,6 +2719,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     render();
     if(shatterRun) shatterRun();
     if(playOn){ if(playPaused){ if(state.current) speak(state.current.w, true); } else playRun(); return; }   // 播放：唸、亮答案、換下一個都由 playRun 來；暫停時按 > 只唸一次
+    if(quiet) return;
     // 聽音：新題目自動唸一次。還沒點過畫面時瀏覽器不准出聲，等點喇叭再唸
     if(state.current && qMode() === "listen" && touched) speak(state.current.w, true);
     // 英→中：切到新字就唸（看「發音」開關）。剛打開網站還沒點過畫面時瀏覽器不准出聲，所以第一張不唸
@@ -6278,8 +6281,10 @@ catch(e){ document.documentElement.classList.add("locked"); }
       if(playOn) stopPlay();
       if(state.mode === "cloze" && ex !== "toeic"){ clearHistory(); state.mode = wordMode; }   // 考題只有多益的：換別的考試就回到單字
       state.exam = ex;
+      quietNext = true;                                   // 換了題目，但不唸
       var sv = savedSets(ex);
       applySets(PHR[ex] && sv.length === 1 && sv[0] === PHR[ex] ? sv : wordSets(ex));
+      quietNext = false;
     });
   });
   // 第二排的單字集：點一下加入或取消（可以全部取消）
