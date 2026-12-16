@@ -1260,6 +1260,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
         <!-- 播放（使用者 2026-12-13 指定）：只有第一排選著「複習」時出現。不用作答，一直唸下去：唸單字 → 亮出中文 → 再唸一次 → 換下一個。再點一下或點別的模式停 -->
         <button id="mode-play" aria-pressed="false" aria-label="朗讀" hidden title="不用作答，自動一個接一個唸加強複習的字；朗讀中再點一下暫停">朗讀</button>
       </div>
+      <!-- 偏好設定（使用者 2026-12-16 指定）：練習方式右邊一顆，點了直接打開偏好設定對話框（#advdlg），跟帳號對話框裡那一列是同一個 -->
+      <div class="seg prefseg"><button id="pref-open" type="button" aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題、鍵盤">偏好設定</button></div>
     </div>
     <!-- 帳號對話框：這台裝置現在登入的是誰、登出／登入，還有例句、複習頻率兩個設定。樣式跟複習頻率的對話框一樣 -->
     <dialog class="lvstats rfdlg" id="acctdlg" aria-label="帳號" tabindex="-1">
@@ -5191,6 +5193,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(!cloze) wordMode = state.mode;
     el.mCloze.hidden = state.exam !== "toeic";           // 考題只有多益的
     el.mCard.parentNode.hidden = cloze;                  // 考題時英→中／中→英／混合用不到，整排收起來
+    $("pref-open").parentNode.hidden = cloze;           // 右邊的「偏好設定」鈕也跟著收（使用者 2026-12-16 加的）
     el.mCard.closest("header").classList.toggle("nomodes", cloze);   // 那一排收起來時，header 上面的留白也拿掉：P1～P7 跟分隔線的距離才會跟單字時英→中那一排一樣（使用者 2026-12-16）
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-tab]"), function(b){
       var t = b.dataset.tab, on = !cloze && !rvOn && (t === "phr") === phrOn;
@@ -6990,6 +6993,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }
   }
   $("adv-open").addEventListener("click", function(){ commitNick(); showAdvDlg(true); });
+  $("pref-open").addEventListener("click", function(){ showAdvDlg(true); });   // 練習方式右邊的「偏好設定」鈕
   $("advdlg-x").addEventListener("click", function(){ showAdvDlg(false); });
   advDlg.addEventListener("close", function(){ if(el.acctDlg.open) el.acctDlg.focus(); });
   advDlg.addEventListener("click", function(e){          // 點對話框外面的暗色區域：關掉
