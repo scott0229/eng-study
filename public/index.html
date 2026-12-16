@@ -356,6 +356,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frnone{color:var(--ink-faint)}
 .frmsg{font-size:.82rem;color:var(--shu);margin-top:4px}
 .frmsg.good{color:var(--matcha)}
+.frrow .frremb{margin-right:.5em}
 .frme{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.86rem}
 .frme b{font-size:1rem;letter-spacing:.14em;color:var(--ink);font-variant-numeric:tabular-nums}
 .frme .outbtn{margin:0 0 0 auto}
@@ -1434,6 +1435,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
     <dialog class="lvstats rfdlg" id="pushask" aria-label="要開啟推播提醒嗎？" tabindex="-1">
       <div class="rfsec"><div class="rfh fxdlg-h">要開啟推播提醒嗎？</div></div>
       <div class="lvbtns"><button class="lvreset" id="pushask-no" type="button">不用</button><button class="lvreset frgo" id="pushask-yes" type="button">開啟</button></div>
+    </dialog>
+    <!-- 邀請送出後問要不要發 LINE 提醒（使用者 2026-12-16 指定）：樣式跟推播的詢問一樣 -->
+    <dialog class="lvstats rfdlg" id="frremask" aria-label="要發 LINE 提醒嗎？" tabindex="-1">
+      <div class="rfsec"><div class="rfh fxdlg-h" id="frremask-h">要順便發 LINE 提醒嗎？</div></div>
+      <div class="lvbtns"><button class="lvreset" id="frremask-no" type="button">不用</button><button class="lvreset frgo" id="frremask-yes" type="button">發 LINE 提醒</button></div>
     </dialog>
     <!-- 發給朋友：字卡左上角的紙飛機打開。勾選朋友後按「發送」 -->
     <dialog class="lvstats rfdlg" id="frsend" aria-label="出題給朋友" tabindex="-1">
@@ -6968,15 +6974,14 @@ catch(e){ document.documentElement.classList.add("locked"); }
   });
   /* 「分享 APP」：開 LINE 的分享頁，選朋友／群組就把網站連結傳出去（2026-12-13，做法跟日文那邊一樣）。
      手機用 line.me/R/share（直接跳進 LINE App 選對象）；電腦用 social-plugins 的網頁版（登入 LINE 後選對象）。 */
-  $("share-app").addEventListener("click", function(){
-    var url = "https://eng.scottlee.app/";
-    var text = "一起來背英文單字";
-    var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-    var link = mobile
+  function isMobile(){ return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)); }
+  function lineShare(text, url){
+    var link = isMobile()
       ? "https://line.me/R/share?text=" + encodeURIComponent(text + "\n" + url)
       : "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(text);
     window.open(link, "_blank", "noopener");
-  });
+  }
+  $("share-app").addEventListener("click", function(){ lineShare("一起來背英文單字", "https://eng.scottlee.app/"); });
 
   /* 鍵盤設定：帳號對話框下面的「鍵盤設定」打開（2026-12-12，原本那裡是「確定」） */
   function renderKeys(){
@@ -7193,7 +7198,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var back = document.createElement("button"); back.type = "button"; back.className = "outbtn frhov"; back.textContent = "收回";   // 和好友的「刪除」一樣：手機往左滑出「收回」，電腦滑鼠移上去才顯示（使用者 2026-12-13）   // 對方還沒回答前可以收回（使用者 2026-12-13 指定）
       var undo = function(){ frApi({op:"cancel", id:f.id}).then(frSet).catch(function(){ frMsg("沒有成功，請再試一次"); }); };
       back.addEventListener("click", undo);
-      bt.appendChild(w); bt.appendChild(back);
+      var rm = document.createElement("button"); rm.type = "button"; rm.className = "outbtn frremb"; rm.textContent = "LINE 提醒";   // 對方一直沒接受：再傳一次說明圖（使用者 2026-12-16）
+      rm.addEventListener("click", frRemind);
+      bt.appendChild(rm); bt.appendChild(w); bt.appendChild(back);
       r.appendChild(bt); list.appendChild(r);
       frSwipe(r, null, undo, "收回");
     });
@@ -7255,9 +7262,32 @@ catch(e){ document.documentElement.classList.add("locked"); }
     return del;
   }
   var CHEV_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  /* LINE 提醒（2026-12-16 使用者要的）：「邀請中」那一列的「LINE 提醒」，把「怎麼接受」的說明圖傳到 LINE。
+     手機用系統分享選單（navigator.share 帶圖檔，選 LINE 就把圖傳過去）；電腦或不支援傳檔時，開 LINE 分享頁傳文字和說明圖的連結。
+     圖檔先載好（打開朋友圈時），因為 iPhone 要在點擊當下就叫出分享選單，不能點了才去下載。 */
+  var FR_GUIDE = "img/add-friend-guide.png", frGuideP = null;
+  function frGuideLoad(){
+    if(frGuideP || typeof fetch !== "function" || typeof File !== "function") return;
+    frGuideP = fetch("/" + FR_GUIDE).then(function(r){ if(!r.ok) throw r.status; return r.blob(); })
+      .then(function(b){ fr.guide = new File([b], "加好友說明.png", {type:"image/png"}); })
+      .catch(function(){ frGuideP = null; });
+  }
+  function frRemind(){
+    var url = "https://eng.scottlee.app/";
+    var text = "我在英文 APP 邀請你當好友了！登入後點最上面的「通知」，再按「加好友」就完成了";
+    var f = fr.guide;
+    if(isMobile() && f && navigator.canShare && navigator.canShare({files:[f]})){
+      navigator.share({files:[f], text:text + "\n" + url}).catch(function(){});
+      return;
+    }
+    lineShare(text + "\n說明圖：" + url + FR_GUIDE, url);
+  }
+  $("frremask-no").addEventListener("click", function(){ dlgShow($("frremask"), false); });
+  $("frremask-yes").addEventListener("click", function(){ dlgShow($("frremask"), false); frRemind(); });
+  dlgOutside($("frremask"), function(){ dlgShow($("frremask"), false); });
   function frMsg(t, good){ var m = $("fr-msg"); m.hidden = !t; m.textContent = t || ""; m.classList.toggle("good", !!good); }
   function showFr(open){
-    if(open){ frMsg(""); frRender(); frLoad(); }   // 每次打開「送出的題目」都先收起來
+    if(open){ frMsg(""); frGuideLoad(); frRender(); frLoad(); }   // 每次打開「送出的題目」都先收起來
     dlgShow($("frdlg"), open);
   }
   $("fr-open").addEventListener("click", function(){ commitNick(); showFr(true); });
@@ -7276,7 +7306,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       inp.value = ""; frAddState(); frSet(d);
       if(d.added) frMsg("已加入 " + d.added.name, true);
       else if(d.already) frMsg(d.already.name + " 已經是朋友了", true);
-      else frMsg("");   // 邀請送出：列表已顯示「邀請中」，不另外寫字（使用者 2026-12-13 指定）
+      else{ frMsg(""); if(d.invited){ $("frremask-h").textContent = "要順便發 LINE 提醒 " + d.invited.name + " 嗎？"; dlgShow($("frremask"), true); } }   // 邀請送出：問要不要發 LINE 提醒（使用者 2026-12-16 指定）：列表已顯示「邀請中」，不另外寫字（使用者 2026-12-13 指定）
     }).catch(function(e){ frMsg(e === "no_such_user" ? "找不到這個帳號，請對方先登入一次" : e === "many" ? "有好幾個人用這個暱稱，請改輸入 Gmail" : e === "self" ? "這是你自己的帳號" : e === "too_many" ? "好友或邀請太多了，暫時加不了" : "沒有成功，請再試一次"); });
   }
   function frAddState(){ $("fr-add").disabled = !$("fr-code").value.trim(); }   // 沒輸入時邀請鈕 disable
