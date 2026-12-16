@@ -69,6 +69,9 @@ const LV_KEY = /^[a-z0-9]{1,6}$/;                        // 細項：CEFR 等級
 const MAX_DEVICES = 64, MAX_QUESTIONS = 5000, MAX_LV = 40;
 const S_MIN = 0.001, S_MAX = 36500;
 
+const MAIN_HOST = "eng.scottlee.app";
+const ALIAS_HOST = "toeic.scottlee.app";
+
 const GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_JWKS = "https://www.googleapis.com/oauth2/v3/certs";
 const GOOGLE_ISS = ["https://accounts.google.com", "accounts.google.com"];
@@ -80,6 +83,11 @@ const AUTH_SEC = 600;                                   // 按下登入到 Googl
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // 第二個網址 toeic.scottlee.app：整個轉到 eng.scottlee.app（路徑和 ?參數 保留），資料和登入都只有一份
+    if (url.hostname === ALIAS_HOST) {
+      url.hostname = MAIN_HOST;
+      return Response.redirect(url.toString(), 301);
+    }
     const p = url.pathname;
     if (p === "/api/version") return json({ id: env.CF_VERSION_METADATA?.id || null });
     if (p === "/api/me") return me(request, env);
