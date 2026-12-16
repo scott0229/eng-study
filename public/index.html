@@ -365,7 +365,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvreset.frgo:disabled{opacity:.45;cursor:default}
 @media (hover:hover){.lvreset.frgo:hover{border-color:var(--ai);color:var(--ai)}}
 .card-send.sent{color:var(--ai)}
-.card-send{position:absolute;top:3px;right:calc(8px + 2.2rem + 2px);z-index:1;transition:color .12s,opacity .18s;width:calc(2 * (.85rem + 1px) + .7rem);line-height:1}   /* 上下中心跟右邊的「中」同高（使用者 2026-12-15）；原本是紙飛機，2026-12-13 改成「出題」兩個字，2026-12-16 使用者指定改成分享圖示（方框加向上箭頭）。寬度照舊是兩個字的寬，難度框的位置不用動 */
+.card-send{position:absolute;top:3px;right:calc(8px + 2.2rem);z-index:1;transition:color .12s,opacity .18s;width:2.2rem;line-height:1}   /* 寬度從兩個字寬縮成跟 X 一樣 2.2rem、緊貼 X 的點擊範圍，兩個圖示靠近一點又不重疊（使用者 2026-12-16）； 上下中心跟右邊的「中」同高（使用者 2026-12-15）；原本是紙飛機，2026-12-13 改成「出題」兩個字，2026-12-16 使用者指定改成分享圖示（方框加向上箭頭）。寬度照舊是兩個字的寬，難度框的位置不用動 */
 .card-send::before,.card-skip::before{content:"";position:absolute;left:50%;top:50%;width:1.9rem;height:1.9rem;margin:-.95rem 0 0 -.95rem;border-radius:6px;z-index:-1;transition:background-color .12s}   /* 滑過的灰底畫在這裡，跟「中」一樣 1.9rem 見方、圓角 */
 .card:not(.is-cloze) .card-send{color:var(--ink-icon)}   /* 單字字卡右邊是 X：顏色跟 X 一樣（--ink-icon），不然分享圖示比 X 亮（使用者 2026-12-16 說不協調） */
 .card-send svg{display:block;position:relative;top:-1px}   /* 圖示比「中」的字低約 1px，往上提才對齊（使用者 2026-12-16 問高度） */
@@ -654,8 +654,8 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 .card-diff[hidden]{display:none}
 .card-zh:not([hidden]) + .card-diff{right:calc(10px + 1.9rem + 6px)}
-.card:has(> .card-send:not([hidden])) .card-diff{right:calc(8px + 2.2rem + 2px + 2 * (.85rem + 1px) + .7rem + 2px)}   /* 登入有好友時 P5 右上角還有「出題」：難度框再往左讓到「出題」左邊，不然「高」會被蓋住（使用者 2026-12-15 回報重疊） */
-.card.is-cloze:has(> .card-zh[hidden]):has(> .card-send:not([hidden])) .card-diff{right:calc(8px + 2 * (.85rem + 1px) + .7rem + 6px)}   /* 沒有「中」時「出題」在最右邊，難度框跟著靠過去 */
+.card:has(> .card-send:not([hidden])) .card-diff{right:calc(8px + 4.4rem + 6px)}   /* 登入有好友時 P5 右上角還有「出題」：難度框再往左讓到「出題」左邊，不然「高」會被蓋住（使用者 2026-12-15 回報重疊） */
+.card.is-cloze:has(> .card-zh[hidden]):has(> .card-send:not([hidden])) .card-diff{right:calc(8px + 2.2rem + 6px)}   /* 沒有「中」時「出題」在最右邊，難度框跟著靠過去 */
 .card.fxon .card-diff{opacity:0}
 .card-diff i{font-style:normal;padding:3px 5px}
 .card-diff i+i{border-left:1px solid var(--ink-faint)}
