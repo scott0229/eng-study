@@ -6,5 +6,9 @@
   "liquid": {
     "t": "可數、不可數都有",
     "tip": "指各種液體用複數 liquids（Drink plenty of liquids. 多補充水分）；泛指液體這種狀態不加 s（The bottle contains liquid. 瓶子裡裝的是液體）。"
+  },
+  "persuasive": {
+    "t": "persuade 詞族",
+    "tip": "persuade v. 說服（persuade him to sign）\npersuasion n. 說服、說服力（the art of persuasion）\npersuasive adj. 有說服力的（a persuasive speech）\npersuasively adv. 有說服力地\n反義字 dissuade 勸阻（dissuade him from quitting）\n多益常考詞性：a ___ argument 填 persuasive，his ___ skills 填 persuasion。"
   }
 }
