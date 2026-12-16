@@ -104,7 +104,7 @@ Shakespearean|He is a famous Shakespearean actor.|他是著名的莎士比亞戲
 shaky|His hands were shaky from the cold.|他的手因為寒冷而顫抖。|The ladder felt shaky under my feet.|梯子在我腳下感覺不穩。
 sharply|Prices rose sharply last month.|上個月物價急劇地上漲。|She spoke sharply to the noisy boys.|她尖銳地對那些吵鬧的男孩說話。
 shatter|The glass shattered on the floor.|玻璃杯在地板上摔得粉碎。|The news shattered her hopes.|這個消息粉碎了她的希望。
-shed|The company will shed two hundred jobs.|這家公司將裁減兩百個職位。|He keeps his tools in the shed.|他把工具放在棚屋裡。
+shed|The company will shed two hundred jobs.|這家公司將裁減兩百個職位。|He keeps his tools in the shed.|他把工具放在小倉庫裡。
 shield|She shielded her eyes from the sun.|她遮住眼睛保護它們不被太陽照到。|The knight carried a sword and a shield.|那位騎士帶著劍和盾牌。
 shipping|Shipping is free on large orders.|大筆訂單免費運送。|The port is busy with shipping.|這個港口航運繁忙。
 shipwreck|Divers found an old shipwreck.|潛水員發現了一艘古老的沉船。|Only three sailors survived the shipwreck.|只有三名水手在船難中生還。
