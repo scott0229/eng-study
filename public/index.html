@@ -223,6 +223,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .rfsw{padding:0;border:0}   /* 複習頻率對話框裡的開關那一列：標題在左、開關在右，沒有上下的間距和線 */
 /* 選項接成一整條（使用者 2026-12-10 指定「合併顯示」）：外面一個框，中間用直線隔開，選到的那一格藍底 */
 .rfopts{display:inline-flex;align-self:flex-start;margin:4px 0;border:1px solid var(--rule-strong);border-radius:6px;background:var(--card);overflow:hidden}
+.rfretrow{display:flex;align-items:center;gap:10px;margin:4px 0}
+.rfretrow .rfopts{margin:0}
+#rf-wipe{margin-left:auto;margin-top:0;padding:.45em .9em;white-space:nowrap;font-size:.85rem}   /* 保留率選項右邊的「清除學習紀錄」（使用者 2026-12-16） */
 .rfopt{
   appearance:none;cursor:pointer;min-width:3.6em;
   border:0;border-radius:0;background:none;
@@ -1560,10 +1563,14 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="rfsec">
         <div class="rfh">FSRS 目標記憶保留率</div>
         <div class="rfd">估計記得的機率低於這個數字，就排進複習</div>
+        <!-- 「清除學習紀錄」放在保留率選項的右邊（使用者 2026-12-16 指定，原本在對話框最下面） -->
+        <div class="rfretrow">
         <div class="rfopts" id="rf-ret" role="group" aria-label="目標記憶保留率">
           <button class="rfopt" type="button" data-v="0.85">85%</button>
           <button class="rfopt" type="button" data-v="0.9">90%</button>
           <button class="rfopt" type="button" data-v="0.95">95%</button>
+        </div>
+        <button class="lvreset" id="rf-wipe" type="button" title="答對次數和 FSRS 複習排程全部歸零，所有字從新字開始">清除學習紀錄</button>
         </div>
         <!-- 三個選項各自的效果：目前選的那一列亮起來 -->
         <table class="rftable">
@@ -1577,9 +1584,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
           <span class="rfh">答題時間加入 FSRS</span><span class="tgl" aria-hidden="true"></span>
         </button>
       </div>
-      <div class="lvbtns">
-        <button class="lvreset" id="rf-wipe" type="button" title="答對次數和 FSRS 複習排程全部歸零，所有字從新字開始">清除學習紀錄</button>
-        <button class="lvreset lvclose" id="rf-close" type="button">離開</button>
+      <div class="lvbtns" hidden>
+        <button class="lvreset lvclose" id="rf-close" type="button" hidden>離開</button>   <!-- 「離開」使用者 2026-12-16 說不需要（右上角有 ✕），先藏起來 -->
       </div>
     </dialog>
   </header>
