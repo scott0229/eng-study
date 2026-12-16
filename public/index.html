@@ -1277,6 +1277,13 @@ catch(e){ document.documentElement.classList.add("locked"); }
             <button type="button" data-v="toeic">多益</button><button type="button" data-v="toefl">托福</button><button type="button" data-v="ielts">雅思</button><button type="button" data-v="cefr">CEFR</button>
           </span>
         </div>
+        <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡。2026-12-16 使用者指定改名「FSRS 複習演算法」、放在備考項目下面 -->
+        <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
+          <span>FSRS 複習演算法</span>
+          <span class="setval"><span class="againval" id="again-val">10・90%</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </button>
         <!-- 推播通知（使用者 2026-12-13 要的）：朋友傳題目、邀請當朋友時手機跳通知。登入、瀏覽器支援才出現（iPhone 要從主畫面打開）；開關只管這台裝置；使用者同一天指定放在第一列 -->
         <button class="setrow" id="pushsw" type="button" role="switch" aria-checked="false" hidden>
           <span>推播通知<small id="push-note" hidden style="display:block;font-size:.8em;color:var(--ink-soft)">要先允許通知（設定 → 通知 → 這個 App）</small></span><span class="tgl" aria-hidden="true"></span>
@@ -1294,13 +1301,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
         <button class="setrow" id="fr-sent-sec" type="button" aria-haspopup="dialog" hidden>
           <span>送出的題目</span>
           <span class="setval"><span class="frcnt frcnt-q" id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-        </button>
-        <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡 -->
-        <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
-          <span>複習頻率</span>
-          <span class="setval"><span class="againval" id="again-val">10・90%</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-          </span>
         </button>
         <!-- 偏好設定（使用者 2026-12-16 指定，一開始叫「進階設定」，同一天改名）：字卡顯示例句、答完標示音節、提高答題難度、圖示顯示預估成績、連對幾題放特效、單字自動播下一題
              這六列收進「進階設定」對話框（#advdlg），點這一列打開，關掉後回到帳號對話框。同一天指定放在最後一列 -->
@@ -1537,7 +1537,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       </div>
     </dialog>
     <!-- 複習頻率的對話框：兩個設定，點了馬上生效。樣式跟正確率的對話框一樣 -->
-    <dialog class="lvstats rfdlg" id="rfdlg" aria-label="複習頻率" tabindex="-1">
+    <dialog class="lvstats rfdlg" id="rfdlg" aria-label="FSRS 複習演算法" tabindex="-1">
       <button class="lvx" id="rf-x" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
