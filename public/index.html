@@ -7278,7 +7278,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var text = "我在英文 APP 邀請你當好友了！登入後點最上面的「通知」，再按「加好友」就完成了";
     var f = fr.guide;
     if(isMobile() && f && navigator.canShare && navigator.canShare({files:[f]})){
-      navigator.share({files:[f], text:text + "\n" + url}).catch(function(){});
+      navigator.share({files:[f], text:text}).catch(function(){});
       return;
     }
     lineShare(text + "\n說明圖：" + url + FR_GUIDE, url);
