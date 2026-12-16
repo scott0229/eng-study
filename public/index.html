@@ -157,6 +157,7 @@ header{display:flex;flex-direction:column;gap:14px}
 }
 /* 選項難度是「一般」時，右邊那一格不亮 */
 #hard[aria-checked="false"] .againval{background:none;color:var(--ink-soft);font-weight:400;border:1px solid var(--rule-strong);padding:calc(.2em - 1px) calc(.4em - 1px)}
+#again-val{font-weight:400}   /* 「單月新字數 800」不用粗體（使用者 2026-12-16） */
 /* 連對特效的選項（關、3、5、10、20）：帳號對話框裡那一列右邊的一排小按鈕 */
 .setrow.static{cursor:default}
 .fxopts{display:inline-flex;gap:0;flex:none}   /* 設定裡的選項鈕：連在一起成一條（使用者 2026-12-09 看過預覽選的；之前是一顆一顆分開） */
@@ -1283,7 +1284,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡。2026-12-16 使用者指定改名「FSRS 複習演算法」、放在備考項目下面 -->
         <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
           <span>FSRS 複習演算法</span>
-          <span class="setval"><span class="againval" id="again-val">10・90%</span>
+          <span class="setval"><span class="againval" id="again-val">單月新字數 800</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </span>
         </button>
@@ -2130,6 +2131,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
   /* 對話框對照表的「30 天學到的新字」：模擬出來的（沒辦法當場算），從零開始、每天答 100 題、答對九成，跑 30 天。
      改了出題方式要重新模擬再更新。 */
   var RETENTION_NEW = {0.85:"1,150", 0.9:"800", 0.95:"500"};   // 2026-12-07 模擬兩次的平均（1,144／1,187、772／832、498／537），取到 50
+  // 帳號對話框「FSRS 複習演算法」那一列右邊的膠囊（2026-12-16 使用者指定）：照目前的保留率寫「單月 N 個新字」，數字就是上面對照表的 30 天新字
+  function againLabel(){ return "單月新字數 " + (RETENTION_NEW[state.retention] || RETENTION_NEW[0.9]).replace(",", ""); }
   var TZ_MS = new Date().getTimezoneOffset() * 60000;
   // 這個時間是「第幾天」：凌晨 4 點換日（跟 Anki 一樣），半夜練到過 12 點還算同一天
   function dayIndex(ms){ return Math.floor((ms - TZ_MS - 4 * 3600000) / DAY_MS); }
@@ -5249,7 +5252,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.sound.setAttribute("aria-pressed", state.sound ? "false" : "true");   // 只有靜音時亮起來
     el.soundLabel.textContent = state.sound ? "發音" : "靜音";      // 預設發音（喇叭有聲波）；點了變靜音（喇叭打叉）
     el.sound.title = state.sound ? "目前會發音，點一下改成靜音" : "目前靜音，點一下改成發音";
-    el.againVal.textContent = state.again + "・" + Math.round(state.retention * 100) + "%";   // 複習頻率膠囊：兩個設定
+    el.againVal.textContent = againLabel();   // FSRS 那一列的膠囊：單月 N 個新字（2026-12-16 使用者指定，原本是「10・90%」）
     el.examples.setAttribute("aria-checked", state.examples ? "true" : "false");
     el.sylsw.setAttribute("aria-checked", state.syl ? "true" : "false");
     el.hard.setAttribute("aria-checked", state.hard ? "true" : "false");
@@ -6139,7 +6142,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
      目標記憶保留率：FSRS 估計記得的機率低於這個數字就算到期。越高每個字回來得越快，複習題越多、新字越少。
      兩個都是點了馬上生效，所以只有「離開」，沒有「確定」。 */
   function renderFreq(){
-    el.againVal.textContent = state.again + "・" + Math.round(state.retention * 100) + "%";
+    el.againVal.textContent = againLabel();
     Array.prototype.forEach.call(el.rfAgain.children, function(b){ b.setAttribute("aria-pressed", Number(b.dataset.v) === state.again ? "true" : "false"); });
     Array.prototype.forEach.call(el.rfRet.children, function(b){ b.setAttribute("aria-pressed", Number(b.dataset.v) === state.retention ? "true" : "false"); });
     el.rfRt.setAttribute("aria-checked", state.rtFsrs ? "true" : "false");
