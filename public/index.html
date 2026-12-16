@@ -355,9 +355,11 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (hover:hover){.lvreset.frgo:hover{border-color:var(--ai);color:var(--ai)}}
 .card-send.sent{color:var(--ai)}
 .card-send{position:absolute;top:3px;right:calc(8px + 2.2rem + 2px);z-index:1;transition:color .12s,opacity .18s;width:calc(2 * (.85rem + 1px) + .7rem);line-height:1}   /* 上下中心跟右邊的「中」同高（使用者 2026-12-15）；原本是紙飛機，2026-12-13 改成「出題」兩個字，2026-12-16 使用者指定改成分享圖示（方框加向上箭頭）。寬度照舊是兩個字的寬，難度框的位置不用動 */
-.card-send::before{content:"";position:absolute;left:50%;top:50%;width:1.9rem;height:1.9rem;margin:-.95rem 0 0 -.95rem;border-radius:6px;z-index:-1;transition:background-color .12s}   /* 滑過的灰底畫在這裡，跟「中」一樣 1.9rem 見方、圓角 */
+.card-send::before,.card-skip::before{content:"";position:absolute;left:50%;top:50%;width:1.9rem;height:1.9rem;margin:-.95rem 0 0 -.95rem;border-radius:6px;z-index:-1;transition:background-color .12s}   /* 滑過的灰底畫在這裡，跟「中」一樣 1.9rem 見方、圓角 */
+.card:not(.is-cloze) .card-send{color:var(--ink-icon)}   /* 單字字卡右邊是 X：顏色跟 X 一樣（--ink-icon），不然分享圖示比 X 亮（使用者 2026-12-16 說不協調） */
 .card-send svg{display:block;position:relative;top:-1px}   /* 圖示比「中」的字低約 1px，往上提才對齊（使用者 2026-12-16 問高度） */
-@media (hover:hover){.card-send:hover,.card-zh:hover{color:var(--ink)}.card-send:hover::before,.card-zh:hover{background-color:color-mix(in srgb, var(--rule) 75%, var(--card))}}   /* 分享圖示和「中」滑過時加淺灰圓角底，比只變深色明顯（使用者 2026-12-16 要 hover 效果） */
+.card:not(.is-cloze) .card-send svg{top:.5px}   /* 單字字卡：跟右邊 X 的上下中心對齊（原本高 2.5px，往下 1.5px） */
+@media (hover:hover){.card-send:hover,.card:not(.is-cloze) .card-send:hover,.card-zh:hover{color:var(--ink)}.card-send:hover::before,.card-skip:hover::before,.card-zh:hover{background-color:color-mix(in srgb, var(--rule) 75%, var(--card))}}   /* 分享圖示、「中」、X 滑過時都加同樣的淺灰圓角底（X 使用者 2026-12-16 說 hover 不一樣），比只變深色明顯（使用者 2026-12-16 要 hover 效果） */
 .card.fxon .card-send{opacity:0;pointer-events:none}
 .card.is-cloze .card-send{top:calc(5px + .95rem - 1.1rem)}   /* 考題：上下中心跟右邊的「中」同高（使用者 2026-12-15 說高度沒對齊）；單字字卡右邊是 X，照舊 */
 .card.is-cloze:has(> .card-zh[hidden]) .card-send{right:8px}   /* 考題這題沒有「中」：「出題」靠到右上角，也不要分隔線（使用者 2026-12-15） */
@@ -1627,7 +1629,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         <span class="card-level" id="card-level" hidden></span>
       </div>
       <!-- 發給朋友（2026-12-13）：放在右上角 X 的左邊（使用者 2026-12-13 指定）：登入後、單字卡和句子填空才有 -->
-      <button class="card-heart card-send" id="card-send" type="button" title="出題給朋友" aria-label="出題給朋友" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="M8 7.5l4-4 4 4"/><path d="M8.5 10.5H7.5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></button>
+      <button class="card-heart card-send" id="card-send" type="button" title="出題給朋友" aria-label="出題給朋友" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="M8 7.5l4-4 4 4"/><path d="M8.5 10.5H7.5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg></button>
       <button class="card-next prev" id="card-prev" type="button" title="上一題" aria-label="上一題">
         <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 5l-7 7 7 7"/>
