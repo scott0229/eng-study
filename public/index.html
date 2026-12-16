@@ -948,7 +948,7 @@ header{display:flex;flex-direction:column;gap:14px}
    答對的袋子變六格：四張圖、「對」印章、寫 ✓。 */
 .choices.yay4 .choice[data-state="right"]::after{width:30px;height:30px;right:.65em;background-image:url("right-face4.png")}
 .choice[data-state]{cursor:default}
-.cnote{font-family:var(--f-ui);font-size:.92rem;line-height:1.55;color:var(--ink-soft);padding:.1em .3em}   /* 單字說明（易混字、可數不可數），答完寫在正確答案那一格的上一行（2026-12-16 使用者指定，public/notes.json） */
+.cnote{padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card);text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 單字說明（易混字、可數不可數），答完寫在正確答案那一格的上一行，樣式跟考點說明一樣（2026-12-16 使用者指定，public/notes.json） */
 .choice .czh{display:block;font-family:var(--f-ui);font-size:.88rem;line-height:1.4;color:var(--ink-soft);margin-top:.2em}   /* 照片描述作答後，敘述下面的中文翻譯（2026-12-15） */
 .choice .cpos{margin:0 0 0 .5em;font-style:italic}   /* 中→英答完，英文單字後面的詞性（2026-12-16） */
 .choice .cipa{font-family:var(--f-ipa);font-size:.95rem;color:var(--ink-soft);margin-left:.6em}
@@ -5213,7 +5213,14 @@ catch(e){ document.documentElement.classList.add("locked"); }
       b.addEventListener("click", function(){ pick(c); });
       // 單字說明：答完寫在正確答案那一格的上一行（使用者 2026-12-16 指定，public/notes.json；沒有說明的字不寫）
       var nt = state.revealed && c.w === state.current.w && !state.current.cloze && NOTES[c.w];
-      if(nt){ var nd = document.createElement("div"); nd.className = "cnote"; nd.textContent = nt; el.choices.appendChild(nd); }
+      if(nt){
+        var nd = document.createElement("div"); nd.className = "cnote wpt";
+        var nh = document.createElement("div"); nh.className = "wph";
+        var ng = document.createElement("span"); ng.className = "wtag"; ng.textContent = "說明";
+        nh.appendChild(ng); nh.appendChild(document.createTextNode(nt.t)); nd.appendChild(nh);
+        if(nt.tip){ var np = document.createElement("div"); np.className = "wtip"; np.textContent = nt.tip; nd.appendChild(np); }
+        el.choices.appendChild(nd);
+      }
       el.choices.appendChild(b);
     });
   }

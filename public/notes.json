@@ -1,4 +1,10 @@
 {
-  "workshop": "workshop 跟 conference 都是「會」：workshop 人少、時間短，重點是動手練習（a safety workshop 安全訓練課）；conference 規模大、一到數天，重點是聽演講、交流（an annual sales conference 年度業務大會）。",
-  "liquid": "liquid 可數、不可數都有：指各種液體用複數 liquids（Drink plenty of liquids. 多補充水分）；泛指液體這種狀態不加 s（The bottle contains liquid. 瓶子裡裝的是液體）。"
+  "workshop": {
+    "t": "workshop 和 conference 的差別",
+    "tip": "兩個都是「會」。workshop 人少、時間短，重點是動手練習（a safety workshop 安全訓練課）；conference 規模大、一到數天，重點是聽演講、交流（an annual sales conference 年度業務大會）。"
+  },
+  "liquid": {
+    "t": "可數、不可數都有",
+    "tip": "指各種液體用複數 liquids（Drink plenty of liquids. 多補充水分）；泛指液體這種狀態不加 s（The bottle contains liquid. 瓶子裡裝的是液體）。"
+  }
 }
