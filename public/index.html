@@ -1302,17 +1302,17 @@ catch(e){ document.documentElement.classList.add("locked"); }
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </span>
         </button>
-        <!-- 使用者統計（2026-12-13）：只有管理者看得到這一列（/api/me 的 admin），點了開 /admin.html -->
+        <!-- 偏好設定（使用者 2026-12-16 指定，一開始叫「進階設定」，同一天改名）：字卡顯示例句、答完標示音節、提高答題難度、圖示顯示預估成績、連對幾題放特效、單字自動播下一題
+             這六列收進「進階設定」對話框（#advdlg），點這一列打開，關掉後回到帳號對話框。同一天指定放在最後一列 -->
+        <button class="setrow" id="adv-open" type="button" aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題">
+          <span>偏好設定</span>
+          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
+        <!-- 使用者統計（2026-12-13）：只有管理者看得到這一列（/api/me 的 admin），點了開 /admin.html。2026-12-16 使用者指定放最後一列（偏好設定下面） -->
         <a class="setrow" id="admin-link" href="/admin.html" hidden style="text-decoration:none">
           <span>使用者統計</span>
           <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </a>
-        <!-- 進階設定（使用者 2026-12-16 指定）：字卡顯示例句、答完標示音節、提高答題難度、圖示顯示預估成績、連對幾題放特效、單字自動播下一題
-             這六列收進「進階設定」對話框（#advdlg），點這一列打開，關掉後回到帳號對話框。同一天指定放在最後一列 -->
-        <button class="setrow" id="adv-open" type="button" aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題">
-          <span>進階設定</span>
-          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-        </button>
         <!-- 發音／靜音的開關：使用者 2026-12-07 說隱藏。按鈕和程式都留著（hidden），發音固定是開的（見 load） -->
         <button class="soundbtn" id="sound" type="button" aria-pressed="false" title="目前會發音，點一下改成靜音" hidden>
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1333,11 +1333,11 @@ catch(e){ document.documentElement.classList.add("locked"); }
     <!-- 鍵盤設定（使用者 2026-12-12 指定）：標為複習、例句翻譯、發音各用哪個鍵，ESC／CTRL／SPACE／SHIFT 選一個；點了馬上生效，跟著帳號同步。
          選了別的動作正在用的鍵，兩個動作的鍵互換（一個鍵只做一件事）。CTRL、SHIFT 要單獨按一下（放開才算），組合鍵不會觸發 -->
     <!-- 進階設定（使用者 2026-12-16 指定）：從帳號對話框的「進階設定」打開。裡面的設定原本直接列在帳號對話框，id 都沒變 -->
-    <dialog class="lvstats rfdlg" id="advdlg" aria-label="進階設定" tabindex="-1">
+    <dialog class="lvstats rfdlg" id="advdlg" aria-label="偏好設定" tabindex="-1">
       <button class="lvx" id="advdlg-x" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
-      <div class="rfsec"><div class="rfh fxdlg-h">進階設定</div></div>
+      <div class="rfsec"><div class="rfh fxdlg-h">偏好設定</div></div>
       <div class="setrows">
         <!-- 鍵盤設定（使用者 2026-12-16 指定）：原本是帳號對話框最下面的一顆按鈕，搬進進階設定、改成一般的設定列，名字叫「電腦鍵盤設定」、放第一列 -->
         <button class="setrow" id="kb-open" type="button" aria-haspopup="dialog">
