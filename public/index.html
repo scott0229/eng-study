@@ -1294,12 +1294,6 @@ catch(e){ document.documentElement.classList.add("locked"); }
           <span>送出的題目</span>
           <span class="setval"><span class="frcnt frcnt-q" id="fr-sent-n"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
-        <!-- 進階設定（使用者 2026-12-16 指定）：字卡顯示例句、答完標示音節、提高答題難度、圖示顯示預估成績、連對幾題放特效、單字自動播下一題
-             這六列收進「進階設定」對話框（#advdlg），點這一列打開，關掉後回到帳號對話框 -->
-        <button class="setrow" id="adv-open" type="button" aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題">
-          <span>進階設定</span>
-          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-        </button>
         <!-- 複習頻率：右邊是目前的兩個設定（剛答錯的字隔幾題・目標記憶保留率），點了跳出「複習頻率」對話框，關掉後回到這裡 -->
         <button class="setrow" id="freq" type="button" aria-haspopup="dialog" title="剛答錯的字隔幾題再出、目標記憶保留率，點一下設定">
           <span>複習頻率</span>
@@ -1312,6 +1306,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
           <span>使用者統計</span>
           <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </a>
+        <!-- 進階設定（使用者 2026-12-16 指定）：字卡顯示例句、答完標示音節、提高答題難度、圖示顯示預估成績、連對幾題放特效、單字自動播下一題
+             這六列收進「進階設定」對話框（#advdlg），點這一列打開，關掉後回到帳號對話框。同一天指定放在最後一列 -->
+        <button class="setrow" id="adv-open" type="button" aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題">
+          <span>進階設定</span>
+          <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+        </button>
         <!-- 發音／靜音的開關：使用者 2026-12-07 說隱藏。按鈕和程式都留著（hidden），發音固定是開的（見 load） -->
         <button class="soundbtn" id="sound" type="button" aria-pressed="false" title="目前會發音，點一下改成靜音" hidden>
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
