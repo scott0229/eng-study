@@ -5,11 +5,12 @@ compatibility_date = "2025-11-01"
 account_id = "9946dede036802fcd2a0b9cef8e13574"
 
 # 正式網址。Custom Domain 會自動建好 DNS 記錄和 HTTPS 憑證。
-# toeic.scottlee.app 是第二個網址（2026-12-16 使用者要的）：src/worker.js 會把它整個轉到 eng.scottlee.app，
-# 這樣登入、進度都還是同一份，Google 登入也不用多設定一個網域。
+# toeic.scottlee.app、toefl.scottlee.app 是另外兩個網址（2026-12-16 使用者要的）：src/worker.js 會把它們轉到
+# eng.scottlee.app 並把備考項目切到多益／托福，這樣登入、進度都還是同一份，Google 登入也不用多設定網域。
 routes = [
   { pattern = "eng.scottlee.app", custom_domain = true },
-  { pattern = "toeic.scottlee.app", custom_domain = true }
+  { pattern = "toeic.scottlee.app", custom_domain = true },
+  { pattern = "toefl.scottlee.app", custom_domain = true }
 ]
 workers_dev = true
 
