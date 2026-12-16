@@ -952,11 +952,14 @@ header{display:flex;flex-direction:column;gap:14px}
 .choice[data-state]{cursor:default}
 .cnote{padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card);text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 單字說明（易混字、可數不可數），答完寫在四個答案的下面，樣式跟考點說明一樣（2026-12-16 使用者指定，public/notes.json） */
 .choice .czh{display:block;font-family:var(--f-ui);font-size:.88rem;line-height:1.4;color:var(--ink-soft);margin-top:.2em}   /* 照片描述作答後，敘述下面的中文翻譯（2026-12-15） */
-.choice .oline{display:flex;align-items:center;gap:.3em}
-.choice .ospk{display:inline-flex;flex:none;margin-left:-.1em;padding:.22em;border-radius:6px;cursor:pointer;
+.choice .oline,.askq .oline{display:flex;align-items:center;gap:.3em}
+.askq .oline{align-items:flex-start}   /* 問句可能兩行：喇叭對齊第一行 */
+.askq .ospk{margin-top:calc((1lh - 25px) / 2)}
+.choice .ospk,.askq .ospk{display:inline-flex;flex:none;margin-left:-.1em;padding:.22em;border-radius:6px;cursor:pointer;
   background:var(--ai-wash);color:var(--ai)}   /* 不要外框（使用者 2026-12-16 指定）。聽力題作答後，每個答案英文左邊的發音鈕（2026-12-16 使用者指定）；底色跟播放鈕一樣淡藍底、藍色圖示（使用者同一天指定加底色） */
-@media (hover:hover){.choice .ospk:hover{background:color-mix(in srgb,var(--ai) 22%,var(--ai-wash))}}
-.choice .ospk.on{background:var(--ai);color:var(--paper)}
+@media (hover:hover){.choice .ospk:hover,.askq .ospk:hover{background:color-mix(in srgb,var(--ai) 22%,var(--ai-wash))}}
+.choice .ospk.on,.askq .ospk.on{background:var(--ai);color:var(--paper)}
+.askq .ospk{padding:3.5px}   /* 問句的字比較大：鈕的大小跟答案的一樣 */
 .choice .cpos{margin:0 0 0 .5em;font-style:italic}   /* 中→英答完，英文單字後面的詞性（2026-12-16） */
 .choice .cipa{font-family:var(--f-ipa);font-size:.95rem;color:var(--ink-soft);margin-left:.6em}
 .choice .cwrap{display:flex;flex-direction:column;gap:2px;padding:.12em 0}
@@ -4900,8 +4903,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(p1Syn){ try{ synth.cancel(); }catch(e){} }
     p1Icon();
     stopSpeak();
-    var t = c.ot && c.ot[i];
-    if(!t){ speakWithVoice(c.opts[i], state.clozeRate); return; }
+    var t = i < 0 ? c.qt : c.ot && c.ot[i], tx = i < 0 ? c.q : c.opts[i];   // i＝-1：P2 的問句（qt）
+    if(!t){ speakWithVoice(tx, state.clozeRate); return; }
     /* 先用 Web Audio：把整題錄音解碼好，只播 t[0]～t[1] 那一段，不用跳轉、也不用等播放器回報位置，iPhone 上停得最準
        （使用者 2026-12-16 在 iPhone 上回報點 B 結果 B、C、D 都唸）。語速用 playbackRate（音高會跟著一點點變）。
        Web Audio 起不來或解碼失敗才用下面的 <audio> */
@@ -4918,12 +4921,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
         src.onended = function(){ if(optSrc === src){ optSrc = null; optStop(); } };
         src.start(0, Math.min(t[0], ab.buf.duration), Math.max(0, Math.min(t[1], ab.buf.duration) - t[0]));
         optSrc = src;
-      }, function(){ if(my === optSeq) optEl(c, i, t, key); });
+      }, function(){ if(my === optSeq) optEl(c, tx, t, key); });
       return;
     }
-    optEl(c, i, t, key);
+    optEl(c, tx, t, key);
   }
-  function optEl(c, i, t, key){
+  function optEl(c, tx, t, key){
     /* 不用網址的 #t=：Chrome 有時候會把它當成跳到 0 秒，結果從頭唸下去（使用者 2026-12-16 回報點 B 結果 B、C、D 都唸）。
        改成先靜音播放，讀到長度後自己跳到 t[0]，位置對了才出聲；唸到 t[1] 就停。
        停的檢查放在 rAF、timeupdate、計時器三個地方，分頁在背景 rAF 不跑時也停得下來 */
@@ -4944,7 +4947,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var tick = setInterval(function(){ if(check()) clearInterval(tick); }, 40);
     ["loadedmetadata", "seeked", "timeupdate"].forEach(function(ev){ a.addEventListener(ev, check); });
     a.addEventListener("playing", watch);
-    a.addEventListener("error", function(){ if(optAudio !== a) return; optStop(); speakWithVoice(c.opts[i], state.clozeRate); });
+    a.addEventListener("error", function(){ if(optAudio !== a) return; optStop(); speakWithVoice(tx, state.clozeRate); });
     var r = a.play(); if(r && r.catch) r.catch(function(){ if(optAudio === a) optStop(); });
     optMark();
   }
@@ -4957,7 +4960,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   }
   function optSpk(c, i){
     var b = document.createElement("span"); b.className = "ospk"; b.setAttribute("role", "button"); b._key = c.id + ":" + i;
-    b.setAttribute("aria-label", "唸 (" + "ABCD".charAt(i) + ")"); b.title = b.getAttribute("aria-label");
+    b.setAttribute("aria-label", i < 0 ? "唸問句" : "唸 (" + "ABCD".charAt(i) + ")"); b.title = b.getAttribute("aria-label");
     b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
     if(optOn === b._key && optAudio) b.classList.add("on");
     b.addEventListener("click", function(e){ e.stopPropagation(); optSay(c, i); });
@@ -5082,8 +5085,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     row.appendChild(p1MakeBar(c));
     el.cq.appendChild(row);
     if(state.revealed){
-      var g = document.createElement("div"); g.className = "askq ghost"; g.setAttribute("aria-hidden", "true"); g.textContent = c.q; el.cq.insertBefore(g, row);
-      var q = document.createElement("div"); q.className = "askq"; q.textContent = c.q; el.cq.appendChild(q);
+      var g = document.createElement("div"); g.className = "askq ghost"; g.setAttribute("aria-hidden", "true"); g.textContent = c.q; optLine(g, optSpk(c, -1)); el.cq.insertBefore(g, row);
+      var q = document.createElement("div"); q.className = "askq"; q.textContent = c.q; optLine(q, optSpk(c, -1)); el.cq.appendChild(q);   // 問句前面也放發音鈕，跟答案的一樣（使用者 2026-12-16 指定）
     }
     if(p1Id && p1Id !== c.id) p1Stop();               // 換到另一題：上一題還在播就停掉
     p1Said = c.id;                                    // 不自動播，按播放鈕才播（使用者 2026-12-14 指定）
@@ -8292,7 +8295,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     CLOZE = (d && d.items || []).map(function(q, i){   // no＝卡片上顯示的題目編號：在 cloze.json 裡的順序，第一題是 1
       var ps = q.ps && PASSAGES[q.ps];
       return {cloze:true, id:q.id, no:q.no || (i + 1) + ".", q:q.q, opts:q.opts, a:q.a, w:q.opts[q.a], zh:ps ? ps.zh : q.zh, why:q.why, point:q.point || "",
-        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || "", img:q.img || "", iw:q.iw || 0, ih:q.ih || 0, lv:q.lv || "", oz:q.oz || null, ot:q.ot || null};   // ot：P1／P2 每個選項在錄音裡的起訖秒數（答案旁的發音鈕用）；lv：聽力題的難度（低／中／高，照書上解答頁）；oz：P3／P4 選項的中文翻譯
+        part:q.part || "p5", ps:ps || null, n:q.n || 0, ins:q.ins || "", img:q.img || "", iw:q.iw || 0, ih:q.ih || 0, lv:q.lv || "", oz:q.oz || null, ot:q.ot || null, qt:q.qt || null};   // ot：P1／P2 每個選項在錄音裡的起訖秒數（答案旁的發音鈕用）；lv：聽力題的難度（低／中／高，照書上解答頁）；oz：P3／P4 選項的中文翻譯
     });
   }).catch(function(){ CLOZE = []; });
   fetch("/words.json").then(function(res){

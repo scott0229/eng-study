@@ -4,6 +4,7 @@
 用 ffmpeg 的 silencedetect 照靜音切段，段數剛好是 2＋2×選項數、代號段都短、句子段都長才採用，
 對不上的題目印出來、不寫（網頁上那題的發音鈕改用內建語音唸）。
 結果寫進 public/cloze.json 每題的 ot：[[開始秒, 結束秒], ...]，跟 opts 一一對應，從代號開始唸到那一句結束。
+P2 另外寫 qt：[開始秒, 結束秒]＝問句那一段（作答後問句前面的發音鈕用，2026-12-16 使用者要的）。
 
     python scripts/opt_times.py          # 只算還沒有 ot 的題目
     python scripts/opt_times.py --all    # 全部重算
@@ -44,7 +45,10 @@ def opt_times(item):
     tail = segs[2:]
     if not all(tail[2 * i][1] - tail[2 * i][0] < 0.75 and tail[2 * i + 1][1] - tail[2 * i + 1][0] > 0.6 for i in range(n)):
         return None
-    return [[round(max(0, tail[2 * i][0] - 0.1), 2), round(min(total, tail[2 * i + 1][1] + 0.15), 2)] for i in range(n)]
+    ot = [[round(max(0, tail[2 * i][0] - 0.1), 2), round(min(total, tail[2 * i + 1][1] + 0.15), 2)] for i in range(n)]
+    q = segs[1]
+    qt = [round(max(0, q[0] - 0.1), 2), round(min(tail[0][0] - 0.05, q[1] + 0.15), 2)]
+    return ot, qt
 
 
 def main():
@@ -57,16 +61,20 @@ def main():
     for it in data["items"]:
         if it.get("part") not in ("p1", "p2") or ("ot" in it and not args.all):
             continue
-        ot = opt_times(it)
-        if not ot:
+        got = opt_times(it)
+        if not got:
             print(f"{it['id']}（{it['no']}）切不出 {len(it['opts'])} 個選項，略過")
             bad += 1
             continue
+        ot, qt = got
         line = '"ot": [' + ", ".join(f"[{a}, {b}]" for a, b in ot) + "]"
+        if it["part"] == "p2":
+            line += ',\n' + "{ind}" + f'"qt": [{qt[0]}, {qt[1]}]'
         # 只改這一題：在 "id" 那行之後第一個 "a": 那行後面插入（或取代舊的 ot），不重排整個檔案
         m = re.search(r'\n(\s*)"id": "' + re.escape(it["id"]) + r'",', text)
         a = re.compile(r'\n(\s*)"a": \d+,').search(text, m.end())
-        old = re.compile(r'\n\s*"ot": \[.*\],').match(text, a.end())
+        line = line.replace("{ind}", a.group(1))
+        old = re.compile(r'(\n\s*"(?:ot|qt)": \[.*\],)+').match(text, a.end())
         if old:
             text = text[:a.end()] + "\n" + a.group(1) + line + "," + text[old.end():]
         else:
