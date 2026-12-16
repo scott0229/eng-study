@@ -905,7 +905,7 @@ header{display:flex;flex-direction:column;gap:14px}
    答對是綠色的「對」，答錯是紅色的「錯」。蓋完留著，到選項重畫（換題）才不見。
    印泥的質感用 SVG 濾鏡 #inkpad（寫在 body 最前面）：邊緣抖一點、墨色有深有淺、帶細細的飛白，旁邊濺幾點墨 */
 .choice.hit{z-index:3}   /* 印章會超出選項一點：蓋在上下兩格的上面。選項本身不動，只有印章在動（使用者 2026-12-10 指定） */
-.choices.stamped .choice::after{display:none}   /* 蓋了章的這一題，選項右邊都不再寫 ✓／✗（使用者 2026-12-10 指定）；正確答案看綠底 */
+.choices.stamped .choice.hit::after{display:none}   /* 蓋了章的那一格不再寫 ✓／✗（使用者 2026-12-10 指定）；蓋「錯」的時候，正確答案那格照樣打 ✓，不然看不出哪個是對的（使用者 2026-12-16 指定，原本整題都不寫） */
 .stamp{position:absolute;right:.75em;top:50%;width:48px;height:48px;margin-top:-24px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;
   border:3px solid currentColor;border-radius:50%;outline:1.5px solid currentColor;outline-offset:-7.5px;
   font-family:var(--f-ui);font-size:21px;font-weight:700;letter-spacing:0;line-height:1;color:var(--matcha-strong);pointer-events:none;
