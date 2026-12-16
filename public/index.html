@@ -5224,7 +5224,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(!cloze) wordMode = state.mode;
     el.mCloze.hidden = state.exam !== "toeic";           // 考題只有多益的
     el.mCard.parentNode.hidden = cloze;                  // 考題時英→中／中→英／混合用不到，整排收起來
-    $("pref-open").parentNode.hidden = cloze;           // 右邊的「偏好設定」鈕也跟著收（使用者 2026-12-16 加的）
+    $("pref-open").parentNode.hidden = cloze || rvOn;   // 右邊的「偏好設定」鈕：考題時跟著收（使用者 2026-12-16 加的）；「複習」也不要（同一天使用者指定）
     el.mCard.closest("header").classList.toggle("nomodes", cloze);   // 那一排收起來時，header 上面的留白也拿掉：P1～P7 跟分隔線的距離才會跟單字時英→中那一排一樣（使用者 2026-12-16）
     Array.prototype.forEach.call(document.querySelectorAll(".presets button[data-tab]"), function(b){
       var t = b.dataset.tab, on = !cloze && !rvOn && (t === "phr") === phrOn;
