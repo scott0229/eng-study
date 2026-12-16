@@ -353,13 +353,15 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvreset.frgo:disabled{opacity:.45;cursor:default}
 @media (hover:hover){.lvreset.frgo:hover{border-color:var(--ai);color:var(--ai)}}
 .card-send.sent{color:var(--ai)}
-.card-send{position:absolute;top:3px;right:calc(8px + 2.2rem + 2px);z-index:1;transition:color .12s,opacity .18s;width:calc(2 * (.85rem + 1px) + .7rem);padding:0;line-height:1}   /* 上下中心跟右邊的「中」同高（使用者 2026-12-15）；原本是紙飛機，2026-12-13 改成「出題」兩個字，2026-12-16 使用者指定改成分享圖示（方框加向上箭頭）。寬度照舊是兩個字的寬，難度框的位置不用動 */
-.card-send svg{display:block}
+.card-send{position:absolute;top:3px;right:calc(8px + 2.2rem + 2px);z-index:1;transition:color .12s,opacity .18s;width:calc(2 * (.85rem + 1px) + .7rem);line-height:1}   /* 上下中心跟右邊的「中」同高（使用者 2026-12-15）；原本是紙飛機，2026-12-13 改成「出題」兩個字，2026-12-16 使用者指定改成分享圖示（方框加向上箭頭）。寬度照舊是兩個字的寬，難度框的位置不用動 */
+.card-send::before{content:"";position:absolute;left:50%;top:50%;width:1.9rem;height:1.9rem;margin:-.95rem 0 0 -.95rem;border-radius:6px;z-index:-1;transition:background-color .12s}   /* 滑過的灰底畫在這裡，跟「中」一樣 1.9rem 見方、圓角 */
+.card-send svg{display:block;position:relative;top:-1px}   /* 圖示比「中」的字低約 1px，往上提才對齊（使用者 2026-12-16 問高度） */
+@media (hover:hover){.card-send:hover,.card-zh:hover{color:var(--ink)}.card-send:hover::before,.card-zh:hover{background-color:color-mix(in srgb, var(--rule) 75%, var(--card))}}   /* 分享圖示和「中」滑過時加淺灰圓角底，比只變深色明顯（使用者 2026-12-16 要 hover 效果） */
 .card.fxon .card-send{opacity:0;pointer-events:none}
 .card.is-cloze .card-send{top:calc(5px + .95rem - 1.1rem)}   /* 考題：上下中心跟右邊的「中」同高（使用者 2026-12-15 說高度沒對齊）；單字字卡右邊是 X，照舊 */
 .card.is-cloze:has(> .card-zh[hidden]) .card-send{right:8px}   /* 考題這題沒有「中」：「出題」靠到右上角，也不要分隔線（使用者 2026-12-15） */
 .card.is-cloze:has(> .card-zh[hidden]) .card-send::after{display:none}
-.card-send::after{content:"";position:absolute;right:-5px;top:50%;width:1px;height:.95rem;margin-top:-.45rem;background:var(--ink-faint);opacity:.45}   /* 「出題」和右邊 X／中 之間的分隔線（使用者 2026-12-13） */
+.card-send::after{content:"";position:absolute;right:-2px;top:50%;width:1px;height:.95rem;margin-top:-.45rem;background:var(--ink-faint);opacity:.45}   /* 「出題」和右邊 X／中 之間的分隔線（使用者 2026-12-13） */
 .frq{width:400px}
 .frqcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 4px;text-align:center;color:var(--ink)}
 .frqcard .fw{font-family:var(--f-word);font-size:2rem;line-height:1.15;cursor:pointer;overflow-wrap:anywhere}
@@ -612,7 +614,7 @@ header{display:flex;flex-direction:column;gap:14px}
   appearance:none;position:absolute;top:5px;right:10px;z-index:1;   /* 中文字在框裡偏低，比左上角那排高 1px 才跟愛心對齊 */
   width:1.9rem;height:1.9rem;padding:0;border:0;border-radius:6px;background:none;
   display:grid;place-items:center;font-family:var(--f-ui);font-size:calc(.85rem + 1px);font-weight:500;line-height:1;
-  color:var(--ink-soft);cursor:pointer;touch-action:manipulation;transition:color .12s;   /* 原本 --ink-faint，使用者 2026-12-15 說太淡 */
+  color:var(--ink-soft);cursor:pointer;touch-action:manipulation;transition:color .12s,background-color .12s;   /* 原本 --ink-faint，使用者 2026-12-15 說太淡 */
 }
 @media (hover:hover){.card-zh:hover{color:var(--ink)}}
 .card-zh[aria-pressed="true"]{color:var(--ai)}
