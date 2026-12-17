@@ -484,8 +484,8 @@ header{display:flex;flex-direction:column;gap:14px}
 .presets #mode-cloze .mset{margin-left:.7em;padding:0 0 0 .7em;min-width:0}
 .presets #mode-cloze .mset svg{width:15px;height:15px}
 @media (hover:hover){
-  .presets #mode-cloze:hover:not(:has(.mset:hover)){border-color:var(--ink-faint);color:var(--ink);background:none}
-  .presets #mode-cloze[aria-pressed="true"]:hover:not(:has(.mset:hover)){border-color:var(--ai);color:var(--ai);background:var(--ai-wash)}
+  .presets #mode-cloze:hover:not(:has(.mset:hover)){border-color:var(--rule-strong);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}
+  .presets #mode-cloze[aria-pressed="true"]:hover:not(:has(.mset:hover)){color:var(--ai);background:color-mix(in srgb,var(--ai) 26%,var(--card))}
 }
 .presets button[data-tab][hidden],.presets #mode-cloze[hidden]{display:none}
 #filters:not([hidden]) + header.nomodes{padding-top:0}
@@ -546,6 +546,12 @@ header{display:flex;flex-direction:column;gap:14px}
 @media (max-width:419px){#parts .presets{gap:4px}#parts .presets button{font-size:calc(.9rem - 2px);padding-left:.45em;padding-right:.45em}}
 .presets button[data-tab][aria-pressed="true"],.presets #mode-cloze[aria-pressed="true"],.presets button[data-part][aria-pressed="true"],.presets button[data-preset][aria-pressed="true"]{border-color:var(--ai);background:var(--ai-wash);color:var(--ai)}
 #exam-review[aria-pressed="true"]{border-color:var(--gold-line);background:var(--gold-wash);color:var(--gold)}   /* 「複習」亮的時候用金色（使用者 2026-12-08：藍色→橘紅色太亮眼→從六種顏色裡選了金色） */
+/* 第一排（多益單字／片語／考題／複習）的 hover 跟「偏好設定」一樣：框不變，字變亮＋淡淡的底色；選著的那顆底色深一點（使用者 2026-12-17 要兩排統一） */
+@media (hover:hover){
+  .presets button[data-tab]:not([aria-pressed="true"]):hover,#exam-review:not([aria-pressed="true"]):hover{border-color:var(--rule-strong);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}
+  .presets button[data-tab][aria-pressed="true"]:hover{border-color:var(--ai);color:var(--ai);background:color-mix(in srgb,var(--ai) 26%,var(--card))}
+  #exam-review[aria-pressed="true"]:hover{border-color:var(--gold-line);color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,var(--card))}
+}
 /* 閱讀測驗的三個部分：還沒有題目的按不下去 */
 .presets button:disabled{opacity:.45;cursor:default}
 @media (hover:hover){.presets button:disabled:hover{border-color:var(--rule-strong);color:var(--ink-soft)}}
