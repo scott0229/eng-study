@@ -250,6 +250,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .rftable th:last-child,.rftable td:last-child{padding-right:0;text-align:right}
 .rftable tr.on td{color:var(--ai);font-weight:600}
 #reset-count{margin-top:6px;font-size:calc(.88rem + 1px);padding:.65em 1.3em}   /* 測驗結果的膠囊比旁邊的設定鈕大一點；字大 1px、上下再高一點（使用者 2026-12-08 指定，原本 .88rem、上下 .55em） */
+@media (hover:hover){#reset-count:hover{border-color:var(--ink-faint);color:var(--ink)}}   /* 答題統計的膠囊：滑過只變亮、不變色，跟登出、刪除全部一樣（使用者 2026-12-17 要 hover 效果） */
 .count-val{color:var(--ink);font-variant-numeric:tabular-nums}
 /* 測驗結果：✗ 答錯 / ✓ 答對 */
 .count-x{color:var(--shu);font-weight:700}
