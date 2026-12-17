@@ -6097,9 +6097,14 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.allSection.classList.toggle("searching", open);
     if(open){
       if(state.fold.all){ state.fold.all = false; renderFold(); save(); }
-      el.allQ.focus();
+      try{ el.allQ.focus({preventScroll:true}); }catch(err){ el.allQ.focus(); }
     }else el.allQ.value = "";
     renderAll();
+    // 打開搜尋時把「單字表」標題捲到畫面最上面，下面留空間看結果（使用者 2026-12-17 要的）
+    if(open){
+      var top = el.allSection.getBoundingClientRect().top + window.pageYOffset - 8;
+      window.scrollTo({top: Math.max(0, top), behavior: "smooth"});
+    }
   });
   // 單字表收起來：搜尋也一起關掉（「搜尋」鈕不再亮著；使用者 2026-12-14 指定）。這個要排在上面收合鈕的處理後面
   el.allFold.addEventListener("click", function(){ if(state.fold.all && !el.allSearch.hidden) el.allSearchBtn.click(); });
