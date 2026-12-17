@@ -1,0 +1,372 @@
+job opening|3
+job applicant|3
+job interview|2
+job description|3
+job fair|3
+hiring manager|3
+human resources|3
+personnel department|4
+performance review|3
+job performance|3
+staff meeting|2
+board meeting|3
+board of directors|3
+conference call|3
+conference room|2
+meeting agenda|3
+meeting minutes|4
+business card|2
+business trip|2
+business hours|2
+business partner|3
+office supplies|2
+office building|2
+office manager|3
+office space|3
+head office|3
+branch office|3
+front desk|2
+key card|3
+security guard|2
+name tag|2
+dress code|3
+sick leave|3
+annual leave|3
+paid leave|3
+time sheet|3
+overtime pay|3
+pay raise|3
+pay slip|4
+payroll department|4
+employee benefits|3
+health insurance|3
+retirement plan|4
+training session|3
+orientation session|4
+employee handbook|3
+team leader|2
+team member|2
+team building|3
+sales representative|3
+customer service|2
+customer satisfaction|3
+customer feedback|3
+customer complaint|3
+expense report|3
+annual report|3
+financial statement|4
+sales figures|3
+profit margin|4
+cash flow|4
+operating costs|4
+budget proposal|4
+fiscal year|4
+tax return|3
+sales tax|3
+interest rate|3
+bank statement|3
+bank transfer|3
+account number|2
+billing address|3
+payment method|3
+payment plan|3
+down payment|4
+due date|2
+late fee|3
+service charge|3
+price quote|4
+purchase order|4
+order form|3
+order number|2
+travel expenses|3
+stock price|3
+market share|4
+marketing campaign|3
+advertising campaign|3
+target market|4
+market research|3
+focus group|4
+press release|4
+press conference|3
+sales target|3
+sales department|2
+product launch|4
+brand name|3
+trade show|3
+sales pitch|4
+customer base|4
+mailing list|3
+special offer|2
+gift certificate|3
+gift card|2
+loyalty program|4
+membership fee|3
+discount coupon|2
+display case|3
+display window|3
+checkout counter|3
+cash register|3
+shopping cart|2
+shopping bag|2
+shopping mall|2
+shopping district|3
+sales receipt|3
+price tag|2
+store credit|3
+return policy|3
+refund policy|3
+store manager|2
+sales associate|4
+sales clerk|3
+clearance sale|3
+grand opening|3
+product line|4
+product catalog|3
+user manual|3
+instruction manual|3
+serial number|3
+warranty card|3
+spare part|3
+replacement part|4
+shipping fee|2
+shipping address|3
+shipping company|3
+tracking number|3
+delivery date|2
+delivery service|3
+delivery truck|2
+loading dock|4
+shipping container|3
+packing slip|4
+bulk order|4
+supply chain|4
+storage room|2
+storage space|3
+inventory list|4
+assembly line|3
+production line|3
+production schedule|4
+manufacturing plant|4
+quality control|4
+safety regulations|4
+safety inspection|4
+safety equipment|3
+safety goggles|3
+hard hat|3
+fire alarm|2
+fire drill|3
+fire exit|2
+fire extinguisher|3
+emergency exit|2
+power outage|3
+power supply|3
+maintenance work|3
+maintenance crew|4
+repair shop|2
+boarding pass|2
+boarding gate|3
+baggage claim|3
+baggage allowance|4
+carry-on bag|3
+flight attendant|2
+departure time|2
+arrival time|2
+departure lounge|4
+security check|3
+customs declaration|4
+travel agency|2
+travel itinerary|4
+round-trip ticket|3
+one-way ticket|3
+window seat|2
+aisle seat|3
+connecting flight|3
+tourist attraction|3
+tourist information center|4
+guided tour|3
+sightseeing tour|3
+passport control|4
+room service|2
+hotel lobby|2
+wake-up call|3
+double room|2
+single room|2
+room rate|3
+reservation number|3
+confirmation number|3
+daily special|3
+set menu|3
+dining area|3
+outdoor seating|3
+banquet hall|4
+catering service|4
+kitchen staff|3
+food court|2
+parking lot|2
+parking garage|3
+parking space|2
+parking permit|4
+parking ticket|3
+public transportation|3
+train station|1
+subway station|2
+bus route|3
+bus schedule|2
+train schedule|2
+ticket counter|2
+ticket office|2
+road construction|3
+traffic congestion|4
+traffic report|3
+detour sign|4
+traffic sign|2
+speed limit|2
+pedestrian crossing|4
+gas station|2
+rental car|2
+car rental|3
+software update|3
+computer system|2
+technical support|3
+help desk|3
+data entry|4
+online form|2
+online banking|3
+e-mail address|1
+phone number|1
+voice mail|3
+extension number|3
+fax machine|2
+copy machine|2
+filing cabinet|3
+bulletin board|2
+power cord|3
+light bulb|2
+password reset|4
+real estate agent|3
+rental agreement|4
+security deposit|4
+floor plan|3
+apartment complex|3
+construction site|3
+construction project|3
+building permit|4
+building manager|3
+property manager|4
+utility bill|3
+moving company|3
+renovation work|4
+storage unit|3
+awards ceremony|3
+opening ceremony|3
+keynote speaker|4
+keynote speech|4
+guest speaker|3
+registration fee|3
+registration desk|3
+registration form|3
+sign-up sheet|3
+fund-raising event|4
+farewell party|3
+retirement party|3
+company picnic|3
+year-end party|3
+art exhibition|3
+concert hall|2
+community center|3
+city council|3
+city hall|2
+local resident|3
+volunteer work|3
+business plan|3
+business deal|3
+terms and conditions|4
+contract renewal|4
+deadline extension|4
+project manager|2
+project proposal|3
+progress report|3
+sales report|3
+board member|3
+company policy|3
+company newsletter|3
+job title|3
+work schedule|2
+work environment|3
+work experience|2
+labor costs|4
+news article|2
+book review|3
+editor in chief|4
+publishing company|3
+magazine subscription|3
+TV commercial|2
+radio station|2
+medical checkup|3
+medical records|4
+dental clinic|3
+waiting room|2
+fitness center|2
+first aid|3
+waiting area|2
+lounge area|3
+break room|3
+staff lounge|3
+coffee machine|2
+vending machine|3
+water fountain|3
+potted plant|3
+picnic table|2
+park bench|2
+street vendor|3
+flower shop|1
+hardware store|3
+convenience store|2
+dry cleaner|3
+post office box|3
+office furniture|3
+lamppost|3
+streetlight|3
+railing|3
+wheelbarrow|4
+stepladder|4
+scaffolding|4
+crosswalk|3
+staircase|3
+stairway|3
+countertop|4
+shelving unit|4
+awning|4
+canopy|4
+pier|3
+sailboat|2
+lawn mower|3
+watering can|3
+garden hose|3
+rake|3
+shovel|3
+bulldozer|4
+forklift|4
+billboard|3
+archway|4
+patio|3
+planter|4
+flowerpot|3
+podium|3
+lectern|4
+easel|4
+whiteboard|2
+clipboard|3
+stroller|3
+doormat|3
+windowsill|3
+skylight|4
+headset|3
+toolbox|2
+hanger|3
+mannequin|4
+traffic cone|3
+street sign|2
+bicycle rack|3
+trash bin|2
+recycling bin|3
