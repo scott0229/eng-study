@@ -1194,7 +1194,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <button class="utext frinv" id="fr-inv" type="button" hidden>通知</button>
       <span class="usep" id="fr-inv-sep" aria-hidden="true" hidden></span>
       <!-- 分數：連續答對到放特效的那一刻，把這幾題的分數一次加上去；單字越難、連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
-      <button class="score" id="score" type="button" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 10,000 分依序多一個圖示：拉炮、煙火、星星、獎牌、獎盃、皇冠，最多六個。點一下可以把分數歸零（會先問）">
+      <button class="score" id="score" type="button" aria-label="分數">
         <!-- 分數旁邊的圖示（使用者 2026-12-08 指定；2026-12-13 從每 2,000 分改成每 10,000 分）：每 10,000 分依序多一個，最多六個——拉炮（0–9,999）、煙火（10,000 起）、
              星星（20,000 起）、獎牌（30,000 起）、獎盃（40,000 起）、皇冠（50,000 以上）。六個都在這裡，renderTop 照分數顯示前幾個 -->
         <span class="score-icons" id="score-icons"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
