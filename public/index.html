@@ -189,7 +189,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .emrow #acct-email{min-width:0}
 .outbtn{appearance:none;flex:none;border:1px solid var(--rule-strong);border-radius:6px;background:none;padding:.28em .7em;margin:2px 0 0;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft)}
 .outbtn.in{border-color:var(--ai);background:var(--ai-wash);padding:.38em .9em;margin:0;font-size:.9rem;font-weight:600;color:var(--ai)}
-@media (hover:hover){#acct-out:not(.in):hover{border-color:var(--shu);color:var(--shu)}}   /* 帳號對話框的「登出」滑鼠移上去：框和字變色、不加底色，跟下面「全部彩蛋」等按鈕一樣（使用者 2026-12-17 要 hover 效果，要參考既有作法）*/
+#acct-out{transition:border-color .12s,color .12s}@media (hover:hover){#acct-out:not(.in):hover{border-color:var(--shu);color:var(--shu)}}   /* 帳號對話框的「登出」滑鼠移上去：框和字變色、不加底色，跟下面「全部彩蛋」等按鈕一樣（使用者 2026-12-17 要 hover 效果，要參考既有作法）*/
 /* 「所有特效」對話框：一列一個特效（只有名字；說明小字使用者 2026-12-09 說不用），右邊圓形的播放鈕；手機上太高就在對話框裡捲 */
 #fxdlg{overflow:hidden;padding-bottom:6px}
 #fxdlg-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-14px;padding-right:14px}   /* 捲軸放到右邊的留白裡，不要貼著播放鈕 */
