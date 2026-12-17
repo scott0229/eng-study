@@ -192,10 +192,13 @@ af·fec·tion·ate·ly|1
 af·fil·i·ate|1
 af·firm|1
 af·fir·ma·tive|1
+af·fix|0
+af·flu·ent|0
 af·ford|1
 af·ford·a·ble|1
 a·fraid|1
 af·ter|0
+af·ter·math|0
 af·ter·noon|2
 af·ter·ward|0
 af·ter·wards|0
@@ -225,6 +228,7 @@ aim·less·ly|0
 air·craft|0
 air·crew|0
 air·fare|0
+air·field|0
 air·line|0
 air·plane|0
 air·port|0
@@ -275,6 +279,7 @@ al·right|1
 al·so|0
 al·tar|0
 al·ter|0
+al·ter·a·tion|2
 al·ter·nate|0
 al·ter·na·tive|1
 al·ter·na·tive·ly|1
@@ -292,6 +297,7 @@ a·maze·ment|1
 a·maz·ing|1
 a·maz·ing·ly|1
 am·bas·sa·dor|1
+am·bi·ence|0
 am·bi·gu·i·ty|2
 am·bi·gu·ous|1
 am·bi·tion|1
@@ -310,6 +316,7 @@ a·mor·phous·ly|1
 am·or·ti·za·tion|3
 am·or·tize|0
 a·mount|1
+am·phi·the·a·ter|0
 am·ple|0
 am·pli·fi·ca·tion|3
 am·pli·fi·er|0
@@ -417,6 +424,7 @@ a·pos·tro·phe|1
 ap·pall|1
 ap·pall·ing|1
 ap·pal·ling·ly|1
+ap·par·el|1
 ap·par·ent|1
 ap·par·ent·ly|1
 ap·peal|1
@@ -436,6 +444,8 @@ ap·ply|1
 ap·point|1
 ap·point·ment|1
 ap·prai·sal|1
+ap·prais·er|1
+ap·pre·cia·ble|1
 ap·pre·ci·ate|1
 ap·pre·ci·a·tion|3
 ap·pre·cia·tive|1
@@ -469,6 +479,7 @@ ar·chi·tec·tu·ral|2
 ar·chi·tec·ture|0
 ar·chi·val|1
 ar·chive|0
+arch·way|0
 arc·tic|0
 ar·dor|0
 ar·du·ous|0
@@ -508,6 +519,7 @@ ar·tis·tic|1
 ar·tis·ti·cal·ly|1
 ar·tist·ry|0
 art·work|0
+as·cend·ing|1
 a·shamed|1
 a·side|1
 a·sleep|1
@@ -520,6 +532,7 @@ as·sem·ble|1
 as·sem·bly|1
 as·sert|1
 as·ser·tion|1
+as·ser·tive·ly|1
 as·sess|1
 as·sess·ment|1
 as·set|0
@@ -532,6 +545,7 @@ as·sis·tance|1
 as·sis·tant|1
 as·so·ci·ate|1
 as·so·ci·a·tion|3
+as·sort·ed|1
 as·sume|1
 as·sump·tion|1
 as·sur·ance|1
@@ -554,6 +568,7 @@ at·mo·sphere|0
 at·mo·spher·ic|2
 at·om|0
 a·tom·ic|1
+a·tri·um|0
 at·tach|1
 at·tached|1
 at·tach·ment|1
@@ -601,9 +616,11 @@ au·thor·i·ty|1
 au·tho·ri·za·tion|3
 au·tho·rize|0
 au·to|0
+au·to·graph|0
 au·to·mate|0
 au·to·mat·ic|2
 au·to·mat·i·cal·ly|2
+au·to·ma·tion|2
 au·to·mo·bile|0
 au·to·mo·tive|2
 au·to·no·mous|1
@@ -631,6 +648,7 @@ a·way|1
 awe·some|0
 aw·ful|0
 awk·ward|0
+aw·ning|0
 ax·i·om|0
 ax·i·o·mat·ic|3
 ax·is|0
@@ -640,6 +658,7 @@ ba·by·sit|0
 ba·by·sit·ter|0
 back·ache|0
 back·ground|0
+back·log|0
 back·pack|0
 back·pack·er|0
 back·pack·ing|0
@@ -672,6 +691,7 @@ bank·er|0
 bank·ing|0
 bank·rupt|0
 bank·rupt·cy|0
+ban·ner|0
 ban·quet|0
 bar·be·cue|0
 bar·ber|0
@@ -754,6 +774,7 @@ ber·ry|0
 be·side|1
 be·sides|1
 be·siege|1
+be·spoke|1
 be·stow|1
 best·sel·ler|1
 be·ta|0
@@ -771,6 +792,7 @@ bid·ding|0
 bi·ki·ni|1
 bi·lat·er·al|1
 bi·lin·gual|1
+bill·board|0
 bil·liards|0
 bi·llion|0
 bi·na·ry|0
@@ -787,6 +809,7 @@ birth·day|0
 birth·place|0
 bis·cuit|0
 bish·op|0
+bis·tro|0
 bit·ter|0
 bit·ter·ly|0
 bi·zarre|1
@@ -799,6 +822,7 @@ blind·ly|0
 blind·ness|0
 blis·ter|0
 blithe·ly|0
+bliz·zard|0
 block·bus·ter|0
 blog·ger|0
 blood·stream|0
@@ -808,6 +832,7 @@ blos·som|0
 blub·ber|0
 blub·ber·y|0
 blue·print|0
+blun·der|0
 board·room|0
 bod·i·ly|0
 bod·y|0
@@ -835,10 +860,12 @@ bor·ing|0
 bor·row|0
 bor·row·er|0
 boss·y|0
+bo·tan·i·cal|1
 bot·a·ny|0
 both·er|0
 both·ered|0
 both·er·some|0
+bot·tle·neck|0
 bot·tom|0
 bound·ary|0
 bou·quet|1
@@ -903,6 +930,7 @@ build·er|0
 build·ing|0
 bu·lim·i·a|1
 bulk·y|0
+bull·doz·er|0
 bul·let|0
 bul·le·tin|0
 bul·ly|0
@@ -942,6 +970,7 @@ cab·i·net|0
 ca·ble|0
 caf·e·te·ri·a|2
 caf·fei·nate|0
+caf·feine|1
 ca·lam·i·tous|1
 ca·lam·i·tous·ly|1
 ca·lam·i·ty|1
@@ -976,6 +1005,7 @@ can·dy|0
 can·non·ball|0
 ca·noe|1
 can·on|0
+can·o·py|0
 can·teen|1
 ca·pa·bil·i·ty|2
 cap·a·ble|0
@@ -991,9 +1021,11 @@ cap·i·tal·ize|0
 cap·sule|0
 cap·tain|0
 cap·tion|0
+cap·ti·vat·ing|0
 cap·tive|0
 cap·ture|0
 car·a·van|0
+car·bo·hy·drate|2
 car·bon|0
 car·bon·ize|0
 card·board|0
@@ -1022,6 +1054,7 @@ car·toon|1
 car·tridge|0
 cas·cade|1
 ca·shier|1
+cash·mere|0
 cash·point|0
 ca·si·no|1
 cas·sette|1
@@ -1048,17 +1081,21 @@ cav·i·ty|0
 cease·fire|0
 cease·less|0
 cease·less·ly|0
+ce·dar|0
 ceil·ing|0
 cel·e·brate|0
 cel·e·bra·tion|2
+cel·e·bra·to·ry|1
 ce·le·bri·ty|1
 cel·lar|0
 cel·list|0
 cel·lo|0
 cell·phone|0
+cel·lu·lar|0
 cem·e·te·ry|0
 cen·sor|0
 cen·sus|0
+cen·ten·ni·al|1
 cent·er|0
 cen·ti·grade|0
 cen·ti·me·ter|0
@@ -1066,6 +1103,7 @@ cen·tral|0
 cen·tral·ize|0
 cen·tral·ized|0
 cen·tu·ry|0
+ce·ram·ic|1
 ce·re·al|0
 cer·e·mo·ny|0
 cer·tain|0
@@ -1093,6 +1131,7 @@ char·ac·ter|0
 char·ac·ter·is·tic|3
 char·ac·ter·i·za·tion|4
 char·ac·ter·ize|0
+charg·er|0
 char·i·ot|0
 char·i·ta·ble|0
 char·i·ty|0
@@ -1174,6 +1213,7 @@ claus·tro·pho·bic|2
 clean·er|0
 clean·li·ness|0
 clean·ly|0
+clear·ance|0
 clear·ly|0
 clear·ness|0
 cler·ic|0
@@ -1181,6 +1221,7 @@ cler·i·cal|0
 clev·er|0
 clev·er·ness|0
 cli·ent|0
+cli·en·tele|2
 cli·mac·tic|1
 cli·mate|0
 cli·max|0
@@ -1188,6 +1229,7 @@ climb·er|0
 climb·ing|0
 clin·ic|0
 clin·i·cal|0
+clip·board|0
 clo·ister|0
 clois·tered|0
 close·ly|0
@@ -1215,9 +1257,11 @@ co·gent·ly|0
 cog·ni·tive|0
 co·her·ence|1
 co·her·ent|1
+co·he·sive|1
 co·in·cide|2
 co·in·ci·dence|1
 co·la|0
+cole·slaw|0
 col·lab·o·rate|1
 col·lab·o·ra·tion|3
 col·lab·o·ra·tive|1
@@ -1300,6 +1344,7 @@ com·par·i·son|1
 com·part·ment|1
 com·pas·sion|1
 com·pas·sion·ate|1
+com·pat·i·bil·i·ty|3
 com·pat·i·ble|1
 com·pel|1
 com·pel·ling·ly|1
@@ -1339,10 +1384,12 @@ com·pos·er|1
 com·pos·ite|1
 com·po·si·tion|2
 com·pound|0
+com·pre·hend|2
 com·pre·hen·sion|2
 com·pre·hen·sive|2
 com·press|1
 com·pres·sion|1
+com·pres·sor|1
 com·prise|1
 com·pro·mise|0
 com·pro·mised|0
@@ -1373,6 +1420,7 @@ con·cil·i·a·tion|3
 con·cil·i·a·to·ry|1
 con·clude|1
 con·clu·sion|1
+con·course|0
 con·crete|0
 con·cur|1
 con·cur·rence|1
@@ -1382,6 +1430,7 @@ con·di·tion|1
 con·di·tion·al|1
 con·di·tion·al·ly|1
 con·di·tion·er|1
+con·do|0
 con·do·min·i·um|2
 con·done|1
 con·duct|1
@@ -1418,6 +1467,8 @@ con·fuse|1
 con·fused|1
 con·fus·ing|1
 con·fu·sion|1
+con·ge·nial|1
+con·gest·ed|1
 con·ges·tion|1
 con·glom·er·ate|1
 con·grat·u·late|1
@@ -1431,6 +1482,7 @@ con·junc·tion|1
 con·jure|0
 con·nect|1
 con·nec·tion|1
+con·nec·tiv·i·ty|2
 con·nec·tor|1
 con·nois·seur|2
 con·no·ta·tion|2
@@ -1574,6 +1626,7 @@ cop·per|0
 cop·y|0
 cop·y·right|0
 co·ral|0
+cor·dial|0
 cord·less|0
 cor·ner|0
 cor·ner·stone|0
@@ -1601,6 +1654,7 @@ cor·rup·tion|1
 cor·tex|0
 cos·met·ic|1
 cos·mic|0
+cos·mo·pol·i·tan|2
 cos·set|0
 cost·ly|0
 cos·tume|0
@@ -1614,6 +1668,7 @@ coun·ter·part|0
 coun·ter·par·ty|0
 coun·ter·pro·duc·tive|3
 coun·ter·pro·duc·tive·ly|3
+coun·ter·top|0
 count·less|0
 coun·try|0
 coun·try·man|0
@@ -1674,6 +1729,7 @@ cro·ny|0
 cross·ing|0
 cross·ly|0
 cross·roads|0
+cross·walk|0
 crowd·ed|0
 cru·cial|0
 crude·ly|0
@@ -1686,6 +1742,7 @@ crys·tal·li·za·tion|3
 crys·tal·lize|0
 cu·bism|0
 cu·cum·ber|0
+cui·sine|1
 cul·i·na·ry|0
 cul·mi·na·tion|2
 cult·ish|0
@@ -1731,6 +1788,7 @@ cyn·i·cal·ly|0
 cyn·ic·ism|0
 dad·dy|0
 dai·ly|0
+dai·ry|0
 dai·sy|0
 dam·age|0
 dam·aged|0
@@ -1782,6 +1840,7 @@ de·clare|1
 de·cli·na·tion|2
 de·cline|1
 de·com·po·si·tion|3
+de·cor|1
 dec·o·rate|0
 dec·o·ra·tion|2
 dec·o·ra·tive|0
@@ -1942,6 +2001,7 @@ de·tec·tion|1
 de·tec·tive|1
 de·ter|1
 de·te·ri·o·rate|1
+de·te·ri·o·ra·tion|1
 de·ter·mi·nant|1
 de·ter·mi·na·tion|3
 de·ter·mine|1
@@ -1950,6 +2010,7 @@ de·ter·min·er|1
 de·ter·rent|1
 de·test|1
 de·test·a·ble|1
+de·tour|1
 de·tract|1
 de·tri·ment|0
 detri·men·tal|2
@@ -1991,6 +2052,7 @@ dic·ta·tor|0
 dic·ta·tor·ship|1
 dic·tio·na·ry|0
 di·et|0
+di·e·ta·ry|0
 dif·fer|0
 dif·fer·ence|0
 dif·ferent|0
@@ -2104,6 +2166,7 @@ dis·patch|1
 dis·pens·a·ble|1
 dis·pen·sa·ry|1
 dis·pense|1
+dis·pen·ser|1
 dis·per·sal|1
 di·sperse|1
 dis·place|1
@@ -2118,6 +2181,7 @@ dis·pute|1
 dis·qual·i·fy|1
 dis·qui·et·ing|1
 dis·re·gard|2
+dis·re·pair|2
 dis·rupt|1
 dis·rup·tion|1
 dis·sat·is·fac·tion|3
@@ -2206,11 +2270,13 @@ do·nor|0
 do·nut|0
 door·keep·er|0
 door·man|0
+door·mat|0
 door·way|0
 dor·mi·to·ry|0
 dou·ble|0
 dou·bly|0
 doubt·ful|0
+doubt·less|0
 down·fall|0
 down·grade|0
 down·load|0
@@ -2235,6 +2301,7 @@ dream·y|0
 drib·ble|0
 drink·a·ble|0
 driv·er|0
+drive·way|0
 drop·out|0
 drud·ge·ry|0
 drug·store|0
@@ -2244,6 +2311,7 @@ du·el|0
 du·ly|0
 du·pli·cate|0
 du·pli·ca·tion|2
+du·ra·bil·i·ty|2
 dur·a·ble|0
 du·ra·tion|1
 dur·ing|0
@@ -2267,11 +2335,13 @@ ear·nest|0
 earn·ings|0
 ear·ring|0
 earth·quake|0
+ea·sel|0
 eas·i·ly|0
 east·ern|0
 east·ward|0
 ea·sy|0
 e·a·sy·going|2
+ea·te·ry|0
 ec·cen·tric|1
 ec·cen·tri·cal·ly|1
 ec·cen·tric·i·ty|2
@@ -2370,6 +2440,7 @@ e·lude|1
 e·lu·sive|1
 e·mail|0
 em·bark|1
+em·bar·ka·tion|2
 em·bar·rass|1
 em·bar·rassed|1
 em·bar·rass·ing|1
@@ -2411,6 +2482,7 @@ e·mul·si·fy|1
 en·a·ble|1
 en·a·bler|1
 en·act|1
+en·chant·ing|1
 en·close|1
 en·code|1
 en·com·pass|1
@@ -2418,6 +2490,7 @@ en·coun·ter|1
 en·cour·age|1
 en·cour·age·ment|1
 en·cour·ag·ing|1
+en·crypt·ed|1
 en·cum·ber|1
 en·cum·brance|1
 en·cy·clo·pe·di·a|3
@@ -2480,14 +2553,17 @@ en·thu·si·as·ti·cal·ly|3
 en·tire|1
 en·tire·ly|1
 en·title|1
+en·ti·tle·ment|1
 en·ti·ty|0
 en·trance|0
 en·trant|0
 en·tre·pre·neur|3
 en·tre·pre·neur·i·al|3
+en·tre·pre·neur·ship|3
 en·try|0
 en·ve·lope|0
 en·vi·a·ble|0
+en·vi·ous|0
 en·vi·ron·ment|1
 en·vi·ron·mental|3
 en·vi·ron·men·tal·ist|3
@@ -2518,6 +2594,7 @@ e·ra|0
 e·rase|1
 e·rect|1
 e·rode|1
+er·rand|0
 er·ror|0
 e·rupt|1
 e·rup·tion|1
@@ -2596,6 +2673,7 @@ ex·am·i·nee|3
 ex·am·in·er|1
 ex·am·ple|1
 ex·ceed|1
+ex·ceed·ing·ly|1
 ex·cel|1
 ex·cel·lence|0
 ex·cel·lent|0
@@ -2603,6 +2681,7 @@ ex·cept|1
 ex·cep·tion|1
 ex·cep·tion·al|1
 ex·cep·tion·al·ly|1
+ex·cerpt|0
 ex·cess|1
 ex·ces·sive|1
 ex·change|1
@@ -2621,6 +2700,7 @@ ex·cuse|1
 ex·e·cute|0
 ex·e·cu·tion|2
 ex·ec·u·tive|1
+ex·em·pla·ry|1
 ex·empt|1
 ex·emp·tion|1
 ex·er·cise|0
@@ -2629,6 +2709,7 @@ ex·haust|1
 ex·haust·ed|1
 ex·haust·ing|1
 ex·haus·tion|1
+ex·haus·tive|1
 ex·hib·it|1
 ex·hi·bi·tion|2
 ex·hi·bi·tion·ist|2
@@ -2678,6 +2759,7 @@ ex·plor·er|1
 ex·plo·sion|1
 ex·plo·sive|1
 ex·plo·sive·ly|1
+ex·po|0
 ex·po·nen·tial|2
 ex·port|1
 ex·por·ter|1
@@ -2686,6 +2768,7 @@ ex·po·sure|1
 ex·press|1
 ex·pres·sion|1
 ex·pres·sive|1
+ex·press·way|1
 ex·quis·ite|1
 ex·tant|0
 ex·tend|1
@@ -2726,6 +2809,7 @@ fab·u·late|0
 fab·u·la·tion|2
 fab·u·lous|0
 fab·u·lous·ly|0
+fa·cade|1
 fac·et|0
 fa·cial|0
 fa·cil·i·tate|1
@@ -2778,6 +2862,7 @@ fas·ten|0
 fa·tal·i·ty|1
 fa·ther|0
 fa·tigue|1
+fau·cet|0
 fault·y|0
 fa·vor|0
 fa·vor·a·ble|0
@@ -2798,6 +2883,7 @@ fe·roc·i·ty|1
 fer·ry|0
 fer·ry·boat|0
 fer·til·i·ty|1
+fer·til·iz·er|0
 fes·ti·val|0
 fes·tive|0
 fe·ver|0
@@ -2827,6 +2913,7 @@ fi·nal·ly|0
 fi·nance|0
 fi·nan·cial|1
 fi·nan·cial·ly|1
+fi·nan·cier|2
 find·ing|0
 fine·ly|0
 fin·ger|0
@@ -2840,6 +2927,7 @@ fire·wall|0
 fire·work|0
 firm·ly|0
 firm·ness|0
+first·hand|1
 first·ly|0
 fis·cal|0
 fish·er·man|0
@@ -2848,6 +2936,7 @@ fis·sure|0
 fit·ness|0
 fix·ture|0
 flag·ging|0
+flag·ship|0
 flash·back|0
 flat·out|0
 flat·ter|0
@@ -2862,10 +2951,12 @@ flick·er|0
 flight·i·ness|0
 flight·y|0
 flood·gates|0
+flo·ral|0
 flo·ta·tion|1
 flour|0
 flour·ish|0
 flow·er|0
+flow·er·pot|0
 fluc·tu·ate|0
 fluc·tu·a·tion|2
 flu·en·cy|0
@@ -2908,6 +2999,7 @@ for·feit|0
 for·fei·ture|0
 for·get|1
 for·give|1
+fork·lift|0
 for·lorn|1
 for·lorn·ly|1
 for·mal|0
@@ -2943,6 +3035,7 @@ frag·ile|0
 frag·ment|0
 frag·men·ta·tion|2
 fra·grance|0
+fra·grant|0
 frame·work|0
 fran·chise|0
 frank·ly|0
@@ -2952,6 +3045,7 @@ freck·le|0
 free·dom|0
 free·lance|0
 free·ly|0
+free·way|0
 freez·er|0
 freez·ing|0
 freight·er|0
@@ -2985,6 +3079,7 @@ func·tion·al·i·ty|2
 fun·da·mental|2
 fun·da·men·tal·ly|2
 fund·raise|0
+fun·dra·iser|0
 fu·ner·al|0
 fun·gus|0
 funk·y|0
@@ -3018,6 +3113,7 @@ gas·o·line|0
 gate·way|0
 gath·er|0
 gau·dy|0
+gem·stone|0
 gen·der|0
 gen·er·al|0
 gen·er·al·iza·tion|3
@@ -3076,6 +3172,7 @@ glum·ly|0
 goal·keep·er|0
 god·dess|0
 god·ly|0
+gog·gles|0
 gold·en|0
 golf·er|0
 good·ness|0
@@ -3135,6 +3232,7 @@ grue·some|0
 grue·some·ly|0
 grum·ble|0
 guar·an·tee|2
+guar·di·an|0
 guer·ril·la|1
 guide·book|0
 guide·line|0
@@ -3142,6 +3240,7 @@ guilt·y|0
 gui·tar|1
 gui·tar·ist|1
 gun·shot|0
+gu·ru|0
 gush·ing|0
 gush·ing·ly|0
 gus·to|0
@@ -3181,6 +3280,8 @@ hand·shake|0
 hand·some|0
 hand·writ·ing|0
 hand·y|0
+han·dy·man|0
+hang·er|0
 hang·ing|0
 hap·haz·ard|1
 hap·haz·ard·ly|1
@@ -3203,6 +3304,7 @@ har·mon·y|0
 har·ness|0
 har·row|0
 har·vest|0
+has·sle|0
 has·ti·ly|0
 has·ty|0
 hatch·ing|0
@@ -3220,6 +3322,7 @@ head·mis·tress|0
 head·phone|0
 head·quar·ter|0
 head·quar·ters|0
+head·set|0
 head·strong|0
 head·teach·er|0
 heal·ing|0
@@ -3229,6 +3332,7 @@ health·y|0
 hear·ing|0
 heart·break·ing|0
 heart·ed|0
+heart·felt|0
 heart·warm·ing|0
 heart·y|0
 he·ater|0
@@ -3237,6 +3341,7 @@ heav·en|0
 heav·en·ly|0
 heav·i·ly|0
 hea·vy|0
+hec·tic|0
 hedge·hog|0
 he·ifer|0
 hel·i·cop·ter|0
@@ -3360,6 +3465,7 @@ hur·ri·cane|0
 hur·ried·ly|0
 hur·ry|0
 hus·band|0
+hus·tle|0
 hy·brid|0
 hy·dro·gen|0
 hy·giene|0
@@ -3396,6 +3502,7 @@ id·i·o·syn·crat·ic|4
 id·i·ot|0
 i·dol|0
 idol·ize|0
+i·dyl·lic|1
 ig·no·min·i·ous|2
 ig·no·min·i·ous·ly|2
 ig·no·rance|0
@@ -3499,8 +3606,10 @@ in·an·i·mate|1
 in·ap·pro·pri·ate|2
 in·ar·tis·tic|2
 in·born|1
+in·box|0
 in·cense|0
 in·cen·tive|1
+in·cep·tion|1
 in·cho·ate|1
 in·cho·ate·ly|1
 in·ci·dence|0
@@ -3509,6 +3618,7 @@ in·cip·i·ent|1
 in·cise|1
 in·ci·sion|1
 in·ci·sor|1
+in·clem·ent|1
 in·cline|1
 in·clude|1
 in·clud·ing|1
@@ -3531,6 +3641,7 @@ in·crease|1
 in·creas·ing·ly|1
 in·cred·i·ble|1
 in·cred·i·bly|1
+in·cre·ment|0
 in·cre·mental|2
 in·cum·bent|1
 in·cur|1
@@ -3623,6 +3734,7 @@ in·flow|0
 in·flu·ence|0
 in·flu·en·tial|2
 in·flu·en·za|2
+in·flux|0
 in·fo|0
 in·form|1
 in·for·mal|1
@@ -3661,6 +3773,7 @@ in·jure|0
 in·jured|0
 in·ju·ry|0
 in·jus·tice|1
+in·land|0
 in·nate|1
 in·ner|0
 in·ner·most|0
@@ -3718,17 +3831,20 @@ in·struct|1
 in·struc·tion|1
 in·struc·tor|1
 in·stru·ment|0
+in·stru·men·tal|2
 in·sub·or·di·nate|2
 in·sub·or·di·nate·ly|2
 in·sub·or·di·na·tion|4
 in·suf·fi·cient|2
 in·su·lar|0
+in·su·la·tion|2
 in·sult|1
 in·sur·ance|1
 in·sure|1
 in·sur·er|1
 in·sur·gen·cy|1
 in·sur·gent|1
+in·take|0
 in·tan·gi·ble|1
 in·te·gral|0
 in·te·grate|0
@@ -3752,6 +3868,7 @@ in·ter·act|2
 in·ter·ac·tion|2
 in·ter·ac·tive|2
 in·ter·cept|2
+in·ter·change|2
 inter·est|0
 in·ter·ested|0
 in·terest·ing|0
@@ -3797,8 +3914,10 @@ in·ter·weave|2
 in·ti·mate|0
 in·to|0
 in·to·na·tion|2
+in·tra·net|0
 in·tran·si·tive|1
 in·tra·ve·nous|2
+in·trep·id|1
 in·trigue|1
 in·trin·sic|1
 in·trin·si·cal·ly|1
@@ -3908,10 +4027,12 @@ just·ly|0
 ju·ve·nile|0
 kan·ga·roo|2
 kar·a·o·ke|2
+ka·yak|0
 keep·er|0
 ke·ro·sene|0
 ket·tle|0
 key·board|0
+key·note|0
 key·stroke|0
 kid·nap|0
 kid·ney|0
@@ -3939,9 +4060,11 @@ lad·der|0
 la·dy|0
 la·ment|1
 lam·en·ta·tion|2
+lamp·post|0
 land·ing|0
 land·la·dy|0
 land·lord|0
+land·mark|0
 land·scape|0
 land·slide|0
 lan·guage|0
@@ -3961,6 +4084,7 @@ lat·ter|0
 lau·da·to·ry|0
 laugh·ter|0
 laun·der|0
+laun·dro·mat|0
 laund·ry|0
 la·va|0
 lav·a·to·ry|0
@@ -3983,6 +4107,7 @@ learn·ing|0
 lea·ther|0
 leav·en|0
 leav·en·ing|0
+lec·tern|0
 lec·ture|0
 lec·tur·er|0
 led·ger|0
@@ -4070,6 +4195,7 @@ liq·ui·da·tion|2
 liq·uid·i·ty|1
 lis·ten|0
 lis·tener|0
+list·ing|0
 li·ter|0
 lit·er·al|0
 lit·er·al·ly|0
@@ -4080,6 +4206,7 @@ lit·ter|0
 lit·tle|0
 live·ly|0
 liv·er|0
+live·stock|0
 liv·ing|0
 lob·by|0
 lo·cal|0
@@ -4166,6 +4293,7 @@ main·te·nance|0
 ma·jor|0
 ma·jor·i·ty|1
 mak·er|0
+make·up|0
 mal·a·dy|0
 ma·lar·i·a|1
 mal·func·tion|1
@@ -4175,6 +4303,7 @@ ma·li·cious·ly|1
 mal·le·a·bil·i·ty|3
 mal·le·a·ble|0
 ma·ma|0
+mam·mal|0
 man·age|0
 man·age·ment|0
 man·ag·er|0
@@ -4188,7 +4317,9 @@ man·i·cure|0
 ma·ni·pu·late|1
 ma·nip·u·la·tion|3
 man·kind|1
+man·ne·quin|0
 man·ner|0
+man·pow·er|0
 man·sion|0
 man·u·al|0
 man·u·fac·ture|2
@@ -4217,6 +4348,7 @@ mar·row|0
 mar·ry|0
 mar·vel|0
 mar·ve·lous|0
+mas·cot|0
 mas·sa·cre|0
 mas·sage|1
 mas·seur|1
@@ -4232,6 +4364,7 @@ ma·te·ri·al·ize|1
 ma·te·ri·al·ly|1
 ma·ter·nal|1
 ma·ter·nal·is·tic|3
+ma·ter·ni·ty|1
 math·e·mat·i·cal|2
 math·e·ma·ti·cian|3
 math·e·mat·ics|2
@@ -4482,6 +4615,7 @@ mum·ble|0
 mun·dan·i·ty|1
 mu·nic·i·pal|1
 mu·ni·fi·cence|1
+mu·ral|0
 mur·der|0
 mur·der·er|0
 mur·mur|0
@@ -4547,6 +4681,7 @@ near·by|1
 near·ly|0
 nec·es·sar·i·ly|2
 ne·ces·sa·ry|0
+ne·ces·si·tate|1
 ne·ces·si·ty|1
 neck·lace|0
 nec·tar|0
@@ -4620,6 +4755,8 @@ none·the·less|2
 non·lin·e·ar|1
 non·pro·fes·sion·al|2
 non·sense|0
+non·stop|1
+noo·dle|0
 nor·mal|0
 nor·mal·ly|0
 north·east|1
@@ -4636,10 +4773,12 @@ no·ta·ble|0
 no·ta·bly|0
 no·ta·tion|1
 note·book|0
+note·wor·thy|0
 noth·ing|0
 no·tice|0
 no·ti·cea·ble|0
 no·tice·board|0
+no·ti·fi·ca·tion|3
 no·ti·fy|0
 no·tion|0
 no·to·ri·e·ty|2
@@ -4658,11 +4797,13 @@ nu·cle·ar|0
 nu·cle·us|0
 nui·sance|0
 num·ber|0
+nu·mer·a·cy|0
 nu·mer·i·cal|1
 nu·mer·ous|0
 nurs·e·ry|0
 nu·tri·ent|0
 nu·tri·tion|1
+nu·tri·tion·ist|1
 nu·tri·tious|1
 nut·shell|0
 o·be·di·ence|1
@@ -4685,6 +4826,7 @@ ob·sess|1
 ob·ses·sion|1
 ob·ses·sive|1
 ob·sta·cle|0
+ob·struc·tion|1
 ob·tain|1
 ob·vi·ous|0
 ob·vi·ous·ly|0
@@ -4701,16 +4843,19 @@ oc·cur·rence|1
 o·cean|0
 oc·to·ge·nar·i·an|3
 odd·i·ty|0
+o·dor|0
 of·fend|1
 of·fend·er|1
 of·fense|1
 of·fen·sive|1
 of·fer|0
+of·fer·ing|0
 off·hand|1
 of·fice|0
 of·fi·cer|0
 of·fi·cial|1
 of·fi·cial·ly|1
+off·line|0
 off·set|0
 off·shore|1
 off·spring|0
@@ -4721,6 +4866,7 @@ o·kay|1
 ol·ive|0
 om·elet|0
 o·mit|1
+on·board|0
 one·self|1
 on·go·ing|0
 on·ion|0
@@ -4729,6 +4875,7 @@ on·ly|0
 on·set|0
 on·stage|0
 on·to|0
+on·ward|0
 on·wards|0
 o·pac·i·ty|1
 o·paque|1
@@ -4829,6 +4976,7 @@ out·per·form|2
 out·put|0
 out·rage|0
 out·ra·geous|1
+out·reach|0
 out·right|0
 out·set|0
 out·shine|1
@@ -4864,6 +5012,7 @@ o·ver·lay|2
 o·ver·look|2
 o·ver·ly|0
 o·ver·night|2
+o·ver·pass|0
 o·ver·pay|2
 o·ver·seas|2
 o·ver·see|2
@@ -4910,6 +5059,7 @@ pan·dem·ic|1
 pan·ic|0
 pan·o·ra·ma|2
 pan·o·ram·ic|2
+pan·to·mime|0
 pa·pa·ya|1
 pa·per|0
 pa·per·back|0
@@ -4989,11 +5139,13 @@ pa·tri·ot·ic|2
 pa·tri·ot·ism|0
 pa·trol|1
 pa·tron|0
+pa·tron·age|0
 pa·tron·ize|0
 pa·tron·iz·ing|0
 pa·tron·iz·ing·ly|0
 pat·tern|0
 pave·ment|0
+pa·vil·ion|1
 pawn·bro·ker|0
 pawn·shop|0
 pay·a·ble|0
@@ -5082,6 +5234,7 @@ per·suade|1
 per·sua·sion|1
 per·sua·sive|1
 per·sua·sive·ly|1
+per·tain·ing|1
 per·ti·nent|0
 per·va·sive|1
 per·va·sive·ness|1
@@ -5128,8 +5281,10 @@ phys·ics|0
 phys·i·o·log·i·cal|3
 phys·i·o·log·i·cal·ly|3
 phy·sique|1
+pi·an·ist|1
 pi·an·o|1
 pick·le|0
+pick·up|0
 pick·y|0
 pic·nic|0
 pic·ture|0
@@ -5147,6 +5302,7 @@ pipe·line|0
 pi·ra·cy|0
 pi·rate|0
 pit·y|0
+pix·el|0
 piz·za|0
 place·ment|0
 plac·id|0
@@ -5157,6 +5313,7 @@ plan·et|0
 plan·ner|0
 plan·ning|0
 plan·ta·tion|1
+plan·ter|0
 plas·ter|0
 plas·tic|0
 plat·form|0
@@ -5182,6 +5339,8 @@ plu·ral|0
 plu·to·crat|0
 pneu·mo·nia|1
 pock·et|0
+pod·cast|0
+po·di·um|0
 po·em|0
 po·et|0
 po·et·ess|0
@@ -5248,6 +5407,7 @@ post·card|0
 post·er|0
 pos·ter·i·ty|1
 post·grad·u·ate|1
+pos·thu·mous·ly|0
 post·man|0
 post·pone|1
 pos·tur·al|0
@@ -5259,6 +5419,7 @@ po·tent|0
 po·ten·tial|1
 po·ten·tial·ly|1
 pot·te·ry|0
+poul·try|0
 pov·er·ty|0
 pow·der|0
 pow·er|0
@@ -5271,6 +5432,7 @@ prac·tice|0
 prac·ti·tion·er|1
 prag·mat·ic|1
 preach·er|0
+pre·cau·tion|1
 pre·cede|1
 prec·e·dent|0
 pre·cious|0
@@ -5311,11 +5473,13 @@ pre·judge|1
 pre·ju·dice|0
 pre·lim·i·na·ry|1
 pre·mier|1
+pre·miere|1
 pre·mise|0
 pre·mis·es|0
 pre·mi·um|0
 pre·oc·cu·pa·tion|3
 pre·oc·cu·py|1
+pre·paid|1
 prep·a·ra·tion|2
 pre·pare|1
 pre·pared|1
@@ -5382,6 +5546,7 @@ priv·i·leged|0
 prob·a·bil·i·ty|2
 prob·a·ble|0
 prob·a·bly|0
+pro·ba·tion·ar·y|1
 pro·blem|0
 prob·lem·at·ic|2
 pro·ce·dur·al|1
@@ -5492,6 +5657,7 @@ pro·vi·der|1
 pro·vince|0
 pro·vin·cial|1
 pro·vi·sion|1
+pro·vi·sion·al|1
 pro·vi·sions|1
 prov·o·ca·tion|2
 pro·voc·a·tive|1
@@ -5531,6 +5697,7 @@ pup·py|0
 pur·chase|0
 pur·chas·er|0
 pure·ly|0
+pu·ri·fi·ca·tion|3
 pu·ri·fy|0
 pu·ri·tan·i·cal|2
 pu·ri·ty|0
@@ -5584,7 +5751,9 @@ rad·i·cal·ly|0
 ra·di·o|0
 ra·di·um|0
 ra·di·us|0
+raf·fle|0
 raf·ter|0
+rail·ing|0
 rail·road|0
 rail·way|0
 rain·bow|0
@@ -5668,6 +5837,7 @@ re·ces·sive|1
 re·charge|1
 rec·i·pe|0
 re·cip·i·ent|1
+re·ci·tal|1
 rec·i·ta·tion|2
 re·cite|1
 reck·on|0
@@ -5690,6 +5860,7 @@ re·con·struct|2
 re·con·struc·tion|2
 re·cord|0
 re·cord·ing|1
+re·count|1
 re·course|0
 re·cov·er|1
 re·cov·er·y|1
@@ -5704,6 +5875,7 @@ re·cu·per·ate|1
 re·cu·per·a·tion|3
 re·cu·per·a·tive|1
 re·cur|1
+re·cy·cla·ble|1
 re·cy·cle|1
 re·cy·cled|1
 re·cy·cling|1
@@ -5725,9 +5897,11 @@ ref·erence|0
 ref·er·en·dum|2
 ref·er·ent|0
 re·fer·ral|1
+re·fill|0
 re·fi·nance|1
 re·fine|1
 re·fin·e·ry|1
+re·fit|1
 re·flect|1
 re·flec·tion|1
 re·flec·tive|1
@@ -5741,6 +5915,7 @@ re·fresh·ing|1
 re·fresh·ing·ly|1
 re·fresh·ment|1
 re·fresh·ments|1
+re·frig·er·a·tion|3
 re·frig·er·a·tor|1
 re·fuge|0
 ref·u·gee|2
@@ -5804,6 +5979,7 @@ re·le·vant|0
 re·li·a·bil·i·ty|3
 re·li·a·ble|1
 re·li·ance|1
+re·li·ant|1
 rel·ic|0
 re·lief|1
 re·lieve|1
@@ -5847,6 +6023,7 @@ re·mote·ly|1
 re·mo·val|1
 re·move|1
 re·moved|1
+re·mu·ner·a·tion|3
 ren·der|0
 ren·der·ing|0
 re·new|1
@@ -5895,6 +6072,7 @@ re·prove|1
 rep·til·i·an|1
 re·pub·lic|1
 re·pur·chase|1
+rep·u·ta·ble|0
 rep·u·ta·tion|2
 re·pute|1
 re·quest|1
@@ -5911,6 +6089,7 @@ re·sent|1
 res·er·va·tion|2
 re·serve|1
 res·er·voir|0
+re·side|1
 res·i·dence|0
 res·i·dent|0
 res·i·den·tial|2
@@ -5937,6 +6116,7 @@ re·spect|1
 re·spect·a·ble|1
 re·spec·ta·bly|1
 re·spect·ed|1
+re·spect·ful·ly|1
 re·spec·tive|1
 re·spec·tive·ly|1
 re·spi·ra·tion|2
@@ -6003,6 +6183,8 @@ re·view·er|1
 re·vile|1
 re·vise|1
 re·vi·sion|1
+re·vi·tal·i·za·tion|4
+re·vi·tal·ize|1
 re·vi·val|1
 re·vive|1
 rev·o·lu·tion|2
@@ -6089,6 +6271,7 @@ sa·fa·ri|1
 safe·guard|0
 safe·ly|0
 safe·ty|0
+sail·boat|0
 sail·ing|0
 sai·lor|0
 sal·ad|0
@@ -6131,7 +6314,9 @@ sau·na|0
 sau·sage|0
 sa·ver|0
 sav·ing|0
+scaf·fold·ing|0
 scan·dal|0
+scan·ner|0
 scarce·ly|0
 scar·let|0
 scar·y|0
@@ -6162,6 +6347,7 @@ score·card|0
 scorn·ful|0
 scorn·ful·ly|0
 scram·ble|0
+screen·ing|0
 screen·play|0
 screen·writ·er|0
 scrib·ble|0
@@ -6169,6 +6355,7 @@ scrip·ture|0
 scru·ti·nize|0
 scru·tin·y|0
 scu·ba|0
+sculp·tor|0
 sculp·ture|0
 sea·food|0
 sea·side|0
@@ -6253,6 +6440,7 @@ sev·en|0
 sev·en·teen|2
 sev·en·ty|0
 sev·eral|0
+sev·er·ance|0
 se·vere|1
 se·vere·ly|1
 sew·er|0
@@ -6271,6 +6459,7 @@ sham·bles|0
 shame·ful|0
 sham·poo|1
 share·hold·er|0
+sharp·en|0
 sharp·ly|0
 shat·ter|0
 shel·ter|0
@@ -6282,6 +6471,7 @@ ship·ping|0
 ship·wreck|0
 shiv·er|0
 shock·ing|0
+shoe·lace|0
 shoot·ing|0
 shop·keep·er|0
 shop·lift|0
@@ -6290,12 +6480,14 @@ sho·plift·ing|0
 shop·per|0
 shop·ping|0
 short·age|0
+short·com·ing|0
 short·en|0
 short·fall|0
 short·list|0
 short·ly|0
 short·ness|0
 shoul·der|0
+shov·el|0
 show·biz|0
 show·case|0
 show·er|0
@@ -6339,6 +6531,7 @@ sing·er|0
 sing·ing|0
 sin·gle|0
 sin·gu·lar|0
+sir·loin|0
 sis·ter|0
 sit·u·ate|0
 sit·u·a·tion|2
@@ -6356,6 +6549,7 @@ ski·ing|0
 skill·ful|0
 skill·ful·ly|0
 sky·lark|0
+sky·light|0
 sky·scra·per|0
 sky·ward|0
 slack·ly|0
@@ -6370,6 +6564,7 @@ slo·gan|0
 slop·py|0
 slow·down|0
 slow·ly|0
+slug·gish|0
 smart·phone|0
 smat·ter·ing|0
 smok·er|0
@@ -6394,6 +6589,7 @@ so·cial·i·za·tion|3
 so·cial·ize|0
 so·cial·ly|0
 so·ci·e·ty|1
+sock·et|0
 so·da|0
 so·di·um|0
 so·fa|0
@@ -6486,6 +6682,7 @@ spi·ral|0
 spir·it|0
 spir·i·tu·al|0
 splat·ter|0
+splen·did|0
 splint·er|0
 spokes·man|0
 spo·kes·person|0
@@ -6508,6 +6705,8 @@ stac·ca·to|1
 sta·di·um|0
 stag·ger|0
 stag·ger·ing|0
+stair·case|0
+stair·way|0
 stake·hold·er|0
 stam·i·na|0
 stam·mer|0
@@ -6521,6 +6720,7 @@ sta·ple|0
 sta·pler|0
 star·tling|0
 star·tling·ly|0
+start·up|0
 star·va·tion|1
 starv·ing|0
 state·ly|0
@@ -6542,6 +6742,7 @@ stea·di·ly|0
 stea·dy|0
 steel·y|0
 step·fa·ther|0
+ste·plad·der|0
 step·moth·er|0
 ste·re·o|0
 ste·re·o·type|0
@@ -6580,10 +6781,12 @@ strang·er|0
 stran·gle|0
 strap·ping|0
 stra·te·gic|1
+strat·e·gize|0
 strat·e·gy|0
 strat·o·sphere|0
 straw·ber·ry|0
 stream·line|0
+street·light|0
 strength·en|0
 stress·ful|0
 stress·ful·ly|0
@@ -6593,6 +6796,7 @@ strict·ly|0
 strik·ing|0
 strin·gent|0
 strin·gent·ly|0
+strol·ler|0
 strong·ly|0
 struc·tu·ral|0
 struc·tu·ral·ly|0
@@ -6689,6 +6893,7 @@ sum·ma·rize|0
 sum·ma·ry|0
 sum·mer|0
 sum·mit|0
+sump·tuous|0
 sun·bathe|0
 sun·beam|0
 sun·di·al|0
@@ -6728,6 +6933,7 @@ sup·port·ive|1
 sup·pose|1
 sup·pos·ed·ly|1
 sup·press|1
+sur·charge|1
 sure·ly|0
 sur·face|0
 surf·ing|0
@@ -6735,6 +6941,7 @@ sur·geon|0
 sur·ge·ry|0
 sur·gi·cal|0
 sur·name|0
+sur·pass|1
 sur·plus|0
 sur·prise|1
 sur·prised|1
@@ -6764,6 +6971,7 @@ sus·tain|1
 sus·tain·a·bil·i·ty|3
 sus·tain·a·ble|1
 sus·tain·a·bly|1
+sus·te·nance|0
 swal·low|0
 swe·ater|0
 sweat·shirt|0
@@ -6881,6 +7089,7 @@ temp·ta·tion|1
 te·na·cious|1
 te·na·cious·ly|1
 te·nac·i·ty|1
+ten·an·cy|0
 ten·ant|0
 ten·den·cy|0
 ten·der|0
@@ -6888,6 +7097,7 @@ ten·der·ly|0
 ten·der·ness|0
 ten·nis|0
 ten·sion|0
+ten·ta·tive|0
 ten·ure|0
 ter·mi·nal|0
 ter·mi·nate|0
@@ -6912,8 +7122,11 @@ tes·ti·mo·ny|0
 tet·chy|0
 text·book|0
 tex·tile|0
+tex·ture|0
 thank·ful|0
 the·a·ter|0
+the·ater·go·er|0
+the·a·tri·cal|1
 them·selves|1
 the·o·rem|0
 the·o·ret·i·cal|2
@@ -6979,6 +7192,7 @@ toe·nail|0
 to·geth·er|1
 toi·let|0
 toi·let·ry|0
+to·ken|0
 tol·er·ance|0
 tol·er·ant|0
 tol·er·ate|0
@@ -6986,6 +7200,7 @@ to·ma·to|1
 to·mor·row|1
 ton·er|0
 to·night|1
+tool·box|0
 too·thache|0
 tooth·brush|0
 tooth·paste|0
@@ -7011,6 +7226,7 @@ tour·na·ment|0
 tow·el|0
 tow·er|0
 tox·ic|0
+tox·in|0
 track·suit|0
 trade·mark|0
 trad·er|0
@@ -7040,6 +7256,7 @@ trans·fer|1
 trans·fix|1
 trans·form|1
 trans·for·ma·tion|2
+trans·for·ma·tive|1
 trans·fu·sion|1
 trans·ient|0
 tran·sis·tor|1
@@ -7076,6 +7293,7 @@ tre·men·dous·ly|1
 trem·or|0
 tri·al|0
 tri·an·gle|0
+tri·ath·lon|1
 trib·al|0
 tri·bu·nal|1
 trick·y|0
@@ -7090,6 +7308,7 @@ tro·phy|0
 trop·ic|0
 trop·i·cal|0
 trou·ble|0
+trou·ble·shoot·ing|0
 trou·ble·some|0
 trou·sers|0
 tru·ism|0
@@ -7114,6 +7333,7 @@ tur·bu·lent|0
 tur·key|0
 tur·moil|0
 turn·ing|0
+tur·nout|0
 tur·no·ver|0
 tur·ret|0
 tur·tle|0
@@ -7167,6 +7387,7 @@ un·cov·er|1
 un·daunt·ed|1
 un·de·mon·stra·tive|2
 un·de·mon·stra·tive·ly|2
+un·de·ni·a·ble|2
 un·der|0
 un·der·age|2
 un·der·es·ti·mate|2
@@ -7228,6 +7449,7 @@ un·for·get·ta·ble|2
 un·for·tu·nate|1
 un·for·tu·nate·ly|1
 un·friend·ly|1
+un·fur·nished|1
 un·god·ly|1
 un·hap·pi·ness|1
 un·hap·py|1
@@ -7243,6 +7465,7 @@ un·i·mag·in·a·bly|2
 un·im·por·tant|2
 un·in·spir·ing|2
 un·in·tel·li·gi·ble|2
+un·in·ten·tion·al|2
 un·in·ter·ested|1
 un·in·ter·esting|1
 u·nion|0
@@ -7297,6 +7520,7 @@ un·rea·son·a·ble|1
 un·re·lat·ed|2
 un·re·li·a·ble|2
 un·re·li·a·bly|2
+un·re·spon·sive|2
 un·rest|1
 un·safe|1
 un·sat·is·fac·to·ry|3
@@ -7340,14 +7564,17 @@ un·world·ly|1
 up·bring·ing|0
 up·com·ing|0
 up·date|1
+up·front|0
 up·grade|0
 up·hea·val|1
+up·keep|0
 up·lift|0
 up·lift·ed|1
 up·load|0
 up·on|1
 up·per|0
 up·right|0
+up·scale|0
 up·set|1
 up·stairs|1
 up·ward|0
@@ -7368,6 +7595,7 @@ u·til·i·tar·i·an|3
 u·til·i·ty|1
 u·ti·li·za·tion|3
 u·til·ize|0
+ut·most|0
 ut·ter|0
 ut·ter·ance|0
 ut·ter·ly|0
@@ -7375,6 +7603,7 @@ va·can·cy|0
 va·cant|0
 va·cate|0
 va·ca·tion|1
+vac·ci·nate|0
 vac·cine|1
 vac·uum|0
 val·en·tine|0
@@ -7400,6 +7629,7 @@ va·ri·e·ty|1
 var·i·ous|0
 va·ry|0
 vec·tor|0
+ve·gan|0
 vege·ta·ble|0
 veg·e·tar·i·an|2
 veg·e·ta·tion|2
@@ -7418,7 +7648,9 @@ ve·ran·dah|1
 ver·bal|0
 ver·bal·ly|0
 ver·ba·tim|1
+ver·dant|0
 ver·dict|0
+ver·i·fi·ca·tion|3
 ver·i·fy|0
 ver·i·ly|0
 ve·ri·si·mil·i·tude|3
@@ -7459,6 +7691,7 @@ vil·la·ger|0
 vin·di·cate|0
 vin·di·ca·tion|2
 vin·e·gar|0
+vin·tage|0
 vi·o·late|0
 vi·o·la·tion|2
 vi·o·lence|0
@@ -7493,6 +7726,7 @@ vol·a·til·i·ty|2
 vol·ca·no|1
 vo·li·tion|1
 vol·ley·ball|0
+volt·age|0
 vol·ume|0
 vol·un·tar·i·ly|2
 vol·un·ta·ry|0
@@ -7518,10 +7752,12 @@ walk·way|0
 wall·board|0
 wal·let|0
 wal·low|0
+wall·pa·per|0
 wal·nut|0
 wan·der|0
 ward·robe|0
 ware·house|0
+war·fare|0
 warm·ly|0
 warn·ing|0
 war·rant|0
@@ -7563,6 +7799,7 @@ west·ern|0
 west·ward|0
 wet·land|0
 what·ev·er|1
+wheel·bar·row|0
 wheel·chair|0
 when·ev·er|1
 where·as|1
@@ -7574,6 +7811,7 @@ whirl·wind|0
 whis·key|0
 whis·per|0
 whis·tle|0
+white·board|0
 who·ev·er|1
 whole·sale|0
 whole·sal·er|0
@@ -7591,6 +7829,7 @@ will·ing·ly|0
 will·ing·ness|0
 wind·ing|0
 win·dow|0
+win·dow·sill|0
 wind·screen|0
 wind·shield|0
 wind·surf·ing|0
@@ -7629,10 +7868,12 @@ work·er|0
 work·force|0
 work·ing|0
 work·man|0
+work·man·ship|0
 work·out|0
 work·place|0
 work·sheet|0
 work·shop|0
+work·space|0
 work·ta·ble|0
 world·ly|0
 world·view|0
