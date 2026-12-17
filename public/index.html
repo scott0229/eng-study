@@ -767,6 +767,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .rqn{font-family:var(--f-ui);font-size:.8rem;font-weight:700;min-width:1.9rem;line-height:1.35;padding:.04rem .3rem;text-align:center;color:var(--ink-faint);background:none;border:1px solid var(--rule-strong);border-radius:4px;cursor:pointer;margin:0}
 .cq.p7 .rqn.cur{color:#E06A00;border:2px solid #F07C12;cursor:default}
 @media (prefers-color-scheme:dark){.cq.p7 .rqn.cur{color:#FFA04A;border-color:#FF9A33}}
+.cq.p7 .rqn{transition:border-color .12s,color .12s,background .12s}@media (hover:hover){.cq.p7 .rqn:not(.cur):hover{border-color:var(--ink-faint);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}}   /* 題號切換鈕：滑過跟偏好設定一樣（使用者 2026-12-17） */
 .cq.p6 .blank.go,.cq.p6 .fill.go{cursor:pointer}
 .cq.p7 .rqs{margin-top:.3em;font-style:italic}
 .card.is-cloze{min-height:240px}                 /* 克漏字只有一句題目，卡片矮一點 */
@@ -779,7 +780,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .p1track{position:relative}
 .p1track>.p1fill{height:4px;border-radius:2px;background:var(--ai);width:0;position:relative;z-index:1}
 .p1track::after{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:2px;background:var(--rule-strong);opacity:.6}
-.p1time{flex:none;font-variant-numeric:tabular-nums}
+.p1time{flex:none;font-variant-numeric:tabular-nums;color:var(--ink-soft)}   /* 時間字亮一點（使用者 2026-12-17） */
 .p1img{cursor:pointer;display:block;max-width:100%;max-height:46vh;border-radius:6px;object-fit:contain}
 .p1pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:999px;border:0;padding:0;display:grid;place-items:center;
   background:rgba(20,24,40,.35);color:#fff;cursor:pointer;touch-action:manipulation;
