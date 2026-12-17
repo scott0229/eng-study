@@ -58,6 +58,11 @@ for r in rows:
         continue
     if w not in level or ORDER.index(lv) < ORDER.index(level[w]):
         level[w] = lv
+# 字表裡沒有、使用者要求手動補的字（2026-12-17 起）：一行「單字|等級」，接在那一級的最後面
+for line in (ROOT / "data/cefr_extra.txt").read_text(encoding="utf-8").splitlines():
+    if line.strip():
+        w, lv = line.split("|")
+        level.setdefault(w, lv)
 for lv in ORDER:
     words = [w for w in level if level[w] == lv]       # 照原始檔案的順序
     (ROOT / "data" / f"cefr_{lv.lower()}.txt").write_text("\n".join(words) + "\n", encoding="utf-8")
