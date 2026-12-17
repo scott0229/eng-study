@@ -41,7 +41,7 @@
 //   cz   ：閱讀測驗每一題的紀錄。題號 -> {r, w, c, f, t, m}，刪掉的留 {x:1, m}
 //   lr   ：上次「清除學習紀錄」的時間（毫秒）。網頁送來比較晚的 lr 加上 lrNew＝這個帳號的 marks、fsrs 全部清掉；
 //          網頁送來的 lr 比帳號的舊＝那台還沒清，它送的 marks、fsrs 不收（等它拿到新的 lr 自己清掉）。2026-12-07 起
-//   sel  ：選的考試和每個考試選了哪些分數段 {exam, sets:{考試:[分數段]}, rv: 1＝第一排選著「複習」, t: 改的時間（毫秒）}，後改的贏（2026-12-07 起；rv 2026-12-08 加的）
+//   sel  ：選的考試和每個考試選了哪些分數段 {exam, sets:{考試:[分數段]}, rv: 1＝第一排選著「複習」, t: 改的時間（毫秒）, tsl: 1＝網頁認得「多益常考」}，後改的贏（2026-12-07 起；rv 2026-12-08 加的）
 //   nick ：自己設定的名字 {v: 名字（最多 20 字，空字串＝用 Google 的名字）, t: 改的時間（毫秒）}，後改的贏（2026-12-07 起）
 //   sk   ：單字表／字卡打了 X、不出題的字。單字 -> {m}，取消 X 的留 {x:1, m}（2026-12-07 起同步）
 //   sl   ：標了「不確定」的字（答對但想很久，快速答對一次才拿掉）。格式和合併規則跟 sk 一樣（2026-12-10 起同步）
@@ -748,7 +748,7 @@ function cleanUser(body) {
       const a = sl.sets && Array.isArray(sl.sets[x]) ? sl.sets[x] : null;
       if (a) sets[x] = [...new Set(a.filter((l) => typeof l === "string" && /^[a-z][a-z0-9]{1,4}$/.test(l)))].slice(0, 10);
     }
-    out.sel = { exam: sl.exam, sets, rv: sl.rv === 1 ? 1 : 0, t: stamp(sl.t) };   // rv：第一排選著「複習」（2026-12-08）
+    out.sel = { exam: sl.exam, sets, rv: sl.rv === 1 ? 1 : 0, t: stamp(sl.t), tsl: sl.tsl === 1 ? 1 : 0 };   // tsl：送來的網頁認得「多益常考」（2026-12-17）   // rv：第一排選著「複習」（2026-12-08）
   }
   const nk = body.nick;                                 // 自己設定的名字
   if (nk && typeof nk === "object" && stamp(nk.t)) out.nick = { v: str(nk.v, 20).trim(), t: stamp(nk.t) };
