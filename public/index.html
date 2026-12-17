@@ -112,6 +112,7 @@ header{display:flex;flex-direction:column;gap:14px}
   white-space:nowrap;
 }
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:500}
+.seg{transition:border-color .12s}@media (hover:hover){.seg:has(button:hover){border-color:var(--ink-faint)}}   /* 滑過模式那一排、偏好設定：外框也變亮（使用者 2026-12-17 指定） */
 #mode-play > svg{vertical-align:-3px;margin-right:.25em}
 /* 單字模式之間的分隔線（使用者 2026-12-15「中間也要加分隔，參考考題」）：跟考題｜齒輪那條一樣細、一樣淡。
    選著的那顆是實心底，它左右兩邊的線不畫 */
@@ -484,7 +485,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .presets #mode-cloze .mset{margin-left:.7em;padding:0 0 0 .7em;min-width:0}
 .presets #mode-cloze .mset svg{width:15px;height:15px}
 @media (hover:hover){
-  .presets #mode-cloze:hover:not(:has(.mset:hover)){border-color:var(--rule-strong);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}
+  .presets #mode-cloze:hover:not(:has(.mset:hover)){border-color:var(--ink-faint);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}
   .presets #mode-cloze[aria-pressed="true"]:hover:not(:has(.mset:hover)){color:var(--ai);background:color-mix(in srgb,var(--ai) 26%,var(--card))}
 }
 .presets button[data-tab][hidden],.presets #mode-cloze[hidden]{display:none}
@@ -548,7 +549,7 @@ header{display:flex;flex-direction:column;gap:14px}
 #exam-review[aria-pressed="true"]{border-color:var(--gold-line);background:var(--gold-wash);color:var(--gold)}   /* 「複習」亮的時候用金色（使用者 2026-12-08：藍色→橘紅色太亮眼→從六種顏色裡選了金色） */
 /* 第一排（多益單字／片語／考題／複習）的 hover 跟「偏好設定」一樣：框不變，字變亮＋淡淡的底色；選著的那顆底色深一點（使用者 2026-12-17 要兩排統一） */
 @media (hover:hover){
-  .presets button[data-tab]:not([aria-pressed="true"]):hover,#exam-review:not([aria-pressed="true"]):hover{border-color:var(--rule-strong);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}
+  .presets button[data-tab]:not([aria-pressed="true"]):hover,#exam-review:not([aria-pressed="true"]):hover{border-color:var(--ink-faint);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}
   .presets button[data-tab][aria-pressed="true"]:hover{border-color:var(--ai);color:var(--ai);background:color-mix(in srgb,var(--ai) 26%,var(--card))}
   #exam-review[aria-pressed="true"]:hover{border-color:var(--gold-line);color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,var(--card))}
 }
