@@ -190,7 +190,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .emrow #acct-email{min-width:0}
 .outbtn{appearance:none;flex:none;border:1px solid var(--rule-strong);border-radius:6px;background:none;padding:.28em .7em;margin:2px 0 0;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft)}
 .outbtn.in{border-color:var(--ai);background:var(--ai-wash);padding:.38em .9em;margin:0;font-size:.9rem;font-weight:600;color:var(--ai)}
-#acct-out{transition:border-color .12s,color .12s}@media (hover:hover){#acct-out:not(.in):hover{border-color:var(--ink-faint);color:var(--ink)}}   /* 帳號對話框的「登出」滑鼠移上去：框和字只變亮、不變色、不加底色（使用者 2026-12-17 指定） */
+#acct-out{transition:border-color .12s,color .12s,background .12s}@media (hover:hover){#acct-out:not(.in):hover{border-color:var(--ink-faint);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}}   /* 帳號對話框的「登出」滑鼠移上去：框和字只變亮、不變色、不加底色（使用者 2026-12-17 指定） */
 /* 「所有特效」對話框：一列一個特效（只有名字；說明小字使用者 2026-12-09 說不用），右邊圓形的播放鈕；手機上太高就在對話框裡捲 */
 #fxdlg{overflow:hidden;padding-bottom:6px}
 #fxdlg-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-14px;padding-right:14px}   /* 捲軸放到右邊的留白裡，不要貼著播放鈕 */
@@ -237,9 +237,10 @@ header{display:flex;flex-direction:column;gap:14px}
 .rfopt + .rfopt{border-left:1px solid var(--rule-strong)}
 .rfopt[aria-pressed="true"]{background:var(--ai-wash);color:var(--ai);font-weight:600}
 /* 分段選項（FSRS 的 5／10／20／30、85／90／95%，偏好設定的特效、自動換題，朗讀設定、鍵盤設定）都要有 hover 效果（使用者 2026-12-16） */
-.rfopt,.fxopts button,#pref-open{transition:background-color .15s ease,color .15s ease}
+.rfopt,.fxopts button,#pref-open{transition:background-color .15s ease,color .15s ease,border-color .15s ease}
 @media (hover:hover){
   .rfopt:not([aria-pressed="true"]):hover,.fxopts button:not([aria-pressed="true"]):hover,#pref-open:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
+  .fxopts button:not([aria-pressed="true"]):hover{z-index:1;border-color:var(--ink-faint)}   /* 設定裡的選項鈕（備考項目等）：框也變亮（使用者 2026-12-17） */
   .rfopt[aria-pressed="true"]:hover,.fxopts button[aria-pressed="true"]:hover{background:color-mix(in srgb,var(--ai) 26%,var(--card))}
 }
 /* 保留率的對照表：85%／90%／95% 各一列，目前選的那一列用藍色 */
@@ -425,9 +426,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .lvreset{
   appearance:none;cursor:pointer;min-width:6.5em;
   border:1px solid var(--rule-strong);border-radius:6px;background:var(--card);
-  color:var(--ink-soft);font-family:inherit;font-size:.88rem;padding:.55em 1.3em;transition:border-color .12s,color .12s;
+  color:var(--ink-soft);font-family:inherit;font-size:.88rem;padding:.55em 1.3em;transition:border-color .12s,color .12s,background .12s;
 }
-@media (hover:hover){.lvreset:hover{border-color:var(--shu);color:var(--shu)}.lvclose:hover{border-color:var(--ink-faint);color:var(--ink)}}
+@media (hover:hover){.lvreset:hover{border-color:var(--ink-faint);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}.lvclose:hover{border-color:var(--ink-faint);color:var(--ink)}}
 
 
 /* ---- 字表 ---- */
