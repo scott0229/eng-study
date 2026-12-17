@@ -860,6 +860,7 @@ header{display:flex;flex-direction:column;gap:14px}
   color:var(--shu);margin-right:.5em;   /* 詞性和後面的中文隔開一點 */
 }
 .pos:not(:first-child){margin-left:.6em}   /* 第二個詞性起跟前面的意思隔開 */
+.ztop{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.25em;text-decoration-skip-ink:none}   /* 最常用的意思標底線（2026-12-17 使用者指定，TOP_SENSE） */
 .listen{display:flex;flex-direction:column;align-items:center;color:var(--ai)}
 .listen-btn{width:5.5rem;height:5.5rem;border-radius:999px;background:var(--ai-wash);display:grid;place-items:center}
 
@@ -4453,8 +4454,27 @@ catch(e){ document.documentElement.classList.add("locked"); }
       .replace(/\s*；\s*/g, "；").replace(/；+/g, "；")
       .replace(/；(?=\s|$)/g, "").replace(/(^|\s)；/g, "$1").replace(/\s+/g, " ").trim();
   }
-  function fillZh(node, zh){
+  /* 最常用的意思（2026-12-17 使用者指定，在中文解釋裡標底線）：有兩個以上意思的字，預設是第一個（整理資料時常用的寫在前面），
+     下面列的是例外，數字是第幾個意思（從 0 算，詞性不同也接著算，例如 change「n. 改變；零錢 v. 改變；更換」的 2＝v. 改變）。只有一個意思的字不標。 */
+  var TOP_SENSE = {"by":1,"so":2,"which":1,"when":1,"make":1,"just":1,"change":2,"over":1,"most":1,"much":2,"last":1,"number":1,"issue":1,"hold":1,"cost":3,"term":2,"train":2,"rather":2,"rate":1,"cause":2,"base":3,"cut":1,"please":2,"rest":1,"benefit":1,"performance":1,"pretty":1,"plant":1,"balance":1,"engage":1,"quote":1,"crash":1,"mouse":1,"withdraw":1,"foundation":1,"giant":1,"vice":2,"tender":2,"outlet":1,"jam":1,"conditioner":2,"bug":1,"retreat":2,"maturity":1,"horizon":2,"secular":1,"rally":2,"dump":2,"alpha":1,"vest":2,"controller":2,"rocket":1,"bitter":1,"slack":1,"delta":1,"organ":1,"pit":1,"patch":1,"slim":1,"sentiment":1,"bracket":1,"deed":2,"plague":2,"tick":1,"dash":1,"tense":1,"mole":1,"tide":2,"punch":1,"intercept":1,"jumper":1,"quake":2,"lower":2,"plaque":1,"surf":1};
+  function zhSenses(zh){                  // "n. 演習；鑽孔機 v. 鑽孔" → [["n.","演習"],["n.","鑽孔機"],["v.","鑽孔"]]
+    var out = [], pos = null, last = 0, m;
+    function take(t){ t.split("；").forEach(function(x){ x = x.trim(); if(x) out.push([pos, x]); }); }
+    POS_RE.lastIndex = 0;
+    while((m = POS_RE.exec(zh))){ take(zh.slice(last, m.index)); pos = m[2] + "."; last = POS_RE.lastIndex; }
+    take(zh.slice(last));
+    return out;
+  }
+  function topSense(w){
+    var e = w && BY_WORD[w];
+    if(!e || !e.zh) return null;
+    var ss = zhSenses(e.zh);
+    if(ss.length < 2) return null;
+    return ss[TOP_SENSE[w] || 0] || ss[0];
+  }
+  function fillZh(node, zh, w){
     node.textContent = "";
+    var top = topSense(w), topDone = false, curPos = null;
     var parts = [], last = 0, m;
     POS_RE.lastIndex = 0;
     while((m = POS_RE.exec(zh))){
@@ -4465,8 +4485,15 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(last < zh.length) parts.push([null, zh.slice(last)]);
     parts.forEach(function(p){
       var s = document.createElement("span");
-      if(p[0]){ s.className = "pos"; s.textContent = p[0]; }
-      else s.textContent = p[1].trim();
+      if(p[0]){ s.className = "pos"; s.textContent = p[0]; curPos = p[0]; }
+      else if(!top || topDone) s.textContent = p[1].trim();
+      else p[1].trim().split("；").forEach(function(x, i){   // 把最常用的那個意思包起來標底線
+        if(i) s.appendChild(document.createTextNode("；"));
+        var t = x.trim();
+        if(!topDone && t && curPos === top[0] && (t === top[1] || t === quizZh(top[1]))){
+          var u = document.createElement("span"); u.className = "ztop"; u.textContent = x; s.appendChild(u); topDone = true;
+        } else s.appendChild(document.createTextNode(x));
+      });
       node.appendChild(s);
     });
   }
@@ -4617,7 +4644,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     el.ex.hidden = false;
     el.zh.hidden = !zhMode;
     el.zh.classList.toggle("big", zhMode);
-    if(zhMode) fillZh(el.zh, state.revealed ? c.zh : quizZh(c.zh));
+    if(zhMode) fillZh(el.zh, state.revealed ? c.zh : quizZh(c.zh), c.w);
     el.ipa.hidden = asking || zhMode;
     el.ipa.textContent = c.ipa;
     el.roots.hidden = true;   // 字根拆解（public/roots.json）改寫在正確答案那一格（renderChoices），字卡上這一行不用了
@@ -5322,7 +5349,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
           if(zl){ var zz = document.createElement("span"); zz.className = "czh"; zz.textContent = zl.slice(lt.length).trim(); z.appendChild(zz); }
         }
       }
-      else if(qMode() === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh));
+      else if(qMode() === "zh" || state.current.cloze){ z.className = "cw"; z.textContent = c.w; } else fillZh(z, state.revealed ? c.zh : quizZh(c.zh), c.w);
       // 簡短對話、簡短獨白：作答後選項下面寫中文翻譯（使用者 2026-12-15 指定；cloze.json 的 oz，跟 opts 一一對應，人名、數字、代號那幾題沒有）
       var ozs = state.revealed && state.current.cloze && state.current.oz && state.current.oz[state.choices.indexOf(c)];
       if(state.revealed && isTalk(state.current)) optLine(z, optSpk(state.current, state.choices.indexOf(c)));   // 簡短對話、簡短獨白：英文前面也放發音鈕
@@ -5539,7 +5566,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   var weakOpen = null;                    // 加強複習展開的是哪個字（一次只開一個）
   function weakExBox(c){
     var box = document.createElement("div"); box.className = "wex";
-    var zh = document.createElement("p"); zh.className = "wex-zh"; fillZh(zh, c.zh); box.appendChild(zh);
+    var zh = document.createElement("p"); zh.className = "wex-zh"; fillZh(zh, c.zh, c.w); box.appendChild(zh);
     // 字根拆解（有的字才有）：意思下面一行，寫法跟答案格一樣
     var rt = ROOTS[c.w];
     if(rt){
@@ -7666,7 +7693,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       var e = BY_WORD[it.w];
       if(!e){ add("div", "fz", "這一題載入不到"); return; }
       var cx = exOf({w:e.w, ex:e.ex, exz:e.exz, xi:it.x});
-      if(it.m === "zh") fillZh(add("div", "fz"), done ? e.zh : quizZh(e.zh));
+      if(it.m === "zh") fillZh(add("div", "fz"), done ? e.zh : quizZh(e.zh), e.w);
       if(it.m === "card" || (it.m === "listen" && done)){
         var w = add("div", "fw", e.w); w.addEventListener("click", function(){ speak(e.w, true); });
         if(e.ipa) add("div", "fi", e.ipa);
@@ -7689,7 +7716,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         var zl = done && q.part === "p1" && q.zh && q.zh.split("\n").filter(function(t){ return t.indexOf(lt) === 0; })[0];
         if(zl){ var zz = document.createElement("span"); zz.className = "czh"; zz.textContent = zl.slice(lt.length).trim(); z.appendChild(zz); }
       }
-      else if(it.q || it.m === "zh"){ z.className = "cw"; z.textContent = o.w; } else fillZh(z, done ? o.zh : quizZh(o.zh));
+      else if(it.q || it.m === "zh"){ z.className = "cw"; z.textContent = o.w; } else fillZh(z, done ? o.zh : quizZh(o.zh), o.w);
       b.appendChild(z);
       b.addEventListener("click", function(){ frqPick(o.w, right); });
       ch.appendChild(b);
