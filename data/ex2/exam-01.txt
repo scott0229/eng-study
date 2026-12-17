@@ -1,0 +1,236 @@
+bistro|The bistro is famous for its onion soup.|這家小酒館以洋蔥湯聞名。|A new bistro opened on Main Street last week.|上週主街開了一家新的小餐館。
+expo|The home design expo opens on Friday.|居家設計展週五開幕。|More than ten thousand people visited the expo.|有一萬多人參觀了這次博覽會。
+startup|The startup raised two million dollars last year.|這家新創公司去年募到兩百萬美元。|Many young people dream of running a startup.|很多年輕人夢想經營一家新創公司。
+brunch|The hotel serves brunch from ten to two.|飯店從十點到兩點供應早午餐。|Let's invite the new team members to brunch.|我們邀請新同事一起吃早午餐吧。
+severance|The severance package includes three months of salary.|資遣方案包括三個月的薪水。|He used his severance to start a small business.|他用遣散費開了一家小店。
+automation|The company invested in automation to cut costs.|公司投資自動化來降低成本。|Office automation saves us many hours each week.|辦公自動化每週幫我們省下很多時間。
+charger|Is there a charger I can borrow?|有充電器可以借我嗎？|The laptop comes with a fast charger.|這台筆電附有快速充電器。
+fragrant|This fragrant tea is grown in the mountains.|這種香氣濃郁的茶產自山區。|The room was fragrant with fresh bread.|房間裡飄著新鮮麵包的香味。
+fundraiser|The fundraiser raised over five thousand dollars.|這次募款活動募到五千多美元。|Volunteers sold cookies at the fundraiser.|志工在募款活動上賣餅乾。
+inclement|In case of inclement weather, the event will be held indoors.|如果天氣惡劣，活動將改在室內舉行。|Flights may be delayed because of inclement weather.|航班可能因天候不佳而延誤。
+mop|Please mop the kitchen floor before you leave.|離開前請把廚房地板拖一拖。|The mop is in the storage room.|拖把在儲藏室裡。
+mow|We hired someone to mow the grass every week.|我們請人每週來割草。|Don't mow the lawn when it's wet.|草地濕的時候不要割草。
+offering|Our latest offering is a cloud storage service.|我們最新推出的是雲端儲存服務。|The company plans to expand its product offering.|公司計畫擴大產品線。
+scanner|The scanner on the second floor is broken.|二樓的掃描器壞了。|You can send the scanned file to your e-mail from the scanner.|你可以用掃描器把掃描檔寄到你的電子郵件。
+vintage|The shop sells vintage furniture.|這家店賣古董家具。|This wine is from a very good vintage.|這支葡萄酒來自很好的年份。
+condo|The condo has two bedrooms and a balcony.|這間公寓有兩間臥室和一個陽台。|Condo prices in the city keep rising.|市區的公寓價格不斷上漲。
+interchange|The new interchange will reduce traffic jams.|新的交流道會減少塞車。|The conference allows an interchange of ideas.|這場會議讓大家交流想法。
+noodle|This noodle shop is always crowded at lunchtime.|這家麵店午餐時間總是很擠。|She makes fresh noodles by hand.|她手工做新鮮麵條。
+raffle|The winner of the raffle will get a free trip.|摸彩的得獎者可以免費旅行。|The money from the raffle goes to charity.|摸彩的收入會捐給慈善機構。
+sculptor|The sculptor works mainly with stone.|這位雕塑家主要以石頭創作。|A local sculptor will give a talk at the museum.|一位本地雕塑家將在博物館演講。
+wallpaper|The wallpaper has a flower pattern.|這張壁紙有花朵圖案。|You can change the wallpaper on your phone.|你可以換手機的桌布。
+clearance|You need security clearance to enter this room.|進入這個房間需要安全許可。|The truck is too tall for the bridge's clearance.|這輛卡車太高，過不了橋下的淨空高度。
+concourse|Meet me at the coffee shop in Concourse B.|在 B 大廳的咖啡店跟我碰面。|The station concourse was crowded with travelers.|車站大廳擠滿了旅客。
+crust|The pie has a crispy crust.|這個派的外皮很酥脆。|She cut the crust off the bread.|她把麵包的邊切掉了。
+detour|Follow the detour signs to the airport.|依照改道標誌前往機場。|The bus will detour around the parade.|公車會繞過遊行路線。
+floral|The tables were decorated with floral arrangements.|桌上擺著插花裝飾。|This perfume has a light floral scent.|這款香水有淡淡的花香。
+freeway|Take the freeway to get to the airport faster.|走高速公路比較快到機場。|There was an accident on the freeway.|高速公路上發生了一起車禍。
+necessitate|Rising costs necessitate a price increase.|成本上升，必須漲價。|The project may necessitate hiring more staff.|這個專案可能需要聘更多人。
+premiere|The play will premiere next month.|這齣戲下個月首演。|Many famous actors attended the premiere.|很多知名演員出席了首映會。
+provisional|She received a provisional license.|她拿到了一張臨時執照。|The provisional results will be announced tomorrow.|初步結果明天公布。
+refill|Could you refill my glass, please?|可以幫我把杯子再倒滿嗎？|I need to buy a refill for this pen.|我需要買這支筆的筆芯。
+respectfully|Please speak respectfully to all customers.|請對所有顧客說話客氣。|We respectfully ask that you turn off your phones.|敬請關閉手機。
+unfurnished|Unfurnished units are cheaper to rent.|沒附家具的房子租金比較便宜。|We are looking for an unfurnished office.|我們在找一間沒有家具的辦公室。
+upkeep|Tenants pay for the upkeep of the garden.|房客負擔花園的維護費。|Old cars need a lot of upkeep.|舊車需要很多保養。
+utmost|We will do our utmost to help you.|我們會盡最大努力幫助您。|Please handle these files with the utmost care.|請極為小心地處理這些檔案。
+vegan|She has been a vegan for five years.|她吃全素五年了。|Is this cake vegan?|這個蛋糕是純素的嗎？
+wharf|There are many seafood restaurants along the wharf.|碼頭邊有很多海鮮餐廳。|We walked along the wharf in the evening.|我們傍晚沿著碼頭散步。
+airfield|The old airfield is now a park.|那座舊機場現在是公園。|The airfield is used for training pilots.|這座機場用來訓練飛行員。
+antioxidant|Green tea contains a powerful antioxidant.|綠茶含有強效的抗氧化物。|This cream contains an antioxidant that protects the skin.|這款乳霜含有保護皮膚的抗氧化物。
+apparel|Our company makes children's apparel.|我們公司生產童裝。|Apparel sales rose during the holiday season.|假期期間服裝銷售量上升。
+autograph|The author will autograph books after the talk.|作者演講後會幫書簽名。|I got an autograph from my favorite player.|我拿到我最喜歡的球員的簽名。
+cashmere|Cashmere is soft and warm.|喀什米爾羊毛又軟又暖。|She bought a cashmere scarf as a gift.|她買了一條喀什米爾圍巾當禮物。
+chime|The clock began to chime at noon.|中午時鐘開始響。|A chime sounds when the doors close.|門關上時會有提示鈴聲。
+compatibility|The new model has better compatibility with older devices.|新型號跟舊裝置的相容性更好。|Compatibility problems delayed the update.|相容性問題讓更新延後了。
+connectivity|Poor connectivity made the video call difficult.|連線不佳讓視訊通話很困難。|The new phone has improved connectivity.|新手機的連線能力提升了。
+cuisine|I love trying local cuisine when I travel.|旅行時我喜歡嘗試當地美食。|Thai cuisine is known for its strong flavors.|泰式料理以濃郁的口味聞名。
+dispenser|There is a water dispenser in the lobby.|大廳有一台飲水機。|Please refill the paper towel dispenser.|請補充擦手紙盒。
+durability|We tested the durability of the new material.|我們測試了新材料的耐用度。|Customers value durability over style.|顧客重視耐用性勝過款式。
+entrepreneurship|The city supports entrepreneurship among young people.|這座城市支持年輕人創業。|Her talk was about entrepreneurship and risk.|她的演講主題是創業與風險。
+facade|The old facade was kept during the renovation.|整修時保留了舊的建築正面。|Workers are painting the facade of the hotel.|工人正在油漆飯店的外牆。
+fertilizer|The farm uses natural fertilizer.|這座農場使用天然肥料。|Fertilizer is sold at the garden center.|園藝中心有賣肥料。
+gemstone|The shop sells jewelry made with gemstones.|這家店賣用寶石做的首飾。|Each gemstone is checked by an expert.|每顆寶石都經過專家檢驗。
+guardian|Please ask your guardian to sign the form.|請你的監護人在表格上簽名。|The museum is the guardian of the city's history.|博物館是這座城市歷史的守護者。
+intranet|You can find the forms on the intranet.|表格可以在內部網路上找到。|The intranet will be down for maintenance tonight.|內部網路今晚要停機維護。
+keynote|Her keynote focused on green energy.|她的主題演講聚焦在綠能。|The keynote starts at nine o'clock.|主題演講九點開始。
+makeup|The makeup of the team has changed.|團隊的組成改變了。|The store has a large makeup section.|這家店有很大的化妝品區。
+maternity|The company offers six months of maternity leave.|公司提供六個月的產假。|The store sells maternity clothes.|這家店賣孕婦裝。
+mural|The mural shows the history of the town.|這幅壁畫描繪了小鎮的歷史。|Tourists stop to take photos of the mural.|觀光客停下來拍壁畫。
+nutritionist|She works as a nutritionist at a hospital.|她在醫院當營養師。|Our gym has a nutritionist on staff.|我們的健身房有一位駐館營養師。
+onward|From next month onward, prices will go up.|從下個月起價格會上漲。|The train continues onward to Boston.|火車會繼續開往波士頓。
+outreach|She is in charge of community outreach.|她負責社區推廣工作。|The outreach team visits local schools.|推廣小組會拜訪當地學校。
+overpass|Walk across the overpass to reach the station.|走過天橋就到車站了。|Traffic is heavy under the overpass.|高架橋下車流量很大。
+pantomime|The theater puts on a pantomime every winter.|這家劇院每年冬天都演出童話劇。|He explained the idea through pantomime.|他用比手畫腳的方式說明這個點子。
+pavilion|We had lunch in the park pavilion.|我們在公園的涼亭吃午餐。|The concert will be held in the music pavilion.|音樂會將在音樂館舉行。
+pertaining|The file contains documents pertaining to the case.|這個檔案夾有跟這個案子有關的文件。|We discussed issues pertaining to safety.|我們討論了跟安全有關的問題。
+pickup|The hotel offers free airport pickup.|飯店提供免費機場接送。|Store pickup is available for online orders.|網路訂單可以到店取貨。
+poultry|Cook poultry thoroughly before eating.|禽肉要徹底煮熟再吃。|The farm raises poultry and cows.|這座農場養家禽和牛。
+precaution|The company took every precaution to protect its data.|公司採取了所有預防措施來保護資料。|Wear gloves as a safety precaution.|為了安全請戴手套。
+prepaid|Shipping is prepaid by the seller.|運費由賣家預付。|Use the prepaid envelope to return the form.|請用預付郵資的信封寄回表格。
+refrigeration|The truck has a refrigeration unit.|這輛卡車有冷藏設備。|The refrigeration system broke down overnight.|冷藏系統半夜故障了。
+remuneration|Remuneration depends on experience.|薪酬依經驗而定。|Details of remuneration will be discussed at the interview.|薪酬細節會在面試時討論。
+reputable|She works for a reputable law firm.|她在一家聲譽很好的律師事務所工作。|We only use reputable suppliers.|我們只用有信譽的供應商。
+shark|The beach was closed after a shark was spotted.|有人看到鯊魚後海灘就封閉了。|The film is about a giant shark.|這部電影講一條巨大的鯊魚。
+surpass|The results surpass our expectations.|結果超出了我們的預期。|The company hopes to surpass its competitors.|公司希望能超越競爭對手。
+tentative|The plan is still tentative.|這個計畫還只是暫定的。|Here is a tentative schedule for the trip.|這是這趟旅行的暫定行程。
+theatrical|She has years of theatrical experience.|她有多年的劇場經驗。|The movie will have a theatrical release in May.|這部電影五月在戲院上映。
+token|You need a token to use the machine.|使用這台機器需要代幣。|Each visitor receives a parking token.|每位訪客都會拿到一枚停車代幣。
+triathlon|The city will host a triathlon in June.|這座城市六月將舉辦鐵人三項。|The triathlon includes swimming, cycling and running.|鐵人三項包含游泳、騎車和跑步。
+voltage|The voltage in Taiwan is 110 volts.|台灣的電壓是 110 伏特。|High voltage can damage the machine.|高電壓可能損壞機器。
+vouch|Several customers vouch for the quality of the product.|好幾位顧客為產品品質掛保證。|Can anyone vouch for this company?|有人可以為這家公司擔保嗎？
+workmanship|We guarantee the workmanship for five years.|我們保證做工品質五年。|Poor workmanship caused the roof to leak.|做工不良導致屋頂漏水。
+affix|Affix your photo to the application form.|請在申請表上貼上照片。|A label must be affixed to each box.|每個箱子都必須貼上標籤。
+affluent|The brand targets affluent customers.|這個品牌鎖定富裕的顧客。|The town became affluent after the factory opened.|工廠開設後，小鎮變得富裕。
+aftermath|The city is still dealing with the aftermath of the flood.|這座城市還在處理水災的後續問題。|In the aftermath of the merger, some jobs were cut.|合併之後，部分職位被裁撤。
+alteration|Minor alterations were made to the plan.|計畫做了小幅修改。|Alteration services are free for members.|會員可免費修改衣服。
+ambience|Candles add to the ambience of the room.|蠟燭增添了房間的氣氛。|Guests love the hotel's quiet ambience.|客人很喜歡飯店安靜的氛圍。
+amphitheater|The amphitheater can hold five thousand people.|這座露天劇場可容納五千人。|We sat on the steps of the amphitheater.|我們坐在圓形劇場的台階上。
+appraiser|The appraiser said the painting is real.|鑑定師說這幅畫是真跡。|The bank sent an appraiser to the property.|銀行派了一位估價師到物業現場。
+appreciable|The change made no appreciable difference.|這個改變沒有造成明顯的差別。|We saw an appreciable drop in costs.|我們看到成本明顯下降。
+ascending|The files are sorted in ascending order by date.|檔案依日期由舊到新排序。|The prices are shown in ascending order.|價格由低到高顯示。
+assertively|Managers should act assertively in a crisis.|主管在危機中應該果斷行事。|He assertively stated his opinion.|他堅定地表達了自己的意見。
+assorted|The shop sells assorted gifts.|這家店賣各式各樣的禮物。|Assorted snacks will be served at the meeting.|會議會提供各式點心。
+atrium|The reception will be held in the atrium.|招待會將在中庭舉行。|Plants fill the atrium of the office building.|辦公大樓的中庭擺滿了植物。
+backlog|The team worked overtime to clear the backlog.|團隊加班清掉積壓的工作。|There is a backlog of e-mails in my inbox.|我的收件匣積了一堆信。
+balm|Apply the balm to dry skin.|把香膏塗在乾燥的皮膚上。|The shop sells natural balm made with beeswax.|這家店賣蜂蠟做的天然香膏。
+banner|The banner says "Grand Opening."|橫幅上寫著「盛大開幕」。|Workers are putting up a banner for the festival.|工人正在為慶典掛橫幅。
+bespoke|He wore a bespoke suit to the wedding.|他穿了一套訂製西裝參加婚禮。|We design bespoke furniture for each client.|我們為每位客戶設計訂製家具。
+blizzard|Flights were canceled because of the blizzard.|航班因暴風雪而取消。|A blizzard is expected tonight.|預計今晚會有暴風雪。
+blunder|It was a simple blunder that anyone could make.|這是任何人都可能犯的小疏失。|The manager apologized for the blunder.|經理為這個疏失道歉。
+botanical|The shop sells botanical prints.|這家店賣植物圖鑑畫。|The cream is made from botanical oils.|這款乳霜是用植物油做的。
+bottleneck|We need to fix the bottleneck in the delivery process.|我們需要解決出貨流程的瓶頸。|Road work created a traffic bottleneck.|道路施工造成交通瓶頸。
+brace|He wore a knee brace after the injury.|他受傷後戴著護膝。|Businesses should brace for higher costs.|企業應該為成本上升做好準備。
+brew|The company brews its own beer.|這家公司自己釀啤酒。|Let the tea brew for three minutes.|讓茶泡三分鐘。
+byte|The file is only a few bytes in size.|這個檔案只有幾個位元組大。|Each character uses one byte of memory.|每個字元佔用一個位元組的記憶體。
+caffeine|This tea contains less caffeine than coffee.|這種茶的咖啡因比咖啡少。|Caffeine can make it hard to sleep.|咖啡因可能讓人難以入睡。
+captivating|The view from the hotel is captivating.|從飯店看出去的景色很迷人。|It is a captivating story about a family business.|這是一個關於家族企業的動人故事。
+carbohydrate|Athletes need plenty of carbohydrate before a race.|運動員比賽前需要攝取足夠的碳水化合物。|The menu shows the carbohydrate content of each dish.|菜單標示每道菜的碳水化合物含量。
+cedar|Cedar trees grow in the mountains.|山上長著雪松。|The room smells of cedar.|房間裡有雪松木的香味。
+celebratory|The mood in the office was celebratory.|辦公室裡充滿慶祝的氣氛。|A celebratory event will be held for the anniversary.|將舉辦週年慶祝活動。
+cellular|The company sells cellular phones and tablets.|這家公司賣手機和平板。|Scientists study cellular changes in plants.|科學家研究植物的細胞變化。
+centennial|The museum is planning a centennial exhibition.|博物館正在籌辦百年紀念展。|The company's centennial party was a big event.|公司的百年慶祝會是一場盛大的活動。
+ceramic|The floor is covered with ceramic tiles.|地板鋪著瓷磚。|The class teaches students how to make ceramics.|這門課教學生做陶瓷。
+cleat|One cleat came off my shoe.|我的鞋子掉了一個鞋釘。|Please clean your cleats before entering.|進來前請把釘鞋清乾淨。
+clientele|The hotel attracts a wealthy clientele.|這家飯店吸引了富裕的客群。|Our clientele includes many large companies.|我們的客戶包括很多大公司。
+cohesive|The report presents a cohesive plan.|這份報告提出了一個完整連貫的計畫。|The design has a cohesive look.|這個設計整體風格一致。
+coleslaw|Would you like fries or coleslaw?|您要薯條還是涼拌高麗菜？|The coleslaw is made fresh every day.|涼拌高麗菜絲每天現做。
+comprehend|Make sure all staff comprehend the safety rules.|確保所有員工都理解安全規定。|I couldn't comprehend what he was saying.|我聽不懂他在說什麼。
+compressor|The compressor makes a loud noise.|壓縮機發出很大的聲音。|A technician is repairing the compressor.|一位技師正在修理壓縮機。
+congenial|She is a congenial host.|她是一位親切的主人。|We work with congenial colleagues.|我們跟合得來的同事一起工作。
+congested|The city center is congested with traffic.|市中心交通壅塞。|Avoid the congested area near the stadium.|避開體育場附近擁擠的區域。
+cordial|The two companies have a cordial relationship.|兩家公司關係友好。|You are cordially invited to our grand opening.|誠摯邀請您參加我們的盛大開幕。
+cosmopolitan|The restaurant has a cosmopolitan menu.|這家餐廳的菜單融合各國料理。|She has a cosmopolitan outlook.|她有國際化的視野。
+crate|The fruit arrived in wooden crates.|水果裝在木箱裡送到。|A crate is stacked on top of another crate.|一個貨箱疊在另一個貨箱上。
+dairy|The dairy section is at the back of the store.|乳製品區在店的後面。|This dessert is dairy free.|這道甜點不含乳製品。
+decor|We changed the decor of the lobby.|我們改了大廳的裝潢。|The hotel is known for its elegant decor.|這家飯店以優雅的裝潢聞名。
+deterioration|The deterioration of the road caused accidents.|道路損壞造成了意外。|Regular care prevents the deterioration of the machine.|定期保養可以防止機器老化。
+dietary|The menu includes options for dietary restrictions.|菜單有針對飲食限制的選擇。|She follows strict dietary rules.|她遵守嚴格的飲食規定。
+disrepair|The house was in a state of disrepair.|這間房子年久失修。|The bridge is in disrepair and needs to be fixed.|這座橋已經失修，需要修理。
+doubtless|The new product will doubtless sell well.|新產品無疑會賣得很好。|There will doubtless be some delays.|無疑會有一些延誤。
+drape|She draped a coat over her shoulders.|她把外套披在肩上。|Please close the drapes in the meeting room.|請把會議室的窗簾拉上。
+driveway|He is shoveling snow from the driveway.|他正在清車道上的雪。|The driveway leads to the garage.|車道通往車庫。
+eatery|This eatery is popular with office workers.|這家小吃店很受上班族歡迎。|A new eatery opened next to the station.|車站旁開了一家新餐館。
+embarkation|The embarkation area is on the second floor.|登船區在二樓。|Embarkation begins at 2 p.m.|下午兩點開始登船。
+enchanting|The old town has an enchanting charm.|舊城區有一種迷人的魅力。|The music was truly enchanting.|這段音樂真的令人陶醉。
+encrypted|Please send the file through an encrypted connection.|請透過加密連線傳送檔案。|The messages are encrypted for security.|為了安全，訊息都經過加密。
+entitlement|Check your entitlement to benefits.|確認你有哪些福利可以享有。|Pension entitlement depends on years of service.|退休金領取資格取決於年資。
+envious|I'm envious of your long vacation.|我好羨慕你的長假。|He was envious of his coworker's promotion.|他嫉妒同事升遷。
+epitome|She is the epitome of a good leader.|她是好領導者的典範。|This car is the epitome of modern design.|這輛車是現代設計的縮影。
+errand|He went out on an errand for his boss.|他出去幫老闆辦事。|She runs errands for elderly neighbors.|她幫年長的鄰居跑腿。
+exceedingly|We are exceedingly grateful for your help.|我們非常感謝您的幫忙。|Tickets were exceedingly hard to get.|票極難買到。
+excerpt|The magazine printed an excerpt from her new book.|雜誌刊登了她新書的一段節錄。|This excerpt is taken from a speech by the mayor.|這段節錄出自市長的演講。
+exemplary|His work has been exemplary.|他的工作表現堪稱模範。|The hotel is known for its exemplary customer care.|這家飯店以一流的顧客服務聞名。
+exhaustive|This is not an exhaustive list.|這份清單並不完整。|The report gives an exhaustive account of the problem.|報告詳盡說明了這個問題。
+expressway|The expressway was closed after the accident.|事故發生後高速公路封閉了。|A new expressway connects the two cities.|一條新的高速公路連接兩座城市。
+faucet|A plumber is fixing the faucet.|一位水電工正在修水龍頭。|Turn off the faucet when you brush your teeth.|刷牙時請關水龍頭。
+financier|He worked as a financier on Wall Street.|他曾在華爾街當金融家。|The financier invested in several startups.|這位投資者投資了好幾家新創公司。
+firsthand|She has firsthand experience in sales.|她有第一手的業務經驗。|We heard the news firsthand from the CEO.|我們直接從執行長那裡聽到這個消息。
+flagship|This phone is our flagship product.|這支手機是我們的旗艦產品。|The flagship hotel has five hundred rooms.|這家旗艦飯店有五百間客房。
+glitch|The app had a glitch that caused it to crash.|這個應用程式有個小錯誤導致當機。|We fixed the glitch in the payment system.|我們修好了付款系統的小問題。
+goggles|I forgot my swimming goggles.|我忘了帶泳鏡。|The worker is wearing goggles and gloves.|這位工人戴著護目鏡和手套。
+guru|The fitness guru wrote a new book.|這位健身專家出了一本新書。|We invited a tech guru to speak at the event.|我們邀請一位科技專家來活動演講。
+handyman|The handyman can repair almost anything.|這位雜工幾乎什麼都會修。|Call the handyman if the light is broken.|燈壞了就打給修繕工。
+hassle|We want to make shopping free of hassle.|我們想讓購物不再麻煩。|Parking downtown is such a hassle.|在市中心停車真麻煩。
+heartfelt|She gave a heartfelt speech at the party.|她在派對上發表了真誠的演說。|We send our heartfelt congratulations.|我們致上誠摯的祝賀。
+hectic|The holiday season is always hectic for stores.|假期對商店來說總是很忙。|She has a hectic schedule this month.|她這個月的行程很滿。
+hinge|One hinge on the cabinet is broken.|櫃子的一個鉸鏈壞了。|The deal may hinge on the final price.|這筆交易可能取決於最後的價格。
+hustle|The hustle and bustle of the market is exciting.|市場的熱鬧很令人興奮。|Staff had to hustle to finish the order on time.|員工得加緊趕工才能準時完成訂單。
+idyllic|We spent an idyllic week by the sea.|我們在海邊度過了美好的一週。|The cabin has an idyllic view of the lake.|小木屋可以看到如詩如畫的湖景。
+inbox|Check your inbox for a confirmation e-mail.|請到收件匣查看確認信。|The message went to my inbox this morning.|這封訊息今天早上寄到了我的收件匣。
+inception|She has worked on the project since its inception.|她從這個專案一開始就參與了。|The festival has been popular since its inception.|這個節慶從一開始就很受歡迎。
+increment|The price goes up in increments of five dollars.|價格以每次五美元的幅度上漲。|Staff receive a pay increment after one year.|員工滿一年可以加薪。
+influx|An influx of orders kept us busy.|大量湧入的訂單讓我們很忙。|The store hired more staff to handle the influx of customers.|商店多雇了人手來應付湧入的顧客。
+inland|The company has several inland warehouses.|公司有好幾個內陸倉庫。|Goods are shipped inland by train.|貨物用火車運往內陸。
+instrumental|The new manager was instrumental in improving sales.|新經理對提升銷售額發揮了重要作用。|The band played instrumental music all evening.|樂團整晚演奏器樂曲。
+insulation|We added insulation to the roof.|我們在屋頂加了隔熱材料。|The wires need new insulation.|這些電線需要換新的絕緣層。
+intake|The school increased its student intake.|學校增加了招生人數。|Doctors recommend a daily water intake of two liters.|醫生建議每天攝取兩公升的水。
+intrepid|An intrepid reporter went into the storm.|一位勇敢的記者深入暴風雨中。|The book tells the story of an intrepid explorer.|這本書講述一位無畏探險家的故事。
+kayak|We plan to kayak along the river.|我們計畫沿著河划獨木舟。|Two people are paddling a kayak.|兩個人正在划一艘獨木舟。
+landmark|The tour visits all the major landmarks.|這個行程參觀所有主要地標。|The agreement is a landmark in the company's history.|這份協議是公司歷史上的里程碑。
+laundromat|I do my washing at the laundromat on weekends.|我週末在自助洗衣店洗衣服。|The laundromat is open twenty-four hours.|這家自助洗衣店二十四小時營業。
+lens|This camera lens is very expensive.|這顆相機鏡頭很貴。|Clean the lens with a soft cloth.|用軟布擦拭鏡頭。
+listing|The apartment listing includes photos.|這則公寓刊登資訊附有照片。|You can find the TV listings in the newspaper.|你可以在報紙上找到電視節目表。
+livestock|The storm killed some livestock.|暴風雨害死了一些家畜。|Livestock prices rose this year.|今年家畜價格上漲。
+mammal|The zoo has a new mammal exhibit.|動物園有一個新的哺乳動物展區。|This mammal lives only in Australia.|這種哺乳動物只住在澳洲。
+manpower|The project requires more manpower.|這個專案需要更多人力。|Machines have replaced much of the manpower.|機器已經取代了大部分人力。
+mascot|Children took photos with the mascot.|孩子們跟吉祥物合照。|The company created a mascot for its new campaign.|公司為新的宣傳活動設計了一個吉祥物。
+mat|She rolled out her yoga mat.|她攤開瑜伽墊。|A mat has been placed in front of the door.|門前放了一塊墊子。
+maze|The garden has a hedge maze.|花園裡有一座樹籬迷宮。|The form was a maze of rules.|這份表格的規定錯綜複雜。
+nonstop|It has been raining nonstop all day.|整天雨下個不停。|The phone rang nonstop this morning.|今天早上電話響個不停。
+noteworthy|It is noteworthy that sales rose in winter.|值得注意的是銷售在冬天上升了。|Her achievements are noteworthy.|她的成就值得一提。
+notification|Turn on notifications to get updates.|開啟通知以獲得最新消息。|We sent a notification to all customers.|我們發了通知給所有顧客。
+numeracy|The school is working to improve numeracy.|學校正在努力提升學生的計算能力。|Numeracy is tested in the entrance exam.|入學考試會測驗計算能力。
+obstruction|The accident caused an obstruction on the road.|事故造成道路受阻。|Make sure there is no obstruction near the fire exit.|確保逃生出口附近沒有障礙物。
+odor|This spray removes bad odor.|這個噴霧可以去除異味。|The odor came from the trash bin.|那股臭味來自垃圾桶。
+offline|You can read the files offline.|你可以離線閱讀這些檔案。|The system went offline during the storm.|暴風雨期間系統斷線了。
+onboard|The car has an onboard computer.|這輛車有內建電腦。|Onboard Wi-Fi is available on all flights.|所有航班都提供機上 Wi-Fi。
+patronage|The museum depends on the patronage of local businesses.|博物館仰賴本地企業的贊助。|We value your continued patronage.|我們非常重視您長期的支持。
+perk|Company cars are a nice perk.|公司配車是很好的福利。|Members enjoy perks such as free parking.|會員享有免費停車等福利。
+pianist|She is a famous jazz pianist.|她是有名的爵士鋼琴家。|The hotel hired a pianist for the dinner.|飯店請了一位鋼琴師來晚宴演奏。
+pixel|This camera takes photos with millions of pixels.|這台相機拍出的照片有數百萬像素。|Each pixel on the screen is very small.|螢幕上的每個像素都很小。
+podcast|The company launched its own podcast.|公司推出了自己的 Podcast。|She was a guest on a popular podcast.|她上了一個熱門 Podcast 當來賓。
+posthumously|Her novel was published posthumously.|她的小說在她過世後出版。|The artist became famous posthumously.|這位藝術家死後才成名。
+probationary|She is still a probationary staff member.|她還是試用期的員工。|The probationary period may be extended.|試用期可能會延長。
+purification|Air purification is important in hospitals.|空氣淨化在醫院很重要。|The plant uses a three-step purification process.|這座工廠使用三道淨化程序。
+recital|The students performed at the spring recital.|學生們在春季發表會上演出。|Tickets for the recital are free.|獨奏會的門票免費。
+recount|The workers had to recount the boxes.|工人得重新清點箱子。|She recounted the story at the meeting.|她在會議上講了這段經過。
+recyclable|Put recyclables in the blue bin.|請把可回收物放進藍色回收桶。|We only use recyclable cups.|我們只使用可回收的杯子。
+refit|The ship was refitted last year.|這艘船去年整修過。|We plan to refit the kitchen with new equipment.|我們計畫為廚房換裝新設備。
+reliant|We are too reliant on one supplier.|我們太依賴單一供應商了。|Many people are reliant on public transportation.|很多人依賴大眾運輸。
+reside|Most of our customers reside in the city.|我們大部分的顧客住在市區。|Applicants must reside in the area.|申請人必須住在這一區。
+revitalize|The new manager helped revitalize the brand.|新經理幫助品牌重振活力。|Tourism could revitalize the local economy.|觀光業可以振興當地經濟。
+revitalization|The revitalization of the area brought new businesses.|這一區的復興帶來了新商家。|The council approved funds for revitalization.|議會通過了振興經費。
+rot|Water caused the wood to rot.|水讓木頭腐爛了。|Check the floor for signs of rot.|檢查地板有沒有腐爛的跡象。
+screening|All applicants go through a screening process.|所有應徵者都要經過篩選程序。|The clinic offers health screening.|診所提供健康篩檢。
+sharpen|The chef is sharpening a knife.|主廚正在磨刀。|The course will help you sharpen your skills.|這門課會幫你提升技能。
+shoelace|He is tying his shoelace.|他正在綁鞋帶。|I need to buy a new pair of shoelaces.|我需要買一雙新鞋帶。
+shortcoming|Every product has its shortcomings.|每項產品都有它的缺點。|We are working to fix the shortcomings in our service.|我們正努力改善服務上的不足。
+sirloin|The sirloin comes with potatoes.|沙朗牛排附馬鈴薯。|This sirloin is very tender.|這塊沙朗牛排非常嫩。
+sluggish|My computer is sluggish today.|我的電腦今天跑得很慢。|The economy remained sluggish.|經濟依然不景氣。
+socket|There is a socket next to the desk.|桌子旁邊有一個插座。|The socket isn't working.|這個插座沒有電。
+splendid|The hotel has a splendid view of the sea.|飯店有壯麗的海景。|What a splendid idea!|真是個好主意！
+spree|The company went on a hiring spree.|這家公司大舉招聘。|Tourists began a spending spree during the holidays.|觀光客在假期大肆消費。
+spruce|The hotel spruced up its rooms last year.|飯店去年翻新了客房。|A coat of paint will spruce up the office.|刷一層油漆會讓辦公室煥然一新。
+strategize|We need to strategize before the negotiation.|談判前我們需要先擬定策略。|Managers strategize for the coming year.|主管為明年制定策略。
+sumptuous|The hotel has sumptuous suites.|這家飯店有豪華的套房。|The buffet offers a sumptuous selection of dishes.|自助餐提供豐盛多樣的菜色。
+surcharge|The airline added a fuel surcharge.|航空公司加收燃油附加費。|A ten percent surcharge applies on holidays.|假日加收百分之十的附加費。
+sustenance|Bread was their main sustenance.|麵包是他們主要的食物。|The program provides sustenance to families in need.|這個計畫提供食物給有需要的家庭。
+tenancy|Please read the tenancy agreement carefully.|請仔細閱讀租約。|At the end of the tenancy, the deposit will be returned.|租期結束時押金會退還。
+texture|I like the texture of this fabric.|我喜歡這塊布料的質地。|The cream has a light texture.|這款乳霜質地很輕盈。
+theatergoer|The show is popular with theatergoers.|這齣戲很受戲迷歡迎。|Theatergoers can park free after 6 p.m.|觀眾晚上六點後可以免費停車。
+thrift|Thrift is important for a small business.|節儉對小企業很重要。|The thrift shop sells used books and clothes.|這家二手店賣舊書和舊衣服。
+torque|Use a wrench to apply the right torque.|用扳手施加適當的扭力。|The new motor has high torque.|新馬達扭力很大。
+toxin|The filter removes toxins from the water.|濾水器可以去除水中的毒素。|Exercise helps the body get rid of toxins.|運動幫助身體排出毒素。
+transformative|It was a transformative experience for me.|這對我來說是一次改變人生的經驗。|The program had a transformative effect on the town.|這個計畫對小鎮產生了巨大的影響。
+troubleshooting|Basic troubleshooting can fix most problems.|基本的故障排除可以解決大部分問題。|He spent an hour troubleshooting the printer.|他花了一個小時排除印表機的故障。
+turnout|Voter turnout was low this year.|今年的投票率很低。|The turnout for the event exceeded expectations.|活動參加人數超出預期。
+undeniable|Her talent is undeniable.|她的才華無庸置疑。|There is undeniable evidence that sales are falling.|有確鑿的證據顯示銷售正在下滑。
+unintentional|We apologize for any unintentional delay.|如有非故意造成的延誤，敬請見諒。|It was an unintentional error in the report.|這是報告中一個無心的錯誤。
+unresponsive|The supplier has been unresponsive to our e-mails.|供應商一直沒有回覆我們的信。|Restart the app if it is unresponsive.|如果應用程式沒有反應，請重新啟動。
+upfront|There are no upfront fees.|不需要預付任何費用。|She was upfront about the problems.|她坦白說出了問題。
+upscale|They opened an upscale restaurant downtown.|他們在市中心開了一家高檔餐廳。|The brand targets upscale shoppers.|這個品牌鎖定高消費客群。
+vaccinate|Children are vaccinated at school.|孩子們在學校接種疫苗。|Please vaccinate your pet every year.|請每年幫寵物打疫苗。
+verdant|We walked through a verdant valley.|我們走過一片翠綠的山谷。|The park is verdant in spring.|春天的公園一片翠綠。
+verification|The bank requires identity verification.|銀行要求驗證身分。|Verification of your account may take two days.|帳戶驗證可能需要兩天。
+warfare|The two companies are engaged in price warfare.|兩家公司正在打價格戰。|The book describes naval warfare.|這本書描述海戰。
+workspace|The office offers shared workspace for freelancers.|這間辦公室提供自由工作者共享的工作空間。|Each employee has a personal workspace.|每位員工都有個人的工作空間。
