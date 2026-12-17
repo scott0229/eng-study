@@ -58,11 +58,14 @@ for r in rows:
         continue
     if w not in level or ORDER.index(lv) < ORDER.index(level[w]):
         level[w] = lv
-# 字表裡沒有、使用者要求手動補的字（2026-12-17 起）：一行「單字|等級」，接在那一級的最後面
+# 手動補的字和等級（2026-12-17 起）：一行「單字|等級」，接在那一級的最後面；原本就在字表裡的照這裡的等級搬過去。
+# 目前是 freckle，和 TSL（多益常考字表）裡原本不在 A1–C1 的 387 字（使用者要依難度放進多益 545／550–780／785–940，
+# 等級是 AI 照難易度和多益情境估的：A2、B1、B2）
 for line in (ROOT / "data/cefr_extra.txt").read_text(encoding="utf-8").splitlines():
     if line.strip():
         w, lv = line.split("|")
-        level.setdefault(w, lv)
+        level.pop(w, None)
+        level[w] = lv
 for lv in ORDER:
     words = [w for w in level if level[w] == lv]       # 照原始檔案的順序
     (ROOT / "data" / f"cefr_{lv.lower()}.txt").write_text("\n".join(words) + "\n", encoding="utf-8")

@@ -71,7 +71,6 @@ laudatory
 laud
 glitz
 glitzy
-automate
 apprehend
 athleticism
 acreage
@@ -253,7 +252,6 @@ retrospection
 wordage
 brevity
 uncanny
-tactic
 tactical
 tactically
 gambit
@@ -267,7 +265,6 @@ painstakingly
 contraption
 mesh
 enabler
-fluctuate
 fluctuation
 lyricist
 lyrical
@@ -368,7 +365,6 @@ loiter
 topple
 intrinsic
 intrinsically
-merit
 promotable
 clinch
 anonymity
@@ -556,7 +552,6 @@ moor
 solitary
 solitariness
 solitude
-adhere
 adhesion
 proscribe
 proscription
@@ -566,7 +561,6 @@ ingrate
 prise
 rickety
 consign
-consignment
 fete
 dole out
 opulent
@@ -612,7 +606,6 @@ fabled
 infernal
 infernally
 presentational
-embed
 plume
 happenstance
 reconcile
@@ -690,7 +683,6 @@ stringent
 astringent
 stringently
 standing
-economize
 breadwinner
 cosset
 counsel
@@ -808,7 +800,6 @@ skew
 subsist
 subsistence
 subsidy
-subsidize
 legion
 confrontational
 confrontationally
