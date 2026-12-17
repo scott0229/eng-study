@@ -251,7 +251,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .rftable th:last-child,.rftable td:last-child{padding-right:0;text-align:right}
 .rftable tr.on td{color:var(--ai);font-weight:600}
 #reset-count{margin-top:6px;font-size:calc(.88rem + 1px);padding:.65em 1.3em}   /* 測驗結果的膠囊比旁邊的設定鈕大一點；字大 1px、上下再高一點（使用者 2026-12-08 指定，原本 .88rem、上下 .55em） */
-@media (hover:hover){#reset-count:hover{border-color:var(--ink-faint);color:var(--ink)}}   /* 答題統計的膠囊：滑過只變亮、不變色，跟登出、刪除全部一樣（使用者 2026-12-17 要 hover 效果） */
+@media (hover:hover){#reset-count:hover{border-color:var(--ink-faint);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}}   /* 答題統計的膠囊：滑過只變亮、不變色，跟登出、刪除全部一樣（使用者 2026-12-17 要 hover 效果） */
 .count-val{color:var(--ink);font-variant-numeric:tabular-nums}
 /* 測驗結果：✗ 答錯 / ✓ 答對 */
 .count-x{color:var(--shu);font-weight:700}
@@ -1045,17 +1045,17 @@ header{display:flex;flex-direction:column;gap:14px}
   appearance:none;margin-left:auto;align-self:center;
   border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);
   color:var(--ink-soft);font-family:inherit;font-size:.8rem;padding:.25em .7em;cursor:pointer;
-  transition:border-color .12s,color .12s;
+  transition:border-color .12s,color .12s,background .12s;
 }
-@media (hover:hover){.weak-clear:hover{border-color:var(--ink-faint);color:var(--ink)}}   /* 滑過只變亮、不變色（使用者 2026-12-17 指定，原本變紅橘色） */
+@media (hover:hover){.weak-clear:hover{border-color:var(--ink-faint);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}}   /* 滑過只變亮、不變色（使用者 2026-12-17 指定，原本變紅橘色） */
 
 /* 單字表標題列的放大鏡：點一下打開搜尋框（靠右，後面接「清除標記」） */
 /* 原本是放大鏡圖示，使用者 2026-12-14 指定改成「搜尋」兩個字：樣子跟旁邊的按鈕（.weak-clear）一樣 */
 .asearch-btn{appearance:none;margin-left:auto;align-self:center;
   border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);color:var(--ink-soft);
   font-family:inherit;font-size:.8rem;padding:.25em .7em;cursor:pointer;
-  touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .12s,border-color .12s}
-@media (hover:hover){.asearch-btn:not([aria-expanded="true"]):hover{color:var(--ink);border-color:var(--ink-faint)}}   /* 滑過跟「刪除全部」「登出」一樣只變亮、不變色（使用者 2026-12-17 指定）；打開搜尋時照舊金色 */
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .12s,border-color .12s,background .12s}
+@media (hover:hover){.asearch-btn:not([aria-expanded="true"]):hover{color:var(--ink);border-color:var(--ink-faint);background:color-mix(in srgb,var(--ink) 10%,var(--card))}}   /* 滑過跟「刪除全部」「登出」一樣只變亮、不變色（使用者 2026-12-17 指定）；打開搜尋時照舊金色 */
 .asearch-btn[aria-expanded="true"]{color:var(--gold);border-color:var(--gold)}
 .asearch-btn:not([hidden]) ~ .weak-clear{margin-left:0}   /* 放大鏡藏起來時（題目表）不算：「重新統計」要自己靠右 */
 /* 「愛心 N」「✕ N」：圖示跟單字表每列的愛心（金色）、X（紅色）同色 */
