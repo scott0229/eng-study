@@ -1274,7 +1274,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <button class="setchip" data-set="x785" data-group="toeic" aria-pressed="false" title="多益 785–940 分：CEFR B2，2417 字"><span class="band">785–940分</span><span class="cnt">2,417</span></button>
       <button class="setchip" data-set="x945" data-group="toeic" aria-pressed="false" title="多益 945 分以上：CEFR C1，914 字"><span class="band">945分以上</span><span class="cnt">914</span></button>
       <!-- 多益常考（使用者 2026-12-17 要的）：TSL（多益常考字表）裡、CEFR A1–C1 沒收的字（outage、memo、shipment…），沒有官方分數對應，所以自己一顆 -->
-      <button class="setchip" data-set="xtsl" data-group="toeic" aria-pressed="false"><span class="band">多益常考</span><span class="cnt">387</span></button>
+      <button class="setchip" data-set="xtsl" data-group="toeic" aria-pressed="false"><span class="band">多益常考 TSL</span><span class="cnt">387</span></button>
       <button class="setchip" data-set="xphr" data-group="toeic" aria-pressed="false" title="多益常考的片語和搭配：585 個（沒有官方的分數對應，所以自己一類；使用者 2026-12-09 指定）"><span class="band">片語</span><span class="cnt">585</span></button>
       <button class="setchip" data-set="t10" data-group="toefl" aria-pressed="false" title="托福 2.5 分以下：CEFR A1–A2，2293 字（舊制 0–120 約 0–43 分）"><span class="band">2.5分</span><span class="cnt">2,293</span></button>
       <button class="setchip" data-set="t30" data-group="toefl" aria-pressed="false" title="托福 3–3.5 分：CEFR B1，2139 字（舊制 0–120 約 44–71 分）"><span class="band">3–3.5分</span><span class="cnt">2,139</span></button>
@@ -2048,8 +2048,9 @@ catch(e){ document.documentElement.classList.add("locked"); }
             state.selT = Date.now(); state.selDirty = true;
           }
         });
-        /* 多益常考是 2026-12-17 才加的：多益選著單字分數段的，每台裝置幫忙勾上一次（跟上面的片語一樣），之後使用者自己取消就不再動 */
-        if(!d.tslOn){
+        /* 多益常考是 2026-12-17 才加的：多益選著單字分數段的，每台裝置幫忙勾上一次（跟上面的片語一樣），之後使用者自己取消就不再動。
+           第一版（tslOn 1）有人沒勾到（使用者同一天回報），tslOn 2 再補一次 */
+        if((d.tslOn || 0) < 2){
           var tx = state.examSets.toeic;
           if(tx && tx.length && tx.indexOf("xtsl") === -1 && !(tx.length === 1 && tx[0] === "xphr")){
             tx.push("xtsl");
@@ -2138,7 +2139,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     try{
       localStorage.setItem(KEY, JSON.stringify({
         mode:state.mode, exam:state.exam, sets:state.sets, examSets:state.examSets,
-        phrOn:2, tslOn:1,
+        phrOn:2, tslOn:2,
         sound:state.sound, examples:state.examples, syl:state.syl, zhVoice:state.zhVoice, rtFsrs:state.rtFsrs, auto:state.auto, keys:state.keys, ansKeys:state.ansKeys, fold:state.fold, mixModes:state.mixModes, hard:state.hard, fxEvery2:state.fxEvery, playN:state.playN, playSp:state.playSp, playZh:state.playZh, playEx:state.playEx, again:state.again, retention2:state.retention, weak:state.weak,
         rt:state.rt, slow:state.slow,
         marks:state.marks, fsrs:state.fsrs, clozeMarks:state.clozeMarks, part:state.part, clozeOrder:state.clozeOrder, clozeLv:state.clozeLv, clozeRate:state.clozeRate, clozeTests:state.clozeTests, review:state.review, skip:state.skip,
@@ -8109,6 +8110,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
         var a = rs.sets && Array.isArray(rs.sets[x]) ? rs.sets[x].filter(function(l){ return EXAMS[x].indexOf(l) !== -1; }) : null;
         if(a) es[x] = a;
       });
+      // 還沒有「多益常考」的舊版網頁送上來的選擇（沒帶 tsl）：多益有選單字分數段就幫忙補勾（使用者 2026-12-17 指定預設要選入）
+      if(!rs.tsl && es.toeic && es.toeic.indexOf("xtsl") === -1 && es.toeic.some(function(l){ return /^x\d/.test(l); })) es.toeic.push("xtsl");
       var nsets = es[rs.exam] || EXAMS[rs.exam].slice();
       if(rs.exam !== state.exam || nsets.join() !== state.sets.join()){ state.exam = rs.exam; state.sets = nsets; listCache.key = null; changed = true; }
       if(state.mode !== "cloze" && !!rs.rv !== state.weak){ state.weak = !!rs.rv; state.queue = []; changed = true; }   // 別台選了／取消「複習」：下一張起換範圍
@@ -8205,7 +8208,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     }
     if(sentPrefs) body.prefs = {again:state.again, retention:state.retention, mix:mixList(), ex:state.examples ? 1 : 0, syl:state.syl ? 1 : 0, zv:state.zhVoice ? 1 : 0, rt:state.rtFsrs ? 1 : 0, an:state.auto, ky:state.keys, ak:state.ansKeys, hard:state.hard ? 1 : 0, fx2:state.fxEvery, pn:state.playN, ps:state.playSp ? 1 : 0, pz:state.playZh ? 1 : 0, pe:state.playEx ? 1 : 0, cr:state.clozeRate, lv:state.clozeLv ? 1 : 0, t:state.prefsT};
     if(sentNick) body.nick = {v:state.nick.v, t:state.nick.t};
-    if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, rv:rvTab() ? 1 : 0, t:state.selT};   // rv：第一排選著「複習」
+    if(sentSel) body.sel = {exam:state.exam, sets:state.examSets, rv:rvTab() ? 1 : 0, t:state.selT, tsl:1};   // tsl：這版認得「多益常考」   // rv：第一排選著「複習」
     if(sentPts >= 0){ body.dev = state.deviceId; body.pts = sentPts; body.ptsE = sentPtsE; }   // 這台拿到的分數，和這台上次歸零的時間
     body.lr = state.learnReset;                            // 這台上次清除學習紀錄的時間：比帳號的舊，伺服器就不收這台送的答對次數和 FSRS（還沒清的舊紀錄）
     if(sentLr) body.lrNew = 1;                             // 這台剛清除：請伺服器把帳號裡的也清掉
