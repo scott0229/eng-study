@@ -966,6 +966,9 @@ header{display:flex;flex-direction:column;gap:14px}
 .cnote{padding:12px 14px 13px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--card);text-align:left;font-size:.9rem;line-height:1.65;color:var(--ink)}   /* 單字說明（易混字、可數不可數），答完寫在四個答案的下面，樣式跟考點說明一樣（2026-12-16 使用者指定，public/notes.json） */
 .choice .czh{display:block;font-family:var(--f-ui);font-size:.88rem;line-height:1.4;color:var(--ink-soft);margin-top:.2em}   /* 照片描述作答後，敘述下面的中文翻譯（2026-12-15） */
 .choice .oline,.askq .oline{display:flex;align-items:center;gap:.3em}
+/* 中文翻譯接在英文後面同一行（使用者 2026-12-17 指定）：四格都放得下（不斷行、不壓到右邊的 ✓／✗、圖、印章）才這樣排，只要有一格放不下，四格全都照舊放第二行。由 fitZh() 量過再決定 */
+.choices.zin .choice .cw{white-space:nowrap}
+.choices.zin .choice .czh{display:inline;margin:0 0 0 .6em}
 .askq .oline{align-items:flex-start}   /* 問句可能兩行：喇叭對齊第一行 */
 .askq .ospk{margin-top:calc((1lh - 25px) / 2)}
 .choice .ospk,.askq .ospk{display:inline-flex;flex:none;margin-left:-.1em;padding:.22em;border-radius:6px;cursor:pointer;
@@ -4971,6 +4974,30 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(z.firstChild) z.removeChild(z.firstChild);
     z.insertBefore(ln, z.firstChild);
   }
+  // 中文翻譯放得下就接在英文同一行，四格一致（使用者 2026-12-17 指定）：先全部接上去量，只要有一格超出（右邊要留給 ✓／✗、圖、印章），全部放回第二行
+  function fitZh(box){
+    var zs = box.querySelectorAll(".choice .czh");
+    box.classList.remove("zin");
+    zs.forEach(function(zz){ if(zz._home){ zz._home.parentNode.insertBefore(zz, zz._home.nextSibling); } });
+    if(!zs.length || !box.offsetWidth) return;
+    zs.forEach(function(zz){
+      var ln = zz.previousElementSibling;
+      if(ln && ln.classList.contains("oline") && ln.lastChild){ zz._home = ln; ln.lastChild.appendChild(zz); }
+    });
+    box.classList.add("zin");
+    var ok = Array.prototype.every.call(box.querySelectorAll(".choice"), function(b){
+      var z = b.querySelector(".cw"); if(!z || !z.querySelector(".czh")) return true;
+      var br = b.getBoundingClientRect(), pr = parseFloat(getComputedStyle(b).paddingRight) || 0;
+      var room = b.classList.contains("hit") ? 64 : b.dataset.state === "right" || b.dataset.state === "wrong" ? Math.max(pr, 44) : pr;
+      return z.getBoundingClientRect().right <= br.right - room;
+    });
+    if(!ok){
+      box.classList.remove("zin");
+      zs.forEach(function(zz){ if(zz._home){ zz._home.parentNode.insertBefore(zz, zz._home.nextSibling); zz._home = null; } });
+    }
+  }
+  window.addEventListener("resize", function(){ document.querySelectorAll(".choices").forEach(fitZh); });
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ document.querySelectorAll(".choices").forEach(fitZh); });
   function optSpk(c, i){
     var b = document.createElement("span"); b.className = "ospk"; b.setAttribute("role", "button"); b._key = c.id + ":" + i;
     b.setAttribute("aria-label", i < 0 ? "唸問句" : "唸 (" + "ABCD".charAt(i) + ")"); b.title = b.getAttribute("aria-label");
@@ -5327,6 +5354,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       b.addEventListener("click", function(){ pick(c); });
       el.choices.appendChild(b);
     });
+    fitZh(el.choices);
     // 單字說明：答完寫在四個答案的下面（使用者 2026-12-16 指定，public/notes.json；沒有說明的字不寫）
     var nt = state.revealed && !state.current.cloze && NOTES[state.current.w];
     if(nt){
@@ -7666,6 +7694,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       b.addEventListener("click", function(){ frqPick(o.w, right); });
       ch.appendChild(b);
     });
+    fitZh(ch);
     var more = frPending().filter(function(y){ return y.id !== x.id; }).length;
     $("frq-next").hidden = !done;
     $("frq-next").textContent = more ? "下一題（還有 " + more + " 題）" : "完成";
