@@ -189,7 +189,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .emrow #acct-email{min-width:0}
 .outbtn{appearance:none;flex:none;border:1px solid var(--rule-strong);border-radius:6px;background:none;padding:.28em .7em;margin:2px 0 0;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft)}
 .outbtn.in{border-color:var(--ai);background:var(--ai-wash);padding:.38em .9em;margin:0;font-size:.9rem;font-weight:600;color:var(--ai)}
-#acct-out{transition:border-color .12s,color .12s}@media (hover:hover){#acct-out:not(.in):hover{border-color:var(--shu);color:var(--shu)}}   /* 帳號對話框的「登出」滑鼠移上去：框和字變色、不加底色，跟下面「全部彩蛋」等按鈕一樣（使用者 2026-12-17 要 hover 效果，要參考既有作法）*/
+#acct-out{transition:border-color .12s,color .12s}@media (hover:hover){#acct-out:not(.in):hover{border-color:var(--ink-faint);color:var(--ink)}}   /* 帳號對話框的「登出」滑鼠移上去：框和字只變亮、不變色、不加底色（使用者 2026-12-17 指定） */
 /* 「所有特效」對話框：一列一個特效（只有名字；說明小字使用者 2026-12-09 說不用），右邊圓形的播放鈕；手機上太高就在對話框裡捲 */
 #fxdlg{overflow:hidden;padding-bottom:6px}
 #fxdlg-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-14px;padding-right:14px}   /* 捲軸放到右邊的留白裡，不要貼著播放鈕 */
@@ -1039,7 +1039,7 @@ header{display:flex;flex-direction:column;gap:14px}
   color:var(--ink-soft);font-family:inherit;font-size:.8rem;padding:.25em .7em;cursor:pointer;
   transition:border-color .12s,color .12s;
 }
-@media (hover:hover){.weak-clear:hover{border-color:var(--shu);color:var(--shu)}}
+@media (hover:hover){.weak-clear:hover{border-color:var(--ink-faint);color:var(--ink)}}   /* 滑過只變亮、不變色（使用者 2026-12-17 指定，原本變紅橘色） */
 
 /* 單字表標題列的放大鏡：點一下打開搜尋框（靠右，後面接「清除標記」） */
 /* 原本是放大鏡圖示，使用者 2026-12-14 指定改成「搜尋」兩個字：樣子跟旁邊的按鈕（.weak-clear）一樣 */
@@ -1047,7 +1047,7 @@ header{display:flex;flex-direction:column;gap:14px}
   border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);color:var(--ink-soft);
   font-family:inherit;font-size:.8rem;padding:.25em .7em;cursor:pointer;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .12s,border-color .12s}
-@media (hover:hover){.asearch-btn:not([aria-expanded="true"]):hover{color:var(--shu);border-color:var(--shu)}}   /* 滑過跟「刪除全部」「登出」一樣：框和字變紅橘色（使用者 2026-12-17 要 hover 統一）；打開搜尋時照舊金色 */
+@media (hover:hover){.asearch-btn:not([aria-expanded="true"]):hover{color:var(--ink);border-color:var(--ink-faint)}}   /* 滑過跟「刪除全部」「登出」一樣只變亮、不變色（使用者 2026-12-17 指定）；打開搜尋時照舊金色 */
 .asearch-btn[aria-expanded="true"]{color:var(--gold);border-color:var(--gold)}
 .asearch-btn:not([hidden]) ~ .weak-clear{margin-left:0}   /* 放大鏡藏起來時（題目表）不算：「重新統計」要自己靠右 */
 /* 「愛心 N」「✕ N」：圖示跟單字表每列的愛心（金色）、X（紅色）同色 */
