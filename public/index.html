@@ -4724,7 +4724,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
         else{ b.className = "blank cur"; b.textContent = lab(n); }
       }else if(q && filled(q)){ b.className = "fill done"; b.textContent = q.w; }
       else{ b.className = "blank"; b.textContent = lab(n); }
-      if(onGo && q && q !== c){ b.classList.add("go"); b.setAttribute("role", "button"); b.title = "切到第 " + lab(n) + " 小題"; b.addEventListener("click", function(e){ e.stopPropagation(); onGo(q); }); }
+      if(onGo && q && q !== c){ b.classList.add("go"); b.setAttribute("role", "button"); b.setAttribute("aria-label", "第 " + lab(n) + " 小題"); b.addEventListener("click", function(e){ e.stopPropagation(); onGo(q); }); }
       body.appendChild(b);
     });
     box.appendChild(body);
@@ -4755,7 +4755,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var nos = document.createElement("div"); nos.className = "rqns";   // 這一大題的小題編號一排：橘框＝現在這一題，點別的數字切過去
     set.forEach(function(x, i){
       var no = document.createElement("button"); no.type = "button"; no.className = x === c ? "rqn cur" : "rqn"; no.textContent = i + 1;
-      if(x !== c){ no.title = "切到第 " + (i + 1) + " 小題"; no.addEventListener("click", function(e){ e.stopPropagation(); switchSub(x); }); }
+      if(x !== c){ no.setAttribute("aria-label", "第 " + (i + 1) + " 小題"); no.addEventListener("click", function(e){ e.stopPropagation(); switchSub(x); }); }
       else no.setAttribute("aria-current", "true");
       nos.appendChild(no);
     });
@@ -5162,7 +5162,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var nos = document.createElement("div"); nos.className = "rqns";
     set.forEach(function(x, i){
       var no = document.createElement("button"); no.type = "button"; no.className = x === c ? "rqn cur" : "rqn"; no.textContent = i + 1;
-      if(x !== c){ no.title = "切到第 " + (i + 1) + " 小題"; no.addEventListener("click", function(e){ e.stopPropagation(); switchSub(x); }); }
+      if(x !== c){ no.setAttribute("aria-label", "第 " + (i + 1) + " 小題"); no.addEventListener("click", function(e){ e.stopPropagation(); switchSub(x); }); }
       else no.setAttribute("aria-current", "true");
       nos.appendChild(no);
     });
