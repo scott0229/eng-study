@@ -1238,12 +1238,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="presets">
         <!-- 2026-12-16 使用者指定：考試的切換搬進帳號對話框的「備考項目」（預設多益），這一排換成這個考試的單字／片語／考題。
              單字＝第二排是分數段（不含片語）；片語＝只練片語，第二排不出現；考題＝多益才有（原本模式那一排的「模擬考題」搬到這裡） -->
-        <button data-tab="word" aria-pressed="true" title="練這個考試的單字（點目前選的這顆可以收合／打開下面的分數段）"><span class="tn">多益單字</span></button>
-        <button data-tab="phr" aria-pressed="false" title="練這個考試常考的片語和搭配"><span class="tn">多益片語</span></button>
+        <button data-tab="word" aria-pressed="true"><span class="tn">多益單字</span></button>
+        <button data-tab="phr" aria-pressed="false"><span class="tn">多益片語</span></button>
         <!-- 複習（使用者 2026-12-08 加的）：跟考試一樣是單選的一格（選了它考試都不亮、分數段那一排收起來），亮的顏色也跟考試一樣。
              選了就只練加強複習清單裡的字，全部的，不分考試和分數段（state.weak）；點任何一個考試回到一般練習 -->
-        <button id="mode-cloze" aria-pressed="false" title="多益考題：句子填空、段落填空、閱讀理解（點右邊的設定圖示可以選隨機出題和測驗範圍）"><span class="mcl">多益考題</span><span class="mset" role="button" aria-label="出題設定" title="出題設定"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></button>
-        <button id="exam-review" aria-pressed="false" title="只練加強複習清單裡的字（全部，不分考試和分數段）；點考試回到一般練習">複習</button>
+        <button id="mode-cloze" aria-pressed="false"><span class="mcl">多益考題</span><span class="mset" role="button" aria-label="出題設定" title="出題設定"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></button>
+        <button id="exam-review" aria-pressed="false">複習</button>
       </div>
     </div>
     <div class="sets folded" id="sets">   <!-- 一打開網頁就是收起來的（使用者 2026-12-09 指定；之前是開始答題才收）；點第一排目前的考試打開 -->
@@ -1275,15 +1275,15 @@ catch(e){ document.documentElement.classList.add("locked"); }
   <header>
     <div class="modebar">
       <div class="seg sepd" role="group" aria-label="單字的練習方式">
-        <button id="mode-card" aria-pressed="true" title="看英文，從四個中文意思選一個">英→中</button>
-        <button id="mode-zh" aria-pressed="false" title="看中文，從四個英文單字選一個">中→英</button>
-        <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個" hidden>聽音</button>   <!-- 聽音先隱藏（使用者 2026-12-12 指定） -->
-        <button id="mode-mix" aria-pressed="false" title="英→中、中→英混著出題，每一題隨機一種">混合</button>
+        <button id="mode-card" aria-pressed="true">英→中</button>
+        <button id="mode-zh" aria-pressed="false">中→英</button>
+        <button id="mode-listen" aria-pressed="false" hidden>聽音</button>   <!-- 聽音先隱藏（使用者 2026-12-12 指定） -->
+        <button id="mode-mix" aria-pressed="false">混合</button>
         <!-- 播放（使用者 2026-12-13 指定）：只有第一排選著「複習」時出現。不用作答，一直唸下去：唸單字 → 亮出中文 → 再唸一次 → 換下一個。再點一下或點別的模式停 -->
-        <button id="mode-play" aria-pressed="false" aria-label="朗讀" hidden title="不用作答，自動一個接一個唸加強複習的字；朗讀中再點一下暫停">朗讀</button>
+        <button id="mode-play" aria-pressed="false" aria-label="朗讀" hidden>朗讀</button>
       </div>
       <!-- 偏好設定（使用者 2026-12-16 指定）：練習方式右邊一顆，點了直接打開偏好設定對話框（#advdlg），跟帳號對話框裡那一列是同一個 -->
-      <div class="seg prefseg"><button id="pref-open" type="button" aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題、鍵盤">偏好設定</button></div>
+      <div class="seg prefseg"><button id="pref-open" type="button" aria-haspopup="dialog">偏好設定</button></div>
     </div>
     <!-- 帳號對話框：這台裝置現在登入的是誰、登出／登入，還有例句、複習頻率兩個設定。樣式跟複習頻率的對話框一樣 -->
     <dialog class="lvstats rfdlg" id="acctdlg" aria-label="帳號" tabindex="-1">
@@ -1375,7 +1375,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
           <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
         <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
-          <span>字卡顯示例句</span><span class="tgl" aria-hidden="true"></span>
+          <span>單字卡片顯示例句</span><span class="tgl" aria-hidden="true"></span>
         </button>
         <!-- 音節（使用者 2026-12-09 指定做成開關，預設關）：答完後字卡的單字標出音節斷點和重音 -->
         <button class="setrow" id="sylsw" type="button" role="switch" aria-checked="false" title="答完後在字卡的單字上標出音節斷點，重音那一節是金色">
