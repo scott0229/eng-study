@@ -5201,7 +5201,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var p2 = c.part === "p2";                 // 應答問題：問句和回應都只用聽的，作答後才寫出來、才有「中」
     var talk = isTalk(c);                     // P3／P4：作答後才有「中」（原文的翻譯），作答前給了等於先看到內容
     // 作答前按右上角的「中」才在卡片下方顯示整句翻譯；作答後翻譯直接顯示，「中」也拿掉（使用者 2026-12-16 指定）
-    el.cardex.hidden = !(state.showZh || state.revealed) || p1 || ((talk || p2) && !state.revealed);
+    el.cardex.hidden = !(state.showZh || state.revealed) || p1 || ((talk || p2) && !state.revealed)
+      || (talk && histPos !== -1 && tkOpen !== p1Key(c));   // P3／P4 回溯時翻譯也先收起來，按「顯示文字內容」才跟原文一起出現（使用者 2026-12-17 指定：內容太多影響觀看）
     el.cardZh.hidden = p1 || talk || p2 || state.revealed;
     el.cardZh.setAttribute("aria-pressed", state.showZh ? "true" : "false");
     el.cardZh.title = state.showZh ? "收起中文翻譯" : "顯示中文翻譯";
