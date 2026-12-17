@@ -189,6 +189,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .emrow #acct-email{min-width:0}
 .outbtn{appearance:none;flex:none;border:1px solid var(--rule-strong);border-radius:6px;background:none;padding:.28em .7em;margin:2px 0 0;cursor:pointer;font-family:inherit;font-size:.8rem;color:var(--ink-soft)}
 .outbtn.in{border-color:var(--ai);background:var(--ai-wash);padding:.38em .9em;margin:0;font-size:.9rem;font-weight:600;color:var(--ai)}
+#acct-out{transition:border-color .12s,color .12s}@media (hover:hover){#acct-out:not(.in):hover{border-color:var(--ink-faint);color:var(--ink)}}   /* 帳號對話框的「登出」滑鼠移上去：框和字只變亮、不變色、不加底色（使用者 2026-12-17 指定） */
 /* 「所有特效」對話框：一列一個特效（只有名字；說明小字使用者 2026-12-09 說不用），右邊圓形的播放鈕；手機上太高就在對話框裡捲 */
 #fxdlg{overflow:hidden;padding-bottom:6px}
 #fxdlg-list{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin-right:-14px;padding-right:14px}   /* 捲軸放到右邊的留白裡，不要貼著播放鈕 */
@@ -1038,7 +1039,7 @@ header{display:flex;flex-direction:column;gap:14px}
   color:var(--ink-soft);font-family:inherit;font-size:.8rem;padding:.25em .7em;cursor:pointer;
   transition:border-color .12s,color .12s;
 }
-@media (hover:hover){.weak-clear:hover{border-color:var(--shu);color:var(--shu)}}
+@media (hover:hover){.weak-clear:hover{border-color:var(--ink-faint);color:var(--ink)}}   /* 滑過只變亮、不變色（使用者 2026-12-17 指定，原本變紅橘色） */
 
 /* 單字表標題列的放大鏡：點一下打開搜尋框（靠右，後面接「清除標記」） */
 /* 原本是放大鏡圖示，使用者 2026-12-14 指定改成「搜尋」兩個字：樣子跟旁邊的按鈕（.weak-clear）一樣 */
@@ -1046,7 +1047,7 @@ header{display:flex;flex-direction:column;gap:14px}
   border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);color:var(--ink-soft);
   font-family:inherit;font-size:.8rem;padding:.25em .7em;cursor:pointer;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .12s,border-color .12s}
-@media (hover:hover){.asearch-btn:hover{color:var(--gold);border-color:var(--gold)}}
+@media (hover:hover){.asearch-btn:not([aria-expanded="true"]):hover{color:var(--ink);border-color:var(--ink-faint)}}   /* 滑過跟「刪除全部」「登出」一樣只變亮、不變色（使用者 2026-12-17 指定）；打開搜尋時照舊金色 */
 .asearch-btn[aria-expanded="true"]{color:var(--gold);border-color:var(--gold)}
 .asearch-btn:not([hidden]) ~ .weak-clear{margin-left:0}   /* 放大鏡藏起來時（題目表）不算：「重新統計」要自己靠右 */
 /* 「愛心 N」「✕ N」：圖示跟單字表每列的愛心（金色）、X（紅色）同色 */
@@ -1193,7 +1194,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <button class="utext frinv" id="fr-inv" type="button" hidden>通知</button>
       <span class="usep" id="fr-inv-sep" aria-hidden="true" hidden></span>
       <!-- 分數：連續答對到放特效的那一刻，把這幾題的分數一次加上去；單字越難、連對越久、困難模式加越多（見 scoreFor），這個帳號每台裝置加起來 -->
-      <button class="score" id="score" type="button" title="分數：連續答對到放特效時，把這幾題的分數一次加上去。每題＝單字的星數 × 模式（簡單 1、困難 2）× 連對倍數（每連對 5 題加一倍，最高 5 倍）。還沒到就答錯，這幾題不算分。每 10,000 分依序多一個圖示：拉炮、煙火、星星、獎牌、獎盃、皇冠，最多六個。點一下可以把分數歸零（會先問）">
+      <button class="score" id="score" type="button" aria-label="分數">
         <!-- 分數旁邊的圖示（使用者 2026-12-08 指定；2026-12-13 從每 2,000 分改成每 10,000 分）：每 10,000 分依序多一個，最多六個——拉炮（0–9,999）、煙火（10,000 起）、
              星星（20,000 起）、獎牌（30,000 起）、獎盃（40,000 起）、皇冠（50,000 以上）。六個都在這裡，renderTop 照分數顯示前幾個 -->
         <span class="score-icons" id="score-icons"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
@@ -1237,12 +1238,12 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="presets">
         <!-- 2026-12-16 使用者指定：考試的切換搬進帳號對話框的「備考項目」（預設多益），這一排換成這個考試的單字／片語／考題。
              單字＝第二排是分數段（不含片語）；片語＝只練片語，第二排不出現；考題＝多益才有（原本模式那一排的「模擬考題」搬到這裡） -->
-        <button data-tab="word" aria-pressed="true" title="練這個考試的單字（點目前選的這顆可以收合／打開下面的分數段）"><span class="tn">多益單字</span></button>
-        <button data-tab="phr" aria-pressed="false" title="練這個考試常考的片語和搭配"><span class="tn">多益片語</span></button>
+        <button data-tab="word" aria-pressed="true"><span class="tn">多益單字</span></button>
+        <button data-tab="phr" aria-pressed="false"><span class="tn">多益片語</span></button>
         <!-- 複習（使用者 2026-12-08 加的）：跟考試一樣是單選的一格（選了它考試都不亮、分數段那一排收起來），亮的顏色也跟考試一樣。
              選了就只練加強複習清單裡的字，全部的，不分考試和分數段（state.weak）；點任何一個考試回到一般練習 -->
-        <button id="mode-cloze" aria-pressed="false" title="多益考題：句子填空、段落填空、閱讀理解（點右邊的設定圖示可以選隨機出題和測驗範圍）"><span class="mcl">多益考題</span><span class="mset" role="button" aria-label="出題設定" title="出題設定"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></button>
-        <button id="exam-review" aria-pressed="false" title="只練加強複習清單裡的字（全部，不分考試和分數段）；點考試回到一般練習">複習</button>
+        <button id="mode-cloze" aria-pressed="false"><span class="mcl">多益考題</span><span class="mset" role="button" aria-label="出題設定" title="出題設定"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span></button>
+        <button id="exam-review" aria-pressed="false">複習</button>
       </div>
     </div>
     <div class="sets folded" id="sets">   <!-- 一打開網頁就是收起來的（使用者 2026-12-09 指定；之前是開始答題才收）；點第一排目前的考試打開 -->
@@ -1274,15 +1275,15 @@ catch(e){ document.documentElement.classList.add("locked"); }
   <header>
     <div class="modebar">
       <div class="seg sepd" role="group" aria-label="單字的練習方式">
-        <button id="mode-card" aria-pressed="true" title="看英文，從四個中文意思選一個">英→中</button>
-        <button id="mode-zh" aria-pressed="false" title="看中文，從四個英文單字選一個">中→英</button>
-        <button id="mode-listen" aria-pressed="false" title="聽發音，從四個中文意思選一個" hidden>聽音</button>   <!-- 聽音先隱藏（使用者 2026-12-12 指定） -->
-        <button id="mode-mix" aria-pressed="false" title="英→中、中→英混著出題，每一題隨機一種">混合</button>
+        <button id="mode-card" aria-pressed="true">英→中</button>
+        <button id="mode-zh" aria-pressed="false">中→英</button>
+        <button id="mode-listen" aria-pressed="false" hidden>聽音</button>   <!-- 聽音先隱藏（使用者 2026-12-12 指定） -->
+        <button id="mode-mix" aria-pressed="false">混合</button>
         <!-- 播放（使用者 2026-12-13 指定）：只有第一排選著「複習」時出現。不用作答，一直唸下去：唸單字 → 亮出中文 → 再唸一次 → 換下一個。再點一下或點別的模式停 -->
-        <button id="mode-play" aria-pressed="false" aria-label="朗讀" hidden title="不用作答，自動一個接一個唸加強複習的字；朗讀中再點一下暫停">朗讀</button>
+        <button id="mode-play" aria-pressed="false" aria-label="朗讀" hidden>朗讀</button>
       </div>
       <!-- 偏好設定（使用者 2026-12-16 指定）：練習方式右邊一顆，點了直接打開偏好設定對話框（#advdlg），跟帳號對話框裡那一列是同一個 -->
-      <div class="seg prefseg"><button id="pref-open" type="button" aria-haspopup="dialog" title="字卡顯示例句、音節、難度、特效、自動換題、鍵盤">偏好設定</button></div>
+      <div class="seg prefseg"><button id="pref-open" type="button" aria-haspopup="dialog">偏好設定</button></div>
     </div>
     <!-- 帳號對話框：這台裝置現在登入的是誰、登出／登入，還有例句、複習頻率兩個設定。樣式跟複習頻率的對話框一樣 -->
     <dialog class="lvstats rfdlg" id="acctdlg" aria-label="帳號" tabindex="-1">
@@ -1374,7 +1375,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
           <span class="setval"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
         </button>
         <button class="setrow" id="examples" type="button" role="switch" aria-checked="true" title="在字卡上顯示例句">
-          <span>字卡顯示例句</span><span class="tgl" aria-hidden="true"></span>
+          <span>單字卡片顯示例句</span><span class="tgl" aria-hidden="true"></span>
         </button>
         <!-- 音節（使用者 2026-12-09 指定做成開關，預設關）：答完後字卡的單字標出音節斷點和重音 -->
         <button class="setrow" id="sylsw" type="button" role="switch" aria-checked="false" title="答完後在字卡的單字上標出音節斷點，重音那一節是金色">
@@ -1412,7 +1413,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <button class="lvx" id="kbdlg-x" type="button" title="關閉" aria-label="關閉">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
-      <div class="rfsec"><div class="rfh fxdlg-h">鍵盤設定</div><div class="rfd">選了別的動作正在用的鍵，兩個會互換。</div></div>
+      <div class="rfsec"><div class="rfh fxdlg-h">鍵盤設定</div></div>
       <div class="setrows" id="kb-rows">
         <div class="setrow static"><span>標為複習</span><span class="fxopts kbopts" data-act="heart" role="group" aria-label="標為複習用哪個鍵"></span></div>
         <div class="setrow static"><span>例句翻譯</span><span class="fxopts kbopts" data-act="zh" role="group" aria-label="例句翻譯用哪個鍵"></span></div>
@@ -5749,7 +5750,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
   function setSkipBtn(x, w){
     var on = !!state.skip[w];
     x.setAttribute("aria-pressed", on ? "true" : "false");
-    x.title = on ? "這個字不考：再點一次取消" : "點一下：這個字不用考";
+    x.title = on ? "這個字不考：再點一次取消" : "這個單字以後不再考";
     x.setAttribute("aria-label", (on ? "取消不考 " : "不用考 ") + w);
   }
 
