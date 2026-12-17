@@ -386,3 +386,375 @@ acclaim|B2
 chronic|B2
 deteriorate|B2
 videoconference|B2
+job opening|B1
+job applicant|B1
+job interview|A2
+job description|B1
+job fair|B1
+hiring manager|B1
+human resources|B1
+personnel department|B2
+performance review|B1
+job performance|B1
+staff meeting|A2
+board meeting|B1
+board of directors|B1
+conference call|B1
+conference room|A2
+meeting agenda|B1
+meeting minutes|B2
+business card|A2
+business trip|A2
+business hours|A2
+business partner|B1
+office supplies|A2
+office building|A2
+office manager|B1
+office space|B1
+head office|B1
+branch office|B1
+front desk|A2
+key card|B1
+security guard|A2
+name tag|A2
+dress code|B1
+sick leave|B1
+annual leave|B1
+paid leave|B1
+time sheet|B1
+overtime pay|B1
+pay raise|B1
+pay slip|B2
+payroll department|B2
+employee benefits|B1
+health insurance|B1
+retirement plan|B2
+training session|B1
+orientation session|B2
+employee handbook|B1
+team leader|A2
+team member|A2
+team building|B1
+sales representative|B1
+customer service|A2
+customer satisfaction|B1
+customer feedback|B1
+customer complaint|B1
+expense report|B1
+annual report|B1
+financial statement|B2
+sales figures|B1
+profit margin|B2
+cash flow|B2
+operating costs|B2
+budget proposal|B2
+fiscal year|B2
+tax return|B1
+sales tax|B1
+interest rate|B1
+bank statement|B1
+bank transfer|B1
+account number|A2
+billing address|B1
+payment method|B1
+payment plan|B1
+down payment|B2
+due date|A2
+late fee|B1
+service charge|B1
+price quote|B2
+purchase order|B2
+order form|B1
+order number|A2
+travel expenses|B1
+stock price|B1
+market share|B2
+marketing campaign|B1
+advertising campaign|B1
+target market|B2
+market research|B1
+focus group|B2
+press release|B2
+press conference|B1
+sales target|B1
+sales department|A2
+product launch|B2
+brand name|B1
+trade show|B1
+sales pitch|B2
+customer base|B2
+mailing list|B1
+special offer|A2
+gift certificate|B1
+gift card|A2
+loyalty program|B2
+membership fee|B1
+discount coupon|A2
+display case|B1
+display window|B1
+checkout counter|B1
+cash register|B1
+shopping cart|A2
+shopping bag|A2
+shopping mall|A2
+shopping district|B1
+sales receipt|B1
+price tag|A2
+store credit|B1
+return policy|B1
+refund policy|B1
+store manager|A2
+sales associate|B2
+sales clerk|B1
+clearance sale|B1
+grand opening|B1
+product line|B2
+product catalog|B1
+user manual|B1
+instruction manual|B1
+serial number|B1
+warranty card|B1
+spare part|B1
+replacement part|B2
+shipping fee|A2
+shipping address|B1
+shipping company|B1
+tracking number|B1
+delivery date|A2
+delivery service|B1
+delivery truck|A2
+loading dock|B2
+shipping container|B1
+packing slip|B2
+bulk order|B2
+supply chain|B2
+storage room|A2
+storage space|B1
+inventory list|B2
+assembly line|B1
+production line|B1
+production schedule|B2
+manufacturing plant|B2
+quality control|B2
+safety regulations|B2
+safety inspection|B2
+safety equipment|B1
+safety goggles|B1
+hard hat|B1
+fire alarm|A2
+fire drill|B1
+fire exit|A2
+fire extinguisher|B1
+emergency exit|A2
+power outage|B1
+power supply|B1
+maintenance work|B1
+maintenance crew|B2
+repair shop|A2
+boarding pass|A2
+boarding gate|B1
+baggage claim|B1
+baggage allowance|B2
+carry-on bag|B1
+flight attendant|A2
+departure time|A2
+arrival time|A2
+departure lounge|B2
+security check|B1
+customs declaration|B2
+travel agency|A2
+travel itinerary|B2
+round-trip ticket|B1
+one-way ticket|B1
+window seat|A2
+aisle seat|B1
+connecting flight|B1
+tourist attraction|B1
+tourist information center|B2
+guided tour|B1
+sightseeing tour|B1
+passport control|B2
+room service|A2
+hotel lobby|A2
+wake-up call|B1
+double room|A2
+single room|A2
+room rate|B1
+reservation number|B1
+confirmation number|B1
+daily special|B1
+set menu|B1
+dining area|B1
+outdoor seating|B1
+banquet hall|B2
+catering service|B2
+kitchen staff|B1
+food court|A2
+parking lot|A2
+parking garage|B1
+parking space|A2
+parking permit|B2
+parking ticket|B1
+public transportation|B1
+train station|A2
+subway station|A2
+bus route|B1
+bus schedule|A2
+train schedule|A2
+ticket counter|A2
+ticket office|A2
+road construction|B1
+traffic congestion|B2
+traffic report|B1
+detour sign|B2
+traffic sign|A2
+speed limit|A2
+pedestrian crossing|B2
+gas station|A2
+rental car|A2
+car rental|B1
+software update|B1
+computer system|A2
+technical support|B1
+help desk|B1
+data entry|B2
+online form|A2
+online banking|B1
+e-mail address|A2
+phone number|A2
+voice mail|B1
+extension number|B1
+fax machine|A2
+copy machine|A2
+filing cabinet|B1
+bulletin board|A2
+power cord|B1
+light bulb|A2
+password reset|B2
+real estate agent|B1
+rental agreement|B2
+security deposit|B2
+floor plan|B1
+apartment complex|B1
+construction site|B1
+construction project|B1
+building permit|B2
+building manager|B1
+property manager|B2
+utility bill|B1
+moving company|B1
+renovation work|B2
+storage unit|B1
+awards ceremony|B1
+opening ceremony|B1
+keynote speaker|B2
+keynote speech|B2
+guest speaker|B1
+registration fee|B1
+registration desk|B1
+registration form|B1
+sign-up sheet|B1
+fund-raising event|B2
+farewell party|B1
+retirement party|B1
+company picnic|B1
+year-end party|B1
+art exhibition|B1
+concert hall|A2
+community center|B1
+city council|B1
+city hall|A2
+local resident|B1
+volunteer work|B1
+business plan|B1
+business deal|B1
+terms and conditions|B2
+contract renewal|B2
+deadline extension|B2
+project manager|A2
+project proposal|B1
+progress report|B1
+sales report|B1
+board member|B1
+company policy|B1
+company newsletter|B1
+job title|B1
+work schedule|A2
+work environment|B1
+work experience|A2
+labor costs|B2
+news article|A2
+book review|B1
+editor in chief|B2
+publishing company|B1
+magazine subscription|B1
+TV commercial|A2
+radio station|A2
+medical checkup|B1
+medical records|B2
+dental clinic|B1
+waiting room|A2
+fitness center|A2
+first aid|B1
+waiting area|A2
+lounge area|B1
+break room|B1
+staff lounge|B1
+coffee machine|A2
+vending machine|B1
+water fountain|B1
+potted plant|B1
+picnic table|A2
+park bench|A2
+street vendor|B1
+flower shop|A2
+hardware store|B1
+convenience store|A2
+dry cleaner|B1
+post office box|B1
+office furniture|B1
+lamppost|B1
+streetlight|B1
+railing|B1
+wheelbarrow|B2
+stepladder|B2
+scaffolding|B2
+crosswalk|B1
+staircase|B1
+stairway|B1
+countertop|B2
+shelving unit|B2
+awning|B2
+canopy|B2
+pier|B1
+sailboat|A2
+lawn mower|B1
+watering can|B1
+garden hose|B1
+rake|B1
+shovel|B1
+bulldozer|B2
+forklift|B2
+billboard|B1
+archway|B2
+patio|B1
+planter|B2
+flowerpot|B1
+podium|B1
+lectern|B2
+easel|B2
+whiteboard|A2
+clipboard|B1
+stroller|B1
+doormat|B1
+windowsill|B1
+skylight|B2
+headset|B1
+toolbox|A2
+hanger|B1
+mannequin|B2
+traffic cone|B1
+street sign|A2
+bicycle rack|B1
+trash bin|A2
+recycling bin|B1

@@ -1,0 +1,372 @@
+job opening|The job opening was posted on our website last week.|這個職缺上週已經公告在我們的網站上。|Please send your résumé if you are interested in the job opening.|如果你對這個職缺有興趣，請寄履歷過來。
+job applicant|We interviewed one job applicant this morning.|我們今天早上面試了一位求職者。|The job applicant brought three letters of reference.|這位求職者帶了三封推薦信。
+job interview|Please arrive ten minutes early for the job interview.|面試請提早十分鐘到。|He prepared for the job interview by researching the company.|他為了這次工作面試先研究了這家公司。
+job description|The job description lists all the main duties.|職務說明列出了所有主要的工作內容。|Her current tasks go far beyond her job description.|她現在做的事遠超過她的職務說明。
+job fair|I met the hiring manager at a job fair.|我是在就業博覽會上認識那位招募經理的。|The university holds a job fair every spring.|這所大學每年春天都會舉辦就業博覽會。
+hiring manager|Send your application directly to the hiring manager.|請把應徵資料直接寄給用人主管。|The hiring manager asked about my previous experience.|用人主管問了我之前的工作經驗。
+human resources|She has worked in human resources for ten years.|她在人力資源部門工作了十年。|Contact human resources if you have questions about your benefits.|對福利有疑問的話請聯絡人資部。
+personnel department|Your contract is kept in the personnel department.|你的合約存放在人事部。|Please ask the personnel department about vacation days.|休假天數的問題請洽人事部。
+performance review|My performance review is scheduled for next Tuesday.|我的績效考核排在下週二。|She got a raise after a positive performance review.|她在績效考核表現良好後獲得加薪。
+job performance|His job performance has improved a lot this year.|他今年的工作表現進步很多。|Managers discuss job performance with each staff member.|主管會跟每位員工討論工作表現。
+staff meeting|We discussed the new schedule at the staff meeting.|我們在員工會議上討論了新的班表。|Please don't be late for the staff meeting.|員工會議請不要遲到。
+board meeting|The CEO presented the results at the board meeting.|執行長在董事會議上報告了成果。|The board meeting lasted more than three hours.|董事會議開了三個多小時。
+board of directors|She was elected to the board of directors last year.|她去年當選為董事會成員。|The proposal needs approval from the board of directors.|這個提案需要董事會核准。
+conference call|Please dial in to the conference call five minutes early.|請提早五分鐘撥入電話會議。|The conference call was cut short because of a bad connection.|電話會議因為收訊不好提早結束了。
+conference room|Please book the conference room in advance.|請事先預約會議室。|The conference room has a large screen and a projector.|會議室裡有大螢幕和投影機。
+meeting agenda|Please add your topic to the meeting agenda.|請把你的議題加進會議議程。|The meeting agenda includes a budget review.|會議議程包含預算檢討。
+meeting minutes|Please check the meeting minutes for the final decision.|最後的決定請看會議記錄。|Who is taking the meeting minutes today?|今天誰負責做會議記錄？
+business card|I ran out of business cards at the trade show.|我在展覽上把名片都發完了。|Please put your business card in the box to enter the draw.|請把名片投進箱子參加抽獎。
+business trip|The company pays for meals during a business trip.|出差期間的餐費由公司支付。|I have to cancel my business trip because of the storm.|因為暴風雨，我得取消這次出差。
+business hours|Please call again during business hours.|請在營業時間內再來電。|The bank has extended its business hours on Saturdays.|這家銀行延長了週六的營業時間。
+business partner|We are meeting a new business partner from Korea.|我們要跟一位來自韓國的新合作夥伴見面。|A good business partner shares your goals.|好的合作夥伴會跟你有相同的目標。
+office supplies|Please order more office supplies before Friday.|請在週五前多訂一些辦公用品。|We spend too much on office supplies every month.|我們每個月花在辦公用品上的錢太多了。
+office building|The office building is closed on Sundays.|辦公大樓週日不開放。|There is a coffee shop on the first floor of the office building.|辦公大樓一樓有一家咖啡店。
+office manager|The office manager is in charge of ordering supplies.|行政主管負責訂購用品。|Our office manager organized the holiday party.|我們的行政主管籌辦了節日派對。
+office space|The firm rents office space on the tenth floor.|這家公司在十樓租了辦公空間。|Office space in this area is very expensive.|這一區的辦公空間很貴。
+head office|All contracts must be approved by the head office.|所有合約都必須經過總公司核准。|She was transferred to the head office last month.|她上個月調到總公司。
+branch office|The branch office reports to the head office.|分公司要向總公司報告。|He manages our branch office in Osaka.|他負責管理我們的大阪分公司。
+front desk|Visitors must sign in at the front desk.|訪客必須在櫃台登記。|Call the front desk if you need extra towels.|需要更多毛巾的話請打電話給櫃台。
+key card|I left my key card in the hotel room.|我把房卡留在飯店房間裡了。|Please return your key card when you check out.|退房時請歸還房卡。
+security guard|A security guard is on duty all night.|整晚都有警衛值班。|Ask the security guard to open the side door.|請警衛打開側門。
+name tag|Name tags are available at the registration desk.|名牌可以在報到處領取。|I forgot my name tag at the hotel.|我把名牌忘在飯店了。
+dress code|Please follow the dress code for the dinner.|晚宴請遵守服裝規定。|The dress code for the event is business formal.|這場活動的服裝規定是正式商務服裝。
+sick leave|Full-time employees get ten days of sick leave a year.|全職員工每年有十天病假。|You need a doctor's note for more than two days of sick leave.|病假超過兩天需要醫生證明。
+annual leave|Please apply for annual leave at least two weeks in advance.|請至少提前兩週申請年假。|She used her annual leave to travel to Europe.|她用年假去歐洲旅行。
+paid leave|The company offers fifteen days of paid leave.|公司提供十五天的有薪假。|Is this holiday counted as paid leave?|這個假日算有薪假嗎？
+time sheet|My time sheet shows forty hours this week.|我的工時表顯示這週工作了四十小時。|The manager must sign each time sheet.|每張工時表都要主管簽名。
+overtime pay|Overtime pay is one and a half times the normal rate.|加班費是平常時薪的一點五倍。|The new rules changed how overtime pay is calculated.|新規定改變了加班費的計算方式。
+pay raise|She asked her manager for a pay raise.|她向主管要求加薪。|The union is negotiating a pay raise for workers.|工會正在為員工爭取加薪。
+pay slip|Pay slips are sent by e-mail each month.|薪資單每個月以電子郵件寄送。|Please keep your pay slip for tax purposes.|請保留薪資單以便報稅。
+payroll department|The payroll department processes payments on the 25th.|薪資部門在每月 25 號處理薪資。|The payroll department made an error on my check.|薪資部門把我的薪資支票弄錯了。
+employee benefits|The handbook explains all employee benefits.|員工手冊說明了所有員工福利。|Good employee benefits help attract talented people.|好的員工福利有助於吸引人才。
+health insurance|Does the job offer health insurance?|這份工作有健康保險嗎？|Health insurance costs have gone up this year.|今年的健康保險費用上漲了。
+retirement plan|You can join the retirement plan after six months.|任職六個月後可以參加退休金計畫。|She asked for details about the retirement plan.|她詢問了退休金計畫的細節。
+training session|The training session will cover the new software.|這次培訓課程會介紹新軟體。|The training session starts at ten o'clock.|培訓課程十點開始。
+orientation session|The orientation session explains company policies.|新人說明會會說明公司的政策。|Lunch is provided during the orientation session.|新人說明會有提供午餐。
+employee handbook|The vacation policy is in the employee handbook.|休假規定寫在員工手冊裡。|The employee handbook was updated in January.|員工手冊在一月更新了。
+team leader|She was promoted to team leader last year.|她去年升為組長。|The team leader assigns tasks every morning.|組長每天早上分派工作。
+team member|We welcomed a new team member this week.|我們這週迎來一位新的團隊成員。|Please share the file with every team member.|請把檔案分享給每位團隊成員。
+team building|Team building activities help coworkers trust each other.|團隊建立活動能幫助同事互相信任。|We went hiking as part of a team building day.|我們去爬山，作為團隊建立日的一部分。
+sales representative|He works as a sales representative for a software company.|他在一家軟體公司當業務代表。|Our sales representative can visit your office.|我們的業務代表可以到您的辦公室拜訪。
+customer service|The store is famous for its excellent customer service.|這家店以優良的顧客服務聞名。|I waited on hold with customer service for an hour.|我打客服電話等了一個小時。
+customer satisfaction|We measure customer satisfaction through surveys.|我們用問卷調查來衡量顧客滿意度。|Our main goal is customer satisfaction.|我們的主要目標是顧客滿意度。
+customer feedback|Customer feedback on the new menu has been positive.|顧客對新菜單的回饋很正面。|Please share any customer feedback with the team.|有任何顧客回饋請跟團隊分享。
+customer complaint|Every customer complaint must be answered within a day.|每則顧客投訴都必須在一天內回覆。|The manager handled the customer complaint personally.|經理親自處理了這件顧客投訴。
+expense report|Attach all receipts to your expense report.|請把所有收據附在報帳單上。|My expense report was approved yesterday.|我的報帳單昨天核准了。
+annual report|The annual report will be published in March.|年度報告將在三月發布。|Shareholders received a copy of the annual report.|股東都收到了一份年報。
+financial statement|Investors carefully studied the financial statement.|投資人仔細研究了財務報表。|The financial statement must be checked by an auditor.|財務報表必須經過審計員查核。
+sales figures|The manager will present the latest sales figures.|經理會報告最新的銷售數字。|Sales figures dropped during the winter.|冬天的銷售數字下滑了。
+profit margin|Our profit margin on this product is small.|這項產品的利潤率很低。|Rising costs have reduced our profit margin.|成本上升讓我們的利潤率降低了。
+cash flow|Late payments are hurting our cash flow.|延遲付款正在影響我們的現金流。|The report shows a positive cash flow this year.|報告顯示今年的現金流為正。
+operating costs|Operating costs rose because of higher energy prices.|因為能源價格上漲，營運成本增加了。|Moving online lowered our operating costs.|轉到線上經營降低了我們的營運成本。
+budget proposal|Please include travel costs in the budget proposal.|請把差旅費列入預算提案。|The board rejected the first budget proposal.|董事會否決了第一份預算提案。
+fiscal year|Sales increased by ten percent this fiscal year.|這個會計年度的銷售成長了百分之十。|The new budget starts with the next fiscal year.|新預算從下個會計年度開始。
+tax return|An accountant helped me with my tax return.|有位會計師幫我處理報稅。|Keep these receipts for your tax return.|把這些收據留著報稅用。
+sales tax|Sales tax in this state is six percent.|這一州的銷售稅是百分之六。|You will see the sales tax on your receipt.|你會在收據上看到銷售稅。
+interest rate|We got a loan at a low interest rate.|我們以低利率借到了貸款。|Interest rates are expected to fall next year.|預計明年利率會下降。
+bank statement|My bank statement arrives at the start of each month.|我的銀行對帳單每個月初寄到。|Please provide a copy of your bank statement.|請提供一份銀行對帳單影本。
+bank transfer|The bank transfer may take two business days.|銀行轉帳可能需要兩個工作天。|I made a bank transfer to the supplier this morning.|我今天早上匯款給供應商了。
+account number|The account number is printed on your bill.|帳號印在您的帳單上。|I gave the wrong account number by mistake.|我不小心給錯帳號了。
+billing address|Please update your billing address online.|請在網路上更新您的帳單地址。|The billing address is different from the shipping address.|帳單地址跟收件地址不一樣。
+payment method|We accept several payment methods, including cash.|我們接受多種付款方式，包括現金。|You can change your payment method in your account settings.|你可以在帳戶設定裡更改付款方式。
+payment plan|You can buy the sofa with a payment plan.|你可以用分期付款買這張沙發。|Ask about our payment plan at the counter.|分期付款方案請到櫃台詢問。
+down payment|A ten percent down payment is required.|需要付百分之十的頭期款。|The down payment is not refundable.|訂金不退還。
+due date|A late fee will be charged after the due date.|超過到期日會收取滯納金。|The due date for the report has been extended.|報告的截止日延後了。
+late fee|The library charges a small late fee.|圖書館會收一點逾期費。|We waived the late fee this time.|這次我們免收滯納金。
+service charge|Is the service charge included in the price?|價格含服務費嗎？|There is no service charge for online orders.|網路訂單不收服務費。
+price quote|The price quote is valid for thirty days.|這份報價三十天內有效。|We compared the price quote from three suppliers.|我們比較了三家供應商的報價。
+purchase order|The purchase order number is on the invoice.|採購單號碼在發票上。|Every purchase order needs the manager's signature.|每張採購單都需要經理簽名。
+order form|The order form is on the last page of the catalog.|訂購單在目錄的最後一頁。|I forgot to sign the order form.|我忘了在訂購單上簽名。
+order number|Your order number is in the confirmation e-mail.|訂單編號在確認信裡。|I can't find my order number.|我找不到我的訂單編號。
+travel expenses|Keep receipts for all travel expenses.|所有差旅費都要保留收據。|Travel expenses have been cut this year.|今年的差旅費被刪減了。
+stock price|The news caused the stock price to fall.|這則新聞讓股價下跌。|Investors are watching the stock price closely.|投資人密切關注股價。
+market share|We are losing market share to our competitors.|我們的市占率正被競爭對手搶走。|The new product helped us gain market share.|新產品幫助我們提高了市占率。
+marketing campaign|The marketing campaign was very successful.|這次的行銷活動非常成功。|We spent a lot on the marketing campaign.|我們在行銷活動上花了很多錢。
+advertising campaign|Sales doubled after the advertising campaign.|廣告活動之後銷售量增加了一倍。|We hired an agency to design the advertising campaign.|我們請了一家廣告公司設計這次廣告活動。
+target market|We need to know more about our target market.|我們需要更了解我們的目標市場。|The product does not suit the target market.|這項產品不適合目標市場。
+market research|Market research shows that customers want lower prices.|市場調查顯示顧客想要更低的價格。|The market research cost more than we planned.|市場調查的花費比我們預計的多。
+focus group|The focus group did not like the color.|焦點團體不喜歡這個顏色。|Each person in the focus group was paid fifty dollars.|焦點團體的每個人都拿到五十美元。
+press release|Please review the press release before it goes out.|新聞稿發出前請先檢查。|The press release was picked up by several newspapers.|這則新聞稿被好幾家報紙刊登。
+press conference|The new phone was introduced at a press conference.|新手機在記者會上發表。|Reporters asked many questions at the press conference.|記者在記者會上問了很多問題。
+sales target|Our sales target for this year is two million dollars.|我們今年的銷售目標是兩百萬美元。|We missed our sales target by five percent.|我們差百分之五沒達到銷售目標。
+sales department|The sales department has ten members.|業務部有十個人。|Please forward this e-mail to the sales department.|請把這封信轉給業務部。
+product launch|Hundreds of people attended the product launch.|有數百人參加了產品發表會。|The product launch was delayed by two weeks.|產品上市延後了兩週。
+brand name|We are choosing a brand name for the new drink.|我們正在為新飲料取品牌名稱。|The brand name is printed on every box.|每個盒子上都印著品牌名稱。
+trade show|The trade show is held in Frankfurt every year.|這個商展每年在法蘭克福舉行。|I met many buyers at the trade show.|我在貿易展上認識了很多買家。
+sales pitch|I didn't want to hear another sales pitch.|我不想再聽一段推銷說詞了。|She practiced her sales pitch before the meeting.|她在會議前練習了推銷說詞。
+customer base|The shop has a loyal customer base.|這家店有一群忠實的顧客。|Social media helped grow our customer base.|社群媒體幫助我們擴大了顧客群。
+mailing list|You can remove your name from the mailing list at any time.|你隨時可以把名字從郵寄名單中移除。|Our mailing list has over ten thousand subscribers.|我們的電子報名單有一萬多位訂閱者。
+special offer|Don't miss our special offer on laptops.|不要錯過我們筆電的特價優惠。|The special offer is for members only.|這項特價優惠只限會員。
+gift certificate|She gave me a gift certificate for a spa.|她送了我一張 SPA 禮券。|The gift certificate expires after one year.|這張禮券一年後到期。
+gift card|The gift card can be used at any of our stores.|這張禮物卡在我們所有分店都能使用。|He received a gift card for his birthday.|他生日時收到一張禮物卡。
+loyalty program|Members of the loyalty program get free shipping.|會員集點方案的會員享有免運費。|The loyalty program has attracted many new customers.|會員集點方案吸引了很多新顧客。
+membership fee|Students pay a lower membership fee.|學生的會費比較便宜。|The membership fee includes free parking.|會費包含免費停車。
+discount coupon|The discount coupon is valid until the end of May.|折價券使用期限到五月底。|I forgot to bring my discount coupon.|我忘了帶折價券。
+display case|She is cleaning the glass of the display case.|她正在擦展示櫃的玻璃。|Some cakes are arranged in a display case.|有些蛋糕排放在展示櫃裡。
+display window|A worker is decorating the display window.|一位員工正在佈置櫥窗。|The display window is changed every season.|櫥窗每一季都會更換。
+checkout counter|There is a long line at the checkout counter.|結帳櫃台前排了很長的隊伍。|The bags are behind the checkout counter.|袋子放在結帳櫃台後面。
+cash register|The cash register is not working right now.|收銀機現在故障了。|Please count the money in the cash register.|請點一下收銀機裡的錢。
+shopping cart|Please return the shopping cart after use.|購物車用完請歸還。|Items in your shopping cart are saved for 24 hours.|購物車裡的商品保留 24 小時。
+shopping bag|She is carrying a shopping bag full of groceries.|她提著一個裝滿雜貨的購物袋。|We charge five cents for each shopping bag.|每個購物袋收五分錢。
+shopping mall|We met at the shopping mall near the station.|我們在車站附近的購物中心碰面。|The shopping mall has more than two hundred shops.|這家購物中心有兩百多家店。
+shopping district|The shopping district is busy on weekends.|商圈週末很熱鬧。|Many tourists visit the shopping district.|很多觀光客造訪這個購物區。
+sales receipt|You need the sales receipt to return the item.|退貨需要附上收據。|The sales receipt shows the date of purchase.|收據上有購買日期。
+price tag|She is checking the price tag on the jacket.|她正在看外套上的價格標籤。|Someone removed the price tag by mistake.|有人不小心把價格標籤拿掉了。
+store credit|The store credit can be used for six months.|購物抵用金可以使用六個月。|I used my store credit to buy a new lamp.|我用購物抵用金買了一盞新燈。
+return policy|Please read the return policy before buying.|購買前請先閱讀退貨政策。|The store changed its return policy last year.|這家店去年修改了退貨政策。
+refund policy|Customers complained about the strict refund policy.|顧客抱怨退款政策太嚴格。|Our refund policy does not cover sale items.|我們的退款政策不適用於特價商品。
+store manager|The store manager approved my refund.|店長核准了我的退款。|She became store manager after three years.|她三年後當上了店長。
+sales associate|We are hiring a part-time sales associate.|我們正在招聘兼職門市人員。|Ask a sales associate if you need help.|需要幫忙請找店員。
+sales clerk|The sales clerk is arranging items on the shelf.|店員正在整理架上的商品。|A sales clerk gave me a discount coupon.|一位店員給了我一張折價券。
+clearance sale|I bought this coat at a clearance sale.|這件外套是我在清倉拍賣時買的。|All items in the clearance sale are final.|清倉拍賣的商品一律不退換。
+grand opening|The first fifty customers at the grand opening get a gift.|開幕當天前五十位顧客有禮物。|We are planning a grand opening for the new branch.|我們正在籌劃新分店的開幕活動。
+product line|Our product line includes chairs and desks.|我們的產品系列包含椅子和桌子。|The product line was discontinued last year.|這個產品系列去年停產了。
+product catalog|The new product catalog is available online.|新的產品目錄可以在網路上看到。|I'd like a copy of your product catalog.|我想要一份你們的產品目錄。
+user manual|The user manual can be downloaded from our website.|使用手冊可以從我們的網站下載。|The user manual is written in five languages.|使用手冊以五種語言撰寫。
+instruction manual|I lost the instruction manual for the camera.|我把相機的說明書弄丟了。|Please follow the steps in the instruction manual.|請依照說明書的步驟操作。
+serial number|Please give us the serial number when you call.|來電時請告訴我們序號。|Each product has its own serial number.|每件產品都有自己的序號。
+warranty card|You must send in the warranty card within thirty days.|必須在三十天內寄回保固卡。|The warranty card was missing from the box.|盒子裡沒有保固卡。
+spare part|The repair was delayed because a spare part was missing.|因為缺了一個零件，修理延後了。|Where can I order a spare part?|我可以去哪裡訂零件？
+replacement part|We will send you a replacement part free of charge.|我們會免費寄給您替換零件。|Replacement parts are covered by the warranty.|替換零件在保固範圍內。
+shipping fee|The shipping fee depends on the weight of the package.|運費依包裹重量而定。|The shipping fee was added at checkout.|結帳時加上了運費。
+shipping address|I entered the wrong shipping address.|我填錯了收件地址。|You can change the shipping address before the order ships.|出貨前可以更改收件地址。
+shipping company|The shipping company lost one of our boxes.|貨運公司弄丟了我們的一個箱子。|Contact the shipping company about the delay.|延誤的問題請聯絡貨運公司。
+tracking number|The tracking number will be sent by e-mail.|追蹤號碼會用電子郵件寄給您。|This tracking number does not work.|這個追蹤號碼查不到。
+delivery date|Can you guarantee the delivery date?|你們能保證交貨日嗎？|Please confirm the delivery date with the customer.|請跟客戶確認交貨日。
+delivery service|We use an express delivery service for urgent orders.|緊急訂單我們用快遞服務。|The delivery service is free within the city.|市區內的外送服務免費。
+delivery truck|Workers are unloading boxes from the delivery truck.|工人正從送貨卡車上卸下箱子。|The delivery truck arrives every morning at seven.|送貨卡車每天早上七點到。
+loading dock|Workers are moving boxes on the loading dock.|工人正在裝卸區搬箱子。|Please don't park near the loading dock.|請不要把車停在裝卸區附近。
+shipping container|Shipping containers are stacked at the port.|港口堆放著貨櫃。|We need one more shipping container for this order.|這張訂單還需要一個貨櫃。
+packing slip|The packing slip was missing from the package.|包裹裡沒有裝箱單。|A packing slip lists everything in the shipment.|裝箱單列出了這批貨的所有東西。
+bulk order|The school placed a bulk order for notebooks.|學校大量訂購了筆記本。|A bulk order may take longer to ship.|大量訂購可能需要比較久才能出貨。
+supply chain|We are working to improve our supply chain.|我們正在努力改善供應鏈。|A strong supply chain keeps costs low.|穩固的供應鏈能維持低成本。
+storage room|Please keep the storage room locked.|儲藏室請保持上鎖。|We turned the storage room into an office.|我們把儲藏室改成了辦公室。
+storage space|We are running out of storage space.|我們的儲存空間快不夠了。|The apartment comes with extra storage space.|這間公寓附有額外的儲存空間。
+inventory list|This item is not on the inventory list.|這項商品不在存貨清單上。|The inventory list shows we have twenty boxes left.|存貨清單顯示我們還剩二十箱。
+assembly line|The assembly line was stopped for repairs.|生產線停下來維修。|A new robot was added to the assembly line.|生產線上增加了一台新的機器人。
+production line|The production line runs twenty-four hours a day.|生產線一天運轉二十四小時。|A problem on the production line delayed the order.|生產線出問題，訂單延誤了。
+production schedule|We are behind the production schedule.|我們落後生產排程了。|The manager posted the new production schedule.|經理公布了新的生產排程。
+manufacturing plant|The manufacturing plant employs five hundred people.|這座製造工廠僱用了五百人。|Visitors must wear helmets in the manufacturing plant.|訪客在工廠裡必須戴安全帽。
+quality control|She works in the quality control department.|她在品管部門工作。|Better quality control reduced the number of returns.|更好的品質管制減少了退貨數量。
+safety regulations|The factory was fined for breaking safety regulations.|這家工廠因違反安全規定被罰款。|The safety regulations are posted on the wall.|安全規定貼在牆上。
+safety inspection|The elevator passed its safety inspection.|電梯通過了安全檢查。|The factory is closed for a safety inspection.|工廠因為安全檢查而暫停運作。
+safety equipment|The company provides all safety equipment.|公司提供所有的安全裝備。|Please check your safety equipment before starting work.|開始工作前請檢查你的安全裝備。
+safety goggles|Put on your safety goggles before using the saw.|用鋸子前請戴上護目鏡。|Safety goggles protect your eyes from dust.|護目鏡可以保護眼睛不受灰塵傷害。
+hard hat|The worker is putting on a hard hat.|這位工人正在戴上安全帽。|Visitors can borrow a hard hat at the gate.|訪客可以在大門借安全帽。
+fire alarm|We will test the fire alarm on Friday morning.|我們週五早上會測試火災警報器。|Leave the building when you hear the fire alarm.|聽到火災警報請離開大樓。
+fire drill|Everyone must leave the building during the fire drill.|消防演習時每個人都必須離開大樓。|We have a fire drill twice a year.|我們一年舉行兩次消防演習。
+fire exit|Do not block the fire exit.|請勿擋住逃生出口。|Please use the fire exit in an emergency.|緊急時請走安全門。
+fire extinguisher|Do you know how to use a fire extinguisher?|你知道怎麼使用滅火器嗎？|Each floor has two fire extinguishers.|每層樓有兩支滅火器。
+emergency exit|Please keep the emergency exit clear.|請保持緊急出口暢通。|The emergency exit is located at the back of the plane.|緊急出口位於機艙後方。
+power outage|The storm caused a power outage across the city.|暴風雨造成全市停電。|We lost some data during the power outage.|停電時我們遺失了一些資料。
+power supply|Check that the power supply is connected.|請確認電源有接上。|The hospital has a backup power supply.|醫院有備用電源。
+maintenance work|The road is closed for maintenance work.|這條路因維修工程而封閉。|We apologize for any noise from the maintenance work.|維修工程造成的噪音請見諒。
+maintenance crew|Call the maintenance crew if the light is broken.|燈壞了請打給維修人員。|The maintenance crew works at night.|保養小組在晚上工作。
+repair shop|The repair shop is closed on Sundays.|修理店週日不營業。|The repair shop said it would take three days.|修理店說需要三天。
+boarding pass|You can print your boarding pass at home.|你可以在家列印登機證。|I can't find my boarding pass.|我找不到我的登機證。
+boarding gate|Please go to the boarding gate thirty minutes early.|請提早三十分鐘到登機門。|The boarding gate closes ten minutes before departure.|登機門在起飛前十分鐘關閉。
+baggage claim|Baggage claim is on the lower level.|行李提領處在樓下。|We waited at baggage claim for an hour.|我們在行李提領處等了一個小時。
+baggage allowance|Your ticket includes a free baggage allowance.|你的機票包含免費行李額度。|I went over my baggage allowance.|我的行李超重了。
+carry-on bag|Put your carry-on bag in the overhead bin.|請把隨身行李放進上方置物櫃。|My carry-on bag was too big for the cabin.|我的隨身行李太大，不能帶進機艙。
+flight attendant|Please follow the instructions of the flight attendant.|請遵從空服員的指示。|She worked as a flight attendant for ten years.|她當了十年空服員。
+departure time|Please check the departure time on your ticket.|請查看機票上的出發時間。|The bus departure time is 8:30.|巴士的出發時間是八點半。
+arrival time|The arrival time is shown on the screen.|抵達時間顯示在螢幕上。|Please let the hotel know your arrival time.|請告訴飯店你的抵達時間。
+departure lounge|There are several shops in the departure lounge.|候機室裡有好幾家商店。|We had coffee in the departure lounge.|我們在候機室喝了咖啡。
+security check|Take your laptop out of your bag at the security check.|安檢時請把筆電從包包拿出來。|It took forty minutes to get through the security check.|通過安檢花了四十分鐘。
+customs declaration|You must make a customs declaration for these goods.|這些物品你必須向海關申報。|The customs declaration is collected at the exit.|海關申報單在出口處收取。
+travel agency|She works at a travel agency downtown.|她在市中心的一家旅行社工作。|The travel agency offers group tours to Japan.|這家旅行社提供日本團體旅遊。
+travel itinerary|The travel itinerary includes two days in Paris.|行程表包含巴黎兩天。|Please check the travel itinerary for any changes.|請查看行程表有沒有變動。
+round-trip ticket|I bought a round-trip ticket to Seoul.|我買了一張到首爾的來回票。|Is this a round-trip ticket?|這是來回票嗎？
+one-way ticket|I only need a one-way ticket.|我只需要一張單程票。|She bought a one-way ticket because her plans were not fixed.|她因為計畫還沒確定，所以買了單程票。
+window seat|The window seat has a great view.|靠窗座位的視野很好。|All window seats are taken.|靠窗的座位都滿了。
+aisle seat|Is there an aisle seat available?|還有靠走道的座位嗎？|He changed to an aisle seat.|他換到了靠走道的座位。
+connecting flight|You have two hours to catch your connecting flight.|你有兩個小時可以趕上轉機航班。|The connecting flight leaves from Terminal 2.|轉機航班從第二航廈出發。
+tourist attraction|The city has many tourist attractions.|這座城市有很多觀光景點。|We visited every major tourist attraction.|我們參觀了每個主要的觀光景點。
+tourist information center|The tourist information center opens at nine.|遊客服務中心九點開門。|Ask at the tourist information center about bus tours.|巴士旅遊的事請到遊客服務中心詢問。
+guided tour|We took a guided tour of the factory.|我們參加了工廠的導覽。|The guided tour lasts about ninety minutes.|導覽大約九十分鐘。
+sightseeing tour|The sightseeing tour includes lunch.|觀光行程有含午餐。|The sightseeing tour bus leaves from the hotel.|觀光巴士從飯店出發。
+passport control|Have your passport ready for passport control.|請準備好護照以便證照查驗。|Turn left after passport control.|過了證照查驗後左轉。
+room service|Room service is available twenty-four hours.|客房服務二十四小時提供。|Please call room service for extra pillows.|需要更多枕頭請打給客房服務。
+hotel lobby|The hotel lobby is decorated with flowers.|飯店大廳用花裝飾著。|Free Wi-Fi is available in the hotel lobby.|飯店大廳有免費 Wi-Fi。
+wake-up call|The hotel forgot my wake-up call.|飯店忘了打叫醒電話給我。|You can set a wake-up call at the front desk.|你可以在櫃台設定晨喚服務。
+double room|A double room costs 120 dollars a night.|雙人房一晚 120 美元。|All double rooms have a sea view.|所有雙人房都有海景。
+single room|The single room is small but clean.|單人房雖小但很乾淨。|I booked a single room for the conference.|我為了開會訂了一間單人房。
+room rate|Room rates are higher during the holidays.|假期期間房價比較高。|We offer a special room rate for groups.|我們提供團體的優惠房價。
+reservation number|The reservation number is in the confirmation e-mail.|預約編號在確認信裡。|I wrote down the reservation number.|我抄下了訂位代號。
+confirmation number|Please keep your confirmation number for your records.|請保留確認號碼備查。|I need a confirmation number to change the booking.|更改預訂需要確認號碼。
+daily special|The daily special is written on the board.|每日特餐寫在黑板上。|I'll have the daily special, please.|我要點每日特餐。
+set menu|We ordered the set menu for lunch.|我們午餐點了套餐。|The set menu is only available on weekdays.|套餐只在平日供應。
+dining area|Please do not bring food outside the dining area.|請勿把食物帶出用餐區。|The dining area is on the second floor.|用餐區在二樓。
+outdoor seating|Outdoor seating is closed when it rains.|下雨時戶外座位不開放。|We'd like a table in the outdoor seating area.|我們想要戶外座位區的桌子。
+banquet hall|The banquet hall can hold three hundred guests.|宴會廳可以容納三百位客人。|Workers are setting up tables in the banquet hall.|工人正在宴會廳擺放桌子。
+catering service|The catering service will arrive at noon.|外燴服務中午會到。|The hotel provides its own catering service.|飯店有自己的外燴服務。
+kitchen staff|We are hiring more kitchen staff.|我們正在招募更多廚房人員。|The kitchen staff must wear hats.|廚房人員必須戴帽子。
+food court|The food court is on the top floor of the mall.|美食街在購物中心的頂樓。|The food court is crowded at noon.|美食街中午人很多。
+parking lot|There is a large parking lot behind the building.|大樓後面有一個大停車場。|Cars are parked in rows in the parking lot.|車子一排排停在停車場裡。
+parking garage|The parking garage closes at midnight.|停車大樓半夜十二點關閉。|We parked on the third level of the parking garage.|我們停在停車大樓的三樓。
+parking space|Each employee has a parking space.|每位員工都有一個停車位。|This parking space is for visitors only.|這個停車位只限訪客使用。
+parking permit|Parking permits can be bought online.|停車許可證可以在網路上購買。|Please display your parking permit on the dashboard.|請把停車許可證放在儀表板上。
+parking ticket|Keep your parking ticket and pay at the machine.|請保留停車券並在繳費機繳費。|You will get a parking ticket if you park here.|在這裡停車會被開罰單。
+public transportation|The city is improving its public transportation.|這座城市正在改善大眾運輸。|The hotel is easy to reach by public transportation.|搭大眾運輸很容易就能到飯店。
+train station|I'll pick you up at the train station.|我會去火車站接你。|The train station was very crowded.|火車站非常擁擠。
+subway station|Let's meet at the subway station.|我們在地鐵站碰面吧。|The subway station is closed for repairs.|地鐵站因整修而關閉。
+bus route|The city added a new bus route.|市政府增加了一條新的公車路線。|Check the bus route map before you go.|出發前先看公車路線圖。
+bus schedule|You can find the bus schedule online.|公車時刻表可以在網路上找到。|According to the bus schedule, the next bus comes at 4.|依照公車時刻表，下一班四點來。
+train schedule|The train schedule has changed because of the holiday.|因為假期，火車時刻表變了。|The train schedule is posted on the wall.|火車時刻表貼在牆上。
+ticket counter|The ticket counter opens at 6 a.m.|售票櫃台早上六點開。|There is a line at the ticket counter.|售票櫃台前有人在排隊。
+ticket office|The ticket office will close early today.|售票處今天會提早關門。|Ask at the ticket office about student prices.|學生票價請到售票處詢問。
+road construction|Expect delays because of road construction on Main Street.|主街道路施工，可能會有延誤。|The road construction will finish next month.|道路施工下個月結束。
+traffic congestion|We left early to avoid traffic congestion.|我們提早出發以避開塞車。|The new subway line should reduce traffic congestion.|新的地鐵線應該能減少交通壅塞。
+traffic report|I listen to the traffic report every morning.|我每天早上都聽路況報導。|Here is the latest traffic report.|以下是最新的路況報導。
+detour sign|A worker is putting up a detour sign.|一位工人正在豎立改道標誌。|I didn't see the detour sign.|我沒看到改道標誌。
+traffic sign|Please pay attention to the traffic signs.|請注意交通標誌。|The traffic sign says the speed limit is 40.|交通標誌寫著速限 40。
+speed limit|He was driving over the speed limit.|他開車超速了。|The city lowered the speed limit near schools.|市政府降低了學校附近的速限。
+pedestrian crossing|Cars must stop at the pedestrian crossing.|車輛在行人穿越道前必須停下。|A new pedestrian crossing was added near the park.|公園附近新增了一條行人穿越道。
+gas station|The gas station is open twenty-four hours.|這家加油站二十四小時營業。|There's a gas station at the next exit.|下一個出口有加油站。
+rental car|The rental car must be returned by Friday.|租的車必須在週五前歸還。|Gas is not included in the rental car price.|租車費用不含油錢。
+car rental|Car rental is included in the package.|套裝行程含租車。|We compared prices from three car rental companies.|我們比較了三家租車公司的價格。
+software update|The software update fixed several problems.|這次軟體更新修正了幾個問題。|My computer restarted after the software update.|軟體更新後我的電腦重新開機了。
+computer system|We are upgrading our computer system.|我們正在升級電腦系統。|All orders are entered into the computer system.|所有訂單都會輸入電腦系統。
+technical support|Technical support is available by phone.|可以打電話尋求技術支援。|The technical support team fixed my laptop.|技術支援團隊修好了我的筆電。
+help desk|The help desk is open until eight.|服務台開到八點。|I sent an e-mail to the help desk.|我寄了一封信給資訊服務台。
+data entry|The job involves a lot of data entry.|這份工作要做很多資料輸入。|Mistakes in data entry can be costly.|資料輸入出錯可能代價很高。
+online form|The online form takes five minutes to fill out.|填這份線上表格要五分鐘。|I had trouble submitting the online form.|我送出線上表格時遇到問題。
+online banking|Online banking is fast and easy.|網路銀行又快又方便。|You need a password to use online banking.|使用網路銀行需要密碼。
+e-mail address|I changed my e-mail address last month.|我上個月換了電子郵件地址。|What is your e-mail address?|你的電子郵件地址是什麼？
+phone number|I don't have his phone number.|我沒有他的電話號碼。|The phone number is on our website.|電話號碼在我們的網站上。
+voice mail|Please check your voice mail.|請檢查你的語音信箱。|His voice mail is full.|他的語音信箱滿了。
+extension number|Please dial the extension number now.|請現在撥分機號碼。|I don't know her extension number.|我不知道她的分機號碼。
+fax machine|Few offices use a fax machine today.|現在很少有辦公室使用傳真機。|Please send the contract by fax machine.|請用傳真機傳合約過來。
+copy machine|A woman is using the copy machine.|一位女子正在使用影印機。|Someone is fixing the copy machine.|有人在修影印機。
+filing cabinet|A man is opening a filing cabinet drawer.|一名男子正在打開檔案櫃的抽屜。|Please lock the filing cabinet before you leave.|離開前請把檔案櫃上鎖。
+bulletin board|A notice has been put on the bulletin board.|公布欄上貼了一張公告。|Please check the bulletin board for updates.|有更新請看公布欄。
+power cord|I forgot the power cord for my laptop.|我忘了帶筆電的電源線。|Don't trip over the power cord.|小心不要被電源線絆倒。
+light bulb|He is changing a light bulb.|他正在換燈泡。|These light bulbs save energy.|這些燈泡很省電。
+password reset|The password reset e-mail went to my spam folder.|重設密碼的信跑到我的垃圾信件匣了。|A password reset takes only a minute.|重設密碼只要一分鐘。
+real estate agent|She has worked as a real estate agent for years.|她當房仲好幾年了。|Ask the real estate agent about the rent.|租金的事請問房地產仲介。
+rental agreement|The rental agreement is for one year.|租賃合約為期一年。|Both of us signed the rental agreement.|我們兩個都簽了租賃合約。
+security deposit|You will get your security deposit back when you move out.|搬出時押金會還給你。|The landlord kept part of the security deposit.|房東扣了一部分押金。
+floor plan|We changed the floor plan of the office.|我們改了辦公室的樓層配置。|Can I see the floor plan of the apartment?|我可以看這間公寓的平面圖嗎？
+apartment complex|The apartment complex has a swimming pool.|這個公寓社區有游泳池。|A new apartment complex is being built nearby.|附近正在蓋一個新的公寓社區。
+construction site|Visitors are not allowed on the construction site.|訪客不得進入工地。|There is a lot of noise from the construction site.|工地傳來很多噪音。
+construction project|The city approved a new construction project.|市政府核准了一項新的建設工程。|The construction project is behind schedule.|這項建設工程進度落後。
+building permit|You need a building permit to add a second floor.|加蓋二樓需要建築許可證。|The building permit was approved last week.|建照上週核准了。
+building manager|The building manager fixed the heater.|大樓管理員修好了暖氣。|The building manager sent a notice about the water.|物業經理發了一則停水通知。
+property manager|Call the property manager if something breaks.|有東西壞了請打給物業經理。|The property manager is showing the apartment.|物業經理正在帶看公寓。
+utility bill|Our utility bill was very high this winter.|今年冬天的水電費很高。|Is the utility bill included in the rent?|租金含水電費嗎？
+moving company|The moving company will arrive at eight.|搬家公司八點會到。|The moving company broke one of my lamps.|搬家公司打破了我一盞燈。
+renovation work|The lobby is closed during the renovation work.|整修工程期間大廳不開放。|The renovation work cost more than expected.|整修工程花的錢比預期多。
+storage unit|The storage unit is too small.|這個儲物空間太小了。|You can access your storage unit at any time.|你隨時都能進出你的儲物空間。
+awards ceremony|She received a prize at the awards ceremony.|她在頒獎典禮上獲獎。|The awards ceremony will be held at the city hall.|頒獎典禮將在市政廳舉行。
+opening ceremony|The opening ceremony was broadcast live.|開幕典禮現場直播。|Hundreds of guests came to the opening ceremony.|有數百位來賓參加開幕典禮。
+keynote speaker|The keynote speaker will talk about new technology.|主題演講者將談論新科技。|We invited the CEO as the keynote speaker.|我們邀請執行長擔任主講人。
+keynote speech|Her keynote speech was very inspiring.|她的主題演講非常激勵人心。|The keynote speech will be recorded.|主題演講會錄影。
+guest speaker|We invited a guest speaker from Microsoft.|我們邀請了一位來自微軟的演講者。|The guest speaker answered questions after the talk.|演講結束後，客座講者回答了問題。
+registration fee|The registration fee includes lunch.|報名費含午餐。|Students pay a lower registration fee.|學生的報名費比較便宜。
+registration desk|The registration desk is near the entrance.|報到處在入口附近。|There was a long line at the registration desk.|報到處排了很長的隊。
+registration form|The registration form is on our website.|報名表在我們的網站上。|Send the registration form to Ms. Kim.|請把報名表寄給 Kim 小姐。
+sign-up sheet|The sign-up sheet is on the front desk.|報名單在櫃台上。|Ten people put their names on the sign-up sheet.|有十個人在報名單上登記。
+fund-raising event|The fund-raising event raised ten thousand dollars.|這場募款活動募到了一萬美元。|Volunteers helped at the fund-raising event.|志工在募款活動中幫忙。
+farewell party|The farewell party will be held in the cafeteria.|歡送會將在員工餐廳舉行。|Everyone signed a card at the farewell party.|大家在歡送會上簽了卡片。
+retirement party|We gave him a watch at his retirement party.|我們在他的退休歡送會上送了他一支手錶。|Who is organizing the retirement party?|誰在籌辦退休歡送會？
+company picnic|Families are welcome at the company picnic.|歡迎家人參加公司野餐。|The company picnic was canceled because of rain.|公司野餐因為下雨取消了。
+year-end party|Everyone got a gift at the year-end party.|每個人在尾牙都拿到一份禮物。|The year-end party is in late January.|尾牙在一月底。
+art exhibition|We went to an art exhibition at the museum.|我們去博物館看了一場藝術展覽。|The art exhibition features local artists.|這次藝術展覽以本地藝術家為主。
+concert hall|The orchestra played at the concert hall.|管弦樂團在音樂廳演奏。|The concert hall is being renovated.|音樂廳正在整修。
+community center|The community center is open to all residents.|社區活動中心開放給所有居民。|The meeting will take place at the community center.|會議將在社區活動中心舉行。
+city council|She was elected to the city council.|她當選市議員。|The city council meets every Tuesday.|市議會每週二開會。
+city hall|City hall is closed on holidays.|市政府假日不上班。|There will be a concert in front of city hall.|市政廳前面會有一場音樂會。
+local resident|The park is popular with local residents.|這座公園很受當地居民歡迎。|We asked local residents for their opinions.|我們徵詢了當地居民的意見。
+volunteer work|Volunteer work is a good way to meet people.|當志工是認識人的好方法。|He spends his weekends on volunteer work.|他週末都在做志工。
+business plan|She wrote a business plan for her new café.|她為她的新咖啡店寫了一份營運計畫書。|The investors liked our business plan.|投資人很喜歡我們的營運計畫書。
+business deal|The business deal fell through at the last minute.|這筆交易在最後一刻告吹。|He traveled to China for a business deal.|他為了一筆生意去中國。
+terms and conditions|The terms and conditions are on our website.|條款與條件在我們的網站上。|You must accept the terms and conditions to continue.|你必須同意條款與條件才能繼續。
+contract renewal|The contract renewal date is in June.|續約日期在六月。|Contract renewal requires a manager's approval.|續約需要經理核准。
+deadline extension|The client agreed to a deadline extension.|客戶同意延後截止日。|No deadline extension will be given.|截止日不會延期。
+project manager|She was hired as a project manager.|她被聘為專案經理。|Talk to the project manager about the budget.|預算的事請找專案經理談。
+project proposal|The committee approved our project proposal.|委員會通過了我們的企劃書。|The project proposal includes a timeline.|企劃書裡有時程表。
+progress report|The progress report shows we are on schedule.|進度報告顯示我們照進度進行。|I'm still writing the progress report.|我還在寫進度報告。
+sales report|According to the sales report, sales are up.|根據銷售報告，銷售量上升了。|The manager is reviewing the sales report.|經理正在看銷售報告。
+board member|She became a board member last year.|她去年成為董事。|The board member spoke at the meeting.|那位理事在會議上發言。
+company policy|Please read the company policy on vacations.|請閱讀公司的休假規定。|The company policy was updated this year.|公司規定今年更新了。
+company newsletter|She writes articles for the company newsletter.|她為公司內部刊物撰寫文章。|The company newsletter comes out once a month.|公司電子報每月發行一次。
+job title|Her job title changed after the promotion.|她升遷後職稱改了。|Please include your job title in your e-mail signature.|請在電子郵件簽名裡加上你的職稱。
+work schedule|Please check the work schedule for next month.|請看一下下個月的班表。|Can you change my work schedule?|你可以幫我調班嗎？
+work environment|A friendly work environment keeps staff happy.|友善的工作環境讓員工開心。|The work environment here is very quiet.|這裡的工作環境很安靜。
+work experience|Do you have any work experience in sales?|你有業務方面的工作經驗嗎？|Her work experience includes teaching.|她的工作經驗包括教學。
+labor costs|Machines helped reduce labor costs.|機器幫忙降低了人工成本。|Labor costs make up half of our expenses.|人工成本占我們支出的一半。
+news article|The news article was shared online.|這篇新聞報導在網路上被分享。|The news article contains several errors.|這篇新聞報導有好幾個錯誤。
+book review|The novel got a good book review.|這本小說得到不錯的書評。|I read a book review before buying it.|我買之前先看了書評。
+editor in chief|He became editor in chief of the newspaper.|他成為這家報社的總編輯。|Send your story to the editor in chief.|把你的稿子寄給總編輯。
+publishing company|The publishing company released ten new books.|這家出版社出了十本新書。|A publishing company offered him a contract.|一家出版社跟他簽約。
+magazine subscription|A magazine subscription makes a great gift.|訂閱雜誌是很好的禮物。|Your magazine subscription will expire next month.|你的雜誌訂閱下個月到期。
+TV commercial|The TV commercial was shown during the game.|這支電視廣告在比賽時播出。|I saw a TV commercial for that car.|我看過那台車的電視廣告。
+radio station|She works at a local radio station.|她在當地的廣播電台工作。|The radio station plays jazz at night.|這個廣播電台晚上播爵士樂。
+medical checkup|I have a medical checkup next week.|我下週要做健康檢查。|The medical checkup takes about two hours.|健康檢查大約需要兩個小時。
+medical records|Your medical records are kept private.|你的病歷會保密。|The clinic moved its medical records online.|這家診所把病歷改成線上存放。
+dental clinic|I made an appointment at the dental clinic.|我在牙科診所預約了。|The dental clinic is on the second floor.|牙科診所在二樓。
+waiting room|There are magazines in the waiting room.|等候室裡有雜誌。|The waiting room was full of patients.|候診室擠滿了病人。
+fitness center|The fitness center is open from 6 a.m.|健身中心早上六點開放。|Employees can use the fitness center for free.|員工可以免費使用健身中心。
+first aid|The first aid kit is in the office.|急救箱在辦公室裡。|She gave him first aid until the doctor came.|醫生來之前她對他做了急救。
+waiting area|Some people are sitting in the waiting area.|有些人坐在等候區。|The waiting area has free Wi-Fi.|等候區有免費 Wi-Fi。
+lounge area|Some people are relaxing in the lounge area.|有些人在休息區休息。|The lounge area is on the third floor.|休息區在三樓。
+break room|We eat lunch in the break room.|我們在員工休息室吃午餐。|The break room has a new coffee machine.|員工休息室有一台新的咖啡機。
+staff lounge|Please keep the staff lounge clean.|請保持員工休息室整潔。|The meeting was moved to the staff lounge.|會議改到員工休息室。
+coffee machine|A woman is filling the coffee machine with water.|一位女子正在幫咖啡機加水。|We bought a new coffee machine for the office.|我們為辦公室買了一台新咖啡機。
+vending machine|The vending machine only takes coins.|這台自動販賣機只收硬幣。|I bought a drink from the vending machine.|我從自動販賣機買了一瓶飲料。
+water fountain|Children are playing near the water fountain.|孩子們在噴泉附近玩。|A man is drinking from the water fountain.|一名男子正在用飲水機喝水。
+potted plant|She is watering a potted plant.|她正在幫盆栽澆水。|There are potted plants along the hallway.|走廊上擺著盆栽。
+picnic table|The picnic table is in the shade.|野餐桌在樹蔭下。|There are several picnic tables in the park.|公園裡有好幾張野餐桌。
+park bench|The park bench has been painted green.|公園長椅被漆成綠色。|Leaves have fallen on the park bench.|落葉掉在公園長椅上。
+street vendor|We bought snacks from a street vendor.|我們向街頭小販買了點心。|Street vendors set up their stands in the morning.|街頭小販早上擺攤。
+flower shop|The flower shop delivers on weekends.|這家花店週末也送花。|There is a flower shop across the street.|對街有一家花店。
+hardware store|The hardware store sells paint and tools.|五金行有賣油漆和工具。|The hardware store is next to the bank.|五金行在銀行旁邊。
+convenience store|The convenience store is open twenty-four hours.|便利商店二十四小時營業。|I bought a sandwich at the convenience store.|我在便利商店買了一個三明治。
+dry cleaner|The dry cleaner is closed on Sunday.|乾洗店週日不營業。|Take this jacket to the dry cleaner.|把這件外套送去乾洗店。
+post office box|The company uses a post office box for mail.|公司用郵政信箱收信。|I rented a post office box downtown.|我在市中心租了一個郵政信箱。
+office furniture|The store sells used office furniture.|這家店賣二手辦公家具。|The office furniture will be delivered on Monday.|辦公家具週一送到。
+lamppost|A sign has been attached to the lamppost.|路燈柱上掛了一個牌子。|The lamppost is next to the bus stop.|路燈柱在公車站旁邊。
+streetlight|A worker is repairing a streetlight.|一位工人正在修理路燈。|The streetlight in front of my house is broken.|我家門前的路燈壞了。
+railing|Hold the railing when you go down the stairs.|下樓梯時請扶著扶手。|The railing along the bridge has been painted.|橋邊的欄杆已經漆好了。
+wheelbarrow|The wheelbarrow is full of soil.|獨輪手推車裡裝滿了泥土。|A wheelbarrow has been left near the fence.|有一台獨輪手推車被留在籬笆旁。
+stepladder|She is climbing a stepladder to reach the shelf.|她正爬上工作梯拿架子上的東西。|The stepladder has been folded against the wall.|折疊梯收起來靠在牆上。
+scaffolding|Workers are standing on the scaffolding.|工人站在鷹架上。|The scaffolding will be taken down next week.|鷹架下週會拆除。
+crosswalk|Drivers must stop at the crosswalk.|駕駛人在行人穿越道前必須停車。|A crosswalk has been painted near the school.|學校附近畫了一條斑馬線。
+staircase|People are walking down the staircase.|人們正走下樓梯。|The hotel has a beautiful wooden staircase.|這家飯店有一座漂亮的木樓梯。
+stairway|A woman is sitting on the stairway.|一位女子坐在樓梯上。|Use the stairway if there is a fire.|發生火災時請走樓梯。
+countertop|She is wiping the countertop.|她正在擦流理台面。|The countertop is made of stone.|這個檯面是石材做的。
+shelving unit|A worker is putting together a shelving unit.|一位工人正在組裝置物架。|The shelving unit has been moved against the wall.|層架被移到靠牆的位置。
+awning|A worker is rolling up the awning.|一位工人正在把遮陽篷收起來。|The shop has a striped awning.|這家店有一個條紋遮陽篷。
+canopy|A canopy has been set up for the outdoor event.|戶外活動搭起了一頂遮篷。|The canopy protects the entrance from rain.|頂篷讓入口不會淋到雨。
+pier|Some people are fishing from the pier.|有些人在碼頭上釣魚。|We walked to the end of the pier.|我們走到了碼頭的盡頭。
+sailboat|Several sailboats are docked in the harbor.|港口停著好幾艘帆船。|They spent the afternoon on a sailboat.|他們在帆船上度過了下午。
+lawn mower|The lawn mower has been left on the grass.|割草機被留在草地上。|Our lawn mower needs a new blade.|我們的割草機需要換新刀片。
+watering can|A watering can is sitting next to the plants.|植物旁邊放著一個澆水壺。|He is using a watering can in the garden.|他正在花園裡用澆水壺澆水。
+garden hose|A garden hose has been rolled up.|水管已經捲起來了。|The garden hose is lying on the ground.|水管放在地上。
+rake|She is gathering leaves with a rake.|她正用耙子把落葉集中起來。|A rake is leaning against the fence.|一把耙子靠在籬笆上。
+shovel|He is clearing snow with a shovel.|他正用鏟子清雪。|A shovel has been left in the wheelbarrow.|一把鏟子被留在獨輪手推車裡。
+bulldozer|The bulldozer is parked at the construction site.|推土機停在工地。|A man is driving a bulldozer.|一名男子正在開推土機。
+forklift|Boxes are being lifted by a forklift.|箱子正被堆高機抬起來。|Only trained staff may drive the forklift.|只有受過訓練的員工可以開堆高機。
+billboard|The company put up a billboard downtown.|公司在市中心立了一個廣告看板。|Workers are painting a billboard.|工人正在油漆廣告看板。
+archway|The archway is decorated with flowers.|拱門用花裝飾著。|A bench has been placed under the archway.|拱道下面放了一張長椅。
+patio|We had dinner on the patio.|我們在露台上吃晚餐。|The patio is shaded by trees.|露台有樹遮蔭。
+planter|Some planters have been placed along the walkway.|步道旁擺了一些花槽。|A woman is moving a planter.|一位女子正在搬花盆。
+flowerpot|She is putting soil into a flowerpot.|她正把土裝進花盆裡。|Some flowerpots are lined up on the steps.|台階上排著一些花盆。
+podium|A microphone has been attached to the podium.|講台上裝了一支麥克風。|The speaker is walking to the podium.|演講者正走向講台。
+lectern|Some papers have been left on the lectern.|講桌上留著一些文件。|A lectern has been set up at the front of the room.|房間前面擺了一張講桌。
+easel|A poster is displayed on an easel.|畫架上展示著一張海報。|Some easels have been set up in the park.|公園裡架起了幾個畫架。
+whiteboard|Someone has erased the whiteboard.|有人把白板擦乾淨了。|The schedule is written on the whiteboard.|時間表寫在白板上。
+clipboard|He is writing notes on a clipboard.|他正在寫字夾板上寫筆記。|A clipboard has been left on the desk.|桌上留著一個寫字夾板。
+stroller|A stroller has been parked near the bench.|長椅旁停著一台嬰兒推車。|The stroller can be folded easily.|這台嬰兒推車很容易折起來。
+doormat|Please wipe your shoes on the doormat.|請在腳踏墊上擦鞋。|The doormat says "Welcome."|腳踏墊上寫著「歡迎」。
+windowsill|Some plants have been placed on the windowsill.|窗台上擺了一些植物。|She is cleaning the windowsill.|她正在擦窗台。
+skylight|The lobby has a large skylight.|大廳有一扇大天窗。|A worker is fixing the skylight.|一位工人正在修理天窗。
+headset|He is adjusting his headset.|他正在調整頭戴式耳機。|Each agent has a headset and a computer.|每位客服人員都有一副耳機和一台電腦。
+toolbox|The hammer is in the toolbox.|鐵鎚在工具箱裡。|A toolbox has been left on the floor.|地上留著一個工具箱。
+hanger|She is putting a jacket on a hanger.|她正把外套掛到衣架上。|There are empty hangers in the closet.|衣櫥裡有空衣架。
+mannequin|A clerk is dressing a mannequin.|一位店員正在幫模特兒穿衣服。|Some mannequins are displayed in the window.|櫥窗裡展示著幾個人體模特兒。
+traffic cone|A worker is setting up traffic cones.|一位工人正在擺放三角錐。|The lane is blocked by traffic cones.|這條車道被三角錐擋住了。
+street sign|The street sign is hard to see at night.|路牌晚上很難看清楚。|A street sign has been knocked down.|有一個路牌被撞倒了。
+bicycle rack|A bicycle rack is located near the entrance.|入口附近有腳踏車停放架。|The bicycle rack is full.|腳踏車停放架停滿了。
+trash bin|Please put your cup in the trash bin.|請把杯子丟進垃圾桶。|There is a trash bin at the corner.|轉角有一個垃圾桶。
+recycling bin|A recycling bin has been placed by the door.|門邊放了一個資源回收桶。|The recycling bin is collected on Tuesdays.|資源回收桶每週二收。

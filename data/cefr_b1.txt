@@ -2329,3 +2329,209 @@ cleanliness
 contestant
 inefficient
 timeline
+job opening
+job applicant
+job description
+job fair
+hiring manager
+human resources
+performance review
+job performance
+board meeting
+board of directors
+conference call
+meeting agenda
+business partner
+office manager
+office space
+head office
+branch office
+key card
+dress code
+sick leave
+annual leave
+paid leave
+time sheet
+overtime pay
+pay raise
+employee benefits
+health insurance
+training session
+employee handbook
+team building
+sales representative
+customer satisfaction
+customer feedback
+customer complaint
+expense report
+annual report
+sales figures
+tax return
+sales tax
+interest rate
+bank statement
+bank transfer
+billing address
+payment method
+payment plan
+late fee
+service charge
+order form
+travel expenses
+stock price
+marketing campaign
+advertising campaign
+market research
+press conference
+sales target
+brand name
+trade show
+mailing list
+gift certificate
+membership fee
+display case
+display window
+checkout counter
+cash register
+shopping district
+sales receipt
+store credit
+return policy
+refund policy
+sales clerk
+clearance sale
+grand opening
+product catalog
+user manual
+instruction manual
+serial number
+warranty card
+spare part
+shipping address
+shipping company
+tracking number
+delivery service
+shipping container
+storage space
+assembly line
+production line
+safety equipment
+safety goggles
+hard hat
+fire drill
+fire extinguisher
+power outage
+power supply
+maintenance work
+boarding gate
+baggage claim
+carry-on bag
+security check
+round-trip ticket
+one-way ticket
+aisle seat
+connecting flight
+tourist attraction
+guided tour
+sightseeing tour
+wake-up call
+room rate
+reservation number
+confirmation number
+daily special
+set menu
+dining area
+outdoor seating
+kitchen staff
+parking garage
+parking ticket
+public transportation
+bus route
+road construction
+traffic report
+car rental
+software update
+technical support
+help desk
+online banking
+voice mail
+extension number
+filing cabinet
+power cord
+real estate agent
+floor plan
+apartment complex
+construction site
+construction project
+building manager
+utility bill
+moving company
+storage unit
+awards ceremony
+opening ceremony
+guest speaker
+registration fee
+registration desk
+registration form
+sign-up sheet
+farewell party
+retirement party
+company picnic
+year-end party
+art exhibition
+community center
+city council
+local resident
+volunteer work
+business plan
+business deal
+project proposal
+progress report
+sales report
+board member
+company policy
+company newsletter
+job title
+work environment
+book review
+publishing company
+magazine subscription
+medical checkup
+dental clinic
+first aid
+lounge area
+break room
+staff lounge
+vending machine
+water fountain
+potted plant
+street vendor
+hardware store
+dry cleaner
+post office box
+office furniture
+lamppost
+streetlight
+railing
+crosswalk
+staircase
+stairway
+pier
+lawn mower
+watering can
+garden hose
+rake
+shovel
+billboard
+patio
+flowerpot
+podium
+clipboard
+stroller
+doormat
+windowsill
+headset
+hanger
+traffic cone
+bicycle rack
+recycling bin
