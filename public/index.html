@@ -826,7 +826,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .cq.p7 .tks p{margin:0 0 .5em;display:flex;gap:.5em}
 .cq.p7 .tkopen{display:block;margin:.9em auto .2em;padding:.45em 1.3em;border:1px solid var(--rule-strong);border-radius:999px;background:var(--card);
   color:var(--ink);font:inherit;font-family:var(--f-ui);font-size:calc(.92rem - 1px);cursor:pointer}   /* 回溯和未作答時的「顯示文字內容」鈕（使用者 2026-12-15 指定；同一天再指定字小 1px） */
-@media (hover:hover){.cq.p7 .tkopen:hover{border-color:var(--ai);color:var(--ai)}}
+.cq.p7 .tkopen{transition:border-color .12s,color .12s,background .12s}@media (hover:hover){.cq.p7 .tkopen:hover{border-color:var(--ink-faint);color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}}   /* 跟偏好設定一樣：框和字變亮、加淡底（使用者 2026-12-17） */
 .cq.p7 .tkx{font-style:normal;text-decoration:underline 2px transparent;text-underline-offset:.28em;transition:text-decoration-color .15s}
 .cq.p7 .tkx.said{text-decoration-color:#E8C33A}   /* 播放時唸過的字畫黃色底線，字的顏色不變（使用者 2026-12-15 指定；原本是把字改成金色） */
 .cq.p7 .tkw{flex:none;box-sizing:border-box;min-width:1.9em;height:1.9em;padding:0 .3em;margin-top:.1em;display:flex;align-items:center;justify-content:center;
