@@ -317,7 +317,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frsay{appearance:none;background:none;border:0;padding:4px 6px;margin-left:2px;color:var(--ink-faint);cursor:pointer;vertical-align:-4px;line-height:0}.frsay:hover{color:var(--ink)}   /* 標題「一緒に勉強」旁的喇叭：點了用日文唸（使用者 2026-12-13） */
 .frrow.frsoff{cursor:default}.frrow.frsoff .frname{opacity:.45}   /* 出題給朋友：邀請中的人不能選 */
 .frrow .frhov{display:none}                                        /* 好友列的「刪除」、邀請中的「收回」：手機不顯示（用滑的），有滑鼠的裝置移上去才出現 */
-#fr-list .frrow{min-height:3.45em}                                 /* 沒按鈕的列和有按鈕的列一樣高 */
+#fr-list .frrow{min-height:calc(.9rem * 1.45 + .76 * .9rem + 2px + 21px)}   /* 跟有按鈕的列一樣高：滑鼠移上去浮出「刪除」「收回」時列高不跳（使用者 2026-12-17 說忽高忽低） */                                 /* 沒按鈕的列和有按鈕的列一樣高 */
 @media (hover:hover) and (pointer:fine){ .frrow:hover .frhov{display:inline-block} #fr-list .frrow:hover .frwait{display:none} }   /* 電腦：平常「邀請中」靠右，滑鼠移上去才換成「收回」；好友列移上去才出現「刪除」（使用者 2026-12-13） */
 .frrow .frname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frrow .frsub{color:var(--ink-faint);font-size:.84rem;margin-left:.5em}
@@ -340,7 +340,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .frrow .frmail{color:var(--ink-faint);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frbtns{display:flex;align-items:center;gap:6px;flex:none}
 .frbtns .outbtn{margin:0}
-.frrow .outbtn{margin:0;flex:none;padding:.38em .9em;font-size:.9rem}   /* 朋友圈每一列的按鈕（加好友、再想想、刪除、收回、答題）字和大小都一樣（使用者 2026-12-13 問到） */
+.frrow .outbtn{margin:0;flex:none;padding:.38em .9em;font-size:.9rem;line-height:1.45}   /* 朋友圈每一列的按鈕（加好友、再想想、刪除、收回、答題）字和大小都一樣（使用者 2026-12-13 問到） */
 .outbtn.sure{border-color:var(--shu);color:var(--shu)}
 .fradd .outbtn:disabled{border-color:var(--rule-strong);background:none;color:var(--ink-faint);cursor:default}   /* 還沒輸入：邀請鈕變灰不能按（使用者 2026-12-13） */
 .frbtns.frseg{gap:0}
@@ -1434,7 +1434,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
       <div class="rfsec"><div class="rfh fxdlg-h">一緒に勉強<button class="frsay" id="fr-say" type="button" title="發音" aria-label="發音"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button></div></div>
       <div class="frsec" id="fr-req-sec" hidden><div class="setrows" id="fr-req"></div></div>
       <div class="frsec"><div class="setrows" id="fr-list"></div>
-        <div class="fradd"><input id="fr-code" type="text" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="朋友的 Gmail 或暱稱" aria-label="朋友的 Gmail 或暱稱"><button class="outbtn in" id="fr-add" type="button">邀請</button></div>
+        <div class="fradd"><input id="fr-code" type="text" maxlength="254" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="朋友的 Gmail 或暱稱" aria-label="朋友的 Gmail 或暱稱"><button class="outbtn in" id="fr-add" type="button">送出邀請</button></div>
         <div class="frmsg" id="fr-msg" hidden></div>
       </div>
     </dialog>
