@@ -356,7 +356,7 @@ header{display:flex;flex-direction:column;gap:14px}
 #fr-req{border-top:0;margin-top:0}   /* 「別人邀請我」標題拿掉了（使用者 2026-12-13），上面也不畫線 */
 #frinv-q{margin-top:0}
 #frinv-list[hidden]+#frinv-q{border-top:0}   /* 只有題目時，標題下面一樣不畫線 */
-.fradd input:focus{border-color:var(--ai)}
+.fradd input:focus{border-color:var(--ai);border-right:1px solid var(--ai);margin-right:-1px;position:relative;z-index:1}   /* 右邊那條也要變藍：蓋住送出鈕的左框（使用者 2026-12-17） */
 .frnone{color:var(--ink-faint)}
 .frmsg{font-size:.82rem;color:var(--shu);margin-top:4px}
 .frmsg.good{color:var(--matcha)}
