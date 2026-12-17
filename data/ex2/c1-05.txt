@@ -191,3 +191,4 @@ tranquility|I love the tranquility of the forest.|我喜歡森林的寧靜。|A 
 spartan|He lives in a spartan room.|他住在一個簡樸的房間。|The camp offers spartan comfort.|這個營地只提供克己的簡單舒適。
 peninsula|The town sits on a narrow peninsula.|這個城鎮坐落在一座狹長的半島上。|We drove around the whole peninsula.|我們開車繞了整座半島。
 billiards|They played billiards after dinner.|他們晚餐後打撞球。|There is a billiards table in the hall.|大廳裡有一張檯球桌。
+freckle|Her face gets more freckles in the summer.|她的臉一到夏天雀斑就變多。|The little boy had red hair and freckles.|那個小男孩有一頭紅髮和雀斑。
