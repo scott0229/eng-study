@@ -1047,7 +1047,7 @@ header{display:flex;flex-direction:column;gap:14px}
   border:1px solid var(--rule-strong);border-radius:4px;background:var(--card);color:var(--ink-soft);
   font-family:inherit;font-size:.8rem;padding:.25em .7em;cursor:pointer;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:color .12s,border-color .12s}
-@media (hover:hover){.asearch-btn:hover{color:var(--gold);border-color:var(--gold)}}
+@media (hover:hover){.asearch-btn:not([aria-expanded="true"]):hover{color:var(--shu);border-color:var(--shu)}}   /* 滑過跟「刪除全部」「登出」一樣：框和字變紅橘色（使用者 2026-12-17 要 hover 統一）；打開搜尋時照舊金色 */
 .asearch-btn[aria-expanded="true"]{color:var(--gold);border-color:var(--gold)}
 .asearch-btn:not([hidden]) ~ .weak-clear{margin-left:0}   /* 放大鏡藏起來時（題目表）不算：「重新統計」要自己靠右 */
 /* 「愛心 N」「✕ N」：圖示跟單字表每列的愛心（金色）、X（紅色）同色 */
