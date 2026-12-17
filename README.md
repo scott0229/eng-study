@@ -138,6 +138,7 @@ python scripts/make_audio.py          # 只產生還沒有的；改了例句要�
 
 - `data/source/`：官方 CSV（NGSL 1.2、TSL 1.2、BSL 1.2、NAWL 1.2 的 stats 版，從 https://www.newgeneralservicelist.com 下載）。
 - `data/source/cefrj-vocabulary-profile-1.5.csv`、`data/source/octanove-vocabulary-profile-c1c2-1.0.csv`：CEFR 分級字表（來自 GitHub openlanguageprofiles/olp-en-cefrj）。`make_lists.py` 會產生 `data/cefr_a1.txt`…`cefr_c2.txt`：一個字出現在好幾級時算最低那一級；拼法並列的（behavior/behaviour）取第一個；be 動詞變化和縮寫不收。字表裡沒有、使用者要求手動補的字寫在 `data/cefr_extra.txt`（一行「單字|等級」，接在那一級最後面）：目前有 freckle（C1，2026-12-17 使用者要的）。
+- **多益常考**（2026-12-17 使用者要的）：多益分數段那一排最後一顆（片語前面）「多益常考 387」，是 TSL（多益常考字表）裡、CEFR A1–C1 沒收的字（outage、memo、shipment、reschedule…；其中 9 個在 C2），照 TSL 排名。`build_words.py` 產生 words.json 的 `xtsl`。沒有 CEFR 等級，星等照 B2 算 4 顆，各等級正確率記在 `xtsl`。以前存的多益選擇裡沒有它，每台裝置載入時幫忙勾上一次（`tslOn`），之後自己取消就不再動。
 - `data/ngsl.txt`、`data/tsl.txt`、`data/bsl.txt`、`data/nawl.txt`：`scripts/make_lists.py` 整理出的乾淨清單（照頻率排名，修正 Excel 把 true／false 變成 TRUE／FALSE、TSL 的 Latin-1 編碼）。
 - `data/gloss/*.json`：每個字的音標、中文、例句、例句中文（另外整理）。
 - 修改後重新產生網頁用的資料：
