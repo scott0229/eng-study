@@ -1701,7 +1701,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     <div class="choices" id="choices" hidden></div>
     <div class="explain" id="explain" hidden></div>
 
-    <button class="soundbtn" id="reset-count" type="button" aria-expanded="false" title="這個模式的答錯次數／答對次數／總題數／正確率，點一下看細項">
+    <button class="soundbtn" id="reset-count" type="button" aria-expanded="false" aria-label="答題統計">
       <span class="count-x">&#x2717;&#xFE0E;</span><span class="count-val" id="count-wrong">0</span>
       <span class="count-sep">・</span><!-- ✗ 和 ✓ 中間也用「・」，不用「/」（使用者 2026-12-07 指定） -->
       <span class="count-v">&#x2713;&#xFE0E;</span><span class="count-val" id="count-right">0</span>
