@@ -4491,7 +4491,8 @@ catch(e){ document.documentElement.classList.add("locked"); }
         if(i) s.appendChild(document.createTextNode("；"));
         var t = x.trim();
         if(!topDone && t && curPos === top[0] && (t === top[1] || t === quizZh(top[1]))){
-          var u = document.createElement("span"); u.className = "ztop"; u.textContent = x; s.appendChild(u); topDone = true;
+          var u = document.createElement("span"); u.className = "ztop"; u.textContent = x; u.title = "最常用";   // 滑鼠提示是使用者 2026-12-17 明確要的
+          s.appendChild(u); topDone = true;
         } else s.appendChild(document.createTextNode(x));
       });
       node.appendChild(s);
