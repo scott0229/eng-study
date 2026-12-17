@@ -796,7 +796,7 @@ header{display:flex;flex-direction:column;gap:14px}
 .p1pp{border-radius:8px !important}
 /* 英文語速放在播放列的正上方，左右有 −／+ 可以直接調（使用者 2026-12-15 指定；原本寫在播放鈕裡） */
 .p1spd{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:8px;padding-bottom:4px;cursor:default;color:var(--ai);font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
-.p1spd .p1rate{min-width:2.4em;text-align:center}
+.p1spd .p1rate{min-width:2.4em;text-align:center;color:var(--ink-soft)}   /* 跟播放時間文字同色（使用者 2026-12-17） */
 .p1spd button{appearance:none;border:0;background:var(--ai-wash);color:inherit;font:inherit;font-size:1.2em;width:30px;height:24px;padding:0 0 2px;border-radius:6px;position:relative;cursor:pointer;touch-action:manipulation;display:grid;place-items:center;transition:background .12s,color .12s,transform .12s}
 .p1spd button::after{content:"";position:absolute;inset:-10px -10px -5px}   /* 手機上好點：可以點的範圍比看到的大一圈（使用者 2026-12-15 指定） */
 .p1spd button:disabled{opacity:.3;cursor:default}
