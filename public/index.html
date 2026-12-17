@@ -2931,6 +2931,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     var ok = c.w === state.current.w;
     state.picked = c.w;
     state.revealed = true;
+    if(!state.current.cloze) state.showZh = true;   // 答題之後例句的中文翻譯直接打開（使用者 2026-12-17 指定）；再點例句一樣可以收起來
     var dk = faceDraw(ok); stampCard = dk === "s" ? state.current : null; faceCard = dk && dk !== "s" ? state.current : null; if(faceCard) faceKind = dk; else if(!ok){ faceCard = state.current; faceKind = 1; }   /* 印章也在袋子裡（使用者 2026-12-10：蓋章的對、錯也算圖示，一樣輪流）；答錯蓋章時 faceCard 照舊設著，stampNow 優先所以不會顯示 */   // 答錯：四張圖輪流（faceDraw；5＝第四張）；答對：1/3 放歡呼的圖（faceKind 4）
       // 這一題要不要蓋印章
     record(ok);
@@ -5892,6 +5893,7 @@ catch(e){ document.documentElement.classList.add("locked"); }
     if(reveal){
       clearTimeout(quizTimer);
       state.revealed = true; state.picked = null;
+      if(!c.cloze) state.showZh = true;          // 按愛心看答案也算作答：例句中文一起打開
       record(false);
       if(!c.cloze) requeue(c, false);
     }else if(!removed && !c.cloze && state.picked === c.w && heartFail !== c){
